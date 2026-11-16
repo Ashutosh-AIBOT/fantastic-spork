@@ -17,9 +17,7 @@ import { compareTs } from './delta-store'
 import type { MonitorStore } from './monitor-store'
 import { maskKey } from './ai-settings-store'
 import { SlackPoller } from './slack-poller'
-import { postViaDirectApiOrBrowser } from './direct-dispatch-helper'
-import { canAgentWrite, checkAgentWrite } from './channel-permissions'
-import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE, describeSlackSendFailure } from './slack-send-errors'
+import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE } from './slack-send-errors'
 import {
   ACTIVITY_CACHE_TTL_MS,
   emptyActivity,
@@ -27,73 +25,13 @@ import {
 } from './chat-activity'
 import { resolveProjectMessageSources } from './message-sources'
 import { slackUserCache } from './slack-api-client'
+import type { ChatPoller, ChatRow, ChatServiceDeps, ChatWorkspace, ChatWorkspaceContext } from './chat-types'
+import { sendChatMessage, type ChatSendEnv } from './chat-send'
 
-/** Minimal poller surface the chat service needs (fakeable in tests). */
-export interface ChatPoller {
-  authTest(token: string): Promise<{
-    valid: boolean
-    userId?: string
-    scopes?: string[]
-    error?: string
-  }>
-  usersList(token: string): Promise<Map<string, string>>
-  postMessage(input: {
-    token: string
-    channelId: string
-    text: string
-  }): Promise<{ ts: string; channelId: string }>
-}
-
-export interface ChatServiceDeps {
-  monitorStore: MonitorStore
-  deltaStore: DashboardDeltaStore
-  oauthTokenProvider: { tryGet(profileId: string, teamId: string): Promise<string | null> }
-  /** v3 — the globally connected team workspace (read-only here). */
-  teamWorkspace?: {
-    getConnection(): Promise<{
-      profileId: string
-      teamId: string
-      token: string | null
-      channels: Array<{ channelId: string; channelName: string }>
-    } | null>
-  }
-  /** Stored scopes from the OAuth workspace link (best effort). */
-  oauthScopesProvider?: (profileId: string, teamId: string) => Promise<string[] | null>
-  pollerFactory?: () => ChatPoller
-  getAppSettings?: () => Promise<AppSettings>
-  log?: (msg: string) => void
-  now?: () => number
-  getExistingBrowserView?: (profileId: string, appId: any) => WebContentsView | null
-  getExistingCardView?: (projectId: string, appId: any) => WebContentsView | null
-  getOrCreateCardView?: (projectId: string, appId: any) => WebContentsView | null
-  findViewForApp?: (appId: any, projectId?: string, profileId?: string) => WebContentsView | null
-}
-
-/** One workspace the chat panel can read: the card's own, or ours. */
-interface ChatWorkspace {
-  source: DashboardSource
-  profileId: string
-  teamId: string
-  token: string | null
-  monitors: Array<{ channelId: string; channelName: string }>
-}
-
-export interface ChatRow {
-  msg: DashboardStoredMessage
-  channelId: string
-  channelName: string
-}
-
-export interface ChatWorkspaceContext {
-  at: number
-  names: Map<string, string>
-  selfUserId: string | null
-  scopes: string[] | null
-}
+export type { ChatPoller, ChatServiceDeps, ChatRow, ChatWorkspaceContext } from './chat-types'
 
 const DEFAULT_LIMIT = 50
 const MAX_LIMIT = 200
-const MAX_TEXT_LENGTH = 4000
 const CONTEXT_TTL_MS = 5 * 60_000
 
 export { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE }
@@ -560,377 +498,26 @@ export class DashboardChatService {
   }
 
   async sendMessage(payload: DashboardSendMessagePayload): Promise<DashboardSendMessageResult> {
-    const text = (payload.text ?? '').trim()
-    if (!text) {
-      return { ok: false, code: 'invalid_text', error: 'Write a message before sending.' }
-    }
-    const project = await this.projectFor(payload.projectId)
-    if (!project) {
-      return { ok: false, code: 'not_connected', error: 'This project no longer exists.' }
-    }
+    return sendChatMessage(this.sendEnv(), payload)
+  }
 
-    // Check if target channel belongs to a multiplatform source (WhatsApp or Teams)
-    const allSources = project.sources ?? []
-    const targetSource = allSources.find((s) =>
-      (s.channels ?? []).some(
-        (c) =>
-          c.id === payload.channelId ||
-          c.name === payload.channelId ||
-          c.id.replace(/^[#@]+/, '').toLowerCase() === payload.channelId.replace(/^[#@]+/, '').toLowerCase() ||
-          c.name.replace(/^[#@]+/, '').toLowerCase() === payload.channelId.replace(/^[#@]+/, '').toLowerCase()
-      )
-    )
-
-    if (text.length > MAX_TEXT_LENGTH) {
-      const pName = targetSource?.platform === 'whatsapp' ? 'WhatsApp' : targetSource?.platform === 'teams' ? 'Teams' : 'Slack'
-      return {
-        ok: false,
-        code: 'invalid_text',
-        error: `${pName} messages are limited to ${MAX_TEXT_LENGTH} characters.`
-      }
-    }
-
-    const targetChannel = targetSource?.channels?.find(
-      (c) =>
-        c.id === payload.channelId ||
-        c.name === payload.channelId ||
-        c.id.replace(/^[#@]+/, '').toLowerCase() === payload.channelId.replace(/^[#@]+/, '').toLowerCase() ||
-        c.name.replace(/^[#@]+/, '').toLowerCase() === payload.channelId.replace(/^[#@]+/, '').toLowerCase()
-    )
-
-    if (targetSource?.platform === 'whatsapp') {
-      const effectiveId = targetChannel?.id || payload.channelId
-      const effectiveName = targetChannel?.name || payload.channelId
-      if (payload.isAgent) {
-        if (targetChannel && !canAgentWrite(targetChannel)) {
-          return {
-            ok: false,
-            code: 'permission_denied',
-            error: `Agent write permission is disabled for #${effectiveName}. Enable it in Workspace Control.`
-          }
-        }
-      }
-      try {
-        const profileId = targetSource.profileId || project.profileId
-        const existingView =
-          this.findViewForApp?.('whatsapp', project.id, profileId) ??
-          this.getExistingBrowserView?.(profileId, 'whatsapp') ??
-          this.getExistingCardView?.(project.id, 'whatsapp') ??
-          this.getOrCreateCardView?.(project.id, 'whatsapp') ??
-          null
-
-        const { WhatsAppReaderView } = await import('../whatsapp-reader/whatsapp-reader-view')
-        const reader = new WhatsAppReaderView({
-          profileId,
-          projectId: project.id,
-          existingView
-        })
-        if (!existingView) {
-          await reader.initialize()
-        }
-        let selected = await reader.selectChat(effectiveId, effectiveName)
-        if (!selected) {
-          await new Promise((r) => setTimeout(r, 400))
-          selected = await reader.selectChat(effectiveId, effectiveName)
-        }
-        if (!selected) {
-          if (!existingView) {
-            reader.dispose()
-          }
-          return {
-            ok: false,
-            code: 'browser_error',
-            error: `Could not open conversation with ${effectiveName} on WhatsApp Web.`
-          }
-        }
-        const ok = await reader.postMessage(effectiveId, text, effectiveName)
-        if (!existingView) {
-          reader.dispose()
-        }
-        if (!ok) {
-          return { ok: false, code: 'browser_error', error: 'Failed to post message to WhatsApp Web.' }
-        }
-        const nowTs = `${(Date.now() / 1000).toFixed(6)}`
-        const teamId = targetSource.workspaceId || 'default'
-        await this.deltaStore.appendMessages({
-          profileId,
-          teamId,
-          channelId: effectiveId,
-          channelName: effectiveName,
-          source: targetSource.role ?? 'client',
-          messages: [{ ts: nowTs, user: 'You', text }]
-        })
-        this.invalidateActivityCache(project.id)
-        return {
-          ok: true,
-          message: {
-            channelId: effectiveId,
-            channelName: effectiveName,
-            source: targetSource.role ?? 'client',
-            ts: nowTs,
-            userId: 'me',
-            userName: 'You',
-            text,
-            atIso: new Date().toISOString(),
-            isMine: true
-          }
-        }
-      } catch (err) {
-        return { ok: false, code: 'browser_error', error: err instanceof Error ? err.message : String(err) }
-      }
-    }
-
-    if (targetSource?.platform === 'teams') {
-      const effectiveId = targetChannel?.id || payload.channelId
-      const effectiveName = targetChannel?.name || payload.channelId
-      if (payload.isAgent) {
-        if (targetChannel && !canAgentWrite(targetChannel)) {
-          return {
-            ok: false,
-            code: 'permission_denied',
-            error: `Agent write permission is disabled for #${effectiveName}. Enable it in Workspace Control.`
-          }
-        }
-      }
-      try {
-        const profileId = targetSource.profileId || project.profileId
-        const existingView =
-          this.findViewForApp?.('teams', project.id, profileId) ??
-          this.getExistingBrowserView?.(profileId, 'teams') ??
-          this.getExistingCardView?.(project.id, 'teams') ??
-          this.getOrCreateCardView?.(project.id, 'teams') ??
-          null
-
-        const { TeamsReaderView } = await import('../teams-reader/teams-reader-view')
-        const reader = new TeamsReaderView({
-          profileId,
-          projectId: project.id,
-          existingView
-        })
-        if (!existingView) {
-          await reader.initialize()
-        }
-        const ok = await reader.postMessage(effectiveId, text)
-        if (!existingView) {
-          reader.dispose()
-        }
-        if (!ok) {
-          return { ok: false, code: 'browser_error', error: 'Failed to post message to Microsoft Teams.' }
-        }
-        const nowTs = `${(Date.now() / 1000).toFixed(6)}`
-        const teamId = targetSource.workspaceId || 'teams-home'
-        await this.deltaStore.appendMessages({
-          profileId,
-          teamId,
-          channelId: effectiveId,
-          channelName: effectiveName,
-          source: targetSource.role ?? 'client',
-          messages: [{ ts: nowTs, user: 'You', text }]
-        })
-        this.invalidateActivityCache(project.id)
-        return {
-          ok: true,
-          message: {
-            channelId: effectiveId,
-            channelName: effectiveName,
-            source: targetSource.role ?? 'client',
-            ts: nowTs,
-            userId: 'me',
-            userName: 'You',
-            text,
-            atIso: new Date().toISOString(),
-            isMine: true
-          }
-        }
-      } catch (err) {
-        return { ok: false, code: 'browser_error', error: err instanceof Error ? err.message : String(err) }
-      }
-    }
-
-    // Locate channel's owning source across all project sources
-    // Normalize both sides so name-based lookups work (e.g. "agentworkprojecttesting" matches Slack ID "C08ABC123")
-    const cleanId = payload.channelId.replace(/^[#@]+/, '').toLowerCase()
-    const owningSource = (project.sources ?? []).find(
-      (s) =>
-        s.enabled !== false &&
-        (s.channels ?? []).some(
-          (c) =>
-            c.id === payload.channelId ||
-            c.id.replace(/^[#@]+/, '').toLowerCase() === cleanId ||
-            c.name === payload.channelId ||
-            c.name.replace(/^[#@]+/, '').toLowerCase() === cleanId
-        )
-    )
-    const source: DashboardSource =
-      payload.source ?? (owningSource?.role === 'ours' ? 'ours' : 'client')
-
-    const workspace = await this.workspaceFor(project, source, owningSource?.id)
-    if (!workspace) {
-      return {
-        ok: false,
-        code: 'not_connected',
-        error: 'Our team workspace is not connected. Connect it in Global settings.'
-      }
-    }
-
-    let monitor = workspace.monitors.find(
-      (m) =>
-        m.channelId === payload.channelId ||
-        m.channelId.replace(/^[#@]+/, '').toLowerCase() === cleanId ||
-        m.channelName?.replace(/^[#@]+/, '').toLowerCase() === cleanId
-    )
-    if (!monitor && owningSource) {
-      const ch = owningSource.channels?.find(
-        (c) =>
-          c.id === payload.channelId ||
-          c.id.replace(/^[#@]+/, '').toLowerCase() === cleanId ||
-          c.name === payload.channelId ||
-          c.name.replace(/^[#@]+/, '').toLowerCase() === cleanId
-      )
-      if (ch) {
-        monitor = { channelId: ch.id, channelName: ch.name || ch.id }
-      }
-    }
-
-    if (!monitor) {
-      return {
-        ok: false,
-        code: 'channel_not_found',
-        error: 'That channel is not watched by this project.'
-      }
-    }
-
-    // Security check: if this is an automated agent dispatch, verify agentWrite permission
-    if (payload.isAgent) {
-      // One shared rule, checked on the OWNING source's entry (a stale duplicate cannot block it).
-      const byRef = checkAgentWrite(project, payload.channelId, owningSource?.id)
-      const perm = byRef.entry ? byRef : checkAgentWrite(project, monitor.channelId, owningSource?.id)
-      if (!perm.allowed) {
-        return {
-          ok: false,
-          code: 'permission_denied',
-          error: `Agent write permission is disabled for #${monitor.channelName}. Enable it in Workspace Control.`
-        }
-      }
-    }
-
-    const token = workspace.token
-    const browserSource =
-      owningSource ??
-      (project.sources ?? []).find(
-        (s) =>
-          s.kind === 'browser' &&
-          s.enabled !== false &&
-          (s.workspaceId === workspace.teamId ||
-            s.workspaceId === project.teamId ||
-            s.platform === 'slack')
-      )
-
-    // Helper for Direct API + browser DOM posting fallback
-    const tryPostViaDirectApiOrBrowser = async (): Promise<DashboardSendMessageResult> => {
-      if (!browserSource) {
-        return { ok: false, code: 'missing_scope', error: MISSING_SCOPE_MESSAGE }
-      }
-      return postViaDirectApiOrBrowser({
-        project,
-        browserSource,
-        monitor,
-        text,
-        source,
-        workspace,
-        deltaStore: this.deltaStore,
-        getViews: () => [
-          this.findViewForApp?.('slack', project.id, workspace.profileId),
-          this.getExistingCardView?.(project.id, 'slack'),
-          this.getExistingBrowserView?.(browserSource.profileId ?? project.profileId, 'slack')
-        ],
-        log: (m) => this.log(m),
-        toChatMessage: this.toChatMessage.bind(this)
-      })
-    }
-
-    // Priority 1: User explicitly configured card with browser_only
-    if (project.sourcePreference === 'browser_only' && browserSource) {
-      return tryPostViaDirectApiOrBrowser()
-    }
-
-    if (!token) {
-      if (browserSource) {
-        return tryPostViaDirectApiOrBrowser()
-      }
-      return { ok: false, code: 'not_connected', error: NOT_CONNECTED_MESSAGE }
-    }
-
-    // Scopes check
-    if (source === 'client') {
-      const scopes = await this.scopesFor(project, token)
-      if (scopes && scopes.length > 0 && !scopes.includes('chat:write')) {
-        if (browserSource) {
-          return tryPostViaDirectApiOrBrowser()
-        }
-        return {
-          ok: false,
-          code: 'missing_scope',
-          missingScope: 'chat:write',
-          error: MISSING_SCOPE_MESSAGE
-        }
-      }
-    }
-
-    try {
-      const sent = await this.pollerFactory().postMessage({
-        token,
-        channelId: monitor.channelId,
-        text
-      })
-
-      let context: ChatWorkspaceContext | null = null
-      try {
-        context = await this.workspaceContext(project, token, {
-          profileId: workspace.profileId,
-          teamId: workspace.teamId
-        })
-      } catch {
-        // message still succeeded; names fall back to ids
-      }
-      const selfUserId =
-        context?.selfUserId ?? (source === 'client' ? project.selfUserId : undefined) ?? undefined
-
-      // Persist locally so the reply survives reloads and the next sync dedupes it.
-      await this.deltaStore.appendMessages({
-        profileId: workspace.profileId,
-        teamId: workspace.teamId,
-        channelId: monitor.channelId,
-        channelName: monitor.channelName,
-        source,
-        messages: [{ ts: sent.ts, user: selfUserId, text }]
-      })
-
-      return {
-        ok: true,
-        message: this.toChatMessage(
-          project,
-          { channelId: monitor.channelId, channelName: monitor.channelName },
-          { ts: sent.ts, user: selfUserId, text },
-          context,
-          source
-        )
-      }
-    } catch (err) {
-      let fallbackError: string | undefined
-      if (browserSource) {
-        this.log(`[dashboard] Token postMessage failed (${(err as Error)?.stack ?? String(err)}), falling back to browser/Direct API`)
-        const fallbackRes = await tryPostViaDirectApiOrBrowser()
-        if (fallbackRes.ok) return fallbackRes
-        fallbackError = fallbackRes.error // keep it: the user must see why the fallback failed too
-      }
-      const slackError = (err as Error & { slackError?: string }).slackError
-      this.log(
-        `[dashboard] send failed ${JSON.stringify({ projectId: project.id, channelId: monitor.channelId, workspaceId: workspace.teamId, slackError, fallbackError })}`
-      )
-      return {
-        ok: false,
-        ...describeSlackSendFailure({ channelName: monitor.channelName, slackError, fallbackError })
+  /** What sending needs from this service, looked up at call time (so tests can swap pieces). */
+  private sendEnv(): ChatSendEnv {
+    return {
+      projectFor: (id) => this.projectFor(id),
+      workspaceFor: (project, source, owningSourceId) => this.workspaceFor(project, source, owningSourceId),
+      workspaceContext: (project, token, identity) => this.workspaceContext(project, token, identity),
+      scopesFor: (project, token) => this.scopesFor(project, token),
+      pollerFactory: () => this.pollerFactory(),
+      deltaStore: this.deltaStore,
+      log: (msg) => this.log(msg),
+      toChatMessage: (project, row, msg, context, source) => this.toChatMessage(project, row, msg, context, source),
+      invalidateActivityCache: (id) => this.invalidateActivityCache(id),
+      views: {
+        find: this.findViewForApp,
+        existingBrowser: this.getExistingBrowserView,
+        existingCard: this.getExistingCardView,
+        orCreateCard: this.getOrCreateCardView
       }
     }
   }

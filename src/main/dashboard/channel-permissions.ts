@@ -15,13 +15,14 @@ export interface ChannelEntry {
   channel: ProjectSourceChannel
 }
 
-const clean = (v: string | undefined): string => (v ?? '').replace(/^[#@]+/, '').toLowerCase()
+export const clean = (v: string | undefined): string => (v ?? '').replace(/^[#@]+/, '').toLowerCase()
 
 export function canAgentWrite(channel: ProjectSourceChannel | undefined | null): boolean {
   return Boolean(channel?.agentWrite)
 }
 
-function matches(channel: ProjectSourceChannel, ref: string): boolean {
+/** True when `ref` (id, #name or name, any case) points at this channel. */
+export function matches(channel: ProjectSourceChannel, ref: string): boolean {
   const wanted = clean(ref)
   return channel.id === ref || clean(channel.id) === wanted || clean(channel.name) === wanted
 }
