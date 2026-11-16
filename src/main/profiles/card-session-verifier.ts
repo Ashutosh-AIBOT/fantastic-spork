@@ -6,6 +6,7 @@ import { log } from '../logging'
 import { partitionForCard, isTeamsSignedInUrl } from './session-partition'
 import { VERIFY_TEAMS_SESSION_SCRIPT } from './teams-first-login-flow'
 import { VERIFY_WHATSAPP_SESSION_SCRIPT } from './whatsapp-login-flow'
+import { ignoreError } from '../lifecycle/swallow'
 
 export function detectCardPartitionSlackTeam(
   projectId: string
@@ -57,7 +58,7 @@ export async function checkCardSessionAuthenticated(
         (c) => (c.name === 'd' || c.name === 'd-s') && Boolean(c.value)
       )
       if (hasAuthCookie) return true
-    } catch {}
+    } catch (err) { ignoreError('card-session-verifier#1')(err) }
 
     if (existingView && !existingView.webContents.isDestroyed()) {
       const url = existingView.webContents.getURL() || ''
@@ -78,7 +79,7 @@ export async function checkCardSessionAuthenticated(
             true
           )
           if (ok === true) return true
-        } catch {}
+        } catch (err) { ignoreError('card-session-verifier#2')(err) }
       }
     }
 
@@ -106,7 +107,7 @@ export async function checkCardSessionAuthenticated(
         )
       })
       if (hasMsCookie) return true
-    } catch {}
+    } catch (err) { ignoreError('card-session-verifier#3')(err) }
 
     return false
   }
@@ -119,7 +120,7 @@ export async function checkCardSessionAuthenticated(
           true
         )
         if (ok === true) return true
-      } catch {}
+      } catch (err) { ignoreError('card-session-verifier#4')(err) }
     }
 
     try {
@@ -133,7 +134,7 @@ export async function checkCardSessionAuthenticated(
         )
       })
       if (hasWaCookie) return true
-    } catch {}
+    } catch (err) { ignoreError('card-session-verifier#5')(err) }
 
     return false
   }
