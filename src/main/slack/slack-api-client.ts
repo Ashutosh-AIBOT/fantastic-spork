@@ -1,5 +1,6 @@
 import type { SlackChannelSummary, SlackMessageSummary } from '../../shared/types'
 import { SlackApiError } from './types'
+import { fetchWithTimeout } from '../network/fetch-with-timeout'
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -37,7 +38,8 @@ async function callSlack<T extends { ok: boolean; error?: string }>(
   token: string,
   params: Record<string, string>
 ): Promise<T> {
-  const res = await fetch(`https://slack.com/api/${method}`, {
+  const res = await fetchWithTimeout(`https://slack.com/api/${method}`, {
+    timeoutMs: 30_000,
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,

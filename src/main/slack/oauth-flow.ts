@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto'
 import { BrowserWindow } from 'electron'
 import type { SlackWorkspaceLink } from '../../shared/types'
 import { log } from '../logging'
+import { fetchWithTimeout } from '../network/fetch-with-timeout'
 import { partitionForProfile } from '../profiles/session-partition'
 import { getTeamInfo } from './slack-api-client'
 import type { TokenStore } from './token-store'
@@ -110,7 +111,8 @@ async function exchangeCodeForToken(
   code: string,
   redirectUri: string
 ): Promise<SlackOauthTokenResponse> {
-  const res = await fetch('https://slack.com/api/oauth.v2.access', {
+  const res = await fetchWithTimeout('https://slack.com/api/oauth.v2.access', {
+    timeoutMs: 30_000,
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
