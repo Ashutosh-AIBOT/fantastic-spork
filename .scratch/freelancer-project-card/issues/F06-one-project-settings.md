@@ -4,7 +4,7 @@
 
 **Blocked by:** F05
 
-**Status:** ready-for-agent
+**Status:** done: rail gear and navbar item open the same ProjectSettingsTab (modal vs inline); old hub modal file kept, no longer routed
 
 - [ ] Both entry points open the same page
 - [ ] Union of sections verified against both old pages

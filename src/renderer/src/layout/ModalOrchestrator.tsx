@@ -20,7 +20,7 @@ import { DashboardSettingsHubView } from '../components/hubs/DashboardSettingsHu
 import { AgentPromptHubModal } from '../components/hubs/AgentPromptHubModal'
 import { AgentWorkingHubModal } from '../components/hubs/AgentWorkingHubModal'
 import { TabObservabilityHubModal } from '../components/hubs/TabObservabilityHubModal'
-import { ProjectSettingsHubModal } from '../components/hubs/ProjectSettingsHubModal'
+import { ProjectSettingsModal } from './ProjectSettingsModal'
 import type { AgentPromptConfig } from '../../../shared/agent-audit-types'
 import { ControlModalHost } from './ControlModalHost'
 import { FreshStartOnboardingModal } from '../components/dashboard/FreshStartOnboardingModal'
@@ -324,21 +324,9 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         />
       )}
 
-      {/* Centered Project Card Settings Hub Modal */}
+      {/* One project settings page (same component as the navbar item) */}
       {showProjectSettingsModal && resolvedActiveCardProject && (
-        <ProjectSettingsHubModal
-          open={showProjectSettingsModal}
-          project={resolvedActiveCardProject}
-          activePlatform={activeAgentPlatform}
-          onClose={() => setShowProjectSettingsModal(false)}
-          onSaved={() => {
-            setToast(`Settings updated for "${resolvedActiveCardProject.name}"`)
-          }}
-          onOpenDashboardRules={() => {
-            setShowProjectSettingsModal(false)
-            setShowDashboardSettingsHub(true)
-          }}
-        />
+        <ProjectSettingsModal project={resolvedActiveCardProject} onClose={() => setShowProjectSettingsModal(false)} />
       )}
 
       <CommandPalette

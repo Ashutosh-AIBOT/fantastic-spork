@@ -4,7 +4,7 @@
 
 **Blocked by:** F05
 
-**Status:** ready-for-agent
+**Status:** partly done: shared ModalShell (size, colours, close paths); logs page given dialog semantics; deeper visual restyle of logs/observability needs a look in the running app
 
 - [ ] Shared modal shell with fixed sensible size
 - [ ] Same colours as the rest of the app

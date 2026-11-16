@@ -91,7 +91,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
   if (!open) return null
 
   return (
-    <div
+    <div role="dialog" aria-modal="true" aria-label="Project Card Logs"
       style={{
         position: 'fixed',
         inset: 0,
