@@ -10,7 +10,7 @@ export interface RightTabActionSidebarProps {
   activeTabTitle?: string
   platformControl?: {
     platform: string
-    label: string
+    label: string; hint?: string
     onClick: () => void
   } | null
   onReauthenticate?: () => void
@@ -784,7 +784,7 @@ export const RightTabActionSidebar: React.FC<RightTabActionSidebarProps> = ({
                         {platformControl.label}
                       </div>
                       <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
-                        Manage channel matrix, scraping intervals, and live audit logs
+                        {platformControl.hint ?? 'Manage channel matrix, scraping intervals, and live audit logs'}
                       </div>
                     </div>
                   </button>

@@ -4,13 +4,14 @@ import { createAgentWorkHandlers } from '../../../src/main/agentwork/handlers'
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
 
-function setup(respond: (projectId: string, url: string) => Promise<Response>) {
-  const fetchFor = vi.fn((projectId: string) => (url: string) => respond(projectId, url))
+function setup(respond: (projectId: string, url: string) => Promise<Response>, profileIdFor?: (projectId: string) => Promise<string | undefined>) {
+  const fetchFor = vi.fn((projectId: string, _profileId?: string) => (url: string) => respond(projectId, url))
   const openSignIn = vi.fn().mockResolvedValue(undefined)
   const log = { info: vi.fn(), warn: vi.fn() }
   const handlers = createAgentWorkHandlers({
     fetchFor: fetchFor as never,
     openSignIn,
+    profileIdFor,
     log,
     now: () => new Date('2026-11-16T12:00:00Z')
   })
@@ -85,7 +86,7 @@ describe('agentwork handlers: logging and sign-in', () => {
     const { handlers, openSignIn } = setup(async () => json({}))
     const r = await handlers.signIn({ projectId: 'p1', baseUrl: 'https://portal.example.com/deep/link?x=1' })
     expect(r).toEqual({ ok: true, opened: true })
-    expect(openSignIn).toHaveBeenCalledWith('p1', 'https://portal.example.com')
+    expect(openSignIn).toHaveBeenCalledWith('p1', 'https://portal.example.com', undefined)
   })
 
   it('sign-in refuses a non-https address and a bad card id', async () => {
@@ -93,5 +94,20 @@ describe('agentwork handlers: logging and sign-in', () => {
     expect(await handlers.signIn({ projectId: 'p1', baseUrl: 'http://evil.example.com' })).toMatchObject({ ok: false, reason: 'invalid_input' })
     expect(await handlers.signIn({ projectId: '../x' })).toMatchObject({ ok: false, reason: 'invalid_input' })
     expect(openSignIn).not.toHaveBeenCalled()
+  })
+
+  it('uses the profile of the card, looked up in main, so the panel shares the AgentWork tab login', async () => {
+    const { handlers, fetchFor, openSignIn } = setup(async () => json({ agents: [] }), async (id) => (id === 'card-A' ? 'prof-1' : undefined))
+    await handlers.listAgents({ projectId: 'card-A' })
+    await handlers.listAgents({ projectId: 'card-B' })
+    expect(fetchFor.mock.calls).toEqual([['card-A', 'prof-1'], ['card-B', undefined]])
+    await handlers.signIn({ projectId: 'card-A' })
+    expect(openSignIn).toHaveBeenCalledWith('card-A', 'https://agents.excellencetechnologies.in', 'prof-1')
+  })
+
+  it('a failing profile lookup falls back to the card session instead of failing the call', async () => {
+    const { handlers, fetchFor } = setup(async () => json({ agents: [] }), async () => { throw new Error('store down') })
+    expect(await handlers.listAgents({ projectId: 'card-A' })).toMatchObject({ ok: true })
+    expect(fetchFor.mock.calls[0]).toEqual(['card-A', undefined])
   })
 })

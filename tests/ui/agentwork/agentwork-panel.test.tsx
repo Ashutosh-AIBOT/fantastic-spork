@@ -102,12 +102,12 @@ describe('AgentWorkPanel', () => {
     expect(screen.getByText('run_completed')).toBeTruthy()
   })
 
-  it('API tab shows the isolated session name for this card and the real health result', async () => {
+  it('API tab explains the shared login and shows the real health result', async () => {
     installApi({ health: vi.fn(() => fail('timeout', 'AgentWork did not answer in time.')) })
     renderPanel('card-77')
     await screen.findByText('Connected to AgentWork')
     tab('API')
-    expect(screen.getByText('persist:card-card-77-agentwork')).toBeTruthy()
+    expect(screen.getByText(/Shared with this profile.s AgentWork tab/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Check health' }))
     expect(await screen.findByText('Not healthy: AgentWork did not answer in time.')).toBeTruthy()
   })

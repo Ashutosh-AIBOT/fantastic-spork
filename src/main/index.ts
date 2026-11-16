@@ -698,7 +698,7 @@ if (!gotSingleInstanceLock) {
 
     registerCompanyIpc({ companyStore })
     registerNetworkMonitorIpc({ networkMonitor })
-    registerAgentWorkIpc()
+    registerAgentWorkIpc({ monitorStore: dashboardMonitorStore })
     registerProfileIpc({
       profileStore,
       browserViewManager,

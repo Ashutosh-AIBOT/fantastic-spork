@@ -4,9 +4,9 @@
 
 **Blocked by:** F02
 
-**Status:** ready-for-agent
+**Status:** done for AgentWork and any panel suite (preset tab, own link, typed address). Chat-platform addresses typed in a plain browser tab keep today's behaviour (needs a source to scope; follow-up).
 
-- [ ] Typing or opening an AgentWork address in a tab identifies the AgentWork suite
-- [ ] Slack, Teams, WhatsApp addresses identify their suites
-- [ ] Unmatched addresses behave exactly as today
-- [ ] Tests for the match and the control mapping
+- [x] Typing or opening an AgentWork address in a tab identifies the AgentWork suite
+- [x] Slack, Teams, WhatsApp addresses identify their suites
+- [x] Unmatched addresses behave exactly as today
+- [x] Tests for the match and the control mapping

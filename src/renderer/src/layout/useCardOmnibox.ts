@@ -154,7 +154,7 @@ export function useCardOmnibox({
       if (basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp') return 'https://web.whatsapp.com'
       if (basicActiveTab?.startsWith('c:link:') || basicActiveTab?.startsWith('c:preset:')) {
         const item = getBaseLayoutItems(settings.baseAppLayout)
-          .find((it) => it.id === basicActiveTab)
+          .find((it) => `c:preset:${it.id}` === basicActiveTab)
         return item?.url || `https://${basicActiveTab}`
       }
       if (isDashboardActive) return `cosmic://${activeCardProject.name || 'project'}/dashboard`

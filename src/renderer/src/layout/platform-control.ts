@@ -1,4 +1,6 @@
+import { getBaseLayoutItems, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
+import { suiteRegistry, type SiteSuiteManifest, type SuiteRegistry } from '../../../shared/suites'
 
 export type ControlPlatform = 'slack' | 'teams' | 'whatsapp'
 
@@ -64,4 +66,58 @@ export function resolveControlSource(
   const byId = sourceId ? list.find((s) => s.id === sourceId) : undefined
   if (byId) return byId
   return list.find((s) => (s.platform || '').toLowerCase() === platform && s.enabled !== false) ?? null
+}
+
+/** Address a card tab points at: a preset link (`c:preset:<id>`) or one of the profile's own links (`c:link:<id>`). */
+export function tabAddress(
+  tab: string | null | undefined,
+  layout: BaseAppLayoutKey | undefined,
+  links?: ReadonlyArray<{ id: string; url: string }>
+): string | null {
+  if (!tab) return null
+  if (tab.startsWith('c:preset:')) {
+    const id = tab.slice('c:preset:'.length)
+    return getBaseLayoutItems(layout).find((i) => i.id === id)?.url ?? null
+  }
+  if (tab.startsWith('c:link:')) {
+    const id = tab.slice('c:link:'.length)
+    return links?.find((l) => l.id === id)?.url ?? null
+  }
+  return null
+}
+
+export interface SuiteControl {
+  suite: SiteSuiteManifest
+  /** `platform` = the existing Slack/Teams/WhatsApp control modal; `panel` = the suite's own control panel. */
+  kind: 'platform' | 'panel'
+  platform: string
+  label: string
+  hint?: string
+}
+
+/**
+ * The right-rail control for the active tab, for ANY registered suite. Slack/Teams/WhatsApp tabs keep their
+ * exact existing control. Any other tab whose address (preset link, own link, or typed address in a browser
+ * tab) matches a suite that offers a control panel gets that suite's control, scoped to the selected card.
+ */
+export function suiteControlFor(input: {
+  topbarMode: string
+  hasProject: boolean
+  basicActiveTab: string | null | undefined
+  activeUrl?: string | null
+  layout?: BaseAppLayoutKey
+  links?: ReadonlyArray<{ id: string; url: string }>
+  registry?: SuiteRegistry
+}): SuiteControl | null {
+  if (!input.hasProject) return null
+  const registry = input.registry ?? suiteRegistry
+  const legacy = platformControlFor(input)
+  if (legacy) {
+    const suite = registry.get(legacy.platform)
+    return suite ? { suite, kind: 'platform', platform: legacy.platform, label: legacy.label } : null
+  }
+  const address = input.topbarMode === 'card' ? tabAddress(input.basicActiveTab, input.layout, input.links) : input.activeUrl
+  const suite = address ? registry.match(address) : null
+  if (!suite || suite.platformId || !suite.capabilities?.includes('control-panel')) return null
+  return { suite, kind: 'panel', platform: suite.id, label: `${suite.name} Control`, hint: suite.description }
 }

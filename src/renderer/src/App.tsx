@@ -24,7 +24,8 @@ import { splitBounds, viewportBounds } from './layout/AppGeometry'
 import { useAppBootstrap } from './layout/useAppBootstrap'
 import { useAppNavigation } from './layout/useAppNavigation'
 import { useCardOmnibox } from './layout/useCardOmnibox'
-import { pickControlProject, platformControlFor, splitAvailableFor } from './layout/platform-control'
+import { pickControlProject, splitAvailableFor } from './layout/platform-control'
+import { SuiteControlHost, useActivePlatformControl } from './layout/suite-controls'
 import { useTopbarMenuStore } from './lib/topbar-menu-store'
 import { AppViewRouter } from './layout/AppViewRouter'
 import { ModalOrchestrator } from './layout/ModalOrchestrator'
@@ -380,11 +381,9 @@ function App(): React.JSX.Element {
     }
   }, [activePlatformSource, setRightControlSidebarOpen])
 
-  const activePlatformControl = useMemo(() => {
-    const hasProject = Boolean(pickControlProject(activeCardProject, resolvedActiveCardProject))
-    const control = platformControlFor({ topbarMode, hasProject, basicActiveTab })
-    return control ? { ...control, onClick: handleOpenPlatformControl } : undefined
-  }, [topbarMode, activeCardProject, resolvedActiveCardProject, basicActiveTab, handleOpenPlatformControl])
+  const activePlatformControl = useActivePlatformControl({ topbarMode, basicActiveTab, activeUrl: activeViewUrl, layout: settings.baseAppLayout,
+    project: pickControlProject(activeCardProject, resolvedActiveCardProject), openPlatformControl: handleOpenPlatformControl,
+    links: profiles.find((p) => p.id === activeProfileId)?.customLinks })
 
   const showEmbed = Boolean(
     !showObserverView &&
@@ -902,6 +901,7 @@ function App(): React.JSX.Element {
         projectName={resolvedActiveCardProject?.name || activeCardProject?.name}
       />
 
+      <SuiteControlHost />
       {toast ? (
         <div
           className="app-toast"

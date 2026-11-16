@@ -17,8 +17,8 @@ export function ApiTab({ projectId, slice }: { projectId: string; slice: Project
         <dd>{DEFAULT_AGENTWORK_URL}</dd>
         <dt>Session</dt>
         <dd>{slice.portal}</dd>
-        <dt>Isolated session</dt>
-        <dd>persist:card-{projectId}-agentwork</dd>
+        <dt>Login</dt>
+        <dd>Shared with this profile&apos;s AgentWork tab (one sign-in)</dd>
         <dt>Last checked</dt>
         <dd>{slice.checkedAt ?? 'never'}</dd>
       </dl>

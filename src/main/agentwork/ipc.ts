@@ -4,10 +4,11 @@ import { log } from '../logging'
 import { createAgentWorkHandlers } from './handlers'
 import { fetchForCard, openSignInWindow } from './session'
 
-export function registerAgentWorkIpc(): void {
+export function registerAgentWorkIpc(deps: { monitorStore: { listProjects: () => Promise<Array<{ id: string; profileId?: string }>> } }): void {
   const h = createAgentWorkHandlers({
     fetchFor: fetchForCard,
     openSignIn: openSignInWindow,
+    profileIdFor: async (projectId) => (await deps.monitorStore.listProjects()).find((p) => p.id === projectId)?.profileId || undefined,
     log: { info: (m, meta) => log.info(m, meta), warn: (m, meta) => log.warn(m, meta) }
   })
   handleInvoke(IpcChannels.AgentWorkHealth, h.health)

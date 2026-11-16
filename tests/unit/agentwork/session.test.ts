@@ -37,6 +37,21 @@ describe('agentwork session', () => {
     expect(partitionForAgentWork('p2')).not.toBe(partitionForAgentWork('p1'))
   })
 
+  it('with a profile it shares the AgentWork TAB login: persist:profile-<profile>-link-agentwork', async () => {
+    expect(partitionForAgentWork('p1', 'prof-9')).toBe('persist:profile-prof-9-link-agentwork')
+    await fetchForCard('card-A', 'prof-9')('https://x.example.com', {})
+    expect(h.fromPartition).toHaveBeenCalledWith('persist:profile-prof-9-link-agentwork')
+    await openSignInWindow('card-A', 'https://agents.excellencetechnologies.in', 'prof-9')
+    expect((h.windows[0].opts.webPreferences as { partition: string }).partition).toBe('persist:profile-prof-9-link-agentwork')
+  })
+
+  it('cards of the same profile share one sign-in window; different profiles get their own', async () => {
+    await openSignInWindow('c1', 'https://agents.excellencetechnologies.in', 'prof-1')
+    await openSignInWindow('c2', 'https://agents.excellencetechnologies.in', 'prof-1')
+    await openSignInWindow('c3', 'https://agents.excellencetechnologies.in', 'prof-2')
+    expect(h.windows).toHaveLength(2)
+  })
+
   it('fetches through the card\'s own session only', async () => {
     await fetchForCard('card-A')('https://x.example.com', {})
     expect(h.fromPartition).toHaveBeenCalledWith('persist:card-card-A-agentwork')

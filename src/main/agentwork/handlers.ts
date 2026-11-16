@@ -18,8 +18,10 @@ import type { PortalFetch } from './portal-http'
 
 export interface AgentWorkHandlerDeps {
   /** Fetch bound to the card's own session (cookies stay per card). */
-  fetchFor: (projectId: string) => PortalFetch
-  openSignIn: (projectId: string, baseUrl: string) => Promise<void>
+  fetchFor: (projectId: string, profileId?: string) => PortalFetch
+  openSignIn: (projectId: string, baseUrl: string, profileId?: string) => Promise<void>
+  /** The profile that owns a card; its AgentWork login is shared with the AgentWork tab. Optional. */
+  profileIdFor?: (projectId: string) => Promise<string | undefined>
   log: {
     info: (message: string, meta?: Record<string, unknown>) => void
     warn: (message: string, meta?: Record<string, unknown>) => void
@@ -48,8 +50,17 @@ export interface AgentWorkHandlers {
 export function createAgentWorkHandlers(deps: AgentWorkHandlerDeps): AgentWorkHandlers {
   const now = deps.now ?? (() => new Date())
 
-  const clientFor = (projectId: string): ReturnType<typeof createPortalClient> | null =>
-    PROJECT_ID.test(projectId ?? '') ? createPortalClient({ fetch: deps.fetchFor(projectId) }) : null
+  const profileOf = async (projectId: string): Promise<string | undefined> => {
+    try {
+      const id = await deps.profileIdFor?.(projectId)
+      return id && PROJECT_ID.test(id) ? id : undefined
+    } catch {
+      return undefined // lookup failed: use the card's own session rather than failing the call
+    }
+  }
+
+  const clientFor = async (projectId: string): Promise<ReturnType<typeof createPortalClient> | null> =>
+    PROJECT_ID.test(projectId ?? '') ? createPortalClient({ fetch: deps.fetchFor(projectId, await profileOf(projectId)) }) : null
 
   const logOutcome = (op: string, projectId: string, r: AgentWorkResult<unknown>, extra?: Record<string, unknown>): void => {
     if (r.ok) deps.log.info(`[agentwork] ${op} ok`, { projectId, ...extra })
@@ -62,7 +73,7 @@ export function createAgentWorkHandlers(deps: AgentWorkHandlerDeps): AgentWorkHa
     call: (c: ReturnType<typeof createPortalClient>) => Promise<AgentWorkResult<T>>,
     extra?: Record<string, unknown>
   ): Promise<AgentWorkResult<T>> {
-    const client = clientFor(t?.projectId)
+    const client = await clientFor(t?.projectId)
     if (!client) return invalid('The card id is not valid.')
     const r = await call(client)
     logOutcome(op, t.projectId, r, extra)
@@ -89,7 +100,7 @@ export function createAgentWorkHandlers(deps: AgentWorkHandlerDeps): AgentWorkHa
       if (!PROJECT_ID.test(t?.projectId ?? '')) return invalid('The card id is not valid.')
       const base = resolveBaseUrl(t.baseUrl)
       if (!base.ok) return invalid(base.message)
-      await deps.openSignIn(t.projectId, base.url)
+      await deps.openSignIn(t.projectId, base.url, await profileOf(t.projectId))
       deps.log.info('[agentwork] sign-in window opened', { projectId: t.projectId })
       return { ok: true, opened: true }
     }
