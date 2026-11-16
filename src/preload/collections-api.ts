@@ -1,0 +1,11 @@
+import { ipcRenderer } from 'electron'
+import { IpcChannels, type CollectionsApi } from '../shared/ipc-contract'
+
+/** window.api.collections bridge: thin wrappers, all validation happens in main. */
+export const collectionsApi: CollectionsApi = {
+  powersList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsPowersList, projectId),
+  powersSet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsPowersSet, req),
+  traceRead: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTraceRead, req),
+  tabKeysList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeysList, projectId),
+  tabKeySet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeySet, req)
+}

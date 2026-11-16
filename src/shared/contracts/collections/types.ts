@@ -1,0 +1,55 @@
+import type { PowerState } from '../../powers'
+import type { TraceEvent, TraceOutcome } from '../../trace'
+
+export type CollectionsResult<T> = { ok: true; value: T } | { ok: false; error: string }
+
+/** One suite as the Add Power page shows it. */
+export interface PowerRow {
+  id: string
+  name: string
+  icon: string
+  group: 'full-control'
+  state: PowerState
+  /** Why a power is degraded or in error, in plain words. */
+  reason?: string
+  addedAt?: string
+}
+
+export interface PowersView {
+  projectId: string
+  /** False on older cards: they have no powers record and every site works as before. */
+  gated: boolean
+  powers: PowerRow[]
+}
+
+export interface PowerSetRequest {
+  projectId: string
+  suiteId: string
+  enabled: boolean
+}
+
+/** Read the last 15 minutes of the trace: one card, or everything of the company (Global). */
+export interface TraceReadRequest {
+  scope: 'card' | 'global'
+  /** Required for scope "card"; the company is taken from the card. */
+  projectId?: string
+  /** Required for scope "global". */
+  companyId?: string
+  outcome?: TraceOutcome
+  suiteId?: string
+}
+
+export interface TabKeyRow {
+  tabId: string
+  mask: string | null
+  updatedAt: string
+}
+
+export interface TabKeySetRequest {
+  projectId: string
+  tabId: string
+  /** null or blank removes the key. */
+  key: string | null
+}
+
+export type { TraceEvent }

@@ -22,6 +22,7 @@ import { registerCompanyIpc } from './ipc/company.ipc'
 import { registerNetworkMonitorIpc } from './ipc/network-monitor.ipc'
 import { cleanProfileWorkspaces } from './profiles/profile-workspace-cleanup'
 import { registerAgentWorkIpc } from './agentwork'
+import { registerCollectionsIpc, tabKeyStoreFor } from './collections'
 import { PassiveNetworkMonitor } from './network/passive-network-monitor'
 import { CompanyStore } from './company/company-store'
 import { registerOauthIpc } from './ipc/oauth.ipc'
@@ -254,10 +255,6 @@ if (!gotSingleInstanceLock) {
       console.error(`[Render Process Gone] reason=${details.reason} exitCode=${details.exitCode}`)
     })
 
-    mainWindow.webContents.on('did-finish-load', async () => {
-      console.log(`[Renderer Loaded] URL=${mainWindow?.webContents.getURL()}`)
-    })
-
     if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
       void mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
     } else {
@@ -380,6 +377,7 @@ if (!gotSingleInstanceLock) {
     })
     const aiSettings = new AiSettingsService({
       store: aiSettingsStore,
+      tabKeys: tabKeyStoreFor(dashboardRoot),
       defaults: {
         chatModel: nimPrimary,
         embeddingModel: nimEmbeddingModel,
@@ -693,6 +691,7 @@ if (!gotSingleInstanceLock) {
     registerCompanyIpc({ companyStore })
     registerNetworkMonitorIpc({ networkMonitor })
     registerAgentWorkIpc({ monitorStore: dashboardMonitorStore })
+    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot })
     registerProfileIpc({
       profileStore,
       browserViewManager,

@@ -1,6 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import { agentworkApi } from './agentwork-api'
-import { networkApi } from './network-api'
+import { extraApis } from './extra-apis'
 import {
   IpcChannels,
   type AppSettings,
@@ -53,8 +52,7 @@ const api: IpcApi = {
       ipcRenderer.invoke(IpcChannels.CompanyUpdate, { id, updates }),
     delete: (id: string) => ipcRenderer.invoke(IpcChannels.CompanyDelete, { id })
   },
-  network: networkApi,
-  agentwork: agentworkApi,
+  ...extraApis,
   profiles: {
     list: () => ipcRenderer.invoke(IpcChannels.ProfileList),
     create: (displayName: string, companyId?: string) =>
