@@ -43,6 +43,8 @@
     "test:watch": "vitest",
     "test:health": "vitest run tests/architecture tests/unit/trace tests/unit/lifecycle tests/unit/storage tests/unit/collections tests/unit/isolation",
     "verify:boundary": "node scripts/verify-cosmic-boundary.mjs",
+    "gen:collections": "node scripts/gen-collections.mjs",
+    "verify:collections": "node scripts/gen-collections.mjs --check",
     "ci": "npm run lint && npm run typecheck && npm run verify:boundary && npm run test"
   },
   "dependencies": {

@@ -14,6 +14,6 @@
 
 **Code today (until it moves):** Slack/Teams/WhatsApp in `main/platforms/*`, `main/slack-reader`, `teams-reader`, `whatsapp-reader`; manifests in `shared/suites/builtin`.
 
-**How to add:** copy `_template/`, edit `suite.json`, add `group/folder` to `src/registry.json`.
+**How to add:** copy `_template/`, edit `suite.json`, add `group/folder` to `src/registry.json`, then run `npm run gen:collections` (writes `src/suites-collection/index.ts`; `npm run verify:collections` checks it).
 
 **Test:** `npx vitest run tests/architecture/collections-shape.test.ts`

@@ -25,7 +25,8 @@ Read the `AGENTS.md` in a folder before editing it. Every folder under `componen
 1. Copy `src/suites-collection/_template` to `src/suites-collection/<group>/<name>`.
 2. Edit `suite.json` (id, name, icon, urlPatterns, provides, permissions).
 3. Add `"<group>/<name>"` to `src/registry.json`.
-4. `npx vitest run tests/architecture/collections-shape.test.ts`
+4. Give the folder an `index.ts` (the public door), then run `npm run gen:collections`.
+5. `npx vitest run tests/architecture`
 
 ## Add a card
 Same, with `src/cards-collection/_template` and the `cards` list.

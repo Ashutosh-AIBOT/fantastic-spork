@@ -16,6 +16,6 @@
 
 **Code today (until it moves):** Freelancer card is spread over `renderer/src/components/dashboard/*` and `main/dashboard/*`.
 
-**How to add:** copy `_template/`, edit `card.json`, add the folder name to `src/registry.json`.
+**How to add:** copy `_template/`, edit `card.json`, add the folder name to `src/registry.json`, then run `npm run gen:collections`.
 
 **Test:** `npx vitest run tests/architecture/collections-shape.test.ts`

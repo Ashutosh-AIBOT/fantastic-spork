@@ -6,6 +6,8 @@
     "src/renderer/src/**/*.tsx",
     "src/preload/*.d.ts",
     "src/shared/**/*",
+    "src/components/**/*",
+    "src/*-collection/**/renderer/**/*",
     "tests/ui/**/*"
   ],
   "compilerOptions": {
