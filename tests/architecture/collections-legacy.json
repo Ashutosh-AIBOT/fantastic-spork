@@ -1,0 +1,8 @@
+{
+  "src/suites-collection/full-control/teams/main/platform/teams-platform-suite.ts": 243,
+  "src/suites-collection/full-control/teams/main/reader/teams-normalizer.ts": 234,
+  "src/suites-collection/full-control/teams/main/reader/teams-reader-view.ts": 850,
+  "src/suites-collection/full-control/whatsapp/main/platform/whatsapp-platform-suite.ts": 263,
+  "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-normalizer.ts": 231,
+  "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view.ts": 971
+}

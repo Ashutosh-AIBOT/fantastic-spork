@@ -1,7 +1,7 @@
 import { WebContentsView, session } from 'electron'
-import { partitionForProfile, partitionForCard } from '../profiles/session-partition'
+import { partitionForProfile, partitionForCard } from '../../../../../main/profiles/session-partition'
 import { normalizeTeamsMessage, type RawTeamsMessage } from './teams-normalizer'
-import type { DashboardStoredMessage } from '../dashboard/delta-store'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export interface TeamsDiscoveredChannel {
   id: string

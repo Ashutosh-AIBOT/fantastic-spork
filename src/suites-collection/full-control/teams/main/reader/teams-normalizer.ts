@@ -1,4 +1,4 @@
-import type { DashboardStoredMessage } from '../dashboard/delta-store'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export interface RawTeamsMessage {
   id: string

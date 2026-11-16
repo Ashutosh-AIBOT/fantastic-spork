@@ -1,7 +1,7 @@
 import { WebContentsView, session } from 'electron'
-import { partitionForCard, partitionForProfile } from '../profiles/session-partition'
+import { partitionForCard, partitionForProfile } from '../../../../../main/profiles/session-partition'
 import { normalizeWhatsAppMessage, type RawWhatsAppMessage } from './whatsapp-normalizer'
-import type { DashboardStoredMessage } from '../dashboard/delta-store'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export interface WhatsAppDiscoveredChat {
   id: string

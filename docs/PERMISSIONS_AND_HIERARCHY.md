@@ -132,7 +132,7 @@ export interface IPlatformBackendAdapter {
 - **Message Dispatch**:
   - Calls Slack Web API `chat.postMessage` directly in ~150ms.
 
-### 5.2 `TeamsPlatformSuite` (`src/main/platforms/teams/`)
+### 5.2 `TeamsPlatformSuite` (`src/suites-collection/full-control/teams/main/platform/`)
 - **Metadata**: id: `'teams'`, icon: `'teams'`, engine modes: `['direct_api', 'browser']`.
 - **Channel Discovery**:
   - Inspects Teams chat list nodes: `[data-tid="team-channel-item"]`, `[data-tid="chat-list-item"]`.
@@ -142,7 +142,7 @@ export interface IPlatformBackendAdapter {
 - **Message Dispatch**:
   - Direct Web Session: Scopes target composer away from top search bar, simulates native IME text insertion, enables Send button, dispatches pointer events and native Return key, with delivery confirmation.
 
-### 5.3 `WhatsAppPlatformSuite` (`src/main/platforms/whatsapp/`)
+### 5.3 `WhatsAppPlatformSuite` (`src/suites-collection/full-control/whatsapp/main/platform/`)
 - **Metadata**: id: `'whatsapp'`, icon: `'whatsapp'`, engine modes: `['direct_api', 'browser']`.
 - **Channel Discovery**:
   - Inspects `#pane-side div[role="listitem"]` and extracts chat titles, phone numbers, and unread badges.

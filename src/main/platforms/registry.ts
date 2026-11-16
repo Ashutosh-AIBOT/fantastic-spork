@@ -11,8 +11,8 @@ import type {
   IPlatformBackendAdapter
 } from '../../shared/platforms/platform-contract'
 import { SlackPlatformSuite } from './slack'
-import { TeamsPlatformSuite } from './teams'
-import { WhatsAppPlatformSuite } from './whatsapp'
+import { TeamsPlatformSuite } from '../../suites-collection/full-control/teams'
+import { WhatsAppPlatformSuite } from '../../suites-collection/full-control/whatsapp'
 import { log } from '../logging'
 
 export class PlatformBackendRegistry {

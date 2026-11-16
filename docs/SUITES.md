@@ -62,8 +62,8 @@ If something is wrong, the error lists every problem in plain words, for example
 | Suite | Addresses | Capabilities | Doc |
 |---|---|---|---|
 | Slack | `app.slack.com`, `*.slack.com` | control, agent, split, channels, schedule, commands | `src/main/platforms/slack/` |
-| Microsoft Teams | `teams.microsoft.com`, `teams.live.com`, `teams.cloud.microsoft` | same | `src/main/platforms/teams/` |
-| WhatsApp | `web.whatsapp.com` | same | `src/main/platforms/whatsapp/` |
+| Microsoft Teams | `teams.microsoft.com`, `teams.live.com`, `teams.cloud.microsoft` | same | `src/suites-collection/full-control/teams/main/platform/` |
+| WhatsApp | `web.whatsapp.com` | same | `src/suites-collection/full-control/whatsapp/main/platform/` |
 | AgentWork | `agents.excellencetechnologies.in` | control, agent, commands | `src/renderer/src/components/agentwork/` |
 
 ## Where things live

@@ -11,7 +11,7 @@ const CODE = /\.(ts|tsx|mts|mjs|js)$/
 const SPEC = /((?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*|\bvi\.(?:mock|doMock|importActual|importMock)\s*\(\s*))(['"])([^'"\n]+)\2/g
 
 /** Pure. `files` maps repo-relative path to text. Returns the new path -> text map and the old -> new path map. */
-export function applyMoves(files, moves) {
+export function applyMoves(files, moves, keep = []) {
   const paths = Object.keys(files)
   const map = new Map()
   for (const { from, to } of moves) {
@@ -55,7 +55,7 @@ export function applyMoves(files, moves) {
         return `${pre}${q}${next}${r.query ? '?' + r.query : ''}${q}`
       })
     }
-    out[newPath] = text
+    out[newPath] = keep.includes(p) ? files[p] : text
   }
   return { files: out, map }
 }
@@ -78,7 +78,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const top of ['src', 'tests', 'scripts']) for (const p of walk(root, top, [])) {
     if (/\.(ts|tsx|mts|mjs|js|json|css|md)$/.test(p) || p.endsWith('AGENTS.md')) files[p] = readFileSync(join(root, p), 'utf8')
   }
-  const { files: out, map } = applyMoves(files, moves)
+  const keepArg = process.argv.find((a) => a.startsWith('--keep='))
+  const { files: out, map } = applyMoves(files, moves, keepArg ? keepArg.slice(7).split(',') : [])
   let changed = 0
   for (const [oldP, newP] of map) {
     if (!dry) { mkdirSync(dirname(join(root, newP)), { recursive: true }); execFileSync('git', ['mv', oldP, newP], { cwd: root }) }

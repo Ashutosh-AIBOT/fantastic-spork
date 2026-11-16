@@ -1,11 +1,11 @@
 /**
- * whatsapp-platform-suite.ts
+ * teams-platform-suite.ts
  *
- * Dedicated Platform Suite for WhatsApp Web.
- * Self-contained chat/contact discovery, DOM scraping, and message ingestion.
+ * Dedicated Platform Suite for Microsoft Teams.
+ * Self-contained channel discovery, DOM scraping, passkey bypass, and message ingestion.
  */
 
-import { WhatsAppReaderView } from '../../whatsapp-reader/whatsapp-reader-view'
+import { TeamsReaderView } from '../reader/teams-reader-view'
 import type {
   IPlatformBackendAdapter,
   PlatformMetadata,
@@ -13,36 +13,37 @@ import type {
   PlatformDiscoveryResult,
   PlatformScrapeContext,
   PlatformScrapeResult
-} from '../../../shared/platforms/platform-contract'
+} from '../../../../../shared/platforms/platform-contract'
 import type {
   ScrapeRunChannel,
   ScrapeRunMessageSnippet,
   DashboardChannelDelta
-} from '../../../shared/dashboard-contract'
-import type { DashboardStoredMessage } from '../../dashboard/delta-store'
+} from '../../../../../shared/dashboard-contract'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
-export const WHATSAPP_METADATA: PlatformMetadata = {
-  id: 'whatsapp',
-  displayName: 'WhatsApp Web',
-  shortName: 'WhatsApp',
-  icon: 'whatsapp',
-  defaultWorkspaceName: 'WhatsApp Web',
+export const TEAMS_METADATA: PlatformMetadata = {
+  id: 'teams',
+  displayName: 'Microsoft Teams',
+  shortName: 'Teams',
+  icon: 'teams',
+  defaultWorkspaceName: 'Microsoft Teams',
   supportedEngineModes: ['direct_api', 'browser'],
   supportsGoogleSso: false,
-  channelNounPlural: 'Chats & Contacts',
+  channelNounPlural: 'Teams & Chats',
   channelNounSingular: 'Chat'
 }
 
-export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
-  readonly metadata = WHATSAPP_METADATA
+export class TeamsPlatformSuite implements IPlatformBackendAdapter {
+  readonly metadata = TEAMS_METADATA
 
   async discoverChannels(ctx: PlatformDiscoveryContext): Promise<PlatformDiscoveryResult> {
     if (!ctx.profileId) {
       return { channels: [], error: 'Profile not found' }
     }
 
-    const reader = new WhatsAppReaderView({
+    const reader = new TeamsReaderView({
       profileId: ctx.profileId,
+      projectId: (ctx as any).projectId,
       existingView: ctx.existingView ?? null
     })
 
@@ -50,24 +51,24 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
       if (!ctx.existingView) {
         await reader.initialize()
       }
-      const discovered = await reader.listChats()
-      const activeChats = discovered.filter(
+      const discovered = await reader.listChannels()
+      const activeChannels = discovered.filter(
         (ch) => ch.hasMessages !== false && (ch.messageCount === undefined || ch.messageCount >= 1)
       )
       return {
-        channels: activeChats.map((ch) => ({
+        channels: activeChannels.map((ch) => ({
           id: ch.id,
           name: ch.name,
-          isPrivate: true,
+          isPrivate: ch.isPrivate,
           isDm: ch.isDm,
           kind: ch.kind,
-          memberCount: ch.unreadCount
+          memberCount: ch.memberCount
         }))
       }
     } catch (err: any) {
       return {
         channels: [],
-        error: err instanceof Error ? err.message : 'WhatsApp chat discovery failed'
+        error: err instanceof Error ? err.message : 'Teams channel discovery failed'
       }
     } finally {
       reader.dispose()
@@ -89,7 +90,7 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
       (source.selectedPeople ?? []).map((p) => p.trim().toLowerCase()).filter(Boolean)
     )
 
-    const reader = new WhatsAppReaderView({
+    const reader = new TeamsReaderView({
       profileId: source.profileId || '',
       projectId: project.id,
       existingView: existingView ?? null
@@ -100,8 +101,8 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
         await reader.initialize()
       }
 
-      const chatsToScrape = targetChannels.filter((c) => c.enabled !== false)
-      const effectiveList = chatsToScrape.length > 0 ? chatsToScrape : targetChannels
+      const channelsToScrape = targetChannels.filter((c) => c.enabled !== false)
+      const effectiveList = channelsToScrape.length > 0 ? channelsToScrape : targetChannels
 
       for (const ch of effectiveList) {
         const name = ch.name || ch.id
@@ -111,7 +112,7 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
           projectId: project.id,
           sourceId: source.id,
           channelName: name,
-          text: `Reading WhatsApp chat ${name}…`
+          text: `Reading Teams channel ${name}…`
         })
 
         try {
@@ -119,39 +120,18 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
           let channelEngineMode: 'direct_api' | 'browser' = requestedEngineMode
 
           if (requestedEngineMode === 'direct_api') {
-            // Rapid Zero-DOM extraction from IndexedDB model-storage
+            // Rapid Zero-DOM extraction from Teams IndexedDB (~20-50ms)
             messages = await reader.readMessages(ch.id, name)
             if (messages.length === 0) {
-              const selected = await reader.selectChat(ch.id, name)
-              if (selected) {
-                messages = await reader.readMessages(ch.id, name)
-                if (messages.length > 0) {
-                  channelEngineMode = 'browser'
-                }
+              // Direct store returned 0, fall back to DOM selection
+              await reader.selectChannel(ch.id)
+              messages = await reader.readMessages(ch.id, name)
+              if (messages.length > 0) {
+                channelEngineMode = 'browser'
               }
             }
           } else {
-            const selected = await reader.selectChat(ch.id, name)
-            if (!selected) {
-              ctx.onScrapeEvent?.({
-                type: 'step',
-                runId,
-                projectId: project.id,
-                sourceId: source.id,
-                channelName: name,
-                text: `Could not isolate WhatsApp chat ${name}, skipping to avoid cross-chat leakage.`
-              })
-              channels.push({
-                channelId: ch.id,
-                channelName: name,
-                kind: ch.kind || 'dm',
-                messagesRead: 0,
-                newMessages: 0,
-                status: 'empty',
-                engineMode: 'browser'
-              })
-              continue
-            }
+            await reader.selectChannel(ch.id)
             messages = await reader.readMessages(ch.id, name)
             channelEngineMode = 'browser'
           }
@@ -166,7 +146,7 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
             channels.push({
               channelId: ch.id,
               channelName: name,
-              kind: ch.kind || 'dm',
+              kind: ch.kind || 'public',
               messagesRead: 0,
               newMessages: 0,
               status: 'empty',
@@ -207,7 +187,7 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
               snippets.push({
                 channelId: ch.id,
                 channelName: name,
-                sender: m.user ?? 'WhatsApp Contact',
+                sender: m.user ?? 'Teams Member',
                 ts: m.ts,
                 snippet: m.text.slice(0, 140)
               })
@@ -217,7 +197,7 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
           channels.push({
             channelId: ch.id,
             channelName: name,
-            kind: ch.kind || 'dm',
+            kind: ch.kind || 'public',
             messagesRead: messages.length,
             newMessages: append.added,
             status: 'read',
@@ -238,7 +218,7 @@ export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
           channels.push({
             channelId: ch.id,
             channelName: name,
-            kind: ch.kind || 'dm',
+            kind: ch.kind || 'public',
             messagesRead: 0,
             newMessages: 0,
             status: 'error',

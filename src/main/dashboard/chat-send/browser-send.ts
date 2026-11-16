@@ -28,13 +28,13 @@ interface BrowserPlatform {
 export const WHATSAPP: BrowserPlatform = {
   app: 'whatsapp', defaultTeamId: 'default', postFailed: 'Failed to post message to WhatsApp Web.', openChat: true,
   openFailed: (name) => `Could not open conversation with ${name} on WhatsApp Web.`,
-  create: async (o) => new (await import('../../whatsapp-reader/whatsapp-reader-view')).WhatsAppReaderView(o),
+  create: async (o) => new (await import('../../../suites-collection/full-control/whatsapp')).WhatsAppReaderView(o),
   post: (r, id, text, name) => r.postMessage(id, text, name)
 }
 export const TEAMS: BrowserPlatform = {
   app: 'teams', defaultTeamId: 'teams-home', postFailed: 'Failed to post message to Microsoft Teams.', openChat: false,
   openFailed: () => '',
-  create: async (o) => new (await import('../../teams-reader/teams-reader-view')).TeamsReaderView(o),
+  create: async (o) => new (await import('../../../suites-collection/full-control/teams')).TeamsReaderView(o),
   post: (r, id, text) => r.postMessage(id, text)
 }
 

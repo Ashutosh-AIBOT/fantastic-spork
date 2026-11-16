@@ -2,7 +2,7 @@
 
 **Purpose:** Backend adapter for WhatsApp: discovers channels/chats and reads new messages for a card's source, in browser or direct-API mode. Registered in the platform registry; described for the app by its manifest in `src/shared/suites/builtin/whatsapp.ts` (addresses, capabilities, commands).
 
-**Interface:** `WhatsAppPlatformSuite` (implements `IPlatformBackendAdapter`: `discoverChannels`, `scrapeChannels`). Import from `main/platforms/whatsapp`.
+**Interface:** `WhatsAppPlatformSuite` (implements `IPlatformBackendAdapter`: `discoverChannels`, `scrapeChannels`). Import from the suite door `suites-collection/full-control/whatsapp`.
 
 **Minimum a platform suite provides:** its manifest, a backend adapter, and tests. Everything else (control page, chat commands) is optional. See `docs/SUITES.md`.
 

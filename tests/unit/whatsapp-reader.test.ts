@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { normalizeWhatsAppMessage } from '../../src/main/whatsapp-reader/whatsapp-normalizer'
-import { WhatsAppReaderView } from '../../src/main/whatsapp-reader/whatsapp-reader-view'
+import { normalizeWhatsAppMessage } from '../../src/suites-collection/full-control/whatsapp/main/reader/whatsapp-normalizer'
+import { WhatsAppReaderView } from '../../src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view'
 
 describe('WhatsApp Normalizer', () => {
   it('normalizes incoming WhatsApp message into standard DashboardStoredMessage', () => {

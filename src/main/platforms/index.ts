@@ -6,8 +6,8 @@
 
 import { platformBackendRegistry } from './registry'
 import { SlackPlatformSuite } from './slack'
-import { TeamsPlatformSuite } from './teams'
-import { WhatsAppPlatformSuite } from './whatsapp'
+import { TeamsPlatformSuite } from '../../suites-collection/full-control/teams'
+import { WhatsAppPlatformSuite } from '../../suites-collection/full-control/whatsapp'
 
 export function initializePlatformSuites(): void {
   if (!platformBackendRegistry.has('slack')) {

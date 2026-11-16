@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   normalizeWhatsAppMessage,
   parseWhatsAppTimestamp
-} from '../../src/main/whatsapp-reader/whatsapp-normalizer'
-import { parseTeamsTimestamp } from '../../src/main/teams-reader/teams-normalizer'
+} from '../../src/suites-collection/full-control/whatsapp/main/reader/whatsapp-normalizer'
+import { parseTeamsTimestamp } from '../../src/suites-collection/full-control/teams/main/reader/teams-normalizer'
 
 describe('parseWhatsAppTimestamp & normalizeWhatsAppMessage', () => {
   it('correctly parses numeric epoch ms and seconds', () => {

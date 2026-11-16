@@ -14,6 +14,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+/** Where a platform suite's adapter lives: its suite folder, or the old platforms folder for suites not moved yet. */
+const suiteFile = (suite) => {
+  const moved = join(root, `src/suites-collection/full-control/${suite}/main/platform/${suite}-platform-suite.ts`);
+  return existsSync(moved) ? moved : join(root, `src/main/platforms/${suite}/${suite}-platform-suite.ts`);
+};
 let errors = 0;
 
 console.log('[verify-cosmic-boundary] Running boundary and stabilization verification...');
@@ -21,7 +26,7 @@ console.log('[verify-cosmic-boundary] Running boundary and stabilization verific
 // 1. Verify Modular Platform Suites
 const requiredSuites = ['slack', 'teams', 'whatsapp'];
 for (const suite of requiredSuites) {
-  const suitePath = join(root, `src/main/platforms/${suite}/${suite}-platform-suite.ts`);
+  const suitePath = suiteFile(suite);
   if (!existsSync(suitePath)) {
     console.error(`[FAIL] Missing required modular platform suite: ${suitePath}`);
     errors++;
@@ -67,7 +72,7 @@ for (const file of blacklisted) {
 
 // 5. Verify Zero AgentWork Control Leakage in Platform Suites
 for (const suite of requiredSuites) {
-  const suiteContent = readFileSync(join(root, `src/main/platforms/${suite}/${suite}-platform-suite.ts`), 'utf8');
+  const suiteContent = readFileSync(suiteFile(suite), 'utf8');
   if (/agentwork.*control/i.test(suiteContent)) {
     console.error(`[FAIL] Prohibited AgentWork control reference found in ${suite}-platform-suite.ts`);
     errors++;

@@ -58,4 +58,10 @@ describe('applyMoves', () => {
     expect(out['src/main/util/shared-util.ts']).toBe('export default 1\n')
     expect(out['src/main/a/index.ts']).toContain("from '../util/shared-util'")
   })
+  it('leaves the files named in keep exactly as they were, even if they point at moved code', () => {
+    const out = applyMoves(files, moves, ['src/main/user.ts']).files
+    expect(out['src/main/user.ts']).toBe(files['src/main/user.ts'])
+    expect(out['src/main/untouched.ts']).toBe(files['src/main/untouched.ts'])
+  })
 })
+

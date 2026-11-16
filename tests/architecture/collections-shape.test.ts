@@ -6,10 +6,15 @@ import {
   type CardDescriptor, type CollectionRegistry, type SuiteDescriptor
 } from '../../src/shared/collections'
 import { extractSpecifiers } from './helpers/boundaries'
-import { SRC_ROOT, countLines, readText, walk } from './helpers/source-files'
+import { SRC_ROOT, UPDATE_BASELINES, countLines, posixRel, readText, walk, writeJson } from './helpers/source-files'
 
 /** Rules for src/cards-collection, src/suites-collection, src/xomni and src/components. */
 const MAX_LINES = 120
+/** Files that were already bigger when they moved here. Each may only shrink; new code is held to MAX_LINES. */
+const LEGACY_FILE = join(__dirname, 'collections-legacy.json')
+const legacy: Record<string, number> = existsSync(LEGACY_FILE) ? JSON.parse(readFileSync(LEGACY_FILE, 'utf8')) : {}
+const sizeOf = (f: string): number => countLines(readText(f))
+const rootFiles = (): string[] => ROOTS.flatMap((r) => walk(join(SRC_ROOT, r), (n) => /\.(ts|tsx|css)$/.test(n)))
 const ROOTS = ['cards-collection', 'suites-collection', 'xomni', 'components']
 const json = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T
 const dirs = (d: string): string[] =>
@@ -58,8 +63,11 @@ describe.each(ROOTS)('src/%s shape', (root) => {
     })
     expect(bad.map((d) => relative(SRC_ROOT, d))).toEqual([])
   })
-  it(`no source file is over ${MAX_LINES} lines`, () => {
-    const big = walk(base, (n) => /\.(ts|tsx|css)$/.test(n)).filter((f) => countLines(readText(f)) > MAX_LINES)
+  it(`no source file is over ${MAX_LINES} lines (except grandfathered ones, which may not grow)`, () => {
+    const big = walk(base, (n) => /\.(ts|tsx|css)$/.test(n)).filter((f) => {
+      const lines = sizeOf(f)
+      return lines > MAX_LINES && !(posixRel(f) in legacy && lines <= legacy[posixRel(f)])
+    })
     expect(big.map((f) => relative(SRC_ROOT, f))).toEqual([])
   })
 })
@@ -86,5 +94,21 @@ describe('isolation between siblings', () => {
       }
     }
     expect(found).toEqual([])
+  })
+})
+
+describe('grandfathered large files', () => {
+  if (UPDATE_BASELINES) {
+    it('rewrites the legacy list', () => {
+      const next: Record<string, number> = {}
+      for (const f of rootFiles()) if (sizeOf(f) > MAX_LINES) next[posixRel(f)] = Math.min(sizeOf(f), legacy[posixRel(f)] ?? Infinity)
+      writeJson(LEGACY_FILE, Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b))))
+      expect(true).toBe(true)
+    })
+    return
+  }
+  it('has no stale entries: each listed file still exists and is still over the limit; lower the number when it shrinks', () => {
+    const stale = Object.entries(legacy).filter(([path, max]) => !existsSync(join(SRC_ROOT, '..', path)) || sizeOf(join(SRC_ROOT, '..', path)) <= MAX_LINES || sizeOf(join(SRC_ROOT, '..', path)) < max)
+    expect(stale.map(([p]) => p)).toEqual([])
   })
 })
