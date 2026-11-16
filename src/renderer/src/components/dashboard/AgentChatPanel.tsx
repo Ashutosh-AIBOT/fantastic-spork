@@ -8,6 +8,7 @@ import type {
   ProjectSourceChannel
 } from '../../../../shared/dashboard-contract'
 import SocialChannelSidebar from './SocialChannelSidebar'
+import { AgentWorkPanel } from '../agentwork'
 import type { AutocompleteItem } from './ComposerAutocompletePopover'
 import type { XomniModeKey } from './workspace-nav'
 import { emitXomniSync, subscribeXomniSync } from './xomni-sync'
@@ -30,9 +31,8 @@ import { useAutoReplyPolicy } from './chat/use-auto-reply-policy'
 import { useA2AAgentBus } from './chat/use-a2a-agent-bus'
 import { useComposerAutocomplete } from './chat/use-composer-autocomplete'
 import { useDirectPlatformReply } from './chat/use-direct-platform-reply'
-import { delegateToChild } from './chat/delegate-to-child'
+import { handleParentCommand, isParentCommand } from './chat/parent-commands'
 import { upsertById } from './chat/message-list'
-import { parseDelegation } from './chat/parse-delegation'
 
 export { formatChannelDisplayName, formatShortModelName }
 export type { DisplayChatMessage }
@@ -531,17 +531,11 @@ export default function AgentChatPanel({
         payload: userMsg
       })
 
-      // Parent (Xomni) only: an explicit @slack | @teams | @whatsapp message is delegated to that
-      // child agent. Everything else is answered by the parent itself and never reaches a child.
-      const delegation = mode !== 'social' ? parseDelegation(text) : null
-      if (delegation) {
-        await delegateToChild({
-          text,
-          delegation,
-          projectId,
-          sources,
-          upsertLocal: (m) => setMessages((prev) => upsertById(prev, m))
-        })
+      // Parent (Xomni) only: `@agentwork /cmd` goes to AgentWork, an explicit @slack | @teams |
+      // @whatsapp message to that child agent. Everything else is answered by the parent itself.
+      if (mode !== 'social' && isParentCommand(text)) {
+        const upsertLocal = (m: DisplayChatMessage): void => setMessages((prev) => upsertById(prev, m))
+        await handleParentCommand({ text, projectId, projectName, sources, upsertLocal })
         return
       }
 
@@ -761,14 +755,7 @@ export default function AgentChatPanel({
     [autocompleteTrigger, activeChannel, draft, sendDirectPlatformReply, send]
   )
 
-  if (mode === 'agentwork') {
-    return (
-      <div className="ws-agent-empty">
-        <p className="ws-agent-empty-title">AgentWork is not connected yet</p>
-        <p className="ws-agent-empty-hint">Add the AgentWork MCP server in Settings.</p>
-      </div>
-    )
-  }
+  if (mode === 'agentwork') return <AgentWorkPanel projectId={projectId} projectName={projectName} />
 
   const liveMessage = failure
     ? 'Chat error'

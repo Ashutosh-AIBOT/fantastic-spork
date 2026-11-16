@@ -1,6 +1,7 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
 import type { CompanyApi } from './company-api'
 import type { NetworkApi } from './network-api'
+import type { AgentWorkApi } from './agentwork-api'
 import type { ProfilesApi } from './profiles-api'
 import type { AppApi } from './app-api'
 import type { SlackApi } from './slack-api'
@@ -12,6 +13,7 @@ import type { WindowControlsApi } from './window-controls-api'
 export interface IpcApi {
   company: CompanyApi
   network: NetworkApi
+  agentwork: AgentWorkApi
   profiles: ProfilesApi
   app: AppApi
   slack: SlackApi

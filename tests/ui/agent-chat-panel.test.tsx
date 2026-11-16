@@ -458,11 +458,11 @@ describe('AgentChatPanel', () => {
     expect(harness.projectChat).not.toHaveBeenCalled()
   })
 
-  it('shows the AgentWork empty state without a chat composer', () => {
+  it('shows the AgentWork control panel (honest connection state) without a chat composer', () => {
     installApi()
     renderPanel({ mode: 'agentwork' })
 
-    expect(screen.getByText('AgentWork is not connected yet')).toBeTruthy()
+    expect(screen.getByTestId('agentwork-panel')).toBeTruthy()
     expect(screen.queryByLabelText('Ask about this project')).toBeNull()
   })
 
