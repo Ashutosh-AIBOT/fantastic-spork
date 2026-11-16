@@ -1,6 +1,7 @@
-import { promises as fs } from 'fs'
 import { join } from 'path'
 import { atomicWriteFile } from './storage/atomic-write'
+import { readJsonSafe } from './storage/read-json'
+import { log } from './logging'
 import { DEFAULT_APP_SETTINGS, type AppSettings } from '../shared/ipc-contract'
 import { LAYOUT_DEFAULT_VERSION, resolveBaseAppLayout } from './app-settings-layout'
 
@@ -198,6 +199,8 @@ export function normalizeAppSettings(parsed: Partial<AppSettings>): AppSettings 
   }
 }
 
+const isPlainObject = (v: unknown): v is Partial<AppSettings> => typeof v === 'object' && v !== null && !Array.isArray(v)
+
 export class AppSettingsStore {
   private readonly filePath: string
   private writeChain: Promise<void> = Promise.resolve()
@@ -211,15 +214,12 @@ export class AppSettingsStore {
     if (this.cache) {
       return this.cache
     }
-    try {
-      const raw = await fs.readFile(this.filePath, 'utf8')
-      const parsed = JSON.parse(raw) as Partial<AppSettings>
-      this.cache = normalizeAppSettings(parsed)
-      return this.cache
-    } catch {
-      this.cache = { ...DEFAULT_APP_SETTINGS, recentWorkspaces: [] }
-      return this.cache
-    }
+    const stored = await readJsonSafe<Partial<AppSettings> | null>(this.filePath, () => null, {
+      isValid: isPlainObject,
+      onProblem: (p) => log.warn('app settings file problem; using defaults', p)
+    })
+    this.cache = stored ? normalizeAppSettings(stored) : { ...DEFAULT_APP_SETTINGS, recentWorkspaces: [] }
+    return this.cache
   }
 
   async set(patch: Partial<AppSettings>): Promise<AppSettings> {

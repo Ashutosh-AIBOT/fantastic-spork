@@ -1,6 +1,7 @@
-import { promises as fs } from 'fs'
 import { join } from 'path'
 import { atomicWriteFile } from '../storage/atomic-write'
+import { readJsonSafe } from '../storage/read-json'
+import { log } from '../logging'
 import type { ProjectSidebarState, SidebarState } from '../../shared/dashboard-contract'
 
 function defaultSidebarState(): SidebarState {
@@ -26,13 +27,10 @@ export class DashboardSidebarStateStore {
 
   private async load(): Promise<void> {
     if (Object.keys(this.cache).length > 0) return
-    try {
-      const raw = await fs.readFile(this.filePath, 'utf8')
-      const parsed = JSON.parse(raw) as Record<string, ProjectSidebarState>
-      this.cache = parsed
-    } catch {
-      this.cache = {}
-    }
+    this.cache = await readJsonSafe<Record<string, ProjectSidebarState>>(this.filePath, () => ({}), {
+      isValid: (v): v is Record<string, ProjectSidebarState> => typeof v === 'object' && v !== null && !Array.isArray(v),
+      onProblem: (p) => log.warn('sidebar state file problem; starting empty', p)
+    })
   }
 
   private async persist(): Promise<void> {
