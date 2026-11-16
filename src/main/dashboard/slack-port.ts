@@ -1,4 +1,4 @@
-import type { SlackChannelAccess, SlackPort } from '../../suites-collection/full-control/slack'
+import type { slack } from '../../suites-collection'
 import type { DashboardChatService } from './chat-service'
 import type { MonitorStore } from './monitor-store'
 
@@ -8,9 +8,9 @@ export interface SlackPortDeps {
 }
 
 /** Connects the Slack suite's agent to this app: the card's Slack channels and the existing chat service. */
-export function createSlackPort({ monitorStore, chatService }: SlackPortDeps): SlackPort {
+export function createSlackPort({ monitorStore, chatService }: SlackPortDeps): slack.SlackPort {
   return {
-    async channels(cardId): Promise<SlackChannelAccess[]> {
+    async channels(cardId): Promise<slack.SlackChannelAccess[]> {
       const project = (await monitorStore.listProjects()).find((p) => p.id === cardId)
       return (project?.sources ?? [])
         .filter((s) => s.platform === 'slack' && s.enabled !== false)
