@@ -4,9 +4,9 @@
 
 **Blocked by:** F08
 
-**Status:** ready-for-agent
+**Status:** done: all enabled sources, snaps to offered intervals, refuses others with a hint, reports real failures
 
-- [ ] All enabled sources updated
-- [ ] Invalid or too-small intervals refused with the allowed values
-- [ ] Reply lists sources changed
-- [ ] Tests for the action engine
+- [x] All enabled sources updated
+- [x] Invalid or too-small intervals refused with the allowed values
+- [x] Reply lists sources changed
+- [x] Tests for the action engine

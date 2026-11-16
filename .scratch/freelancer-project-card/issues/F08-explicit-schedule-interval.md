@@ -4,8 +4,8 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done: shared effectiveIntervalMinutes; explicit mark set when a stored interval changes (store) or by the agent; legacy unmarked 15 shown as the real interval
 
-- [ ] Explicit 15 min runs every 15 min
-- [ ] Unset keeps today's defaults
-- [ ] Tests on the scheduler decision and on stored data
+- [x] Explicit 15 min runs every 15 min
+- [x] Unset keeps today's defaults
+- [x] Tests on the scheduler decision and on stored data

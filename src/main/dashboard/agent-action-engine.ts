@@ -6,6 +6,7 @@ import { log } from '../logging'
 import type { DashboardChatService } from './chat-service'
 import type { DashboardSyncEngine } from './sync-engine'
 import type { DashboardScheduleStore } from './schedule-store'
+import { applySchedule, planSchedule, scheduleReply } from './schedule-action'
 import type { MonitorStore } from './monitor-store'
 import {
   AI_PERSONAS,
@@ -407,33 +408,25 @@ export async function executeAgentAction(
     }
 
     case 'set_schedule': {
-      const interval = action.intervalMinutes || 15
+      const plan = planSchedule(action.intervalMinutes)
+      if (!plan.ok) return wrapCardReply({ handled: true, action, ok: false, replyMarkdown: plan.message })
       const enabled = action.enabled !== false
-
-      // Update schedule on browser sources
+      if (!ctx.monitorStore?.upsertProject) {
+        return wrapCardReply({ handled: true, action, ok: false, replyMarkdown: 'I could not save the schedule here (no store is available). Nothing was changed.' })
+      }
       try {
-        const source =
-          (project.sources ?? []).find((s) => s.platform === 'slack' && s.enabled !== false) || project.sources?.[0]
-        if (source && ctx.monitorStore?.upsertProject) {
-          source.scheduleEnabled = enabled
-          source.scheduleIntervalMinutes = interval as any
-          await ctx.monitorStore.upsertProject({ project })
+        const changes = applySchedule(project, plan.interval, enabled)
+        if (changes.length === 0) {
+          return wrapCardReply({ handled: true, action, ok: false, replyMarkdown: 'This card has no enabled source to schedule. Enable a source first. Nothing was changed.' })
         }
-
-        const label = interval < 1 ? `${Math.round(interval * 60)} seconds` : `${interval} minutes`
+        await ctx.monitorStore.upsertProject({ project })
         return wrapCardReply({
           handled: true,
           action,
           ok: true,
           cardType: 'schedule_set',
-          cardData: { intervalMinutes: interval, enabled },
-          replyMarkdown: [
-            `⏱️ **Automated Scrape Schedule Configured**`,
-            '',
-            enabled
-              ? `Background scraping is **ON**, polling every **${label}** via Direct API.`
-              : `Background scraping has been **PAUSED**.`
-          ].join('\n')
+          cardData: { intervalMinutes: plan.interval, enabled, sources: changes },
+          replyMarkdown: scheduleReply(changes, plan.interval, enabled)
         })
       } catch (err) {
         return wrapCardReply({

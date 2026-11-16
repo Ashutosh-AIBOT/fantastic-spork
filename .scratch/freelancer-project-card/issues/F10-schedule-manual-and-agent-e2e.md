@@ -4,8 +4,8 @@
 
 **Blocked by:** F08, F09
 
-**Status:** ready-for-agent
+**Status:** done: fake-clock e2e through the real store and a restart, manual and agent
 
-- [ ] Fake-clock tests cover manual and agent paths
-- [ ] Restart keeps schedule and last run
-- [ ] Run list shows each scheduled run
+- [x] Fake-clock tests cover manual and agent paths
+- [x] Restart keeps schedule and last run
+- [x] Run list shows each scheduled run

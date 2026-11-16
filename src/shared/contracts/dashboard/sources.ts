@@ -141,6 +141,8 @@ export interface ProjectSource {
   /** Per-source auto-scrape. Absent = legacy behaviour (enabled, 5 min). */
   scheduleEnabled?: boolean
   scheduleIntervalMinutes?: DashboardScheduleInterval
+  /** True once a person or the agent chose the interval on purpose; then it is honoured exactly (see shared/schedule-interval). */
+  scheduleIntervalExplicit?: boolean
   /** Hours of history a run tries to cover. Default 6. */
   backfillHours?: number
   /** DM scraping override; effective policy = this, else global AppSettings. */

@@ -23,6 +23,7 @@ import type { DashboardProjectSnapshot } from '../../shared/dashboard-contract'
 import type { DashboardSyncEngine } from './sync-engine'
 import type { StoredSchedules } from './schedule-store'
 import { log } from '../logging'
+import { effectiveIntervalMinutes } from '../../shared/schedule-interval'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -213,14 +214,7 @@ export class DashboardScheduler {
           activeIds.push(source.id)
           if (this.engine.isSourceRunning(source.id)) continue
 
-          const defaultInterval = isDirectApi ? 0.333 : (isMultiplatformBrowser ? 0.5 : 15)
-          let intervalMinutes = source.scheduleIntervalMinutes ?? defaultInterval
-          if (isDirectApi && intervalMinutes === 15) {
-            intervalMinutes = 0.333
-          } else if (isMultiplatformBrowser && intervalMinutes === 15) {
-            intervalMinutes = 0.5
-          }
-          const intervalMs = Math.round(intervalMinutes * 60_000)
+          const intervalMs = Math.round(effectiveIntervalMinutes(source) * 60_000)
           const last =
             stored.sourceLastRunAt?.[source.id] ??
             source.lastScrapeAt ??
@@ -308,10 +302,7 @@ export class DashboardScheduler {
       for (const source of project.sources ?? []) {
         if (source.kind !== 'browser') continue
         const isDirectApi = (source.engineMode ?? 'direct_api') === 'direct_api'
-        let intervalMinutes = source.scheduleIntervalMinutes ?? (isDirectApi ? 0.333 : 15)
-        if (isDirectApi && intervalMinutes === 15) {
-          intervalMinutes = 0.333
-        }
+        const intervalMinutes = effectiveIntervalMinutes(source) as DashboardSourceScheduleState['intervalMinutes']
         const lastRunAt =
           stored.sourceLastRunAt?.[source.id] ??
           source.lastScrapeAt ??

@@ -1,4 +1,5 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
 import { join } from 'node:path'
 import {
   type DashboardProject,
@@ -46,23 +47,6 @@ export const DEFAULT_PROJECT_DEFAULTS: DashboardProjectDefaults = {
   intervalMinutes: 0.333,
   backfillHours: 6,
   catchUpCapDays: 7
-}
-
-/** Fill the source fields that a new card inherits from global settings. */
-function normalizeSource(
-  source: ProjectSource,
-  defaults: DashboardProjectDefaults
-): ProjectSource {
-  return {
-    ...source,
-    channels: Array.isArray(source.channels) ? source.channels : [],
-    selectionMode: source.selectionMode ?? 'include',
-    scheduleEnabled: source.scheduleEnabled ?? defaults.scheduleEnabled,
-    scheduleIntervalMinutes: source.scheduleIntervalMinutes ?? defaults.intervalMinutes,
-    backfillHours: source.backfillHours ?? defaults.backfillHours,
-    allowDms: source.allowDms ?? defaults.allowDms,
-    catchUpCapDays: source.catchUpCapDays ?? defaults.catchUpCapDays
-  }
 }
 
 let vault: EncryptedVault | null = null
@@ -158,15 +142,10 @@ export class MonitorStore {
         updated = normalizeSource(newSource, defaults)
         nextSources.push(updated)
       } else {
-        updated = normalizeSource(
-          {
-            ...sources[sourceIndex]!,
-            ...patch,
-            id: sources[sourceIndex]!.id,
-            updatedAt: new Date().toISOString()
-          },
+        updated = markExplicitInterval(sources[sourceIndex], normalizeSource(
+          { ...sources[sourceIndex]!, ...patch, id: sources[sourceIndex]!.id, updatedAt: new Date().toISOString() },
           defaults
-        )
+        ))
         nextSources[sourceIndex] = updated
       }
       const nextProject = { ...project, sources: nextSources }
@@ -302,8 +281,9 @@ export class MonitorStore {
     }
 
     const defaults = { ...DEFAULT_PROJECT_DEFAULTS, ...data.dashboardDefaults }
+    const previousById = new Map((existing?.sources ?? []).map((source) => [source.id, source]))
     const normalizedSources = Array.isArray(incoming.sources)
-      ? incoming.sources.map((source) => normalizeSource(source, defaults))
+      ? incoming.sources.map((source) => markExplicitInterval(previousById.get(source.id), normalizeSource(source, defaults)))
       : (existing?.sources ?? []).map((source) => normalizeSource(source, defaults))
     const stamped = {
       ...incoming,
@@ -514,6 +494,7 @@ export class MonitorStore {
       if (Array.isArray(data.projects)) {
         for (const project of data.projects) {
           if (!project || !Array.isArray(project.sources)) continue
+          project.sources.forEach(healLegacyInterval)
           const effectiveSlackTeamId =
             project.teamId && project.teamId.startsWith('T')
               ? project.teamId
