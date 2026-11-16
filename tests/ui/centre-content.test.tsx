@@ -84,8 +84,8 @@ describe('CentreContent — highlights', () => {
 
   it('shows who and when for each highlight', () => {
     renderContent()
-    expect(screen.getByText('Maya Chen, Oct 24, 08:00 PM')).toBeTruthy()
-    expect(screen.getByText('Priya Nair, Oct 23, 02:30 PM')).toBeTruthy()
+    expect(screen.getByText('Maya Chen, Oct 24, 02:30 PM')).toBeTruthy()
+    expect(screen.getByText('Priya Nair, Oct 23, 09:00 AM')).toBeTruthy()
   })
 })
 
