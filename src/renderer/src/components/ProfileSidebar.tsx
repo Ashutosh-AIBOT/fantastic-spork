@@ -359,7 +359,7 @@ export const ProfileSidebar = memo(function ProfileSidebar({
   showRecentSection = true,
   showGoogleEmailInputInSidebar = true,
   showObserverViewHeader = false,
-  baseAppLayout = 'standard',
+  baseAppLayout = 'extended',
   showSidebarItemActions = true,
   showSidebarProfileHideButton = false,
   showSidebarProfileNavButton,

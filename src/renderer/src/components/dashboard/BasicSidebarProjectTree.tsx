@@ -36,7 +36,7 @@ function PinGlyph({ filled }: { filled: boolean }): React.JSX.Element {
 }
 
 export function BasicSidebarProjectTree({
-  baseAppLayout = 'standard',
+  baseAppLayout = 'extended',
   onNewProject,
   onToast
 }: BasicSidebarProjectTreeProps): React.JSX.Element {

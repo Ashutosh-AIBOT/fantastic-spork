@@ -58,9 +58,9 @@ describe('Top Tab Navbar Base Websites & App Presets Synchronization', () => {
     const standard = getBaseLayoutItems('standard')
     expect(standard.map((p) => p.name)).toEqual(['Slack', 'Microsoft Teams', 'WhatsApp'])
 
-    // Option 2 (Extended): 3 apps + Claude, ChatGPT
+    // Option 2 (Extended, default): 3 apps + Claude, ChatGPT, AgentWork
     const extended = getBaseLayoutItems('extended')
-    expect(extended.map((p) => p.name)).toEqual(['Slack', 'Microsoft Teams', 'WhatsApp', 'Claude', 'ChatGPT'])
+    expect(extended.map((p) => p.name)).toEqual(['Slack', 'Microsoft Teams', 'WhatsApp', 'Claude', 'ChatGPT', 'AgentWork'])
 
     // Option 3 (All-in-One): 3 apps + 6 top tools
     const full = getBaseLayoutItems('full')
@@ -70,6 +70,7 @@ describe('Top Tab Navbar Base Websites & App Presets Synchronization', () => {
       'WhatsApp',
       'Claude',
       'ChatGPT',
+      'AgentWork',
       'Perplexity',
       'GitHub',
       'Notion',

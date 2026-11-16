@@ -140,7 +140,7 @@ export default function ProjectSettingsTab({
 
   // Token status
   const [tokenStatus, setTokenStatus] = useState<DashboardChatTokenStatus | null>(null)
-  const [baseAppLayout, setBaseAppLayout] = useState<BaseAppLayoutKey>('standard')
+  const [baseAppLayout, setBaseAppLayout] = useState<BaseAppLayoutKey>('extended')
 
   useEffect(() => {
     void window.api?.app?.getSettings?.().then((s: any) => {

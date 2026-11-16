@@ -1232,7 +1232,7 @@ export function UnifiedSettingsModal({
                         </span>
                       </div>
                       <select
-                        value={settings.baseAppLayout ?? 'standard'}
+                        value={settings.baseAppLayout ?? 'extended'}
                         onChange={(e) =>
                           onChangeSettings({
                             baseAppLayout: e.target.value as 'none' | 'standard' | 'extended' | 'full'
@@ -1249,9 +1249,9 @@ export function UnifiedSettingsModal({
                         }}
                       >
                         <option value="none">Option 0: Minimal (Dashboard + Agent only, no preset websites; a card's own Slack/Teams/WhatsApp tabs still show)</option>
-                        <option value="standard">Option 1 (Default): Standard (Dashboard + Agent + Slack, Teams, WhatsApp tabs)</option>
-                        <option value="extended">Option 2: Extended (Standard + Claude, ChatGPT)</option>
-                        <option value="full">Option 3: All-in-One (Standard + 6 top tools)</option>
+                        <option value="standard">Option 1: Standard (Dashboard + Agent + Slack, Teams, WhatsApp tabs)</option>
+                        <option value="extended">Option 2 (Default): Extended (Standard + Claude, ChatGPT, AgentWork)</option>
+                        <option value="full">Option 3: All-in-One (Standard + AgentWork + 6 top tools)</option>
                       </select>
                     </div>
                   </div>

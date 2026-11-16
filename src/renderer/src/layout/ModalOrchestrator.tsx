@@ -546,7 +546,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         <CardAddModal
           open={true}
           project={cardAddProject}
-          baseAppLayout={settings.baseAppLayout ?? 'standard'}
+          baseAppLayout={settings.baseAppLayout ?? 'extended'}
           onClose={() => setCardAddProject(null)}
           onSuccess={(msg) => {
             setToast(msg)

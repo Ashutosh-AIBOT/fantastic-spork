@@ -24,7 +24,7 @@ export function CardAddModal({
   onSuccess
 }: CardAddModalProps): React.JSX.Element | null {
   const [tab, setTab] = useState<'global' | 'my' | 'client'>(defaultTab)
-  const [activeLayout, setActiveLayout] = useState<BaseAppLayoutKey>(propBaseAppLayout ?? 'standard')
+  const [activeLayout, setActiveLayout] = useState<BaseAppLayoutKey>(propBaseAppLayout ?? 'extended')
 
   useEffect(() => {
     if (propBaseAppLayout) {

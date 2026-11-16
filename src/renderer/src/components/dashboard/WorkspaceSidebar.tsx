@@ -182,7 +182,7 @@ export default function WorkspaceSidebar({
   const { layout } = useSidebarLayout(projectId)
   const profiles = useProfileStore((s) => s.profiles)
   const [appLook, setAppLook] = useState<'minimal' | 'ancient' | 'new-cosmic' | 'basic'>('ancient')
-  const [baseAppLayout, setBaseAppLayout] = useState<BaseAppLayoutKey>(propBaseAppLayout ?? 'standard')
+  const [baseAppLayout, setBaseAppLayout] = useState<BaseAppLayoutKey>(propBaseAppLayout ?? 'extended')
   const [cardSlackAuth, setCardSlackAuth] = useState<boolean>(false)
   const [cardAuth, setCardAuth] = useState<{
     slack: boolean

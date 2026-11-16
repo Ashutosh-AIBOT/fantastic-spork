@@ -242,7 +242,7 @@ export function SidebarContainer({
                 showRecentSection={settings.showRecentSection ?? true}
                 showGoogleEmailInputInSidebar={settings.showGoogleEmailInputInSidebar ?? true}
                 showObserverViewHeader={settings.showObserverViewHeader ?? false}
-                baseAppLayout={settings.baseAppLayout ?? 'standard'}
+                baseAppLayout={settings.baseAppLayout ?? 'extended'}
                 showSidebarItemActions={settings.showSidebarItemActions ?? true}
                 showSidebarProfileHideButton={settings.showSidebarProfileHideButton ?? false}
                 showSidebarProfileNavButton={settings.showSidebarProfileNavButton ?? settings.showCosmicProfileNavButtons ?? true}

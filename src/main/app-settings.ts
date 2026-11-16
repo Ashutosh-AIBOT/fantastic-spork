@@ -1,6 +1,7 @@
 import { promises as fs } from 'fs'
 import { dirname, join } from 'path'
 import { DEFAULT_APP_SETTINGS, type AppSettings } from '../shared/ipc-contract'
+import { LAYOUT_DEFAULT_VERSION, resolveBaseAppLayout } from './app-settings-layout'
 
 export function defaultAppSettingsPath(userData: string): string {
   return join(userData, 'app-settings.json')
@@ -106,13 +107,8 @@ export function normalizeAppSettings(parsed: Partial<AppSettings>): AppSettings 
       typeof parsed.showObserverViewHeader === 'boolean'
         ? parsed.showObserverViewHeader
         : DEFAULT_APP_SETTINGS.showObserverViewHeader ?? false,
-    baseAppLayout:
-      parsed.baseAppLayout === 'none' ||
-      parsed.baseAppLayout === 'standard' ||
-      parsed.baseAppLayout === 'extended' ||
-      parsed.baseAppLayout === 'full'
-        ? parsed.baseAppLayout
-        : 'standard',
+    baseAppLayout: resolveBaseAppLayout(parsed),
+    layoutDefaultVersion: LAYOUT_DEFAULT_VERSION,
     showSidebarItemActions:
       typeof parsed.showSidebarItemActions === 'boolean'
         ? parsed.showSidebarItemActions

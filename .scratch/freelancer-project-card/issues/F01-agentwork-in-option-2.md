@@ -4,9 +4,9 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done (existing saved Option 1 is migrated once to Option 2; later choices are kept)
 
-- [ ] Extended and Full presets include AgentWork with its portal address
-- [ ] New and unreadable settings default to Option 2
-- [ ] Existing saved choices are kept
-- [ ] Label text mentions AgentWork
+- [x] Extended and Full presets include AgentWork with its portal address
+- [x] New and unreadable settings default to Option 2
+- [x] Existing saved choices are kept
+- [x] Label text mentions AgentWork
