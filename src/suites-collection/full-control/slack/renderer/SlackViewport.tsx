@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { boundsEqual, createRafThrottle } from '../lib/perf'
-import { ScrapeNavbar, type NavbarState, type ScrapeSnippet } from './dashboard/overlay/ScrapeNavbar'
-import { useDashboardStore } from '../hooks/useDashboard'
+import { boundsEqual, createRafThrottle } from '../../../../renderer/src/lib/perf'
+import { ScrapeNavbar, type NavbarState, type ScrapeSnippet } from '../../../../renderer/src/components/dashboard/overlay/ScrapeNavbar'
+import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
 
 interface SlackViewportProps {
   hasActiveProfile: boolean

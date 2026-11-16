@@ -2,7 +2,7 @@
 import { render, cleanup, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import WorkspaceContent from '../../src/renderer/src/components/dashboard/WorkspaceContent'
-import CardLiveSlackEmbed from '../../src/renderer/src/components/dashboard/CardLiveSlackEmbed'
+import CardLiveSlackEmbed from '../../src/suites-collection/full-control/slack/renderer/CardLiveSlackEmbed'
 import CosmicSidebarNav from '../../src/renderer/src/components/dashboard/CosmicSidebarNav'
 import DashboardRail from '../../src/renderer/src/components/dashboard/DashboardRail'
 import DashboardView from '../../src/renderer/src/components/dashboard/DashboardView'

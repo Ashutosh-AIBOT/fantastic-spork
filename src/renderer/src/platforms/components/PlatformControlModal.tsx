@@ -1,7 +1,7 @@
 import React from 'react'
 import type { DashboardProject, ProjectSource } from '../../../../shared/dashboard-contract'
-import { TeamsControlModal } from '../../components/dashboard/TeamsControlModal'
-import { WhatsAppControlModal } from '../../components/dashboard/WhatsAppControlModal'
+import { TeamsControlModal } from '../../../../suites-collection/full-control/teams/renderer'
+import { WhatsAppControlModal } from '../../../../suites-collection/full-control/whatsapp/renderer'
 import { WorkspaceControlModal } from '../../components/dashboard/WorkspaceControlModal'
 
 export interface PlatformControlModalProps {

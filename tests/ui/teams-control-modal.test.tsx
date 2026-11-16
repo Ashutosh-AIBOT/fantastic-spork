@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, waitFor, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { TeamsControlModal } from '../../src/renderer/src/components/dashboard/TeamsControlModal'
+import { TeamsControlModal } from '../../src/suites-collection/full-control/teams/renderer/TeamsControlModal'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 

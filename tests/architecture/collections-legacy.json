@@ -7,10 +7,15 @@
   "src/suites-collection/full-control/slack/main/reader/slack-adapter.ts": 633,
   "src/suites-collection/full-control/slack/main/reader/slack-reader-view.ts": 773,
   "src/suites-collection/full-control/slack/main/reader/toolkit.ts": 178,
+  "src/suites-collection/full-control/slack/renderer/CardLiveSlackEmbed.tsx": 338,
+  "src/suites-collection/full-control/slack/renderer/SlackChatTab.tsx": 298,
+  "src/suites-collection/full-control/slack/renderer/SlackViewport.tsx": 146,
   "src/suites-collection/full-control/teams/main/platform/teams-platform-suite.ts": 243,
   "src/suites-collection/full-control/teams/main/reader/teams-normalizer.ts": 234,
   "src/suites-collection/full-control/teams/main/reader/teams-reader-view.ts": 850,
+  "src/suites-collection/full-control/teams/renderer/TeamsControlModal.tsx": 831,
   "src/suites-collection/full-control/whatsapp/main/platform/whatsapp-platform-suite.ts": 263,
   "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-normalizer.ts": 231,
-  "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view.ts": 971
+  "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view.ts": 971,
+  "src/suites-collection/full-control/whatsapp/renderer/WhatsAppControlModal.tsx": 834
 }

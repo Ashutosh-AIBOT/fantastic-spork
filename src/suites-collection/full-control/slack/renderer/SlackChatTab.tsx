@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { DashboardChatMessage, DashboardSource } from '../../../../shared/dashboard-contract'
-import { scrollToMessage, takeMessageJump } from './jump-to-message'
+import { scrollToMessage, takeMessageJump } from '../../../../renderer/src/components/dashboard/jump-to-message'
 
 interface SlackChatTabProps {
   projectId: string

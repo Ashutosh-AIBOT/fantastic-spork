@@ -5,8 +5,8 @@ import type {
   ProjectSourceChannel,
   ProjectSourceSelectionMode
 } from '../../../../shared/dashboard-contract'
-import { useDashboardStore } from '../../hooks/useDashboard'
-import { ScrapeLogExplorer } from './RunLogsModal'
+import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
+import { ScrapeLogExplorer } from '../../../../renderer/src/components/dashboard/RunLogsModal'
 
 export interface WhatsAppControlModalProps {
   open: boolean

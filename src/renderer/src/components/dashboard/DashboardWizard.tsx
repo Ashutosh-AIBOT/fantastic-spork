@@ -2,7 +2,7 @@ import type React from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useProfileStore } from '../../hooks/useProfiles'
-import { buildManifest, USER_SCOPES } from './slack-manifest'
+import { buildManifest, USER_SCOPES } from '../../../../suites-collection/full-control/slack/renderer'
 import {
   SourcePicker,
   WorkspacePicker,

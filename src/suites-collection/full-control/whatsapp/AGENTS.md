@@ -12,6 +12,6 @@
 - Send, scrape or act only after a permission check; log exactly one terminal event per call.
 - Every file <= 120 lines; one job per file.
 
-**Code today (until it moves):** `main/whatsapp-reader/*`, `main/platforms/whatsapp`
+**Layout:** `index.ts` (main door), `main/` (reader, platform adapter, api), `renderer/` (screens, door `renderer/index.ts`), `suite.json`. Shared contracts stay in `src/shared`.
 
 **Test:** `npx vitest run tests/architecture/collections-shape.test.ts`

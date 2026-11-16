@@ -6,7 +6,7 @@ import { AuthChromePane, type AuthChromePhase } from '../components/AuthChromePa
 import { CompanyObservabilityView } from '../components/observability/CompanyObservabilityView'
 import { ProfileHubView } from '../components/hubs/ProfileHubView'
 import { StartPage } from '../components/browser/StartPage'
-import { SlackViewport } from '../components/SlackViewport'
+import { SlackViewport } from '../../../suites-collection/full-control/slack/renderer'
 import ObserverView from '../components/dashboard/ObserverView'
 import { CosmicWorkspaceView } from '../components/dashboard/CosmicWorkspaceView'
 import DashboardView from '../components/dashboard/DashboardView'

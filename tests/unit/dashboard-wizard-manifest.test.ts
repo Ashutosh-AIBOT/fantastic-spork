@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildManifest } from '../../src/renderer/src/components/dashboard/slack-manifest'
+import { buildManifest } from '../../src/suites-collection/full-control/slack/renderer/slack-manifest'
 
 const REDIRECT = 'https://localhost/slack/oauth/callback'
 

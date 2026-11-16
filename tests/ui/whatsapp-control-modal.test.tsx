@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, waitFor, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { WhatsAppControlModal } from '../../src/renderer/src/components/dashboard/WhatsAppControlModal'
+import { WhatsAppControlModal } from '../../src/suites-collection/full-control/whatsapp/renderer/WhatsAppControlModal'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
