@@ -1,7 +1,8 @@
 # Dependencies
 node_modules
 node_modules/
-.scratch/
+.scratch/*
+!.scratch/remediation/
 
 # Build / Electron
 dist/
