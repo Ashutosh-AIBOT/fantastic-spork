@@ -1,5 +1,6 @@
 import { promises as fs } from 'fs'
-import { dirname, join } from 'path'
+import { join } from 'path'
+import { atomicWriteFile } from './storage/atomic-write'
 import { DEFAULT_APP_SETTINGS, type AppSettings } from '../shared/ipc-contract'
 import { LAYOUT_DEFAULT_VERSION, resolveBaseAppLayout } from './app-settings-layout'
 
@@ -226,8 +227,7 @@ export class AppSettingsStore {
     const next = normalizeAppSettings({ ...current, ...patch })
     this.cache = next
     this.writeChain = this.writeChain.then(async () => {
-      await fs.mkdir(dirname(this.filePath), { recursive: true })
-      await fs.writeFile(this.filePath, JSON.stringify(next, null, 2), 'utf8')
+      await atomicWriteFile(this.filePath, JSON.stringify(next, null, 2))
     })
     await this.writeChain
     return next

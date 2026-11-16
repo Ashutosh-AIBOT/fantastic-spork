@@ -15,6 +15,7 @@ import type {
 import { AdminAuthController, defaultAdminSessionPath } from './admin-auth'
 import { AppLockController, notifyUnreadIncrease } from './app-lock'
 import { AppSettingsStore, defaultAppSettingsPath } from './app-settings'
+import { isSafeExternalUrl } from './external-url'
 import { registerAppIpc } from './ipc/app.ipc'
 import { registerCompanyIpc } from './ipc/company.ipc'
 import { registerNetworkMonitorIpc } from './ipc/network-monitor.ipc'
@@ -235,7 +236,7 @@ if (!gotSingleInstanceLock) {
     })
 
     mainWindow.webContents.setWindowOpenHandler((details) => {
-      void shell.openExternal(details.url)
+      if (isSafeExternalUrl(details.url)) void shell.openExternal(details.url)
       return { action: 'deny' }
     })
 
@@ -257,7 +258,6 @@ if (!gotSingleInstanceLock) {
         try {
           const rootContent = await mainWindow?.webContents.executeJavaScript('document.getElementById("root")?.innerHTML')
           console.log(`[Renderer DOM #root content length]:`, rootContent ? rootContent.length : 0)
-          console.log(`[Renderer DOM #root snippet]:`, rootContent ? rootContent.slice(0, 300) : 'EMPTY')
         } catch (e) {
           console.error(`[Renderer Eval Error]:`, e)
         }

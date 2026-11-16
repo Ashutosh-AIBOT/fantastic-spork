@@ -1,6 +1,7 @@
 import { promises as fs } from 'fs'
-import { dirname, join } from 'path'
+import { join } from 'path'
 import { safeStorage } from 'electron'
+import { atomicWriteFile } from '../storage/atomic-write'
 import type { SlackWorkspaceLink } from '../../shared/types'
 
 interface StoredTokenRecord {
@@ -110,8 +111,7 @@ export class TokenStore {
   }
 
   private async write(data: TokenFile): Promise<void> {
-    await fs.mkdir(dirname(this.filePath), { recursive: true })
-    await fs.writeFile(this.filePath, JSON.stringify(data, null, 2), 'utf8')
+    await atomicWriteFile(this.filePath, JSON.stringify(data, null, 2), { mode: 0o600 })
   }
 }
 

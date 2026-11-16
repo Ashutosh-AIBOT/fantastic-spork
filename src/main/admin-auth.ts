@@ -1,7 +1,8 @@
 import { createHash, timingSafeEqual } from 'crypto'
 import { promises as fs } from 'fs'
-import { dirname, join } from 'path'
+import { join } from 'path'
 import { adminEnvPathHint } from './load-app-env'
+import { atomicWriteFile } from './storage/atomic-write'
 import { log } from './logging'
 
 export type AdminLoginResult = { ok: true } | { ok: false; message: string }
@@ -166,8 +167,7 @@ export class AdminAuthController {
       credsHash,
       savedAt: new Date().toISOString()
     }
-    await fs.mkdir(dirname(this.sessionPath), { recursive: true })
-    await fs.writeFile(this.sessionPath, JSON.stringify(payload, null, 2), 'utf8')
+    await atomicWriteFile(this.sessionPath, JSON.stringify(payload, null, 2), { mode: 0o600 })
   }
 
   private async clearSessionFile(): Promise<void> {

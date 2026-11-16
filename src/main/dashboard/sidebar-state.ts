@@ -1,5 +1,6 @@
 import { promises as fs } from 'fs'
-import { dirname, join } from 'path'
+import { join } from 'path'
+import { atomicWriteFile } from '../storage/atomic-write'
 import type { ProjectSidebarState, SidebarState } from '../../shared/dashboard-contract'
 
 function defaultSidebarState(): SidebarState {
@@ -36,8 +37,7 @@ export class DashboardSidebarStateStore {
 
   private async persist(): Promise<void> {
     this.writeChain = this.writeChain.then(async () => {
-      await fs.mkdir(dirname(this.filePath), { recursive: true })
-      await fs.writeFile(this.filePath, JSON.stringify(this.cache, null, 2), 'utf8')
+      await atomicWriteFile(this.filePath, JSON.stringify(this.cache, null, 2))
     })
     await this.writeChain
   }
