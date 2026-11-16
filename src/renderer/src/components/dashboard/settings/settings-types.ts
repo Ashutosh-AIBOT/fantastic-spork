@@ -2,6 +2,7 @@ import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 
 export type SettingsTabKey =
   | 'general'
+  | 'powers'
   | 'ai'
   | 'documents'
   | 'sources'

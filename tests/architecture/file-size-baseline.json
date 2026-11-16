@@ -59,7 +59,7 @@
   "src/renderer/src/components/dashboard/PlatformSettingsPanel.tsx": 356,
   "src/renderer/src/components/dashboard/PlatformSplitContainer.tsx": 355,
   "src/renderer/src/components/dashboard/ProjectCardLogsModal.tsx": 421,
-  "src/renderer/src/components/dashboard/ProjectSettingsTab.tsx": 757,
+  "src/renderer/src/components/dashboard/ProjectSettingsTab.tsx": 749,
   "src/renderer/src/components/dashboard/RightSidebar.tsx": 327,
   "src/renderer/src/components/dashboard/RunLogsModal.tsx": 800,
   "src/renderer/src/components/dashboard/SchedulesPage.tsx": 411,

@@ -80,3 +80,29 @@ describe('setCardPower / setCardPowerStatus', () => {
     expect(p.powers?.slack).toMatchObject({ status: 'error', reason: 'Slack session expired' })
   })
 })
+
+describe('older cards keep their working sites when Powers mode starts', () => {
+  function store(p: any) {
+    let project = p
+    return { listProjects: async () => [project], upsertProject: async ({ project: next }: any) => { project = next; return next } } as any
+  }
+  const legacy = (): any => ({
+    id: 'p1', name: 'P', profileId: 'pr', teamId: 'T',
+    sources: [{ id: 'a', platform: 'slack', enabled: true, channels: [] }, { id: 'b', platform: 'whatsapp', enabled: true, channels: [] },
+              { id: 'c', platform: 'teams', enabled: false, channels: [] }, { id: 'd', platform: 'mystery', enabled: true, channels: [] }]
+  })
+  it('turning on a new power also enables the sites the card already used, not disabled or unknown ones', async () => {
+    const p = await setCardPower(store(legacy()), 'p1', 'agentwork', true, NOW)
+    expect(Object.entries(p.powers!).filter(([, v]) => v.enabled).map(([k]) => k).sort()).toEqual(['agentwork', 'slack', 'whatsapp'])
+  })
+  it('turning one off keeps the others that already worked', async () => {
+    const p = await setCardPower(store(legacy()), 'p1', 'slack', false, NOW)
+    expect(p.powers!.slack.enabled).toBe(false); expect(p.powers!.whatsapp.enabled).toBe(true)
+  })
+  it('a card that already has powers is not touched by this rule', async () => {
+    const card = { ...legacy(), powers: {} }
+    const p = await setCardPower(store(card), 'p1', 'agentwork', true, NOW)
+    expect(Object.keys(p.powers!)).toEqual(['agentwork'])
+  })
+})
+

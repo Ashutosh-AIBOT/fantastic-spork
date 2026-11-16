@@ -26,6 +26,8 @@ import { WhatsAppControlModal } from './WhatsAppControlModal'
 import type { SettingsTabKey } from './settings/settings-types'
 import { GeneralTab } from './settings/GeneralTab'
 import { AiTab } from './settings/AiTab'
+import { PowersTab } from './settings/PowersTab'
+import { SETTINGS_NAV_ITEMS } from './settings/nav-items'
 import { DocumentsTab } from './settings/DocumentsTab'
 import { SourcesTab } from './settings/SourcesTab'
 import { ChannelsTab } from './settings/ChannelsTab'
@@ -308,18 +310,6 @@ export default function ProjectSettingsTab({
     endDate !== (project.endDate ?? '') ||
     completion !== (project.manualCompletion != null ? String(project.manualCompletion) : '')
 
-  const navItems: Array<{ key: SettingsTabKey; label: string; icon: string; danger?: boolean }> = [
-    { key: 'general', label: 'General', icon: 'ℹ' },
-    { key: 'ai', label: 'AI Configuration', icon: '✨' },
-    { key: 'documents', label: 'Documents & Specs', icon: '📄' },
-    { key: 'sources', label: 'Sources', icon: '🔌' },
-    { key: 'channels', label: 'Channels', icon: '#' },
-    { key: 'schedule', label: 'Schedule', icon: '📅' },
-    { key: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { key: 'sidebar', label: 'Sidebar layout', icon: '◫' },
-    { key: 'danger', label: 'Danger zone', icon: '⚠', danger: true }
-  ]
-
   const handleToggleSourceEnabled = async (sourceId: string, currentEnabled: boolean): Promise<void> => {
     await useDashboardStore.getState().updateSource({
       projectId: project.id,
@@ -518,7 +508,7 @@ export default function ProjectSettingsTab({
               </button>
             </div>
             <ul className="ws-settings-nav-list" role="tablist">
-              {navItems.map((item) => (
+              {SETTINGS_NAV_ITEMS.map((item) => (
                 <li key={item.key}>
                   <button
                     type="button"
@@ -552,6 +542,8 @@ export default function ProjectSettingsTab({
                   handleRemovePersonRole={handleRemovePersonRole}
                 />
               )}
+
+              {activeTab === 'powers' && <PowersTab project={project} />}
 
               {activeTab === 'ai' && <AiTab project={project} />}
 
