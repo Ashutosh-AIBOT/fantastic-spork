@@ -27,6 +27,7 @@ import type { SettingsTabKey } from './settings/settings-types'
 import { GeneralTab } from './settings/GeneralTab'
 import { AiTab } from './settings/AiTab'
 import { PowersTab } from './settings/PowersTab'
+import { ActivityTab } from './settings/ActivityTab'
 import { SETTINGS_NAV_ITEMS } from './settings/nav-items'
 import { DocumentsTab } from './settings/DocumentsTab'
 import { SourcesTab } from './settings/SourcesTab'
@@ -544,9 +545,8 @@ export default function ProjectSettingsTab({
               )}
 
               {activeTab === 'powers' && <PowersTab project={project} />}
-
+              {activeTab === 'activity' && <ActivityTab project={project} />}
               {activeTab === 'ai' && <AiTab project={project} />}
-
               {activeTab === 'documents' && (
                 <DocumentsTab
                   project={project}

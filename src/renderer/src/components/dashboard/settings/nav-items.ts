@@ -11,6 +11,7 @@ export interface SettingsNavItem {
 export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
   { key: 'general', label: 'General', icon: 'ℹ' },
   { key: 'powers', label: 'Add Power', icon: '⚡' },
+  { key: 'activity', label: 'Activity', icon: '📈' },
   { key: 'ai', label: 'AI Configuration', icon: '✨' },
   { key: 'documents', label: 'Documents & Specs', icon: '📄' },
   { key: 'sources', label: 'Sources', icon: '🔌' },
