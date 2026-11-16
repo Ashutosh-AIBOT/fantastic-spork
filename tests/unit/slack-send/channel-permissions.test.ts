@@ -34,11 +34,14 @@ const project = (sources: ProjectSource[]): DashboardProject =>
   ({ id: 'p1', name: 'P', sources, monitors: [] }) as unknown as DashboardProject
 
 describe('canAgentWrite', () => {
-  it('allows agentWrite or autoReply, denies neither (current rule; single place to change)', () => {
+  it('requires agentWrite: autoReply alone never grants write (docs safety invariant, D8)', () => {
     expect(canAgentWrite(ch({ agentWrite: true }))).toBe(true)
-    expect(canAgentWrite(ch({ autoReply: true }))).toBe(true)
+    expect(canAgentWrite(ch({ agentWrite: true, autoReply: true }))).toBe(true)
+    expect(canAgentWrite(ch({ autoReply: true }))).toBe(false)
+    expect(canAgentWrite(ch({ autoReply: true, agentWrite: false }))).toBe(false)
     expect(canAgentWrite(ch({ agentWrite: false, autoReply: false }))).toBe(false)
     expect(canAgentWrite(undefined)).toBe(false)
+    expect(canAgentWrite(null)).toBe(false)
   })
 })
 

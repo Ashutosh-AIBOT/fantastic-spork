@@ -7,7 +7,8 @@ import type {
 /**
  * Single place that answers "which channel entry is this, and may an agent write to it?".
  * Used by chat-service (and meant for the action engine) so both give the same answer.
- * Rule (documented in the refactor plan as D8): agentWrite OR autoReply allows an agent send.
+ * Rule (docs/PERMISSIONS_AND_HIERARCHY.md safety invariant, decision D8): `agentWrite` is ALWAYS required;
+ * `autoReply` alone never grants write. Missing channel = deny.
  */
 export interface ChannelEntry {
   source: ProjectSource
@@ -17,7 +18,7 @@ export interface ChannelEntry {
 const clean = (v: string | undefined): string => (v ?? '').replace(/^[#@]+/, '').toLowerCase()
 
 export function canAgentWrite(channel: ProjectSourceChannel | undefined | null): boolean {
-  return Boolean(channel && (channel.agentWrite || channel.autoReply))
+  return Boolean(channel?.agentWrite)
 }
 
 function matches(channel: ProjectSourceChannel, ref: string): boolean {

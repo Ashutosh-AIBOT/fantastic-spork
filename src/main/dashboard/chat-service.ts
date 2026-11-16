@@ -18,7 +18,7 @@ import type { MonitorStore } from './monitor-store'
 import { maskKey } from './ai-settings-store'
 import { SlackPoller } from './slack-poller'
 import { postViaDirectApiOrBrowser } from './direct-dispatch-helper'
-import { checkAgentWrite } from './channel-permissions'
+import { canAgentWrite, checkAgentWrite } from './channel-permissions'
 import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE, describeSlackSendFailure } from './slack-send-errors'
 import {
   ACTIVITY_CACHE_TTL_MS,
@@ -602,7 +602,7 @@ export class DashboardChatService {
       const effectiveId = targetChannel?.id || payload.channelId
       const effectiveName = targetChannel?.name || payload.channelId
       if (payload.isAgent) {
-        if (targetChannel && !targetChannel.agentWrite && !targetChannel.autoReply) {
+        if (targetChannel && !canAgentWrite(targetChannel)) {
           return {
             ok: false,
             code: 'permission_denied',
@@ -684,7 +684,7 @@ export class DashboardChatService {
       const effectiveId = targetChannel?.id || payload.channelId
       const effectiveName = targetChannel?.name || payload.channelId
       if (payload.isAgent) {
-        if (targetChannel && !targetChannel.agentWrite && !targetChannel.autoReply) {
+        if (targetChannel && !canAgentWrite(targetChannel)) {
           return {
             ok: false,
             code: 'permission_denied',
@@ -800,7 +800,7 @@ export class DashboardChatService {
       }
     }
 
-    // Security check: if this is an automated agent dispatch, verify agentWrite or autoReply permission
+    // Security check: if this is an automated agent dispatch, verify agentWrite permission
     if (payload.isAgent) {
       // One shared rule, checked on the OWNING source's entry (a stale duplicate cannot block it).
       const byRef = checkAgentWrite(project, payload.channelId, owningSource?.id)

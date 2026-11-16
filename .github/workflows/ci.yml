@@ -16,4 +16,9 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
-      - run: npm run ci
+      - run: npm run typecheck
+      - run: npm run verify:boundary
+      - run: npm test
+      # Lint is reported but not blocking until the backlog in ticket #50 is cleared.
+      - run: npm run lint
+        continue-on-error: true

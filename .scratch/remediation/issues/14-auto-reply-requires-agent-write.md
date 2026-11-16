@@ -6,8 +6,8 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Auto-reply without write permission never posts
-- [ ] Behaviour matches the architecture decision document
-- [ ] Decision-table test covers every permission combination
+- [x] Auto-reply without write permission never posts
+- [x] Behaviour matches the architecture decision document
+- [x] Decision-table test covers every permission combination
