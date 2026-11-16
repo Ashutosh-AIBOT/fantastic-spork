@@ -15,7 +15,7 @@ describe('interval cleanup', () => {
       const unref = new RegExp(`${v}\\??\\.unref\\(`).test(text)
       if (!cleared && !unref) leaks.push(`${rel}: ${v}`)
     }
-    for (const m of text.matchAll(/^\s*setInterval\(/gm)) leaks.push(`${rel}: setInterval result not kept (cannot be cleared)`)
+    if (/^\s*setInterval\(/m.test(text)) leaks.push(`${rel}: setInterval result not kept (cannot be cleared)`)
   }
   it('no interval is started without a way to stop it', () => expect(leaks).toEqual([]))
 })
