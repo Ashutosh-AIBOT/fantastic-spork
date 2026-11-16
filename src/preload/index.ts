@@ -1,4 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import { agentworkApi } from './agentwork-api'
+import { networkApi } from './network-api'
 import {
   IpcChannels,
   type AppSettings,
@@ -51,26 +53,8 @@ const api: IpcApi = {
       ipcRenderer.invoke(IpcChannels.CompanyUpdate, { id, updates }),
     delete: (id: string) => ipcRenderer.invoke(IpcChannels.CompanyDelete, { id })
   },
-  network: {
-    getRequests: (partitionKey, filter) =>
-      ipcRenderer.invoke(IpcChannels.NetworkGetRequests, { partitionKey, filter }),
-    getTokens: (partitionKey) =>
-      ipcRenderer.invoke(IpcChannels.NetworkGetTokens, { partitionKey }),
-    clear: (partitionKey) =>
-      ipcRenderer.invoke(IpcChannels.NetworkClear, { partitionKey }),
-    onOpenDrawer: (callback) => {
-      const listener = (
-        _event: Electron.IpcRendererEvent,
-        payload: { partitionKey: string; tab: 'apis' | 'logs' | 'auth' }
-      ) => callback(payload)
-      ipcRenderer.on('open-live-api-drawer', listener)
-      return () => ipcRenderer.removeListener('open-live-api-drawer', listener)
-    },
-    getCookies: (partitionKey) =>
-      ipcRenderer.invoke(IpcChannels.NetworkGetCookies, { partitionKey }),
-    executeRequest: (partitionKey, request) =>
-      ipcRenderer.invoke(IpcChannels.NetworkExecuteRequest, { partitionKey, request })
-  },
+  network: networkApi,
+  agentwork: agentworkApi,
   profiles: {
     list: () => ipcRenderer.invoke(IpcChannels.ProfileList),
     create: (displayName: string, companyId?: string) =>

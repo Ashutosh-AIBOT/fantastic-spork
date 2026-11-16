@@ -18,6 +18,8 @@ import { AppSettingsStore, defaultAppSettingsPath } from './app-settings'
 import { registerAppIpc } from './ipc/app.ipc'
 import { registerCompanyIpc } from './ipc/company.ipc'
 import { registerNetworkMonitorIpc } from './ipc/network-monitor.ipc'
+import { cleanProfileWorkspaces } from './profiles/profile-workspace-cleanup'
+import { registerAgentWorkIpc } from './agentwork'
 import { PassiveNetworkMonitor } from './network/passive-network-monitor'
 import { CompanyStore } from './company/company-store'
 import { registerOauthIpc } from './ipc/oauth.ipc'
@@ -696,6 +698,7 @@ if (!gotSingleInstanceLock) {
 
     registerCompanyIpc({ companyStore })
     registerNetworkMonitorIpc({ networkMonitor })
+    registerAgentWorkIpc()
     registerProfileIpc({
       profileStore,
       browserViewManager,
@@ -839,50 +842,7 @@ if (!gotSingleInstanceLock) {
           log.warn('[profiles] card session auto-attach scan error', { err: String(cardSyncErr) })
         }
 
-        // Clean up any card-only workspaces that mistakenly leaked into global profiles
-        try {
-          const allProfiles = await profileStore.list()
-          for (const p of allProfiles) {
-            const slack = p.apps.slack
-            if (slack?.availableWorkspaces?.length) {
-              const cleaned = slack.availableWorkspaces.filter((w) => w.teamId !== 'T0C6YS80MPZ')
-              if (cleaned.length !== slack.availableWorkspaces.length) {
-                await profileStore.setAvailableWorkspaces(p.id, 'slack', cleaned)
-                log.info('[profiles] isolated card-only workspace from profile availableWorkspaces', {
-                  profileId: p.id
-                })
-              }
-            }
-          }
-        } catch (cleanErr) {
-          log.warn('[profiles] profile workspace isolation cleanup warning', { err: String(cleanErr) })
-        }
-        const profiles = await profileStore.list()
-        for (const p of profiles) {
-          const slack = p.apps.slack
-          if (slack && slack.availableWorkspaces) {
-            for (const ws of slack.availableWorkspaces) {
-              if (
-                ws.teamName &&
-                (/\d+\s+new\s+items?/i.test(ws.teamName) ||
-                  ws.teamName === 'unknown' ||
-                  ws.teamName === '1 new item')
-              ) {
-                const targetName = ws.teamDomain || ws.teamId
-                await profileStore.upsertAvailable(p.id, 'slack', {
-                  ...ws,
-                  teamName: targetName,
-                  teamDomain: ws.teamDomain || 'agentworkworld'
-                })
-                log.info('[profiles] cleaned placeholder workspace name', {
-                  profileId: p.id,
-                  teamId: ws.teamId,
-                  targetName
-                })
-              }
-            }
-          }
-        }
+        await cleanProfileWorkspaces(profileStore)
       } catch (err) {
         log.warn('[profiles] self-healing workspace name check failed', { err: String(err) })
       }
