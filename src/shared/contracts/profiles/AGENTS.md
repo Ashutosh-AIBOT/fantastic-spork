@@ -4,7 +4,7 @@
 
 **Interface:** Import from `../profiles` or the legacy path `shared/types`.
 
-**Files:** model.ts (Profile + session types) | scope.ts (isGlobalAccountProfile / isIndividualProfile) | payloads.ts | factories.ts | labels.ts
+**Files:** model.ts (Profile + session types) | scope.ts (isGlobalAccountProfile / isIndividualProfile) | kind.ts (ProfileKind observer|global|independent|both, validateNewProfile, observerOf, canOwnCards, canBeLinked) | payloads.ts | factories.ts | labels.ts
 
 **Rules:** types and pure helpers only, no Electron or React imports; files stay <= 300 lines (tests/architecture enforces it); split by responsibility. Part of the modular refactor (see `.scratch/refactor-plan/01-target-structure.md`).
 

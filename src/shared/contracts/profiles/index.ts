@@ -1,5 +1,6 @@
 export * from './model'
 export * from './scope'
+export * from './kind'
 export * from './payloads'
 export * from './factories'
 export * from './labels'
