@@ -9,6 +9,8 @@
 
 import { NimProvider } from './ai-provider'
 import { AiSettingsStore, maskKey } from './ai-settings-store'
+import { resolveKeyLevel, type KeyLevel } from '../../shared/keys'
+import type { TabKeyStore } from './tab-key-store'
 import type {
   AiProviderId,
   AiSettingsSource,
@@ -38,10 +40,12 @@ export interface ResolvedAiSettings {
   chatModelSource: AiSettingsSource
   embeddingModelSource: AiSettingsSource
   keySource: AiSettingsSource
+  keyLevel?: KeyLevel // which level supplied the key; the UI shows it
 }
 
 interface AiSettingsServiceOptions {
   store: AiSettingsStore
+  tabKeys?: Pick<TabKeyStore, 'get'>
   defaults: AiDefaults
   timeoutMs?: number
   maxTokens?: number
@@ -59,6 +63,7 @@ function sourceOf(...values: Array<string | null | undefined>): AiSettingsSource
 
 export class AiSettingsService {
   private readonly store: AiSettingsStore
+  private readonly tabKeys?: Pick<TabKeyStore, 'get'>
   private readonly defaults: AiDefaults
   private readonly timeoutMs: number | undefined
   private readonly maxTokens: number | undefined
@@ -67,6 +72,7 @@ export class AiSettingsService {
 
   constructor(options: AiSettingsServiceOptions) {
     this.store = options.store
+    this.tabKeys = options.tabKeys
     this.defaults = options.defaults
     this.timeoutMs = options.timeoutMs
     this.maxTokens = options.maxTokens
@@ -74,15 +80,16 @@ export class AiSettingsService {
   }
 
   /** Resolve the effective key/models for one project (or the dashboard). */
-  async resolveSettings(projectId?: string): Promise<ResolvedAiSettings> {
+  async resolveSettings(projectId?: string, tabId?: string): Promise<ResolvedAiSettings> {
     const global = await this.store.readGlobal()
     const project = projectId ? await this.store.readProject(projectId) : null
     const useGlobal = !project || project.useGlobal !== false
 
     const projectKey = useGlobal ? null : await this.store.readKey(project)
     const globalKey = await this.store.readKey(global)
-    const apiKey = projectKey ?? globalKey
-    const keySource: AiSettingsSource = projectKey ? 'project' : globalKey ? 'global' : 'none'
+    const tabKey = projectId && tabId && this.tabKeys ? await this.tabKeys.get(projectId, tabId) : null
+    const { key: apiKey, level: keyLevel } = resolveKeyLevel({ tab: tabKey, card: projectKey, global: globalKey })
+    const keySource: AiSettingsSource = keyLevel === 'none' || keyLevel === 'global' ? keyLevel : 'project'
 
     const projectChat = useGlobal ? null : (project?.chatModel?.trim() ?? null)
     const globalChat = global.chatModel?.trim() || null
@@ -110,13 +117,14 @@ export class AiSettingsService {
         globalEmbedding,
         this.defaults.embeddingModel ?? DEFAULT_EMBEDDING_MODEL
       ),
-      keySource
+      keySource,
+      keyLevel
     }
   }
 
   /** A ready provider, or null when no key is configured anywhere. */
-  async getProvider(projectId?: string): Promise<NimProvider | null> {
-    const resolved = await this.resolveSettings(projectId)
+  async getProvider(projectId?: string, tabId?: string): Promise<NimProvider | null> {
+    const resolved = await this.resolveSettings(projectId, tabId)
     if (!resolved.apiKey) return null
     const cacheKey = `${resolved.apiKey}\u0000${resolved.chatModel}\u0000${resolved.modelFallback ?? ''}`
     const cached = this.providers.get(cacheKey)
