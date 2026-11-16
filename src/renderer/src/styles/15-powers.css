@@ -27,3 +27,17 @@
 .powers-switch.is-on::after { transform: translateX(18px); background: #86efac; }
 .powers-switch:disabled { opacity: 0.55; cursor: progress; }
 @media (prefers-reduced-motion: reduce) { .powers-switch, .powers-switch::after { transition: none; } }
+
+/* Agent API key panel (Slack suite). */
+.agent-key-panel { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.agent-key-panel h4 { margin: 0; font-size: 14px; font-weight: 650; }
+.agent-key-hint { margin: 0; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+.agent-key-levels { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.agent-key-levels li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.agent-key-levels li.is-active { border-color: #166534; background: rgba(22, 101, 52, 0.18); }
+.agent-key-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.agent-key-form input { flex: 1; min-width: 200px; padding: 7px 10px; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); }
+.agent-key-form button { padding: 7px 12px; border: 1px solid var(--border-btn); border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
+.agent-key-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+.agent-key-error { margin: 0; color: #fca5a5; }
+.agent-key-saved { margin: 0; color: #86efac; }
