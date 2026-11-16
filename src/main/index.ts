@@ -16,6 +16,7 @@ import { AdminAuthController, defaultAdminSessionPath } from './admin-auth'
 import { AppLockController, notifyUnreadIncrease } from './app-lock'
 import { AppSettingsStore, defaultAppSettingsPath } from './app-settings'
 import { isSafeExternalUrl } from './external-url'
+import { startDiagnostics } from './lifecycle/diagnostics'
 import { registerAppIpc } from './ipc/app.ipc'
 import { registerCompanyIpc } from './ipc/company.ipc'
 import { registerNetworkMonitorIpc } from './ipc/network-monitor.ipc'
@@ -87,6 +88,7 @@ app.commandLine.appendSwitch('no-sandbox')
 app.commandLine.appendSwitch('disable-dev-shm-usage')
 app.commandLine.appendSwitch('disable-gpu-compositing')
 nativeTheme.themeSource = 'dark'
+startDiagnostics()
 const gotSingleInstanceLock = app.requestSingleInstanceLock()
 if (!gotSingleInstanceLock) {
   app.quit()
@@ -254,14 +256,6 @@ if (!gotSingleInstanceLock) {
 
     mainWindow.webContents.on('did-finish-load', async () => {
       console.log(`[Renderer Loaded] URL=${mainWindow?.webContents.getURL()}`)
-      setTimeout(async () => {
-        try {
-          const rootContent = await mainWindow?.webContents.executeJavaScript('document.getElementById("root")?.innerHTML')
-          console.log(`[Renderer DOM #root content length]:`, rootContent ? rootContent.length : 0)
-        } catch (e) {
-          console.error(`[Renderer Eval Error]:`, e)
-        }
-      }, 500)
     })
 
     if (is.dev && process.env['ELECTRON_RENDERER_URL']) {

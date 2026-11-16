@@ -8,6 +8,7 @@ import type {
 } from '../../shared/dashboard-contract'
 import type { DashboardDeltaStore } from './delta-store'
 import { isSlackChannelId } from './slack-send-errors'
+import { traceHub } from '../trace'
 
 export interface DirectDispatchParams {
   project: DashboardProject
@@ -137,9 +138,27 @@ async function tryDirectApi(
  * Posts through the Direct API (Zero-DOM) and falls back to a headless WebContentsView. When both
  * fail, the Direct API's real error is kept in the result (it used to be dropped).
  */
-export async function postViaDirectApiOrBrowser(
-  params: DirectDispatchParams
+export function postViaDirectApiOrBrowser(
+  params: DirectDispatchParams,
+  signal?: AbortSignal
 ): Promise<DashboardSendMessageResult> {
+  const { project, browserSource, monitor, text } = params
+  return traceHub.run(
+    {
+      event: 'slack.send_message', companyId: project.companyId, profileId: browserSource?.profileId || project.profileId,
+      cardId: project.id, suiteId: 'slack-full-control', controller: 'slack', signal,
+      meta: { channel: monitor.channelName || monitor.channelId, chars: text.length },
+      classify: (r) => {
+        const res = r as DashboardSendMessageResult
+        if (res.ok) return { outcome: 'ok' }
+        return { outcome: res.code === 'missing_scope' ? 'denied' : 'error', reason: res.error }
+      }
+    },
+    () => sendViaDirectApiOrBrowser(params)
+  )
+}
+
+async function sendViaDirectApiOrBrowser(params: DirectDispatchParams): Promise<DashboardSendMessageResult> {
   const { project, browserSource, monitor, text } = params
   const profileId = browserSource?.profileId || project.profileId
   const workspaceId = effectiveWorkspaceIdOf(params)

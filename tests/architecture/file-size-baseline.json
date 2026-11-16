@@ -11,7 +11,7 @@
   "src/main/dashboard/slack-api-client.ts": 479,
   "src/main/dashboard/slack-poller.ts": 385,
   "src/main/dashboard/sync-engine.ts": 1977,
-  "src/main/index.ts": 1045,
+  "src/main/index.ts": 1039,
   "src/main/ipc/dashboard.ipc.ts": 1219,
   "src/main/ipc/profiles.ipc.ts": 1191,
   "src/main/platforms/slack/slack-platform-suite.ts": 430,
