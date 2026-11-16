@@ -1,6 +1,6 @@
 import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
-import { AI_PERSONAS, type AIPersonaKey, generatePersonaReply } from '../ai-personas'
-import { buildAiAnsSystemPrompt, generateAiAnswer } from '../ai-ans'
+import { AI_PERSONAS, type AIPersonaKey, generatePersonaReply } from '../../../xomni'
+import { buildAiAnsSystemPrompt, generateAiAnswer } from '../../../xomni'
 import type { AgentActionContext } from './types'
 
 /** Write the AI answer for a channel: the model when there is one, the persona template when it is missing or fails. */

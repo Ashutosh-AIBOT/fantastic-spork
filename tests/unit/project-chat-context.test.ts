@@ -6,7 +6,7 @@ import {
   SLACK_AGENT_SYSTEM_PROMPT,
   WHATSAPP_AGENT_SYSTEM_PROMPT,
   TEAMS_AGENT_SYSTEM_PROMPT
-} from '../../src/main/dashboard/chat-prompts'
+} from '../../src/xomni/chat/chat-prompts'
 import type { ChatMessageCandidate } from '../../src/main/dashboard/chat-retrieval'
 import type {
   DashboardProjectChatMessage,

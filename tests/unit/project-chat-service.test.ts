@@ -10,7 +10,7 @@ import {
 import type { ResolvedAiSettings } from '../../src/main/dashboard/ai-settings'
 import type { ResolvedProjectSettings } from '../../src/main/dashboard/config-service'
 import type { ChatMessageCandidate } from '../../src/main/dashboard/chat-retrieval'
-import { PROJECT_CHAT_NO_ANSWER } from '../../src/main/dashboard/chat-prompts'
+import { PROJECT_CHAT_NO_ANSWER } from '../../src/xomni/chat/chat-prompts'
 import {
   ProjectChatService,
   mapChatError,

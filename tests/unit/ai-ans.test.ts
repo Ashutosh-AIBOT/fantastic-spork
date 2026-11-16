@@ -4,8 +4,8 @@ import {
   buildAiAnsSystemPrompt,
   generateAiAnswer,
   looksLikeNonAnswer
-} from '../../src/main/dashboard/ai-ans'
-import { AI_PERSONAS } from '../../src/main/dashboard/ai-personas'
+} from '../../src/xomni/chat/ai-ans'
+import { AI_PERSONAS } from '../../src/xomni/chat/ai-personas'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 /**

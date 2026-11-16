@@ -1,6 +1,6 @@
 import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
 import { log } from '../../logging'
-import { normalizePlatformName, resolveProjectChannel } from '../agent-channel-resolver'
+import { normalizePlatformName, resolveProjectChannel } from '../../../xomni'
 import { synthesizeReply } from './ai-reply-text'
 import { powerRefusalFor } from './power'
 import { clockTime, refuse, wrapCardReply } from './reply'

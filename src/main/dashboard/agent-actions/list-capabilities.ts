@@ -1,4 +1,4 @@
-import { formatChannelPermissionsContext } from '../agent-channel-resolver'
+import { formatChannelPermissionsContext } from '../../../xomni'
 import { wrapCardReply } from './reply'
 import type { ActionRunner } from './types'
 

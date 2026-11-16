@@ -2,7 +2,7 @@ import type { WebContentsView } from 'electron'
 import type {
   DashboardProject, DashboardSendMessagePayload, DashboardSendMessageResult, ProjectSource, ProjectSourceChannel
 } from '../../../shared/dashboard-contract'
-import { canAgentWrite } from '../channel-permissions'
+import { canAgentWrite } from '../../../xomni'
 import type { ChatSendEnv } from './env'
 
 interface BrowserReader {

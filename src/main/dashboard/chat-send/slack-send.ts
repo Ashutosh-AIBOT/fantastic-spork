@@ -2,7 +2,7 @@ import type {
   DashboardProject, DashboardSendMessagePayload, DashboardSendMessageResult, DashboardSource, ProjectSource
 } from '../../../shared/dashboard-contract'
 import type { ChatWorkspace, ChatWorkspaceContext } from '../chat-types'
-import { checkAgentWrite } from '../channel-permissions'
+import { checkAgentWrite } from '../../../xomni'
 import { postViaDirectApiOrBrowser } from '../direct-dispatch-helper'
 import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE, describeSlackSendFailure } from '../slack-send-errors'
 import { findChannel, findMonitor, findSourceWithChannel } from './channel-match'

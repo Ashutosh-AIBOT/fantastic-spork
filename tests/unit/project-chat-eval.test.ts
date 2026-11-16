@@ -12,7 +12,7 @@ import {
   PROJECT_CHAT_NO_ANSWER,
   PROJECT_CHAT_SOURCE_MARKER,
   PROJECT_CHAT_SYSTEM_PROMPT
-} from '../../src/main/dashboard/chat-prompts'
+} from '../../src/xomni/chat/chat-prompts'
 import {
   DashboardChatRetriever,
   type ChatMessageCandidate,

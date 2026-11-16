@@ -4,7 +4,7 @@ import {
   detectMessageNeedsReply,
   detectMessageIsTaskRelated,
   generatePersonaReply
-} from '../../src/main/dashboard/ai-personas'
+} from '../../src/xomni/chat/ai-personas'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 describe('auto-reply policies & personas tests', () => {

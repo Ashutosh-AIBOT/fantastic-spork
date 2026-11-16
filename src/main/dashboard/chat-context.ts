@@ -9,7 +9,7 @@ import {
   SLACK_AGENT_SYSTEM_PROMPT,
   WHATSAPP_AGENT_SYSTEM_PROMPT,
   TEAMS_AGENT_SYSTEM_PROMPT
-} from './chat-prompts'
+} from '../../xomni'
 import type { ChatMessageCandidate, ChatRetrievalResult } from './chat-retrieval'
 
 export interface BuildChatContextInput {

@@ -19,7 +19,7 @@ import {
 } from './ai-provider'
 import type { ResolvedAiSettings } from './ai-settings'
 import { buildChatMessages } from './chat-context'
-import { PROJECT_CHAT_NO_ANSWER } from './chat-prompts'
+import { PROJECT_CHAT_NO_ANSWER } from '../../xomni'
 import type { ProjectChatRetriever } from './chat-retrieval'
 import { SourceStreamFilter, resolveSourceRefs } from './chat-sources'
 import type { ConfigService } from './config-service'

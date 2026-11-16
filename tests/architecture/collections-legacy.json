@@ -17,5 +17,8 @@
   "src/suites-collection/full-control/whatsapp/main/platform/whatsapp-platform-suite.ts": 263,
   "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-normalizer.ts": 231,
   "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view.ts": 971,
-  "src/suites-collection/full-control/whatsapp/renderer/WhatsAppControlModal.tsx": 834
+  "src/suites-collection/full-control/whatsapp/renderer/WhatsAppControlModal.tsx": 834,
+  "src/xomni/actions/agent-channel-resolver.ts": 228,
+  "src/xomni/chat/ai-personas.ts": 285,
+  "src/xomni/chat/chat-prompts.ts": 125
 }

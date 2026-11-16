@@ -9,6 +9,6 @@
 - Never import a card or a suite.
 - Every file <= 120 lines; one job per file.
 
-**Code today (until it moves):** `main/dashboard/channel-permissions.ts`, `chat-action-guard.ts`
+**Code here:** `channel-permissions` (who may write where). **Still in `main/dashboard`:** `chat-action-guard`; the power model itself is `shared/powers`.
 
 **Test:** `npx vitest run tests/architecture/collections-shape.test.ts`

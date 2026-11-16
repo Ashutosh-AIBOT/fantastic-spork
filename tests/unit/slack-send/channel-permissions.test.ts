@@ -3,7 +3,7 @@ import {
   canAgentWrite,
   checkAgentWrite,
   findOwningEntry
-} from '../../../src/main/dashboard/channel-permissions'
+} from '../../../src/xomni/powers/channel-permissions'
 import type {
   DashboardProject,
   ProjectSource,

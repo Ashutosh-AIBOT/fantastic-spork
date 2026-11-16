@@ -1,5 +1,5 @@
 import type { ProjectSource, ProjectSourceChannel } from '../../../shared/dashboard-contract'
-import { clean, matches } from '../channel-permissions'
+import { clean, matches } from '../../../xomni'
 
 /** The channel of a source that `ref` (id, #name or name, any case) points at. */
 export function findChannel(source: ProjectSource | undefined, ref: string): ProjectSourceChannel | undefined {

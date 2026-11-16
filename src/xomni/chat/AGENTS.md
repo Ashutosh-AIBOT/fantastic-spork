@@ -9,6 +9,6 @@
 - Never import a card or a suite.
 - Every file <= 120 lines; one job per file.
 
-**Code today (until it moves):** `main/dashboard/chat-service.ts` (937 lines, split), `chat-prompts.ts`, `ai-personas.ts`
+**Code here:** `ai-personas`, `ai-ans`, `chat-prompts`. **Still in `main/dashboard` (needs interfaces to the app's stores first):** `chat-service`, `project-chat-service`, `chat-send/`, `chat-read/`.
 
 **Test:** `npx vitest run tests/architecture/collections-shape.test.ts`

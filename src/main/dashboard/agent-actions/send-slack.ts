@@ -1,5 +1,5 @@
 import { log } from '../../logging'
-import { resolveProjectChannel } from '../agent-channel-resolver'
+import { resolveProjectChannel } from '../../../xomni'
 import { powerRefusalFor } from './power'
 import { refuse } from './reply'
 import { sendReply, type SendOutcome } from './send-slack-reply'

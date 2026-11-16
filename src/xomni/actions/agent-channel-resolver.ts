@@ -6,7 +6,7 @@ import type {
 import {
   detectMessageIsTaskRelated,
   detectMessageNeedsReply
-} from './ai-personas'
+} from '../chat'
 
 export function normalizePlatformName(name?: string): string | undefined {
   if (!name) return undefined
