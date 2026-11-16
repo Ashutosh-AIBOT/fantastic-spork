@@ -11,7 +11,7 @@ import type {
   AgentWorkResult,
   AgentWorkSessionStatus,
   AgentWorkTarget
-} from '../../shared/contracts/agentwork'
+} from '../../../../shared/contracts/agentwork'
 import { resolveBaseUrl } from './base-url'
 import { createPortalClient } from './portal-client'
 import type { PortalFetch } from './portal-http'

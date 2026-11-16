@@ -12,6 +12,6 @@
 - Send, scrape or act only after a permission check; log exactly one terminal event per call.
 - Every file <= 120 lines; one job per file.
 
-**Code today (until it moves):** `main/agentwork/*`, `renderer/.../components/agentwork/*`
+**Layout:** `main/` portal client, session and IPC (door: `index.ts`); `renderer/` the control panel and `@agentwork` command (door: `renderer/index.ts`). Shared types stay in `shared/contracts/agentwork`.
 
 **Test:** `npx vitest run tests/architecture/collections-shape.test.ts`

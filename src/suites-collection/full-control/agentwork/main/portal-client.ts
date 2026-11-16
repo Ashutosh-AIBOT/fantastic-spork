@@ -1,51 +1,20 @@
 import type {
-  AgentWorkAgent,
   AgentWorkAgentList,
   AgentWorkCreated,
   AgentWorkCreateAgentRequest,
   AgentWorkDispatched,
   AgentWorkDispatchRequest,
-  AgentWorkEvent,
   AgentWorkEventList,
   AgentWorkEventsRequest,
   AgentWorkHealth,
   AgentWorkResult
-} from '../../shared/contracts/agentwork'
+} from '../../../../shared/contracts/agentwork'
 import { resolveBaseUrl } from './base-url'
+import { asRec, str, toAgent, toEvent } from './portal-mappers'
 import { portalFailure, portalRequest, type PortalFetch } from './portal-http'
-
-type Rec = Record<string, unknown>
-const asRec = (v: unknown): Rec => (v && typeof v === 'object' ? (v as Rec) : {})
-const str = (v: unknown, fallback = ''): string => (typeof v === 'string' && v.trim() ? v : fallback)
 
 const MAX_QUERY = 20_000
 const SESSION_ID = /^[A-Za-z0-9._-]{1,128}$/
-
-function toAgent(raw: unknown): AgentWorkAgent {
-  const a = asRec(raw)
-  const name = str(a.agent_name, str(a.name, 'Unnamed agent'))
-  const online = Boolean(a.online)
-  return {
-    id: str(a.agent_id, str(a.id, `agent-${name}`)),
-    name,
-    label: str(a.label, name),
-    purpose: str(a.purpose, str(a.description, 'AgentWork teammate')),
-    role: str(a.role, 'custom'),
-    online,
-    presence: str(a.presence, online ? 'Online' : 'Offline'),
-    deliveryMode: str(a.delivery_mode, 'queue'),
-    provider: str(a.provider) || undefined
-  }
-}
-
-function toEvent(raw: unknown): AgentWorkEvent {
-  const e = asRec(raw)
-  return {
-    type: str(e.type, 'event'),
-    message: str(e.message, str(e.text, '')),
-    timestamp: str(e.timestamp, str(e.created_at, ''))
-  }
-}
 
 export interface PortalClient {
   health(baseUrl?: string): Promise<AgentWorkResult<AgentWorkHealth>>

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createAgentWorkHandlers } from '../../../src/main/agentwork/handlers'
+import { createAgentWorkHandlers } from '../../../src/suites-collection/full-control/agentwork/main/handlers'
 
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })

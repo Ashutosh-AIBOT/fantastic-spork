@@ -23,7 +23,7 @@ vi.mock('electron', () => ({
 }))
 vi.mock('../../../src/main/profiles/session-partition', () => ({ applyChromeSessionTweaks: h.tweaks }))
 
-import { fetchForCard, openSignInWindow, partitionForAgentWork } from '../../../src/main/agentwork/session'
+import { fetchForCard, openSignInWindow, partitionForAgentWork } from '../../../src/suites-collection/full-control/agentwork/main/session'
 
 beforeEach(() => {
   h.windows.length = 0

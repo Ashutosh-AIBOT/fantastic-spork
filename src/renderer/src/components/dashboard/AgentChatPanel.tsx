@@ -8,7 +8,7 @@ import type {
   ProjectSourceChannel
 } from '../../../../shared/dashboard-contract'
 import SocialChannelSidebar from './SocialChannelSidebar'
-import { AgentWorkPanel } from '../agentwork'
+import { AgentWorkPanel } from '../../../../suites-collection/full-control/agentwork/renderer'
 import type { AutocompleteItem } from './ComposerAutocompletePopover'
 import type { XomniModeKey } from './workspace-nav'
 import { emitXomniSync, subscribeXomniSync } from './xomni-sync'

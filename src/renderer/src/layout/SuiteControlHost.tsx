@@ -1,6 +1,6 @@
 import React from 'react'
 import { suiteRegistry } from '../../../shared/suites'
-import { AgentWorkPanel } from '../components/agentwork'
+import { AgentWorkPanel } from '../../../suites-collection/full-control/agentwork/renderer'
 import { useSuiteControlStore } from '../lib/suite-control-store'
 import { ModalShell } from './ModalShell'
 

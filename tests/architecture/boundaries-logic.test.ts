@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { extractSpecifiers, findViolations, type SourceFile } from './helpers/boundaries'
 
@@ -80,5 +81,33 @@ describe('no-deep-import', () => {
   it('does not confuse a sibling folder with a similar name', () => {
     const files = [f('main/dashboard/sync.ts', `import { x } from '../platforms/slack-legacy/x'`)]
     expect(findViolations(files, ROOT, [mod])).toEqual([])
+  })
+})
+
+describe('suite and collection layout', () => {
+  const root = '/r/src'
+  it('group folders are containers, suites are modules, and inner folders are internal', async () => {
+    const { isModuleDir } = await import('./helpers/source-files')
+    expect(isModuleDir(root, '/r/src/suites-collection')).toBe(false)
+    expect(isModuleDir(root, '/r/src/suites-collection/full-control')).toBe(false)
+    expect(isModuleDir(root, '/r/src/suites-collection/full-control/slack')).toBe(true)
+    expect(isModuleDir(root, '/r/src/suites-collection/full-control/slack/main')).toBe(false)
+    expect(isModuleDir(root, '/r/src/cards-collection')).toBe(false)
+    expect(isModuleDir(root, '/r/src/cards-collection/freelancer')).toBe(true)
+    expect(isModuleDir(root, '/r/src/cards-collection/freelancer/renderer')).toBe(false)
+    expect(isModuleDir(root, '/r/src/components')).toBe(false)
+    expect(isModuleDir(root, '/r/src/components/ui')).toBe(true)
+    expect(isModuleDir(root, '/r/src/xomni')).toBe(true)
+    expect(isModuleDir(root, '/r/src/main/dashboard')).toBe(true)
+  })
+  it('a suite has two doors: index.ts and renderer/index.ts; anything deeper is a violation', () => {
+    const suite = join(root, 'suites-collection/full-control/slack')
+    const importer = (spec: string, from: string) => findViolations(
+      [{ path: join(root, from), text: `import x from '${spec}'` }], root, [suite]
+    ).map((v) => v.rule)
+    expect(importer('../suites-collection/full-control/slack', 'main/a.ts')).toEqual([])
+    expect(importer('../../suites-collection/full-control/slack/renderer', 'renderer/src/a.ts')).toEqual([])
+    expect(importer('../suites-collection/full-control/slack/main/reader', 'main/a.ts')).toEqual(['no-deep-import'])
+    expect(importer('./main/reader', 'suites-collection/full-control/slack/index.ts')).toEqual([])
   })
 })

@@ -22,7 +22,10 @@ function readTree(dir: string): string {
 }
 
 const preloadText = readTree(join(SRC, 'preload'))
-const mainText = readTree(join(SRC, 'main'))
+// Main-process code also lives in the suite folders and Xomni (their `main` parts, and everything under xomni).
+const mainText = [join(SRC, 'main'), join(SRC, 'suites-collection'), join(SRC, 'xomni'), join(SRC, 'cards-collection')]
+  .map((d) => readTree(d))
+  .join('\n')
 const keys = Object.keys(IpcChannels)
 const refs = (text: string, key: string): boolean =>
   new RegExp(`IpcChannels\\.${key}\\b`).test(text)

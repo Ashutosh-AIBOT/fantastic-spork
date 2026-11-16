@@ -96,7 +96,8 @@ export function findViolations(
 
       for (const mod of moduleDirs) {
         if (isInside(file.path, mod) || !isInside(target, mod)) continue
-        if (target === mod || target === join(mod, 'index')) continue
+        // A module's doors: its index, and (for suites) the index of its renderer folder.
+        if (target === mod || target === join(mod, 'index') || target === join(mod, 'renderer', 'index') || target === join(mod, 'renderer')) continue
         violations.push({
           rule: 'no-deep-import',
           from,

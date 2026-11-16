@@ -34,9 +34,23 @@ export function readText(abs: string): string {
   return readFileSync(abs, 'utf8')
 }
 
-/** Directories under src that contain an AGENTS.md are feature modules. */
+/**
+ * A folder with an AGENTS.md is a feature module (outside code imports only its index). Containers that
+ * only group modules (the collection roots and their group folders) are not modules, and the folders
+ * inside a suite or card (main, shared, renderer, ...) are internal to it.
+ */
+export function isModuleDir(srcRoot: string, dir: string): boolean {
+  const parts = relative(srcRoot, dir).split(sep)
+  const depth: Record<string, number> = { 'suites-collection': 3, 'cards-collection': 2, components: 2 }
+  const wanted = depth[parts[0]]
+  return wanted === undefined ? true : parts.length === wanted
+}
+
+/** Directories under src that contain an AGENTS.md and are feature modules. */
 export function findModuleDirs(): string[] {
-  return walk(SRC_ROOT, (n) => n === 'AGENTS.md').map((p) => resolve(p, '..'))
+  return walk(SRC_ROOT, (n) => n === 'AGENTS.md')
+    .map((p) => resolve(p, '..'))
+    .filter((d) => isModuleDir(SRC_ROOT, d))
 }
 
 export const UPDATE_BASELINES = process.env.UPDATE_ARCH_BASELINE === '1'

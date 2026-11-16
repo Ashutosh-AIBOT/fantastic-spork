@@ -1,5 +1,5 @@
 import { BrowserWindow, session } from 'electron'
-import { applyChromeSessionTweaks } from '../profiles/session-partition'
+import { applyChromeSessionTweaks } from '../../../../main/profiles/session-partition'
 import type { PortalFetch } from './portal-http'
 
 /**

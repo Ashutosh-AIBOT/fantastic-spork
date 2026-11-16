@@ -1,5 +1,5 @@
 import type { DashboardProjectChatMessage, ProjectSource } from '../../../../../shared/dashboard-contract'
-import { parseAgentWorkCommand, runAgentWorkCommand } from '../../agentwork'
+import { parseAgentWorkCommand, runAgentWorkCommand } from '../../../../../suites-collection/full-control/agentwork/renderer'
 import type { DisplayChatMessage } from './chat-message-item'
 import { delegateToChild } from './delegate-to-child'
 import { parseDelegation } from './parse-delegation'

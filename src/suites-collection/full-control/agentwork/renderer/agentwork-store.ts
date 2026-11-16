@@ -1,46 +1,12 @@
 import { create } from 'zustand'
-import type {
-  AgentWorkAgent,
-  AgentWorkEvent,
-  AgentWorkFailure,
-  AgentWorkSessionState
-} from '../../../../shared/contracts/agentwork'
+import type { AgentWorkFailure } from '../../../../shared/contracts/agentwork'
 import type { AgentWorkApi } from '../../../../shared/contracts/ipc'
+import { emptySlice, type AgentWorkRun, type ProjectSlice } from './agentwork-types'
 import { loadRuns, saveRuns } from './run-history'
-import { deriveRunStatus, type RunStatus } from './run-status'
+import { deriveRunStatus } from './run-status'
 
-export type PortalState = 'unknown' | 'checking' | AgentWorkSessionState
-
-export interface AgentWorkRun {
-  id: string
-  auditId?: string
-  title: string
-  status: RunStatus
-  sessionId?: string
-  error?: string
-  startedAt: string
-}
-
-export interface ProjectSlice {
-  portal: PortalState
-  checkedAt?: string
-  portalError?: string
-  agents: AgentWorkAgent[]
-  agentsLoaded: boolean
-  agentsError?: string
-  runs: AgentWorkRun[]
-  events: Record<string, AgentWorkEvent[]>
-  eventsError: Record<string, string>
-}
-
-export const emptySlice = (): ProjectSlice => ({
-  portal: 'unknown',
-  agents: [],
-  agentsLoaded: false,
-  runs: [],
-  events: {},
-  eventsError: {}
-})
+export type { PortalState, AgentWorkRun, ProjectSlice } from './agentwork-types'
+export { emptySlice }
 
 interface State {
   byProject: Record<string, ProjectSlice>

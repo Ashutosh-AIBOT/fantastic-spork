@@ -1,4 +1,4 @@
-import type { AgentWorkFailure } from '../../shared/contracts/agentwork'
+import type { AgentWorkFailure } from '../../../../shared/contracts/agentwork'
 
 export type PortalFetch = (url: string, init: RequestInit) => Promise<Response>
 

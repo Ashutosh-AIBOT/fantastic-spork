@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createAgentWorkHandlers } from '../../../src/main/agentwork/handlers'
+import { createAgentWorkHandlers } from '../../../src/suites-collection/full-control/agentwork/main/handlers'
 
 /**
  * End to end through real HTTP: handlers -> portal client -> network -> a fake portal that needs a

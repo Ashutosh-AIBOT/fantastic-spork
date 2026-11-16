@@ -1,6 +1,6 @@
-import { IpcChannels } from '../../shared/ipc-contract'
-import { handleInvoke } from '../ipc/handle'
-import { log } from '../logging'
+import { IpcChannels } from '../../../../shared/ipc-contract'
+import { handleInvoke } from '../../../../main/ipc/handle'
+import { log } from '../../../../main/logging'
 import { createAgentWorkHandlers } from './handlers'
 import { fetchForCard, openSignInWindow } from './session'
 

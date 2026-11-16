@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createPortalClient } from '../../../src/main/agentwork/portal-client'
-import { resolveBaseUrl } from '../../../src/main/agentwork/base-url'
+import { createPortalClient } from '../../../src/suites-collection/full-control/agentwork/main/portal-client'
+import { resolveBaseUrl } from '../../../src/suites-collection/full-control/agentwork/main/base-url'
 
 const json = (body: unknown, init: ResponseInit = {}): Response =>
   new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' }, ...init })

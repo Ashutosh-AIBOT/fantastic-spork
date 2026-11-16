@@ -1,4 +1,4 @@
-import { DEFAULT_AGENTWORK_URL } from '../../shared/contracts/agentwork'
+import { DEFAULT_AGENTWORK_URL } from '../../../../shared/contracts/agentwork'
 
 export type BaseUrlResult = { ok: true; url: string } | { ok: false; message: string }
 
