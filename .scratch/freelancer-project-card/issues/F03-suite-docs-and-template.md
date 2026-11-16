@@ -4,8 +4,8 @@
 
 **Blocked by:** F02
 
-**Status:** ready-for-agent
+**Status:** done: docs/SUITES.md, examples/example-suite.ts, AGENTS.md per suite
 
-- [ ] SUITES.md covers manifest, capabilities, how URLs match, how to test
-- [ ] Template compiles and passes its own test
-- [ ] Each built-in suite folder has an AGENTS.md
+- [x] SUITES.md covers manifest, capabilities, how URLs match, how to test
+- [x] Template compiles and passes its own test
+- [x] Each built-in suite folder has an AGENTS.md

@@ -4,10 +4,10 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done: src/shared/suites (manifest, validator, matcher, registry, 4 built-ins, example)
 
-- [ ] Manifest type and validator
-- [ ] Registry with register/list/match
-- [ ] Built-in manifests for Slack, Teams, WhatsApp, AgentWork
-- [ ] A made-up custom suite registers and matches in a test
-- [ ] Docs and template explain how to add a suite
+- [x] Manifest type and validator
+- [x] Registry with register/list/match
+- [x] Built-in manifests for Slack, Teams, WhatsApp, AgentWork
+- [x] A made-up custom suite registers and matches in a test
+- [x] Docs and template explain how to add a suite
