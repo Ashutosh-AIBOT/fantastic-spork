@@ -4,12 +4,12 @@ import {
   partitionForCard,
   applyChromeSessionTweaks,
   applySlackWebContentsTweaks
-} from '../profiles/session-partition'
-import { log } from '../logging'
+} from '../../../../../main/profiles/session-partition'
+import { log } from '../../../../../main/logging'
 import { SlackAdapter, type SlackSessionState, type ScrapedChannelItem } from './slack-adapter'
 import { SLACK_SELECTORS } from './slack-selectors'
 import { deduplicateMessages, normalizeScrapedMessage } from './normalizer'
-import type { DashboardStoredMessage } from '../dashboard/delta-store'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export interface ScrapeStepEvent {
   type:

@@ -5,7 +5,7 @@
  */
 
 import { platformBackendRegistry } from './registry'
-import { SlackPlatformSuite } from './slack'
+import { SlackPlatformSuite } from '../../suites-collection/full-control/slack'
 import { TeamsPlatformSuite } from '../../suites-collection/full-control/teams'
 import { WhatsAppPlatformSuite } from '../../suites-collection/full-control/whatsapp'
 

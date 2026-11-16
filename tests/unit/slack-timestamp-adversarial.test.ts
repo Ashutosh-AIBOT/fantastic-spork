@@ -3,8 +3,8 @@ import {
   normalizeSlackTimestamp,
   normalizeScrapedMessage,
   type RawScrapedMessage
-} from '../../src/main/slack-reader/normalizer'
-import { buildReadVisibleMessagesScript } from '../../src/main/slack-reader/slack-adapter'
+} from '../../src/suites-collection/full-control/slack/main/reader/normalizer'
+import { buildReadVisibleMessagesScript } from '../../src/suites-collection/full-control/slack/main/reader/slack-adapter'
 
 describe('Challenger 1: Timestamp & Edge-Case Adversarial Suite', () => {
   // Regex to strictly enforce 10-digit epoch seconds with exactly 6 decimal places

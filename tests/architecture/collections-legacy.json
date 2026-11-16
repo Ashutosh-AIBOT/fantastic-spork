@@ -1,4 +1,12 @@
 {
+  "src/suites-collection/full-control/slack/main/api/oauth-flow.ts": 223,
+  "src/suites-collection/full-control/slack/main/api/slack-api-client.ts": 128,
+  "src/suites-collection/full-control/slack/main/platform/slack-platform-suite.ts": 430,
+  "src/suites-collection/full-control/slack/main/reader/normalizer.ts": 205,
+  "src/suites-collection/full-control/slack/main/reader/session-token-extractor.ts": 336,
+  "src/suites-collection/full-control/slack/main/reader/slack-adapter.ts": 633,
+  "src/suites-collection/full-control/slack/main/reader/slack-reader-view.ts": 773,
+  "src/suites-collection/full-control/slack/main/reader/toolkit.ts": 178,
   "src/suites-collection/full-control/teams/main/platform/teams-platform-suite.ts": 243,
   "src/suites-collection/full-control/teams/main/reader/teams-normalizer.ts": 234,
   "src/suites-collection/full-control/teams/main/reader/teams-reader-view.ts": 850,

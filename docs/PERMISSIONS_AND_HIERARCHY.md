@@ -121,7 +121,7 @@ export interface IPlatformBackendAdapter {
 }
 ```
 
-### 5.1 `SlackPlatformSuite` (`src/main/platforms/slack/`)
+### 5.1 `SlackPlatformSuite` (`src/suites-collection/full-control/slack/main/platform/`)
 - **Metadata**: id: `'slack'`, icon: `'slack'`, engine modes: `['direct_api', 'browser']`.
 - **Channel Discovery**:
   - Direct API: Queries Slack Web API `conversations.list` with user token extracted from session cookies.

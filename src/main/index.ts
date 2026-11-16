@@ -60,14 +60,14 @@ import { resolveProjectMessageSources } from './dashboard/message-sources'
 import { SlackPoller } from './dashboard/slack-poller'
 import { loadAppEnv } from './load-app-env'
 import { log } from './logging'
-import { listChannels } from './slack/slack-api-client'
+import { listChannels } from '../suites-collection/full-control/slack'
 import { getChromeStayEmbed, getPendingChromeBrowserAuth } from './profiles/chrome-browser-auth'
 import { BrowserViewManager } from './profiles/browser-view-manager'
 import { defaultProfileStorePath, ProfileStore } from './profiles/profile-store'
 import { CHROME_USER_AGENT, partitionForCard } from './profiles/session-partition'
 import { splitUnreadKey, sumUnread } from './profiles/unread-from-title'
 import { createAppTray } from './tray'
-import { defaultTokenStorePath, TokenStore } from './slack/token-store'
+import { defaultTokenStorePath, TokenStore } from '../suites-collection/full-control/slack'
 import { APP_IDS, appLabel, profileDisplayLabel, type AppId } from '../shared/types'
 
 const loadedEnvPath = loadAppEnv()
@@ -1035,4 +1035,4 @@ if (!gotSingleInstanceLock) {
   })
 } // end single-instance lock
 
-export { SlackReaderView } from './slack-reader/slack-reader-view'
+export { SlackReaderView } from '../suites-collection/full-control/slack'

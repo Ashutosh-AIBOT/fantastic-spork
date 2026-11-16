@@ -1,7 +1,7 @@
 import { IpcChannels } from '../../shared/ipc-contract'
 import type { ChannelHistoryPayload, ProfileIdPayload, WorkspacePayload } from '../../shared/types'
-import { listChannels, listMessages } from '../slack/slack-api-client'
-import type { TokenStore } from '../slack/token-store'
+import { listChannels, listMessages } from '../../suites-collection/full-control/slack'
+import type { TokenStore } from '../../suites-collection/full-control/slack'
 import { handleInvoke } from './handle'
 
 export interface SlackDataIpcDeps {

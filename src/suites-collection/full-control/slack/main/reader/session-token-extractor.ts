@@ -1,7 +1,7 @@
 import { app, session, type WebContentsView } from 'electron'
 import fs from 'node:fs'
 import path from 'node:path'
-import { log } from '../logging'
+import { log } from '../../../../../main/logging'
 
 export interface SlackSessionCredentials {
   /** Client token starting with xoxc- */

@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   clientCtor: vi.fn()
 }))
 
-vi.mock('../../../src/main/slack-reader/session-token-extractor', () => ({
+vi.mock('../../../src/suites-collection/full-control/slack/main/reader/session-token-extractor', () => ({
   sessionTokenExtractor: { extractSlackSessionTokens: mocks.extract, refreshSlackSessionTokens: mocks.refresh }
 }))
 vi.mock('../../../src/main/profiles/session-partition', () => ({
@@ -32,7 +32,7 @@ vi.mock('../../../src/main/dashboard/slack-api-client', () => ({
     listWorkspaceChannels = mocks.list
   }
 }))
-vi.mock('../../../src/main/slack-reader/slack-reader-view', () => ({
+vi.mock('../../../src/suites-collection/full-control/slack/main/reader/slack-reader-view', () => ({
   SlackReaderView: class {
     postChannelMessage = mocks.readerPost
     destroy(): void {}

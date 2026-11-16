@@ -12,7 +12,7 @@
 - Send, scrape or act only after a permission check; log exactly one terminal event per call.
 - Every file <= 120 lines; one job per file.
 
-**Code today (until it moves):** Slack/Teams/WhatsApp in `main/platforms/*`, `main/slack-reader`, `teams-reader`, `whatsapp-reader`; manifests in `shared/suites/builtin`.
+**Layout:** each suite folder holds `suite.json`, `index.ts` (main-process door), `main/` (api, reader, platform adapter, child agent), `renderer/` (screens, own door `renderer/index.ts`) and `shared/`. Slack, WhatsApp, Teams and AgentWork are moved in. Shared contracts stay in `src/shared`.
 
 **How to add:** copy `_template/`, edit `suite.json`, add `group/folder` to `src/registry.json`, then run `npm run gen:collections` (writes `src/suites-collection/index.ts`; `npm run verify:collections` checks it).
 

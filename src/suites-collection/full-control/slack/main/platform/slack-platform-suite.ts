@@ -5,9 +5,9 @@
  * Encapsulates Direct API discovery/scraping and Browser DOM fallback.
  */
 
-import { SlackApiClient } from '../../dashboard/slack-api-client'
-import { sessionTokenExtractor } from '../../slack-reader/session-token-extractor'
-import { SlackReaderView } from '../../slack-reader/slack-reader-view'
+import { SlackApiClient } from '../../../../../main/dashboard/slack-api-client'
+import { sessionTokenExtractor } from '../reader/session-token-extractor'
+import { SlackReaderView } from '../reader/slack-reader-view'
 import type {
   IPlatformBackendAdapter,
   PlatformMetadata,
@@ -15,13 +15,13 @@ import type {
   PlatformDiscoveryResult,
   PlatformScrapeContext,
   PlatformScrapeResult
-} from '../../../shared/platforms/platform-contract'
+} from '../../../../../shared/platforms/platform-contract'
 import type {
   ScrapeRunChannel,
   ScrapeRunMessageSnippet,
   DashboardChannelDelta
-} from '../../../shared/dashboard-contract'
-import { log } from '../../logging'
+} from '../../../../../shared/dashboard-contract'
+import { log } from '../../../../../main/logging'
 
 export const SLACK_METADATA: PlatformMetadata = {
   id: 'slack',

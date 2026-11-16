@@ -1,5 +1,5 @@
 import type { DashboardStoredMessage } from './delta-store'
-import type { SlackSessionCredentials } from '../slack-reader/session-token-extractor'
+import type { SlackSessionCredentials } from '../../suites-collection/full-control/slack'
 import { reportSlackRateLimit, slackTokenKey, withSlackLimit } from './slack-throttle'
 import { log } from '../logging'
 

@@ -2,7 +2,7 @@ import type { WebContentsView } from 'electron'
 import { SLACK_SELECTORS } from './slack-selectors'
 import { SlackAdapter, type SlackSessionState, type ScrapedChannelItem } from './slack-adapter'
 import { deduplicateMessages, normalizeScrapedMessage } from './normalizer'
-import type { DashboardStoredMessage } from '../dashboard/delta-store'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export interface SelfCheckResult {
   ok: boolean

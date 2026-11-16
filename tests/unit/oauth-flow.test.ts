@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { __test__ } from '../../src/main/slack/oauth-flow'
+import { __test__ } from '../../src/suites-collection/full-control/slack/main/api/oauth-flow'
 
 describe('oauth-flow helpers', () => {
   it('builds authorize URL with user scopes and state', () => {

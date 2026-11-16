@@ -10,7 +10,7 @@ import type {
   PlatformMetadata,
   IPlatformBackendAdapter
 } from '../../shared/platforms/platform-contract'
-import { SlackPlatformSuite } from './slack'
+import { SlackPlatformSuite } from '../../suites-collection/full-control/slack'
 import { TeamsPlatformSuite } from '../../suites-collection/full-control/teams'
 import { WhatsAppPlatformSuite } from '../../suites-collection/full-control/whatsapp'
 import { log } from '../logging'

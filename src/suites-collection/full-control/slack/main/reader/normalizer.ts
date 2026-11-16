@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { DashboardStoredMessage } from '../dashboard/delta-store'
+import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export interface RawScrapedMessage {
   rawTs?: string | number

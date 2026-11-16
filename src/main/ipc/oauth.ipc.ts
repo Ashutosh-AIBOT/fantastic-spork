@@ -2,8 +2,8 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import type { ProfileIdPayload } from '../../shared/types'
 import { slackClientUrlForTeam } from '../../shared/slack-url'
 import type { ProfileStore } from '../profiles/profile-store'
-import { connectWorkspaceForProfile, type OauthConfig } from '../slack/oauth-flow'
-import type { TokenStore } from '../slack/token-store'
+import { connectWorkspaceForProfile, type OauthConfig } from '../../suites-collection/full-control/slack'
+import type { TokenStore } from '../../suites-collection/full-control/slack'
 import { handleInvoke } from './handle'
 
 export interface OauthIpcDeps {

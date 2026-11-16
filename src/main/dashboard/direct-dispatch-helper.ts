@@ -86,7 +86,7 @@ async function tryDirectApi(
 ): Promise<DirectApiOutcome> {
   const { project, browserSource, monitor, text, log } = params
   try {
-    const { sessionTokenExtractor } = await import('../slack-reader/session-token-extractor')
+    const { sessionTokenExtractor } = await import('../../suites-collection/full-control/slack')
     const { partitionForCard, partitionForProfile } = await import('../profiles/session-partition')
     const { SlackApiClient } = await import('./slack-api-client')
 
@@ -178,7 +178,7 @@ async function sendViaDirectApiOrBrowser(params: DirectDispatchParams): Promise<
   }
 
   try {
-    const { SlackReaderView } = await import('../slack-reader/slack-reader-view')
+    const { SlackReaderView } = await import('../../suites-collection/full-control/slack')
     const reader = new SlackReaderView({ profileId, workspaceId, projectId: project.id })
     const ok = await reader.postChannelMessage(monitor.channelId, text)
     reader.destroy()

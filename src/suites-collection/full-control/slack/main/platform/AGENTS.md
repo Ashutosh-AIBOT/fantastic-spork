@@ -2,7 +2,7 @@
 
 **Purpose:** Backend adapter for Slack: discovers channels/chats and reads new messages for a card's source, in browser or direct-API mode. Registered in the platform registry; described for the app by its manifest in `src/shared/suites/builtin/slack.ts` (addresses, capabilities, commands).
 
-**Interface:** `SlackPlatformSuite` (implements `IPlatformBackendAdapter`: `discoverChannels`, `scrapeChannels`). Import from `main/platforms/slack`.
+**Interface:** `SlackPlatformSuite` (implements `IPlatformBackendAdapter`: `discoverChannels`, `scrapeChannels`). Import from the suite door `suites-collection/full-control/slack`.
 
 **Minimum a platform suite provides:** its manifest, a backend adapter, and tests. Everything else (control page, chat commands) is optional. See `docs/SUITES.md`.
 
