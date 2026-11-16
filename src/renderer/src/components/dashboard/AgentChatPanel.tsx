@@ -95,7 +95,6 @@ export default function AgentChatPanel({
   const [showJump, setShowJump] = useState(false)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
-  // Autocomplete state for @, #, /
   const {
     autocompleteTrigger,
     setAutocompleteTrigger,
@@ -844,6 +843,7 @@ export default function AgentChatPanel({
         ) : null}
 
         <ChatComposerBar
+          projectId={projectId}
           mode={mode}
           socialSource={socialSource}
           sources={sources}

@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { ProjectSource, ProjectSourceChannel } from '../../../../shared/dashboard-contract'
+import type { CardPowers } from '../../../../shared/powers'
+import { platformAllowed, visiblePlatformMentions } from './chat/composer-platforms'
 
 export interface AutocompleteItem {
   id: string
@@ -18,6 +20,7 @@ interface ComposerAutocompletePopoverProps {
   sources?: ProjectSource[]
   channels?: ProjectSourceChannel[]
   isScoped?: boolean
+  powers?: CardPowers
   onSelect: (item: AutocompleteItem) => void
   onClose: () => void
 }
@@ -28,6 +31,7 @@ export default function ComposerAutocompletePopover({
   sources = [],
   channels = [],
   isScoped = false,
+  powers,
   onSelect,
   onClose
 }: ComposerAutocompletePopoverProps): React.JSX.Element | null {
@@ -47,38 +51,8 @@ export default function ComposerAutocompletePopover({
       const accounts: AutocompleteItem[] = []
       const seen = new Set<string>()
 
-      // 1A. Platform applications (@slack, @whatsapp, @teams)
-      const platforms = [
-        {
-          id: 'platform-slack',
-          plat: 'slack',
-          label: '@slack',
-          sublabel: 'Slack Platform · Dispatch across Slack channels & DMs',
-          badge: 'SLACK',
-          color: '#a855f7',
-          icon: '⚡'
-        },
-        {
-          id: 'platform-whatsapp',
-          plat: 'whatsapp',
-          label: '@whatsapp',
-          sublabel: 'WhatsApp Platform · Dispatch across WhatsApp chats & groups',
-          badge: 'WHATSAPP',
-          color: '#22c55e',
-          icon: '📱'
-        },
-        {
-          id: 'platform-teams',
-          plat: 'teams',
-          label: '@teams',
-          sublabel: 'Microsoft Teams Platform · Dispatch across Teams channels & chats',
-          badge: 'TEAMS',
-          color: '#3b82f6',
-          icon: '👥'
-        }
-      ]
-
-      for (const p of platforms) {
+      // 1A. Platform applications (@slack, @whatsapp, @teams): only the ones whose power is on
+      for (const p of visiblePlatformMentions(powers)) {
         seen.add(p.plat)
         accounts.push({
           id: p.id,
@@ -95,7 +69,7 @@ export default function ComposerAutocompletePopover({
       // 1B. Project Workspace Accounts (e.g. @Ashutosh-testing, @AgentWork)
       for (const s of sources) {
         if (s.enabled === false) continue
-        if (s.role === 'ours') continue
+        if (s.role === 'ours' || !platformAllowed(powers, s.platform)) continue
         const plat = (s.platform || 'slack').toLowerCase()
         const rawName = s.workspaceName?.trim() || plat
         const cleanToken = rawName.replace(/[^a-zA-Z0-9_-]/g, '') || plat
@@ -363,7 +337,7 @@ export default function ComposerAutocompletePopover({
     }
 
     return []
-  }, [trigger, query, sources, channels])
+  }, [trigger, query, sources, channels, powers])
 
   // Reset selected index when items change
   useEffect(() => {

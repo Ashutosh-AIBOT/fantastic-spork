@@ -43,7 +43,7 @@
   "src/renderer/src/components/dashboard/CardRemoveOrDeleteModal.tsx": 325,
   "src/renderer/src/components/dashboard/chat/chat-head.tsx": 407,
   "src/renderer/src/components/dashboard/CompactCard.tsx": 504,
-  "src/renderer/src/components/dashboard/ComposerAutocompletePopover.tsx": 549,
+  "src/renderer/src/components/dashboard/ComposerAutocompletePopover.tsx": 523,
   "src/renderer/src/components/dashboard/CosmicSidebarNav.tsx": 551,
   "src/renderer/src/components/dashboard/CosmicWorkspaceView.tsx": 432,
   "src/renderer/src/components/dashboard/DashboardPage.tsx": 1407,

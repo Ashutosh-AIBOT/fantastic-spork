@@ -6,9 +6,12 @@ import type {
   ProjectSourceChannel
 } from '../../../../../shared/dashboard-contract'
 import ComposerAutocompletePopover, { AutocompleteItem } from '../ComposerAutocompletePopover'
+import { useDashboardStore } from '../../../hooks/useDashboard'
 import { extractDirectSendText, isSlashCommandOrExplicitDispatch } from './chat-helpers'
 
 export interface ChatComposerBarProps {
+  /** The card this composer belongs to; its powers decide which `@` platforms are offered. */
+  projectId?: string
   mode: string
   socialSource?: ProjectSource | null
   sources?: ProjectSource[]
@@ -40,6 +43,7 @@ export interface ChatComposerBarProps {
 }
 
 export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
+  projectId,
   mode,
   socialSource,
   sources,
@@ -69,6 +73,7 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
   platformName,
   liveMessage
 }) => {
+  const powers = useDashboardStore((s) => s.snapshot?.projects.find((p) => p.project.id === projectId)?.project.powers)
   const canSend =
     !streaming &&
     !sendingReply &&
@@ -169,6 +174,7 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
             sources={sources || (socialSource ? [socialSource] : [])}
             channels={allAvailableChannels}
             isScoped={mode === 'social' && Boolean(activeChannel)}
+            powers={powers}
             onSelect={onSelectAutocomplete}
             onClose={() => setAutocompleteTrigger(null)}
           />
