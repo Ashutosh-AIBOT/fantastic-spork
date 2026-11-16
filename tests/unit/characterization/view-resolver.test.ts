@@ -7,8 +7,8 @@ import {
 } from '../../../src/main/profiles/view-resolver'
 
 /**
- * T02 characterization of resolveViewForApp. Cases marked BUG-I2 pin the cross-card/profile
- * fallback that T38 will remove; that ticket must change those expectations deliberately.
+ * Characterization of resolveViewForApp. With a project/profile scope the result is strict (#12):
+ * never another card's or profile's view, and ids match exactly (proj-1 never matches proj-10).
  */
 function fakeView(url: string, destroyed = false): WebContentsView {
   return {
@@ -57,22 +57,28 @@ describe('resolveViewForApp (current behaviour)', () => {
     expect(resolveViewForApp(views, null, 'teams', undefined, 'prof-1')).toBeNull()
   })
 
-  it('BUG-I2: returns ANOTHER card\'s loaded view when this card has none (cross-card leak)', () => {
+  it('never returns ANOTHER card\'s view when this card has none', () => {
     const foreign = fakeView(SLACK)
     const views = new Map([[cardViewKey('other-card', 'slack'), foreign]])
-    expect(resolveViewForApp(views, null, 'slack', 'proj-1', 'prof-1')).toBe(foreign)
+    expect(resolveViewForApp(views, null, 'slack', 'proj-1', 'prof-1')).toBeNull()
   })
 
-  it('BUG-I2: returns ANOTHER profile\'s view when nothing else matches', () => {
+  it('never returns ANOTHER profile\'s view when nothing else matches', () => {
     const foreign = fakeView(SLACK)
     const views = new Map([[viewKey('other-profile', 'slack'), foreign]])
-    expect(resolveViewForApp(views, null, 'slack', undefined, 'prof-1')).toBe(foreign)
+    expect(resolveViewForApp(views, null, 'slack', undefined, 'prof-1')).toBeNull()
   })
 
-  it('BUG-I2: card embed key matches by substring, so proj-1 also matches proj-10', () => {
-    const wrong = fakeView(SLACK)
-    const views = new Map([[cardViewKey('proj-10', 'slack'), wrong]])
-    expect(resolveViewForApp(views, cardViewKey('proj-10', 'slack'), 'slack', 'proj-1', 'prof-1')).toBe(wrong)
+  it('unscoped calls may still find any loaded view for the app (legacy)', () => {
+    const any = fakeView(SLACK)
+    const views = new Map([[viewKey('some-profile', 'slack'), any]])
+    expect(resolveViewForApp(views, null, 'slack')).toBe(any)
+  })
+
+  it('card embed key matches exactly: proj-1 never matches proj-10', () => {
+    const other = fakeView(SLACK)
+    const views = new Map([[cardViewKey('proj-10', 'slack'), other]])
+    expect(resolveViewForApp(views, cardViewKey('proj-10', 'slack'), 'slack', 'proj-1', 'prof-1')).toBeNull()
   })
 
   it('falls back to a not-yet-loaded card view, then profile view (step 5)', () => {

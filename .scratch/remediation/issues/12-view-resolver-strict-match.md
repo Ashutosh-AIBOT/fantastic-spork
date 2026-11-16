@@ -6,8 +6,8 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Missing view returns none, not a neighbour's view
-- [ ] proj-1 never matches proj-10
-- [ ] The characterization tests that pinned the leak are updated deliberately
+- [x] Missing view returns none, not a neighbour's view
+- [x] proj-1 never matches proj-10
+- [x] The characterization tests that pinned the leak are updated deliberately

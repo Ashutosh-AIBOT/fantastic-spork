@@ -33,6 +33,15 @@ export function isLoadedForApp(v: WebContentsView | null | undefined, appId: App
   }
 }
 
+function viewKeyMatchesApp(key: string, appId: AppId): boolean {
+  return key.endsWith(`:${appId}`)
+}
+
+/**
+ * Finds the live view for an app. When a project (card) or profile is given the result is STRICT:
+ * only that card's or profile's own view (exact key match) can be returned, never a neighbour's.
+ * Only a call with no scope at all may fall back to "any view for this app" (legacy, unscoped use).
+ */
 export function resolveViewForApp(
   views: Map<string, WebContentsView>,
   cardEmbedKey: string | null,
@@ -40,65 +49,41 @@ export function resolveViewForApp(
   projectId?: string,
   profileId?: string
 ): WebContentsView | null {
-  // 1. If currently embedded card view matches this appId and is loaded, prioritize it
+  const live = (v: WebContentsView | null | undefined): v is WebContentsView =>
+    Boolean(v && !v.webContents.isDestroyed())
+  const scoped = Boolean(projectId || profileId)
+
+  // 1. The currently embedded card view, when it is exactly this project's (or any, if unscoped)
   if (cardEmbedKey) {
-    const activeCardView = views.get(cardEmbedKey)
-    if (
-      activeCardView &&
-      !activeCardView.webContents.isDestroyed() &&
-      (cardEmbedKey.endsWith(`-${appId}`) || cardEmbedKey.includes(`-${appId}`)) &&
-      (!projectId || cardEmbedKey.includes(projectId))
-    ) {
-      if (isLoadedForApp(activeCardView, appId)) {
-        return activeCardView
-      }
+    const embed = views.get(cardEmbedKey)
+    const owned = projectId
+      ? cardEmbedKey === cardViewKey(projectId, appId)
+      : !scoped && viewKeyMatchesApp(cardEmbedKey, appId)
+    if (live(embed) && owned && isLoadedForApp(embed, appId)) return embed
+  }
+
+  const cardView = projectId ? views.get(cardViewKey(projectId, appId)) : undefined
+  const profileView = profileId ? views.get(viewKey(profileId, appId)) : undefined
+
+  // 2-3. This project's card view, then this profile's view, when loaded
+  if (live(cardView) && isLoadedForApp(cardView, appId)) return cardView
+  if (live(profileView) && isLoadedForApp(profileView, appId)) return profileView
+
+  // 4. Unscoped only: any loaded view for this app
+  if (!scoped) {
+    for (const [key, view] of views.entries()) {
+      if (viewKeyMatchesApp(key, appId) && live(view) && isLoadedForApp(view, appId)) return view
     }
   }
 
-  // 2. Check card view for project if loaded
-  if (projectId) {
-    const cardView = views.get(cardViewKey(projectId, appId))
-    if (cardView && !cardView.webContents.isDestroyed() && isLoadedForApp(cardView, appId)) {
-      return cardView
-    }
-  }
+  // 5. Not loaded yet: this project's card view, then this profile's view
+  if (live(cardView)) return cardView
+  if (live(profileView)) return profileView
 
-  // 3. Check profile view if loaded
-  if (profileId) {
-    const profileView = views.get(viewKey(profileId, appId))
-    if (profileView && !profileView.webContents.isDestroyed() && isLoadedForApp(profileView, appId)) {
-      return profileView
-    }
-  }
-
-  // 4. Check any view for this appId that is loaded
-  for (const [key, view] of views.entries()) {
-    if (
-      (key.endsWith(`:${appId}`) || key.includes(`-${appId}`)) &&
-      !view.webContents.isDestroyed() &&
-      isLoadedForApp(view, appId)
-    ) {
-      return view
-    }
-  }
-
-  // 5. Fallback if not yet loaded: project cardView first, then profileView
-  if (projectId) {
-    const cardView = views.get(cardViewKey(projectId, appId))
-    if (cardView && !cardView.webContents.isDestroyed()) return cardView
-  }
-  if (profileId) {
-    const profileView = views.get(viewKey(profileId, appId))
-    if (profileView && !profileView.webContents.isDestroyed()) return profileView
-  }
-
-  // 6. Final fallback: any view matching appId
-  for (const [key, view] of views.entries()) {
-    if (
-      (key.endsWith(`:${appId}`) || key.includes(`-${appId}`)) &&
-      !view.webContents.isDestroyed()
-    ) {
-      return view
+  // 6. Unscoped only: any view for this app
+  if (!scoped) {
+    for (const [key, view] of views.entries()) {
+      if (viewKeyMatchesApp(key, appId) && live(view)) return view
     }
   }
   return null
