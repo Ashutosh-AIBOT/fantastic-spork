@@ -4,9 +4,9 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done for detection and hiding (DOM overlay watcher feeds the existing embed logic; re-asserts hidden while an overlay is open). Follow-up: remove the ~40 ad hoc setEmbedVisible call sites. Needs a visual check in the running app.
 
-- [ ] Any open dialog hides the native page
-- [ ] Closing the last overlay restores it exactly once
-- [ ] Two overlapping overlays keep it hidden until both close
-- [ ] Pure controller with unit tests; app wired to it
+- [x] Any open dialog hides the native page
+- [x] Closing the last overlay restores it exactly once
+- [x] Two overlapping overlays keep it hidden until both close
+- [x] Pure controller with unit tests; app wired to it

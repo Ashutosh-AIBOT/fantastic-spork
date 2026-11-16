@@ -409,7 +409,7 @@ function App(): React.JSX.Element {
     !createCardModalOpen
   )
 
-  const topbarMenuOpen = useTopbarMenuStore((s) => s.open) // a top-bar dropdown is open
+  const topbarMenuOpen = useTopbarMenuStore((s) => s.open || s.overlayOpen) // dropdown or any modal/drawer is open
   const isAnyOverlayModalOpen = Boolean(
     controlModalSource ||
     unifiedSettingsOpen ||
