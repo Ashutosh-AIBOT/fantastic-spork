@@ -32,7 +32,7 @@ src/
   main/ preload/ renderer/ shared/   the app shell
 ```
 
-**Not moved yet (still in the shell):** the freelancer card UI (`renderer/.../dashboard`), the Xomni chat and agent services (`main/dashboard/chat-*`, `agent-*`), the renderer screens of Slack, WhatsApp and Teams, and the shared UI kit. Two shims at `src/main/slack/` exist only for files another session is still editing.
+**Not moved yet (still in the shell):** the freelancer card UI (`renderer/.../dashboard`), the Xomni services that need the app's stores (`main/dashboard/chat-service`, `agent-actions/`, `chat-send/`, `chat-read/`, `agent-action-detector`), and the shared UI kit. Slack, WhatsApp and Teams screens and Xomni's six pure rule files are moved. Two shims at `src/main/slack/` exist only for files another session is still editing.
 
 ## Rules that tests enforce
 - A card, suite or Xomni part imports only itself, `components/` and `shared/`; never a sibling.
