@@ -9,16 +9,9 @@ import { modKey } from '../../lib/shortcut-label'
 import AiSettingsForm from './AiSettingsForm'
 import { LogsObservabilityTab } from './LogsObservabilityTab'
 import { ScrapeLogsTab } from './ScrapeLogsTab'
-export type SettingsTabKey =
-  | 'general'
-  | 'dashboard'
-  | 'sidebar'
-  | 'ai'
-  | 'accounts'
-  | 'logs'
-  | 'scrape-logs'
-  | 'maintenance'
-  | 'advance'
+import { GlobalActivity } from './GlobalActivity'
+import { GLOBAL_NAV_ITEMS, type SettingsTabKey } from './global-settings-nav'
+export type { SettingsTabKey }
 
 interface UnifiedSettingsModalProps {
   open: boolean
@@ -165,17 +158,7 @@ export function UnifiedSettingsModal({
         : 'Not configured'
     : 'Checking…'
 
-  const allNavItems: Array<{ key: SettingsTabKey; label: string; icon: string }> = [
-    { key: 'general', label: 'Preferences & Appearance', icon: '🎨' },
-    { key: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { key: 'advance', label: 'Advance Control', icon: '🎛️' },
-    { key: 'sidebar', label: 'Sidebar & Navigation', icon: '📑' },
-    { key: 'ai', label: 'Global AI & NVIDIA NIM', icon: '🤖' },
-    { key: 'accounts', label: 'Accounts & Workspaces', icon: '👥' },
-    { key: 'logs', label: 'App Logs', icon: '📜' },
-    { key: 'scrape-logs', label: 'Scrape Logs', icon: '🕷️' },
-    { key: 'maintenance', label: 'System & Maintenance', icon: '🛡️' }
-  ]
+  const allNavItems = GLOBAL_NAV_ITEMS
 
   const visibleNavItems = isAdvanceMode
     ? allNavItems
@@ -2025,6 +2008,7 @@ export function UnifiedSettingsModal({
             )}
 
             {activeTab === 'logs' && <LogsObservabilityTab />}
+            {activeTab === 'activity' && <GlobalActivity />}
             {activeTab === 'scrape-logs' && <ScrapeLogsTab />}
           </main>
         </div>
