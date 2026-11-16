@@ -116,6 +116,20 @@ Then add a **project card**, connect Slack / Teams / WhatsApp to it from the car
 
 The result (with the answer text) comes back into the parent chat and the whole exchange is saved in both chats.
 
+### AgentWork control
+
+Open the **AgentWork** mode of a card for its control panel (tabs: **Agents**, **Audits**, **Logs**, **API**). It talks to the AgentWork portal (`https://agents.excellencetechnologies.in`) through that card's own isolated session.
+
+- **Status**: Connected, Sign in needed, or Cannot reach. Press **Sign in** (opens a sandboxed window), then **Re-check**.
+- **Audits**: Security, Quality, QA, Two-Axis Review and Release Gate. A run shows *Finished* only when the portal reports it, and failures show the real reason. Nothing is ever reported as passed unless AgentWork said so.
+- **Parent chat commands** (the message must start with `@agentwork`):
+
+| You type | What happens |
+|---|---|
+| `@agentwork /security : src/main` | starts the audit (also `/quality`, `/qa`, `/two-axis`, `/gate`); the text after the colon is the scope |
+| `@agentwork /task : summarise open risks` | sends a free task |
+| `@agentwork /status` / `@agentwork /agents` | connection status / the portal's agent list |
+
 **Inside a channel (child agent chat)**: plain text is posted to that channel; `/ai-ans : request`, `/ask : question`, `/scrape`, `/help` are commands.
 
 ---

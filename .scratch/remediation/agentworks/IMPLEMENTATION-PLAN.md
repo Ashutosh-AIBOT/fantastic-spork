@@ -69,3 +69,31 @@ No eslint (machine not confirmed clean). No push.
   in source). The client treats unknown routes as `http_error`/`bad_response`, never as success.
 - Google sign-in inside Electron may be blocked by Google; S4 reuses the app's existing browser-UA approach and
   falls back to opening the portal in the system browser with a clear message.
+
+## Status (local branch `feat/agentworks-connector-model`, not pushed)
+
+| Slice | State | Commit |
+|---|---|---|
+| S1 contracts + audit prompts | done | f40758b |
+| S2 portal client | done | 856cc1b |
+| S3 IPC + preload, S4 session status + sign-in window | done | 342248e |
+| S5 store, S6 panel | done | 76248f2 |
+| S7 run history | done | ddce2ff |
+| S8 `@agentwork` chat commands | done | 8e21b1a |
+| S9 hardening + docs | done (this commit) | |
+
+### Changes against the plan
+- D7: the control surface is a PANEL in the existing Xomni "agentwork" mode (it replaced the dead "not connected yet"
+  placeholder), not a modal behind the right-rail button. No new setting was needed: nothing calls the portal until that
+  mode is opened.
+- D8: `@agentwork` is its own command path (message must START with `@agentwork /<command>`); it does not go through
+  the platform-child delegation, so Slack/Teams/WhatsApp behaviour is unchanged.
+- To make room under the file-size ratchet, a startup cleanup block and the network preload bridge were moved out of
+  `main/index.ts` and `preload/index.ts` (no behaviour change); baselines were lowered, never raised.
+
+### Not done / follow-ups
+- `/api/health` and `/api/agent-directory` are unverified against the live portal; the client reports unknown routes as errors.
+- Run events are only as good as the portal's event types; run status is inferred from them (finished / failed / running).
+- Real Google sign-in inside Electron has not been exercised on this machine (the app was not launched).
+- Audit trail in the durable log stream (#16) and metrics pages (#31) still depend on the logging tickets (#17, #24).
+- Sender validation for the new IPC channels is covered by ticket #03 for all channels.
