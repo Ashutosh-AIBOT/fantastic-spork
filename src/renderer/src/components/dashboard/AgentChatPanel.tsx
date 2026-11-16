@@ -8,6 +8,7 @@ import type {
   ProjectSourceChannel
 } from '../../../../shared/dashboard-contract'
 import SocialChannelSidebar from './SocialChannelSidebar'
+import { AgentWorkPanel } from '../agentwork'
 import type { AutocompleteItem } from './ComposerAutocompletePopover'
 import type { XomniModeKey } from './workspace-nav'
 import { emitXomniSync, subscribeXomniSync } from './xomni-sync'
@@ -761,14 +762,7 @@ export default function AgentChatPanel({
     [autocompleteTrigger, activeChannel, draft, sendDirectPlatformReply, send]
   )
 
-  if (mode === 'agentwork') {
-    return (
-      <div className="ws-agent-empty">
-        <p className="ws-agent-empty-title">AgentWork is not connected yet</p>
-        <p className="ws-agent-empty-hint">Add the AgentWork MCP server in Settings.</p>
-      </div>
-    )
-  }
+  if (mode === 'agentwork') return <AgentWorkPanel projectId={projectId} projectName={projectName} />
 
   const liveMessage = failure
     ? 'Chat error'

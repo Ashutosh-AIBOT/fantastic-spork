@@ -1,0 +1,37 @@
+/* AgentWork control panel (components/agentwork). */
+.aw-panel { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 12px; overflow: auto; color: var(--text); }
+.aw-head { display: flex; flex-direction: column; gap: 8px; }
+.aw-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.aw-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border-panel); border-radius: 10px; background: var(--surface-2); font-size: 12px; }
+.aw-status-ready { border-color: var(--accent); }
+.aw-status-signed_out, .aw-status-unreachable { border-color: var(--warn); }
+.aw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: none; }
+.aw-status-ready .aw-dot, .aw-dot-on { background: var(--accent); }
+.aw-status-signed_out .aw-dot, .aw-status-unreachable .aw-dot { background: var(--warn); }
+.aw-status-text { flex: 1; min-width: 160px; }
+.aw-hint, .aw-sub, .aw-empty { color: var(--text-muted); font-size: 12px; }
+.aw-error { color: var(--danger); font-size: 12px; margin: 4px 0; }
+.aw-btn { border: 1px solid var(--border-btn); background: transparent; color: var(--text); border-radius: var(--radius-pill); padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.aw-btn:hover:not(:disabled) { background: var(--hover); }
+.aw-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.aw-btn-primary { border-color: var(--accent); color: var(--accent); }
+.aw-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.aw-tab-btn { border: 0; background: transparent; color: var(--text-muted); padding: 6px 12px; font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; }
+.aw-tab-btn.is-active { color: var(--text); border-bottom-color: var(--accent); }
+.aw-tab { display: flex; flex-direction: column; gap: 10px; }
+.aw-tab h4 { margin: 4px 0 0; font-size: 13px; }
+.aw-list, .aw-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.aw-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.aw-row > div { flex: 1; min-width: 0; }
+.aw-chip { border: 1px solid var(--border); border-radius: var(--radius-chip); padding: 1px 8px; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.aw-run-failed { border-color: var(--danger); }
+.aw-run-finished { border-color: var(--accent); }
+.aw-form, .aw-toolbar { display: flex; flex-direction: column; gap: 6px; }
+.aw-toolbar { flex-direction: row; }
+.aw-form input, .aw-form textarea, .aw-scope, .aw-toolbar select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 12px; }
+.aw-scope { min-height: 56px; resize: vertical; }
+.aw-events li { font-size: 12px; padding: 4px 6px; border-radius: 6px; }
+.aw-event-error { color: var(--danger); }
+.aw-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 12px; }
+.aw-kv dt { color: var(--text-muted); }
+.aw-kv dd { margin: 0; word-break: break-all; }
