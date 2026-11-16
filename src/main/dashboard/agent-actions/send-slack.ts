@@ -1,5 +1,6 @@
 import { log } from '../../logging'
 import { resolveProjectChannel } from '../agent-channel-resolver'
+import { powerRefusalFor } from './power'
 import { refuse } from './reply'
 import { sendReply, type SendOutcome } from './send-slack-reply'
 import type { ActionRunner } from './types'
@@ -17,6 +18,8 @@ export const sendSlack: ActionRunner = async (action, ctx) => {
     const resolved = resolveProjectChannel(project, targetQuery)
     if (!resolved) { out.notFound.push(targetQuery); continue }
     const { channel } = resolved
+    const noPower = powerRefusalFor(project, resolved.source?.platform ?? 'slack')
+    if (noPower) { out.failed.push({ id: channel.id, name: channel.name, error: noPower }); continue }
     // Strict security guardrail: check agentWrite permission
     if (!channel.agentWrite) {
       out.locked.push({ id: channel.id, name: channel.name })

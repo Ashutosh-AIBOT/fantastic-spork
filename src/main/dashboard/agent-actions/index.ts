@@ -1,5 +1,6 @@
 import { chatOnlyQuery } from './chat-only-query'
 import { generateAiReply } from './generate-ai-reply'
+import { gateAction } from './power'
 import { listCapabilities } from './list-capabilities'
 import { readChannel } from './read-channel'
 import { sendSlack } from './send-slack'
@@ -24,5 +25,6 @@ const RUNNERS: Record<AgentAction['type'], ActionRunner> = {
 /** Executes the resolved agent action against backend dependencies. Unknown actions are left unhandled. */
 export async function executeAgentAction(action: AgentAction, ctx: AgentActionContext): Promise<AgentActionResult> {
   const run = RUNNERS[action.type]
-  return run ? run(action, ctx) : { handled: false, ok: false, replyMarkdown: '' }
+  if (!run) return { handled: false, ok: false, replyMarkdown: '' }
+  return gateAction(action, ctx.project) ?? run(action, ctx)
 }

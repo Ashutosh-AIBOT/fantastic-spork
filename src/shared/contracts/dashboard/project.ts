@@ -1,5 +1,6 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
 import type { ProjectAgentPromptSettings } from '../../agent-audit-types'
+import type { CardPowers } from '../../powers'
 import type { PersonRole } from './metrics'
 import type { DashboardAppId, DashboardMonitor, DashboardTokenSource, ProjectSource, ProjectWorkflowStatus } from './sources'
 
@@ -104,6 +105,8 @@ export interface DashboardProject {
   hiddenInSidebar?: boolean
   /** Additive multi-source model (SLK-1) */
   sources?: ProjectSource[]
+  /** Suites switched on for this card. Absent on older cards, which keep working unchanged (see shared/powers). */
+  powers?: CardPowers
   sourcePreference?: 'token_first' | 'browser_only'
   /** Automation mode: per_approval = confirm dialog before scrape, autonomous = direct, scheduled = cron */
   scrapeMode?: 'per_approval' | 'autonomous' | 'scheduled'

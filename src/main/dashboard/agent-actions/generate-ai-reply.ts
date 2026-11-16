@@ -2,6 +2,7 @@ import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
 import { log } from '../../logging'
 import { normalizePlatformName, resolveProjectChannel } from '../agent-channel-resolver'
 import { synthesizeReply } from './ai-reply-text'
+import { powerRefusalFor } from './power'
 import { clockTime, refuse, wrapCardReply } from './reply'
 import type { ActionRunner } from './types'
 
@@ -15,6 +16,8 @@ export const generateAiReply: ActionRunner = async (action, ctx) => {
   const resolved = resolveProjectChannel(project, targetQuery)
   if (!resolved) return refuse(action, `Could not find channel or contact matching "${targetQuery}".`)
   const { channel } = resolved
+  const noPower = powerRefusalFor(project, resolved.source?.platform ?? 'slack')
+  if (noPower) return refuse(action, noPower)
   if (!channel.agentWrite) {
     return wrapCardReply({ handled: true, action, ok: false, cardType: 'permission_denied', cardData: { channelId: channel.id, channelName: channel.name }, replyMarkdown: permissionText(channel.name) })
   }

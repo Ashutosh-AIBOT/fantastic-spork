@@ -1,5 +1,6 @@
 import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
 import { resolveProjectChannel } from '../agent-channel-resolver'
+import { powerRefusalFor } from './power'
 import { refuse, wrapCardReply } from './reply'
 import type { ActionRunner } from './types'
 
@@ -11,6 +12,8 @@ export const readChannel: ActionRunner = async (action, ctx) => {
   const resolved = resolveProjectChannel(project, targetQuery)
   if (!resolved) return refuse(action, `Channel **#${targetQuery}** was not found in this project's monitored sources. Check the channel list in Workspace Control.`)
   const { channel } = resolved
+  const noPower = powerRefusalFor(project, resolved.source?.platform ?? 'slack')
+  if (noPower) return refuse(action, noPower)
   if (!chatService) return refuse(action, 'Chat service is unavailable.')
   try {
     let page = await chatService.loadMessages({ projectId, channelId: channel.id, source: 'client', limit })
