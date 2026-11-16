@@ -6,6 +6,7 @@ import type {
   AgentWorkSessionState
 } from '../../../../shared/contracts/agentwork'
 import type { AgentWorkApi } from '../../../../shared/contracts/ipc'
+import { loadRuns, saveRuns } from './run-history'
 import { deriveRunStatus, type RunStatus } from './run-status'
 
 export type PortalState = 'unknown' | 'checking' | AgentWorkSessionState
@@ -56,9 +57,11 @@ const NO_BRIDGE = 'The AgentWork bridge is not available in this window.'
 /** One store, state keyed by card id, so cards never share agents, runs or events. */
 export function createAgentWorkStore(getApi: () => AgentWorkApi | undefined) {
   return create<State>((set, get) => {
-    const slice = (id: string): ProjectSlice => get().byProject[id] ?? emptySlice()
-    const patch = (id: string, p: Partial<ProjectSlice>): void =>
-      set((s) => ({ byProject: { ...s.byProject, [id]: { ...(s.byProject[id] ?? emptySlice()), ...p } } }))
+    const slice = (id: string): ProjectSlice => get().byProject[id] ?? { ...emptySlice(), runs: loadRuns(id) }
+    const patch = (id: string, p: Partial<ProjectSlice>): void => {
+      set((s) => ({ byProject: { ...s.byProject, [id]: { ...(s.byProject[id] ?? { ...emptySlice(), runs: loadRuns(id) }), ...p } } }))
+      if (p.runs) saveRuns(id, p.runs)
+    }
     const patchRun = (id: string, runId: string, p: Partial<AgentWorkRun>): void =>
       patch(id, { runs: slice(id).runs.map((r) => (r.id === runId ? { ...r, ...p } : r)) })
 

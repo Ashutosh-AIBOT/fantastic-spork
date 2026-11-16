@@ -90,4 +90,40 @@ describe('agentwork store', () => {
     const s2 = createAgentWorkStore(() => bad)
     expect(await s2.getState().createAgent('A', { name: 'n', role: 'r' })).toMatchObject({ ok: false, reason: 'http_error' })
   })
+
+  describe('run history (S7)', () => {
+    it('survives a restart per card and keeps cards separate', async () => {
+      window.localStorage.clear()
+      const api = makeApi()
+      const first = createAgentWorkStore(() => api)
+      await first.getState().startRun('A', { auditId: 'qa', title: 'QA', query: 'q' })
+      await first.getState().startRun('B', { title: 'Other', query: 'q' })
+      const second = createAgentWorkStore(() => api)
+      await second.getState().refreshStatus('A')
+      await second.getState().refreshStatus('B')
+      expect(second.getState().byProject.A.runs.map((r) => r.title)).toEqual(['QA'])
+      expect(second.getState().byProject.B.runs.map((r) => r.title)).toEqual(['Other'])
+      expect(second.getState().byProject.A.runs[0]).toMatchObject({ status: 'running', sessionId: 's1' })
+    })
+
+    it('never stores the task text, and a run left "sending" comes back as failed', async () => {
+      window.localStorage.clear()
+      const never = makeApi({ dispatch: vi.fn(() => new Promise(() => undefined)) as never })
+      const store = createAgentWorkStore(() => never)
+      void store.getState().startRun('A', { title: 'Stuck', query: 'SECRET-PROMPT-TEXT' })
+      await Promise.resolve()
+      const raw = window.localStorage.getItem('agentwork-runs:A') ?? ''
+      expect(raw).not.toContain('SECRET-PROMPT-TEXT')
+      const after = createAgentWorkStore(() => makeApi())
+      await after.getState().refreshStatus('A')
+      expect(after.getState().byProject.A.runs[0]).toMatchObject({ status: 'failed', error: 'The app closed before the task was sent.' })
+    })
+
+    it('ignores corrupt storage', async () => {
+      window.localStorage.setItem('agentwork-runs:A', '{not json')
+      const store = createAgentWorkStore(() => makeApi())
+      await store.getState().refreshStatus('A')
+      expect(store.getState().byProject.A.runs).toEqual([])
+    })
+  })
 })

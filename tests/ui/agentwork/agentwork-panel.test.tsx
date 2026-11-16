@@ -27,7 +27,10 @@ function installApi(over: Record<string, unknown> = {}) {
 const renderPanel = (id = 'card-1') => render(<AgentWorkPanel projectId={id} projectName="Acme" />)
 const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
 
-beforeEach(() => useAgentWorkStore.setState({ byProject: {} }))
+beforeEach(() => {
+  window.localStorage.clear()
+  useAgentWorkStore.setState({ byProject: {} })
+})
 afterEach(() => {
   cleanup()
   delete (window as unknown as { api?: unknown }).api
