@@ -510,7 +510,6 @@ export class MonitorStore {
     try {
       const raw = await readFile(this.filePath, 'utf8')
       const data = JSON.parse(raw) as MonitorFile
-      let dirty = false
 
       if (Array.isArray(data.projects)) {
         for (const project of data.projects) {
@@ -531,7 +530,6 @@ export class MonitorStore {
                 if (!s.workspaceName || s.workspaceName === 'Personal' || s.workspaceName === 'default') {
                   s.workspaceName = project.teamName || 'Slack Workspace'
                 }
-                dirty = true
               }
             }
           }
@@ -543,8 +541,7 @@ export class MonitorStore {
                 for (const c of s.channels ?? []) {
                   if (data.channelOwners[c.id] === 'teams-home' || !data.channelOwners[c.id]) {
                     data.channelOwners[c.id] = effectiveSlackTeamId
-                    dirty = true
-                  }
+                      }
                 }
               }
             }
@@ -552,9 +549,9 @@ export class MonitorStore {
         }
       }
 
-      if (dirty) {
-        void this.write(data).catch(() => {})
-      }
+      // The heal above is deterministic and re-applied on every read, and the next real write
+      // persists it. A background write here raced with real writes and could overwrite newer
+      // data with a stale snapshot (BUG-F1), so reads never write.
 
       return data
     } catch {

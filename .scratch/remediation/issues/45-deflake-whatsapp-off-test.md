@@ -6,8 +6,8 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done (root cause: MonitorStore.read() fired a background write that could overwrite newer data; reads no longer write)
 
-- [ ] Passes 200 repeated runs
-- [ ] Root cause documented in the test
-- [ ] No retries or skips used
+- [x] Passes 200 repeated runs
+- [x] Root cause documented in the test
+- [x] No retries or skips used
