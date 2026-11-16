@@ -2,7 +2,6 @@
   "src/main/dashboard/agent-action-detector.ts": 363,
   "src/main/dashboard/agent-action-engine.ts": 708,
   "src/main/dashboard/ai-provider.ts": 363,
-  "src/main/dashboard/chat-service.ts": 524,
   "src/main/dashboard/insights.ts": 575,
   "src/main/dashboard/metrics.ts": 450,
   "src/main/dashboard/monitor-store.ts": 551,
