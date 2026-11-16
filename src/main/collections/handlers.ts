@@ -2,7 +2,7 @@ import type {
   CollectionsResult, PowerRow, PowerSetRequest, PowersView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../../shared/contracts/collections'
 import type { DashboardProject } from '../../shared/dashboard-contract'
-import { isGated, powerState } from '../../shared/powers'
+import { isGated, powerHealth } from '../../shared/powers'
 import { suiteRegistry } from '../../shared/suites'
 import { TraceBuffer } from '../../shared/trace'
 import { setCardPower } from '../dashboard/card-powers'
@@ -24,10 +24,10 @@ const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 function viewOf(project: DashboardProject): PowersView {
   const powers: PowerRow[] = suiteRegistry.list().map((s) => {
     const entry = project.powers?.[s.id]
-    return {
-      id: s.id, name: s.name, icon: s.icon, group: 'full-control', state: powerState(project.powers, s.id),
-      ...(entry?.enabled && entry.reason ? { reason: entry.reason } : {}), ...(entry ? { addedAt: entry.addedAt } : {})
-    }
+    const base = { id: s.id, name: s.name, icon: s.icon, group: 'full-control' as const }
+    if (!entry?.enabled) return { ...base, state: 'not-added' as const, ...(entry ? { addedAt: entry.addedAt } : {}) }
+    const health = powerHealth(project.sources, s.id)
+    return { ...base, state: health.status, ...(health.reason ? { reason: health.reason } : {}), addedAt: entry.addedAt }
   })
   return { projectId: project.id, gated: isGated(project.powers), powers }
 }
