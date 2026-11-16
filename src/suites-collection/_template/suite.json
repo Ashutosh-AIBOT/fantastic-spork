@@ -1,0 +1,27 @@
+{
+  "id": "my-site",
+  "group": "full-control",
+  "name": "My Site",
+  "version": "1.0.0",
+  "icon": "\ud83d\udd0c",
+  "urlPatterns": [
+    {
+      "host": "app.example.com"
+    }
+  ],
+  "provides": [
+    "session",
+    "observability",
+    "control-page",
+    "logs",
+    "agent",
+    "permissions",
+    "health",
+    "split"
+  ],
+  "permissions": [
+    "read-messages",
+    "send-messages"
+  ],
+  "needsLogin": true
+}

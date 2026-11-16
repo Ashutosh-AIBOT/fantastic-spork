@@ -1,0 +1,11 @@
+{
+  "cards": [
+    "freelancer"
+  ],
+  "suites": [
+    "full-control/slack",
+    "full-control/whatsapp",
+    "full-control/teams",
+    "full-control/agentwork"
+  ]
+}

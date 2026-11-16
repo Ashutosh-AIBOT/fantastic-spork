@@ -1,0 +1,31 @@
+{
+  "id": "slack-full-control",
+  "group": "full-control",
+  "name": "Slack",
+  "version": "1.0.0",
+  "icon": "\ud83d\udcac",
+  "urlPatterns": [
+    {
+      "host": "app.slack.com"
+    },
+    {
+      "host": "*.slack.com"
+    }
+  ],
+  "provides": [
+    "session",
+    "observability",
+    "control-page",
+    "logs",
+    "agent",
+    "permissions",
+    "health",
+    "split"
+  ],
+  "permissions": [
+    "read-messages",
+    "send-messages",
+    "list-channels"
+  ],
+  "needsLogin": true
+}

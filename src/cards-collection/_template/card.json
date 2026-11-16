@@ -1,0 +1,20 @@
+{
+  "id": "my-card",
+  "name": "My Card",
+  "icon": "\ud83d\uddc2\ufe0f",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": []
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "tabs": []
+    }
+  ],
+  "defaultPreset": "empty"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "whatsapp-full-control",
+  "group": "full-control",
+  "name": "WhatsApp",
+  "version": "1.0.0",
+  "icon": "\ud83d\udcf1",
+  "urlPatterns": [
+    {
+      "host": "web.whatsapp.com"
+    }
+  ],
+  "provides": [
+    "session",
+    "observability",
+    "control-page",
+    "logs",
+    "agent",
+    "permissions",
+    "health",
+    "split"
+  ],
+  "permissions": [
+    "read-messages",
+    "send-messages"
+  ],
+  "needsLogin": true
+}

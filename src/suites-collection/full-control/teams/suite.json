@@ -1,0 +1,33 @@
+{
+  "id": "teams-full-control",
+  "group": "full-control",
+  "name": "Microsoft Teams",
+  "version": "1.0.0",
+  "icon": "\ud83d\udc65",
+  "urlPatterns": [
+    {
+      "host": "teams.microsoft.com"
+    },
+    {
+      "host": "teams.live.com"
+    },
+    {
+      "host": "teams.cloud.microsoft"
+    }
+  ],
+  "provides": [
+    "session",
+    "observability",
+    "control-page",
+    "logs",
+    "agent",
+    "permissions",
+    "health",
+    "split"
+  ],
+  "permissions": [
+    "read-messages",
+    "send-messages"
+  ],
+  "needsLogin": true
+}

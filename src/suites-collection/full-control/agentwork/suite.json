@@ -1,0 +1,27 @@
+{
+  "id": "agentwork-full-control",
+  "group": "full-control",
+  "name": "AgentWork",
+  "version": "1.0.0",
+  "icon": "\u26a1",
+  "urlPatterns": [
+    {
+      "host": "agents.excellencetechnologies.in"
+    }
+  ],
+  "provides": [
+    "session",
+    "observability",
+    "control-page",
+    "logs",
+    "agent",
+    "permissions",
+    "health",
+    "split"
+  ],
+  "permissions": [
+    "run-audits",
+    "send-tasks"
+  ],
+  "needsLogin": true
+}

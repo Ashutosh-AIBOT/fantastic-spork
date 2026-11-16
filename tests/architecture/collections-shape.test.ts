@@ -1,0 +1,90 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { dirname, join, relative, resolve, sep } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import {
+  validateCardDescriptor, validateRegistry, validateSuiteDescriptor,
+  type CardDescriptor, type CollectionRegistry, type SuiteDescriptor
+} from '../../src/shared/collections'
+import { extractSpecifiers } from './helpers/boundaries'
+import { SRC_ROOT, countLines, readText, walk } from './helpers/source-files'
+
+/** Rules for src/cards-collection, src/suites-collection, src/xomni and src/components. */
+const MAX_LINES = 120
+const ROOTS = ['cards-collection', 'suites-collection', 'xomni', 'components']
+const json = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T
+const dirs = (d: string): string[] =>
+  existsSync(d) ? readdirSync(d).filter((n) => statSync(join(d, n)).isDirectory()).map((n) => join(d, n)) : []
+const allDirs = (d: string): string[] => dirs(d).flatMap((c) => [c, ...allDirs(c)])
+
+const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
+
+describe('registry.json', () => {
+  it('is valid', () => expect(validateRegistry(registry)).toEqual([]))
+  it.each(registry.cards)('card %s has a valid card.json named like its folder', (name) => {
+    const file = join(SRC_ROOT, 'cards-collection', name, 'card.json')
+    expect(existsSync(file)).toBe(true)
+    const card = json<CardDescriptor>(file)
+    expect(validateCardDescriptor(card)).toEqual([])
+    expect(card.id).toBe(name)
+  })
+  it.each(registry.suites)('suite %s has a valid suite.json in the right group', (name) => {
+    const file = join(SRC_ROOT, 'suites-collection', ...name.split('/'), 'suite.json')
+    expect(existsSync(file)).toBe(true)
+    const suite = json<SuiteDescriptor>(file)
+    expect(validateSuiteDescriptor(suite)).toEqual([])
+    expect(suite.group).toBe(name.split('/')[0])
+  })
+  it('templates are valid too', () => {
+    expect(validateCardDescriptor(json(join(SRC_ROOT, 'cards-collection/_template/card.json')))).toEqual([])
+    expect(validateSuiteDescriptor(json(join(SRC_ROOT, 'suites-collection/_template/suite.json')))).toEqual([])
+  })
+  it('every card and suite folder on disk is listed (nothing hidden)', () => {
+    const cards = dirs(join(SRC_ROOT, 'cards-collection')).map((d) => d.split(sep).pop()!).filter((n) => n !== '_template')
+    expect(cards.sort()).toEqual([...registry.cards].sort())
+    const suites = dirs(join(SRC_ROOT, 'suites-collection')).flatMap((g) =>
+      dirs(g).map((s) => `${g.split(sep).pop()}/${s.split(sep).pop()}`)).filter((n) => !n.includes('_template'))
+    expect(suites.sort()).toEqual([...registry.suites].sort())
+  })
+})
+
+describe.each(ROOTS)('src/%s shape', (root) => {
+  const base = join(SRC_ROOT, root)
+  it('every folder has an AGENTS.md with Purpose, Rules and Test', () => {
+    const bad = [base, ...allDirs(base)].filter((d) => {
+      const f = join(d, 'AGENTS.md')
+      if (!existsSync(f)) return true
+      const t = readText(f)
+      return !['**Purpose:**', '**Rules:**', '**Test:**'].every((h) => t.includes(h))
+    })
+    expect(bad.map((d) => relative(SRC_ROOT, d))).toEqual([])
+  })
+  it(`no source file is over ${MAX_LINES} lines`, () => {
+    const big = walk(base, (n) => /\.(ts|tsx|css)$/.test(n)).filter((f) => countLines(readText(f)) > MAX_LINES)
+    expect(big.map((f) => relative(SRC_ROOT, f))).toEqual([])
+  })
+})
+
+describe('isolation between siblings', () => {
+  const siblingOf = (root: string, depth: number, file: string): string | null => {
+    const parts = relative(join(SRC_ROOT, root), file).split(sep)
+    return parts.length > depth ? parts.slice(0, depth).join('/') : null
+  }
+  const cases: [string, number][] = [['cards-collection', 1], ['suites-collection', 2], ['xomni', 1]]
+  it.each(cases)('%s folders never import each other', (root, depth) => {
+    const found: string[] = []
+    for (const file of walk(join(SRC_ROOT, root), (n) => /\.(ts|tsx)$/.test(n))) {
+      const mine = siblingOf(root, depth, file)
+      if (!mine) continue
+      for (const spec of extractSpecifiers(readText(file)).filter((s) => s.startsWith('.'))) {
+        const target = resolve(dirname(file), spec)
+        if (!target.startsWith(join(SRC_ROOT, root) + sep)) continue
+        const theirs = siblingOf(root, depth, target + '.ts')
+        const viaIndex = root === 'xomni' && /^\.\.\/[a-z-]+\/?$/.test(spec) // xomni parts may use each other's index
+        if (theirs && theirs !== mine && !viaIndex) {
+          found.push(`${relative(SRC_ROOT, file)} -> ${spec}`)
+        }
+      }
+    }
+    expect(found).toEqual([])
+  })
+})

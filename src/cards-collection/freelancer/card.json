@@ -1,0 +1,174 @@
+{
+  "id": "freelancer",
+  "name": "Freelancer",
+  "icon": "\ud83d\udcbc",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "full-control/*",
+      "website-scrapers/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "slack",
+          "name": "Slack",
+          "type": "app",
+          "icon": "\ud83d\udcac",
+          "appId": "slack"
+        },
+        {
+          "id": "teams",
+          "name": "Microsoft Teams",
+          "type": "app",
+          "icon": "\ud83d\udc65",
+          "appId": "teams"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "type": "app",
+          "icon": "\ud83d\udcf1",
+          "appId": "whatsapp"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2 (Default): Extended",
+      "tabs": [
+        {
+          "id": "slack",
+          "name": "Slack",
+          "type": "app",
+          "icon": "\ud83d\udcac",
+          "appId": "slack"
+        },
+        {
+          "id": "teams",
+          "name": "Microsoft Teams",
+          "type": "app",
+          "icon": "\ud83d\udc65",
+          "appId": "teams"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "type": "app",
+          "icon": "\ud83d\udcf1",
+          "appId": "whatsapp"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "\ud83e\udd16",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "\u2728",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "id": "agentwork",
+          "name": "AgentWork",
+          "type": "link",
+          "icon": "\u26a1",
+          "url": "https://agents.excellencetechnologies.in"
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "label": "Option 3: All-in-One",
+      "tabs": [
+        {
+          "id": "slack",
+          "name": "Slack",
+          "type": "app",
+          "icon": "\ud83d\udcac",
+          "appId": "slack"
+        },
+        {
+          "id": "teams",
+          "name": "Microsoft Teams",
+          "type": "app",
+          "icon": "\ud83d\udc65",
+          "appId": "teams"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "type": "app",
+          "icon": "\ud83d\udcf1",
+          "appId": "whatsapp"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "\ud83e\udd16",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "\u2728",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "id": "agentwork",
+          "name": "AgentWork",
+          "type": "link",
+          "icon": "\u26a1",
+          "url": "https://agents.excellencetechnologies.in"
+        },
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "type": "link",
+          "icon": "\ud83d\udd0d",
+          "url": "https://perplexity.ai"
+        },
+        {
+          "id": "github",
+          "name": "GitHub",
+          "type": "link",
+          "icon": "\ud83d\udc19",
+          "url": "https://github.com"
+        },
+        {
+          "id": "notion",
+          "name": "Notion",
+          "type": "link",
+          "icon": "\ud83d\udcdd",
+          "url": "https://notion.so"
+        },
+        {
+          "id": "linear",
+          "name": "Linear",
+          "type": "link",
+          "icon": "\ud83d\udcd0",
+          "url": "https://linear.app"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}
