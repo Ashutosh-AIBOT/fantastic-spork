@@ -5,8 +5,9 @@
  * File: <dashboardRoot>/ai-settings.json — atomic temp+rename writes.
  */
 
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
+import { join } from 'node:path'
 import type { AiProviderId } from '../../shared/dashboard-contract'
 
 export interface StoredAiSettings {
@@ -251,9 +252,6 @@ export class AiSettingsStore {
       }
     }
     const record: AiSettingsFile = { ...data, updatedAt: new Date().toISOString() }
-    await mkdir(dirname(this.filePath), { recursive: true })
-    const tmp = `${this.filePath}.tmp.${Date.now()}.${Math.random().toString(36).slice(2, 7)}`
-    await writeFile(tmp, JSON.stringify(record, null, 2), 'utf8')
-    await rename(tmp, this.filePath)
+    await atomicWriteFile(this.filePath, JSON.stringify(record, null, 2), { mode: 0o600 })
   }
 }

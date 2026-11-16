@@ -1,4 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import { join } from 'node:path'
 import type {
   DashboardMonitor,
@@ -259,10 +260,7 @@ export class TeamWorkspaceStore {
   private async mutate(fn: (current: TeamWorkspaceFile) => TeamWorkspaceFile): Promise<void> {
     const run = async (): Promise<void> => {
       const next = fn(await this.read())
-      await mkdir(join(this.filePath, '..'), { recursive: true })
-      const tmpPath = `${this.filePath}.tmp`
-      await writeFile(tmpPath, JSON.stringify(next, null, 2), 'utf8')
-      await rename(tmpPath, this.filePath)
+      await atomicWriteFile(this.filePath, JSON.stringify(next, null, 2))
     }
     this.queue = this.queue.then(run, run)
     return this.queue

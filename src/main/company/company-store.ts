@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto'
 import { promises as fs } from 'fs'
 import { join } from 'path'
 import { app } from 'electron'
+import { atomicWriteFile } from '../storage/atomic-write'
 import type { Company, UpdateCompanyPayload } from '../../shared/company-contract'
 
 export interface CompanyStoreOptions {
@@ -48,14 +49,11 @@ export class CompanyStore {
 
   private async save(companies: Company[]): Promise<void> {
     this.cache = companies
-    await fs.mkdir(this.baseDir, { recursive: true })
     const payload: CompaniesFile = {
       companies,
       updatedAt: new Date().toISOString()
     }
-    const tempFile = `${this.filePath}.tmp.${Date.now()}`
-    await fs.writeFile(tempFile, JSON.stringify(payload, null, 2), 'utf-8')
-    await fs.rename(tempFile, this.filePath)
+    await atomicWriteFile(this.filePath, JSON.stringify(payload, null, 2))
   }
 
   async listCompanies(): Promise<Company[]> {

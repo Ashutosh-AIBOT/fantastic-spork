@@ -2,7 +2,8 @@
  * so the dashboard "remembers" how the project evolved over time.
  * File: <dashboardRoot>/history/<projectId>.json — reads/writes additive. */
 
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import { join } from 'node:path'
 import type { ProjectInsight, InsightHistoryEntryContract } from '../../shared/dashboard-contract'
 
@@ -51,10 +52,6 @@ export class HistoryStore {
   }
 
   private async write(projectId: string, list: InsightHistoryEntry[]): Promise<void> {
-    await mkdir(this.rootDir, { recursive: true })
-    const path = this.filePath(projectId)
-    const tmp = `${path}.tmp`
-    await writeFile(tmp, JSON.stringify(list, null, 2), 'utf8')
-    await rename(tmp, path)
+    await atomicWriteFile(this.filePath(projectId), JSON.stringify(list, null, 2))
   }
 }

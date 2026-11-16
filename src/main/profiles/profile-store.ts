@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto'
 import { promises as fs } from 'fs'
-import { dirname, join } from 'path'
+import { atomicWriteFile } from '../storage/atomic-write'
+import { join } from 'path'
 import type {
   AppId,
   AppSession,
@@ -1464,10 +1465,7 @@ export class ProfileStore {
     this.cache = [...data.profiles]
     const payload = `${JSON.stringify(data, null, 2)}\n`
     const run = async (): Promise<void> => {
-      await fs.mkdir(dirname(this.filePath), { recursive: true })
-      const tmp = `${this.filePath}.${process.pid}.${Date.now()}.tmp`
-      await fs.writeFile(tmp, payload, 'utf8')
-      await fs.rename(tmp, this.filePath)
+      await atomicWriteFile(this.filePath, payload)
     }
     const next = this.writeChain.then(run, run)
     this.writeChain = next.then(

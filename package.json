@@ -41,6 +41,7 @@
     "build:linux:ubuntu": "node init && electron-vite build && electron-builder --linux AppImage deb --x64",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:health": "vitest run tests/architecture tests/unit/trace tests/unit/lifecycle tests/unit/storage tests/unit/collections tests/unit/isolation",
     "verify:boundary": "node scripts/verify-cosmic-boundary.mjs",
     "ci": "npm run lint && npm run typecheck && npm run verify:boundary && npm run test"
   },

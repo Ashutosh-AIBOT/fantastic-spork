@@ -1,4 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import { join } from 'node:path'
 import { log } from '../logging'
 
@@ -140,10 +141,7 @@ export class WorkspaceMappingStore {
       const current = await this.read()
       const next = fn(current)
       next.updatedAt = new Date().toISOString()
-      await mkdir(join(this.filePath, '..'), { recursive: true })
-      const tmpPath = `${this.filePath}.tmp`
-      await writeFile(tmpPath, JSON.stringify(next, null, 2), 'utf8')
-      await rename(tmpPath, this.filePath)
+      await atomicWriteFile(this.filePath, JSON.stringify(next, null, 2))
     }
     this.queue = this.queue.then(run, run)
     return this.queue

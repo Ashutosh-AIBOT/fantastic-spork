@@ -4,7 +4,8 @@
  * is duplicated here.
  */
 
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import { join } from 'node:path'
 
 interface ViewsFile {
@@ -44,10 +45,7 @@ export class DashboardViewedStore {
   private async mutate(fn: (current: ViewsFile) => ViewsFile): Promise<void> {
     const run = async (): Promise<void> => {
       const next = fn(await this.read())
-      await mkdir(join(this.filePath, '..'), { recursive: true })
-      const tmp = `${this.filePath}.tmp`
-      await writeFile(tmp, JSON.stringify(next, null, 2), 'utf8')
-      await rename(tmp, this.filePath)
+      await atomicWriteFile(this.filePath, JSON.stringify(next, null, 2))
     }
     this.queue = this.queue.then(run, run)
     return this.queue

@@ -1,5 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
-import { dirname } from 'node:path'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import type {
   DashboardProjectChatMessage,
   DashboardProjectChatSourceRef
@@ -72,10 +72,7 @@ export class ChatHistoryFiles {
   }
 
   async write(path: string, messages: DashboardProjectChatMessage[]): Promise<void> {
-    await mkdir(dirname(path), { recursive: true })
-    const tmp = `${path}.tmp`
-    await writeFile(tmp, JSON.stringify(messages.slice(-MAX_HISTORY)), 'utf8')
-    await rename(tmp, path)
+    await atomicWriteFile(path, JSON.stringify(messages.slice(-MAX_HISTORY)))
   }
 
   /** Append (or replace the same A2A card) in this file only: no other file's history is copied in. */

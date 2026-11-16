@@ -1,4 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
 import { join } from 'node:path'
 import {
@@ -545,9 +546,6 @@ export class MonitorStore {
       ...data,
       updatedAt: new Date().toISOString()
     }
-    await mkdir(join(this.filePath, '..'), { recursive: true })
-    const tmpPath = `${this.filePath}.tmp.${Date.now()}.${Math.random().toString(36).slice(2, 7)}`
-    await writeFile(tmpPath, JSON.stringify(record, null, 2), 'utf8')
-    await rename(tmpPath, this.filePath)
+    await atomicWriteFile(this.filePath, JSON.stringify(record, null, 2))
   }
 }

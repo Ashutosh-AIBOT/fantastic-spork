@@ -6,7 +6,8 @@
  * AI is unavailable, so the dashboard never depends on it.
  */
 
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { atomicWriteFile } from '../storage/atomic-write'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import type { DashboardDigest, ProjectInsight } from '../../shared/dashboard-contract'
@@ -42,10 +43,7 @@ export class DashboardDigestStore implements DigestStore {
   }
 
   async write(digest: DashboardDigest): Promise<void> {
-    await mkdir(join(this.filePath, '..'), { recursive: true })
-    const tmp = `${this.filePath}.tmp`
-    await writeFile(tmp, JSON.stringify(digest, null, 2), 'utf8')
-    await rename(tmp, this.filePath)
+    await atomicWriteFile(this.filePath, JSON.stringify(digest, null, 2))
   }
 }
 
