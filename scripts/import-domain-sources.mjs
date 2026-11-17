@@ -80,7 +80,7 @@ export function buildRegistry(parsed, jobPortals) {
   })
   return {
     version: 1, generatedFrom: 'Domain_Sources_v2',
-    generatedAt: new Date().toISOString(),
+    generatedAt: '2026-11-17T00:00:00.000Z',
     stats: { domainFiles: 101, sourceRows: merged.sourceRows, uniqueUrls: merged.uniqueUrls, hosts: merged.hosts },
     sites: [...merged.sites, ...jobs].sort((a, b) => a.id.localeCompare(b.id))
   }
