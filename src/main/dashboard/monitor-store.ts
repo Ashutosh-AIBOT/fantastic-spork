@@ -1,3 +1,4 @@
+import { registerCardSession } from '../profiles/card-session-registry'
 import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
@@ -311,12 +312,14 @@ export class MonitorStore {
       } else {
         project = {
           ...(stamped as Omit<DashboardProject, 'createdAt'>),
+          ...(stamped.companyId && !stamped.sessionScheme ? { sessionScheme: 'v2' as const } : {}),
           createdAt: new Date().toISOString()
         }
       }
     } else {
       project = {
         ...(stamped as Omit<DashboardProject, 'id' | 'createdAt'>),
+        ...(stamped.companyId && !stamped.sessionScheme ? { sessionScheme: 'v2' as const } : {}),
         id: `proj_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
         createdAt: new Date().toISOString()
       }
@@ -333,6 +336,7 @@ export class MonitorStore {
     data.channelOwners = nextOwners
     data.projects.push(project)
     await this.write(data)
+    registerCardSession(project)
     return project
   }
 

@@ -24,6 +24,7 @@ import { cleanProfileWorkspaces } from './profiles/profile-workspace-cleanup'
 import { registerAgentWorkIpc } from '../suites-collection/full-control/agentwork'
 import { registerCollectionsIpc, tabKeyStoreFor } from './collections'
 import { PassiveNetworkMonitor } from './network/passive-network-monitor'
+import { loadCardSessionRegistrySync } from './profiles/card-session-registry'
 import { CompanyStore } from './company/company-store'
 import { registerOauthIpc } from './ipc/oauth.ipc'
 import { registerProfileIpc } from './ipc/profiles.ipc'
@@ -289,6 +290,8 @@ if (!gotSingleInstanceLock) {
 
     // dashboard feature (ADR-0007) — isolated module, no behavior changes above
     const dashboardRoot = join(userData, 'dashboard')
+    // Card session names must be known before the first view is created.
+    loadCardSessionRegistrySync(join(dashboardRoot, 'monitors.json'))
     initSlackUserStore(dashboardRoot)
     normalizeHistoricalDeltaUsers(dashboardRoot)
     const dashboardMonitorStore = new MonitorStore({

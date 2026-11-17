@@ -8,6 +8,7 @@ import {
 import type { AppId } from '../../shared/types'
 import { SLACK_CLIENT_URL } from '../../shared/slack-url'
 import { log } from '../logging'
+import { partitionOfCardTab } from './card-session-registry'
 
 export {
   parseSlackTeamDomain,
@@ -145,7 +146,7 @@ export function partitionForProfile(profileId: string, appId: AppId = 'slack'): 
  * Ensures complete independence between dashboard project cards.
  */
 export function partitionForCard(projectId: string, appId: AppId = 'slack'): string {
-  return `persist:card-${projectId}-${appId}`
+  return partitionOfCardTab(projectId, appId)
 }
 
 /** @deprecated Prefer partitionForProfile(profileId, appId). */
