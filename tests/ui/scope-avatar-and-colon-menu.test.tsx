@@ -98,26 +98,24 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     expect(avatarBtn).toBeTruthy()
     fireEvent.click(avatarBtn)
 
-    // 1. Profile and Company header
-    expect(screen.getByText('Ashutosh-profile')).toBeTruthy()
+    expect(screen.getAllByText('Ashutosh-profile').length).toBeGreaterThanOrEqual(2) // header + the Profile section
     expect(screen.getAllByText('ASHUTOSH2.0').length).toBeGreaterThanOrEqual(1)
 
-    // 2. Project card row/section removed from avatar menu
-    expect(screen.queryByText('PROJECT CARDS')).toBeNull()
-    expect(screen.queryByText('Ashutosh-testing')).toBeNull()
 
-    // 3. Quick Actions: there is no Add Website entry any more (websites are added from the tab strip)
-    expect(screen.getByText('Quick Actions')).toBeTruthy()
+    // 3. Sections in order: mode, working space, cards type, profile, card, settings. No Add Website entry.
+    for (const title of ['Working Space', 'Working Space Name', 'Cards Type', 'Profile', 'Card', 'Settings']) {
+      expect(screen.getByTestId(`menu-section-${title.toLowerCase().replace(/\s+/g, '-')}`)).toBeTruthy()
+    }
     expect(screen.getByRole('button', { name: /Settings/i })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /\+ Website/i })).toBeNull()
-    const addCardBtn = screen.getByRole('button', { name: /\+ Freelancer Project Card/i })
-    expect(addCardBtn).toBeTruthy()
     expect(screen.getByRole('button', { name: /\+ Profile/i })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Observer/i })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Profiles Hub/i })).toBeTruthy()
 
-    // Click '+ Freelancer Project Card' in Quick Actions
-    fireEvent.click(addCardBtn)
+    // "+ New Card" lists every card type; '+ Freelancer Project Card' is in it
+    fireEvent.click(screen.getByTestId('menu-new-card'))
+    expect(screen.getByTestId('menu-new-card-list').querySelectorAll('button').length).toBeGreaterThanOrEqual(17)
+    fireEvent.click(screen.getByRole('button', { name: /\+ Freelancer Project Card/i }))
     expect(handleNewProject).toHaveBeenCalled()
 
     // Reopen menu
@@ -132,14 +130,14 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     // Reopen menu
     fireEvent.click(avatarBtn)
 
-    // 5. Companies directly listed with active checkmark and + New Company
-    expect(screen.getByText('Working Spaces')).toBeTruthy()
+    // 5. Working spaces listed directly with a check mark, and + New Working Space
+    expect(screen.getByText('Working Space Name')).toBeTruthy()
     expect(screen.getByRole('button', { name: /\+ New Working Space/i })).toBeTruthy()
     expect(screen.queryByText(/Other Cosmic Profiles/i)).toBeNull()
     expect(screen.queryByText(/Company/)).toBeNull()
     const compItem = screen.getByRole('button', { name: /ASHUTOSH2.0/i })
     expect(compItem).toBeTruthy()
-    expect(screen.getByText('✓')).toBeTruthy()
+    expect(screen.getAllByText('✓').length).toBeGreaterThanOrEqual(1)
 
     // 6. Verify duplicate bottom buttons are removed
     expect(screen.queryByRole('button', { name: 'Manage profiles' })).toBeNull()

@@ -134,6 +134,7 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
               profiles={profiles}
               allProjects={allProjects}
               onSelectProject={onSelectProject}
+              activeProjectId={c.activeProjectId}
               onSelectCompany={onSelectCompany}
               onCreateCompany={onCreateCompany}
               onSelectProfile={onSelectProfile}

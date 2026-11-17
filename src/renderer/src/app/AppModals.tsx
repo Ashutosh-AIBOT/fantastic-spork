@@ -1,5 +1,6 @@
 import { AddPowerHost } from '../layout/AddPowerHost'
 import { SuiteSlotHost } from '../layout/SuiteSlotHost'
+import { CreateCardHost } from '../layout/CreateCardHost'
 import { HubsHost } from '../../../hubs/ui'
 import { ModalOrchestrator } from '../layout/ModalOrchestrator'
 
@@ -87,6 +88,7 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
       />
       <AddPowerHost />
       <SuiteSlotHost />
+      <CreateCardHost profileId={activeProfileId || profiles[0]?.id || 'default'} />
       <HubsHost companyId={activeCompany?.id ?? companies[0]?.id ?? ''} readOnly={activeProfile?.accountScope === 'observer'} />
     </>
   )

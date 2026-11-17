@@ -1,0 +1,18 @@
+/* Avatar menu: compact sections so the whole menu fits on screen. */
+.cosmic-profile-popover { max-height: calc(100vh - 72px); overflow-y: auto; }
+.cosmic-profile-popover .cosmic-popover-header { padding: 10px 12px 8px; gap: 4px; }
+.cosmic-profile-popover .cosmic-popover-avatar-big { width: 42px; height: 42px; font-size: 19px; }
+.cosmic-profile-popover .cosmic-popover-section { padding: 4px 6px; }
+.cosmic-profile-popover .cosmic-popover-section-title { padding: 4px 8px 2px; font-size: 10px; letter-spacing: 0.06em; }
+.cosmic-profile-popover .cosmic-popover-item { padding: 5px 8px; font-size: 12.5px; min-height: 0; }
+.avatar-segmented { display: flex; gap: 4px; padding: 2px 4px 4px; }
+.avatar-seg { flex: 1; padding: 5px 6px; border: 1px solid var(--border, #2b3040); border-radius: 7px; background: transparent; color: #cbd5e1; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.avatar-seg:hover { background: var(--hover, #1c2030); }
+.avatar-seg.is-active { border-color: #6366f1; background: rgba(99, 102, 241, 0.16); color: #fff; font-weight: 600; }
+.avatar-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 4px 4px; }
+.avatar-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--border, #2b3040); border-radius: 999px; background: transparent; color: #cbd5e1; font-size: 11.5px; cursor: pointer; }
+.avatar-chip:hover { background: var(--hover, #1c2030); color: #fff; }
+.avatar-chip.is-active { border-color: #6366f1; color: #fff; }
+.avatar-card-list { max-height: 112px; overflow-y: auto; }
+.avatar-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 2px 4px 4px; }
+.avatar-type-grid .avatar-chip { border-radius: 7px; justify-content: flex-start; }
