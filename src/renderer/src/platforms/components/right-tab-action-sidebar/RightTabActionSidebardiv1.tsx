@@ -92,7 +92,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               </button>
             )}
 
-            {onOpenAddPower && !isDashboard && (
+            {onOpenAddPower && (
               <button type="button" onClick={onOpenAddPower} data-testid="right-sidebar-add-power-btn" title="Add Power: choose what this card may control" aria-label="Add Power" style={headerBtnStyle}>
                 ⚡
               </button>
