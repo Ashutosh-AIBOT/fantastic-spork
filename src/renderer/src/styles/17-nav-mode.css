@@ -16,3 +16,23 @@
 .domains-search { margin: 4px 6px 6px; padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border, #2b3040); background: #0e1017; color: #e2e8f0; font-size: 12px; outline: none; }
 .domains-search:focus { border-color: #6366f1; }
 .domains-list { max-height: min(420px, calc(100vh - 160px)); overflow-y: auto; }
+
+/* Navbar buttons: small icons that open on hover, or all open when pinned. Positions never move on hover. */
+.navbar-pin-btn { width: 24px; height: 27px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 6px; background: transparent; font-size: 13px; cursor: pointer; opacity: 0.75; transition: opacity 0.15s, transform 0.15s, background 0.15s; }
+.navbar-pin-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+.navbar-pin-btn.is-pinned { opacity: 1; transform: rotate(-12deg); background: rgba(99, 102, 241, 0.18); border-color: rgba(99, 102, 241, 0.4); }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container { width: 36px; height: 27px; flex: none; }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-btn { position: absolute; left: 0; top: 0; z-index: 1; max-width: 36px; padding: 0; justify-content: center; overflow: hidden; border-radius: 9px; }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-icon { font-size: 15px; }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-label,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-arrow { display: none; }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:hover .cosmic-navbar-selector-btn,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:focus-within .cosmic-navbar-selector-btn,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:has(.cosmic-navbar-dropdown-menu) .cosmic-navbar-selector-btn { z-index: 30; max-width: 260px; padding: 0 9px; justify-content: flex-start; background: #1b1e2b; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:hover .cosmic-navbar-selector-label,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:focus-within .cosmic-navbar-selector-label,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:has(.cosmic-navbar-dropdown-menu) .cosmic-navbar-selector-label { display: inline; }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:hover .cosmic-navbar-selector-arrow,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:focus-within .cosmic-navbar-selector-arrow,
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:has(.cosmic-navbar-dropdown-menu) .cosmic-navbar-selector-arrow { display: inline; }
+.cosmic-navbar-selectors-group.is-compact .cosmic-navbar-dropdown-menu { top: 30px; }

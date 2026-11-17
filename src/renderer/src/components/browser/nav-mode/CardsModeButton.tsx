@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useCardsMode, type CardsMode } from '../../../lib/cards-mode'
 
 const OPTIONS: Array<{ mode: CardsMode; icon: string; label: string; hint: string }> = [
-  { mode: 'individual', icon: '👤', label: 'Individual Profile Cards', hint: 'One profile and its cards at a time' },
+  { mode: 'individual', icon: '🗂️', label: 'Individual Profile Cards', hint: 'One profile and its cards at a time' },
   { mode: 'hub', icon: '🧩', label: 'Profile Card Hub', hint: 'A hub connects cards of different profiles' }
 ]
 

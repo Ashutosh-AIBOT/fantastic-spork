@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useNavMode, type NavMode } from '../../../lib/nav-mode'
 
 const OPTIONS: Array<{ mode: NavMode; icon: string; label: string; hint: string }> = [
-  { mode: 'home', icon: '🏠', label: 'Home', hint: 'A plain browser, nothing about working spaces' },
-  { mode: 'company', icon: '🏢', label: 'Working Space', hint: 'Your working spaces, profiles and cards' }
+  { mode: 'home', icon: '🏡', label: 'Home', hint: 'A plain browser, nothing about working spaces' },
+  { mode: 'company', icon: '🏙️', label: 'Working Space', hint: 'Your working spaces, profiles and cards' }
 ]
 
 /** First button of the navbar: choose Home or Company. */

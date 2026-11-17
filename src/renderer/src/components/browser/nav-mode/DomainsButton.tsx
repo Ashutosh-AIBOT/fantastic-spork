@@ -23,7 +23,7 @@ export function DomainsButton({ locked = false }: { locked?: boolean }): React.J
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Domain selector" aria-expanded={open} title="Show the cards of one knowledge domain" data-testid="domains-btn" onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">🧭</span>
+        <span className="cosmic-navbar-selector-icon">🌍</span>
         <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : 'All Domains'}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
