@@ -1,55 +1,32 @@
 import { describe, expect, it } from 'vitest'
-import { buildCompanyTree } from '../../src/shared/company-tree'
+import { cardsOfCompany, profilesOfCompany } from '../../src/shared/company-scope'
+import { groupCardsByType } from '../../src/shared/company-tree'
 
-const co = (id: string, name = id) => ({ id, name, createdAt: 'n', updatedAt: 'n' }) as never
-const prof = (id: string, name: string, companyId?: string, over = {}) => ({ id, displayName: name, companyId, accountScope: 'individual', createdAt: 'n', apps: {}, customLinks: [], ...over }) as never
-const card = (id: string, name: string, profileId: string, cardType?: string, companyId?: string, clientName?: string) => ({ id, name, profileId, cardType, companyId, clientName }) as never
+const co = (id: string) => ({ id, name: id, createdAt: '', updatedAt: '' }) as never
+const companies = [co('a'), co('b')]
 
-const companies = [co('a', 'Acme'), co('b', 'Beta')]
-const profiles = [prof('p1', 'Priya', 'a'), prof('p2', 'Sam', 'a'), prof('p3', 'Zed', 'b'), prof('legacy', 'Old', undefined), prof('global-account-profile', 'Global', 'a')]
-const projects = [
-  card('c1', 'Alpha', 'p1', 'freelance', 'a', 'Client X'), card('c2', 'Blog', 'p1', 'content_creation', 'a'), card('c3', 'Beta card', 'p3', 'freelance', 'b'),
-  card('c4', 'Old card', 'legacy'), card('c5', 'Second', 'p1', 'freelance', 'a')
-]
-const tree = (query?: string, company = companies[0]) => buildCompanyTree({ company, companies, profiles, projects, query })
+describe('card sections', () => {
+  type Card = { id: string; cardType?: 'freelance' | 'content_creation' | 'social_media' }
+  const cards: Card[] = [{ id: '1', cardType: 'content_creation' }, { id: '2', cardType: 'freelance' }, { id: '3' }, { id: '4', cardType: 'social_media' }]
+  it('groups by card type in the type order; a card without a type is a freelancer card; empty sections are left out', () => {
+    const s = groupCardsByType(cards)
+    expect(s.map((x) => [x.typeId, x.items.map((i) => i.id)])).toEqual([['freelance', ['2', '3']], ['content_creation', ['1']], ['social_media', ['4']]])
+    expect(s[0].label).toMatch(/Freelancing/)
+    expect(groupCardsByType([])).toEqual([])
+  })
+})
 
-describe('company tree', () => {
-  it('groups cards by profile and card type, in the order of the card types', () => {
-    const p1 = tree().profiles.find((p) => p.id === 'p1')!
-    expect(p1.sections.map((s) => [s.typeId, s.cards.map((c) => c.id)])).toEqual([['freelance', ['c1', 'c5']], ['content_creation', ['c2']]])
-    expect(p1.cardCount).toBe(3)
+describe('company scope', () => {
+  const profiles = [{ id: 'p1', companyId: 'a' }, { id: 'p2', companyId: 'b' }, { id: 'old' }]
+  const projects = [{ id: 'c1', companyId: 'a' }, { id: 'c2', companyId: 'b' }, { id: 'c3' }]
+  it('keeps each company apart; older entries without a company belong to the first one', () => {
+    expect(profilesOfCompany(companies[0], companies, profiles).map((p) => p.id)).toEqual(['p1', 'old'])
+    expect(profilesOfCompany(companies[1], companies, profiles).map((p) => p.id)).toEqual(['p2'])
+    expect(cardsOfCompany(companies[0], companies, projects).map((p) => p.id)).toEqual(['c1', 'c3'])
+    expect(cardsOfCompany(companies[1], companies, projects).map((p) => p.id)).toEqual(['c2'])
   })
-  it('keeps companies apart and leaves out the global profile', () => {
-    const t = tree()
-    expect(t.profiles.map((p) => p.id)).toEqual(['p1', 'p2', 'legacy'])
-    expect(tree(undefined, companies[1]).profiles.map((p) => p.id)).toEqual(['p3'])
-  })
-  it('an older profile and card without a company belong to the first company', () => {
-    const old = tree().profiles.find((p) => p.id === 'legacy')!
-    expect(old.sections[0].cards.map((c) => c.id)).toEqual(['c4'])
-    expect(tree(undefined, companies[1]).totalCards).toBe(1)
-  })
-  it('a card without a type is a freelancer card; empty sections are not listed; an empty profile stays', () => {
-    expect(tree().profiles.find((p) => p.id === 'p2')).toMatchObject({ sections: [], cardCount: 0 })
-    expect(tree().profiles.find((p) => p.id === 'legacy')!.sections[0].typeId).toBe('freelance')
-  })
-  it('the Observer is listed read-only with no cards', () => {
-    const t = buildCompanyTree({ company: companies[0], companies, profiles: [...profiles, prof('obs', 'Observer', 'a', { accountScope: 'observer' })], projects: [...projects, card('c9', 'Hidden', 'obs', 'freelance', 'a')] })
-    expect(t.profiles.find((p) => p.id === 'obs')).toMatchObject({ readOnly: true, sections: [], cardCount: 0 })
-  })
-  it('cards whose profile is missing stay reachable under Other cards', () => {
-    const t = buildCompanyTree({ company: companies[0], companies, profiles, projects: [...projects, card('c7', 'Lost', 'gone', 'freelance', 'a')] })
-    const other = t.profiles.find((p) => p.id === '_other-cards')!
-    expect(other.sections[0].cards.map((c) => c.id)).toEqual(['c7'])
-    expect(buildCompanyTree({ company: companies[0], companies, profiles, projects: [...projects, card('c7', 'Lost', 'gone')], query: 'zzz' }).profiles).toEqual([])
-  })
-  it('search: by card name, client, type label or profile name', () => {
-    expect(tree('blog').profiles.map((p) => p.id)).toEqual(['p1'])
-    expect(tree('blog').profiles[0].sections.map((s) => s.typeId)).toEqual(['content_creation'])
-    expect(tree('client x').profiles[0].sections[0].cards.map((c) => c.id)).toEqual(['c1'])
-    expect(tree('content').profiles[0].sections.map((s) => s.typeId)).toEqual(['content_creation'])
-    const byProfile = tree('priya').profiles[0]
-    expect(byProfile.cardCount).toBe(3)
-    expect(tree('nothing here').profiles).toEqual([])
+  it('with no company nothing is filtered', () => {
+    expect(profilesOfCompany(null, [], profiles)).toHaveLength(3)
+    expect(cardsOfCompany(null, [], projects)).toHaveLength(3)
   })
 })

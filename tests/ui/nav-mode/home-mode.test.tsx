@@ -20,9 +20,11 @@ beforeEach(() => { localStorage.clear(); useNavMode.setState({ mode: 'company' }
 afterEach(cleanup)
 
 describe('Home and Company modes', () => {
-  it('Company shows the picker, the card tabs and the settings tab', () => {
+  it('Company shows the company, profile and card buttons, the card tabs and the settings tab', () => {
     render(<OmniboxBar {...props} />)
-    expect(screen.getByTestId('company-picker-btn')).toBeTruthy()
+    expect(screen.getByTestId('company-btn')).toBeTruthy()
+    expect(screen.getByLabelText('Profile selector')).toBeTruthy()
+    expect(screen.getByLabelText('Project card selector')).toBeTruthy()
     expect(screen.getByText('Dashboard')).toBeTruthy()
     expect(screen.getByText('Settings')).toBeTruthy()
   })
@@ -32,7 +34,7 @@ describe('Home and Company modes', () => {
     fireEvent.click(screen.getByTestId('nav-mode-home'))
     expect(useNavMode.getState().mode).toBe('home')
     expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Home')
-    expect(screen.queryByTestId('company-picker-btn')).toBeNull()
+    for (const gone of [screen.queryByTestId('company-btn'), screen.queryByLabelText('Profile selector'), screen.queryByLabelText('Project card selector')]) expect(gone).toBeNull()
     expect(screen.queryByText('Dashboard')).toBeNull()
     expect(screen.queryByText('Settings')).toBeNull()
     expect(screen.queryByLabelText('Bookmarks bar')).toBeNull()
@@ -47,12 +49,13 @@ describe('Home and Company modes', () => {
     fireEvent.click(screen.getByLabelText('Open new tab'))
     expect(onNewTab).toHaveBeenCalledTimes(1)
   })
-  it('going back to Company brings the picker back', () => {
+  it('going back to Company brings the three buttons back', () => {
     useNavMode.setState({ mode: 'home' })
     render(<OmniboxBar {...props} />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
     fireEvent.click(screen.getByTestId('nav-mode-company'))
-    expect(screen.getByTestId('company-picker-btn')).toBeTruthy()
+    expect(screen.getByTestId('company-btn')).toBeTruthy()
+    expect(screen.getByLabelText('Profile selector')).toBeTruthy()
   })
   it('the Home screen is one plain message', () => {
     render(<HomeMessage />)

@@ -1,17 +1,7 @@
-/* Navbar modes: Home / Company button, company picker, Home screen. Uses the navbar's own dropdown classes. */
+/* Navbar modes: Home / Company button, company button, Home screen. Uses the navbar's own dropdown classes. */
 .nav-mode-hint { display: block; color: var(--text-muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
-.company-picker-btn { max-width: 380px; }
-.company-picker-btn .cosmic-navbar-selector-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.company-picker-menu { min-width: 340px; max-height: 70vh; overflow: auto; }
-.company-picker-search { width: calc(100% - 16px); margin: 8px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12.5px; }
-.company-picker-companies { border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 4px; }
-.company-picker-profile { padding-top: 4px; }
-.company-picker-section { margin: 2px 0 6px 14px; }
-.company-picker-section-title { padding: 4px 10px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
-.company-picker-card { padding-left: 18px; }
-.company-picker-none { margin: 2px 0 6px 28px; font-size: 12px; color: var(--text-muted); font-style: italic; }
-.company-picker-new { border-top: 1px solid var(--border); margin-top: 6px; color: #a5b4fc; }
 .home-message { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; color: var(--text-muted); }
 .home-message h2 { margin: 0; color: var(--text); font-size: 20px; }
 .home-message p { margin: 0; max-width: 420px; font-size: 13px; line-height: 1.5; }
 .home-message-icon { font-size: 40px; }
+.cosmic-navbar-card-section + .cosmic-navbar-card-section { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 2px; }

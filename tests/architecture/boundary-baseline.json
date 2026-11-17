@@ -40,6 +40,5 @@
   "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/RightTabActionSidebardiv2",
   "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/parts",
   "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/parts",
-  "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/useRightTabActionSidebar",
-  "no-deep-import: shared/company-tree.ts -> ./contracts/profiles/kind"
+  "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/useRightTabActionSidebar"
 ]

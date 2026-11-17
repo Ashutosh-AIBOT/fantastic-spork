@@ -1,9 +1,9 @@
 # Navbar modes (renderer/components/browser/nav-mode)
 
-**Purpose:** The two buttons at the left of the top navbar: the Home / Company switch and, in Company mode, the company picker (company, profiles, cards by type). Also the Home screen message.
+**Purpose:** The first two buttons of the top navbar: the Home / Company switch and, in Company mode, the company dropdown. The profile and card dropdowns after them are unchanged, except that the card dropdown lists cards in sections by type. Also the Home screen message.
 
-**Interface:** `NavModeButton`, `CompanyPicker({ ... })`, `HomeMessage`. The mode itself lives in `lib/nav-mode.ts`; the picker's data comes from `shared/company-tree.ts`.
+**Interface:** `NavModeButton`, `CompanyButton`, `HomeMessage`. The mode lives in `lib/nav-mode.ts`; sections come from `shared/company-tree.ts` (`groupCardsByType`); company filtering from `shared/company-scope.ts`.
 
-**Rules:** Home shows nothing about companies (no picker, no profile or card selectors, no sidebars); the picker only calls the existing selection handlers, it never changes data; the Observer is listed read-only; every empty state says what is missing.
+**Rules:** Four buttons in Company mode: mode, company, profile, card. Home shows only the mode button (no company, profile or card selectors, no sidebars). The buttons only call the existing selection handlers.
 
 **Test:** `npx vitest run tests/ui/nav-mode tests/unit/company-tree.test.ts tests/unit/nav-mode.test.ts`.

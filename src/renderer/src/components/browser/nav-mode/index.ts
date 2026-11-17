@@ -1,3 +1,3 @@
 export { NavModeButton } from './NavModeButton'
-export { CompanyPicker, type CompanyPickerProps } from './CompanyPicker'
+export { CompanyButton } from './CompanyButton'
 export { HomeMessage } from './HomeMessage'
