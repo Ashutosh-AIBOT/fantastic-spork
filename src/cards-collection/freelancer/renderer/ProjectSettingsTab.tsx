@@ -28,7 +28,7 @@ import { GeneralTab } from './settings/GeneralTab'
 import { AiTab } from './settings/AiTab'
 import { PowersTab } from './settings/PowersTab'
 import { ActivityTab } from './settings/ActivityTab'
-import { SETTINGS_NAV_ITEMS } from './settings/nav-items'
+import { SETTINGS_NAV_ITEMS, initialSettingsTab } from './settings/nav-items'
 import { DocumentsTab } from './settings/DocumentsTab'
 import { SourcesTab } from './settings/SourcesTab'
 import { ChannelsTab } from './settings/ChannelsTab'
@@ -48,7 +48,7 @@ export default function ProjectSettingsTab({
   project,
   onDelete
 }: ProjectSettingsTabProps): React.ReactElement {
-  const [activeTab, setActiveTab] = useState<SettingsTabKey>('ai')
+  const [activeTab, setActiveTab] = useState<SettingsTabKey>(initialSettingsTab)
   const [navCollapsed, setNavCollapsed] = useState(false)
   const [editWorkspace, setEditWorkspace] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)

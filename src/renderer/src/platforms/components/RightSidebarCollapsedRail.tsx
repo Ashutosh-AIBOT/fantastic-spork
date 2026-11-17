@@ -13,6 +13,7 @@ export interface RightSidebarCollapsedRailProps {
   onOpenProjectSettings?: () => void
   onOpenProjectCardLogs?: () => void
   onOpenProjectObservability?: () => void
+  onOpenAddPower?: () => void
   onOpenTabObservability?: (
     initialTab?: 'apis' | 'storage' | 'security',
     scope?: 'tab' | 'project'
@@ -33,6 +34,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
   onOpenProjectSettings,
   onOpenProjectCardLogs,
   onOpenProjectObservability,
+  onOpenAddPower,
   onOpenTabObservability,
   railBtnStyle
 }) => {
@@ -156,6 +158,20 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
             style={railBtnStyle}
           >
             <span>🛡️</span>
+          </button>
+        )}
+
+        {onOpenAddPower && (
+          <button
+            type="button"
+            className="right-rail-icon-btn right-rail-add-power-btn"
+            data-testid="right-rail-add-power-btn"
+            onClick={onOpenAddPower}
+            title={projectName ? `Add Power: choose what ${projectName} may control` : 'Add Power'}
+            aria-label="Add Power"
+            style={railBtnStyle}
+          >
+            <span>⚡</span>
           </button>
         )}
 

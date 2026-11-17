@@ -1,3 +1,6 @@
+import { isPowerOn } from '../../../shared/powers'
+import { suiteRegistry } from '../../../shared/suites'
+import { useSettingsIntent } from '../lib/settings-intent'
 import type { AppId } from '../../../shared/types'
 import { SidebarContainer } from '../layout/SidebarContainer'
 import { useDashboardStore } from '../hooks/useDashboard'
@@ -9,6 +12,11 @@ import type { AppCtx } from './use-app'
 
 export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setAddPlatformOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, setCardPickerOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setCreateCardModalOpen, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange } = c
+  // A full-control suite is shown only when this card has added its power (Add Power).
+  const powerProject = activeCardProject ?? resolvedActiveCardProject
+  const suiteId = activePlatformControl?.platform
+  const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId) } : null
+  const openAddPower = (): void => { useSettingsIntent.getState().request('powers'); setShowProjectSettingsModal(true) }
   return (
     <>
       <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">
@@ -109,7 +117,9 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           }}
           currentUrl={activeViewUrl}
           activeTabTitle={resolvedActiveTabTitle}
-          platformControl={activePlatformControl}
+          platformControl={suitePower && !suitePower.allowed ? undefined : activePlatformControl}
+          suitePower={suitePower}
+          onOpenAddPower={powerProject ? openAddPower : undefined}
           onReauthenticate={activePlatformSource ? () => {
             if (activeCardProject && activePlatformSource) {
               const pId = activePlatformSource.profileId || activeProfileId || profiles[0]?.id || 'default'

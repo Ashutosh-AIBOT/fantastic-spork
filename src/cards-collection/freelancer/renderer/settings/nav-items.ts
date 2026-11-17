@@ -1,3 +1,4 @@
+import { useSettingsIntent } from '../../../../renderer/src/lib/settings-intent'
 import type { SettingsTabKey } from './settings-types'
 
 export interface SettingsNavItem {
@@ -21,3 +22,6 @@ export const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
   { key: 'sidebar', label: 'Sidebar layout', icon: '◫' },
   { key: 'danger', label: 'Danger zone', icon: '⚠', danger: true }
 ]
+
+/** The section to open first: one asked for by a button (Add Power), otherwise the default. */
+export const initialSettingsTab = (): SettingsTabKey => (useSettingsIntent.getState().consume() as SettingsTabKey | null) ?? 'ai'

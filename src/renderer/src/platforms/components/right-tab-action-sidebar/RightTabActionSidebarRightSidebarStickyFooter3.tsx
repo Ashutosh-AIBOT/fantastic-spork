@@ -2,10 +2,10 @@ import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
 export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { onReauthenticate, isDashboard, onOpenDashboardSettings, onOpenProjectSettings, activeView, footerBtnStyle } = c
+  const { locked, onReauthenticate, isDashboard, onOpenDashboardSettings, onOpenProjectSettings, activeView, footerBtnStyle } = c
   return (
     <>
-        {activeView === 'tab' && !isDashboard && (
+        {activeView === 'tab' && !isDashboard && !locked && (
           <div
             className="right-sidebar-sticky-footer"
             style={{

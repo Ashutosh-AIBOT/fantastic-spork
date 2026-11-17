@@ -36,8 +36,12 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   onOpenAgentWorking,
   onOpenProjectObservability,
   onOpenProjectCardLogs,
-  onOpenTabObservability
+  onOpenTabObservability,
+  suitePower,
+  onOpenAddPower
 } = props
+  /** True when this tab's suite exists but the card has not added its power: only information is shown. */
+  const locked = !isDashboard && Boolean(suitePower) && suitePower?.allowed === false
   const [width, setWidth] = useState(initialWidth)
   const [activeView, setActiveView] = useState<'tab' | 'agent'>(defaultView)
 
@@ -178,7 +182,7 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   // Collapsed Mode: 44px Slim Vertical Rail (Symmetrical to Left Sidebar Rail)
 
   // Expanded Mode: Dual-Panel Drawer (Current Tab / Current Agent)
-  return { open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt, onOpenAgentWorking, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, railBtnStyle, infoBoxStyle, headerBtnStyle, agentBtnBaseStyle, footerBtnStyle }
+  return { locked, suitePower, onOpenAddPower, isSplitMode: _isSplitMode, onToggleSplitView: _onToggleSplitView, open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt, onOpenAgentWorking, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, railBtnStyle, infoBoxStyle, headerBtnStyle, agentBtnBaseStyle, footerBtnStyle }
 }
 
 export type RightTabActionSidebarCtx = ReturnType<typeof useRightTabActionSidebar>

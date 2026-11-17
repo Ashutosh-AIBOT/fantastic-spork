@@ -9,7 +9,7 @@ import { RightTabActionSidebarProps } from './right-tab-action-sidebar/parts'
 
 export const RightTabActionSidebar: React.FC<RightTabActionSidebarProps> = (props) => {
   const c = useRightTabActionSidebar(props)
-  const { open, onToggleOpen, activeTabTitle, projectName, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setActiveView, handlePointerDown, platformIcon, resolvedAgentTitle, railBtnStyle } = c
+  const { onOpenAddPower, open, onToggleOpen, activeTabTitle, projectName, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setActiveView, handlePointerDown, platformIcon, resolvedAgentTitle, railBtnStyle } = c
   if (!open) {
     return (
       <RightSidebarCollapsedRail
@@ -25,6 +25,7 @@ export const RightTabActionSidebar: React.FC<RightTabActionSidebarProps> = (prop
         onOpenProjectSettings={onOpenProjectSettings}
         onOpenProjectCardLogs={onOpenProjectCardLogs}
         onOpenProjectObservability={onOpenProjectObservability}
+        onOpenAddPower={onOpenAddPower}
         onOpenTabObservability={onOpenTabObservability}
         railBtnStyle={railBtnStyle}
       />

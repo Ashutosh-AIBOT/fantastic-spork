@@ -2,7 +2,7 @@ import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
 export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { onClose, activeTabTitle, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, activeView, triggerTabObservability, platformIcon, resolvedAgentTitle, headerBtnStyle } = c
+  const { locked, onOpenAddPower, onToggleSplitView, isSplitMode, onClose, activeTabTitle, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, activeView, triggerTabObservability, platformIcon, resolvedAgentTitle, headerBtnStyle } = c
   return (
     <>
         <div
@@ -64,7 +64,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               </button>
             )}
     
-            {(onOpenTabObservability || onOpenProjectObservability) && (
+            {(onOpenTabObservability || onOpenProjectObservability) && !(locked && activeView === 'tab') && (
               <button
                 type="button"
                 onClick={() => {
@@ -86,6 +86,18 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               </button>
             )}
     
+            {onToggleSplitView && !isDashboard && (
+              <button type="button" onClick={onToggleSplitView} data-testid="right-sidebar-split-btn" aria-pressed={isSplitMode} title={isSplitMode ? 'Close split view' : 'Split view: tab and agent side by side'} aria-label="Toggle split view" style={headerBtnStyle}>
+                ◫
+              </button>
+            )}
+
+            {onOpenAddPower && !isDashboard && (
+              <button type="button" onClick={onOpenAddPower} data-testid="right-sidebar-add-power-btn" title="Add Power: choose what this card may control" aria-label="Add Power" style={headerBtnStyle}>
+                ⚡
+              </button>
+            )}
+
             {(onOpenProjectSettings || onOpenDashboardSettings) && (
               <button
                 type="button"

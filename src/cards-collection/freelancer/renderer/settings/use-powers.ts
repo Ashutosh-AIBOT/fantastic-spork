@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
 import type { PowersView } from '../../../../shared/contracts/collections'
 
 export interface PowersState {
@@ -31,7 +32,7 @@ export function usePowers(projectId: string): PowersState {
     setSaving(suiteId); setError(null)
     try {
       const r = await window.api.collections.powersSet({ projectId, suiteId, enabled })
-      if (r.ok) setView(r.value); else setError(r.error)
+      if (r.ok) { setView(r.value); void useDashboardStore.getState().loadSnapshot() } else setError(r.error)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {

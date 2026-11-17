@@ -71,3 +71,8 @@ If something is wrong, the error lists every problem in plain words, for example
 - Manifests and the registry: `src/shared/suites/` (pure data, no Electron or React).
 - Backend adapters for chat platforms (read channels, scrape): `src/main/platforms/`.
 - AgentWork portal client and controls: `src/main/agentwork/`, `src/renderer/src/components/agentwork/`.
+
+## Surface rule (what shows when)
+A full-control suite shows its screens only when the card has its power on. Off: the tab's page information, one message ("Add the <Suite> suite power for full control") and an Add Power button; no control page, APIs and storage, tab observability, logs or agent. On: all of them appear at once for that card's tab. Older cards without a powers record keep every suite. The right rail always carries the card-level buttons (logs, observability, settings) and Add Power.
+
+Checklist for a new full-control suite: provide the seven items in `suite.json`; keep screens, agent and logs in the suite folder with its own doors; add its name to the registry; run `npx vitest run tests/architecture tests/ui/suites`.
