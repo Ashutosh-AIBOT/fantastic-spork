@@ -12,7 +12,7 @@ export interface SourcesTabProps {
   scrapingSourceId: string | null
   setLogsOpen: (open: boolean) => void
   setCardAddModalOpen: (open: boolean) => void
-  setCardAddModalTab: (tab: "global" | "my" | "client") => void
+  setCardAddModalTab: (tab: "global" | "my") => void
   setPickerSourceId: (id: string | null) => void
   setControlSourceId: (id: string | null) => void
   handleToggleSourceEnabled: (sourceId: string, currentEnabled: boolean) => Promise<void>
@@ -246,7 +246,7 @@ export function SourcesTab({
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{ fontSize: 15 }}>💼</span>
                       <h5 style={{ margin: 0, fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>
-                        Attached Card Sources (My Accounts &amp; Client Accounts)
+                        Attached Card Sources
                       </h5>
                     </div>
                   </div>

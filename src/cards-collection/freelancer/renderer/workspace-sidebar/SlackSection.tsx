@@ -16,16 +16,15 @@ export function SlackSection({ d }: { d: SidebarData; section: NavSection }): Re
             <GlobalAccountsGroup d={d} />
 
     
-            {/* SECTION 2 & 3: MY ACCOUNTS & CLIENT ACCOUNTS (Platforms like Discord, Upwork, Teams appear inside these if added) */}
+            {/* SECTION 2: MY ACCOUNTS (Platforms like Discord, Upwork, Teams appear inside these if added) */}
             {NAV_CONNECTORS.filter((c) => {
               if (isMinimal) {
                 return c.key === 'team'
               }
-              // Only show top-level My Accounts ('team') and Client Accounts ('client')
-              if (c.key !== 'team' && c.key !== 'client') return false
+              // Only My Accounts ('team') is listed: Client Accounts are not shown on a card
+              if (c.key !== 'team') return false
               const hiddenSub = layout.custom.hiddenItems?.['slack'] ?? []
               if (c.key === 'team' && hiddenSub.includes('our_slack')) return false
-              if (c.key === 'client' && hiddenSub.includes('client_slack')) return false
               return true
             }).map((connector) => {
               return <ConnectorGroup key={connector.key} d={d} connector={connector} />

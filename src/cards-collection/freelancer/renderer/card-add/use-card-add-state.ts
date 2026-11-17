@@ -9,7 +9,7 @@ import { useSidebarLayout } from '../use-sidebar-layout'
 export interface CardAddModalProps {
   open: boolean
   project: DashboardProject
-  defaultTab?: 'global' | 'my' | 'client'
+  defaultTab?: 'global' | 'my'
   baseAppLayout?: BaseAppLayoutKey
   onClose: () => void
   onSuccess?: (msg: string) => void
@@ -17,7 +17,7 @@ export interface CardAddModalProps {
 
 export function useCardAddState(props: CardAddModalProps) {
   const { open, project, defaultTab = 'global', baseAppLayout: propBaseAppLayout, onClose, onSuccess } = props
-  const [tab, setTab] = useState<'global' | 'my' | 'client'>(defaultTab)
+  const [tab, setTab] = useState<'global' | 'my'>(defaultTab)
   const [activeLayout, setActiveLayout] = useState<BaseAppLayoutKey>(propBaseAppLayout ?? 'extended')
 
   useEffect(() => {

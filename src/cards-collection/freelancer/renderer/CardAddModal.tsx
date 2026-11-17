@@ -3,13 +3,12 @@ import React from 'react'
 import { useCardAddState, type CardAddModalProps } from './card-add/use-card-add-state'
 import { GlobalLinksTab } from './card-add/GlobalLinksTab'
 import { MyAccountsTab } from './card-add/MyAccountsTab'
-import { ClientAccountsTab } from './card-add/ClientAccountsTab'
 
 export type { CardAddModalProps }
 
 export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null {
   const c = useCardAddState(props)
-  const { open, onClose, project, tab, setTab, error, setError, totalGlobalItems, mySourcesCount, clientSourcesCount } = c
+  const { open, onClose, project, tab, setTab, error, setError, totalGlobalItems, mySourcesCount } = c
   if (!open) return null
 
   return (
@@ -189,35 +188,6 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
               </span>
             </button>
 
-            {/* 3. Client Accounts */}
-            <button
-              type="button"
-              onClick={() => { setTab('client'); setError(null) }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '10px 12px',
-                borderRadius: '8px',
-                background: tab === 'client' ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-                color: tab === 'client' ? '#60a5fa' : '#cbd5e1',
-                border: tab === 'client' ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: tab === 'client' ? 600 : 400,
-                textAlign: 'left',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '16px' }}>🏢</span>
-                <span>Client Accounts</span>
-              </div>
-              <span style={{ fontSize: '11px', color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
-                {clientSourcesCount}
-              </span>
-            </button>
-
             {/* Card Scope Badge Widget */}
             <div
               style={{
@@ -265,7 +235,6 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
             {tab === 'my' && <MyAccountsTab c={c} />}
 
             {/* TAB 3: CLIENT ACCOUNTS */}
-            {tab === 'client' && <ClientAccountsTab c={c} />}
           </main>
         </div>
       </div>

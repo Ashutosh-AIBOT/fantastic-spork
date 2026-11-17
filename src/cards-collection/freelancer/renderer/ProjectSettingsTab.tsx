@@ -58,7 +58,7 @@ export default function ProjectSettingsTab({
   const [scrapingSourceId, setScrapingSourceId] = useState<string | null>(null)
   const [logsOpen, setLogsOpen] = useState(false)
   const [cardAddModalOpen, setCardAddModalOpen] = useState(false)
-  const [cardAddModalTab, setCardAddModalTab] = useState<'global' | 'my' | 'client'>('my')
+  const [cardAddModalTab, setCardAddModalTab] = useState<'global' | 'my'>('my')
   const [pickerSourceId, setPickerSourceId] = useState<string | null>(null)
   const [controlSourceId, setControlSourceId] = useState<string | null>(null)
 

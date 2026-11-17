@@ -21,7 +21,7 @@ export interface SidebarLayoutTabProps {
   handleRemoveSource: (id: string) => Promise<void>
   setPickerSourceId: (id: string | null) => void
   setControlSourceId: (id: string | null) => void
-  setCardAddModalTab: (tab: 'global' | 'my' | 'client') => void
+  setCardAddModalTab: (tab: 'global' | 'my') => void
   setCardAddModalOpen: (open: boolean) => void
   handleToggleSourceEnabled: (sourceId: string, currentEnabled: boolean) => Promise<void>
 }
@@ -557,116 +557,6 @@ export function SidebarLayoutTab({
                   })()}
                 </div>
 
-                {/* 4. Client Accounts Section (sidebar-acc-client-accounts) */}
-                <div
-                  id="sidebar-acc-client-accounts"
-                  style={{
-                    marginTop: '16px',
-                    padding: '16px',
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid var(--border)',
-                    borderRadius: '10px'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-                    <div>
-                      <h4 style={{ margin: '0 0 4px 0', fontSize: '14px', fontWeight: 650, color: 'var(--text)' }}>
-                        🤝 Client Accounts (sidebar-acc-client-accounts)
-                      </h4>
-                      <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
-                        Client communications, direct workspace tokens, or external client portals.
-                      </p>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontSize: '12.5px' }}>
-                        <input
-                          type="checkbox"
-                          checked={!layout.custom.hiddenItems?.['slack']?.includes('client_slack')}
-                          onChange={() => handleToggleSubItem('slack', 'client_slack')}
-                        />
-                        <span>Show in sidebar</span>
-                      </label>
-                      <button
-                        type="button"
-                        className="dash-primary"
-                        style={{ fontSize: 12, padding: '4px 10px' }}
-                        onClick={() => {
-                          setCardAddModalTab('client')
-                          setCardAddModalOpen(true)
-                        }}
-                      >
-                        + Add Platform / Link
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Sources belonging to 'client' */}
-                  {(() => {
-                    const clientSources = (project.sources ?? []).filter((s) => s.role === 'client')
-                    if (clientSources.length === 0) {
-                      return (
-                        <div style={{ padding: 12, border: '1px dashed var(--border)', borderRadius: 8, fontSize: 12, color: 'var(--text-muted)' }}>
-                          No client sources added yet. Click "+ Add Platform / Link" to connect one.
-                        </div>
-                      )
-                    }
-                    return (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                        {clientSources.map((src) => (
-                          <div
-                            key={src.id}
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                              padding: '8px 12px',
-                              borderRadius: 6,
-                              background: 'rgba(0, 0, 0, 0.25)',
-                              border: '1px solid rgba(255, 255, 255, 0.06)'
-                            }}
-                          >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <span style={{ fontSize: 14 }}>{src.url ? '🌐' : '🔌'}</span>
-                              <div>
-                                <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>
-                                  {src.workspaceName}
-                                </span>
-                                <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 8 }}>
-                                  {src.url ? src.url : (src.platform ?? 'channel')}
-                                </span>
-                              </div>
-                            </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                              <button
-                                type="button"
-                                className="dash-subtle"
-                                style={{ fontSize: 11, padding: '3px 8px' }}
-                                onClick={() => void handleToggleSourceEnabled(src.id, src.enabled !== false)}
-                              >
-                                {src.enabled !== false ? '👁 Active' : '👁‍🗨 Paused'}
-                              </button>
-                              <button
-                                type="button"
-                                style={{
-                                  background: 'none',
-                                  border: 'none',
-                                  color: 'var(--danger)',
-                                  fontSize: 12,
-                                  cursor: 'pointer',
-                                  padding: '3px 6px'
-                                }}
-                                onClick={() => void handleRemoveSource(src.id)}
-                                title="Remove from this card"
-                              >
-                                ✕ Remove
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )
-                  })()}
-                </div>
               </section>
             </div>
   )

@@ -84,16 +84,6 @@ export function WorkspaceList({ c, group }: { c: CardAddModalCtx; group: CardAdd
                   >
                     + My Acc
                   </button>
-                  <button
-                    type="button"
-                    className="btn primary"
-                    style={{ fontSize: '11px', padding: '3px 7px' }}
-                    disabled={busy}
-                    onClick={() => void handleAddWorkspaceFromGlobal(group.profileId, w.teamId, w.teamName, 'client')}
-                    title="Add to Client Accounts on this card"
-                  >
-                    + Client Acc
-                  </button>
                 </div>
               </div>
             )
