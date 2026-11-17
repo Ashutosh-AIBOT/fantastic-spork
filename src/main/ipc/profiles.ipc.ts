@@ -2,6 +2,7 @@ import { session } from 'electron'
 import type { BrowserWindow } from 'electron'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { APP_IDS,
+  DEFAULT_APP_ID,
   ActivateAppPayload,
   ActivateProfilePayload,
   AppId,
@@ -22,12 +23,7 @@ import { platformCaps } from '../../shared/suites'
 import { log } from '../logging'
 import type { BrowserViewManager } from '../profiles/browser-view-manager'
 import type { ProfileStore } from '../profiles/profile-store'
-import {
-  partitionForProfile,
-  partitionForCard,
-  TEAMS_HOME_URL,
-  WHATSAPP_WEB_URL
-} from '../profiles/session-partition'
+import { partitionForProfile, partitionForCard } from '../profiles/session-partition'
 import {
   cancelChromeBrowserAuth,
   closeChromeStayEmbed,
@@ -41,8 +37,9 @@ import {
   syncGoogleSessionToAllProfilePartitions,
   syncGoogleSessionToPartition
 } from '../profiles/google-session-sync'
-import { runTeamsLoginForProfile } from '../profiles/teams-first-login-flow'
-import { waitForWhatsAppSignedIn } from '../profiles/whatsapp-login-flow'
+import type { PlatformLogin } from '../../shared/platforms/platform-login'
+import { platformBackendRegistry } from '../platforms'
+import { appLoginContext, defaultBounds } from './app-login-context'
 import type { TokenStore } from '../slack/token-store'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { AiSettingsService } from '../dashboard/ai-settings'
@@ -66,17 +63,6 @@ const freshUnsignedProfileIds = new Set<string>()
 
 function loginKey(profileId: string, appId: AppId): string {
   return `${profileId}:${appId}`
-}
-
-function defaultBounds(mainWindow: BrowserWindow, bounds?: ViewportBounds): ViewportBounds {
-  return (
-    bounds ?? {
-      x: 300,
-      y: 0,
-      width: Math.max(640, mainWindow.getContentBounds().width - 300),
-      height: Math.max(480, mainWindow.getContentBounds().height)
-    }
-  )
 }
 
 function notifySessionStatus(
@@ -223,16 +209,29 @@ async function runGoogleBrowserAuth(
   }
 }
 
+/** The login a platform suite supplies, found through the backend registry. Throws for an unknown id. */
+function loginFor(appId: AppId): PlatformLogin {
+  const known = APP_IDS.includes(appId) && platformBackendRegistry.has(appId)
+  const login = known ? platformBackendRegistry.get(appId).login : undefined
+  if (!login) throw new Error(`No login for platform: ${appId}`)
+  return login
+}
+
 /**
- * Step 2 — after app picker: Slack SSO in the SAME real Chrome profile,
- * then import cookies and embed in the right-pane WebContentsView.
+ * Step 2 — after app picker: sign the profile in to one platform. The shell is the same for every
+ * platform; the suite's PlatformLogin supplies the data (busy status, stuck statuses, Google first)
+ * and the platform steps (`authenticate`: Chrome SSO, Microsoft in the embed, QR scan...).
  */
-async function runSlackBrowserAuth(
+async function runAppLogin(
   deps: ProfileIpcDeps,
   profileId: string,
+  appId: AppId,
   bounds?: ViewportBounds
 ): Promise<Profile> {
-  const key = loginKey(profileId, 'slack')
+  const login = loginFor(appId)
+  if (login.progress) notifyAuthProgress(deps.getMainWindow, login.progress)
+
+  const key = loginKey(profileId, appId)
   if (inFlightLogin.has(key)) {
     const current = await deps.profileStore.get(profileId)
     if (!current) throw new Error(`Profile not found: ${profileId}`)
@@ -241,222 +240,37 @@ async function runSlackBrowserAuth(
 
   inFlightLogin.add(key)
   try {
-    const existing = await deps.profileStore.get(profileId)
-    if (!existing) throw new Error(`Profile not found: ${profileId}`)
-
-    if (existing.googleAuthStatus !== 'signed-in') {
-      inFlightLogin.delete(key)
-      const afterGoogle = await runGoogleBrowserAuth(deps, profileId, bounds)
-      if (afterGoogle.googleAuthStatus !== 'signed-in') {
-        return afterGoogle
-      }
-      inFlightLogin.add(key)
-    }
-
-    const current = await deps.profileStore.get(profileId)
+    let current = await deps.profileStore.get(profileId)
     if (!current) throw new Error(`Profile not found: ${profileId}`)
 
-    if (
-      current.apps.slack.sessionStatus === 'signing-in-google' ||
-      current.apps.slack.sessionStatus === 'signing-in-slack'
-    ) {
-      await deps.profileStore.forceSessionStatus(profileId, 'slack', 'not-signed-in')
-    }
-
-    const starting = await deps.profileStore.setSessionStatus(
-      profileId,
-      'slack',
-      'signing-in-slack'
-    )
-    notifySessionStatus(deps.getMainWindow, profileId, 'slack', starting.apps.slack.sessionStatus)
-    notifyProfileUpdated(deps.getMainWindow, starting)
-
-    const outcome = await runSlackChromeBrowserLogin(profileId, {
-      parentWindow: deps.getMainWindow(),
-      loginHint: current.displayName,
-      contentBounds: bounds
-    })
-
-    if (outcome !== 'signed-in') {
-      const updated = await deps.profileStore.forceSessionStatus(
-        profileId,
-        'slack',
-        'not-signed-in'
-      )
-      notifySessionStatus(deps.getMainWindow, profileId, 'slack', updated.apps.slack.sessionStatus)
-      notifyProfileUpdated(deps.getMainWindow, updated)
-      return updated
-    }
-
-    await deps.profileStore.setGoogleAuthStatus(profileId, 'signed-in')
-
-    const mainWindow = deps.getMainWindow()
-    if (!mainWindow) throw new Error('Main window is not available')
-    const viewBounds = defaultBounds(mainWindow, bounds)
-
-    // Match product flow: Slack auth in Chrome → then embed in Electron right pane (unless card embed is active).
-    closeChromeStayEmbed()
-    if (!deps.browserViewManager.isCardEmbedActive()) {
-      deps.browserViewManager.setEmbedVisible(mainWindow, true)
-      deps.browserViewManager.activate(profileId, 'slack', mainWindow, viewBounds)
-    }
-    void deps.browserViewManager.sampleAndEmitSlackTheme(profileId)
-
-    const updated = await deps.profileStore.forceSessionStatus(profileId, 'slack', 'signed-in')
-    notifySessionStatus(deps.getMainWindow, profileId, 'slack', updated.apps.slack.sessionStatus)
-    notifyProfileUpdated(deps.getMainWindow, {
-      ...updated,
-      googleAuthStatus: 'signed-in'
-    })
-    return { ...updated, googleAuthStatus: 'signed-in' }
-  } finally {
-    inFlightLogin.delete(key)
-  }
-}
-
-async function runTeamsLogin(
-  deps: ProfileIpcDeps,
-  profileId: string,
-  bounds?: ViewportBounds
-): Promise<Profile> {
-  const key = loginKey(profileId, 'teams')
-  if (inFlightLogin.has(key)) {
-    const current = await deps.profileStore.get(profileId)
-    if (!current) {
-      throw new Error(`Profile not found: ${profileId}`)
-    }
-    return current
-  }
-
-  inFlightLogin.add(key)
-  try {
-    const existing = await deps.profileStore.get(profileId)
-    if (!existing) {
-      throw new Error(`Profile not found: ${profileId}`)
-    }
-    // Stuck mid-login from a previous attempt — reset so a fresh window can open.
-    if (existing.apps.teams.sessionStatus === 'signing-in') {
-      await deps.profileStore.forceSessionStatus(profileId, 'teams', 'not-signed-in')
-    }
-
-    const starting = await deps.profileStore.setSessionStatus(profileId, 'teams', 'signing-in')
-    notifySessionStatus(deps.getMainWindow, profileId, 'teams', starting.apps.teams.sessionStatus)
-    notifyProfileUpdated(deps.getMainWindow, starting)
-
-    const mainWindow = deps.getMainWindow()
-    if (!mainWindow || mainWindow.isDestroyed()) {
-      throw new Error('Main window is not available')
-    }
-    closeChromeStayEmbed()
-    const viewBounds = bounds ?? {
-      x: 300,
-      y: 0,
-      width: Math.max(640, mainWindow.getContentBounds().width - 300),
-      height: Math.max(480, mainWindow.getContentBounds().height)
-    }
-    deps.browserViewManager.setEmbedVisible(mainWindow, true)
-    deps.browserViewManager.activate(profileId, 'teams', mainWindow, viewBounds)
-    const contents = deps.browserViewManager.getWebContents(profileId, 'teams')
-    if (!contents) {
-      throw new Error('Teams embed is not available')
-    }
-
-    const outcome = await runTeamsLoginForProfile(profileId, {
-      parentWindow: mainWindow,
-      contents,
-      onPhaseChange: async () => {
-        notifySessionStatus(deps.getMainWindow, profileId, 'teams', 'signing-in')
+    if (login.googleFirst) {
+      if (current.googleAuthStatus !== 'signed-in') {
+        inFlightLogin.delete(key)
+        const afterGoogle = await runGoogleBrowserAuth(deps, profileId, bounds)
+        if (afterGoogle.googleAuthStatus !== 'signed-in') return afterGoogle
+        inFlightLogin.add(key)
       }
-    })
-
-    // Stay on signing-in until embed is ready — avoid ✓ while shell is still loading.
-    if (outcome === 'signed-in') {
-      notifySessionStatus(deps.getMainWindow, profileId, 'teams', 'signing-in')
-      await deps.browserViewManager.ensureTeamsAppLoaded(profileId)
-      const win = deps.getMainWindow()
-      if (win && !win.isDestroyed()) {
-        deps.browserViewManager.setEmbedVisible(win, true)
-        deps.browserViewManager.activate(profileId, 'teams', win, viewBounds)
-      }
-      // Brief settle so the tick appears only after the embed has attached.
-      await new Promise((r) => setTimeout(r, 400))
-      const updated = await deps.profileStore.forceSessionStatus(profileId, 'teams', 'signed-in')
-      notifySessionStatus(deps.getMainWindow, profileId, 'teams', updated.apps.teams.sessionStatus)
-      notifyProfileUpdated(deps.getMainWindow, updated)
-      return updated
+      current = await deps.profileStore.get(profileId)
+      if (!current) throw new Error(`Profile not found: ${profileId}`)
     }
 
-    const updated = await deps.profileStore.forceSessionStatus(profileId, 'teams', 'not-signed-in')
-    notifySessionStatus(deps.getMainWindow, profileId, 'teams', updated.apps.teams.sessionStatus)
-    notifyProfileUpdated(deps.getMainWindow, updated)
-    return updated
-  } finally {
-    inFlightLogin.delete(key)
-  }
-}
-
-async function runWhatsAppLogin(
-  deps: ProfileIpcDeps,
-  profileId: string,
-  bounds?: ViewportBounds
-): Promise<Profile> {
-  const key = loginKey(profileId, 'whatsapp')
-  if (inFlightLogin.has(key)) {
-    const current = await deps.profileStore.get(profileId)
-    if (!current) {
-      throw new Error(`Profile not found: ${profileId}`)
-    }
-    return current
-  }
-
-  inFlightLogin.add(key)
-  try {
-    const existing = await deps.profileStore.get(profileId)
-    if (!existing) {
-      throw new Error(`Profile not found: ${profileId}`)
-    }
-    if (existing.apps.whatsapp.sessionStatus === 'signing-in') {
-      await deps.profileStore.forceSessionStatus(profileId, 'whatsapp', 'not-signed-in')
+    // Stuck mid-login from a previous attempt — reset so a fresh attempt can start.
+    if (login.stuckStatuses.includes(current.apps[appId].sessionStatus)) {
+      await deps.profileStore.forceSessionStatus(profileId, appId, 'not-signed-in')
     }
 
-    const starting = await deps.profileStore.setSessionStatus(profileId, 'whatsapp', 'signing-in')
-    notifySessionStatus(
-      deps.getMainWindow,
-      profileId,
-      'whatsapp',
-      starting.apps.whatsapp.sessionStatus
-    )
+    const starting = await deps.profileStore.setSessionStatus(profileId, appId, login.busyStatus)
+    notifySessionStatus(deps.getMainWindow, profileId, appId, starting.apps[appId].sessionStatus)
+    if (login.announceProfile) notifyProfileUpdated(deps.getMainWindow, starting)
 
-    const mainWindow = deps.getMainWindow()
-    if (!mainWindow) {
-      throw new Error('Main window is not available')
-    }
-    const viewBounds = bounds ?? {
-      x: 300,
-      y: 0,
-      width: Math.max(640, mainWindow.getContentBounds().width - 300),
-      height: Math.max(480, mainWindow.getContentBounds().height)
-    }
-    // Force-show embed: renderer may still have embedHidden=true from empty state.
-    closeChromeStayEmbed()
-    deps.browserViewManager.setEmbedVisible(mainWindow, true)
-    deps.browserViewManager.activate(profileId, 'whatsapp', mainWindow, viewBounds)
-    deps.browserViewManager.emitDefaultTheme(profileId, 'whatsapp')
+    const notifyStatus = (status: AppSessionStatus) => notifySessionStatus(deps.getMainWindow, profileId, appId, status)
+    const { ctx, googleMarked } = appLoginContext(deps, { profileId, appId, loginHint: current.displayName, bounds, notifyStatus })
+    const outcome = await login.authenticate(ctx)
 
-    const contents = deps.browserViewManager.getWebContents(profileId, 'whatsapp')
-    if (!contents) {
-      throw new Error('WhatsApp view failed to create')
-    }
-
-    const outcome = await waitForWhatsAppSignedIn(contents, { profileId })
     const next = outcome === 'signed-in' ? 'signed-in' : 'not-signed-in'
-    const updated = await deps.profileStore.forceSessionStatus(profileId, 'whatsapp', next)
-    notifySessionStatus(
-      deps.getMainWindow,
-      profileId,
-      'whatsapp',
-      updated.apps.whatsapp.sessionStatus
-    )
+    const forced = await deps.profileStore.forceSessionStatus(profileId, appId, next)
+    const updated: Profile = googleMarked() ? { ...forced, googleAuthStatus: 'signed-in' } : forced
+    notifySessionStatus(deps.getMainWindow, profileId, appId, updated.apps[appId].sessionStatus)
     notifyProfileUpdated(deps.getMainWindow, updated)
     return updated
   } finally {
@@ -628,14 +442,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
   })
 
   handleInvoke(IpcChannels.ProfileStartAppLogin, async (payload: StartAppLoginPayload) => {
-    if (payload.appId === 'slack') {
-      notifyAuthProgress(deps.getMainWindow, 'Waiting for Slack sign-in…')
-      return runSlackBrowserAuth(deps, payload.profileId, payload.bounds)
-    }
-    if (payload.appId === 'teams') {
-      return runTeamsLogin(deps, payload.profileId, payload.bounds)
-    }
-    return runWhatsAppLogin(deps, payload.profileId, payload.bounds)
+    return runAppLogin(deps, payload.profileId, payload.appId, payload.bounds)
   })
 
   // After email: Google only in Chrome docked to the right pane — then app picker, then Slack.
@@ -663,7 +470,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
       for (const pId of deletedIds) {
         await deps.aiSettings?.clearProject(pId)
         try {
-          await session.fromPartition(partitionForCard(pId, 'slack')).clearStorageData()
+          await session.fromPartition(partitionForCard(pId, DEFAULT_APP_ID)).clearStorageData()
         } catch {}
       }
     } else if (deps.monitorStore) {
@@ -747,7 +554,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
         payload.teamId ?? '',
         mainWindow,
         payload.bounds,
-        payload.appId ?? 'slack',
+        payload.appId ?? DEFAULT_APP_ID,
         payload.projectId
       )
     }
@@ -789,15 +596,17 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
       appId: AppId
       bounds?: ViewportBounds
     }) => {
-      const appId = payload.appId || 'slack'
+      const appId = payload.appId || DEFAULT_APP_ID
 
       // Pre-seed Google session cookies into card partition
       await syncGoogleSessionFromProfileToCard(payload.profileId, payload.projectId, appId).catch(
         () => undefined
       )
 
-      if (appId === 'slack') {
-        notifyAuthProgress(deps.getMainWindow, 'Waiting for Slack sign-in for card…')
+      // A known platform must supply a card login; an unknown id did nothing before and still does nothing.
+      const card = APP_IDS.includes(appId) ? loginFor(appId).card : undefined
+      if (card?.via === 'chrome') {
+        notifyAuthProgress(deps.getMainWindow, card.progress)
         const profile = await deps.profileStore.get(payload.profileId)
         const emailHint = profile?.displayName || undefined
 
@@ -808,53 +617,23 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
           chromeKey: `card-${payload.projectId}`,
           loginHint: emailHint
         })
-      } else if (appId === 'teams') {
-        notifyAuthProgress(deps.getMainWindow, 'Loading Microsoft Teams for card…')
+      } else if (card?.via === 'embed') {
+        // Sign-in happens inside the card embed on the platform's home page (Microsoft, QR).
+        notifyAuthProgress(deps.getMainWindow, card.progress)
         const mainWindow = deps.getMainWindow()
         if (mainWindow) {
-          const viewBounds = payload.bounds ?? {
-            x: 300,
-            y: 0,
-            width: Math.max(640, mainWindow.getContentBounds().width - 300),
-            height: Math.max(480, mainWindow.getContentBounds().height)
-          }
+          const viewBounds = defaultBounds(mainWindow, payload.bounds)
           await deps.browserViewManager.activateCardSlackEmbed(
             payload.profileId,
             '',
             mainWindow,
             viewBounds,
-            'teams',
+            appId,
             payload.projectId
           )
-          const cardView = deps.browserViewManager.getOrCreateCardView(payload.projectId, 'teams')
+          const cardView = deps.browserViewManager.getOrCreateCardView(payload.projectId, appId)
           if (cardView && !cardView.webContents.isDestroyed()) {
-            void cardView.webContents.loadURL(TEAMS_HOME_URL)
-          }
-        }
-      } else if (appId === 'whatsapp') {
-        notifyAuthProgress(deps.getMainWindow, 'Loading WhatsApp for card…')
-        const mainWindow = deps.getMainWindow()
-        if (mainWindow) {
-          const viewBounds = payload.bounds ?? {
-            x: 300,
-            y: 0,
-            width: Math.max(640, mainWindow.getContentBounds().width - 300),
-            height: Math.max(480, mainWindow.getContentBounds().height)
-          }
-          await deps.browserViewManager.activateCardSlackEmbed(
-            payload.profileId,
-            '',
-            mainWindow,
-            viewBounds,
-            'whatsapp',
-            payload.projectId
-          )
-          const cardView = deps.browserViewManager.getOrCreateCardView(
-            payload.projectId,
-            'whatsapp'
-          )
-          if (cardView && !cardView.webContents.isDestroyed()) {
-            void cardView.webContents.loadURL(WHATSAPP_WEB_URL)
+            void cardView.webContents.loadURL(platformCaps(appId).homeUrl)
           }
         }
       }

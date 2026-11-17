@@ -6,6 +6,7 @@
  */
 
 import { SlackApiClient } from '../direct/slack-api-client'
+import { SLACK_LOGIN } from '../login'
 import { sessionTokenExtractor } from '../reader/session-token-extractor'
 import { SlackReaderView } from '../reader/slack-reader-view'
 import type {
@@ -16,11 +17,7 @@ import type {
   PlatformScrapeContext,
   PlatformScrapeResult
 } from '../../../../../shared/platforms/platform-contract'
-import type {
-  ScrapeRunChannel,
-  ScrapeRunMessageSnippet,
-  DashboardChannelDelta
-} from '../../../../../shared/dashboard-contract'
+import type { ScrapeRunChannel, ScrapeRunMessageSnippet, DashboardChannelDelta } from '../../../../../shared/dashboard-contract'
 import { log } from '../../../../../main/logging'
 
 export const SLACK_METADATA: PlatformMetadata = {
@@ -37,6 +34,7 @@ export const SLACK_METADATA: PlatformMetadata = {
 
 export class SlackPlatformSuite implements IPlatformBackendAdapter {
   readonly metadata = SLACK_METADATA
+  readonly login = SLACK_LOGIN
 
   async discoverChannels(ctx: PlatformDiscoveryContext): Promise<PlatformDiscoveryResult> {
     const { projectId, profileId, workspaceId, existingView } = ctx

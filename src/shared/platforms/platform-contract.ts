@@ -15,6 +15,7 @@ import type {
   ScrapeRunMessageSnippet
 } from '../dashboard-contract'
 import type { AppId } from '../contracts/profiles'
+import type { PlatformLogin } from './platform-login'
 
 export type PlatformId = AppId | string
 
@@ -90,5 +91,7 @@ export interface IPlatformBackendAdapter {
   readonly metadata: PlatformMetadata
   discoverChannels(ctx: PlatformDiscoveryContext): Promise<PlatformDiscoveryResult>
   scrapeChannels(ctx: PlatformScrapeContext): Promise<PlatformScrapeResult>
+  /** How a profile signs in to this platform; the core runs it inside its login shell. */
+  readonly login?: PlatformLogin
   dispose?(): void
 }

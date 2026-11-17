@@ -84,7 +84,7 @@ A full-control suite is a folder under `src/suites-collection/full-control/<name
 | Tier | Adds | Parts |
 |---|---|---|
 | 0 Tab | name, logo, addresses | `suite.json` (`id`, `name`, `icon`, `urlPatterns`) |
-| 1 Connect | login state, health, permissions | `main/session/`, `main/health/`, `shared/permissions.ts` |
+| 1 Connect | login state, health, permissions | `main/session/`, `main/login/` (the adapter's `login`: a `PlatformLogin` the core runs inside its one login shell), `main/health/`, `shared/permissions.ts` |
 | 2 Control | control page and the six right-rail pages | `renderer/control-page/`, `renderer/slots/` |
 | 3 Observe | richer observability, 15-minute logs, schedule | `renderer/observability/`, `main/sync/` |
 | 4 Extend | settings page, hub participation, own IPC | `renderer/settings/`, `main/ipc/` |

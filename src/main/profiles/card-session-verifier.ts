@@ -4,8 +4,8 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import type { AppId } from '../../shared/types'
 import { log } from '../logging'
 import { partitionForCard, isTeamsSignedInUrl } from './session-partition'
-import { VERIFY_TEAMS_SESSION_SCRIPT } from './teams-first-login-flow'
-import { VERIFY_WHATSAPP_SESSION_SCRIPT } from './whatsapp-login-flow'
+import { VERIFY_TEAMS_SESSION_SCRIPT } from '../../suites-collection/full-control/teams'
+import { VERIFY_WHATSAPP_SESSION_SCRIPT } from '../../suites-collection/full-control/whatsapp'
 import { ignoreError } from '../lifecycle/swallow'
 
 export function detectCardPartitionSlackTeam(

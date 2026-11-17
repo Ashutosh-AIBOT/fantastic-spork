@@ -18,6 +18,12 @@ export {
   SLACK_CLIENT_URL,
   slackClientUrlForTeam
 } from '../../shared/slack-url'
+export {
+  isMicrosoftIdentityHost,
+  isMicrosoftSignedOutUrl,
+  isTeamsAppUrl,
+  isTeamsSignedInUrl
+} from '../../shared/microsoft-url'
 
 export const TEAMS_HOME_URL = 'https://teams.microsoft.com/v2/'
 export const WHATSAPP_WEB_URL = 'https://web.whatsapp.com/'
@@ -114,25 +120,6 @@ export function buildTeamsMicrosoftLoginUrl(): string {
   return `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?${params.toString()}`
 }
 
-export function isMicrosoftIdentityHost(hostname: string): boolean {
-  const host = hostname.toLowerCase()
-  return (
-    host === 'login.microsoftonline.com' ||
-    host.endsWith('.microsoftonline.com') ||
-    host === 'login.live.com' ||
-    host.endsWith('.live.com') ||
-    host === 'account.live.com' ||
-    host === 'login.microsoft.com' ||
-    host.endsWith('.microsoft.com') ||
-    host.endsWith('.msauth.net') ||
-    host.endsWith('.msftauth.net') ||
-    host.endsWith('.office.com') ||
-    host.endsWith('.office365.com') ||
-    host.includes('teams.microsoft.com') ||
-    host.includes('teams.live.com')
-  )
-}
-
 /**
  * Session isolation per profile + app.
  * First-login window and embedded view MUST use the same string for profileId+appId.
@@ -184,68 +171,6 @@ export function cardSessionWebPreferences(
 
 export function homeUrlForApp(appId: AppId): string {
   return platformCaps(appId).homeUrl
-}
-
-export function isTeamsAppUrl(urlString: string): boolean {
-  try {
-    const url = new URL(urlString)
-    const host = url.hostname.toLowerCase()
-    if (host.includes('login.microsoftonline.com')) {
-      return false
-    }
-    return host.includes('teams.microsoft.com') || host.includes('teams.live.com')
-  } catch {
-    return false
-  }
-}
-
-/** Microsoft logout / "you signed out" pages (not a valid Teams session). */
-export function isMicrosoftSignedOutUrl(urlString: string): boolean {
-  try {
-    const url = new URL(urlString)
-    const host = url.hostname.toLowerCase()
-    const path = url.pathname.toLowerCase()
-    const full = urlString.toLowerCase()
-    if (
-      full.includes('oauth20_logout') ||
-      full.includes('signedout') ||
-      full.includes('signed-out') ||
-      path.includes('/logout') ||
-      path.includes('/signout')
-    ) {
-      return true
-    }
-    if (
-      (host.includes('login.live.com') ||
-        host.includes('account.live.com') ||
-        host.includes('login.microsoftonline.com')) &&
-      (path.includes('logout') || full.includes('wa=wsignoutcleanup'))
-    ) {
-      return true
-    }
-    return false
-  } catch {
-    return false
-  }
-}
-
-/**
- * Real Teams app shell after Microsoft sign-in.
- * Excludes OAuth bounce (`/v2/authv2`) and logout pages — those must not count as success.
- */
-export function isTeamsSignedInUrl(urlString: string): boolean {
-  if (!isTeamsAppUrl(urlString) || isMicrosoftSignedOutUrl(urlString)) {
-    return false
-  }
-  try {
-    const path = new URL(urlString).pathname.toLowerCase()
-    if (path.includes('/authv2') || path === '/go' || path.startsWith('/go/')) {
-      return false
-    }
-    return true
-  } catch {
-    return false
-  }
 }
 
 /** True when URL is classic Teams (no /v2) and should be upgraded. */

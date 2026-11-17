@@ -37,6 +37,7 @@
     "slot.storage": "renderer/slots",
     "slot.security": "renderer/slots",
     "slot.agentPrompt": "renderer/slots",
-    "slot.agentWorking": "renderer/slots"
+    "slot.agentWorking": "renderer/slots",
+    "login": "main/login"
   }
 }

@@ -48,7 +48,8 @@
     "slot.security": "renderer/slots",
     "slot.agentPrompt": "renderer/slots",
     "slot.agentWorking": "renderer/slots",
-    "teamSettings": "renderer/team-settings"
+    "teamSettings": "renderer/team-settings",
+    "login": "main/login"
   },
   "tier": 2
 }

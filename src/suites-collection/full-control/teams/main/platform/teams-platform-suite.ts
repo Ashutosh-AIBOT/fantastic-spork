@@ -6,6 +6,7 @@
  */
 
 import { TeamsReaderView } from '../reader/teams-reader-view'
+import { TEAMS_LOGIN } from '../login'
 import type {
   IPlatformBackendAdapter,
   PlatformMetadata,
@@ -14,11 +15,7 @@ import type {
   PlatformScrapeContext,
   PlatformScrapeResult
 } from '../../../../../shared/platforms/platform-contract'
-import type {
-  ScrapeRunChannel,
-  ScrapeRunMessageSnippet,
-  DashboardChannelDelta
-} from '../../../../../shared/dashboard-contract'
+import type { ScrapeRunChannel, ScrapeRunMessageSnippet, DashboardChannelDelta } from '../../../../../shared/dashboard-contract'
 import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export const TEAMS_METADATA: PlatformMetadata = {
@@ -35,6 +32,7 @@ export const TEAMS_METADATA: PlatformMetadata = {
 
 export class TeamsPlatformSuite implements IPlatformBackendAdapter {
   readonly metadata = TEAMS_METADATA
+  readonly login = TEAMS_LOGIN
 
   async discoverChannels(ctx: PlatformDiscoveryContext): Promise<PlatformDiscoveryResult> {
     if (!ctx.profileId) {

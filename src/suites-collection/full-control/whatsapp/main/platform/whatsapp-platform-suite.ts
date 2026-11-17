@@ -6,6 +6,7 @@
  */
 
 import { WhatsAppReaderView } from '../reader/whatsapp-reader-view'
+import { WHATSAPP_LOGIN } from '../login'
 import type {
   IPlatformBackendAdapter,
   PlatformMetadata,
@@ -14,11 +15,7 @@ import type {
   PlatformScrapeContext,
   PlatformScrapeResult
 } from '../../../../../shared/platforms/platform-contract'
-import type {
-  ScrapeRunChannel,
-  ScrapeRunMessageSnippet,
-  DashboardChannelDelta
-} from '../../../../../shared/dashboard-contract'
+import type { ScrapeRunChannel, ScrapeRunMessageSnippet, DashboardChannelDelta } from '../../../../../shared/dashboard-contract'
 import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
 
 export const WHATSAPP_METADATA: PlatformMetadata = {
@@ -35,6 +32,7 @@ export const WHATSAPP_METADATA: PlatformMetadata = {
 
 export class WhatsAppPlatformSuite implements IPlatformBackendAdapter {
   readonly metadata = WHATSAPP_METADATA
+  readonly login = WHATSAPP_LOGIN
 
   async discoverChannels(ctx: PlatformDiscoveryContext): Promise<PlatformDiscoveryResult> {
     if (!ctx.profileId) {

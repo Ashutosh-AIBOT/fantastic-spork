@@ -75,7 +75,7 @@ export type CardWorkspaceSeenHandler = (
 ) => void | Promise<void>
 
 /** Per-app page tweaks; an app without its own gets the Slack ones (unchanged behaviour). */
-function applyAppTweaks(appId: AppId, wc: WebContents): void {
+export function applyAppTweaks(appId: AppId, wc: WebContents): void {
   if (appId === 'teams') applyTeamsWebContentsTweaks(wc)
   else if (appId === 'whatsapp') applyWhatsAppWebContentsTweaks(wc)
   else applySlackWebContentsTweaks(wc)
