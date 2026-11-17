@@ -1,0 +1,14 @@
+/* Pages a suite supplies for the right rail (src/components/kit). */
+.slot-page { display: flex; flex-direction: column; gap: 14px; padding: 4px 2px; color: var(--text); font-size: 13px; }
+.slot-page-head h4 { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+.slot-page-head p, .slot-empty { margin: 0; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+.slot-facts { width: 100%; border-collapse: collapse; }
+.slot-facts caption { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding-bottom: 6px; }
+.slot-facts th, .slot-facts td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+.slot-facts th { width: 38%; font-weight: 600; }
+.slot-facts small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 11.5px; }
+.slot-trace { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.slot-trace-row { display: grid; grid-template-columns: 70px 1fr auto; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.slot-trace-row small { grid-column: 2 / 4; color: var(--text-muted); }
+.slot-trace-row.is-ok .slot-trace-outcome { color: #86efac; }
+.slot-trace-row.is-denied .slot-trace-outcome, .slot-trace-row.is-error .slot-trace-outcome, .slot-trace-row.is-timeout .slot-trace-outcome { color: #fca5a5; }

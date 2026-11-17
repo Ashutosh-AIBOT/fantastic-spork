@@ -36,6 +36,15 @@
     "agent": "main/child-agent.ts",
     "permissions": "shared/permissions.ts",
     "screens": "renderer",
-    "channels": "renderer/channels"
+    "channels": "renderer/channels",
+    "slot.apis": "renderer/slots",
+    "slot.storage": "renderer/slots",
+    "slot.security": "renderer/slots",
+    "slot.agentPrompt": "renderer/slots",
+    "slot.agentWorking": "renderer/slots"
+  },
+  "tier": 2,
+  "slots": {
+    "controlPage": "generic"
   }
 }

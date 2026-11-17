@@ -23,5 +23,16 @@
     "read-messages",
     "send-messages"
   ],
-  "needsLogin": true
+  "needsLogin": true,
+  "tier": 2,
+  "modules": {
+    "slot.apis": "renderer/slots",
+    "slot.storage": "renderer/slots",
+    "slot.security": "renderer/slots",
+    "slot.agentPrompt": "renderer/slots",
+    "slot.agentWorking": "renderer/slots"
+  },
+  "slots": {
+    "controlPage": "generic"
+  }
 }

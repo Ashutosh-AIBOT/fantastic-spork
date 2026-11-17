@@ -1,0 +1,11 @@
+// Door of the control-sidebar module: outside code imports from here only.
+export type { PlatformControlSidebarProps } from './types'
+export { ControlHeader } from './ControlHeader'
+export { ControlTabs } from './ControlTabs'
+export { ChannelsTab } from './ChannelsTab'
+export { SchedulesTab } from './SchedulesTab'
+export { ControlFooter } from './ControlFooter'
+export { ScrapeLogExplorer } from '../../../../../cards-collection/freelancer/renderer'
+export { useControlState } from './use-control-state'
+export { useControlActions } from './use-control-actions'
+export { useResize } from './use-resize'

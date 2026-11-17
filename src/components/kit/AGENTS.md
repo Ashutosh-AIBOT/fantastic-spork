@@ -2,7 +2,7 @@
 
 **Purpose:** Frames a card or suite fills in: CardShell, TabBar, RightRail, PowerPage, SuiteHost.
 
-**Public API:** Slot-based components.
+**Public API:** `index.ts`: `SlotPage`, `FactTable`, `TraceList`, `useSuiteTrace` (the parts of the suite pages opened from the right rail), plus slot-based frames later.
 
 **Rules:**
 - No site-specific text.
