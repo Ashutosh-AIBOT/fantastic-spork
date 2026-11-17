@@ -32,4 +32,30 @@ describe('robots', () => {
     expect(parseRobots(text, '/private/file.pdf')).toEqual({ allowed: false, rule: 'Disallow: /private/*' })
     expect(parseRobots(text, '/private/public$.pdf')).toEqual({ allowed: true, rule: 'Allow: /private/public$.pdf' })
   })
+  it('caches a 4xx as allowed for 24 h', async () => {
+    let calls = 0
+    const r = createRobots({ get: async () => { calls++; return { status: 404, body: '', finalUrl: '', contentType: '' } } })
+    expect(await r.allows('https://fourxx.test/a')).toEqual({ allowed: true })
+    expect(await r.allows('https://fourxx.test/b')).toEqual({ allowed: true })
+    expect(calls).toBe(1)
+  })
+  it('treats 5xx as degraded and disallowed, cached for 1 h', async () => {
+    let t = 0
+    let calls = 0
+    const r = createRobots({ get: async () => { calls++; return { status: 503, body: '', finalUrl: '', contentType: '' } } }, () => t)
+    const first = await r.allows('https://fivexx.test/a')
+    expect(first.allowed).toBe(false)
+    expect(first.degraded).toBe(true)
+    t = 30 * 60 * 1000
+    const second = await r.allows('https://fivexx.test/b')
+    expect(second.allowed).toBe(false)
+    expect(second.degraded).toBe(true)
+    expect(calls).toBe(1)
+  })
+  it('never throws on a network error', async () => {
+    const r = createRobots({ get: async () => { throw new Error('offline') } })
+    const out = await r.allows('https://offline.test/a')
+    expect(out.allowed).toBe(false)
+    expect(out.degraded).toBe(true)
+  })
 })

@@ -46,4 +46,4 @@ export interface ScrapeContext {
 }
 export interface ScrapeOutcome { items: ScrapeItem[]; rung: Rung; health: Health; reason?: string }
 export interface SiteScraper { id: string; scrape(ctx: ScrapeContext): Promise<ScrapeOutcome> }
-export interface RobotsDecision { allowed: boolean; rule?: string }
+export interface RobotsDecision { allowed: boolean; rule?: string; degraded?: boolean }

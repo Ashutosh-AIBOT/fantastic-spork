@@ -1,9 +1,11 @@
 import type { PoliteHttp, RobotsDecision } from '../types'
-interface Cached { at: number; text: string }
+interface Cached { at: number; text: string; unavailable?: boolean }
 const cache = new Map<string, Cached>()
 interface Rule { allow: boolean; value: string }
 interface Group { agents: string[]; rules: Rule[] }
 const DAY = 24 * 60 * 60 * 1000
+const HOUR = 60 * 60 * 1000
+const unavailable = (reason: string): RobotsDecision => ({ allowed: false, rule: reason, degraded: true })
 
 /** RFC 9309 group matching: consecutive User-agent lines share one group; the most
  * specific matching group wins; the longest matching rule wins and Allow wins a tie. */
@@ -59,14 +61,25 @@ export function createRobots(http: PoliteHttp, now: () => number = Date.now, use
     async allows(url: string): Promise<RobotsDecision> {
       const u = new URL(url)
       const origin = u.origin
-      let hit = cache.get(origin)
-      if (!hit || now() - hit.at > DAY) {
-        const res = await http.get(`${origin}/robots.txt`, { timeoutMs: 8000 })
-        if (res.status >= 400) return { allowed: true }
-        hit = { at: now(), text: res.body }
-        cache.set(origin, hit)
+      const hit = cache.get(origin)
+      const age = hit ? now() - hit.at : Infinity
+      if (hit && age <= (hit.unavailable ? HOUR : DAY)) {
+        return hit.unavailable ? unavailable('robots.txt temporarily unavailable') : parseRobots(hit.text, u.pathname + u.search, userAgent)
       }
-      return parseRobots(hit.text, u.pathname + u.search, userAgent)
+      let res
+      try {
+        res = await http.get(`${origin}/robots.txt`, { timeoutMs: 8000 })
+      } catch {
+        cache.set(origin, { at: now(), text: '', unavailable: true })
+        return unavailable('robots.txt unavailable (network error)')
+      }
+      if (res.status >= 500) {
+        cache.set(origin, { at: now(), text: '', unavailable: true })
+        return unavailable('robots.txt unavailable (5xx)')
+      }
+      const text = res.status >= 400 ? '' : res.body
+      cache.set(origin, { at: now(), text })
+      try { return parseRobots(text, u.pathname + u.search, userAgent) } catch { return { allowed: true } }
     }
   }
 }
