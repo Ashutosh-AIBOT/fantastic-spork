@@ -76,3 +76,23 @@ If something is wrong, the error lists every problem in plain words, for example
 A full-control suite shows its screens only when the card has its power on. Off: the tab's page information, one message ("Add the <Suite> suite power for full control") and an Add Power button; no control page, APIs and storage, tab observability, logs or agent. On: all of them appear at once for that card's tab. Older cards without a powers record keep every suite. The right rail always carries the card-level buttons (logs, observability, settings) and Add Power.
 
 Checklist for a new full-control suite: provide the seven items in `suite.json`; keep screens, agent and logs in the suite folder with its own doors; add its name to the registry; run `npx vitest run tests/architecture tests/ui/suites`.
+
+## Full-control suites: tiers, folders and slots
+
+A full-control suite is a folder under `src/suites-collection/full-control/<name>/` with a `suite.json`, an `AGENTS.md`, a main door `index.ts` and a screens door `renderer/index.ts`. Only the first tier is required; add the rest over time.
+
+| Tier | Adds | Parts |
+|---|---|---|
+| 0 Tab | name, logo, addresses | `suite.json` (`id`, `name`, `icon`, `urlPatterns`) |
+| 1 Connect | login state, health, permissions | `main/session/`, `main/health/`, `shared/permissions.ts` |
+| 2 Control | control page and the six right-rail pages | `renderer/control-page/`, `renderer/slots/` |
+| 3 Observe | richer observability, 15-minute logs, schedule | `renderer/observability/`, `main/sync/` |
+| 4 Extend | settings page, hub participation, own IPC | `renderer/settings/`, `main/ipc/` |
+
+`suite.json` fields: `"tier"` (highest tier built), `"modules"` (part name to path inside the suite; a right-rail page is `slot.<name>`), `"slots"` (a slot set to `"generic"` uses the shared page). From tier 2 every slot is supplied or `generic`; `validateSuiteDescriptor` checks this and `tests/unit/suites-collection/suite-modules.test.ts` checks that every listed path exists.
+
+**Right-rail slots** (the buttons the core draws; the suite fills them): current tab: `controlPage`, `apis`, `storage`, `security`; current agent: `agentPrompt`, `agentWorking`. The core opens the suite's page when the card has the power on; with the power off the buttons are locked and only information shows. Pages 2 to 6 are built from `src/components/kit` (`makeSuiteSlots` takes one facts file per suite). The control page is the suite's own `suiteSurface.controlPage`; the app gives it a `ControlHost` (the dashboard store hook, the scrape log list, the schedules section) so the suite never imports core or card code.
+
+**Rule:** the control page keeps every feature; only its look may change.
+
+**Guard:** `tests/architecture/suite-names-in-core.test.ts` counts places where core code writes a suite name as text; the count may only go down (target 0, so a new suite needs no core edit).
