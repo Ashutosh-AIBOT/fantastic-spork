@@ -1,9 +1,12 @@
 import { handleInvoke } from './handle'
 import type { CompanyStore } from '../company/company-store'
+import type { ProfileStore } from '../profiles/profile-store'
 import type { Company, CreateCompanyPayload, UpdateCompanyPayload } from '../../shared/company-contract'
 
 export interface CompanyIpcDeps {
   companyStore: CompanyStore
+  /** When given, every new company gets its read-only Observer. */
+  profileStore?: ProfileStore
 }
 
 export const CompanyIpcChannels = {
@@ -15,7 +18,7 @@ export const CompanyIpcChannels = {
 } as const
 
 export function registerCompanyIpc(deps: CompanyIpcDeps): void {
-  const { companyStore } = deps
+  const { companyStore, profileStore } = deps
 
   handleInvoke<void, Company[]>(CompanyIpcChannels.LIST, async () => {
     return companyStore.listCompanies()
@@ -26,7 +29,9 @@ export function registerCompanyIpc(deps: CompanyIpcDeps): void {
   })
 
   handleInvoke<CreateCompanyPayload, Company>(CompanyIpcChannels.CREATE, async ({ name }) => {
-    return companyStore.createCompany(name)
+    const company = await companyStore.createCompany(name)
+    await profileStore?.ensureObserver(company.id)
+    return company
   })
 
   handleInvoke<{ id: string; updates: UpdateCompanyPayload }, Company>(
