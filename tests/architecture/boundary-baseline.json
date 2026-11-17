@@ -21,6 +21,8 @@
   "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/MaintenanceTab",
   "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/SidebarTab",
   "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/use-settings-state",
+  "no-deep-import: renderer/src/components/dashboard/WorkspaceContent.tsx -> ./workspace-content/render-body",
+  "no-deep-import: renderer/src/components/dashboard/WorkspaceContent.tsx -> ./workspace-content/use-workspace-content",
   "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/InfoSection",
   "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/RowsSection",
   "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/SlackSection",

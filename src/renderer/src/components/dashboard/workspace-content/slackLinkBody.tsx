@@ -1,0 +1,119 @@
+import React from 'react'
+import CardLiveWebEmbed from '../CardLiveWebEmbed'
+import { BASE_APP_PRESETS } from '../../../../../shared/base-app-presets'
+
+import type { ContentData } from './use-workspace-content'
+
+/** Picks what the centre shows for the current selection. */
+
+
+export function slackLinkBody(d: ContentData): React.ReactNode {
+  const { project, sel, targetProfile, channelPickerSourceId } = d
+  if (!sel) return null
+  let body: React.ReactNode
+    let url = 'https://google.com'
+    let name = 'Web Tool'
+    let icon = '🌐'
+    let linkKey: string = sel
+
+    if (sel.startsWith('c:preset:')) {
+      const presetId = sel.replace('c:preset:', '')
+      linkKey = presetId
+      const presetItem = BASE_APP_PRESETS.full.find((p) => p.id === presetId)
+      url = presetItem?.url || 'https://google.com'
+      name = presetItem?.name || presetId
+      icon = presetItem?.icon || '🌐'
+    } else {
+      const linkId = sel.replace(/^c:(link|custom):/, '')
+      linkKey = linkId
+      const found = (targetProfile?.customLinks ?? []).find((l) => l.id === linkId)
+      if (found) {
+        url = found.url
+        name = found.name
+        icon = '🔗'
+      }
+    }
+
+    const handleReload = () => {
+      void window.api?.profiles?.reloadCardEmbed?.()
+    }
+
+    body = (
+      <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', flex: '1 1 0%', minHeight: 0, background: 'var(--bg-page)' }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '6px 14px',
+          background: 'var(--surface)',
+          borderBottom: '1px solid var(--border)',
+          fontSize: 12,
+          color: 'var(--text)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 16 }}>{icon}</span>
+            <span style={{ fontWeight: 650, color: '#f8fafc' }}>{name}</span>
+            <span style={{ color: 'var(--text-faint)', fontSize: 11 }}>· {url}</span>
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              fontSize: 11,
+              color: '#4ade80',
+              background: 'rgba(74, 222, 128, 0.1)',
+              padding: '2px 7px',
+              borderRadius: 12,
+              fontWeight: 600
+            }}>
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80' }} />
+              Web Tool
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button
+              type="button"
+              onClick={handleReload}
+              style={{
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                color: '#cbd5e1',
+                fontSize: 11,
+                borderRadius: 6,
+                padding: '3px 9px',
+                cursor: 'pointer'
+              }}
+              title="Reload page"
+            >
+              Reload
+            </button>
+            <button
+              type="button"
+              onClick={() => window.open(url, '_blank')}
+              style={{
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                color: '#cbd5e1',
+                fontSize: 11,
+                borderRadius: 6,
+                padding: '3px 9px',
+                cursor: 'pointer'
+              }}
+              title="Open in external browser"
+            >
+              Open in Browser ↗
+            </button>
+          </div>
+        </div>
+        <div style={{ flex: '1 1 0%', minHeight: 0, height: '100%', width: '100%', position: 'relative' }}>
+          <CardLiveWebEmbed
+            projectId={project.id}
+            profileId={targetProfile?.id}
+            linkId={linkKey}
+            url={url}
+            hidden={Boolean(channelPickerSourceId)}
+          />
+        </div>
+      </div>
+    )
+  return body
+}
