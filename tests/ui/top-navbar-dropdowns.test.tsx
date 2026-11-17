@@ -25,6 +25,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
       createdAt: '',
       googleAuthStatus: 'not-signed-in',
       muted: false,
+      accountScope: 'individual',
       apps: {} as any
     },
     {
@@ -35,6 +36,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
       createdAt: '',
       googleAuthStatus: 'not-signed-in',
       muted: false,
+      accountScope: 'individual',
       apps: {} as any
     }
   ]

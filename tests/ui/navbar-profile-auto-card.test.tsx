@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { useDomainPick } from '../../src/renderer/src/lib/domain-pick'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import type { Company } from '../../src/shared/company-contract'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
@@ -18,43 +19,60 @@ const card = (id: string, profileId: string): DashboardProject => ({
 const profiles = [mk('obs', 'observer'), mk('glob', 'global'), mk('indie', 'individual'), mk('glob-empty', 'global')]
 const projects = [card('c-obs', 'obs'), card('c-glob', 'glob'), card('c-indie', 'indie')]
 
-function setup() {
-  const onSelectProfile = vi.fn(); const onSelectProject = vi.fn()
+function setup(active: Profile | null, extra: Record<string, unknown> = {}) {
+  const onSelectProfile = vi.fn(); const onSelectProject = vi.fn(); const onObserver = vi.fn()
   render(
     <OmniboxBar
-      currentUrl="cosmic://newtab" activeCompany={company} companies={[company]} activeProfile={null} profiles={profiles}
-      activeProjectId={null} activeProjectName={null} allProjects={projects}
+      currentUrl="cosmic://newtab" activeCompany={company} companies={[company]} activeProfile={active} profiles={profiles}
+      activeProjectId={null} activeProjectName={null} allProjects={projects.filter((p) => !active || p.profileId === active.id)}
       onNavigate={vi.fn()} onGoBack={vi.fn()} onGoForward={vi.fn()} onReload={vi.fn()} onSelectCompany={vi.fn()}
       onCreateCompany={vi.fn().mockResolvedValue(undefined)} onSelectProfile={onSelectProfile} onSelectProject={onSelectProject}
-      onToggleFullScreen={vi.fn()} onOpenObservability={vi.fn()}
+      onToggleFullScreen={vi.fn()} onOpenObservability={vi.fn()} onObserver={onObserver} {...extra}
     />
   )
-  fireEvent.click(screen.getByRole('button', { name: /profile selector/i }))
-  return { onSelectProfile, onSelectProject }
+  return { onSelectProfile, onSelectProject, onObserver }
 }
+const openCards = (): void => { fireEvent.click(screen.getByRole('button', { name: /project card selector/i })) }
 
-describe('Top navbar: picking a profile selects its single card', () => {
-  afterEach(cleanup)
-  it('Observer profile selects its card', () => {
-    const { onSelectProfile, onSelectProject } = setup()
-    fireEvent.click(screen.getByText('👤 obs'))
-    expect(onSelectProfile).toHaveBeenCalled()
-    expect(onSelectProject).toHaveBeenCalledWith('c-obs')
-  })
-  it('Global profile selects its card', () => {
-    const { onSelectProject } = setup()
-    fireEvent.click(screen.getByText('👤 glob'))
-    expect(onSelectProject).toHaveBeenCalledWith('c-glob')
-  })
-  it('Independent profile selects no card', () => {
-    const { onSelectProfile, onSelectProject } = setup()
-    fireEvent.click(screen.getByText('👤 indie'))
-    expect(onSelectProfile).toHaveBeenCalled()
+describe('Top navbar: card dropdown for each kind of profile', () => {
+  afterEach(() => { cleanup(); useDomainPick.setState({ byCard: {}, filter: null }) })
+  it('Observer profile: the card button and its one entry are the profile ("obs"), not a project card', () => {
+    const { onObserver, onSelectProject } = setup(profiles[0]!)
+    expect(screen.getByRole('button', { name: /project card selector/i }).textContent).toContain('obs')
+    openCards()
+    const entry = screen.getByTestId('card-profile-entry')
+    expect(entry.textContent).toContain('obs')
+    expect(screen.queryByText('card-c-obs')).toBeNull()
+    fireEvent.click(entry)
+    expect(onObserver).toHaveBeenCalled()
     expect(onSelectProject).not.toHaveBeenCalled()
   })
-  it('Global profile without a card selects nothing', () => {
-    const { onSelectProject } = setup()
-    fireEvent.click(screen.getByText('👤 glob-empty'))
-    expect(onSelectProject).not.toHaveBeenCalled()
+  it('Global profile: shows the profile name as its one entry', () => {
+    setup(profiles[1]!)
+    openCards()
+    expect(screen.getByTestId('card-profile-entry').textContent).toContain('glob')
+    expect(screen.queryByText('card-c-glob')).toBeNull()
+  })
+  it('Observer and Global profiles have no Domains button; an Independent profile does', () => {
+    setup(profiles[0]!); expect(screen.queryByTestId('domains-btn')).toBeNull(); cleanup()
+    setup(profiles[1]!); expect(screen.queryByTestId('domains-btn')).toBeNull(); cleanup()
+    setup(profiles[2]!); expect(screen.getByTestId('domains-btn').textContent).toContain('All Domains')
+  })
+  it('Independent profile: All Domains shows all its cards; a domain shows only the cards of that domain', () => {
+    const two = [card('c1', 'indie'), card('c2', 'indie')]
+    useDomainPick.setState({ byCard: { c1: 3 }, filter: null })
+    setup(profiles[2]!, { allProjects: two })
+    openCards()
+    expect(screen.getByText('card-c1')).toBeTruthy(); expect(screen.getByText('card-c2')).toBeTruthy()
+    openCards()
+    fireEvent.click(screen.getByTestId('domains-btn'))
+    fireEvent.click(screen.getByTestId('domain-3'))
+    openCards()
+    expect(screen.getByText('card-c1')).toBeTruthy()
+    expect(screen.queryByText('card-c2')).toBeNull()
+    openCards()
+    fireEvent.click(screen.getByTestId('domains-btn')); fireEvent.click(screen.getByTestId('domain-none'))
+    openCards()
+    expect(screen.getByText('card-c2')).toBeTruthy()
   })
 })

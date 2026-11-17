@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { useDashboardStore } from '../../hooks/useDashboard'
+import { useDomainPick } from '../../lib/domain-pick'
 import { CARD_TYPES } from '../../../../shared/card-types'
 import type { ProjectCardType } from '../../../../shared/dashboard-contract'
 
@@ -58,7 +60,11 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
         }
       }
 
-      await window.api.dashboard.upsertProject({ project: projectPayload })
+      const before = new Set((useDashboardStore.getState().snapshot?.projects ?? []).map((x) => x.project.id))
+      const after = await window.api.dashboard.upsertProject({ project: projectPayload })
+      const created = after?.projects?.find((x) => !before.has(x.project.id))
+      const dom = useDomainPick.getState().filter
+      if (created && dom !== null) useDomainPick.getState().pick(created.project.id, dom)
       setCardName('')
       setCardType('freelance')
       onCardCreated?.()

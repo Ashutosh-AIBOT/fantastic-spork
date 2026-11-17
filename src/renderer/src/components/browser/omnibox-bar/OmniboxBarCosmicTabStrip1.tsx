@@ -1,7 +1,8 @@
 import React from 'react'
 import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
-import { cardToSelectForProfile } from '../../../../../shared/profile-card-select'
+import { profileKind } from '../../../../../shared/contracts/profiles'
+import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, DomainsButton, NavModeButton } from '../nav-mode'
@@ -11,6 +12,12 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const home = useNavMode((s) => s.mode) === 'home'
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
+  const domains = useDomainPick()
+  const specialKind = activeProfile ? profileKind(activeProfile) : null
+  /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
+  const special = specialKind === 'observer' || specialKind === 'global'
+  const specialName = activeProfile ? activeProfile.customName || activeProfile.displayName : ''
+  const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id))
   return (
     <>
         <div className="cosmic-tab-strip" role="tablist">
@@ -74,7 +81,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                             type="button"
                             className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
                             onClick={() => {
-                              onSelectProfile(p); const autoCard = cardToSelectForProfile(p, cardsOfCompany(activeCompany, companies, availableProjects)); if (autoCard) onSelectProject?.(autoCard)
+                              onSelectProfile(p)
                               setProfileDropdownOpen(false)
                             }}
                             role="menuitem"
@@ -91,7 +98,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             </div>
     
             {/* Domains: one of the 101 knowledge domains for the current card */}
-            <DomainsButton />
+            {!special && <DomainsButton />}
 
             {/* 2. Project Card Selector Dropdown */}
             <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
@@ -102,25 +109,36 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                   setCardDropdownOpen((prev) => !prev)
                   setProfileDropdownOpen(false)
                 }}
-                title={activeProjectName ? `Active Card: ${activeProjectName}` : 'Select Project Card'}
+                title={special ? `Current: ${specialName}` : activeProjectName ? `Active Card: ${activeProjectName}` : 'Select Project Card'}
                 aria-label="Project card selector"
                 aria-expanded={cardDropdownOpen}
               >
                 <span className="cosmic-navbar-selector-icon">📁</span>
                 <span className="cosmic-navbar-selector-label">
-                  {activeProjectName || 'Select Card'}
+                  {special ? specialName : activeProjectName || 'Select Card'}
                 </span>
                 <span className="cosmic-navbar-selector-arrow">▾</span>
               </button>
     
               {cardDropdownOpen && (
                 <div className="cosmic-navbar-dropdown-menu" role="menu">
-                  {cardsOfCompany(activeCompany, companies, availableProjects).length === 0 ? (
+                  {special ? (
+                    <button
+                      type="button"
+                      className="cosmic-navbar-dropdown-item is-selected"
+                      data-testid="card-profile-entry"
+                      role="menuitem"
+                      onClick={() => { setCardDropdownOpen(false); if (specialKind === 'observer') c.onObserver?.() }}
+                    >
+                      <span>{specialKind === 'observer' ? '🔭' : '👤'} {specialName}</span>
+                      <span className="cosmic-navbar-check">✓</span>
+                    </button>
+                  ) : visibleCards.length === 0 ? (
                     <div className="cosmic-navbar-dropdown-empty">
-                      No project cards available
+                      {domains.filter !== null ? 'No cards in this domain' : 'No project cards available'}
                     </div>
                   ) : (
-                    groupCardsByType(cardsOfCompany(activeCompany, companies, availableProjects)).map((section) => (
+                    groupCardsByType(visibleCards).map((section) => (
                       <div key={section.typeId} className="cosmic-navbar-card-section" data-testid={`card-section-${section.typeId}`}>
                         <div className="cosmic-navbar-dropdown-header">
                           <span className="cosmic-navbar-header-title">{section.label} ({section.items.length})</span>
