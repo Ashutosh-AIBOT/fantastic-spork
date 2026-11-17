@@ -5,6 +5,7 @@ import type { Profile } from '../../../shared/types'
 import { AuthChromePane, type AuthChromePhase } from '../components/AuthChromePane'
 import { CompanyObservabilityView } from '../components/observability/CompanyObservabilityView'
 import { ProfileHubView } from '../components/hubs/ProfileHubView'
+import { HubsPage } from '../../../hubs/ui'
 import { HomeMessage } from '../components/browser/nav-mode'
 import { StartPage } from '../components/browser/StartPage'
 import { SlackViewport } from '../../../suites-collection/full-control/slack/renderer'
@@ -43,6 +44,8 @@ export interface AppViewRouterProps {
   basicActiveTab: string
   /** Home mode on its first, empty tab: the small Home message instead of the New Tab page. */
   homeStart?: boolean
+  /** Profile Card Hub mode: the hub screens replace the main page. */
+  hubsPage?: { companyId: string; readOnly: boolean }
 }
 
 export const AppViewRouter: React.FC<AppViewRouterProps> = ({
@@ -73,7 +76,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   showDashboard,
   showEmbed,
   basicActiveTab,
-  homeStart
+  homeStart,
+  hubsPage
 }) => {
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
@@ -91,7 +95,9 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         </div>
       ) : null}
 
-      {showCompanyObservability ? (
+      {hubsPage ? (
+        <HubsPage companyId={hubsPage.companyId} readOnly={hubsPage.readOnly} />
+      ) : showCompanyObservability ? (
         <CompanyObservabilityView
           company={activeCompany}
           profiles={companyProfiles}

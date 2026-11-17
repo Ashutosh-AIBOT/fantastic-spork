@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { isPowerOn } from '../../../shared/powers'
 import { suiteRegistry } from '../../../shared/suites'
 import { useNavMode } from '../lib/nav-mode'
+import { useCardsMode } from '../lib/cards-mode'
 import { useAddPowerUi } from '../lib/add-power-ui'
 import type { AppId } from '../../../shared/types'
 import { SidebarContainer } from '../layout/SidebarContainer'
@@ -18,11 +20,18 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const suiteId = activePlatformControl?.platform
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId), projectId: powerProject.id } : null
   const home = useNavMode((s) => s.mode) === 'home'
+  const hubMode = useCardsMode((s) => s.mode) === 'hub' && !home
+  // Site tabs are native views drawn above the page: hide them while the hub page is shown, bring them back after.
+  useEffect(() => {
+    if (!hubMode) return undefined
+    void window.api?.profiles?.setEmbedVisible?.(false)
+    return () => { void window.api?.profiles?.setEmbedVisible?.(true) }
+  }, [hubMode])
   const openAddPower = (): void => { if (powerProject) useAddPowerUi.getState().show(powerProject.id) }
   return (
     <>
       <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">
-        {!home && (
+        {!home && !hubMode && (
         <SidebarContainer
           settings={settings}
           setSettings={setSettings}
@@ -71,6 +80,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
         )}
       
         <AppViewRouter
+          hubsPage={hubMode ? { companyId: activeCompany?.id ?? c.companies?.[0]?.id ?? '', readOnly: activeProfile?.accountScope === 'observer' } : undefined}
           homeStart={home && activeTabId === 'tab_start'}
           splitOn={splitOn}
           browserAuthBusy={browserAuthBusy}
@@ -101,7 +111,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           basicActiveTab={basicActiveTab}
         />
       
-        {!home && (
+        {!home && !hubMode && (
         <RightTabActionSidebar
           open={rightControlSidebarOpen}
           onClose={() => setRightControlSidebarOpen(false)}

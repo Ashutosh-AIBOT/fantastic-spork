@@ -3,11 +3,13 @@ import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/com
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { cardToSelectForProfile } from './profile-card-select'
 import { useNavMode } from '../../../lib/nav-mode'
-import { CompanyButton, NavModeButton } from '../nav-mode'
+import { useCardsMode } from '../../../lib/cards-mode'
+import { CardsModeButton, CompanyButton, NavModeButton } from '../nav-mode'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const home = useNavMode((s) => s.mode) === 'home'
+  const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
   return (
     <>
@@ -18,7 +20,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             {!home && (
               <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} />
             )}
-            {!home && (<>
+            {!home && <CardsModeButton />}
+            {!home && !hubMode && (<>
             {/* 1. Profile Selector Dropdown */}
             <div className="cosmic-navbar-selector-container" ref={profileDropdownRef}>
               <button
@@ -159,7 +162,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
           <div className="cosmic-tabs-scroll-area" ref={tabsScrollRef} onWheel={handleTabsWheel}>
     
             {/* If an active project is selected, project its inner workspace sections as tabs */}
-            {!home && cardTabs && cardTabs.length > 0 && (
+            {!home && !hubMode && cardTabs && cardTabs.length > 0 && (
               <>
                 {cardTabs.map((ct) => {
                   const isCtActive = activeMode === 'card' && Boolean(ct.isActive)
