@@ -4,7 +4,7 @@ import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../../shared/types'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { groupProfilesByKind } from '../../../../../shared/company-tree'
-import { cardToSelectForProfile } from '../../../../../shared/profile-card-select'
+import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
@@ -49,9 +49,9 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
   const pickProfile = (profile: Profile): void => {
     p.close()
     p.onSelectProfile?.(profile)
-    const auto = cardToSelectForProfile(profile, (p.allProjects ?? []) as Array<DashboardProject>)
-    if (auto) p.onSelectProject?.(auto)
   }
+  const kind = p.activeProfile ? profileKind(p.activeProfile) : null
+  const profileIsCard = kind === 'observer' || kind === 'global'
   const currentCard = cards.find((c) => c.id === p.activeProjectId)
   const settings = <MenuSection title="Settings"><MenuItem icon="⚙️" label="Settings" hint="Ctrl+," onClick={done(p.onOpenSettings)} testId="menu-settings" /></MenuSection>
   const modeSection = (
@@ -87,7 +87,7 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
         {switchProfile ? <div className="avatar-card-list" data-testid="menu-profile-list">{spaceProfiles.length === 0 ? <div className="avatar-empty">No profiles yet</div> : spaceProfiles.map((sec) => <React.Fragment key={sec.kind}><div className="avatar-sub">{sec.label}</div>{sec.items.map((x) => <MenuItem key={`${sec.kind}-${x.id}`} icon="👤" label={x.customName || x.displayName} active={x.id === p.activeProfile?.id} onClick={() => pickProfile(x)} testId={`menu-profile-${x.id}`} />)}</React.Fragment>)}</div> : null}
       </MenuSection>
       <MenuSection title="Card">
-        <Current icon="📁" label={currentCard?.name ?? 'No card selected'} testId="menu-card-current" />
+        <Current icon={profileIsCard ? '👤' : '📁'} label={profileIsCard ? profileName : currentCard?.name ?? 'No card selected'} testId="menu-card-current" />
         <div className="avatar-chips">
           <Chip icon="➕" label="+ New Card" onClick={() => { p.close(); useCreateCardUi.getState().open('freelance') }} testId="menu-new-card" />
           {p.onNewProject ? <Chip icon="📁" label="+ Freelancer Project Card" onClick={done(p.onNewProject)} testId="menu-new-freelancer" /> : null}

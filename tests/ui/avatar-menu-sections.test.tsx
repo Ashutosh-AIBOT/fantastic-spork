@@ -8,7 +8,7 @@ import { useCardsMode } from '../../src/renderer/src/lib/cards-mode'
 import { useCreateCardUi } from '../../src/renderer/src/lib/create-card-ui'
 
 const company = { id: 'c1', name: 'Orbit Tech', createdAt: '', updatedAt: '' }
-const profile = { id: 'p1', displayName: 'priya@x.com', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, apps: {}, customLinks: [] } as never
+const profile = { id: 'p1', accountScope: 'individual', displayName: 'priya@x.com', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, apps: {}, customLinks: [] } as never
 const cards = [{ id: 'k1', name: 'Alpha', profileId: 'p1' }, { id: 'k2', name: 'Other', profileId: 'p2' }] as never
 const base = { activeCompany: company, companies: [company], activeProfile: profile, profiles: [profile], allProjects: cards, activeProjectId: 'k1', onSelectCompany: vi.fn(), onCreateCompany: vi.fn(), onSelectProfile: vi.fn(), onOpenSettings: vi.fn(), onOpenAddProfile: vi.fn(), onSelectProject: vi.fn() }
 
@@ -73,7 +73,7 @@ describe('avatar menu', () => {
     fireEvent.click(screen.getByTestId('menu-switch-company'))
     expect(screen.getByText('No other working space yet')).toBeTruthy()
   })
-  it('Switch Profile lists the working space profiles and picking a Global profile also selects its card', () => {
+  it('Switch Profile lists the working space profiles and picking a Global profile makes the profile itself the card', () => {
     const glob = { id: 'g1', companyId: undefined, displayName: 'Global One', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, accountScope: 'global', apps: {}, customLinks: [] }
     const withGlobal = { ...props, profiles: [profile, glob], allProjects: [...(cards as unknown as unknown[]), { id: 'k9', name: 'Global card', profileId: 'g1' }] } as unknown as typeof props
     const onSelectProfile = vi.fn(); const onSelectProject = vi.fn()
@@ -82,6 +82,6 @@ describe('avatar menu', () => {
     fireEvent.click(screen.getByTestId('menu-switch-profile'))
     fireEvent.click(screen.getByTestId('menu-profile-g1'))
     expect(onSelectProfile).toHaveBeenCalledWith(glob)
-    expect(onSelectProject).toHaveBeenCalledWith('k9')
+    expect(onSelectProject).not.toHaveBeenCalled()
   })
 })
