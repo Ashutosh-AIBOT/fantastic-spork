@@ -1,0 +1,54 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { KNOWLEDGE_DOMAINS, domainByNumber } from '../../../../../shared/knowledge-domains'
+import { domainOf, useDomainPick } from '../../../lib/domain-pick'
+import { useDashboardStore } from '../../../hooks/useDashboard'
+
+/** Navbar button between the profile and the card buttons: choose one of the 101 knowledge domains for the current card. */
+export function DomainsButton(): React.JSX.Element {
+  const cardId = useDashboardStore((s) => s.cosmicSelectedCardId)
+  const saved = useDomainPick()
+  const chosen = domainByNumber(domainOf(saved, cardId))
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (e: MouseEvent): void => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
+    const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', close); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc) }
+  }, [open])
+  const want = q.trim().toLowerCase()
+  const shown = KNOWLEDGE_DOMAINS.filter((d) => !want || d.name.toLowerCase().includes(want) || d.group.toLowerCase().includes(want))
+  const groups = [...new Set(shown.map((d) => d.group))]
+  const choose = (n: number | null): void => { saved.pick(cardId ?? null, n); setOpen(false); setQ('') }
+  return (
+    <div className="cosmic-navbar-selector-container" ref={ref}>
+      <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Domain selector" aria-expanded={open} title="Knowledge domain of this card" data-testid="domains-btn" onClick={() => setOpen((o) => !o)}>
+        <span className="cosmic-navbar-selector-icon">🧭</span>
+        <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : 'Domains'}</span>
+        <span className="cosmic-navbar-selector-arrow">▾</span>
+      </button>
+      {open ? (
+        <div className="cosmic-navbar-dropdown-menu domains-menu" role="menu">
+          <input className="domains-search" autoFocus placeholder={`Search ${KNOWLEDGE_DOMAINS.length} domains`} value={q} onChange={(e) => setQ(e.target.value)} data-testid="domains-search" />
+          <div className="domains-list">
+            <button type="button" className={`cosmic-navbar-dropdown-item${!chosen ? ' is-selected' : ''}`} onClick={() => choose(null)} data-testid="domain-none"><span>All domains (none)</span>{!chosen ? <span className="cosmic-navbar-check">✓</span> : null}</button>
+            {groups.map((g) => (
+              <div key={g}>
+                <div className="cosmic-navbar-section-header">{g}</div>
+                {shown.filter((d) => d.group === g).map((d) => (
+                  <button key={d.n} type="button" className={`cosmic-navbar-dropdown-item${chosen?.n === d.n ? ' is-selected' : ''}`} onClick={() => choose(d.n)} data-testid={`domain-${d.n}`}>
+                    <span>{d.name} <small className="nav-mode-hint">{d.sources}</small></span>
+                    {chosen?.n === d.n ? <span className="cosmic-navbar-check">✓</span> : null}
+                  </button>
+                ))}
+              </div>
+            ))}
+            {shown.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No domain matches</div> : null}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}

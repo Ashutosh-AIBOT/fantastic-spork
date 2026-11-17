@@ -1,6 +1,7 @@
 import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 import { AgentActionButtons } from './AgentActionButtons'
+import { DomainInfo } from '../../../components/browser/nav-mode'
 import { SuiteLocked } from '../../../components/SuiteLocked'
 
 export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
@@ -63,7 +64,6 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     <span>●</span> {agentWriteEnabled ? 'Write Enabled' : 'Read Monitored'}
                   </span>
                 </div>
-    
                 {/* Title & Agent Tagline */}
                 <div>
                   <div
@@ -83,7 +83,6 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     Autonomous AI agent managing and synthesizing {platformLabel} channels, communications, and responses.
                   </div>
                 </div>
-    
                 {/* Context Details Grid */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {/* Project Card */}
@@ -98,7 +97,6 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                       </div>
                     )}
                   </div>
-    
                   {/* Company & Model Grid */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div style={infoBoxStyle}>
@@ -116,6 +114,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     </div>
                   </div>
     
+                  <DomainInfo />
                   {locked ? (
                     <div style={{ marginTop: 14 }}>
                       <SuiteLocked suiteName={suitePower?.suiteName ?? 'This'} message={`Add the ${suitePower?.suiteName} suite power for full control from the agent.`} onAddPower={onOpenAddPower} />
@@ -244,6 +243,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     </div>
                   </div>
     
+                  <DomainInfo />
                   {/* Row 3: Project Card */}
                   <div style={infoBoxStyle}>
                     <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Project Card</div>

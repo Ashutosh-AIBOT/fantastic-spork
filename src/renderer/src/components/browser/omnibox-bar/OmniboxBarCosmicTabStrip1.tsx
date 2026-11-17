@@ -4,7 +4,7 @@ import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company
 import { cardToSelectForProfile } from '../../../../../shared/profile-card-select'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useCardsMode } from '../../../lib/cards-mode'
-import { CardsModeButton, CompanyButton, NavModeButton } from '../nav-mode'
+import { CardsModeButton, CompanyButton, DomainsButton, NavModeButton } from '../nav-mode'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
@@ -90,6 +90,9 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               )}
             </div>
     
+            {/* Domains: one of the 101 knowledge domains for the current card */}
+            <DomainsButton />
+
             {/* 2. Project Card Selector Dropdown */}
             <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
               <button
