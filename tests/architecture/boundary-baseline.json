@@ -1,4 +1,9 @@
 [
+  "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/AddPlatformNav",
+  "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/GlobalSection",
+  "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/IndividualSection",
+  "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/ObserverSection",
+  "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/useAddPlatformState",
   "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/ClientAccountsTab",
   "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/GlobalLinksTab",
   "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/MyAccountsTab",
@@ -21,5 +26,6 @@
   "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/SlackSection",
   "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/XomniSection",
   "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/parts",
-  "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/use-workspace-sidebar-data"
+  "no-deep-import: renderer/src/components/dashboard/WorkspaceSidebar.tsx -> ./workspace-sidebar/use-workspace-sidebar-data",
+  "no-deep-import: renderer/src/components/dashboard/card-add/MyAccountsTab.tsx -> ../add-platform/platform-data"
 ]

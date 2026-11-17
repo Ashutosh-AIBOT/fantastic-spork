@@ -26,7 +26,6 @@
   "src/renderer/src/components/browser/ScopeAvatarMenu.tsx": 422,
   "src/renderer/src/components/dashboard/AccordionSection.tsx": 413,
   "src/renderer/src/components/dashboard/AccountsManagementModal.tsx": 974,
-  "src/renderer/src/components/dashboard/AddPlatformPage.tsx": 1458,
   "src/renderer/src/components/dashboard/AgentChatPanel.tsx": 879,
   "src/renderer/src/components/dashboard/AgentCockpitCard.tsx": 444,
   "src/renderer/src/components/dashboard/AiSettingsForm.tsx": 460,

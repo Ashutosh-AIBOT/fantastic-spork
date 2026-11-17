@@ -1,6 +1,6 @@
 import React from 'react'
 import { getBaseLayoutItems } from '../../../../../shared/base-app-presets'
-import { POPULAR_PRESETS } from '../AddPlatformPage'
+import { POPULAR_PRESETS } from '../add-platform/platform-data'
 import type { CardAddModalCtx } from './use-card-add-state'
 
 export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element {
