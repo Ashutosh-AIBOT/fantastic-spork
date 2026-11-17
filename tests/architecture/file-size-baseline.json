@@ -1,5 +1,4 @@
 {
-  "src/main/dashboard/agent-action-detector.ts": 363,
   "src/main/dashboard/ai-provider.ts": 363,
   "src/main/dashboard/insights.ts": 575,
   "src/main/dashboard/metrics.ts": 450,
@@ -111,6 +110,7 @@
   "src/suites-collection/full-control/teams/renderer/TeamsControlModal.tsx": 831,
   "src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view.ts": 971,
   "src/suites-collection/full-control/whatsapp/renderer/WhatsAppControlModal.tsx": 834,
+  "src/xomni/actions/agent-action-detector.ts": 363,
   "tests/ui/agent-chat-panel.test.tsx": 897,
   "tests/ui/basic-look-navigation.test.tsx": 478,
   "tests/ui/platform-control-sidebar-and-bookmarks.test.tsx": 551,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { detectAgentAction } from '../../../src/main/dashboard/agent-action-detector'
+import { detectAgentAction } from '../../../src/xomni'
 import { executeAgentAction } from '../../../src/main/dashboard/agent-action-engine'
 import { snapToAllowedInterval } from '../../../src/shared/schedule-interval'
 import type { DashboardProject } from '../../../src/shared/dashboard-contract'

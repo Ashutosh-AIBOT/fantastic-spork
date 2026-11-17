@@ -1,4 +1,4 @@
-import type { AgentAction } from './agent-action-engine'
+import type { AgentAction } from './action-types'
 
 /** Actions that POST to an external platform. */
 const POSTING_ACTIONS: ReadonlySet<AgentAction['type']> = new Set(['send_slack', 'generate_ai_reply'])

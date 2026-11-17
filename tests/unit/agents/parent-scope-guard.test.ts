@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { detectAgentAction } from '../../../src/main/dashboard/agent-action-detector'
-import { parentPostingGuard } from '../../../src/main/dashboard/chat-action-guard'
+import { detectAgentAction } from '../../../src/xomni'
+import { parentPostingGuard } from '../../../src/xomni'
 import { ProjectChatService } from '../../../src/main/dashboard/project-chat-service'
 import type { DashboardProject } from '../../../src/shared/dashboard-contract'
 

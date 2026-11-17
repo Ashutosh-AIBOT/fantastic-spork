@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { shouldAutoReplyToMessage } from '../../../src/xomni/actions/agent-channel-resolver'
+import { shouldAutoReplyToMessage } from '../../../src/xomni'
 import type {
   DashboardProject,
   ProjectSourceChannel

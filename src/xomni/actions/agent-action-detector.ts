@@ -1,6 +1,6 @@
 import type { DashboardProject } from '../../shared/dashboard-contract'
-import type { AgentAction } from './agent-action-engine'
-import { channelScore, cleanChannel, normalizePlatformName } from '../../xomni'
+import type { AgentAction } from './action-types'
+import { channelScore, cleanChannel, normalizePlatformName } from './agent-channel-resolver'
 
 export function detectAgentAction(
   prompt: string,

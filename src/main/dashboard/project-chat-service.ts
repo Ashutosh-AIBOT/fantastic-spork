@@ -28,7 +28,7 @@ import type { MonitorStore } from './monitor-store'
 import type { DashboardChatService } from './chat-service'
 import type { DashboardSyncEngine } from './sync-engine'
 import { ChatHistoryFiles } from './chat-history-file'
-import { makeLlmGenerate, parentPostingGuard } from './chat-action-guard'
+import { makeLlmGenerate, parentPostingGuard } from '../../xomni'
 import type { DashboardScheduleStore } from './schedule-store'
 import { detectAgentAction, executeAgentAction, formatChannelPermissionsContext } from './agent-action-engine'
 

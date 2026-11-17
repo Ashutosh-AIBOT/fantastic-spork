@@ -4,25 +4,8 @@ import type { DashboardSyncEngine } from '../sync-engine'
 import type { DashboardScheduleStore } from '../schedule-store'
 import type { MonitorStore } from '../monitor-store'
 
-export interface AgentAction {
-  type:
-    | 'send_slack'
-    | 'read_channel'
-    | 'trigger_scrape'
-    | 'set_schedule'
-    | 'list_capabilities'
-    | 'generate_ai_reply'
-    | 'show_help'
-    | 'chat_only_query'
-  channelNameOrId?: string
-  targetChannels?: string[]
-  platform?: string
-  persona?: string
-  text?: string
-  count?: number
-  intervalMinutes?: number
-  enabled?: boolean
-}
+import type { AgentAction } from '../../../xomni'
+export type { AgentAction }
 
 export interface AgentActionResult {
   handled: boolean
