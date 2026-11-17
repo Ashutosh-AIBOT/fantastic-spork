@@ -23,6 +23,19 @@ const allDirs = (d: string): string[] => dirs(d).flatMap((c) => [c, ...allDirs(c
 
 const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
 
+/**
+ * Deliberate exception for the website-scrapers group: it has two real engine suites
+ * (registered in src/registry.json once implemented) plus two SUPPORT folders that are
+ * not suites: the shared kit and the per-site adapter folders. These support folders are
+ * loaded from websites.json at runtime, so listing 8,000+ of them in registry.json would
+ * explode the Add Power page and the generated doors. They still need AGENTS.md and
+ * still obey the 120-line rule; only the "must be a registered suite" and sibling-import
+ * checks are relaxed, and only for the exact paths below.
+ */
+const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/sites']
+const isScraperSupport = (p: string): boolean =>
+  SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/'))
+
 describe('registry.json', () => {
   it('is valid', () => expect(validateRegistry(registry)).toEqual([]))
   it.each(registry.cards)('card %s has a valid card.json named like its folder', (name) => {
@@ -47,7 +60,8 @@ describe('registry.json', () => {
     const cards = dirs(join(SRC_ROOT, 'cards-collection')).map((d) => d.split(sep).pop()!).filter((n) => n !== '_template')
     expect(cards.sort()).toEqual([...registry.cards].sort())
     const suites = dirs(join(SRC_ROOT, 'suites-collection')).flatMap((g) =>
-      dirs(g).map((s) => `${g.split(sep).pop()}/${s.split(sep).pop()}`)).filter((n) => !n.includes('_template'))
+      dirs(g).map((s) => `${g.split(sep).pop()}/${s.split(sep).pop()}`))
+      .filter((n) => !n.includes('_template') && !isScraperSupport(n))
     expect(suites.sort()).toEqual([...registry.suites].sort())
   })
 })
@@ -88,7 +102,10 @@ describe('isolation between siblings', () => {
         if (!target.startsWith(join(SRC_ROOT, root) + sep)) continue
         const theirs = siblingOf(root, depth, target + '.ts')
         const viaIndex = root === 'xomni' && /^\.\.\/[a-z-]+\/?$/.test(spec) // xomni parts may use each other's index
-        if (theirs && theirs !== mine && !viaIndex) {
+        const scraperAllowed =
+          (mine === 'website-scrapers/sites' && theirs === 'website-scrapers/shared-website-scraper') ||
+          ((mine === 'website-scrapers/domain-engine' || mine === 'website-scrapers/job-engine') && theirs === 'website-scrapers/sites')
+        if (theirs && theirs !== mine && !viaIndex && !scraperAllowed) {
           found.push(`${relative(SRC_ROOT, file)} -> ${spec}`)
         }
       }

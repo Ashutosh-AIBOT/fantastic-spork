@@ -36,6 +36,8 @@
     "full-control/slack",
     "full-control/whatsapp",
     "full-control/teams",
-    "full-control/agentwork"
+    "full-control/agentwork",
+    "website-scrapers/domain-engine",
+    "website-scrapers/job-engine"
   ]
 }
