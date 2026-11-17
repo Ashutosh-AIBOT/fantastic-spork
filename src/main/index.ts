@@ -1,3 +1,4 @@
+import { applyChromiumSwitches } from './chromium-switches'
 import { app, BrowserWindow, nativeImage, nativeTheme, session, shell } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
@@ -83,11 +84,7 @@ app.setName(APP_DISPLAY_NAME)
 if (typeof (app as unknown as { setDesktopName?: (name: string) => void }).setDesktopName === 'function') {
   ;(app as unknown as { setDesktopName: (name: string) => void }).setDesktopName('cosmic.desktop')
 }
-app.disableHardwareAcceleration()
-app.commandLine.appendSwitch('disable-gpu')
-app.commandLine.appendSwitch('no-sandbox')
-app.commandLine.appendSwitch('disable-dev-shm-usage')
-app.commandLine.appendSwitch('disable-gpu-compositing')
+applyChromiumSwitches(app)
 nativeTheme.themeSource = 'dark'
 startDiagnostics()
 const gotSingleInstanceLock = app.requestSingleInstanceLock()
