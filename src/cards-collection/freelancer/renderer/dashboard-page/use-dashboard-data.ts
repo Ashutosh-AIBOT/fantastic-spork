@@ -1,18 +1,14 @@
 // Everything the card dashboard computes from its snapshot, view and activity. The sections only draw.
 import { isoMs } from './format'
 import { useEffect, useState } from 'react'
-import type {
-  DashboardActivityMessage,
-  DashboardAttentionItem,
-  DashboardProject,
-  DashboardProjectSnapshot
-} from '../../../../shared/dashboard-contract'
+import type { DashboardActivityMessage, DashboardAttentionItem, DashboardProject, DashboardProjectSnapshot } from '../../../../shared/dashboard-contract'
 import { useProjectActivity } from '../../../../renderer/src/hooks/useProjectActivity'
 import { dashboardApi } from '../../../../renderer/src/lib/dashboard-api'
 import type { CardSummary, CardView } from '../card-view'
 import { requestMessageJump } from '../jump-to-message'
 import type { SelectionId } from '../workspace-nav'
 import type { AppSettings } from '../../../../shared/ipc-contract'
+import type { AppId } from '../../../../shared/types'
 
 
 export interface DashboardPageProps {
@@ -80,7 +76,7 @@ export function useDashboardData({ view, summary, project, snapshot, syncing, on
   })()
 
   // Platform filtering state for Latest Messages feed
-  const [platformFilter, setPlatformFilter] = useState<'all' | 'slack' | 'teams' | 'whatsapp'>('all')
+  const [platformFilter, setPlatformFilter] = useState<'all' | AppId>('all')
 
   // Live 5-second ticker ensures relative timestamps ("just now", "15s ago", "30s ago")
   // and latest messages re-query automatically without clicking any button

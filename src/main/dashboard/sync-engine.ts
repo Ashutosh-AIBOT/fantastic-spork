@@ -1386,7 +1386,7 @@ export class DashboardSyncEngine {
         sourceId: source.id,
         sourceKind: 'browser',
         platform:
-          (source.platform as 'slack' | 'teams' | 'whatsapp' | undefined) ||
+          (source.platform as AppId | undefined) ||
           (source.id.includes('teams')
             ? 'teams'
             : source.id.includes('whatsapp')

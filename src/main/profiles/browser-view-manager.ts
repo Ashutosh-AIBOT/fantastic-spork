@@ -1,7 +1,7 @@
 import { type BrowserWindow, type Rectangle, WebContentsView } from 'electron'
 import type { PassiveNetworkMonitor } from '../network/passive-network-monitor'
 import { join } from 'node:path'
-import type {
+import { APP_IDS,
   AppId,
   AvailableWorkspace,
   DiscoveredWorkspace,
@@ -915,7 +915,7 @@ export class BrowserViewManager {
   }
 
   destroy(profileId: string, mainWindow?: BrowserWindow): void {
-    for (const appId of ['slack', 'teams', 'whatsapp'] as AppId[]) {
+    for (const appId of APP_IDS) {
       const key = viewKey(profileId, appId)
       const view = this.views.get(key)
       if (!view) {

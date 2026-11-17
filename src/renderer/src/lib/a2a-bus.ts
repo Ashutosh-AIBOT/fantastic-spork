@@ -1,7 +1,8 @@
+import type { AppId } from '../../../shared/types'
 export interface A2ATaskEvent {
   taskId: string
-  fromAgent: 'xomni' | 'slack' | 'teams' | 'whatsapp'
-  toAgent: 'slack' | 'teams' | 'whatsapp'
+  fromAgent: 'xomni' | AppId
+  toAgent: AppId
   projectId: string
   platform: string
   channel?: string
@@ -16,7 +17,7 @@ export interface A2ATaskEvent {
 
 export interface A2AResultEvent {
   taskId: string
-  fromAgent: 'slack' | 'teams' | 'whatsapp'
+  fromAgent: AppId
   toAgent: 'xomni'
   ok: boolean
   summary: string

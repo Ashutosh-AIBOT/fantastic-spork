@@ -9,6 +9,7 @@ import { buildProjectActivity, type ActivityInputRow } from './activity-summary'
 import { resolveProjectMessageSources } from './message-sources'
 import { slackUserCache } from '../../suites-collection/full-control/slack'
 import type { ChatWorkspaceContext } from './chat-service'
+import type { AppId } from '../../shared/types'
 
 export const ACTIVITY_WINDOW_DAYS = 14
 export const ACTIVITY_CHANNEL_CAP = 200
@@ -27,7 +28,7 @@ export function emptyActivity(): DashboardProjectActivity {
 }
 
 export function isPlatformAllowedOnDashboard(
-  platform: 'slack' | 'teams' | 'whatsapp',
+  platform: AppId,
   rules?: ProjectDashboardRules,
   settings?: AppSettings | null
 ): boolean {
@@ -72,7 +73,7 @@ export async function fetchProjectActivity(deps: ActivityFetchDeps): Promise<Das
   })
 
   for (const workspace of resolved) {
-    let platform: 'slack' | 'teams' | 'whatsapp' = 'slack'
+    let platform: AppId = 'slack'
     if (workspace.projectSourceId) {
       const matchingSource = (project.sources ?? []).find((s) => s.id === workspace.projectSourceId)
       if (

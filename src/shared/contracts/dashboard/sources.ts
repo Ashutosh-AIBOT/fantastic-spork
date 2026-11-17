@@ -1,6 +1,7 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
 import type { DashboardScheduleInterval } from './schedules'
 import type { ScrapeRunStatus } from './scrape-runs'
+import type { AppId } from '../profiles'
 
 export type DashboardAppId = 'slack'
 
@@ -117,7 +118,7 @@ export type ProjectSourceStatus =
 export interface ProjectSource {
   id: string
   kind: 'token' | 'browser'
-  platform: 'slack' | 'teams' | 'whatsapp' | 'upwork' | 'discord' | 'googlechat' | 'custom' | string
+  platform: AppId | 'upwork' | 'discord' | 'googlechat' | 'custom' | string
   profileId?: string
   workspaceId: string
   workspaceName: string

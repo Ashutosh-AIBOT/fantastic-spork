@@ -2,10 +2,11 @@
 import type { DashboardProject, ProjectSource } from '../../../../../shared/dashboard-contract'
 import type { useControlState } from './use-control-state'
 import type { useControlActions } from './use-control-actions'
+import type { AppId } from '../../../../../shared/types'
 
 export interface PlatformControlSidebarProps {
   open: boolean
-  platform: 'slack' | 'teams' | 'whatsapp'
+  platform: AppId
   project: DashboardProject
   source: ProjectSource
   onClose: () => void

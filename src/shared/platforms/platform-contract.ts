@@ -14,8 +14,9 @@ import type {
   ScrapeRunChannel,
   ScrapeRunMessageSnippet
 } from '../dashboard-contract'
+import type { AppId } from '../contracts/profiles'
 
-export type PlatformId = 'slack' | 'teams' | 'whatsapp' | string
+export type PlatformId = AppId | string
 
 export interface DiscoveredPlatformChannel {
   id: string

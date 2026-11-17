@@ -30,7 +30,7 @@ export interface DashboardDiscoverSourceChannelsPayload {
   /** Optional for a new source; omit to discover before the source exists. */
   sourceId?: string
   /** Target communication platform. When omitted, derived from sourceId or source. */
-  platform?: 'slack' | 'teams' | 'whatsapp'
+  platform?: AppId
   /** Optional fallbacks when the source row is being created. */
   profileId?: string
   workspaceId?: string

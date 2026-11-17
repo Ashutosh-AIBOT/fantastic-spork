@@ -1,6 +1,7 @@
 // What the core hands to a suite's control page: the store actions it calls and the two screens it embeds. The suite imports nothing from the core.
 import type { ComponentType } from 'react'
 import type { DashboardUpdateSourcePayload, DashboardUpdateSourceResult } from '../../shared/dashboard-contract'
+import type { AppId } from '../../shared/types'
 
 /** The dashboard store actions a control page uses. */
 export interface ControlStoreActions {
@@ -14,7 +15,7 @@ export interface ControlLogsProps {
   projectId?: string
   projectName?: string
   sourceId?: string
-  platform?: 'slack' | 'teams' | 'whatsapp' | 'all'
+  platform?: AppId | 'all'
 }
 
 /** Props of the schedule section the core injects. */

@@ -1,6 +1,7 @@
+import type { AppId } from './contracts/profiles'
 export type AgentTriggerType = 'auto_reply' | 'manual_send'
 export type AgentChannelType = 'dm' | 'channel' | 'group'
-export type AgentPlatformType = 'slack' | 'teams' | 'whatsapp' | 'dashboard' | 'copilot'
+export type AgentPlatformType = AppId | 'dashboard' | 'copilot'
 export type DashboardCardKey = 'attention' | 'decisionVault' | 'clientAsk' | 'activityFeed' | 'agentControl'
 
 export interface IngestedHistoryMessage {

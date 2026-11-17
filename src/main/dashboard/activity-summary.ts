@@ -5,11 +5,12 @@ import type {
   DashboardProjectActivity,
   DashboardSource
 } from '../../shared/dashboard-contract'
+import type { AppId } from '../../shared/types'
 
 /** One displayable stored message handed to the selector. */
 export interface ActivityInputRow {
   source: DashboardSource
-  platform?: 'slack' | 'teams' | 'whatsapp'
+  platform?: AppId
   channelId: string
   channelName: string
   /** Slack ts (seconds, optionally with a fractional part). */

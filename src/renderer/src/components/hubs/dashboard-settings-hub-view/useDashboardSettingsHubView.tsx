@@ -3,6 +3,7 @@ import { SettingsCategory } from './parts'
 import { useState, useMemo, useEffect } from 'react'
 import type { DashboardRuleSetting } from '../../../../../shared/dashboard-contract'
 import { DashboardSettingsHubViewProps } from './parts'
+import type { AppId } from '../../../../../shared/types'
 
 export function useDashboardSettingsHubView(props: DashboardSettingsHubViewProps) {
   const {
@@ -40,7 +41,7 @@ export function useDashboardSettingsHubView(props: DashboardSettingsHubViewProps
   }
 
   const handleUpdatePlatformRule = (
-    platform: 'slack' | 'teams' | 'whatsapp',
+    platform: AppId,
     setting: DashboardRuleSetting
   ): void => {
     if (!currentProject) return

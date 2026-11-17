@@ -6,8 +6,8 @@ import { requestMessageJump } from '../jump-to-message'
 import SchedulesPage from '../SchedulesPage'
 import { resolveControlSource } from '../../../../renderer/src/layout/platform-control'
 import { isSocialChatId, socialSourceIdOf, xomniModeOf, type SelectionId } from '../workspace-nav'
-
 import type { ContentData } from './use-workspace-content'
+import type { AppId } from '../../../../shared/types'
 
 /** Picks what the centre shows for the current selection. */
 
@@ -79,7 +79,7 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
           }
         }
       }
-      const socialAppId: 'slack' | 'teams' | 'whatsapp' =
+      const socialAppId: AppId =
         (targetSource?.platform as any) === 'teams'
           ? 'teams'
           : (targetSource?.platform as any) === 'whatsapp'

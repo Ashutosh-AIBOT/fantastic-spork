@@ -4,6 +4,7 @@ import { registerAgentOnline, subscribeA2AResult, subscribeA2ATasks } from '../.
 import type { DisplayChatMessage } from './chat-message-item'
 import { upsertById } from './message-list'
 import { resolveChildChannel } from './resolve-child-channel'
+import type { AppId } from '../../../../shared/types'
 
 /**
  * Child agent chat (one platform source, scoped to a channel): DISPLAY ONLY.
@@ -35,7 +36,7 @@ export function useA2AAgentBus({
 }): void {
   useEffect(() => {
     if (mode !== 'social' || !socialSource?.platform) return undefined
-    const plat = socialSource.platform.toLowerCase() as 'slack' | 'teams' | 'whatsapp'
+    const plat = socialSource.platform.toLowerCase() as AppId
     const unregister = registerAgentOnline(plat, projectId)
     const offResults = new Set<() => void>()
 

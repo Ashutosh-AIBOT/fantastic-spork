@@ -1,8 +1,9 @@
+import type { AppId } from './contracts/profiles'
 export interface BaseAppPresetItem {
   id: string
   name: string
   type: 'app' | 'link'
-  appId?: 'slack' | 'teams' | 'whatsapp'
+  appId?: AppId
   url?: string
   icon?: string
 }

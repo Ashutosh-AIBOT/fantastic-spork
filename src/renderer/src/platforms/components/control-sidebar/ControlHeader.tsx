@@ -2,10 +2,11 @@
 import React from 'react'
 import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 import { AppIcon } from '../../../components/AppIcon'
+import type { AppId } from '../../../../../shared/types'
 
 interface Props {
   platformTitle: string
-  iconAppId: 'slack' | 'teams' | 'whatsapp'
+  iconAppId: AppId
   project: DashboardProject
   onClose: () => void
   onResizeStart: (e: React.MouseEvent) => void

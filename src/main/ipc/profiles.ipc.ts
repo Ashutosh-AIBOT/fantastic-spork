@@ -1,7 +1,7 @@
 import { session } from 'electron'
 import type { BrowserWindow } from 'electron'
 import { IpcChannels } from '../../shared/ipc-contract'
-import type {
+import { APP_IDS,
   ActivateAppPayload,
   ActivateProfilePayload,
   AppId,
@@ -112,7 +112,7 @@ async function destroyProfileFully(deps: ProfileIpcDeps, profileId: string): Pro
   const mainWindow = deps.getMainWindow()
   closeChromeStayEmbed()
   deps.browserViewManager.destroy(profileId, mainWindow ?? undefined)
-  for (const appId of ['slack', 'teams', 'whatsapp'] as AppId[]) {
+  for (const appId of APP_IDS) {
     await session.fromPartition(partitionForProfile(profileId, appId)).clearStorageData()
   }
   const existing = await deps.profileStore.get(profileId)
@@ -573,7 +573,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
       const mainWindow = deps.getMainWindow()
       closeChromeStayEmbed()
       deps.browserViewManager.destroy(profileId, mainWindow ?? undefined)
-      for (const appId of ['slack', 'teams', 'whatsapp'] as AppId[]) {
+      for (const appId of APP_IDS) {
         await session.fromPartition(partitionForProfile(profileId, appId)).clearStorageData()
       }
       await deps.tokenStore.deleteForProfile(profileId)
@@ -605,7 +605,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
       if (p.googleAuthStatus === 'signing-in') {
         next = await deps.profileStore.forceGoogleAuthStatus(p.id, 'not-signed-in')
       }
-      for (const appId of ['slack', 'teams', 'whatsapp'] as AppId[]) {
+      for (const appId of APP_IDS) {
         const st = next.apps[appId].sessionStatus
         if (st === 'signing-in' || st === 'signing-in-google' || st === 'signing-in-slack') {
           next = await deps.profileStore.forceSessionStatus(p.id, appId, 'not-signed-in')
@@ -1030,7 +1030,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
     closeChromeStayEmbed()
     for (const profileId of ids) {
       deps.browserViewManager.destroy(profileId, mainWindow ?? undefined)
-      for (const appId of ['slack', 'teams', 'whatsapp'] as AppId[]) {
+      for (const appId of APP_IDS) {
         await session.fromPartition(partitionForProfile(profileId, appId)).clearStorageData()
       }
       const existing = await deps.profileStore.get(profileId)

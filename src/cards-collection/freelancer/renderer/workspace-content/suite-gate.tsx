@@ -1,12 +1,13 @@
 import React from 'react'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
+import { APP_IDS } from '../../../../shared/types'
 import { isPowerOn } from '../../../../shared/powers'
 import { suiteRegistry } from '../../../../shared/suites'
 import { SuiteLocked } from '../../../../renderer/src/components/SuiteLocked'
 import { useAddPowerUi } from '../../../../renderer/src/lib/add-power-ui'
 import { isChannelId, isSocialChatId, socialSourceIdOf, type WorkspaceNavState } from '../workspace-nav'
 
-const CHAT_SUITES = ['slack', 'teams', 'whatsapp'] as const
+const CHAT_SUITES: readonly string[] = APP_IDS
 
 /** The full-control suite a centre selection belongs to, or null when it is not a suite surface (live pages, website tabs, info rows, settings). */
 export function suiteOfSelection(nav: WorkspaceNavState, project: DashboardProject): string | null {

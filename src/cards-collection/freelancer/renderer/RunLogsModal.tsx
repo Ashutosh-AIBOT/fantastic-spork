@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type {
-  ScrapeRunChannel,
-  ScrapeRunLog,
-  ScrapeRunStatus,
-  ScrapeTrigger
-} from '../../../shared/dashboard-contract'
+import type { ScrapeRunChannel, ScrapeRunLog, ScrapeRunStatus, ScrapeTrigger } from '../../../shared/dashboard-contract'
+import type { AppId } from '../../../shared/types'
 
 const STATUS_LABEL: Record<ScrapeRunStatus, string> = {
   success: 'Success',
@@ -39,7 +35,7 @@ export interface ScrapeLogExplorerProps {
   projectId?: string
   projectName?: string
   sourceId?: string
-  platform?: 'slack' | 'teams' | 'whatsapp' | 'all'
+  platform?: AppId | 'all'
   showProjectColumn?: boolean
   compact?: boolean
 }

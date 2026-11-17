@@ -1,10 +1,11 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
 import type { DashboardSource } from './sources'
+import type { AppId } from '../profiles'
 
 /** One stored Slack message, ready to render. Names are resolved or the id. */
 export interface DashboardActivityMessage {
   source: DashboardSource
-  platform?: 'slack' | 'teams' | 'whatsapp'
+  platform?: AppId
   channelId: string
   channelName: string
   ts: string

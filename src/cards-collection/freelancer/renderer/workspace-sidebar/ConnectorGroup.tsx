@@ -2,9 +2,9 @@ import type React from 'react'
 import NavIcon from '../nav-icons'
 import { AppIcon } from '../../../../renderer/src/components/AppIcon'
 import { NAV_CONNECTORS, channelSelectionId, connectorOfSelection, type SelectionId } from '../workspace-nav'
-
 import { Row, Chevron } from './parts'
 import type { SidebarData } from './use-workspace-sidebar-data'
+import type { AppId } from '../../../../shared/types'
 
 export function ConnectorGroup({ d, connector }: { d: SidebarData; connector: (typeof NAV_CONNECTORS)[number] }): React.JSX.Element | null {
   const { sources, nav, channels, onSelect, onToggleConnector, cardSlackAuth, cardAuth, scrapingWorkspaceId, handleScrapeWorkspace, baseItems, isMinimal } = d
@@ -98,7 +98,7 @@ export function ConnectorGroup({ d, connector }: { d: SidebarData; connector: (t
                           : item.id === 'slack'
                             ? (cardSlackAuth || cardAuth.slack ? 'Active' : 'Ready')
                             : item.type === 'app' && item.appId
-                              ? (cardAuth[item.appId as 'slack' | 'teams' | 'whatsapp'] ? 'Active' : 'Ready')
+                              ? (cardAuth[item.appId as AppId] ? 'Active' : 'Ready')
                               : 'Web'}
                       </span>
                     </button>

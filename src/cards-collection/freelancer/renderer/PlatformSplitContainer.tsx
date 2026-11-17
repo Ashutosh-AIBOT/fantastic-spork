@@ -1,16 +1,14 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import type { CardView, CardSummary } from './card-view'
-import type {
-  DashboardProject,
-  ProjectSource
-} from '../../../shared/dashboard-contract'
+import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
 import AgentChatPanel from './AgentChatPanel'
 import { requestMessageJump } from './jump-to-message'
 import { useDashboardStore, type SplitViewMode } from '../../../renderer/src/hooks/useDashboard'
 import type { SelectionId } from './workspace-nav'
+import type { AppId } from '../../../shared/types'
 
 export interface PlatformSplitContainerProps {
-  appId: 'slack' | 'teams' | 'whatsapp'
+  appId: AppId
   embedNode: React.ReactNode
   splitMode: SplitViewMode
   splitRatio: number

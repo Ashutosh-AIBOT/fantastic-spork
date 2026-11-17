@@ -9,7 +9,7 @@ import { embedVisibleForLayout } from '../embed-layout'
 import { useProfileStore } from '../../../../renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
 import { isChannelId, isGlobalWorkspaceId, isSocialChatId, type ConnectorChannelLists, type SelectionId, type WorkspaceNavState } from '../workspace-nav'
-
+import type { AppId } from '../../../../shared/types'
 export interface WorkspaceContentProps {
   view: CardView
   summary: CardSummary
@@ -34,7 +34,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
   const profiles = useProfileStore((s) => s.profiles)
   const targetProfile = profiles.find((p) => p.id === project.profileId) ?? profiles[0]
 
-  const [authBusyApp, setAuthBusyApp] = useState<'slack' | 'teams' | 'whatsapp' | null>(null)
+  const [authBusyApp, setAuthBusyApp] = useState<AppId | null>(null)
   const [authError, setAuthError] = useState<string | null>(null)
   const [slackViewMode, setSlackViewMode] = useState<'messages' | 'live'>('live')
   const [cardAuthenticated, setCardAuthenticated] = useState<boolean | null>(null)
@@ -184,7 +184,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
   const handleStartCardAppLogin = async (
     projectId?: string,
     profileId?: string,
-    appId?: 'slack' | 'teams' | 'whatsapp'
+    appId?: AppId
   ) => {
     if (!projectId || !profileId || !appId) return
     setAuthBusyApp(appId)

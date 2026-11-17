@@ -54,7 +54,7 @@ interface DashboardState {
   /** Cosmic look: Level 2 active project card id if selected */
   cosmicSelectedCardId: string | null
   setCosmicNavigation: (level1: string, cardId?: string | null) => void
-  /** Basic look: Active tab under selected project card ('dashboard' | 'slack' | 'teams' | 'whatsapp' | string) */
+  /** Basic look: Active tab under selected project card ('dashboard' | AppId | string) */
   basicActiveTab: string
   setBasicNavigation: (projectId: string, tab?: string) => void
   /** Vertical Right Control Sidebar state */

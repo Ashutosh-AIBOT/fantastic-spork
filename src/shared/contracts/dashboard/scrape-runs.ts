@@ -1,6 +1,7 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
 import type { DashboardScheduleInterval } from './schedules'
 import type { ProjectSourceDmPolicy, ProjectSourceSelectionMode } from './sources'
+import type { AppId } from '../profiles'
 
 export type ScrapeTrigger = 'scheduled' | 'manual' | 'startup'
 
@@ -60,7 +61,7 @@ export interface ScrapeRunLog {
   sourceId: string
   sourceKind: 'token' | 'browser'
   /** Originating platform: Slack, Microsoft Teams, or WhatsApp Web. */
-  platform?: 'slack' | 'teams' | 'whatsapp'
+  platform?: AppId
   /** Ingestion engine used for this scrape run: direct Slack API or browser DOM scraper. */
   engineMode?: 'direct_api' | 'browser'
   workspaceId: string
@@ -83,7 +84,7 @@ export interface ScrapeRunLog {
 export interface ScrapeRunQuery {
   projectId?: string
   sourceId?: string
-  platform?: 'slack' | 'teams' | 'whatsapp' | 'all'
+  platform?: AppId | 'all'
   limit?: number
   status?: ScrapeRunStatus | 'all'
   trigger?: ScrapeTrigger | 'all'

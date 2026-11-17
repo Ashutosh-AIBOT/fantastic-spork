@@ -1,8 +1,9 @@
 import { getBaseLayoutItems, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
 import { suiteRegistry, type SiteSuiteManifest, type SuiteRegistry } from '../../../shared/suites'
+import type { AppId } from '../../../shared/types'
 
-export type ControlPlatform = 'slack' | 'teams' | 'whatsapp'
+export type ControlPlatform = AppId
 
 const LABELS: Record<ControlPlatform, string> = {
   slack: 'Slack Control',

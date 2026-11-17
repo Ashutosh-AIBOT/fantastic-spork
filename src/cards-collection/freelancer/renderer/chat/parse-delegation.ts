@@ -1,3 +1,4 @@
+import type { AppId } from '../../../../shared/types'
 /**
  * Parses a parent (Xomni) message into a delegation to a platform child agent.
  *
@@ -7,7 +8,7 @@
  *
  * A message without @slack | @teams | @whatsapp is NOT a delegation: the parent answers it itself.
  */
-export type DelegationAgent = 'slack' | 'teams' | 'whatsapp'
+export type DelegationAgent = AppId
 export type DelegationCommand = 'send' | 'ai-ans' | 'ask'
 
 export interface Delegation {
