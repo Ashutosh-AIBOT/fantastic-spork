@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react'
 import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
+import { AvatarMenuBody } from './avatar-menu/AvatarMenuBody'
+import { useNavMode } from '../../lib/nav-mode'
 
 interface ScopeAvatarMenuProps {
   activeCompany: Company | null
@@ -10,6 +12,7 @@ interface ScopeAvatarMenuProps {
   profiles: Profile[]
   allProjects?: DashboardProject[]
   onSelectProject?: (projectId: string) => void
+  activeProjectId?: string | null
   onSelectCompany: (company: Company) => void
   onCreateCompany: (name: string) => Promise<void>
   onSelectProfile: (profile: Profile) => void
@@ -36,6 +39,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   activeProfile,
   allProjects: _allProjects,
   onSelectProject: _onSelectProject,
+  activeProjectId,
   onSelectCompany,
   onCreateCompany,
   onOpenObservability,
@@ -45,9 +49,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   onNewProject,
   onObserver,
   showProjectCards: _showProjectCards = true,
-  onRenameProject: _onRenameProject,
-  // The avatar menu's action buttons are permanent: all four are shown unless a caller passes its own choice.
-  sidebarButtons = { newProject: true, newProfile: true, observer: true, profilesHub: true }
+  onRenameProject: _onRenameProject
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [showAddCompanyModal, setShowAddCompanyModal] = useState(false)
@@ -89,7 +91,8 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   }
 
   const profileName = activeProfile?.customName || activeProfile?.displayName || 'Work'
-  const profileInitial = profileName.charAt(0).toUpperCase()
+  const profileInitial = (profileName.trim().charAt(0) || '?').toUpperCase()
+  const home = useNavMode((st) => st.mode) === 'home'
 
   return (
     <div style={{ position: 'relative', display: 'inline-block' }} ref={dropdownRef}>
@@ -115,186 +118,27 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
             <div className="cosmic-popover-name">{profileName}</div>
             <div className="cosmic-popover-company-badge">
               <span>🏢</span>
-              <span>{activeCompany?.name || 'My Working Space'}</span>
+              <span>{home ? 'Home' : activeCompany?.name || 'My Working Space'}</span>
             </div>
           </div>
 
-          {/* Quick Actions (All 6 Action Buttons from Global Settings) */}
-          <div className="cosmic-popover-section">
-            <div className="cosmic-popover-section-title">Quick Actions</div>
-
-            {/* 1. Permanent Anchor: ⚙️ Settings */}
-            {onOpenSettings && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  onOpenSettings()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>⚙️</span>
-                <span style={{ flex: 1 }}>Settings</span>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>Ctrl+,</span>
-              </button>
-            )}
-
-            {/* 2. 🌐 + Website */}
-
-            {/* 3. 📁 + Freelancer Project Card */}
-            {sidebarButtons.newProject !== false && onNewProject && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  onNewProject()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>📁</span>
-                <span style={{ flex: 1 }}>+ Freelancer Project Card</span>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>+Proj</span>
-              </button>
-            )}
-
-            {/* 4. 👤 + Profile */}
-            {sidebarButtons.newProfile !== false && onOpenAddProfile && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  onOpenAddProfile()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>👤</span>
-                <span style={{ flex: 1 }}>+ Profile</span>
-              </button>
-            )}
-
-            {/* 5. 🔭 Observer */}
-            {sidebarButtons.observer !== false && onObserver && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  onObserver()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>🔭</span>
-                <span style={{ flex: 1 }}>Observer</span>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>Live</span>
-              </button>
-            )}
-
-            {/* 6. 👥 Profiles Hub */}
-            {sidebarButtons.profilesHub !== false && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  if (onOpenProfilesHub) onOpenProfilesHub()
-                  else onOpenSettings?.()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>👥</span>
-                <span style={{ flex: 1 }}>Profiles Hub</span>
-              </button>
-            )}
-          </div>
-
-          {/* Profile & Company Tools */}
-          <div className="cosmic-popover-section">
-            <button
-              type="button"
-              className="cosmic-popover-item"
-              onClick={() => {
-                setIsOpen(false)
-                onOpenSettings?.()
-              }}
-            >
-              <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>🔑</span>
-              <span>Passwords and autofill</span>
-            </button>
-            <button
-              type="button"
-              className="cosmic-popover-item"
-              onClick={() => {
-                setIsOpen(false)
-                onOpenSettings?.()
-              }}
-            >
-              <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>✏️</span>
-              <span>Customise profile</span>
-            </button>
-            {onOpenObservability && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  onOpenObservability()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>📊</span>
-                <span>Working Space Observability</span>
-              </button>
-            )}
-          </div>
-
-          {/* Companies Section (Directly Listed) */}
-          <div className="cosmic-popover-section">
-            <div
-              className="cosmic-popover-section-title"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-            >
-              <span>Working Spaces</span>
-              <button
-                type="button"
-                onClick={() => setShowAddCompanyModal(true)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#818cf8',
-                  fontSize: '11px',
-                  cursor: 'pointer',
-                  fontWeight: 600,
-                  padding: '0 4px'
-                }}
-                title="Create new working space"
-              >
-                + New Working Space
-              </button>
-            </div>
-            {companies.map((c) => {
-              const isActive = c.id === activeCompany?.id
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`cosmic-popover-item ${isActive ? 'is-active' : ''}`}
-                  onClick={() => {
-                    onSelectCompany(c)
-                    setIsOpen(false)
-                  }}
-                  style={{
-                    fontWeight: isActive ? 600 : 400,
-                    color: isActive ? '#fff' : '#cbd5e1'
-                  }}
-                >
-                  <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>🏢</span>
-                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {c.name}
-                  </span>
-                  {isActive && (
-                    <span style={{ fontSize: '11px', color: '#818cf8', fontWeight: 700 }}>✓</span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
+          <AvatarMenuBody
+            activeCompany={activeCompany}
+            companies={companies}
+            activeProfile={activeProfile}
+            allProjects={_allProjects}
+            activeProjectId={activeProjectId}
+            close={() => setIsOpen(false)}
+            onSelectCompany={onSelectCompany}
+            onSelectProject={_onSelectProject}
+            onAddCompany={() => setShowAddCompanyModal(true)}
+            onOpenAddProfile={onOpenAddProfile}
+            onOpenProfilesHub={onOpenProfilesHub}
+            onOpenSettings={onOpenSettings}
+            onOpenObservability={onOpenObservability}
+            onNewProject={onNewProject}
+            onObserver={onObserver}
+          />
         </div>
       )}
 
