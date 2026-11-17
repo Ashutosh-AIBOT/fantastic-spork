@@ -21,7 +21,6 @@
   "src/main/profiles/profile-store.ts": 1523,
   "src/main/profiles/session-partition.ts": 491,
   "src/preload/index.ts": 552,
-  "src/renderer/src/App.tsx": 930,
   "src/renderer/src/components/browser/OmniboxBar.tsx": 859,
   "src/renderer/src/components/browser/ScopeAvatarMenu.tsx": 422,
   "src/renderer/src/components/dashboard/AccordionSection.tsx": 413,

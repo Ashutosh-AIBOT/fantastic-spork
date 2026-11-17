@@ -1,4 +1,8 @@
 [
+  "no-deep-import: renderer/src/App.tsx -> ./app/AppBody",
+  "no-deep-import: renderer/src/App.tsx -> ./app/AppModals",
+  "no-deep-import: renderer/src/App.tsx -> ./app/AppTopbar",
+  "no-deep-import: renderer/src/App.tsx -> ./app/use-app",
   "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/BottomActions",
   "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/GlobalSidebarTree",
   "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/GoogleEmailBlock",

@@ -1,0 +1,129 @@
+import { useDashboardStore } from '../hooks/useDashboard'
+import { OmniboxBar } from '../components/browser/OmniboxBar'
+import { viewportBounds } from '../layout/AppGeometry'
+import { pickControlProject, splitAvailableFor } from '../layout/platform-control'
+
+import type { AppCtx } from './use-app'
+
+export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
+  const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setAddPlatformOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, setCardAddProject, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, cardSettingsTab, showEmbed, splitOn } = c
+  return (
+    <>
+      <OmniboxBar
+        currentUrl={activeViewUrl}
+        isSocialChat={
+          Boolean(
+            (topbarMode === 'card' &&
+              (basicActiveTab?.startsWith('m:social:') ||
+                basicActiveTab?.startsWith('social:') ||
+                basicActiveTab?.startsWith('c:social:'))) ||
+              activeViewUrl?.includes('cosmic://social')
+          )
+        }
+        activeCompany={activeCompany}
+        companies={companies}
+        activeProfile={activeProfile}
+        profiles={companyProfiles}
+        tabs={tabs}
+        activeTabId={activeTabId}
+        activeProjectName={activeCardProject?.name || activeCardProject?.teamName || null}
+        activeProjectId={activeCardProject?.id || null}
+        allProjects={allProjectsList}
+        onSelectProject={handleSelectProjectFromNavbar}
+        cardTabs={projectCardTabs}
+        cardSettingsTab={cardSettingsTab}
+        showAddWebsiteToCard={settings.showTopbarAddWebsite ?? false}
+        activeMode={topbarMode}
+        sidebarCollapsed={settings.sidebarCollapsed}
+        onToggleSidebar={() => setSidebarCollapsed(!settings.sidebarCollapsed)}
+        onAddWebsiteToCard={() => {
+          if (activeCardProject) {
+            setCardAddProject(activeCardProject)
+          }
+        }}
+        onSelectTab={handleSelectTab}
+        onCloseTab={handleCloseTab}
+        onNewTab={handleNewTab}
+        onNavigate={handleOmniboxNavigate}
+        onGoBack={() => {
+          const targetProfileId = activeProfileId || profiles[0]?.id || 'default'
+          if (topbarMode === 'browser' && activeCustomLinkId) {
+            void window.api?.profiles?.navigateCustomLink?.(targetProfileId, activeCustomLinkId, 'back')
+          }
+        }}
+        onGoForward={() => {
+          const targetProfileId = activeProfileId || profiles[0]?.id || 'default'
+          if (topbarMode === 'browser' && activeCustomLinkId) {
+            void window.api?.profiles?.navigateCustomLink?.(targetProfileId, activeCustomLinkId, 'forward')
+          }
+        }}
+        onReload={() => {
+          const targetProfileId = activeProfileId || profiles[0]?.id || 'default'
+          if (topbarMode === 'browser' && activeCustomLinkId) {
+            void window.api?.profiles?.reloadCustomLink?.(targetProfileId, activeCustomLinkId)
+          } else if (activeAppId) {
+            void window.api?.profiles?.reloadCardEmbed?.()
+          }
+        }}
+        onSelectCompany={(c) => {
+          setActiveCompany(c)
+          setToast(`Switched company to ${c.name}`)
+        }}
+        onCreateCompany={handleCreateCompany}
+        onSelectProfile={(p) => {
+          void handleSelectProfile(p ? p.id : null)
+        }}
+        rightSidebarOpen={rightControlSidebarOpen}
+        onToggleRightSidebar={() => {
+          setRightControlSidebarOpen((prev) => {
+            const next = !prev
+            window.requestAnimationFrame(() => {
+              const bounds = viewportBounds()
+              if (topbarMode === 'browser' && activeCustomLinkId) {
+                void window.api.profiles.updateBounds(bounds)
+              } else if (activeProfileId && activeAppId && showEmbed && !splitOn) {
+                void window.api.profiles.updateBounds(bounds)
+              }
+            })
+            return next
+          })
+        }}
+        onToggleFullScreen={() => {
+          const e = new KeyboardEvent('keydown', { key: 'b', ctrlKey: true })
+          window.dispatchEvent(e)
+        }}
+        onOpenObservability={() => {
+          setShowCompanyObservability(true)
+          setIsNewTab(false)
+          setActiveHub(null)
+          void window.api?.profiles?.setEmbedVisible?.(false)
+        }}
+        onOpenAddProfile={() => setNewProfileModalOpen(true)}
+        onOpenSettings={() => setUnifiedSettingsOpen(true)}
+        sidebarLook={settings.sidebarLook ?? 'basic'}
+        showLookSwitcher={settings.showLookSwitcher ?? false}
+        onSelectLook={(lk) => {
+          void window.api.app.setSettings({ sidebarLook: lk }).then(setSettings)
+        }}
+        pinnedProjects={pinnedProjects}
+        onSelectPinnedProject={handleSelectPinnedProject}
+        sidebarButtons={settings.sidebarButtons}
+        onAddPlatform={() => setAddPlatformOpen(true)}
+        onNewProject={() => {
+          useDashboardStore.getState().openDashboard()
+          setNewProjectModalOpen(true)
+        }}
+        onObserver={() => setShowObserverView(true)}
+        onOpenProfilesHub={() => setAccountsModalOpen(true)}
+        showProjectCards={(settings as any).showProjectCards ?? true}
+        onRenameProject={handleRenameProject}
+        splitMode={splitMode}
+        onCycleSplitMode={() => {
+          const nextMode = splitMode === 'normal' ? 'split' : splitMode === 'split' ? 'agent' : 'normal'
+          useDashboardStore.getState().setSplitMode(nextMode)
+        }}
+        splitAvailable={splitAvailableFor(topbarMode, Boolean(pickControlProject(activeCardProject, resolvedActiveCardProject)), Boolean(splitSecondary))}
+      />
+    </>
+  )
+}

@@ -1,0 +1,174 @@
+import type { AppId } from '../../../shared/types'
+import { SidebarContainer } from '../layout/SidebarContainer'
+import { useDashboardStore } from '../hooks/useDashboard'
+import { RightTabActionSidebar } from '../platforms/components/RightTabActionSidebar'
+import { viewportBounds } from '../layout/AppGeometry'
+import { AppViewRouter } from '../layout/AppViewRouter'
+
+import type { AppCtx } from './use-app'
+
+export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
+  const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setAddPlatformOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, setCardPickerOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setCreateCardModalOpen, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange } = c
+  return (
+    <>
+      <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">
+        <SidebarContainer
+          settings={settings}
+          setSettings={setSettings}
+          sidebarPanelMode={sidebarPanelMode}
+          setSidebarPanelMode={setSidebarPanelMode}
+          setSidebarCollapsed={setSidebarCollapsed}
+          companyProfiles={companyProfiles}
+          profiles={profiles}
+          activeProfileId={activeProfileId}
+          activeAppId={activeAppId}
+          unreadCounts={unreadCounts}
+          statusLine={statusLine}
+          email={email}
+          browserAuthBusy={browserAuthBusy}
+          localAuthPhase={localAuthPhase}
+          handleCancelChrome={handleCancelChrome}
+          setEmail={setEmail}
+          handleAddGoogle={handleAddGoogle}
+          handleSelectProfile={handleSelectProfile}
+          handleSidebarSelectApp={handleSidebarSelectApp}
+          handleOpenWorkspace={handleOpenWorkspace}
+          pinFromAvailable={pinFromAvailable}
+          unpinWorkspace={unpinWorkspace}
+          applyProfileUpdate={applyProfileUpdate}
+          setSplitSecondary={setSplitSecondary}
+          loadProfiles={loadProfiles}
+          setUnifiedSettingsTab={setUnifiedSettingsTab}
+          setUnifiedSettingsOpen={setUnifiedSettingsOpen}
+          setPlatformSettings={setPlatformSettings}
+          setAddPlatformOpen={setAddPlatformOpen}
+          setNewProfileModalOpen={setNewProfileModalOpen}
+          setSidebarDeleteTarget={setSidebarDeleteTarget}
+          setShowObserverView={setShowObserverView}
+          activeCustomLinkId={activeCustomLinkId}
+          handleSelectCustomLink={handleSelectCustomLink}
+          setCardPickerOpen={setCardPickerOpen}
+          setNewProjectModalOpen={setNewProjectModalOpen}
+          setAccountsModalOpen={setAccountsModalOpen}
+          setToast={setToast}
+          activeCardProject={activeCardProject}
+          setControlModalSource={setControlModalSource}
+          setTopbarMode={setTopbarMode}
+          setShowCompanyObservability={setShowCompanyObservability}
+          setActiveHub={setActiveHub}
+          handleSidebarResizeStart={handleSidebarResizeStart}
+          snapshot={snapshot}
+        />
+      
+        <AppViewRouter
+          splitOn={splitOn}
+          browserAuthBusy={browserAuthBusy}
+          authPhase={authPhase}
+          handleAuthDockBounds={handleAuthDockBounds}
+          handleCancelChrome={handleCancelChrome}
+          whatsappSigningIn={whatsappSigningIn}
+          showCompanyObservability={showCompanyObservability}
+          activeCompany={activeCompany}
+          companyProfiles={companyProfiles}
+          projectsList={projectsList}
+          setShowCompanyObservability={setShowCompanyObservability}
+          setTopbarMode={setTopbarMode}
+          activeHub={activeHub}
+          activeProfile={activeProfile}
+          setActiveHub={setActiveHub}
+          topbarMode={topbarMode}
+          isNewTab={isNewTab}
+          handleOmniboxNavigate={handleOmniboxNavigate}
+          setCreateCardModalOpen={setCreateCardModalOpen}
+          handleBoundsChange={handleBoundsChange}
+          showObserverView={showObserverView}
+          setShowObserverView={setShowObserverView}
+          showCosmicCard={showCosmicCard}
+          sidebarLook={settings.sidebarLook ?? 'new-cosmic'}
+          showDashboard={showDashboard}
+          showEmbed={showEmbed}
+          basicActiveTab={basicActiveTab}
+        />
+      
+        <RightTabActionSidebar
+          open={rightControlSidebarOpen}
+          onClose={() => setRightControlSidebarOpen(false)}
+          onToggleOpen={() => {
+            setRightControlSidebarOpen((prev) => {
+              const next = !prev
+              window.requestAnimationFrame(() => {
+                const bounds = viewportBounds()
+                if (topbarMode === 'browser' && activeCustomLinkId) {
+                  void window.api.profiles.updateBounds(bounds)
+                } else if (activeProfileId && activeAppId && showEmbed && !splitOn) {
+                  void window.api.profiles.updateBounds(bounds)
+                }
+              })
+              return next
+            })
+          }}
+          currentUrl={activeViewUrl}
+          activeTabTitle={resolvedActiveTabTitle}
+          platformControl={activePlatformControl}
+          onReauthenticate={activePlatformSource ? () => {
+            if (activeCardProject && activePlatformSource) {
+              const pId = activePlatformSource.profileId || activeProfileId || profiles[0]?.id || 'default'
+              const platform = (activePlatformSource.platform || 'slack') as AppId
+              void window.api.profiles.startCardAppLogin({
+                projectId: activeCardProject.id,
+                profileId: pId,
+                appId: platform,
+                bounds: viewportBounds()
+              })
+            }
+          } : undefined}
+          companyName={activeCompany?.name}
+          profileName={activeProfile?.displayName || activeProfile?.customName}
+          projectName={resolvedActiveCardProject?.name || resolvedActiveCardProject?.teamName || activeCardProject?.name || activeCardProject?.teamName}
+          projectClient={resolvedActiveCardProject?.clientName || activeCardProject?.clientName}
+          projectDescription={resolvedActiveCardProject?.workflowStatus ? `Workflow Status: ${resolvedActiveCardProject.workflowStatus}` : (activeCardProject?.workflowStatus ? `Workflow Status: ${activeCardProject.workflowStatus}` : undefined)}
+          platform={activeAgentPlatform}
+          connectionStatus={activeConnectionStatus}
+          cardType={topbarMode === 'browser' ? 'Web Tab' : basicActiveTab}
+          agentName={activeAgentName}
+          agentModel="Nemotron 3.5"
+          agentWriteEnabled={activePlatformSource?.channels?.some((c) => c.agentWrite) ?? true}
+          isSplitMode={splitMode === 'split'}
+          onToggleSplitView={() => {
+            const current = useDashboardStore.getState().splitMode
+            useDashboardStore.getState().setSplitMode(current === 'split' ? 'normal' : 'split')
+          }}
+          isDashboard={isDashboardActive}
+          onOpenDashboardSettings={() => setShowDashboardSettingsHub(true)}
+          onOpenDashboardEdit={() => setShowDashboardSettingsHub(true)}
+          onOpenProjectSettings={() => {
+            if (resolvedActiveCardProject) {
+              setShowProjectSettingsModal(true)
+            } else {
+              setShowDashboardSettingsHub(true)
+            }
+          }}
+          onOpenAgentPrompt={() => setShowAgentPromptHub(true)}
+          onOpenAgentWorking={() => setShowAgentWorkingHub(true)}
+          onOpenProjectCardLogs={() => setShowProjectCardLogsModal(true)}
+          onOpenProjectObservability={() => {
+            setObservabilityScope('project')
+            setTabObservabilityTab('security')
+            setTabObservabilityOpen(true)
+          }}
+          onOpenTabObservability={(initialTab = 'apis', scope = 'tab') => {
+            setObservabilityScope(scope)
+            setTabObservabilityTab(initialTab)
+            setTabObservabilityOpen(true)
+          }}
+          onWidthChange={() => {
+            const bounds = viewportBounds()
+            if (topbarMode === 'browser' && activeCustomLinkId) {
+              void window.api.profiles.updateBounds(bounds)
+            }
+          }}
+        />
+      </div>
+    </>
+  )
+}
