@@ -8,6 +8,8 @@ import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
+import { useDomainPick } from '../../../lib/domain-pick'
+import { KNOWLEDGE_DOMAINS, domainByNumber } from '../../../../../shared/knowledge-domains'
 import { Chip, MenuItem, MenuSection } from './MenuItem'
 
 export interface AvatarMenuBodyProps {
@@ -41,6 +43,8 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
   const [switchSpace, setSwitchSpace] = useState(false)
   const [switchCard, setSwitchCard] = useState(false)
   const [switchProfile, setSwitchProfile] = useState(false)
+  const [switchDomain, setSwitchDomain] = useState(false)
+  const domains = useDomainPick()
   const done = (fn?: () => void) => () => { p.close(); fn?.() }
   const profileName = p.activeProfile?.customName || p.activeProfile?.displayName || 'All Profiles'
   const cards = cardsOfCompany(p.activeCompany, p.companies, (p.allProjects ?? []) as Array<DashboardProject & { companyId?: string }>)
@@ -52,6 +56,8 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
   }
   const kind = p.activeProfile ? profileKind(p.activeProfile) : null
   const profileIsCard = kind === 'observer' || kind === 'global'
+  const domainLocked = kind === 'observer' || kind === 'global'
+  const currentDomain = domainLocked ? undefined : domainByNumber(domains.filter)
   const currentCard = cards.find((c) => c.id === p.activeProjectId)
   const settings = <MenuSection title="Settings"><MenuItem icon="⚙️" label="Settings" hint="Ctrl+," onClick={done(p.onOpenSettings)} testId="menu-settings" /></MenuSection>
   const modeSection = (
@@ -85,6 +91,18 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
           <Chip icon="⇄" label={`Switch Profile ${switchProfile ? '▴' : '▾'}`} onClick={() => setSwitchProfile((o) => !o)} testId="menu-switch-profile" />
         </div>
         {switchProfile ? <div className="avatar-card-list" data-testid="menu-profile-list">{spaceProfiles.length === 0 ? <div className="avatar-empty">No profiles yet</div> : spaceProfiles.map((sec) => <React.Fragment key={sec.kind}><div className="avatar-sub">{sec.label}</div>{sec.items.map((x) => <MenuItem key={`${sec.kind}-${x.id}`} icon="👤" label={x.customName || x.displayName} active={x.id === p.activeProfile?.id} onClick={() => pickProfile(x)} testId={`menu-profile-${x.id}`} />)}</React.Fragment>)}</div> : null}
+      </MenuSection>
+      <MenuSection title="Domain">
+        <Current icon="🧭" label={currentDomain ? currentDomain.name : 'All Domains'} testId="menu-domain-current" />
+        {domainLocked ? null : (
+          <div className="avatar-chips"><Chip icon="⇄" label={`Switch Domain ${switchDomain ? '▴' : '▾'}`} onClick={() => setSwitchDomain((o) => !o)} testId="menu-switch-domain" /></div>
+        )}
+        {switchDomain && !domainLocked ? (
+          <div className="avatar-card-list" data-testid="menu-domain-list">
+            <MenuItem icon="🧭" label="All Domains" active={!currentDomain} onClick={() => { domains.setFilter(null); setSwitchDomain(false) }} testId="menu-domain-none" />
+            {KNOWLEDGE_DOMAINS.map((d) => <MenuItem key={d.n} icon="" label={d.name} active={currentDomain?.n === d.n} onClick={() => { domains.setFilter(d.n); setSwitchDomain(false) }} testId={`menu-domain-${d.n}`} />)}
+          </div>
+        ) : null}
       </MenuSection>
       <MenuSection title="Card">
         <Current icon={profileIsCard ? '👤' : '📁'} label={profileIsCard ? profileName : currentCard?.name ?? 'No card selected'} testId="menu-card-current" />

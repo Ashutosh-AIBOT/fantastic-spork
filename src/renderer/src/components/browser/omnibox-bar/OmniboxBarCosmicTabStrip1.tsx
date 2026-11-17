@@ -98,7 +98,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             </div>
     
             {/* Domains: one of the 101 knowledge domains for the current card */}
-            {!special && <DomainsButton />}
+            <DomainsButton locked={special} />
 
             {/* 2. Project Card Selector Dropdown */}
             <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
