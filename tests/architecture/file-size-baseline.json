@@ -43,8 +43,6 @@
   "src/main/dashboard/monitor-store.ts": 545,
   "src/main/dashboard/project-chat-service.ts": 558,
   "src/main/dashboard/scheduler.ts": 537,
-  "src/main/dashboard/slack-api-client.ts": 479,
-  "src/main/dashboard/slack-poller.ts": 385,
   "src/main/dashboard/sync-engine.ts": 1977,
   "src/main/index.ts": 1041,
   "src/main/ipc/dashboard.ipc.ts": 1217,

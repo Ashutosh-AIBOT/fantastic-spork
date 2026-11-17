@@ -666,11 +666,11 @@ describe('[L6] SlackReaderToolkit', () => {
 
 // ─── LAYER 7: SlackPoller API layer ─────────────────────────────────────────
 
+import { SlackPoller } from '../../src/suites-collection/full-control/slack/main/poller/slack-poller'
 import {
-  SlackPoller,
   isSlackAuthFailure,
   slackPermalink
-} from '../../src/main/dashboard/slack-poller'
+} from '../../src/suites-collection/full-control/slack/main/poller/helpers'
 
 describe('[L7] SlackPoller', () => {
   it('isSlackAuthFailure: true for token_revoked', () => {

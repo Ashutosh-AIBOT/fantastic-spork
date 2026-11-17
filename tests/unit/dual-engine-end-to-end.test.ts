@@ -55,7 +55,7 @@ import { RunLogStore } from '../../src/main/dashboard/run-log-store'
 import { resolveProjectMessageSources } from '../../src/main/dashboard/message-sources'
 import type { DashboardProject, ProjectSource } from '../../src/shared/dashboard-contract'
 import { sessionTokenExtractor } from '../../src/suites-collection/full-control/slack/main/reader/session-token-extractor'
-import { SlackApiClient } from '../../src/main/dashboard/slack-api-client'
+import { SlackApiClient } from '../../src/suites-collection/full-control/slack/main/direct/slack-api-client'
 
 const dirs: string[] = []
 afterEach(async () => {

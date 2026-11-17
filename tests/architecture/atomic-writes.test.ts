@@ -9,7 +9,6 @@ import { SRC_ROOT, readText, walk } from './helpers/source-files'
 const ALLOWED = new Set([
   'main/storage/atomic-write.ts',
   'main/dashboard/config-migration.ts', // one-time marker file
-  'main/dashboard/slack-api-client.ts', // regenerable user cache (baselined file)
   'main/dashboard/project-chat-service.ts', // clearHistory writes [] (baselined file)
   'main/dashboard/delta-store.ts' // two writers, handled with its split
 ])

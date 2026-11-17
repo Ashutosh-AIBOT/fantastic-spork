@@ -2,7 +2,7 @@
 
 **Purpose:** The Slack child agent. It answers A2A requests from the card's Xomni (send a message, read a channel, list channels) after checking the permission and the channel's agent read/write flag.
 
-**Public API:** `createSlackChildAgent(port)`, `SlackPort` (what the app must provide). Exposed through the suite's `index.ts`.
+**Public API:** `createSlackChildAgent(port)`, `SlackPort` (what the app must provide), `createSlackPort(deps)` (`port-factory.ts`, builds the port from the app's project store and chat service). Exposed through the suite's `index.ts`.
 
 **Rules:**
 - Never import the app shell; everything it needs comes through `SlackPort`.

@@ -1,14 +1,22 @@
-import { IpcChannels } from '../../shared/ipc-contract'
-import type { ChannelHistoryPayload, ProfileIdPayload, WorkspacePayload } from '../../shared/types'
-import { listChannels, listMessages } from '../../suites-collection/full-control/slack'
-import type { TokenStore } from '../../suites-collection/full-control/slack'
-import { handleInvoke } from './handle'
+// IPC for the Slack data the settings screens read: workspaces of a profile, channels, channel history.
+import { IpcChannels } from '../../../../../shared/ipc-contract'
+import type { ChannelHistoryPayload, ProfileIdPayload, WorkspacePayload } from '../../../../../shared/types'
+import { listChannels, listMessages } from '../api/slack-api-client'
+import type { TokenStore } from '../api/token-store'
+
+/** Registers one invoke handler for a channel. The app passes its own `handleInvoke`. */
+export type SlackIpcHandle = <TPayload, TResult>(
+  channel: string,
+  handler: (payload: TPayload) => Promise<TResult> | TResult
+) => void
 
 export interface SlackDataIpcDeps {
   tokenStore: TokenStore
+  handleInvoke: SlackIpcHandle
 }
 
 export function registerSlackDataIpc(deps: SlackDataIpcDeps): void {
+  const { handleInvoke } = deps
   handleInvoke(IpcChannels.SlackWorkspacesForProfile, async (payload: ProfileIdPayload) => {
     return deps.tokenStore.listWorkspaces(payload.profileId)
   })

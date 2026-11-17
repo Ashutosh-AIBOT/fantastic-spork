@@ -27,7 +27,6 @@ import { PassiveNetworkMonitor } from './network/passive-network-monitor'
 import { CompanyStore } from './company/company-store'
 import { registerOauthIpc } from './ipc/oauth.ipc'
 import { registerProfileIpc } from './ipc/profiles.ipc'
-import { registerSlackDataIpc } from './ipc/slack-data.ipc'
 import { registerDashboardIpc } from './ipc/dashboard.ipc'
 import { initializePlatformSuites } from './platforms/index'
 import { registerLogsIpc } from './ipc/logs.ipc'
@@ -37,7 +36,7 @@ import { DashboardDeltaStore } from './dashboard/delta-store'
 import { MonitorStore } from './dashboard/monitor-store'
 import { WorkspaceMappingStore } from './dashboard/workspace-mapping-store'
 import { DashboardInsightSyncEngine } from './dashboard/sync-engine'
-import { initSlackUserStore, normalizeHistoricalDeltaUsers } from './dashboard/slack-api-client'
+import { initSlackUserStore, normalizeHistoricalDeltaUsers } from '../suites-collection/full-control/slack'
 import { DashboardScheduler } from './dashboard/scheduler'
 import { DashboardSidebarStateStore } from './dashboard/sidebar-state'
 import { TeamWorkspaceStore } from './dashboard/team-workspace-store'
@@ -57,7 +56,7 @@ import { ConfigService } from './dashboard/config-service'
 import { migrateConfigV1 } from './dashboard/config-migration'
 import { InsightEngine } from './dashboard/insight-engine'
 import { resolveProjectMessageSources } from './dashboard/message-sources'
-import { SlackPoller } from './dashboard/slack-poller'
+import { SlackPoller } from '../suites-collection/full-control/slack'
 import { loadAppEnv } from './load-app-env'
 import { log } from './logging'
 import { listChannels } from '../suites-collection/full-control/slack'
@@ -67,7 +66,8 @@ import { defaultProfileStorePath, ProfileStore } from './profiles/profile-store'
 import { CHROME_USER_AGENT, partitionForCard } from './profiles/session-partition'
 import { splitUnreadKey, sumUnread } from './profiles/unread-from-title'
 import { createAppTray } from './tray'
-import { defaultTokenStorePath, TokenStore } from '../suites-collection/full-control/slack'
+import { defaultTokenStorePath, registerSlackDataIpc, TokenStore } from '../suites-collection/full-control/slack'
+import { handleInvoke } from './ipc/handle'
 import { APP_IDS, appLabel, profileDisplayLabel, type AppId } from '../shared/types'
 
 const loadedEnvPath = loadAppEnv()
@@ -731,7 +731,7 @@ if (!gotSingleInstanceLock) {
       profileStore,
       getOauthConfig
     })
-    registerSlackDataIpc({ tokenStore })
+    registerSlackDataIpc({ tokenStore, handleInvoke })
     initializePlatformSuites()
     registerDashboardIpc({
       monitorStore: dashboardMonitorStore,

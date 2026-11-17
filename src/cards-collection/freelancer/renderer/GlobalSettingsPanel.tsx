@@ -4,7 +4,7 @@ import type {
   DashboardGlobalConfig
 } from '../../../shared/dashboard-contract'
 import AiSettingsForm from './AiSettingsForm'
-import TeamSlackSettings from './TeamSlackSettings'
+import { TeamSlackSettings } from '../../../suites-collection/full-control/slack/renderer'
 import StorageCleanerPanel from './StorageCleanerPanel'
 
 interface GlobalSettingsPanelProps {

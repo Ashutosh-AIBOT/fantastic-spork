@@ -4,7 +4,7 @@ import {
   slackTokenKey,
   withSlackLimit
 } from '../../src/suites-collection/full-control/slack'
-import { SlackPoller } from '../../src/main/dashboard/slack-poller'
+import { SlackPoller } from '../../src/suites-collection/full-control/slack/main/poller/slack-poller'
 
 afterEach(() => {
   vi.unstubAllGlobals()

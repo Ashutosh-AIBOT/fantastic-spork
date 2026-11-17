@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SlackPoller, slackPermalink } from '../../src/main/dashboard/slack-poller'
+import { SlackPoller } from '../../src/suites-collection/full-control/slack/main/poller/slack-poller'
+import { slackPermalink } from '../../src/suites-collection/full-control/slack/main/poller/helpers'
 
 function reply(body: unknown, headers: Record<string, string> = {}): unknown {
   return {

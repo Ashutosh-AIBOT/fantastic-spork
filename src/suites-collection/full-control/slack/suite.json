@@ -33,6 +33,11 @@
     "reader": "main/reader",
     "platform": "main/platform",
     "send": "main/send",
+    "direct": "main/direct",
+    "poller": "main/poller",
+    "agentTool": "main/agent-tool",
+    "ipc": "main/ipc",
+    "portFactory": "main/port-factory.ts",
     "agent": "main/child-agent.ts",
     "permissions": "shared/permissions.ts",
     "screens": "renderer",
@@ -42,7 +47,8 @@
     "slot.storage": "renderer/slots",
     "slot.security": "renderer/slots",
     "slot.agentPrompt": "renderer/slots",
-    "slot.agentWorking": "renderer/slots"
+    "slot.agentWorking": "renderer/slots",
+    "teamSettings": "renderer/team-settings"
   },
   "tier": 2
 }

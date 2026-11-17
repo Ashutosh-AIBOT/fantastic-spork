@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { DashboardStoredMessage } from '../../../../../main/dashboard/delta-store'
+import type { SlackStoredMessage as DashboardStoredMessage } from '../direct/types'
 
 export interface RawScrapedMessage {
   rawTs?: string | number

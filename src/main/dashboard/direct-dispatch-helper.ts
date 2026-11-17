@@ -88,7 +88,7 @@ async function tryDirectApi(
   try {
     const { sessionTokenExtractor } = await import('../../suites-collection/full-control/slack')
     const { partitionForCard, partitionForProfile } = await import('../profiles/session-partition')
-    const { SlackApiClient } = await import('./slack-api-client')
+    const { SlackApiClient } = await import('../../suites-collection/full-control/slack')
 
     // Same cache key as sync, so both share (and refresh) the same credentials.
     const cacheKey = `slack:${project.id}:${browserSource?.workspaceId || workspaceId}`

@@ -5,7 +5,7 @@
  * Encapsulates Direct API discovery/scraping and Browser DOM fallback.
  */
 
-import { SlackApiClient } from '../../../../../main/dashboard/slack-api-client'
+import { SlackApiClient } from '../direct/slack-api-client'
 import { sessionTokenExtractor } from '../reader/session-token-extractor'
 import { SlackReaderView } from '../reader/slack-reader-view'
 import type {

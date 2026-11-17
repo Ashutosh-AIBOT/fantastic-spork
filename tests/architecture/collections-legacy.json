@@ -85,7 +85,6 @@
   "src/cards-collection/freelancer/renderer/SourceChannelPicker.tsx": 362,
   "src/cards-collection/freelancer/renderer/sources/ChannelPicker.tsx": 146,
   "src/cards-collection/freelancer/renderer/StorageCleanerPanel.tsx": 319,
-  "src/cards-collection/freelancer/renderer/TeamSlackSettings.tsx": 267,
   "src/cards-collection/freelancer/renderer/UnifiedSettingsModal.tsx": 257,
   "src/cards-collection/freelancer/renderer/workspace-content/slackMessagesBody.tsx": 130,
   "src/cards-collection/freelancer/renderer/workspace-content/use-workspace-content.tsx": 298,

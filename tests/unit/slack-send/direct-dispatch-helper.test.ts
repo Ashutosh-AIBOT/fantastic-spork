@@ -23,7 +23,7 @@ vi.mock('../../../src/main/profiles/session-partition', () => ({
   partitionForCard: (id: string, app: string) => `persist:card-${id}-${app}`,
   partitionForProfile: (id: string, app: string) => `persist:profile-${id}-${app}`
 }))
-vi.mock('../../../src/main/dashboard/slack-api-client', () => ({
+vi.mock('../../../src/suites-collection/full-control/slack/main/direct/slack-api-client', () => ({
   SlackApiClient: class {
     constructor(creds: unknown) {
       mocks.clientCtor(creds)

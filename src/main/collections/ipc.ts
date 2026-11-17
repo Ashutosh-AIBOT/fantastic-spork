@@ -4,7 +4,6 @@ import { slack } from '../../suites-collection'
 import { syncCardAgents } from '../dashboard/card-agents'
 import type { DashboardChatService } from '../dashboard/chat-service'
 import type { MonitorStore } from '../dashboard/monitor-store'
-import { createSlackPort } from '../dashboard/slack-port'
 import { TabKeyStore } from '../dashboard/tab-key-store'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
@@ -35,7 +34,7 @@ export interface CollectionsIpcDeps {
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */
 export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: ChildAgents } {
   const agents = new ChildAgents()
-  const slackPort: slack.SlackPort = createSlackPort({ monitorStore: deps.monitorStore, chatService: deps.chatService })
+  const slackPort: slack.SlackPort = slack.createSlackPort({ monitorStore: deps.monitorStore, chatService: deps.chatService })
   const sync = (project: Parameters<typeof syncCardAgents>[0]): void => {
     try { syncCardAgents(project, { agents, slackPort }) } catch (err) { log.warn('could not update card agents', { error: String(err) }) }
   }

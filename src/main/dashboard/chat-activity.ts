@@ -7,7 +7,7 @@ import type { AppSettings } from '../../shared/ipc-contract'
 import type { DashboardDeltaStore } from './delta-store'
 import { buildProjectActivity, type ActivityInputRow } from './activity-summary'
 import { resolveProjectMessageSources } from './message-sources'
-import { slackUserCache } from './slack-api-client'
+import { slackUserCache } from '../../suites-collection/full-control/slack'
 import type { ChatWorkspaceContext } from './chat-service'
 
 export const ACTIVITY_WINDOW_DAYS = 14

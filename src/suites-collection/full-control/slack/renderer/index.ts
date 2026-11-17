@@ -10,3 +10,4 @@ export { useSlackChannels } from './channels/useSlackChannels'
 export { slackSlots } from './slots'
 export { SlackControlPage, type SlackControlPageProps } from './control-page'
 export const suiteSurface = { slots: slackSlots, controlPage: SlackControlPage }
+export { default as TeamSlackSettings } from './team-settings/TeamSlackSettings'
