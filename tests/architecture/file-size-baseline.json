@@ -66,7 +66,6 @@
   "src/renderer/src/components/dashboard/workspace-nav.ts": 765,
   "src/renderer/src/components/dashboard/WorkspaceContent.tsx": 958,
   "src/renderer/src/components/dashboard/WorkspaceControlModal.tsx": 991,
-  "src/renderer/src/components/dashboard/WorkspaceSidebar.tsx": 1438,
   "src/renderer/src/components/hubs/AgentPromptHubModal.tsx": 887,
   "src/renderer/src/components/hubs/AgentWorkingHubModal.tsx": 748,
   "src/renderer/src/components/hubs/DashboardSettingsHubView.tsx": 747,
