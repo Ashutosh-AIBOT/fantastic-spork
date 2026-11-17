@@ -185,7 +185,7 @@ describe('UnifiedSettingsModal Advance Control and Modal Dimensions', () => {
     const main = container.querySelector('main')
     expect(main?.textContent).toContain('Left Sidebar Navigation Rail')
     expect(main?.textContent).toContain('Modals & Creation Dialogs')
-    expect(main?.textContent).toContain('Sidebar Bottom Action Buttons')
+    expect(main?.textContent).toContain('Profile Menu')
 
     expect(main?.textContent).not.toContain('Default Appearance Look')
     expect(main?.textContent).not.toContain('Freelancer Card Base Apps & Websites Layout')
