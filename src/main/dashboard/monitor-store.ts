@@ -1,4 +1,5 @@
-import { registerCardSession } from '../profiles/card-session-registry'
+import { getVaultOverride, type EncryptedVault } from './monitor-vault'
+import { registerCardSession, loadCardSessionRegistrySync } from '../profiles/card-session-registry'
 import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
@@ -34,12 +35,6 @@ interface MonitorFile {
   updatedAt?: string
 }
 
-/** Lazy safeStorage import so constructor stays sync (matches existing seams). */
-interface EncryptedVault {
-  encrypt(plain: string): string
-  decrypt(b64: string): string
-}
-
 /** A raw Slack token an older build left on disk before saves were blocked. */
 const PLAINTEXT_TOKEN_RE = /^xox[a-zA-Z]-[A-Za-z0-9-]+$/
 
@@ -49,20 +44,6 @@ export const DEFAULT_PROJECT_DEFAULTS: DashboardProjectDefaults = {
   intervalMinutes: 0.333,
   backfillHours: 6,
   catchUpCapDays: 7
-}
-
-let vault: EncryptedVault | null = null
-
-async function getVaultOverride(override: EncryptedVault | null): Promise<EncryptedVault> {
-  if (override) return override
-  if (!vault) {
-    const { safeStorage } = (await import('electron')) as typeof import('electron')
-    vault = {
-      encrypt: (plain) => safeStorage.encryptString(plain).toString('base64'),
-      decrypt: (b64) => safeStorage.decryptString(Buffer.from(b64, 'base64'))
-    }
-  }
-  return vault
 }
 
 /** Persisted monitor config: projects + manual tokens + sync interval. */
@@ -80,6 +61,7 @@ export class MonitorStore {
     this.filePath = join(options.rootDir, 'monitors.json')
     this.encryptionAvailable = options.encryptionAvailable
     this.vaultOverride = options.vault ?? null
+    loadCardSessionRegistrySync(this.filePath)
   }
 
   private enqueueMutation<T>(operation: () => Promise<T>): Promise<T> {
@@ -312,14 +294,12 @@ export class MonitorStore {
       } else {
         project = {
           ...(stamped as Omit<DashboardProject, 'createdAt'>),
-          ...(stamped.companyId && !stamped.sessionScheme ? { sessionScheme: 'v2' as const } : {}),
           createdAt: new Date().toISOString()
         }
       }
     } else {
       project = {
         ...(stamped as Omit<DashboardProject, 'id' | 'createdAt'>),
-        ...(stamped.companyId && !stamped.sessionScheme ? { sessionScheme: 'v2' as const } : {}),
         id: `proj_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
         createdAt: new Date().toISOString()
       }
@@ -334,6 +314,7 @@ export class MonitorStore {
         matchingSource?.workspaceId || effectiveTeamId || teamId || 'default'
     }
     data.channelOwners = nextOwners
+    if (!existing && project.companyId && !project.sessionScheme) project.sessionScheme = 'v2'
     data.projects.push(project)
     await this.write(data)
     registerCardSession(project)

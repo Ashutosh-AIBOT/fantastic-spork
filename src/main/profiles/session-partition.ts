@@ -142,8 +142,7 @@ export function partitionForProfile(profileId: string, appId: AppId = 'slack'): 
 }
 
 /**
- * Dedicated session isolation per project card + app.
- * Ensures complete independence between dashboard project cards.
+ * Session per project card + app (old cards keep old names, new cards are company-scoped).
  */
 export function partitionForCard(projectId: string, appId: AppId = 'slack'): string {
   return partitionOfCardTab(projectId, appId)
