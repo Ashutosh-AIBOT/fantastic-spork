@@ -17,13 +17,11 @@ interface ScopeAvatarMenuProps {
   onOpenAddProfile?: () => void
   onOpenProfilesHub?: () => void
   onOpenSettings?: () => void
-  onAddPlatform?: () => void
   onNewProject?: () => void
   onObserver?: () => void
   showProjectCards?: boolean
   onRenameProject?: (projectId: string, newName: string) => Promise<void>
   sidebarButtons?: {
-    addWebsite?: boolean
     newProject?: boolean
     newProfile?: boolean
     observer?: boolean
@@ -47,13 +45,11 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   onOpenAddProfile,
   onOpenProfilesHub,
   onOpenSettings,
-  onAddPlatform,
   onNewProject,
   onObserver,
   showProjectCards: _showProjectCards = true,
   onRenameProject: _onRenameProject,
   sidebarButtons = {
-    addWebsite: false,
     newProject: false,
     newProfile: true,
     observer: false,
@@ -154,20 +150,6 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
             )}
 
             {/* 2. 🌐 + Website */}
-            {sidebarButtons.addWebsite !== false && onAddPlatform && (
-              <button
-                type="button"
-                className="cosmic-popover-item"
-                onClick={() => {
-                  setIsOpen(false)
-                  onAddPlatform()
-                }}
-              >
-                <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>🌐</span>
-                <span style={{ flex: 1 }}>+ Website</span>
-                <span style={{ fontSize: '11px', color: '#64748b' }}>+Web</span>
-              </button>
-            )}
 
             {/* 3. 📁 + Freelancer Project Card */}
             {sidebarButtons.newProject !== false && onNewProject && (

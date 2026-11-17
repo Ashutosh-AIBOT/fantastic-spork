@@ -60,7 +60,6 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     const handleOpenObservability = vi.fn()
     const handleOpenSettings = vi.fn()
     const handleNewProject = vi.fn()
-    const handleAddPlatform = vi.fn()
     const handleObserver = vi.fn()
     const handleAddProfile = vi.fn()
     const handleProfilesHub = vi.fn()
@@ -81,13 +80,11 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
         onOpenObservability={handleOpenObservability}
         onOpenSettings={handleOpenSettings}
         onNewProject={handleNewProject}
-        onAddPlatform={handleAddPlatform}
         onObserver={handleObserver}
         onOpenAddProfile={handleAddProfile}
         onOpenProfilesHub={handleProfilesHub}
         onRenameProject={handleRenameProject}
         sidebarButtons={{
-          addWebsite: true,
           newProject: true,
           newProfile: true,
           observer: true,
@@ -109,10 +106,10 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     expect(screen.queryByText('PROJECT CARDS')).toBeNull()
     expect(screen.queryByText('Ashutosh-testing')).toBeNull()
 
-    // 3. Quick Actions with all 6 buttons
+    // 3. Quick Actions: there is no Add Website entry any more (websites are added from the tab strip)
     expect(screen.getByText('Quick Actions')).toBeTruthy()
     expect(screen.getByRole('button', { name: /Settings/i })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /\+ Website/i })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /\+ Website/i })).toBeNull()
     const addCardBtn = screen.getByRole('button', { name: /\+ Freelancer Project Card/i })
     expect(addCardBtn).toBeTruthy()
     expect(screen.getByRole('button', { name: /\+ Profile/i })).toBeTruthy()

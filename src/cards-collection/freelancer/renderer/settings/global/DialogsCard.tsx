@@ -39,21 +39,6 @@ export function DialogsCard({ c }: { c: SettingsCtx }): React.JSX.Element {
           </span>
         </div>
   
-        <label className="settings-row">
-          <span>
-            Show &quot;Linked Accounts &amp; Workspaces&quot; in New Project Modal
-            <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
-              Display the &quot;+ Add Accounts&quot; linking section when creating a new project card
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            checked={settings.showNewProjectLinkedAccounts ?? false}
-            onChange={(e) =>
-              onChangeSettings({ showNewProjectLinkedAccounts: e.target.checked })
-            }
-          />
-        </label>
   
         <label className="settings-row">
           <span>

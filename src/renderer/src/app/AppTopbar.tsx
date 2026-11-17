@@ -6,7 +6,7 @@ import { pickControlProject, splitAvailableFor } from '../layout/platform-contro
 import type { AppCtx } from './use-app'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setAddPlatformOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, setCardAddProject, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, cardSettingsTab, showEmbed, splitOn } = c
+  const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
   return (
     <>
       <OmniboxBar
@@ -31,16 +31,9 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         allProjects={allProjectsList}
         onSelectProject={handleSelectProjectFromNavbar}
         cardTabs={projectCardTabs}
-        cardSettingsTab={cardSettingsTab}
-        showAddWebsiteToCard={settings.showTopbarAddWebsite ?? false}
         activeMode={topbarMode}
         sidebarCollapsed={settings.sidebarCollapsed}
         onToggleSidebar={() => setSidebarCollapsed(!settings.sidebarCollapsed)}
-        onAddWebsiteToCard={() => {
-          if (activeCardProject) {
-            setCardAddProject(activeCardProject)
-          }
-        }}
         onSelectTab={handleSelectTab}
         onCloseTab={handleCloseTab}
         onNewTab={handleNewTab}
@@ -108,7 +101,6 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         pinnedProjects={pinnedProjects}
         onSelectPinnedProject={handleSelectPinnedProject}
         sidebarButtons={settings.sidebarButtons}
-        onAddPlatform={() => setAddPlatformOpen(true)}
         onNewProject={() => {
           useDashboardStore.getState().openDashboard()
           setNewProjectModalOpen(true)

@@ -32,7 +32,6 @@ describe('ProfileSidebar & Bookmarks Bar Look Switcher', () => {
     onPinFromAvailable: vi.fn(),
     onUnpin: vi.fn(),
     onDismissError: vi.fn(),
-    onAddPlatform: vi.fn(),
     showLookSwitcher: true
   }
 

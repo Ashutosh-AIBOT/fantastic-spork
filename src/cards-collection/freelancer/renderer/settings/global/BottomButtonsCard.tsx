@@ -50,27 +50,6 @@ export function BottomButtonsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
             <span style={{ fontSize: '11px', color: '#4ade80', fontWeight: 600 }}>Permanent</span>
           </div>
   
-          <label className="settings-row">
-            <span>🌐 + Website (Add Platform &amp; Custom Web Links)</span>
-            <input
-              type="checkbox"
-              checked={settings.sidebarButtons?.addWebsite ?? false}
-              onChange={(e) =>
-                onChangeSettings({
-                  sidebarButtons: {
-                    ...(settings.sidebarButtons ?? {
-                      addWebsite: false,
-                      newProject: false,
-                      newProfile: false,
-                      observer: false,
-                      profilesHub: false
-                    }),
-                    addWebsite: e.target.checked
-                  }
-                })
-              }
-            />
-          </label>
   
           <label className="settings-row">
             <span>📁 + Freelancer Project Card (Create Freelancing Project / Card)</span>
@@ -81,7 +60,6 @@ export function BottomButtonsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
                 onChangeSettings({
                   sidebarButtons: {
                     ...(settings.sidebarButtons ?? {
-                      addWebsite: false,
                       newProject: false,
                       newProfile: false,
                       observer: false,
@@ -103,7 +81,6 @@ export function BottomButtonsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
                 onChangeSettings({
                   sidebarButtons: {
                     ...(settings.sidebarButtons ?? {
-                      addWebsite: false,
                       newProject: false,
                       newProfile: false,
                       observer: false,
@@ -125,7 +102,6 @@ export function BottomButtonsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
                 onChangeSettings({
                   sidebarButtons: {
                     ...(settings.sidebarButtons ?? {
-                      addWebsite: false,
                       newProject: false,
                       newProfile: false,
                       observer: false,
@@ -147,7 +123,6 @@ export function BottomButtonsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
                 onChangeSettings({
                   sidebarButtons: {
                     ...(settings.sidebarButtons ?? {
-                      addWebsite: false,
                       newProject: false,
                       newProfile: false,
                       observer: false,

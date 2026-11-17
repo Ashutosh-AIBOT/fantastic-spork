@@ -18,12 +18,9 @@ export function useOmniboxBar(props: OmniboxBarProps) {
   allProjects = [],
   onSelectProject,
   cardTabs,
-  cardSettingsTab,
-  showAddWebsiteToCard = false,
   activeMode = 'card',
   sidebarCollapsed = false,
   onToggleSidebar,
-  onAddWebsiteToCard,
   onSelectTab,
   onCloseTab,
   onNewTab,
@@ -46,7 +43,6 @@ export function useOmniboxBar(props: OmniboxBarProps) {
   pinnedProjects = [],
   onSelectPinnedProject,
   sidebarButtons,
-  onAddPlatform,
   onNewProject,
   onObserver,
   onOpenProfilesHub,
@@ -190,7 +186,7 @@ export function useOmniboxBar(props: OmniboxBarProps) {
     }
   }, [activeTabId])
 
-  return { currentUrl, activeCompany, companies, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, allProjects, onSelectProject, cardTabs, cardSettingsTab, showAddWebsiteToCard, activeMode, sidebarCollapsed, onToggleSidebar, onAddWebsiteToCard, onSelectTab, onCloseTab, onNewTab, onNavigate, onGoBack, onGoForward, onReload, onSelectCompany, onCreateCompany, onSelectProfile, onToggleRightSidebar, rightSidebarOpen, _onToggleFullScreen, onOpenObservability, onOpenAddProfile, onOpenSettings, sidebarLook, showLookSwitcher, onSelectLook, pinnedProjects, onSelectPinnedProject, sidebarButtons, onAddPlatform, onNewProject, onObserver, onOpenProfilesHub, showProjectCards, onRenameProject, propSplitMode, onCycleSplitMode, splitAvailable, isSocialChat, inputValue, setInputValue, lookDropdownOpen, setLookDropdownOpen, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, storeSplitMode, storeCycleSplitMode, effectiveSplitMode, effectiveCycleSplit, effectiveSplitAvailable, lookDropdownRef, profileDropdownRef, cardDropdownRef, availableProjects, handleKeyDown, handleTabsWheel, tabsScrollRef, prevTabsCount }
+  return { currentUrl, activeCompany, companies, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, allProjects, onSelectProject, cardTabs, activeMode, sidebarCollapsed, onToggleSidebar, onSelectTab, onCloseTab, onNewTab, onNavigate, onGoBack, onGoForward, onReload, onSelectCompany, onCreateCompany, onSelectProfile, onToggleRightSidebar, rightSidebarOpen, _onToggleFullScreen, onOpenObservability, onOpenAddProfile, onOpenSettings, sidebarLook, showLookSwitcher, onSelectLook, pinnedProjects, onSelectPinnedProject, sidebarButtons, onNewProject, onObserver, onOpenProfilesHub, showProjectCards, onRenameProject, propSplitMode, onCycleSplitMode, splitAvailable, isSocialChat, inputValue, setInputValue, lookDropdownOpen, setLookDropdownOpen, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, storeSplitMode, storeCycleSplitMode, effectiveSplitMode, effectiveCycleSplit, effectiveSplitAvailable, lookDropdownRef, profileDropdownRef, cardDropdownRef, availableProjects, handleKeyDown, handleTabsWheel, tabsScrollRef, prevTabsCount }
 }
 
 export type OmniboxBarCtx = ReturnType<typeof useOmniboxBar>

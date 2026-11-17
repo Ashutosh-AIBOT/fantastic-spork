@@ -7,7 +7,7 @@ import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const home = useNavMode((s) => s.mode) === 'home'
-  const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, cardSettingsTab, showAddWebsiteToCard, activeMode, onAddWebsiteToCard, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
+  const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
   return (
     <>
         <div className="cosmic-tab-strip" role="tablist">
@@ -209,19 +209,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               )
             })}
     
-            {/* Optional Add Website button (Default Hidden, shown only if explicitly enabled) */}
-            {!home && showAddWebsiteToCard && onAddWebsiteToCard && (
-              <button
-                type="button"
-                className="cosmic-tab-add-website"
-                onClick={onAddWebsiteToCard}
-                title="Attach website / web tool to this project card"
-              >
-                <span>+</span>
-                <span>Add Website</span>
-              </button>
-            )}
-    
             {/* New Tab Button */}
             <button
               type="button"
@@ -239,20 +226,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
     
           {/* Permanently Locked Right Controls Container: Card Settings Tab + Window Controls */}
           <div className="cosmic-tabs-locked-controls">
-            {/* Card Settings Tab (Locked at the very end, right before window controls) */}
-            {!home && cardSettingsTab && (
-              <div
-                role="tab"
-                aria-selected={activeMode === 'card' && Boolean(cardSettingsTab.isActive)}
-                className={`cosmic-tab is-card-tab cosmic-tab-pinned-settings ${activeMode === 'card' && Boolean(cardSettingsTab.isActive) ? 'is-active' : ''}`}
-                onClick={cardSettingsTab.onClick}
-                title={cardSettingsTab.title}
-              >
-                <span className="cosmic-tab-favicon">{cardSettingsTab.icon}</span>
-                <span className="cosmic-tab-title">{cardSettingsTab.title}</span>
-              </div>
-            )}
-    
             {/* Chrome-Style Window Controls (Minimize, Maximize, Close) */}
             <div className="cosmic-window-controls" role="group" aria-label="Window controls">
               <button

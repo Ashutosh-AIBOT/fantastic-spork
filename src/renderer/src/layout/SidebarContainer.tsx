@@ -41,13 +41,11 @@ export interface SidebarContainerProps {
   setUnifiedSettingsTab: (tab: any) => void
   setUnifiedSettingsOpen: (open: boolean) => void
   setPlatformSettings: (s: { profileId: string; appId: AppId } | null) => void
-  setAddPlatformOpen: (open: boolean) => void
   setNewProfileModalOpen: (open: boolean) => void
   setSidebarDeleteTarget: (target: ProfileDeleteTarget | null) => void
   setShowObserverView: (show: boolean) => void
   activeCustomLinkId: string | null
   handleSelectCustomLink: (pId: string, link: any) => void
-  setCardPickerOpen: (open: boolean) => void
   setNewProjectModalOpen: (open: boolean) => void
   setAccountsModalOpen: (open: boolean) => void
   setToast: (msg: string | null) => void
@@ -88,13 +86,11 @@ export function SidebarContainer({
   setUnifiedSettingsTab,
   setUnifiedSettingsOpen,
   setPlatformSettings,
-  setAddPlatformOpen,
   setNewProfileModalOpen,
   setSidebarDeleteTarget,
   setShowObserverView,
   activeCustomLinkId,
   handleSelectCustomLink,
-  setCardPickerOpen: _setCardPickerOpen,
   setNewProjectModalOpen,
   setAccountsModalOpen,
   setToast,
@@ -216,9 +212,6 @@ export function SidebarContainer({
                 onDismissError={() => {}}
                 onPlatformSettings={(profileId: string, appId: AppId) => {
                   setPlatformSettings({ profileId, appId })
-                }}
-                onAddPlatform={() => {
-                  setAddPlatformOpen(true)
                 }}
                 onNewProject={() => {
                   useDashboardStore.getState().openDashboard()

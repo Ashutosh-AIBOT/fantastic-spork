@@ -21,9 +21,7 @@ export interface AppSettings {
   sidebarLook: 'minimal' | 'ancient' | 'new-cosmic' | 'basic'
   showLookSwitcher: boolean
   showRecentSection: boolean
-  showTopbarAddWebsite?: boolean
   sidebarButtons: {
-    addWebsite: boolean
     newProject: boolean
     newProfile: boolean
     observer: boolean
@@ -53,7 +51,6 @@ export interface AppSettings {
   /** Backward compatibility: display Profile and Dashboard navigation buttons in sidebar. Default: true. */
   showCosmicProfileNavButtons?: boolean
   /** When true, display "Linked Accounts & Workspaces" section in the Create Project Card modal. Default: false. */
-  showNewProjectLinkedAccounts?: boolean
   /** When true, display Agent Control & Slack Dispatcher card on dashboard. Default: false. */
   showDashboardAgentControl?: boolean
   /** When true, include Slack messages & activity in Dashboard feed. Default: true. */
@@ -78,7 +75,6 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   showDashboardActivityFeed: true,
   showDashboardAttention: true,
   showDashboardDecisionVault: true,
-  showNewProjectLinkedAccounts: false,
   baseAppLayout: 'extended', // Option 2 (DEFAULT_BASE_APP_LAYOUT in shared/base-app-presets)
   showSidebarItemActions: true,
   showSidebarProfileHideButton: false,
@@ -98,7 +94,6 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   sidebarLook: 'basic',
   showLookSwitcher: false,
   showRecentSection: true,
-  showTopbarAddWebsite: false,
   showScrapeProgressLine: true,
   scrapePersonalDms: false,
   showGoogleEmailInputInSidebar: true,
@@ -106,7 +101,6 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   showObserverViewHeader: false,
   showProjectCardsInProfileMenu: true,
   sidebarButtons: {
-    addWebsite: false,
     newProject: false,
     newProfile: false,
     observer: false,

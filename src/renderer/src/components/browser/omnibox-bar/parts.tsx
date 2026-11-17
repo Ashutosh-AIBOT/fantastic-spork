@@ -58,12 +58,9 @@ export interface OmniboxBarProps {
   allProjects?: DashboardProject[]
   onSelectProject?: (projectId: string) => void
   cardTabs?: ProjectCardTabItem[]
-  cardSettingsTab?: ProjectCardTabItem | null
-  showAddWebsiteToCard?: boolean
   activeMode?: 'card' | 'browser'
   sidebarCollapsed?: boolean
   onToggleSidebar?: () => void
-  onAddWebsiteToCard?: () => void
   onSelectTab?: (id: string) => void
   onCloseTab?: (id: string) => void
   onNewTab?: () => void
@@ -85,7 +82,6 @@ export interface OmniboxBarProps {
   showLookSwitcher?: boolean
   onSelectLook?: (look: 'minimal' | 'ancient' | 'new-cosmic' | 'basic') => void
   sidebarButtons?: {
-    addWebsite?: boolean
     newProject?: boolean
     newProfile?: boolean
     observer?: boolean
@@ -93,7 +89,6 @@ export interface OmniboxBarProps {
   }
   pinnedProjects?: DashboardProject[]
   onSelectPinnedProject?: (projectId: string) => void
-  onAddPlatform?: () => void
   onNewProject?: () => void
   onObserver?: () => void
   onOpenProfilesHub?: () => void

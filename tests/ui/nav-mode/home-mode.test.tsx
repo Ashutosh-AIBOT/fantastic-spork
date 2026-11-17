@@ -13,20 +13,19 @@ const props = {
   onSelectProject: vi.fn(), onNewTab: vi.fn(), onToggleFullScreen: vi.fn(), onOpenObservability: vi.fn(), onOpenSettings: vi.fn(), onNewProject: vi.fn(),
   tabs: [{ id: 'tab_start', title: 'New Tab', url: '' }], activeTabId: 'tab_start', activeMode: 'browser' as const,
   cardTabs: [{ id: 'dashboard', title: 'Dashboard', icon: '▦', isActive: false, onClick: vi.fn() }],
-  cardSettingsTab: { id: 's', title: 'Settings', icon: '⚙️', isActive: false, onClick: vi.fn() }
 }
 
 beforeEach(() => { localStorage.clear(); useNavMode.setState({ mode: 'company' }) })
 afterEach(cleanup)
 
 describe('Home and Company modes', () => {
-  it('Company shows the company, profile and card buttons, the card tabs and the settings tab', () => {
+  it('Company shows the company, profile and card buttons, the card tabs and no Settings tab', () => {
     render(<OmniboxBar {...props} />)
     expect(screen.getByTestId('company-btn')).toBeTruthy()
     expect(screen.getByLabelText('Profile selector')).toBeTruthy()
     expect(screen.getByLabelText('Project card selector')).toBeTruthy()
     expect(screen.getByText('Dashboard')).toBeTruthy()
-    expect(screen.getByText('Settings')).toBeTruthy()
+    expect(screen.queryByText('Settings')).toBeNull() // settings live in the right rail only
   })
   it('switching to Home removes everything about companies; the browser stays', () => {
     render(<OmniboxBar {...props} />)

@@ -218,7 +218,6 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
         onPinFromAvailable={vi.fn()}
         onUnpin={vi.fn()}
         onDismissError={vi.fn()}
-        onAddPlatform={vi.fn()}
         showLookSwitcher={true}
         sidebarLook="basic"
         showGoogleEmailInputInSidebar={true}

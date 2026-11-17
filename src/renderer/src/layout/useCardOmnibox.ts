@@ -577,25 +577,6 @@ export function useCardOmnibox({
     return tabsList
   }, [activeCardProject, topbarMode, basicActiveTab, profiles, settings.sidebarLook, settings.baseAppLayout, setShowCompanyObservability, setActiveHub, setSidebarPanelMode])
 
-  const cardSettingsTab = useMemo<ProjectCardTabItem | null>(() => {
-    if (!activeCardProject) return null
-    return {
-      id: 'settings',
-      title: 'Settings',
-      icon: '⚙️',
-      isActive: topbarMode === 'card' && basicActiveTab === 'settings',
-      onClick: () => {
-        setTopbarMode('card')
-        setIsNewTab(false)
-        setShowCompanyObservability(false)
-        setActiveHub(null)
-        void window.api?.profiles?.setEmbedVisible?.(false)
-        void window.api?.profiles?.clearCardSlackEmbed?.()
-        useDashboardStore.getState().setBasicNavigation(activeCardProject.id, 'settings')
-      }
-    }
-  }, [activeCardProject, topbarMode, basicActiveTab, setShowCompanyObservability, setActiveHub])
-
   return {
     topbarMode,
     setTopbarMode,
@@ -632,6 +613,5 @@ export function useCardOmnibox({
     pinnedProjects,
     handleSelectPinnedProject,
     projectCardTabs,
-    cardSettingsTab
   }
 }

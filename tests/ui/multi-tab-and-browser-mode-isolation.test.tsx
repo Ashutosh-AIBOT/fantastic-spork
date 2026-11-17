@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { OmniboxBar, type ProjectCardTabItem } from '../../src/renderer/src/components/browser/OmniboxBar'
+import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 
 describe('Multi-Tab Creation & Browser Mode Isolation', () => {
   const baseProps = {
@@ -135,56 +135,21 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
     expect(handleCloseTab).toHaveBeenCalledWith('tab_2')
   })
 
-  it('renders settings tab locked at the very end after the spacer and after the + button', () => {
-    const handleSettingsClick = vi.fn()
-    const cardSettingsTab = {
-      id: 'settings',
-      title: 'Settings',
-      icon: '⚙️',
-      isActive: false,
-      onClick: handleSettingsClick
-    }
-
+  it('has no Settings tab in the navbar: the + button sits right before the spacer and the window controls', () => {
     const browserTabs = [
       { id: 'tab_1', title: 'Tab 1', url: 'https://google.com' },
       { id: 'tab_2', title: 'Tab 2', url: 'https://github.com' }
     ]
-
     const { container } = render(
-      <OmniboxBar
-        {...baseProps}
-        currentUrl="https://google.com"
-        tabs={browserTabs}
-        activeTabId="tab_1"
-        activeMode="browser"
-        cardSettingsTab={cardSettingsTab}
-        onNewTab={vi.fn()}
-        onSelectTab={vi.fn()}
-        onCloseTab={vi.fn()}
-      />
+      <OmniboxBar {...baseProps} currentUrl="https://google.com" tabs={browserTabs} activeTabId="tab_1" activeMode="browser" onNewTab={vi.fn()} onSelectTab={vi.fn()} onCloseTab={vi.fn()} />
     )
-
-    const tabStrip = container.querySelector('.cosmic-tab-strip')
-    expect(tabStrip).not.toBeNull()
-
     const newTabBtn = screen.getByLabelText('Open new tab')
     const spacer = container.querySelector('.cosmic-tab-strip-spacer')
-    const settingsTab = container.querySelector('.cosmic-tab-pinned-settings')
     const winControls = container.querySelector('.cosmic-window-controls')
-
-    expect(newTabBtn).not.toBeNull()
-    expect(spacer).not.toBeNull()
-    expect(settingsTab).not.toBeNull()
-    expect(winControls).not.toBeNull()
-
-    // Verify DOM order: newTabBtn precedes spacer, spacer precedes settingsTab, settingsTab precedes winControls
+    expect(container.querySelector('.cosmic-tab-pinned-settings')).toBeNull()
+    expect(screen.queryByText('Settings')).toBeNull()
     expect(newTabBtn.compareDocumentPosition(spacer!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(spacer!.compareDocumentPosition(settingsTab!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(settingsTab!.compareDocumentPosition(winControls!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-
-    // Verify clicking settings tab triggers callback
-    fireEvent.click(settingsTab!)
-    expect(handleSettingsClick).toHaveBeenCalledTimes(1)
+    expect(spacer!.compareDocumentPosition(winControls!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('renders Profile and Project Card selectors in top navbar and handles selection', () => {
@@ -276,13 +241,6 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
       { id: 'tab_2', title: 'Tab 2', url: 'https://github.com' }
     ]
 
-    const cardSettingsTab: ProjectCardTabItem = {
-      id: 'settings',
-      title: 'Settings',
-      icon: '⚙️',
-      isActive: false,
-      onClick: vi.fn()
-    }
 
     const { container, rerender } = render(
       <OmniboxBar
@@ -291,7 +249,6 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
         tabs={initialTabs}
         activeTabId="tab_1"
         activeMode="browser"
-        cardSettingsTab={cardSettingsTab}
         onNewTab={handleNewTab}
         onSelectTab={handleSelectTab}
         onCloseTab={vi.fn()}
@@ -327,7 +284,6 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
         tabs={expandedTabs}
         activeTabId="tab_3"
         activeMode="browser"
-        cardSettingsTab={cardSettingsTab}
         onNewTab={handleNewTab}
         onSelectTab={handleSelectTab}
         onCloseTab={vi.fn()}

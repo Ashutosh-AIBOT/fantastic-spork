@@ -378,13 +378,6 @@ describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
         ]}
         activeTabId="tab-1"
         activeMode="card"
-        cardSettingsTab={{
-          id: 'settings',
-          title: 'Settings',
-          icon: '⚙',
-          onClick: vi.fn(),
-          isActive: false
-        }}
         onNavigate={vi.fn()}
         onGoBack={vi.fn()}
         onGoForward={vi.fn()}

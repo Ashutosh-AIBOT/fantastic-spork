@@ -11,7 +11,7 @@ import { useTopbarMenuStore } from '../lib/topbar-menu-store'
 import type { AppStateA } from './use-app-state'
 
 export function useAppLayout(a: AppStateA) {
-  const { profiles, activeProfileId, activeAppId, email, setEmail, localAuthPhase, setLocalAuthPhase, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, setUnifiedSettingsTab, platformSettings, addPlatformOpen, newProfileModalOpen, setNewProfileModalOpen, setInitialNewProfileEmail, newProjectModalOpen, accountsModalOpen, cardPickerOpen, cardAddProject, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, settings, setSettings, locked, adminAuthenticated, showOnboarding, splitSecondary, companies, setCompanies, activeCompany, setActiveCompany, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, showAgentPromptHub, showAgentWorkingHub, tabObservabilityOpen, activeHub, setActiveHub, createCardModalOpen, apiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, showToast, setToast, browserAuthBusy, snapshot, basicActiveTab, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject } = a
+  const { profiles, activeProfileId, activeAppId, email, setEmail, localAuthPhase, setLocalAuthPhase, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, setUnifiedSettingsTab, platformSettings, newProfileModalOpen, setNewProfileModalOpen, setInitialNewProfileEmail, newProjectModalOpen, accountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, settings, setSettings, locked, adminAuthenticated, showOnboarding, splitSecondary, companies, setCompanies, activeCompany, setActiveCompany, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, showAgentPromptHub, showAgentWorkingHub, tabObservabilityOpen, activeHub, setActiveHub, createCardModalOpen, apiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, showToast, setToast, browserAuthBusy, snapshot, basicActiveTab, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject } = a
   const {
     setSidebarCollapsed,
     handleAddGoogle,
@@ -83,8 +83,7 @@ export function useAppLayout(a: AppStateA) {
     handleRenameProject,
     pinnedProjects,
     handleSelectPinnedProject,
-    projectCardTabs,
-    cardSettingsTab
+    projectCardTabs
   } = useCardOmnibox({
     companies,
     setCompanies,
@@ -148,13 +147,10 @@ export function useAppLayout(a: AppStateA) {
     !unifiedSettingsOpen &&
     !cmdkOpen &&
     !platformSettings &&
-    !addPlatformOpen &&
     !accountsModalOpen &&
     !showOnboarding &&
     !newProjectModalOpen &&
     !newProfileModalOpen &&
-    !cardPickerOpen &&
-    !cardAddProject &&
     !sidebarDeleteTarget &&
     !createCardModalOpen
   )
@@ -166,7 +162,6 @@ export function useAppLayout(a: AppStateA) {
     cmdkOpen ||
     apiDrawerState.isOpen ||
     platformSettings ||
-    addPlatformOpen ||
     accountsModalOpen ||
     showOnboarding ||
     showDashboardSettingsHub ||
@@ -175,8 +170,6 @@ export function useAppLayout(a: AppStateA) {
     tabObservabilityOpen ||
     newProjectModalOpen ||
     newProfileModalOpen ||
-    cardPickerOpen ||
-    cardAddProject ||
     sidebarDeleteTarget ||
     createCardModalOpen ||
     topbarMenuOpen
@@ -262,7 +255,7 @@ export function useAppLayout(a: AppStateA) {
     }
   }, [topbarMode, activeCustomLinkId, activeProfileId, activeAppId, showEmbed, splitOn])
 
-  return { setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCreateAndAuthProfile, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, setIsNewTab, tabs, activeTabId, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activePartitionKey, activeAgentName, activeViewUrl, resolvedActiveTabTitle, activeProjectAgentSettings, handleSaveAgentPrompt, handleResetAgentPrompt, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, projectsList, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, cardSettingsTab, commandPaletteProjects, handleOpenPlatformControl, activePlatformControl, showEmbed, topbarMenuOpen, isAnyOverlayModalOpen, splitOn, handleAuthDockBounds, handleBoundsChange }
+  return { setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCreateAndAuthProfile, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, setIsNewTab, tabs, activeTabId, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activePartitionKey, activeAgentName, activeViewUrl, resolvedActiveTabTitle, activeProjectAgentSettings, handleSaveAgentPrompt, handleResetAgentPrompt, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, projectsList, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, commandPaletteProjects, handleOpenPlatformControl, activePlatformControl, showEmbed, topbarMenuOpen, isAnyOverlayModalOpen, splitOn, handleAuthDockBounds, handleBoundsChange }
 }
 
 export type AppLayoutB = ReturnType<typeof useAppLayout>

@@ -2,13 +2,11 @@ import React, { useState, useEffect, useRef } from 'react'
 
 interface ChromiumColonMenuProps {
   sidebarButtons?: {
-    addWebsite?: boolean
     newProject?: boolean
     newProfile?: boolean
     observer?: boolean
     profilesHub?: boolean
   }
-  onAddPlatform?: () => void
   onNewProject?: () => void
   onObserver?: () => void
   onNewTab?: () => void

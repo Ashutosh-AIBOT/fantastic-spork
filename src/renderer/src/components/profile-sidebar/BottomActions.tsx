@@ -3,7 +3,7 @@ import { OpenHubsButton } from '../../../../hubs/ui'
 import type { SidebarCtx } from './use-profile-sidebar'
 
 export function BottomActions({ c }: { c: SidebarCtx }): React.JSX.Element | null {
-  const { onAddPlatform, onNewProject, onNewProfile, onObserver, onOpenAccountsSettings, onOpenProfilesHub, showObserverViewHeader, sidebarButtons } = c
+  const { onNewProject, onNewProfile, onObserver, onOpenAccountsSettings, onOpenProfilesHub, showObserverViewHeader, sidebarButtons } = c
   return (
     <>
       <div
@@ -48,18 +48,6 @@ export function BottomActions({ c }: { c: SidebarCtx }): React.JSX.Element | nul
     
         <div className="nav-action-compact-container">
           {/* Configurable Action: + Website */}
-          {Boolean(sidebarButtons.addWebsite) && onAddPlatform ? (
-            <button
-              type="button"
-              className="nav-action-compact-btn nav-btn-prominent"
-              onClick={onAddPlatform}
-              title="Add Website or Web Platform"
-              aria-label="Add Website"
-            >
-              <span className="nav-btn-icon" style={{ fontSize: '14px' }}>🌐</span>
-              <span className="nav-btn-text" style={{ fontWeight: 650 }}>+ Website</span>
-            </button>
-          ) : null}
     
           {/* Configurable Action: + Freelancer Project Card */}
           {Boolean(sidebarButtons.newProject) && onNewProject ? (

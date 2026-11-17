@@ -38,7 +38,6 @@ export interface ProfileSidebarProps {
   /** Open the platform settings panel for a given profile + app. */
   onPlatformSettings?: (profileId: string, appId: AppId) => void
   /** Open the "+ Add" page for adding platforms / custom links. */
-  onAddPlatform: () => void
   /** Open the wizard to create a new workspace project */
   onNewProject?: () => void
   /** Open the modal to create a new profile */
@@ -68,7 +67,6 @@ export interface ProfileSidebarProps {
   showSidebarDashboardNavButton?: boolean
   showCosmicProfileNavButtons?: boolean
   sidebarButtons?: {
-    addWebsite?: boolean
     newProject?: boolean
     newProfile?: boolean
     observer?: boolean

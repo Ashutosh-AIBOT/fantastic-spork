@@ -85,10 +85,6 @@ export function normalizeAppSettings(parsed: Partial<AppSettings>): AppSettings 
       typeof parsed.showRecentSection === 'boolean'
         ? parsed.showRecentSection
         : DEFAULT_APP_SETTINGS.showRecentSection,
-    showTopbarAddWebsite:
-      typeof parsed.showTopbarAddWebsite === 'boolean'
-        ? parsed.showTopbarAddWebsite
-        : DEFAULT_APP_SETTINGS.showTopbarAddWebsite ?? false,
     showScrapeProgressLine:
       typeof parsed.showScrapeProgressLine === 'boolean'
         ? parsed.showScrapeProgressLine
@@ -135,10 +131,6 @@ export function normalizeAppSettings(parsed: Partial<AppSettings>): AppSettings 
       typeof parsed.showCosmicProfileNavButtons === 'boolean'
         ? parsed.showCosmicProfileNavButtons
         : DEFAULT_APP_SETTINGS.showCosmicProfileNavButtons ?? true,
-    showNewProjectLinkedAccounts:
-      typeof parsed.showNewProjectLinkedAccounts === 'boolean'
-        ? parsed.showNewProjectLinkedAccounts
-        : DEFAULT_APP_SETTINGS.showNewProjectLinkedAccounts ?? false,
     showDashboardAgentControl:
       typeof parsed.showDashboardAgentControl === 'boolean'
         ? parsed.showDashboardAgentControl
@@ -174,10 +166,6 @@ export function normalizeAppSettings(parsed: Partial<AppSettings>): AppSettings 
     sidebarButtons:
       parsed.sidebarButtons && typeof parsed.sidebarButtons === 'object'
         ? {
-            addWebsite:
-              typeof parsed.sidebarButtons.addWebsite === 'boolean'
-                ? parsed.sidebarButtons.addWebsite
-                : DEFAULT_APP_SETTINGS.sidebarButtons.addWebsite,
             newProject:
               typeof parsed.sidebarButtons.newProject === 'boolean'
                 ? parsed.sidebarButtons.newProject

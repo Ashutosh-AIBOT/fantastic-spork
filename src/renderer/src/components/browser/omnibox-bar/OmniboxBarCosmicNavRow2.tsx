@@ -6,7 +6,7 @@ import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const home = useNavMode((s) => s.mode) === 'home'
-  const { activeCompany, companies, activeProfile, profiles, allProjects, onSelectProject, onNewTab, onNavigate, onGoBack, onGoForward, onReload, onSelectCompany, onCreateCompany, onSelectProfile, onToggleRightSidebar, _onToggleFullScreen, onOpenObservability, onOpenAddProfile, onOpenSettings, sidebarButtons, onAddPlatform, onNewProject, onObserver, onOpenProfilesHub, showProjectCards, onRenameProject, inputValue, setInputValue, handleKeyDown } = c
+  const { activeCompany, companies, activeProfile, profiles, allProjects, onSelectProject, onNewTab, onNavigate, onGoBack, onGoForward, onReload, onSelectCompany, onCreateCompany, onSelectProfile, onToggleRightSidebar, _onToggleFullScreen, onOpenObservability, onOpenAddProfile, onOpenSettings, sidebarButtons, onNewProject, onObserver, onOpenProfilesHub, showProjectCards, onRenameProject, inputValue, setInputValue, handleKeyDown } = c
   return (
     <>
         <div className="cosmic-nav-row">
@@ -140,7 +140,6 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
               onOpenObservability={onOpenObservability}
               onOpenAddProfile={onOpenAddProfile}
               onOpenSettings={onOpenSettings}
-              onAddPlatform={onAddPlatform}
               onNewProject={onNewProject}
               onObserver={onObserver}
               showProjectCards={showProjectCards}
@@ -154,7 +153,6 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
             {/* Chromium-Style 3-Colon (⋮) Menu (Images 2 & 4 Parity) */}
             <ChromiumColonMenu
               sidebarButtons={sidebarButtons}
-              onAddPlatform={onAddPlatform}
               onNewProject={onNewProject}
               onObserver={onObserver}
               onNewTab={onNewTab}

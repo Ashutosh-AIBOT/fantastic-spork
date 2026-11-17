@@ -3,14 +3,12 @@ import { useProfileStore } from '../../../renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import { isIndividualProfile } from '../../../shared/types'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
-import { CardAddModal } from './CardAddModal'
 
 interface NewProjectModalProps {
   open: boolean
   onClose: () => void
   onSuccess?: (projectId: string) => void
   embedded?: boolean
-  showLinkedAccounts?: boolean
 }
 
 /**
@@ -25,7 +23,6 @@ export function NewProjectModal({
   onClose,
   onSuccess,
   embedded = false,
-  showLinkedAccounts = false
 }: NewProjectModalProps): React.JSX.Element | null {
   const profiles = useProfileStore((s) => s.profiles)
   const upsertProject = useDashboardStore((s) => s.upsertProject)
@@ -42,8 +39,6 @@ export function NewProjectModal({
   })
   const [projectName, setProjectName] = useState('')
   const [clientName, setClientName] = useState('')
-  const [sources, setSources] = useState<ProjectSource[]>([])
-  const [addAccountsOpen, setAddAccountsOpen] = useState(false)
   const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -68,22 +63,6 @@ export function NewProjectModal({
 
   if (!open) return null
 
-  // Virtual project object to pass into CardAddModal so user can select sources
-  const dummyProject: DashboardProject = {
-    id: 'draft-project',
-    name: projectName.trim() || 'New Project',
-    clientName: clientName.trim() || projectName.trim() || 'Client',
-    profileId: selectedProfileId || individualProfiles[0]?.id || '',
-    teamId: 'T-PENDING',
-    teamName: projectName.trim() || 'Workspace',
-    appId: 'slack',
-    tokenSource: 'oauth',
-    sourcePreference: 'browser_only',
-    sources: sources,
-    monitors: [],
-    createdAt: new Date().toISOString()
-  }
-
   const handleCreate = async () => {
     if (!projectName.trim()) {
       setError('Please enter a project name.')
@@ -99,10 +78,7 @@ export function NewProjectModal({
     setError(null)
     try {
       const newProjectId = `proj-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
-      const activeSources = sources.map((s) => ({
-        ...s,
-        id: `src-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
-      }))
+      const activeSources: ProjectSource[] = []
 
       // Pick the primary source or fallback to profile's authentic Slack workspace
       const primarySource = activeSources[0]
@@ -425,66 +401,6 @@ export function NewProjectModal({
             />
           </div>
 
-          {/* Linked Workspaces & Accounts (+ Add Accounts) */}
-          {showLinkedAccounts && (
-            <div
-              className="new-project-linked-accounts-section"
-              style={{
-                padding: '16px 18px',
-                borderRadius: '10px',
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '16px'
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '13.5px', fontWeight: 600, color: '#e2e8f0' }}>
-                    Linked Accounts &amp; Workspaces
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      padding: '2px 8px',
-                      borderRadius: '10px',
-                      background: sources.length > 0 ? 'rgba(99, 102, 241, 0.2)' : 'rgba(255, 255, 255, 0.07)',
-                      color: sources.length > 0 ? '#a5b4fc' : '#94a3b8'
-                    }}
-                  >
-                    {sources.length} Linked
-                  </span>
-                </div>
-                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>
-                  {sources.length > 0
-                    ? sources.map((s) => s.workspaceName).join(', ')
-                    : 'Link Global accounts (Claude, ChatGPT, Slack) or client links now or manage later.'}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={() => setAddAccountsOpen(true)}
-                style={{
-                  padding: '7px 14px',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  background: 'rgba(99, 102, 241, 0.18)',
-                  color: '#a5b4fc',
-                  border: '1px solid rgba(99, 102, 241, 0.35)',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                + Add Accounts
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -543,18 +459,6 @@ export function NewProjectModal({
     return (
       <>
         {modalContent}
-        {addAccountsOpen && (
-          <CardAddModal
-            open={addAccountsOpen}
-            project={dummyProject}
-            onClose={() => setAddAccountsOpen(false)}
-            onSuccess={() => {
-              if (dummyProject.sources) {
-                setSources([...dummyProject.sources])
-              }
-            }}
-          />
-        )}
       </>
     )
   }
@@ -564,23 +468,11 @@ export function NewProjectModal({
       className="platform-settings-backdrop"
       role="presentation"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget && !addAccountsOpen) onClose()
+        if (e.target === e.currentTarget) onClose()
       }}
       style={{ zIndex: 1200 }}
     >
       {modalContent}
-      {addAccountsOpen && (
-        <CardAddModal
-          open={addAccountsOpen}
-          project={dummyProject}
-          onClose={() => setAddAccountsOpen(false)}
-          onSuccess={() => {
-            if (dummyProject.sources) {
-              setSources([...dummyProject.sources])
-            }
-          }}
-        />
-      )}
     </div>
   )
 }

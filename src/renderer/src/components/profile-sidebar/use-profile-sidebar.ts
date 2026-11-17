@@ -30,7 +30,6 @@ export function useProfileSidebar({
   onOpenWorkspace,
   onPinFromAvailable,
   onUnpin,
-  onAddPlatform,
   onNewProject,
   onNewProfile,
   onObserver,
@@ -50,7 +49,6 @@ export function useProfileSidebar({
   showSidebarDashboardNavButton,
   showCosmicProfileNavButtons = true,
   sidebarButtons = {
-    addWebsite: false,
     newProject: false,
     newProfile: false,
     observer: false,
@@ -107,7 +105,7 @@ export function useProfileSidebar({
     setRenamingId(null)
   }
 
-  return { profiles, activeProfileId, activeAppId, selectedTeamId, email, onEmailChange, googleBusy, unreadCounts, recentWorkspaces, onAddGoogle, onCancelGoogle, onSelect, onSelectApp, onDelete, onRename, onToggleMute, onReorder, onOpenInSplit, onOpenWorkspace, onPinFromAvailable, onUnpin, onAddPlatform, onNewProject, onNewProfile, onObserver, onOpenAccountsSettings, onOpenProfilesHub, activeCustomLinkId, onSelectCustomLink, dashboardSlot, propSidebarLook, showRecentSection, showGoogleEmailInputInSidebar, showObserverViewHeader, baseAppLayout, showSidebarItemActions, showSidebarProfileHideButton, showSidebarProfileNavButton, showSidebarDashboardNavButton, showCosmicProfileNavButtons, sidebarButtons, onToast, activeLook, cosmicLevel1, isCosmicManagedMiddle, profileExpanded, setProfileExpanded, appExpanded, setAppExpanded, renamingId, setRenamingId, renameValue, setRenameValue, dragId, setDragId, presetToolLinks, profileIdSet, visibleRecents, isProfileOpen, isAppOpen, profileUnread, commitRename }
+  return { profiles, activeProfileId, activeAppId, selectedTeamId, email, onEmailChange, googleBusy, unreadCounts, recentWorkspaces, onAddGoogle, onCancelGoogle, onSelect, onSelectApp, onDelete, onRename, onToggleMute, onReorder, onOpenInSplit, onOpenWorkspace, onPinFromAvailable, onUnpin, onNewProject, onNewProfile, onObserver, onOpenAccountsSettings, onOpenProfilesHub, activeCustomLinkId, onSelectCustomLink, dashboardSlot, propSidebarLook, showRecentSection, showGoogleEmailInputInSidebar, showObserverViewHeader, baseAppLayout, showSidebarItemActions, showSidebarProfileHideButton, showSidebarProfileNavButton, showSidebarDashboardNavButton, showCosmicProfileNavButtons, sidebarButtons, onToast, activeLook, cosmicLevel1, isCosmicManagedMiddle, profileExpanded, setProfileExpanded, appExpanded, setAppExpanded, renamingId, setRenamingId, renameValue, setRenameValue, dragId, setDragId, presetToolLinks, profileIdSet, visibleRecents, isProfileOpen, isAppOpen, profileUnread, commitRename }
 }
 
 export type SidebarCtx = ReturnType<typeof useProfileSidebar>

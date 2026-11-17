@@ -4,14 +4,11 @@ import type { AppId, Profile } from '../../../shared/types'
 import { CommandPalette } from '../components/CommandPalette'
 import { LockOverlay } from '../components/LockOverlay'
 import { PlatformSettingsPanel } from '../../../cards-collection/freelancer/renderer'
-import { AddPlatformPage } from '../../../cards-collection/freelancer/renderer'
 import { AccountsManagementModal } from '../../../cards-collection/freelancer/renderer'
 import { DeleteConfirmNoticeModal, type ProfileDeleteTarget } from '../../../cards-collection/freelancer/renderer'
 import { UnifiedSettingsModal, type SettingsTabKey } from '../../../cards-collection/freelancer/renderer'
 import { NewProfileModal } from '../../../cards-collection/freelancer/renderer'
 import { NewProjectModal } from '../../../cards-collection/freelancer/renderer'
-import { CardPickerModal } from '../../../cards-collection/freelancer/renderer'
-import { CardAddModal } from '../../../cards-collection/freelancer/renderer'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
 import type { Company } from '../../../shared/company-contract'
 import { CreateCardModal } from '../components/cards/CreateCardModal'
@@ -104,14 +101,8 @@ export interface ModalOrchestratorProps {
   newProjectModalOpen: boolean
   setNewProjectModalOpen: (open: boolean) => void
   isBasicActive: boolean
-  addPlatformOpen: boolean
-  setAddPlatformOpen: (open: boolean) => void
   accountsModalOpen: boolean
   setAccountsModalOpen: (open: boolean) => void
-  cardPickerOpen: boolean
-  setCardPickerOpen: (open: boolean) => void
-  cardAddProject: DashboardProject | null
-  setCardAddProject: (p: DashboardProject | null) => void
   sidebarDeleteTarget: ProfileDeleteTarget | null
   setSidebarDeleteTarget: (t: ProfileDeleteTarget | null) => void
   showOnboarding: boolean
@@ -187,14 +178,8 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
   newProjectModalOpen,
   setNewProjectModalOpen,
   isBasicActive,
-  addPlatformOpen,
-  setAddPlatformOpen,
   accountsModalOpen,
   setAccountsModalOpen,
-  cardPickerOpen,
-  setCardPickerOpen,
-  cardAddProject,
-  setCardAddProject,
   sidebarDeleteTarget,
   setSidebarDeleteTarget,
   showOnboarding,
@@ -498,48 +483,6 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
             }
             useProfileStore.getState().clearActiveApp()
           }}
-          showLinkedAccounts={settings.showNewProjectLinkedAccounts ?? false}
-        />
-      ) : null}
-
-      {addPlatformOpen ? (
-        <AddPlatformPage
-          open={true}
-          onClose={() => setAddPlatformOpen(false)}
-          initialProfileId={activeProfileId}
-          onOpenProfilesHub={() => setAccountsModalOpen(true)}
-          onNewProject={() => {
-            useDashboardStore.getState().openDashboard()
-            setNewProjectModalOpen(true)
-          }}
-          onNewProfile={() => setNewProfileModalOpen(true)}
-        />
-      ) : null}
-
-      {/* Card Picker — Step 1 for Individual Profile "+ Website" */}
-      {cardPickerOpen && activeProfileId ? (
-        <CardPickerModal
-          open={cardPickerOpen}
-          profileId={activeProfileId}
-          onClose={() => setCardPickerOpen(false)}
-          onPickCard={(project) => {
-            setCardPickerOpen(false)
-            setCardAddProject(project)
-          }}
-        />
-      ) : null}
-
-      {/* Card Add Modal — Step 2 (isolated to selected project card) */}
-      {cardAddProject ? (
-        <CardAddModal
-          open={true}
-          project={cardAddProject}
-          baseAppLayout={settings.baseAppLayout ?? 'extended'}
-          onClose={() => setCardAddProject(null)}
-          onSuccess={(msg) => {
-            setToast(msg)
-            setCardAddProject(null)
-          }}
         />
       ) : null}
 
@@ -547,10 +490,6 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         <AccountsManagementModal
           open={true}
           onClose={() => setAccountsModalOpen(false)}
-          onAddWebsite={() => {
-            setAccountsModalOpen(false)
-            setAddPlatformOpen(true)
-          }}
           onNewProject={() => {
             setAccountsModalOpen(false)
             useDashboardStore.getState().openDashboard()

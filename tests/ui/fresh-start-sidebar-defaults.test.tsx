@@ -80,7 +80,6 @@ describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
     onPinFromAvailable: vi.fn(),
     onUnpin: vi.fn(),
     onDismissError: vi.fn(),
-    onAddPlatform: vi.fn()
   }
 
   it('verifies DEFAULT_APP_SETTINGS contracts for fresh start', () => {
@@ -89,7 +88,6 @@ describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
     expect(DEFAULT_APP_SETTINGS.showGoogleEmailInputInSidebar).toBe(true)
     expect(DEFAULT_APP_SETTINGS.showProjectCardsInProfileMenu).toBe(true)
     expect(DEFAULT_APP_SETTINGS.sidebarButtons).toEqual({
-      addWebsite: false,
       newProject: false,
       newProfile: false,
       observer: false,
@@ -213,7 +211,6 @@ describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
         onOpenAccountsSettings={vi.fn()}
         onNewProject={vi.fn()}
         sidebarButtons={{
-          addWebsite: false,
           newProject: true,
           newProfile: false,
           observer: false,
@@ -258,7 +255,6 @@ describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
   it('keeps ChromiumColonMenu free of company-level influence', () => {
     render(
       <ChromiumColonMenu
-        onAddPlatform={vi.fn()}
         onNewProject={vi.fn()}
         onObserver={vi.fn()}
         onOpenSettings={vi.fn()}
