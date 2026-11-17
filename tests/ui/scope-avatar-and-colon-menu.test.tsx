@@ -134,7 +134,9 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
 
     // 5. Companies directly listed with active checkmark and + New Company
     expect(screen.getByText('Working Spaces')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /\+ New Company/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /\+ New Working Space/i })).toBeTruthy()
+    expect(screen.queryByText(/Other Cosmic Profiles/i)).toBeNull()
+    expect(screen.queryByText(/Company/)).toBeNull()
     const compItem = screen.getByRole('button', { name: /ASHUTOSH2.0/i })
     expect(compItem).toBeTruthy()
     expect(screen.getByText('✓')).toBeTruthy()
