@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { CARD_TYPES } from '../../../../shared/card-types'
 import type { ProjectCardType } from '../../../../shared/dashboard-contract'
 
 interface CreateCardModalProps {
@@ -103,92 +104,22 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               CARD TYPE (ISOLATED WORKFLOW)
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {/* Freelancing Option */}
-              <label
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: cardType === 'freelance' ? '1px solid #FF5500' : '1px solid #2B3040',
-                  background: cardType === 'freelance' ? 'rgba(255, 85, 0, 0.12)' : '#0E1017',
-                  cursor: 'pointer'
-                }}
-              >
-                <input
-                  type="radio"
-                  name="cardType"
-                  value="freelance"
-                  checked={cardType === 'freelance'}
-                  onChange={() => setCardType('freelance')}
-                  style={{ marginTop: '3px' }}
-                />
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>💼 Freelancing Project</div>
-                  <div style={{ fontSize: '11px', color: '#8C94A6', marginTop: '2px' }}>
-                    Client communication (Slack/Teams/WhatsApp), deliverables, contract milestones & auto-replies.
+              {CARD_TYPES.map((opt) => (
+                <label
+                  key={opt.id}
+                  style={{
+                    display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
+                    border: cardType === opt.id ? `1px solid rgb(${opt.accent})` : '1px solid #2B3040',
+                    background: cardType === opt.id ? `rgba(${opt.accent}, 0.12)` : '#0E1017'
+                  }}
+                >
+                  <input type="radio" name="cardType" value={opt.id} checked={cardType === opt.id} onChange={() => setCardType(opt.id)} style={{ marginTop: '3px' }} />
+                  <div>
+                    <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>{opt.label}</div>
+                    <div style={{ fontSize: '11px', color: '#8C94A6', marginTop: '2px' }}>{opt.description}</div>
                   </div>
-                </div>
-              </label>
-
-              {/* Content Creation Option */}
-              <label
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: cardType === 'content_creation' ? '1px solid #8B5CF6' : '1px solid #2B3040',
-                  background: cardType === 'content_creation' ? 'rgba(139, 92, 246, 0.12)' : '#0E1017',
-                  cursor: 'pointer'
-                }}
-              >
-                <input
-                  type="radio"
-                  name="cardType"
-                  value="content_creation"
-                  checked={cardType === 'content_creation'}
-                  onChange={() => setCardType('content_creation')}
-                  style={{ marginTop: '3px' }}
-                />
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>🎬 Content Creation</div>
-                  <div style={{ fontSize: '11px', color: '#8C94A6', marginTop: '2px' }}>
-                    Social channels (YouTube, X, LinkedIn), draft pipeline & post scheduler.
-                  </div>
-                </div>
-              </label>
-
-              {/* Auto Knowledge Scraper Option */}
-              <label
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  border: cardType === 'knowledge_scraper' ? '1px solid #10B981' : '1px solid #2B3040',
-                  background: cardType === 'knowledge_scraper' ? 'rgba(16, 185, 129, 0.12)' : '#0E1017',
-                  cursor: 'pointer'
-                }}
-              >
-                <input
-                  type="radio"
-                  name="cardType"
-                  value="knowledge_scraper"
-                  checked={cardType === 'knowledge_scraper'}
-                  onChange={() => setCardType('knowledge_scraper')}
-                  style={{ marginTop: '3px' }}
-                />
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>🔍 Auto Knowledge Scraper</div>
-                  <div style={{ fontSize: '11px', color: '#8C94A6', marginTop: '2px' }}>
-                    Passive C++ Chromium network sniffer, auth token vault, DOM crawling & topic delta ledger.
-                  </div>
-                </div>
-              </label>
+                </label>
+              ))}
             </div>
           </div>
 

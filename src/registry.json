@@ -1,6 +1,10 @@
 {
   "cards": [
-    "freelancer"
+    "freelancer",
+    "content-creation",
+    "auto-job-apply",
+    "domain-scraper",
+    "social-media"
   ],
   "suites": [
     "full-control/slack",

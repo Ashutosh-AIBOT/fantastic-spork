@@ -1,0 +1,56 @@
+{
+  "id": "domain-scraper",
+  "name": "Domain Scraper",
+  "icon": "🕸️",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "website-scrapers/*",
+      "automation-flows/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "target",
+          "name": "Target site",
+          "type": "link",
+          "icon": "🌐",
+          "url": "https://example.com"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2: Extended",
+      "tabs": [
+        {
+          "id": "target",
+          "name": "Target site",
+          "type": "link",
+          "icon": "🌐",
+          "url": "https://example.com"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}

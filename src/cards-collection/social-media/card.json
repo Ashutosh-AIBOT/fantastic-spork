@@ -1,0 +1,77 @@
+{
+  "id": "social-media",
+  "name": "Social Media",
+  "icon": "📣",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "full-control/*",
+      "website-scrapers/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "x",
+          "name": "X",
+          "type": "link",
+          "icon": "𝕏",
+          "url": "https://x.com"
+        },
+        {
+          "id": "instagram",
+          "name": "Instagram",
+          "type": "link",
+          "icon": "📷",
+          "url": "https://www.instagram.com"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2: Extended",
+      "tabs": [
+        {
+          "id": "x",
+          "name": "X",
+          "type": "link",
+          "icon": "𝕏",
+          "url": "https://x.com"
+        },
+        {
+          "id": "instagram",
+          "name": "Instagram",
+          "type": "link",
+          "icon": "📷",
+          "url": "https://www.instagram.com"
+        },
+        {
+          "id": "linkedin",
+          "name": "LinkedIn",
+          "type": "link",
+          "icon": "🔗",
+          "url": "https://www.linkedin.com"
+        },
+        {
+          "id": "facebook",
+          "name": "Facebook",
+          "type": "link",
+          "icon": "👥",
+          "url": "https://www.facebook.com"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}

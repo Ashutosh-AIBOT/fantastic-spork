@@ -4,7 +4,13 @@ import type { CardPowers } from '../../powers'
 import type { PersonRole } from './metrics'
 import type { DashboardAppId, DashboardMonitor, DashboardTokenSource, ProjectSource, ProjectWorkflowStatus } from './sources'
 
-export type ProjectCardType = 'freelance' | 'content_creation' | 'knowledge_scraper'
+export type ProjectCardType =
+  | 'freelance'
+  | 'content_creation'
+  | 'knowledge_scraper'
+  | 'auto_job_apply'
+  | 'domain_scraper'
+  | 'social_media'
 
 export interface ContentPostDraft {
   id: string

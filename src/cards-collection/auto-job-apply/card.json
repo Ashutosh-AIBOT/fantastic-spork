@@ -1,0 +1,63 @@
+{
+  "id": "auto-job-apply",
+  "name": "Auto Job Apply",
+  "icon": "💼",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "website-scrapers/*",
+      "automation-flows/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "linkedin",
+          "name": "LinkedIn",
+          "type": "link",
+          "icon": "🔗",
+          "url": "https://www.linkedin.com/jobs"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2: Extended",
+      "tabs": [
+        {
+          "id": "linkedin",
+          "name": "LinkedIn",
+          "type": "link",
+          "icon": "🔗",
+          "url": "https://www.linkedin.com/jobs"
+        },
+        {
+          "id": "indeed",
+          "name": "Indeed",
+          "type": "link",
+          "icon": "🔎",
+          "url": "https://www.indeed.com"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}
