@@ -1,0 +1,21 @@
+{
+  "id": "hn-hiring",
+  "kind": "job",
+  "name": "Hacker News: Who is hiring",
+  "url": "https://hn.algolia.com",
+  "method": "api",
+  "endpointToVerify": "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring",
+  "schedule": {
+    "timesPerDay": 3,
+    "windowStartHour": 6,
+    "windowEndHour": 22
+  },
+  "latestN": 50,
+  "robots": "unknown",
+  "tos": "unknown",
+  "needsAccount": false,
+  "quirks": [
+    "Monthly \"Ask HN: Who is hiring?\" threads through the HN Algolia API; the jobs are comments, one per post. Free text, so title/company/location come from the first line."
+  ],
+  "status": "scaffold: nothing verified yet"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arbeitnow",
+  "kind": "job",
+  "name": "Arbeitnow",
+  "url": "https://www.arbeitnow.com",
+  "method": "api",
+  "endpointToVerify": "https://www.arbeitnow.com/api/job-board-api",
+  "schedule": {
+    "timesPerDay": 3,
+    "windowStartHour": 6,
+    "windowEndHour": 22
+  },
+  "latestN": 50,
+  "robots": "unknown",
+  "tos": "unknown",
+  "needsAccount": false,
+  "quirks": [
+    "Public JSON job board API (Europe-focused, many remote). Check the API terms."
+  ],
+  "status": "scaffold: nothing verified yet"
+}

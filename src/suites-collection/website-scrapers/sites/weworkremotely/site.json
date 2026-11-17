@@ -1,0 +1,21 @@
+{
+  "id": "weworkremotely",
+  "kind": "job",
+  "name": "We Work Remotely",
+  "url": "https://weworkremotely.com",
+  "method": "feed",
+  "endpointToVerify": "https://weworkremotely.com/remote-jobs.rss",
+  "schedule": {
+    "timesPerDay": 3,
+    "windowStartHour": 6,
+    "windowEndHour": 22
+  },
+  "latestN": 50,
+  "robots": "unknown",
+  "tos": "unknown",
+  "needsAccount": false,
+  "quirks": [
+    "RSS feed of remote jobs. Check robots.txt and the terms; company and title are packed into the item title."
+  ],
+  "status": "scaffold: nothing verified yet"
+}

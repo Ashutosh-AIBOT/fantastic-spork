@@ -1,0 +1,21 @@
+{
+  "id": "jobicy",
+  "kind": "job",
+  "name": "Jobicy",
+  "url": "https://jobicy.com",
+  "method": "api",
+  "endpointToVerify": "https://jobicy.com/api/v2/remote-jobs?count=50",
+  "schedule": {
+    "timesPerDay": 3,
+    "windowStartHour": 6,
+    "windowEndHour": 22
+  },
+  "latestN": 50,
+  "robots": "unknown",
+  "tos": "unknown",
+  "needsAccount": false,
+  "quirks": [
+    "Public JSON API for remote jobs. Check the API terms and any rate limit on the page that documents it."
+  ],
+  "status": "scaffold: nothing verified yet"
+}
