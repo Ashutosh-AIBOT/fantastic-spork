@@ -112,32 +112,24 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     expect(screen.getByRole('button', { name: /Observer/i })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Profiles Hub/i })).toBeTruthy()
 
-    // "+ New Card" lists every card type; '+ Freelancer Project Card' is in it
-    fireEvent.click(screen.getByTestId('menu-new-card'))
-    expect(screen.getByTestId('menu-new-card-list').querySelectorAll('button').length).toBeGreaterThanOrEqual(17)
+    // '+ Freelancer Project Card' is a button next to '+ New Card'
     fireEvent.click(screen.getByRole('button', { name: /\+ Freelancer Project Card/i }))
     expect(handleNewProject).toHaveBeenCalled()
 
     // Reopen menu
     fireEvent.click(avatarBtn)
 
-    // 4. Profile tools & Company Observability
-    const compObsBtn = screen.getByRole('button', { name: /Working Space Observability/i })
-    expect(compObsBtn).toBeTruthy()
-    fireEvent.click(compObsBtn)
-    expect(handleOpenObservability).toHaveBeenCalled()
-
-    // Reopen menu
-    fireEvent.click(avatarBtn)
+    // 4. Removed from the menu: Working Space Observability, Customise profile, Passwords and autofill
+    expect(screen.queryByRole('button', { name: /Working Space Observability/i })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Customise profile/i })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Passwords and autofill/i })).toBeNull()
 
     // 5. Working spaces listed directly with a check mark, and + New Working Space
     expect(screen.getByText('Working Space Name')).toBeTruthy()
     expect(screen.getByRole('button', { name: /\+ New Working Space/i })).toBeTruthy()
     expect(screen.queryByText(/Other Cosmic Profiles/i)).toBeNull()
     expect(screen.queryByText(/Company/)).toBeNull()
-    const compItem = screen.getByRole('button', { name: /ASHUTOSH2.0/i })
-    expect(compItem).toBeTruthy()
-    expect(screen.getAllByText('✓').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByTestId('menu-company-current').textContent).toContain('ASHUTOSH2.0')
 
     // 6. Verify duplicate bottom buttons are removed
     expect(screen.queryByRole('button', { name: 'Manage profiles' })).toBeNull()
@@ -167,6 +159,7 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     )
 
     fireEvent.click(screen.getByRole('button', { name: 'Profile and account menu' }))
+    fireEvent.click(screen.getByTestId('menu-switch-company'))
     const comp2Btn = screen.getByRole('button', { name: /Second Working Space/i })
     expect(comp2Btn).toBeTruthy()
     fireEvent.click(comp2Btn)

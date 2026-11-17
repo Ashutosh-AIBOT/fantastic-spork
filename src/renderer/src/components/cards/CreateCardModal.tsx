@@ -72,7 +72,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
 
   return (
     <div className="cosmic-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="create-card-title">
-      <div className="cosmic-modal-card" style={{ maxHeight: 'calc(100vh - 48px)', overflowY: 'auto', width: 'min(720px, calc(100vw - 48px))' }}>
+      <div className="cosmic-modal-card" style={{ maxHeight: 'calc(100vh - 48px)', overflowY: 'auto', width: 'min(980px, calc(100vw - 48px))', maxWidth: 'none' }}>
         <h3 id="create-card-title" style={{ fontSize: '18px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
           Create Project Card
         </h3>
@@ -106,12 +106,12 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
             <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: '#A0A8BA', marginBottom: '8px' }}>
               CARD TYPE (ISOLATED WORKFLOW)
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: '6px', maxHeight: '300px', overflowY: 'auto', paddingRight: '4px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '8px' }}>
               {CARD_TYPES.map((opt) => (
                 <label
                   key={opt.id}
                   style={{
-                    display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '7px 9px', borderRadius: '8px', cursor: 'pointer',
+                    display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '9px 12px', borderRadius: '10px', cursor: 'pointer',
                     border: cardType === opt.id ? `1px solid rgb(${opt.accent})` : '1px solid #2B3040',
                     background: cardType === opt.id ? `rgba(${opt.accent}, 0.12)` : '#0E1017'
                   }}
@@ -119,7 +119,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
                   <input type="radio" name="cardType" value={opt.id} checked={cardType === opt.id} onChange={() => setCardType(opt.id)} style={{ marginTop: '3px' }} />
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>{opt.label}</div>
-                    <div title={opt.description} style={{ fontSize: '10.5px', color: '#8C94A6', marginTop: '2px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{opt.description}</div>
+                    <div title={opt.description} style={{ fontSize: '11.5px', lineHeight: 1.4, color: '#8C94A6', marginTop: '3px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{opt.description}</div>
                   </div>
                 </label>
               ))}

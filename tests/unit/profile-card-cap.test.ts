@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { assertProfileCardRules, PROFILE_CARD_CAP_MESSAGE } from '../../src/main/dashboard/profile-card-cap'
-import { cardToSelectForProfile } from '../../src/renderer/src/components/browser/omnibox-bar/profile-card-select'
+import { cardToSelectForProfile } from '../../src/shared/profile-card-select'
 import type { Profile } from '../../src/shared/types'
 
 const prof = (id: string, accountScope: Profile['accountScope']) => ({ id, accountScope }) as Profile

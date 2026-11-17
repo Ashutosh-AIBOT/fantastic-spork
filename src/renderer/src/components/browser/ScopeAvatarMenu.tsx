@@ -37,12 +37,14 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   activeCompany,
   companies = [],
   activeProfile,
+  profiles,
+  onSelectProfile,
   allProjects: _allProjects,
   onSelectProject: _onSelectProject,
   activeProjectId,
   onSelectCompany,
   onCreateCompany,
-  onOpenObservability,
+  onOpenObservability: _onOpenObservability,
   onOpenAddProfile,
   onOpenProfilesHub,
   onOpenSettings,
@@ -126,6 +128,8 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
             activeCompany={activeCompany}
             companies={companies}
             activeProfile={activeProfile}
+            profiles={profiles}
+            onSelectProfile={onSelectProfile}
             allProjects={_allProjects}
             activeProjectId={activeProjectId}
             close={() => setIsOpen(false)}
@@ -135,7 +139,6 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
             onOpenAddProfile={onOpenAddProfile}
             onOpenProfilesHub={onOpenProfilesHub}
             onOpenSettings={onOpenSettings}
-            onOpenObservability={onOpenObservability}
             onNewProject={onNewProject}
             onObserver={onObserver}
           />
