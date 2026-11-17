@@ -11,7 +11,7 @@ export function HubList({ c, readOnly }: { c: HubsCtx; readOnly: boolean }): Rea
         {c.hubs?.map((h) => (
           <li key={h.id}>
             <button type="button" className={`powers-group${c.selected === h.id ? ' is-active' : ''}`} onClick={() => { c.setCreating(false); c.setSelected(h.id) }}>
-              {h.name}<span className="hubs-count">{h.memberCardIds.length} cards</span>
+              {h.name}<span className="hubs-count">{h.memberCardIds.length} {h.memberCardIds.length === 1 ? 'card' : 'cards'}</span>
             </button>
           </li>
         ))}

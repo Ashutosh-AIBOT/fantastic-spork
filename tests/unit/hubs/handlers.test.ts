@@ -46,6 +46,8 @@ describe('hub handlers', () => {
     expect(hub.memberCardIds).toEqual(['c1', 'c2'])
     const bad = await h.create({ companyId: 'co-a', name: 'Bad', cardIds: ['x1'] })
     expect(bad.ok).toBe(false)
+    const created = val<{ id: string }>(await h.create({ companyId: 'co-a', name: 'Again', cardIds: ['c1'] }))
+    expect(buffer.read('co-a', `hub:${created.id}`).map((e) => e.event)).toEqual(['hub.create'])
     const events = buffer.read('co-a', 'global')
     expect(events.map((e) => `${e.event}:${e.outcome}`)).toContain('hub.create:ok')
     expect(events.map((e) => `${e.event}:${e.outcome}`)).toContain('hub.create:denied')
@@ -59,7 +61,7 @@ describe('hub handlers', () => {
     v = val(await h.setGrant({ hubId: hub.id, cardId: 'c1', level: null }))
     expect(v.members.find((m) => m.cardId === 'c1')?.grant).toBeNull()
     const act = val<Array<{ event: string }>>(await h.activity(hub.id))
-    expect(act.map((e) => e.event)).toEqual(['hub.grant', 'hub.revoke'])
+    expect(act.map((e) => e.event)).toEqual(['hub.create', 'hub.grant', 'hub.revoke'])
   })
   it('refuses a grant for a card that is not a member', async () => {
     const { h } = setup(cards)

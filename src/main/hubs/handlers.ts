@@ -71,7 +71,8 @@ export function createHubsHandlers(d: HubsDeps) {
     view: (hubId: string) => run(() => viewOf(text(hubId))),
     create: (req: HubCreateRequest) => run(async () => {
       const cards = await Promise.all((req?.cardIds ?? []).map(cardOf))
-      return traced('hub.create', text(req?.companyId), undefined, async () => d.store.create({ companyId: text(req?.companyId), name: text(req?.name), createdBy: 'owner', cards: await Promise.all(cards.map(refOf)) }))
+      const id = d.store.newHubId()
+      return traced('hub.create', text(req?.companyId), id, async () => d.store.create({ id, companyId: text(req?.companyId), name: text(req?.name), createdBy: 'owner', cards: await Promise.all(cards.map(refOf)) }))
     }),
     addMember: (req: HubMemberRequest) => run(async () => {
       const hub = await hubOf(req?.hubId)

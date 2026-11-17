@@ -34,6 +34,9 @@ export class HubStore {
   async listHubs(companyId: string): Promise<Hub[]> {
     return (await this.persist.load()).hubs.filter((h) => h.companyId === companyId)
   }
+  /** A fresh hub id, so a caller can trace the creation under the hub it makes. */
+  newHubId(): string { return this.newId() }
+
   async listHubsAll(): Promise<Hub[]> {
     return (await this.persist.load()).hubs
   }
@@ -44,9 +47,9 @@ export class HubStore {
     return (await this.persist.load()).grants.filter((g) => g.hubId === hubId)
   }
 
-  create(input: { companyId: string; name: string; createdBy: string; cards: readonly HubCardRef[] }): Promise<Hub> {
+  create(input: { id?: string; companyId: string; name: string; createdBy: string; cards: readonly HubCardRef[] }): Promise<Hub> {
     return this.update((d) => {
-      const hub = createHub({ ...input, id: this.newId() })
+      const hub = createHub({ ...input, id: input.id ?? this.newId() })
       return { data: { ...d, hubs: [...d.hubs, hub] }, value: hub }
     })
   }
