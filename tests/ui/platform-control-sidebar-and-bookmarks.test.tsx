@@ -131,7 +131,7 @@ describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
     expect(screen.getByText(/Ashutosh-testing/i)).toBeDefined()
     expect(screen.getByText(/Client Beta/i)).toBeDefined()
     expect(screen.getByText(/Connected/i)).toBeDefined()
-    expect(screen.getByText('⚡ SLACK')).toBeDefined()
+    expect(screen.getAllByText('SLACK', { exact: false }).length).toBeGreaterThan(0)
 
     // Verify Slack Control button exists in sidebar and triggers handler
     const controlBtn = screen.getByRole('button', { name: /Slack Control/i })

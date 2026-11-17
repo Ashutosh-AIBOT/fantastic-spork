@@ -1,6 +1,6 @@
 import { isPowerOn } from '../../../shared/powers'
 import { suiteRegistry } from '../../../shared/suites'
-import { useSettingsIntent } from '../lib/settings-intent'
+import { useAddPowerUi } from '../lib/add-power-ui'
 import type { AppId } from '../../../shared/types'
 import { SidebarContainer } from '../layout/SidebarContainer'
 import { useDashboardStore } from '../hooks/useDashboard'
@@ -16,7 +16,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const powerProject = activeCardProject ?? resolvedActiveCardProject
   const suiteId = activePlatformControl?.platform
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId) } : null
-  const openAddPower = (): void => { useSettingsIntent.getState().request('powers'); setShowProjectSettingsModal(true) }
+  const openAddPower = (): void => { if (powerProject) useAddPowerUi.getState().show(powerProject.id) }
   return (
     <>
       <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">

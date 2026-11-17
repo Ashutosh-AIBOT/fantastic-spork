@@ -15,7 +15,7 @@ export interface SuiteLockedProps {
 export function SuiteLocked({ suiteName, message, onAddPower }: SuiteLockedProps): React.JSX.Element {
   return (
     <div className="suite-locked" role="note" data-testid="suite-locked" style={{ border: '1px solid rgba(251, 191, 36, 0.3)', background: 'rgba(251, 191, 36, 0.07)', borderRadius: 10, padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ fontSize: 13, fontWeight: 650, color: '#fde68a' }}>⚡ {suiteName} power is not added</div>
+      <div style={{ fontSize: 13, fontWeight: 650, color: '#fde68a' }}>🔒 {suiteName} power is not added</div>
       <div style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.45 }}>
         {message ?? `Add the ${suiteName} suite power (full control) to use its control page, APIs and storage, observability, logs and agent for this card.`}
       </div>

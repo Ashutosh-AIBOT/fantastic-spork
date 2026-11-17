@@ -2,6 +2,7 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { formatShortModelName } from '../../../../../cards-collection/freelancer/renderer'
 import { RightTabActionSidebarProps } from './parts'
+import { AppIcon } from '../../../components/AppIcon'
 
 export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const {
@@ -92,15 +93,9 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
         : resolvedPlatform === 'slack'
           ? 'Slack'
           : 'Web Platform'
-  const platformIcon = isDashboard
-    ? '📊'
-    : resolvedPlatform === 'teams'
-      ? '👥'
-      : resolvedPlatform === 'whatsapp'
-        ? '📱'
-        : resolvedPlatform === 'slack'
-          ? '⚡'
-          : '🌐'
+  /** The tab's own logo: the app's brand mark for Slack, Teams and WhatsApp, a globe for any other website. */
+  const logoApp = (['slack', 'teams', 'whatsapp'] as const).find((a) => a === resolvedPlatform)
+  const platformIcon: React.ReactNode = isDashboard ? '📊' : logoApp ? <AppIcon appId={logoApp} size={16} /> : '🌐'
   const resolvedAgentTitle = agentName || (isDashboard ? 'Dashboard Analytical Copilot' : `${platformLabel} Agent`)
   const resolvedShortModel = formatShortModelName(agentModel || 'nvidia/nemotron-3.5')
 

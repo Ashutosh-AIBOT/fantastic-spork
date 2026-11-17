@@ -216,7 +216,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     <div style={infoBoxStyle}>
                       <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Card / App Type</div>
                       <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {platform ? `${platformIcon} ${platform.toUpperCase()}` : `🌐 ${cardType || 'Web Tab'}`}
+                        {platform ? <>{platformIcon} {platform.toUpperCase()}</> : `🌐 ${cardType || 'Web Tab'}`}
                       </div>
                     </div>
                   </div>
@@ -380,7 +380,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                       data-testid="right-sidebar-platform-control-btn"
                       style={actionBtnStyle('linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(30, 58, 138, 0.2) 100%)', 'rgba(59, 130, 246, 0.4)')}
                     >
-                      <span style={{ fontSize: 20 }}>⚙️</span>
+                      <span style={{ fontSize: 20 }}>🎛️</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 650, fontSize: 13, color: '#60a5fa' }}>
                           {platformControl.label}
@@ -399,7 +399,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     onClick={() => triggerTabObservability('apis')}
                     style={actionBtnStyle('rgba(59, 130, 246, 0.08)', 'rgba(59, 130, 246, 0.25)')}
                   >
-                    <span style={{ fontSize: 20 }}>🌐</span>
+                    <span style={{ fontSize: 20 }}>🔌</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 650, fontSize: 13, color: '#93c5fd' }}>
                         All APIs & Endpoints
@@ -435,7 +435,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     onClick={() => triggerTabObservability('security')}
                     style={actionBtnStyle('rgba(34, 197, 94, 0.08)', 'rgba(34, 197, 94, 0.25)')}
                   >
-                    <span style={{ fontSize: 20 }}>🛡️</span>
+                    <span style={{ fontSize: 20 }}>📡</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 650, fontSize: 13, color: '#4ade80' }}>
                         Current Tab Observability & Security

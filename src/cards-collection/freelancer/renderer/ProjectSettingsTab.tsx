@@ -26,9 +26,8 @@ import { WhatsAppControlModal } from '../../../suites-collection/full-control/wh
 import type { SettingsTabKey } from './settings/settings-types'
 import { GeneralTab } from './settings/GeneralTab'
 import { AiTab } from './settings/AiTab'
-import { PowersTab } from './settings/PowersTab'
 import { ActivityTab } from './settings/ActivityTab'
-import { SETTINGS_NAV_ITEMS, initialSettingsTab } from './settings/nav-items'
+import { SETTINGS_NAV_ITEMS } from './settings/nav-items'
 import { DocumentsTab } from './settings/DocumentsTab'
 import { SourcesTab } from './settings/SourcesTab'
 import { ChannelsTab } from './settings/ChannelsTab'
@@ -48,7 +47,7 @@ export default function ProjectSettingsTab({
   project,
   onDelete
 }: ProjectSettingsTabProps): React.ReactElement {
-  const [activeTab, setActiveTab] = useState<SettingsTabKey>(initialSettingsTab)
+  const [activeTab, setActiveTab] = useState<SettingsTabKey>('ai')
   const [navCollapsed, setNavCollapsed] = useState(false)
   const [editWorkspace, setEditWorkspace] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
@@ -544,7 +543,6 @@ export default function ProjectSettingsTab({
                 />
               )}
 
-              {activeTab === 'powers' && <PowersTab project={project} />}
               {activeTab === 'activity' && <ActivityTab project={project} />}
               {activeTab === 'ai' && <AiTab project={project} />}
               {activeTab === 'documents' && (

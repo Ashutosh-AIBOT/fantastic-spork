@@ -30,3 +30,4 @@ export type { ConnectorKey, InfoGroupKey, NavEntry, OpenGroup, SectionKey, Selec
 export { ScrapeNavbar } from './overlay/ScrapeNavbar'
 export type { NavbarState, ScrapeSnippet } from './overlay/ScrapeNavbar'
 export { scrollToMessage, takeMessageJump } from './jump-to-message'
+export { AddPowerPage } from './add-power/AddPowerPage'

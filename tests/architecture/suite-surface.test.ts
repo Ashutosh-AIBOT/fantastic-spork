@@ -24,7 +24,8 @@ describe('full-control suite surface', () => {
     expect(tab).toContain('locked ? (')
     expect(tab.indexOf('locked ? (')).toBeLessThan(tab.indexOf('All APIs & Endpoints'))
     expect(readFileSync(join(dir, 'RightTabActionSidebarRightSidebarStickyFooter3.tsx'), 'utf8')).toContain('!locked')
-    expect(readFileSync(join(dir, 'RightTabActionSidebardiv1.tsx'), 'utf8')).toContain("locked && activeView === 'tab'")
+    // the header shield is the tab's observability only when the suite is on; otherwise it opens the project one
+    expect(readFileSync(join(dir, 'RightTabActionSidebardiv1.tsx'), 'utf8')).toContain("onOpenTabObservability && !locked")
   })
   it('the centre replaces suite data views with the locked panel when the power is off', () => {
     const body = readFileSync('src/cards-collection/freelancer/renderer/workspace-content/render-body.tsx', 'utf8')

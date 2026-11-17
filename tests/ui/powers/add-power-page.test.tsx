@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PowersTab } from '../../../src/cards-collection/freelancer/renderer/settings/PowersTab'
+import { AddPowerPage } from '../../../src/cards-collection/freelancer/renderer/add-power/AddPowerPage'
 import { SETTINGS_NAV_ITEMS } from '../../../src/cards-collection/freelancer/renderer/settings/nav-items'
 
 const rows = (states: Record<string, string> = {}) => ['slack', 'teams', 'whatsapp', 'agentwork'].map((id) => ({
@@ -19,14 +19,14 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 describe('Add Power page', () => {
-  it('is a section of the project settings, right after General', () => {
-    const keys = SETTINGS_NAV_ITEMS.map((i) => i.key)
-    expect(keys.indexOf('powers')).toBe(1)
-    expect(SETTINGS_NAV_ITEMS.find((i) => i.key === 'powers')?.label).toBe('Add Power')
-    expect(keys).toContain('danger') // nothing dropped
+  it('is its own page, no longer a section of the project settings', () => {
+    const keys = SETTINGS_NAV_ITEMS.map((i) => i.key as string)
+    expect(keys).not.toContain('powers')
+    expect(keys).toContain('danger') // nothing else was dropped
+    expect(keys).toContain('activity')
   })
   it('shows a loading message, then every suite with its state and a switch', async () => {
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     expect(screen.getByRole('status').textContent).toContain('Loading')
     expect(await screen.findByTestId('power-slack')).toBeTruthy()
     expect(screen.getAllByRole('switch')).toHaveLength(4)
@@ -34,18 +34,18 @@ describe('Add Power page', () => {
     expect(screen.getAllByText('Not added').length).toBe(4)
   })
   it('explains Powers mode on an older card, and that current sites are kept', async () => {
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     expect((await screen.findByText(/Powers mode is off/)).textContent).toContain('keeps the sites you already use')
   })
   it('says nothing can be done when the card is gated and no power is on', async () => {
     powersList.mockResolvedValue(view(true))
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     expect((await screen.findByText(/No powers are on/)).textContent).toContain('will not act on any website')
   })
   it('switching a power on saves it, shows Saving while waiting, then the confirmed state', async () => {
     let finish!: (v: unknown) => void
     powersSet.mockReturnValue(new Promise((r) => { finish = r }))
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     fireEvent.click(await screen.findByLabelText('Slack power'))
     expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'slack', enabled: true })
     expect(await screen.findByText('Saving…')).toBeTruthy()
@@ -57,32 +57,32 @@ describe('Add Power page', () => {
   })
   it('switching a power off sends enabled false', async () => {
     powersList.mockResolvedValue(view(true, { slack: 'connected' }))
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     fireEvent.click(await screen.findByLabelText('Slack power'))
     expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'slack', enabled: false })
   })
   it('shows a degraded power with its reason', async () => {
     powersList.mockResolvedValue({ ok: true, value: { projectId: 'p1', gated: true, powers: [{ ...rows()[0], state: 'degraded', reason: 'Slack is slow' }] } })
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     expect(await screen.findByText('Degraded')).toBeTruthy(); expect(screen.getByText('Slack is slow')).toBeTruthy()
   })
   it('a failed save shows the reason and leaves the switch where it was', async () => {
     powersSet.mockResolvedValue({ ok: false, error: 'Unknown power "x".' })
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     fireEvent.click(await screen.findByLabelText('Slack power'))
     expect((await screen.findByRole('alert')).textContent).toContain('Unknown power')
     expect(screen.getByLabelText('Slack power').getAttribute('aria-checked')).toBe('false')
   })
   it('a failed load shows the reason and Try again reloads', async () => {
     powersList.mockResolvedValueOnce({ ok: false, error: 'This project no longer exists.' })
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     expect((await screen.findByRole('alert')).textContent).toContain('no longer exists')
     fireEvent.click(screen.getByText('Try again'))
     await waitFor(() => expect(screen.getByTestId('power-slack')).toBeTruthy())
     expect(powersList).toHaveBeenCalledTimes(2)
   })
   it('the other power types are listed and honestly empty', async () => {
-    render(<PowersTab project={project} />)
+    render(<AddPowerPage project={project} />)
     await screen.findByTestId('power-slack')
     for (const title of ['Website Data Scrapers', 'Content Flow Automation', 'Domain Website Scrapers']) {
       fireEvent.click(screen.getByText(title))

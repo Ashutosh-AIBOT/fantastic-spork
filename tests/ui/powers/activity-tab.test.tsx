@@ -34,9 +34,9 @@ describe('activity view helpers', () => {
 })
 
 describe('Activity page', () => {
-  it('is a section of the project settings next to Add Power', () => {
+  it('is a section of the project settings, right after General', () => {
     const keys = SETTINGS_NAV_ITEMS.map((i) => i.key)
-    expect(keys.indexOf('activity')).toBe(keys.indexOf('powers') + 1)
+    expect(keys.indexOf('activity')).toBe(keys.indexOf('general') + 1)
   })
   it('reads this card\'s trace and says so when nothing happened', async () => {
     render(<ActivityTab project={project} />)

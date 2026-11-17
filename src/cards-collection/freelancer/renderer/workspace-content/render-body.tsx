@@ -12,14 +12,14 @@ import type { ContentData } from './use-workspace-content'
 
 /** Picks what the centre shows for the current selection. */
 export function renderBody(d: ContentData): { body: React.ReactNode; bare: boolean } {
-  const { project, nav, centre, leftSidebar, rightSidebar, sel, onOpenSettings } = d
+  const { project, nav, centre, leftSidebar, rightSidebar, sel } = d
   let body: React.ReactNode
   let bare = false
 
   // A suite's screens appear only when the card has added its power; until then, information and Add Power.
   const suiteId = suiteOfSelection(nav, project)
   if (suiteId && !isSuiteOn(project, suiteId)) {
-    return { body: <LockedSuiteBody project={project} suiteId={suiteId} onOpenSettings={onOpenSettings} />, bare: true }
+    return { body: <LockedSuiteBody project={project} suiteId={suiteId} />, bare: true }
   }
 
   if (nav.openGroup === 'xomni') {

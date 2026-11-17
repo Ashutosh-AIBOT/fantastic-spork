@@ -16,6 +16,9 @@ export function useActivity(request: TraceReadRequest | null): ActivityState {
   const [events, setEvents] = useState<TraceEvent[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  /** Which request the shown events belong to, so a new request never shows the old (or an empty) answer first. */
+  const [loadedKey, setLoadedKey] = useState<string | null>(null)
+  const key = request ? `${request.scope}|${request.projectId ?? ''}|${request.companyId ?? ''}` : null
 
   const load = useCallback(async () => {
     if (!request) { setEvents([]); setLoading(false); return }
@@ -25,6 +28,7 @@ export function useActivity(request: TraceReadRequest | null): ActivityState {
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
+      setLoadedKey(request ? `${request.scope}|${request.projectId ?? ''}|${request.companyId ?? ''}` : null)
       setLoading(false)
     }
   }, [request?.scope, request?.projectId, request?.companyId])
@@ -35,5 +39,5 @@ export function useActivity(request: TraceReadRequest | null): ActivityState {
     return () => clearInterval(timer)
   }, [load])
 
-  return { events, loading, error, reload: () => { setLoading(true); void load() } }
+  return { events, loading: loading || (key !== null && loadedKey !== key), error, reload: () => { setLoading(true); void load() } }
 }

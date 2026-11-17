@@ -24,7 +24,9 @@ describe('Right sidebar: a suite shows only when its power is on', () => {
       expect(screen.queryByText(hidden), hidden).toBeNull()
     }
     expect(screen.getByTestId('suite-locked')).toBeTruthy()
-    expect(screen.queryByTestId('right-sidebar-observability-btn')).toBeNull()
+    // the header keeps only the four project-level buttons; the shield there is the project one
+    expect(screen.getByTestId('right-sidebar-observability-btn').getAttribute('title')).toMatch(/Project Observability/)
+    expect(screen.queryByTestId('right-sidebar-split-btn')).toBeNull()
     fireEvent.click(screen.getByTestId('suite-locked-add-power'))
     expect(addPower).toHaveBeenCalledTimes(1)
   })
@@ -51,13 +53,20 @@ describe('Right sidebar: a suite shows only when its power is on', () => {
     expect(screen.getByTestId('right-sidebar-agent-prompt-btn')).toBeTruthy()
     expect(screen.getByTestId('right-sidebar-agent-working-btn')).toBeTruthy()
   })
-  it('the split button in the sidebar works, with or without the power', () => {
-    const split = vi.fn()
-    const { rerender } = render(<RightTabActionSidebar {...base} suitePower={locked} platformControl={undefined} onToggleSplitView={split} />)
-    fireEvent.click(screen.getByTestId('right-sidebar-split-btn'))
-    rerender(<RightTabActionSidebar {...base} suitePower={on} onToggleSplitView={split} />)
-    fireEvent.click(screen.getByTestId('right-sidebar-split-btn'))
-    expect(split).toHaveBeenCalledTimes(2)
+  it('the sidebar header carries only the four project-level logos (no split button, no tab logo reuse)', () => {
+    render(<RightTabActionSidebar {...base} suitePower={on} onToggleSplitView={() => undefined} onOpenAddPower={() => undefined} />)
+    expect(screen.queryByTestId('right-sidebar-split-btn')).toBeNull()
+    for (const id of ['right-sidebar-header-project-settings-btn', 'right-sidebar-add-power-btn', 'right-sidebar-observability-btn']) expect(screen.getByTestId(id)).toBeTruthy()
+    // the tab's own buttons use other icons than the project-level ⚙️ 🛡️ ⚡ 📜
+    const tabButtons = [screen.getByTestId('right-sidebar-platform-control-btn')]
+    for (const b of tabButtons) expect(b.textContent).not.toMatch(/[⚙🛡⚡📜]/u)
+    expect(screen.getByText('📡', { exact: false })).toBeTruthy()
+  })
+  it('the tab logo is the app mark for Slack and a globe for other websites', () => {
+    const { container, rerender } = render(<RightTabActionSidebar {...base} suitePower={on} />)
+    expect(container.querySelector('svg')).toBeTruthy()
+    rerender(<RightTabActionSidebar {...base} platform="web" platformControl={undefined} suitePower={null} />)
+    expect(screen.getAllByText('🌐', { exact: false }).length).toBeGreaterThan(0)
   })
   it('Add Power is also a project-level button on the collapsed rail', () => {
     const addPower = vi.fn()

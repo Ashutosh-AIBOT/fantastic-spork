@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import type { PowerRow } from '../../../../shared/contracts/collections'
 import { POWER_GROUPS, STATE_LABEL, STATE_TONE, type PowerGroupKey } from './powers-view'
-import type { BaseTabProps } from './settings-types'
+import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { usePowers } from './use-powers'
 
 function Row({ row, saving, onToggle }: { row: PowerRow; saving: boolean; onToggle: (on: boolean) => void }): React.JSX.Element {
@@ -21,7 +21,7 @@ function Row({ row, saving, onToggle }: { row: PowerRow; saving: boolean; onTogg
 }
 
 /** Add Power: switch on the controllers this card may use. A power that is off means Xomni cannot act on that site. */
-export function PowersTab({ project }: BaseTabProps): React.JSX.Element {
+export function AddPowerPage({ project }: { project: DashboardProject }): React.JSX.Element {
   const { view, loading, error, saving, reload, toggle } = usePowers(project.id)
   const [group, setGroup] = useState<PowerGroupKey>('full-control')
   const current = POWER_GROUPS.find((g) => g.key === group) ?? POWER_GROUPS[0]

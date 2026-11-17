@@ -4,7 +4,7 @@ export interface RightSidebarCollapsedRailProps {
   onToggleOpen?: () => void
   onSelectView: (view: 'tab' | 'agent') => void
   activeTabTitle?: string
-  platformIcon: string
+  platformIcon: React.ReactNode
   resolvedAgentTitle: string
   projectName?: string | null
   isDashboard?: boolean

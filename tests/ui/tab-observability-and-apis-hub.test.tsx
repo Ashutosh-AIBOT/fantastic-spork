@@ -122,7 +122,7 @@ describe('Tab Observability, APIs & Security Hub Suite', () => {
       expect(screen.getByTestId('right-rail-project-settings-btn')).toBeTruthy()
     })
 
-    it('on Slack tab (isDashboard=false), shows ⚡ Tab & 🤖 Agent at top and 🛡️ Observability & ⚙️ Project Settings at bottom', () => {
+    it('on Slack tab (isDashboard=false), shows the app logo Tab & 🤖 Agent at top and 🛡️ Observability & ⚙️ Project Settings at bottom', () => {
       const onOpenTabObservability = vi.fn()
       const onOpenProjectSettings = vi.fn()
       render(
@@ -137,7 +137,8 @@ describe('Tab Observability, APIs & Security Hub Suite', () => {
       )
 
       expect(screen.getByTestId('right-rail-tab-btn')).toBeTruthy()
-      expect(screen.getByTestId('right-rail-tab-btn').textContent).toContain('⚡')
+      expect(screen.getByTestId('right-rail-tab-btn').querySelector('svg')).toBeTruthy()
+      expect(screen.getByTestId('right-rail-tab-btn').textContent).not.toContain('⚡')
       expect(screen.getByTestId('right-rail-agent-btn')).toBeTruthy()
       expect(screen.queryByTestId('right-rail-dashboard-edit-btn')).toBeNull()
       const obsBtn = screen.getByTestId('right-rail-observability-btn')

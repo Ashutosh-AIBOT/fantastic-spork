@@ -3,7 +3,7 @@ import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { isPowerOn } from '../../../../shared/powers'
 import { suiteRegistry } from '../../../../shared/suites'
 import { SuiteLocked } from '../../../../renderer/src/components/SuiteLocked'
-import { useSettingsIntent } from '../../../../renderer/src/lib/settings-intent'
+import { useAddPowerUi } from '../../../../renderer/src/lib/add-power-ui'
 import { isChannelId, isSocialChatId, socialSourceIdOf, type WorkspaceNavState } from '../workspace-nav'
 
 const CHAT_SUITES = ['slack', 'teams', 'whatsapp'] as const
@@ -23,7 +23,7 @@ export function suiteOfSelection(nav: WorkspaceNavState, project: DashboardProje
 }
 
 /** What replaces a suite's screens while the card has not added its power: the facts, and Add Power. */
-export function LockedSuiteBody({ project, suiteId, onOpenSettings }: { project: DashboardProject; suiteId: string; onOpenSettings: () => void }): React.JSX.Element {
+export function LockedSuiteBody({ project, suiteId }: { project: DashboardProject; suiteId: string }): React.JSX.Element {
   const name = suiteRegistry.get(suiteId)?.name ?? suiteId
   const sources = (project.sources ?? []).filter((s) => (s.platform || 'slack').toLowerCase() === suiteId)
   return (
@@ -32,7 +32,7 @@ export function LockedSuiteBody({ project, suiteId, onOpenSettings }: { project:
         <div style={{ fontSize: 15, fontWeight: 650 }}>{name}</div>
         <div style={{ fontSize: 12, color: '#94a3b8' }}>Card: {project.name}{sources.length ? ` · ${sources.map((s) => s.workspaceName).join(', ')}` : ''}</div>
       </div>
-      <SuiteLocked suiteName={name} onAddPower={() => { useSettingsIntent.getState().request('powers'); onOpenSettings() }} />
+      <SuiteLocked suiteName={name} onAddPower={() => useAddPowerUi.getState().show(project.id)} />
     </div>
   )
 }

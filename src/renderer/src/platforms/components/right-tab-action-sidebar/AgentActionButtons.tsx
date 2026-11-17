@@ -32,7 +32,7 @@ export function AgentActionButtons({ c }: { c: RightTabActionSidebarCtx }): Reac
               color: '#fde047'
             }}
           >
-            <span>⚡</span>
+            <span>🧾</span>
             <span>{isDashboard ? 'Dashboard Ingestion & Analysis Audit' : 'Agent Working & Execution Logs'}</span>
           </button>
         </div>
