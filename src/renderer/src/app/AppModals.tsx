@@ -1,4 +1,5 @@
 import { AddPowerHost } from '../layout/AddPowerHost'
+import { SuiteSlotHost } from '../layout/SuiteSlotHost'
 import { HubsHost } from '../../../hubs/ui'
 import { ModalOrchestrator } from '../layout/ModalOrchestrator'
 
@@ -85,6 +86,7 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
         setUnlocking={setUnlocking}
       />
       <AddPowerHost />
+      <SuiteSlotHost />
       <HubsHost companyId={activeCompany?.id ?? companies[0]?.id ?? ''} readOnly={activeProfile?.accountScope === 'observer'} />
     </>
   )

@@ -38,7 +38,7 @@ export interface RightTabActionSidebarProps {
   onOpenProjectObservability?: () => void
   onOpenProjectCardLogs?: () => void
   /** The suite this tab belongs to and whether the card has its power on. Null for tabs that are not a full-control suite. */
-  suitePower?: { suiteId: string; suiteName: string; allowed: boolean } | null
+  suitePower?: { suiteId: string; suiteName: string; allowed: boolean; projectId?: string } | null
   /** Opens the project settings straight on Add Power. */
   onOpenAddPower?: () => void
   onOpenTabObservability?: (initialTab?: 'apis' | 'storage' | 'security', scope?: 'tab' | 'project') => void

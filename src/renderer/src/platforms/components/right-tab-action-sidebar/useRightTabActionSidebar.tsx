@@ -3,6 +3,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { formatShortModelName } from '../../../../../cards-collection/freelancer/renderer'
 import { RightTabActionSidebarProps } from './parts'
 import { AppIcon } from '../../../components/AppIcon'
+import { wrapSlot } from '../../../lib/use-suite-slots'
 
 export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const {
@@ -46,9 +47,11 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const [width, setWidth] = useState(initialWidth)
   const [activeView, setActiveView] = useState<'tab' | 'agent'>(defaultView)
 
+  const suite = suitePower
   const triggerTabObservability = (tab: 'apis' | 'storage' | 'security') => {
-    onOpenTabObservability?.(tab, 'tab')
+    wrapSlot(suite, tab, () => onOpenTabObservability?.(tab, 'tab'))?.()
   }
+  const slotControl = platformControl ? { ...platformControl, onClick: wrapSlot(suite, 'controlPage', platformControl.onClick) ?? platformControl.onClick } : platformControl
 
   useEffect(() => {
     setActiveView(defaultView)
@@ -177,7 +180,7 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   // Collapsed Mode: 44px Slim Vertical Rail (Symmetrical to Left Sidebar Rail)
 
   // Expanded Mode: Dual-Panel Drawer (Current Tab / Current Agent)
-  return { locked, suitePower, onOpenAddPower, isSplitMode: _isSplitMode, onToggleSplitView: _onToggleSplitView, open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt, onOpenAgentWorking, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, railBtnStyle, infoBoxStyle, headerBtnStyle, agentBtnBaseStyle, footerBtnStyle }
+  return { locked, suitePower, onOpenAddPower, isSplitMode: _isSplitMode, onToggleSplitView: _onToggleSplitView, open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl: slotControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt: wrapSlot(suite, 'agentPrompt', onOpenAgentPrompt), onOpenAgentWorking: wrapSlot(suite, 'agentWorking', onOpenAgentWorking), onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, railBtnStyle, infoBoxStyle, headerBtnStyle, agentBtnBaseStyle, footerBtnStyle }
 }
 
 export type RightTabActionSidebarCtx = ReturnType<typeof useRightTabActionSidebar>
