@@ -40,7 +40,7 @@ export const FreshStartOnboardingModal: React.FC<FreshStartOnboardingModalProps>
     e.preventDefault()
     const name = companyName.trim()
     if (!name) {
-      setError('Please enter a company name.')
+      setError('Please enter a working space name.')
       return
     }
     setError(null)
@@ -48,10 +48,10 @@ export const FreshStartOnboardingModal: React.FC<FreshStartOnboardingModalProps>
     try {
       const created = await window.api.company.create(name)
       setActiveCompany?.(created)
-      setToast?.(`Company "${name}" created!`)
+      setToast?.(`Working Space "${name}" created!`)
       setStep(2)
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Could not create company')
+      setError(err instanceof Error ? err.message : 'Could not create working space')
     } finally {
       setLoading(false)
     }
@@ -225,7 +225,7 @@ export const FreshStartOnboardingModal: React.FC<FreshStartOnboardingModalProps>
         {/* STEP 1: Company */}
         {step === 1 && (
           <form onSubmit={(e) => void handleCompanySubmit(e)}>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px' }}>🏢 Create Your Company</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px' }}>🏢 Create Your Working Space</h2>
             <p style={{ fontSize: '13px', color: 'var(--text-muted, #94a3b8)', margin: '0 0 16px' }}>
               Set up your workspace organization. All profiles and project cards belong to your company.
             </p>

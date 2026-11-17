@@ -21,7 +21,7 @@ afterEach(cleanup)
 const open = (props = {}) => render(<HubsModal open onClose={() => undefined} companyId="co" {...props} />)
 
 describe('Hubs window', () => {
-  it('says what is missing when the company has no hubs', async () => {
+  it('says what is missing when the working space has no hubs', async () => {
     api.list.mockReturnValue(ok([]))
     open()
     expect(await screen.findByText(/No hubs yet/)).toBeTruthy()

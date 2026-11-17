@@ -7,7 +7,7 @@ import {
 const card = (id: string, companyId = 'co-a', profileId = 'p1') => ({ id, companyId, profileId })
 
 describe('hub membership', () => {
-  it('holds only cards of its own company', () => {
+  it('holds only cards of its own working space', () => {
     expect(() => createHub({ id: 'h', companyId: 'co-a', name: 'Launch', createdBy: 'p1', cards: [card('c1'), card('c2', 'co-b')] })).toThrow(CompanyWallError)
     const hub = createHub({ id: 'h', companyId: 'co-a', name: ' Launch ', createdBy: 'p1', cards: [card('c1'), card('c1'), card('c2', 'co-a', 'p2')] })
     expect(hub.name).toBe('Launch')

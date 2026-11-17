@@ -79,7 +79,7 @@ export function GlobalSidebarTree({ c }: { c: SidebarCtx }): React.JSX.Element |
           <li className="empty-hint">No profiles yet.</li>
         ) : (
           profiles
-            .filter((p) => !p.hiddenInSidebar)
+            .filter((p) => !p.hiddenInSidebar && p.accountScope !== 'observer')
             .map((profile) => {
               return <ProfileTreeItem key={profile.id} c={c} profile={profile} />
             })

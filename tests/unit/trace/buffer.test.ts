@@ -26,7 +26,7 @@ describe('TraceBuffer', () => {
     expect(b.read('co_a', 'global')).toHaveLength(1)
     expect(b.read('co_a', 'card:card_2')).toHaveLength(0)
   })
-  it("never lets one company read another company's events (same card id)", () => {
+  it("never lets one working space read another working space's events (same card id)", () => {
     const b = make()
     b.add(ev({ companyId: 'co_a' }))
     b.add(ev({ companyId: 'co_b' }))

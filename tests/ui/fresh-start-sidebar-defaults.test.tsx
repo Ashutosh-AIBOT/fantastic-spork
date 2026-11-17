@@ -252,7 +252,7 @@ describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
     expect(screen.queryByRole('button', { name: /New Project Card/i })).toBeNull()
   })
 
-  it('keeps ChromiumColonMenu free of company-level influence', () => {
+  it('keeps ChromiumColonMenu free of working space-level influence', () => {
     render(
       <ChromiumColonMenu
         onNewProject={vi.fn()}

@@ -6,7 +6,7 @@ import type { Company } from '../../src/shared/company-contract'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
 
-describe('Top navbar: mode, company, profile and card buttons', () => {
+describe('Top navbar: mode, working space, profile and card buttons', () => {
   afterEach(cleanup)
 
   const mockCompany: Company = {
@@ -87,15 +87,15 @@ describe('Top navbar: mode, company, profile and card buttons', () => {
     onOpenObservability: vi.fn()
   }
 
-  it('shows four buttons in Company mode: mode, company, profile, card (the last two unchanged)', () => {
+  it('shows four buttons in Working Space mode: mode, working space, profile, card (the last two unchanged)', () => {
     render(<OmniboxBar {...baseProps} />)
-    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Company')
+    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Working Space')
     expect(screen.getByTestId('company-btn').textContent).toContain('Orbit Tech Inc')
     expect(screen.getByRole('button', { name: /profile selector/i }).textContent).toContain('Ashutosh-Profile')
     expect(screen.getByRole('button', { name: /project card selector/i }).textContent).toContain('ashutosh-test-02')
   })
 
-  it('the company button lists companies and selects one', () => {
+  it('the working space button lists working spaces and selects one', () => {
     const onSelectCompany = vi.fn()
     const other = { id: 'comp-2', name: 'Beta Co', createdAt: '', updatedAt: '' }
     render(<OmniboxBar {...baseProps} companies={[mockCompany, other]} onSelectCompany={onSelectCompany} />)
@@ -133,7 +133,7 @@ describe('Top navbar: mode, company, profile and card buttons', () => {
     expect(scrollArea?.contains(selectorsGroup)).toBe(false)
   })
 
-  it('toggles profile dropdown menu and displays company header and profile items', () => {
+  it('toggles profile dropdown menu and displays working space header and profile items', () => {
     const onSelectProfile = vi.fn()
     render(<OmniboxBar {...baseProps} onSelectProfile={onSelectProfile} />)
 

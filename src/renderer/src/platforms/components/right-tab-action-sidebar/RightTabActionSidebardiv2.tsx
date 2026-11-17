@@ -102,9 +102,9 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   {/* Company & Model Grid */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div style={infoBoxStyle}>
-                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Company Scope</div>
+                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Working Space Scope</div>
                       <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        🏢 {companyName || 'Default Company'}
+                        🏢 {companyName || 'Default Working Space'}
                       </div>
                     </div>
     
@@ -207,9 +207,9 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   {/* Row 1: Company Scope and Card / App Type */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div style={infoBoxStyle}>
-                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Company Scope</div>
+                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Working Space Scope</div>
                       <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        🏢 {companyName || 'Default Company'}
+                        🏢 {companyName || 'Default Working Space'}
                       </div>
                     </div>
     

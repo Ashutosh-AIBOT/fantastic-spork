@@ -16,16 +16,16 @@ describe('card sections', () => {
   })
 })
 
-describe('company scope', () => {
+describe('working space scope', () => {
   const profiles = [{ id: 'p1', companyId: 'a' }, { id: 'p2', companyId: 'b' }, { id: 'old' }]
   const projects = [{ id: 'c1', companyId: 'a' }, { id: 'c2', companyId: 'b' }, { id: 'c3' }]
-  it('keeps each company apart; older entries without a company belong to the first one', () => {
+  it('keeps each working space apart; older entries without a working space belong to the first one', () => {
     expect(profilesOfCompany(companies[0], companies, profiles).map((p) => p.id)).toEqual(['p1', 'old'])
     expect(profilesOfCompany(companies[1], companies, profiles).map((p) => p.id)).toEqual(['p2'])
     expect(cardsOfCompany(companies[0], companies, projects).map((p) => p.id)).toEqual(['c1', 'c3'])
     expect(cardsOfCompany(companies[1], companies, projects).map((p) => p.id)).toEqual(['c2'])
   })
-  it('with no company nothing is filtered', () => {
+  it('with no working space nothing is filtered', () => {
     expect(profilesOfCompany(null, [], profiles)).toHaveLength(3)
     expect(cardsOfCompany(null, [], projects)).toHaveLength(3)
   })

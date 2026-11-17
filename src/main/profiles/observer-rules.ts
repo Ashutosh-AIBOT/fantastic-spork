@@ -32,8 +32,8 @@ export function scopeChangeError(profiles: readonly Profile[], target: Profile, 
   const locked = observerLock(target)
   if (locked) return locked
   if (scope !== 'observer') return null
-  if (!target.companyId) return 'Only a profile inside a company can be the Observer.'
+  if (!target.companyId) return 'Only a profile inside a working space can be the Observer.'
   const existing = observerOf(profiles, target.companyId)
-  if (existing && existing.id !== target.id) return 'This company already has its Observer. A company has exactly one.'
+  if (existing && existing.id !== target.id) return 'This working space already has its Observer. A working space has exactly one.'
   return null
 }

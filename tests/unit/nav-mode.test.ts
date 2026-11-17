@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 describe('nav mode', () => {
   beforeEach(() => { localStorage.clear() })
-  it('starts in Company, remembers a change, and restores it on the next start', async () => {
+  it('starts in Working Space, remembers a change, and restores it on the next start', async () => {
     const first = await import('../../src/renderer/src/lib/nav-mode')
     expect(first.useNavMode.getState().mode).toBe('company')
     first.useNavMode.getState().setMode('home')

@@ -64,7 +64,7 @@ export const CompanyObservabilityView: React.FC<CompanyObservabilityViewProps> =
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-bold text-white">
-                {company?.name || 'Company'} Observability & Health Matrix
+                {company?.name || 'Working Space'} Observability & Health Matrix
               </h1>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 Live Monitoring
@@ -267,7 +267,7 @@ export const CompanyObservabilityView: React.FC<CompanyObservabilityViewProps> =
                 <span className="text-[10px] text-emerald-400">Undetected</span>
               </div>
               <div className="p-2.5 rounded bg-[#161922] border border-[#2A2F3D] flex items-center justify-between text-slate-300">
-                <span>[11:35:22] Company Scope: Created initial company profile workspace</span>
+                <span>[11:35:22] Working Space Scope: Created initial working space profile workspace</span>
                 <span className="text-[10px] text-sky-400">Admin</span>
               </div>
             </div>

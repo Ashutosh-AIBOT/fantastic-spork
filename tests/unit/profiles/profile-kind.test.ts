@@ -59,25 +59,25 @@ describe('validateNewProfile', () => {
     expect(validateNewProfile({ kind: 'observer', companyId: 'co_a' }, [])).toEqual([])
     expect(validateNewProfile({ kind: 'observer', companyId: 'co_a', email: 'x@y.com' }, []).join(' ')).toContain('no email')
   })
-  it('a company has exactly one observer; another company can have its own', () => {
+  it('a working space has exactly one observer; another working space can have its own', () => {
     const existing = [p({ id: 'o1', accountScope: 'observer', displayName: 'Observer' })]
     expect(validateNewProfile({ kind: 'observer', companyId: 'co_a' }, existing).join(' ')).toContain('already has its Observer')
     expect(validateNewProfile({ kind: 'observer', companyId: 'co_b' }, existing)).toEqual([])
   })
-  it('the same email twice as the same kind in one company is refused; a different kind or company is fine', () => {
+  it('the same email twice as the same kind in one working space is refused; a different kind or working space is fine', () => {
     const existing = [p({ accountScope: 'global', displayName: 'Ravi@Acme.com' })]
     expect(validateNewProfile({ kind: 'global', ...ok }, existing).join(' ')).toContain('already exists')
     expect(validateNewProfile({ kind: 'independent', ...ok }, existing)).toEqual([])
     expect(validateNewProfile({ kind: 'global', companyId: 'co_b', email: ok.email }, existing)).toEqual([])
   })
-  it('refuses an unknown kind and a missing company', () => {
+  it('refuses an unknown kind and a missing working space', () => {
     expect(validateNewProfile({ kind: 'admin' as never, ...ok }, []).join(' ')).toContain('Choose a profile type')
-    expect(validateNewProfile({ kind: 'global', companyId: '', email: ok.email }, []).join(' ')).toContain('company')
+    expect(validateNewProfile({ kind: 'global', companyId: '', email: ok.email }, []).join(' ')).toContain('working space')
   })
 })
 
 describe('observerOf', () => {
-  it('finds the observer of that company only', () => {
+  it('finds the observer of that working space only', () => {
     const list = [p({ id: 'a', companyId: 'co_a', accountScope: 'observer' }), p({ id: 'b', companyId: 'co_b', accountScope: 'observer' }), p({ id: 'c', companyId: 'co_a' })]
     expect(observerOf(list, 'co_a')?.id).toBe('a')
     expect(observerOf(list, 'co_b')?.id).toBe('b')

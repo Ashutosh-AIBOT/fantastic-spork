@@ -21,7 +21,7 @@ afterEach(async () => { await rm(dir, { recursive: true, force: true }) })
 const card = (companyId: string, id: string, extra: any = {}): any => ({ id, companyId, name: 'P', profileId: 'p', teamId: 'T', sources: [], ...extra })
 
 describe('sessions', () => {
-  it('the same card and tab in two companies never share a session name', () => {
+  it('the same card and tab in two working spaces never share a session name', () => {
     const a = partitionFor({ kind: 'card-tab', companyId: 'co_a', cardId: 'card1', tabId: 'slack' })
     const b = partitionFor({ kind: 'card-tab', companyId: 'co_b', cardId: 'card1', tabId: 'slack' })
     expect(a).not.toBe(b)
@@ -37,7 +37,7 @@ describe('trace and powers through the real handlers', () => {
     const h = createCollectionsHandlers({ monitorStore: store, tabKeys: new TabKeyStore(dir, vault), trace: hub.buffer, onPowersChanged: () => undefined })
     return { h, hub, trace, projects }
   }
-  it('a card reads only its own events; the global view only its own company', async () => {
+  it('a card reads only its own events; the global view only its own working space', async () => {
     const { h, hub } = world()
     await hub.run({ event: 'send', companyId: 'co_a', cardId: 'card1' }, async () => 1)
     await hub.run({ event: 'send', companyId: 'co_b', cardId: 'card2' }, async () => 1)

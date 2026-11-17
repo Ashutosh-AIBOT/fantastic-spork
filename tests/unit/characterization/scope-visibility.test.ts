@@ -40,7 +40,7 @@ describe('isGlobalAccountProfile / isIndividualProfile (current truth table)', (
     // BUG-S1: a visible profile with no scope counts as GLOBAL
     { name: 'no scope, visible (BUG-S1: defaults to global)', p: {}, global: true, individual: false },
     // BUG-O1: observer profiles with a visible sidebar row behave as GLOBAL
-    { name: 'scope=observer, visible (BUG-O1: treated as global)', p: { accountScope: 'observer' }, global: true, individual: false },
+    { name: 'scope=observer, visible (fixed: never global)', p: { accountScope: 'observer' }, global: false, individual: false },
     { name: 'scope=observer, hidden', p: { accountScope: 'observer', hiddenInSidebar: true }, global: false, individual: false }
   ]
 

@@ -15,17 +15,17 @@ export function GlobalActivity(): React.JSX.Element {
   const request = useMemo(() => (companyId ? { scope: 'global' as const, companyId } : null), [companyId])
   const state = useActivity(request)
   const picker = companies && companies.length > 1 ? (
-    <label className="activity-company">Company <select value={companyId} onChange={(e) => setCompanyId(e.target.value)}>
+    <label className="activity-company">Working Space <select value={companyId} onChange={(e) => setCompanyId(e.target.value)}>
       {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
     </select></label>
   ) : null
   return (
     <>
       {loadError ? <p role="alert" className="powers-error">{loadError}</p> : null}
-      {companies && companies.length === 0 ? <p className="powers-empty">Create a company to see its agent activity here.</p> : null}
+      {companies && companies.length === 0 ? <p className="powers-empty">Create a working space to see its agent activity here.</p> : null}
       {companies && companies.length === 0 ? null : (
         <ActivityPanel {...state} loading={state.loading || companies === null || request === null} title="Agent Activity" extra={picker}
-          intro="The last 15 minutes of what the agents of this company did, across all its cards. Each company is separate; message text and keys are never shown." />
+          intro="The last 15 minutes of what the agents of this working space did, across all its cards. Each working space is separate; message text and keys are never shown." />
       )}
     </>
   )

@@ -45,7 +45,7 @@ export interface NewProfileInput {
 export function validateNewProfile(input: NewProfileInput, existing: readonly Profile[]): string[] {
   const errors: string[] = []
   if (!PROFILE_KINDS.includes(input.kind)) return ['Choose a profile type: Global, Independent, Both or Observer.']
-  if (!input.companyId) errors.push('A profile belongs to a company.')
+  if (!input.companyId) errors.push('A profile belongs to a working space.')
   const email = (input.email ?? '').trim()
   if (needsEmail(input.kind)) {
     if (!EMAIL.test(email)) errors.push('Enter the email address this profile signs in with.')
@@ -54,10 +54,10 @@ export function validateNewProfile(input: NewProfileInput, existing: readonly Pr
   }
   const inCompany = existing.filter((p) => p.companyId === input.companyId)
   if (input.kind === 'observer' && inCompany.some((p) => profileKind(p) === 'observer')) {
-    errors.push('This company already has its Observer. A company has exactly one.')
+    errors.push('This working space already has its Observer. A working space has exactly one.')
   }
   if (needsEmail(input.kind) && email && inCompany.some((p) => p.displayName.trim().toLowerCase() === email.toLowerCase() && profileKind(p) === input.kind)) {
-    errors.push(`A ${input.kind} profile for ${email} already exists in this company.`)
+    errors.push(`A ${input.kind} profile for ${email} already exists in this working space.`)
   }
   return errors
 }

@@ -4,6 +4,7 @@ import type { Profile } from './model'
 
 /** Strictly check if a profile is a Global Company Account */
 export function isGlobalAccountProfile(profile: Profile): boolean {
+  if (profile.accountScope === 'observer') return false
   if (profile.id === GLOBAL_PROFILE_ID || profile.isGlobalProfile === true) return true
   const scope = profile.accountScope
   if (scope === 'global' || scope === 'both') return true

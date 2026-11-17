@@ -50,7 +50,7 @@ describe('IPC channel parity (current state)', () => {
     expect(missing.sort()).toEqual([...KNOWN_UNUSED].sort())
   })
 
-  it('every channel is referenced by main, except unused ones and the Company set', () => {
+  it('every channel is referenced by main, except unused ones and the Working Space set', () => {
     const missing = keys.filter((k) => !refs(mainText, k))
     expect(missing.sort()).toEqual([...KNOWN_UNUSED, ...COMPANY_KEYS].sort())
   })

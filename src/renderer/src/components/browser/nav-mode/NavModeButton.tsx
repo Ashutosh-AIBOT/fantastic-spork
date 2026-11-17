@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useNavMode, type NavMode } from '../../../lib/nav-mode'
 
 const OPTIONS: Array<{ mode: NavMode; icon: string; label: string; hint: string }> = [
-  { mode: 'home', icon: '🏠', label: 'Home', hint: 'A plain browser, nothing about companies' },
-  { mode: 'company', icon: '🏢', label: 'Company', hint: 'Your companies, profiles and cards' }
+  { mode: 'home', icon: '🏠', label: 'Home', hint: 'A plain browser, nothing about working spaces' },
+  { mode: 'company', icon: '🏢', label: 'Working Space', hint: 'Your working spaces, profiles and cards' }
 ]
 
 /** First button of the navbar: choose Home or Company. */
@@ -22,7 +22,7 @@ export function NavModeButton(): React.JSX.Element {
   const current = OPTIONS.find((o) => o.mode === mode) ?? OPTIONS[1]
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Mode: Home or Company" aria-expanded={open} data-testid="nav-mode-btn" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Mode: Home or Working Space" aria-expanded={open} data-testid="nav-mode-btn" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{current.icon}</span>
         <span className="cosmic-navbar-selector-label">{current.label}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>

@@ -6,7 +6,7 @@ export function HubList({ c, readOnly }: { c: HubsCtx; readOnly: boolean }): Rea
     <nav className="hubs-list" aria-label="Collection hubs">
       <h4>Collection hubs</h4>
       {c.hubs === null ? <p className="powers-hint">Loading hubs…</p> : null}
-      {c.hubs?.length === 0 ? <p className="powers-empty">No hubs yet. A hub joins cards of different profiles of this company.</p> : null}
+      {c.hubs?.length === 0 ? <p className="powers-empty">No hubs yet. A hub joins cards of different profiles of this working space.</p> : null}
       <ul>
         {c.hubs?.map((h) => (
           <li key={h.id}>

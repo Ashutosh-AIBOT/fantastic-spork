@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { ProfileStore } from '../../src/main/profiles/profile-store'
 
-describe('company Observer rules', () => {
+describe('working space Observer rules', () => {
   let dir: string
   let store: ProfileStore
   beforeEach(() => {
@@ -13,7 +13,7 @@ describe('company Observer rules', () => {
   })
   afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
-  it('creates one Observer per company, without email, and is idempotent', async () => {
+  it('creates one Observer per working space, without email, and is idempotent', async () => {
     const a = await store.ensureObserver('co-a')
     const again = await store.ensureObserver('co-a')
     const b = await store.ensureObserver('co-b')
@@ -32,15 +32,15 @@ describe('company Observer rules', () => {
     await expect(store.delete(o.id)).rejects.toThrow(/read-only/)
   })
 
-  it('a second profile cannot become an Observer in the same company', async () => {
+  it('a second profile cannot become an Observer in the same working space', async () => {
     await store.ensureObserver('co-a')
     const p = await store.create('me@x.com', 'co-a')
     await expect(store.setAccountScope(p.id, 'observer')).rejects.toThrow(/exactly one/)
   })
 
-  it('a profile without a company cannot become an Observer', async () => {
+  it('a profile without a working space cannot become an Observer', async () => {
     const p = await store.create('me@x.com')
-    await expect(store.setAccountScope(p.id, 'observer')).rejects.toThrow(/inside a company/)
+    await expect(store.setAccountScope(p.id, 'observer')).rejects.toThrow(/inside a working space/)
   })
 
   it('normal profiles still change as before', async () => {

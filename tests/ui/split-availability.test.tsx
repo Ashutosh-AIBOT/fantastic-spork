@@ -8,7 +8,7 @@ import { splitAvailableFor } from '../../src/renderer/src/layout/platform-contro
  * secondary split target.
  */
 describe('splitAvailableFor', () => {
-  it('card mode: available when a card is shown, regardless of the company filter', () => {
+  it('card mode: available when a card is shown, regardless of the working space filter', () => {
     expect(splitAvailableFor('card', true, false)).toBe(true)
     expect(splitAvailableFor('card', false, true)).toBe(false) // no card -> nothing to split
   })

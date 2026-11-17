@@ -26,7 +26,7 @@ const proj = (id: string, extra: Record<string, unknown> = {}): never =>
 describe('visibleNavbarProjects', () => {
   const companies = [{ id: 'c1' }, { id: 'c2' }] as never[]
 
-  it('without an active company shows everything that is not completed, removed or hidden', () => {
+  it('without an active working space shows everything that is not completed, removed or hidden', () => {
     const list = visibleNavbarProjects(
       [proj('a'), proj('b', { workflowStatus: 'completed' }), proj('c', { workflowStatus: 'removed' }), proj('d', { hiddenInSidebar: true }), proj('e', { workflowStatus: 'stopped' })],
       null,
@@ -35,7 +35,7 @@ describe('visibleNavbarProjects', () => {
     expect(list.map((p) => p.id)).toEqual(['a', 'e'])
   })
 
-  it('with an active company shows only its cards; cards without a company belong to the FIRST company', () => {
+  it('with an active working space shows only its cards; cards without a working space belong to the FIRST working space', () => {
     const projects = [proj('a', { companyId: 'c1' }), proj('b', { companyId: 'c2' }), proj('legacy')]
     expect(visibleNavbarProjects(projects, companies[0], companies).map((p) => p.id)).toEqual(['a', 'legacy'])
     expect(visibleNavbarProjects(projects, companies[1], companies).map((p) => p.id)).toEqual(['b'])
@@ -94,7 +94,7 @@ describe('pinnedProjectsFor', () => {
     expect(pinnedProjectsFor(list, ['c', 'a']).map((p) => p.id)).toEqual(['c', 'a'])
   })
 
-  it('ignores ids that are not in the visible list (deleted / hidden / other company)', () => {
+  it('ignores ids that are not in the visible list (deleted / hidden / other working space)', () => {
     expect(pinnedProjectsFor(list, ['zzz', 'b']).map((p) => p.id)).toEqual(['b'])
   })
 

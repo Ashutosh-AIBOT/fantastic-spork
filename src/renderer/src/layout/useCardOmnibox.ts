@@ -396,7 +396,7 @@ export function useCardOmnibox({
     const company = await window.api.company.create(name.trim())
     setCompanies((prev) => [...prev, company])
     setActiveCompany(company)
-    setToast(`Company "${company.name}" created`)
+    setToast(`Working Space "${company.name}" created`)
   }, [setCompanies, setActiveCompany, setToast])
 
   const allProjectsList = useMemo(() => {

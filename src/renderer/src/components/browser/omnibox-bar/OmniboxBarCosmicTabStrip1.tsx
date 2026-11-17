@@ -1,5 +1,5 @@
 import React from 'react'
-import { groupCardsByType } from '../../../../../shared/company-tree'
+import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { useNavMode } from '../../../lib/nav-mode'
 import { CompanyButton, NavModeButton } from '../nav-mode'
@@ -57,27 +57,30 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                     <span>▦ All Profiles</span>
                     {!activeProfile && <span className="cosmic-navbar-check">✓</span>}
                   </button>
-                  {profilesOfCompany(activeCompany, companies, profiles)
-                    .filter((p) => p.id !== 'global-account-profile')
-                    .map((p) => {
-                      const label = p.customName || p.displayName
-                      const isSelected = activeProfile?.id === p.id
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
-                          onClick={() => {
-                            onSelectProfile(p)
-                            setProfileDropdownOpen(false)
-                          }}
-                          role="menuitem"
-                        >
-                          <span>👤 {label}</span>
-                          {isSelected && <span className="cosmic-navbar-check">✓</span>}
-                        </button>
-                      )
-                    })}
+                  {groupProfilesByKind(profilesOfCompany(activeCompany, companies, profiles).filter((p) => p.id !== 'global-account-profile')).map((sec) => (
+                    <div key={sec.kind} data-testid={`profile-section-${sec.kind}`}>
+                      <div className="cosmic-navbar-dropdown-header">{sec.label} ({sec.items.length})</div>
+                      {sec.items.map((p) => {
+                        const label = p.customName || p.displayName
+                        const isSelected = activeProfile?.id === p.id
+                        return (
+                          <button
+                            key={`${sec.kind}-${p.id}`}
+                            type="button"
+                            className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
+                            onClick={() => {
+                              onSelectProfile(p)
+                              setProfileDropdownOpen(false)
+                            }}
+                            role="menuitem"
+                          >
+                            <span>👤 {label}</span>
+                            {isSelected && <span className="cosmic-navbar-check">✓</span>}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

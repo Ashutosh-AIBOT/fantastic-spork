@@ -142,7 +142,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                     if (found) onSelectCompany(found)
                   }}
                   className="cosmic-company-select"
-                  title="Switch Company Scope"
+                  title="Switch Working Space Scope"
                 >
                   {companies.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -161,7 +161,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                     fontSize: '14px',
                     padding: '0 4px'
                   }}
-                  title="Add Company (1 field)"
+                  title="Add Working Space (1 field)"
                 >
                   +
                 </button>
@@ -275,7 +275,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
               type="button"
               onClick={onOpenObservability}
               className="cosmic-nav-pill"
-              title="Company Scrape Observability & Tokens"
+              title="Working Space Scrape Observability & Tokens"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path
@@ -535,7 +535,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                   className="cosmic-btn-primary"
                   style={{ width: 'auto', padding: '8px 18px' }}
                 >
-                  {isSubmittingCompany ? 'Creating...' : 'Create Company'}
+                  {isSubmittingCompany ? 'Creating...' : 'Create Working Space'}
                 </button>
               </div>
             </form>

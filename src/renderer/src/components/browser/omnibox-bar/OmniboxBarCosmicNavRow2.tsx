@@ -100,7 +100,7 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
               type="button"
               onClick={onOpenObservability}
               className="cosmic-nav-btn"
-              title="Company Scrape Observability"
+              title="Working Space Scrape Observability"
               aria-label="Observability"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">

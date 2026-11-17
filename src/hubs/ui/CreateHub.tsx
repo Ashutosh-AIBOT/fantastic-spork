@@ -10,7 +10,7 @@ export function CreateHub({ c }: { c: HubsCtx }): React.JSX.Element {
       <h4>New hub</h4>
       <label>Name <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Launch week" aria-label="Hub name" /></label>
       <p className="powers-hint">Pick the cards that join. They keep their own agent, memory and logins; a hub gets nothing until you grant it.</p>
-      {c.candidates.length === 0 ? <p className="powers-empty">This company has no cards yet. Create a card first.</p> : null}
+      {c.candidates.length === 0 ? <p className="powers-empty">This working space has no cards yet. Create a card first.</p> : null}
       {Object.entries(byProfile).map(([profile, list]) => (
         <fieldset key={profile}><legend>{profile}</legend>
           {list.map((x) => (

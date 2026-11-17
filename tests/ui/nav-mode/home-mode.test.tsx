@@ -18,8 +18,8 @@ const props = {
 beforeEach(() => { localStorage.clear(); useNavMode.setState({ mode: 'company' }) })
 afterEach(cleanup)
 
-describe('Home and Company modes', () => {
-  it('Company shows the company, profile and card buttons, the card tabs and no Settings tab', () => {
+describe('Home and Working Space modes', () => {
+  it('Working Space shows the working space, profile and card buttons, the card tabs and no Settings tab', () => {
     render(<OmniboxBar {...props} />)
     expect(screen.getByTestId('company-btn')).toBeTruthy()
     expect(screen.getByLabelText('Profile selector')).toBeTruthy()
@@ -27,7 +27,7 @@ describe('Home and Company modes', () => {
     expect(screen.getByText('Dashboard')).toBeTruthy()
     expect(screen.queryByText('Settings')).toBeNull() // settings live in the right rail only
   })
-  it('switching to Home removes everything about companies; the browser stays', () => {
+  it('switching to Home removes everything about working spaces; the browser stays', () => {
     render(<OmniboxBar {...props} />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
     fireEvent.click(screen.getByTestId('nav-mode-home'))
@@ -48,7 +48,7 @@ describe('Home and Company modes', () => {
     fireEvent.click(screen.getByLabelText('Open new tab'))
     expect(onNewTab).toHaveBeenCalledTimes(1)
   })
-  it('going back to Company brings the three buttons back', () => {
+  it('going back to Working Space brings the three buttons back', () => {
     useNavMode.setState({ mode: 'home' })
     render(<OmniboxBar {...props} />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))

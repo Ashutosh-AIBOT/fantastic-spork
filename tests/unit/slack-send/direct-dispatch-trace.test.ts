@@ -15,7 +15,7 @@ const params = (over: Record<string, unknown> = {}, cardId = 'card-trace-1'): Di
   }) as unknown as DirectDispatchParams
 
 describe('Slack send leaves a trace', () => {
-  it('a refused send (no write permission) is logged as denied under its card, company and the global view', async () => {
+  it('a refused send (no write permission) is logged as denied under its card, working space and the global view', async () => {
     const res = await postViaDirectApiOrBrowser(params({}, 'card-trace-denied'))
     expect(res.ok).toBe(false)
     const card = traceHub.read('co-trace', 'card:card-trace-denied')

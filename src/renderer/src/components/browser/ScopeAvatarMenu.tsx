@@ -89,7 +89,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
       setShowAddCompanyModal(false)
       setIsOpen(false)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create company')
+      setError(err instanceof Error ? err.message : 'Failed to create working space')
     } finally {
       setIsSubmitting(false)
     }
@@ -125,7 +125,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
             <div className="cosmic-popover-name">{profileName}</div>
             <div className="cosmic-popover-company-badge">
               <span>🏢</span>
-              <span>{activeCompany?.name || 'My Company'}</span>
+              <span>{activeCompany?.name || 'My Working Space'}</span>
             </div>
           </div>
 
@@ -249,7 +249,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
                 }}
               >
                 <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>📊</span>
-                <span>Company Observability</span>
+                <span>Working Space Observability</span>
               </button>
             )}
           </div>
@@ -260,7 +260,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
               className="cosmic-popover-section-title"
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
             >
-              <span>Companies</span>
+              <span>Working Spaces</span>
               <button
                 type="button"
                 onClick={() => setShowAddCompanyModal(true)}
@@ -273,7 +273,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
                   fontWeight: 600,
                   padding: '0 4px'
                 }}
-                title="Create new company"
+                title="Create new working space"
               >
                 + New Company
               </button>
@@ -344,7 +344,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
         </div>
       )}
 
-      {/* 1-Field "Add Company" Modal (Settled in Grilling Round) */}
+      {/* 1-Field "Add Working Space" Modal (Settled in Grilling Round) */}
       {showAddCompanyModal && (
         <div className="cosmic-modal-overlay">
           <div className="cosmic-modal-card">
@@ -392,7 +392,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
                   className="cosmic-btn-primary"
                   style={{ width: 'auto', padding: '8px 18px', opacity: isSubmitting || !newCompanyName.trim() ? 0.6 : 1 }}
                 >
-                  {isSubmitting ? 'Creating...' : 'Create Company'}
+                  {isSubmitting ? 'Creating...' : 'Create Working Space'}
                 </button>
               </div>
             </form>

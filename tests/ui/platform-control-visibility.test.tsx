@@ -36,7 +36,7 @@ describe('platformControlFor', () => {
 describe('pickControlProject', () => {
   const a = { id: 'a' } as never
   const b = { id: 'b' } as never
-  it('prefers the active (company-filtered) card, falls back to the one the rail shows', () => {
+  it('prefers the active (working space-filtered) card, falls back to the one the rail shows', () => {
     expect(pickControlProject(a, b)).toBe(a)
     expect(pickControlProject(null, b)).toBe(b)
     expect(pickControlProject(null, null)).toBeNull()

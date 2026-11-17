@@ -25,13 +25,13 @@ const val = <T>(r: { ok: boolean } & Record<string, unknown>): T => { if (!r.ok)
 describe('hub handlers', () => {
   const cards = [card('c1', 'co-a', 'p1', 'Alpha'), card('c2', 'co-a', 'p2', 'Beta'), card('x1', 'co-b', 'p9', 'Other')]
 
-  it('lists only cards of the company as candidates', async () => {
+  it('lists only cards of the working space as candidates', async () => {
     const { h } = setup(cards)
     const c = val<Array<{ cardId: string; profileName: string }>>(await h.candidates({ companyId: 'co-a' }))
     expect(c.map((x) => x.cardId)).toEqual(['c1', 'c2'])
     expect(c[1].profileName).toBe('Profile p2')
   })
-  it('an older card without a company counts as the first company', async () => {
+  it('an older card without a working space counts as the first working space', async () => {
     const legacy = { id: 'old', name: 'Old', profileId: 'p1', sources: [], powers: {} } as never
     const { h } = setup([legacy, ...cards], 'co-a')
     const c = val<Array<{ cardId: string }>>(await h.candidates({ companyId: 'co-a' }))
@@ -40,7 +40,7 @@ describe('hub handlers', () => {
     const hub = val<{ memberCardIds: string[] }>(await h.create({ companyId: 'co-a', name: 'L', cardIds: ['old'] }))
     expect(hub.memberCardIds).toEqual(['old'])
   })
-  it('creates a hub with cards of two profiles, and refuses a card of another company (traced as denied)', async () => {
+  it('creates a hub with cards of two profiles, and refuses a card of another working space (traced as denied)', async () => {
     const { h, buffer } = setup(cards)
     const hub = val<{ id: string; memberCardIds: string[] }>(await h.create({ companyId: 'co-a', name: 'Launch', cardIds: ['c1', 'c2'] }))
     expect(hub.memberCardIds).toEqual(['c1', 'c2'])

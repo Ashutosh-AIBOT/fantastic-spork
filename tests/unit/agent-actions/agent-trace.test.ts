@@ -39,7 +39,7 @@ describe('every Xomni action leaves one trace event', () => {
     await executeAgentAction({ type: 'nope' } as never, { projectId: 'a6', project: project('a6') })
     expect(events('a6')).toEqual([])
   })
-  it('another company never sees these events', async () => {
+  it('another working space never sees these events', async () => {
     await executeAgentAction({ type: 'show_help' }, { projectId: 'a7', project: project('a7') })
     expect(traceHub.read('other-company', 'card:a7')).toEqual([])
   })

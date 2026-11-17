@@ -42,7 +42,7 @@ export interface HubCardRef {
 }
 
 export class CompanyWallError extends Error {
-  constructor(message = 'A hub can only hold cards of its own company.') {
+  constructor(message = 'A hub can only hold cards of its own working space.') {
     super(message)
     this.name = 'CompanyWallError'
   }

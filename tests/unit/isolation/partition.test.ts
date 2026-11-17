@@ -9,7 +9,7 @@ describe('partitionFor', () => {
     expect(partitionFor({ kind: 'global-account', companyId: 'co_a', profileId: 'p1', linkId: 'yt' })).toBe('persist:co.co_a.global.p1.yt')
     expect(partitionFor({ kind: 'profile', companyId: 'co_a', profileId: 'p1' })).toBe('persist:co.co_a.profile.p1')
   })
-  it('never gives two companies the same name for the same ids', () => {
+  it('never gives two working spaces the same name for the same ids', () => {
     expect(partitionFor(card)).not.toBe(partitionFor({ ...card, companyId: 'co_b' }))
   })
   it('different cards or tabs never collide', () => {

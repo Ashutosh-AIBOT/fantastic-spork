@@ -68,7 +68,7 @@ export class CompanyStore {
   async createCompany(name: string): Promise<Company> {
     const trimmed = name?.trim()
     if (!trimmed) {
-      throw new Error('Company name is required')
+      throw new Error('Working Space name is required')
     }
 
     const companies = await this.load()
@@ -101,7 +101,7 @@ export class CompanyStore {
     const companies = await this.load()
     const idx = companies.findIndex((c) => c.id === id)
     if (idx === -1) {
-      throw new Error(`Company ${id} not found`)
+      throw new Error(`Working Space ${id} not found`)
     }
 
     const target = companies[idx]

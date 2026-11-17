@@ -55,7 +55,7 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     }
   ]
 
-  it('ScopeAvatarMenu: renders profile header, quick actions with 6 buttons, directly listed companies, and no project cards row or duplicate manage profiles', async () => {
+  it('ScopeAvatarMenu: renders profile header, quick actions with 6 buttons, directly listed working spaces, and no project cards row or duplicate manage profiles', async () => {
     const handleSelectProject = vi.fn()
     const handleOpenObservability = vi.fn()
     const handleOpenSettings = vi.fn()
@@ -124,7 +124,7 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     fireEvent.click(avatarBtn)
 
     // 4. Profile tools & Company Observability
-    const compObsBtn = screen.getByRole('button', { name: /Company Observability/i })
+    const compObsBtn = screen.getByRole('button', { name: /Working Space Observability/i })
     expect(compObsBtn).toBeTruthy()
     fireEvent.click(compObsBtn)
     expect(handleOpenObservability).toHaveBeenCalled()
@@ -133,7 +133,7 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     fireEvent.click(avatarBtn)
 
     // 5. Companies directly listed with active checkmark and + New Company
-    expect(screen.getByText('Companies')).toBeTruthy()
+    expect(screen.getByText('Working Spaces')).toBeTruthy()
     expect(screen.getByRole('button', { name: /\+ New Company/i })).toBeTruthy()
     const compItem = screen.getByRole('button', { name: /ASHUTOSH2.0/i })
     expect(compItem).toBeTruthy()
@@ -145,11 +145,11 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     expect(screen.queryByRole('button', { name: /Switch company/i })).toBeNull()
   })
 
-  it('ScopeAvatarMenu: switches company when clicking an inactive company', () => {
+  it('ScopeAvatarMenu: switches working space when clicking an inactive working space', () => {
     const handleSelectCompany = vi.fn()
     const mockCompany2: Company = {
       id: 'comp-2',
-      name: 'Second Company',
+      name: 'Second Working Space',
       createdAt: '',
       updatedAt: ''
     }
@@ -167,7 +167,7 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     )
 
     fireEvent.click(screen.getByRole('button', { name: 'Profile and account menu' }))
-    const comp2Btn = screen.getByRole('button', { name: /Second Company/i })
+    const comp2Btn = screen.getByRole('button', { name: /Second Working Space/i })
     expect(comp2Btn).toBeTruthy()
     fireEvent.click(comp2Btn)
     expect(handleSelectCompany).toHaveBeenCalledWith(mockCompany2)
@@ -210,7 +210,7 @@ describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
     expect(handleToggleFullScreen).toHaveBeenCalled()
 
     // 3. Confirm absence of company-level influence or redundant items
-    expect(screen.queryByRole('button', { name: /Company Observability/i })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Working Space Observability/i })).toBeNull()
     expect(screen.queryByRole('button', { name: /Add Website/i })).toBeNull()
     expect(screen.queryByRole('button', { name: /New Project Card/i })).toBeNull()
     expect(screen.queryByRole('button', { name: /New tab/i })).toBeNull()

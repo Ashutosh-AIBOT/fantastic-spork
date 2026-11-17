@@ -213,7 +213,7 @@ export class MonitorStore {
     if (this.companyOfProfile && incoming.profileId && incoming.companyId) {
       const profileCompany = await this.companyOfProfile(incoming.profileId)
       if (profileCompany && profileCompany !== incoming.companyId) {
-        throw new Error('A card can only use profiles of its own company.')
+        throw new Error('A card can only use profiles of its own working space.')
       }
     }
     const existingId = 'id' in incoming && incoming.id ? incoming.id : null

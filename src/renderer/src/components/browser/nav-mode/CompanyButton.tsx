@@ -16,14 +16,14 @@ export function CompanyButton({ companies, activeCompany, onSelectCompany }: { c
   const current = activeCompany ?? companies[0] ?? null
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
-      <button type="button" className={`cosmic-navbar-selector-btn cosmic-company-selector-btn${current ? ' is-active' : ''}`} aria-label="Company selector" aria-expanded={open} data-testid="company-btn" title="Choose company" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={`cosmic-navbar-selector-btn cosmic-company-selector-btn${current ? ' is-active' : ''}`} aria-label="Working Space selector" aria-expanded={open} data-testid="company-btn" title="Choose working space" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">🏢</span>
-        <span className="cosmic-navbar-selector-label">{current?.name ?? 'No company'}</span>
+        <span className="cosmic-navbar-selector-label">{current?.name ?? 'No working space'}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
-          {companies.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No company yet. Create one from the account menu.</div> : null}
+          {companies.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No working space yet. Create one from the account menu.</div> : null}
           {companies.map((c) => (
             <button key={c.id} type="button" role="menuitemradio" aria-checked={c.id === current?.id} className={`cosmic-navbar-dropdown-item${c.id === current?.id ? ' is-selected' : ''}`} onClick={() => { onSelectCompany(c); setOpen(false) }}>
               <span>🏢 {c.name}</span>{c.id === current?.id ? <span className="cosmic-navbar-check">✓</span> : null}

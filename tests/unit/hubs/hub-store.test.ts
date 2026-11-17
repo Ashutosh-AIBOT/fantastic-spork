@@ -8,7 +8,7 @@ function memory(): HubPersist & { data: HubData } {
 const card = (id: string, companyId = 'co-a') => ({ id, companyId, profileId: 'p' })
 
 describe('HubStore', () => {
-  it('creates, lists per company, and keeps the company wall', async () => {
+  it('creates, lists per working space, and keeps the working space wall', async () => {
     const p = memory(); let n = 0
     const s = new HubStore(p, () => `h${++n}`)
     const hub = await s.create({ companyId: 'co-a', name: 'Launch', createdBy: 'p', cards: [card('c1')] })

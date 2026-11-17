@@ -60,7 +60,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         }}
         onSelectCompany={(c) => {
           setActiveCompany(c)
-          setToast(`Switched company to ${c.name}`)
+          setToast(`Switched working space to ${c.name}`)
         }}
         onCreateCompany={handleCreateCompany}
         onSelectProfile={(p) => {

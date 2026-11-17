@@ -56,14 +56,14 @@ describe('powers', () => {
 })
 
 describe('trace read', () => {
-  it('a card sees only its own events, scoped by the card\'s own company', async () => {
+  it('a card sees only its own events, scoped by the card\'s own working space', async () => {
     const { h, trace } = setup()
     trace.add(ev()); trace.add(ev({ cardId: 'card2' })); trace.add(ev({ companyId: 'co_b' }))
     const r = await h.traceRead({ scope: 'card', projectId: 'card1' })
     if (!r.ok) throw new Error(r.error)
     expect(r.value).toHaveLength(1); expect(r.value[0].cardId).toBe('card1'); expect(r.value[0].companyId).toBe('co_a')
   })
-  it('the global view is per company and never mixes companies', async () => {
+  it('the global view is per working space and never mixes working spaces', async () => {
     const { h, trace } = setup()
     trace.add(ev()); trace.add(ev({ companyId: 'co_b' }))
     const a = await h.traceRead({ scope: 'global', companyId: 'co_a' })
@@ -76,7 +76,7 @@ describe('trace read', () => {
     expect((await h.traceRead({ scope: 'card', projectId: 'card1', outcome: 'denied' }) as any).value).toHaveLength(1)
     expect((await h.traceRead({ scope: 'card', projectId: 'card1', suiteId: 'whatsapp' }) as any).value).toHaveLength(1)
   })
-  it('asks for a card or a company, and reports an unknown card', async () => {
+  it('asks for a card or a working space, and reports an unknown card', async () => {
     const { h } = setup()
     expect(await h.traceRead({ scope: 'global' })).toMatchObject({ ok: false })
     expect(await h.traceRead({ scope: 'card', projectId: 'ghost' })).toMatchObject({ ok: false })

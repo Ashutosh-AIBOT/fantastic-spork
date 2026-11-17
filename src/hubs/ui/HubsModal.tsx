@@ -18,7 +18,7 @@ export function HubsModal({ open, onClose, companyId, readOnly = false }: HubsMo
         <div className="hubs-body">
           <HubList c={c} readOnly={readOnly} />
           <div className="hubs-main">
-            {c.creating ? <CreateHub c={c} /> : c.selected ? <HubPage c={c} readOnly={readOnly} /> : <p className="powers-empty">Choose a hub, or create one. A hub joins cards of different profiles of this company; each card keeps its own agent and logins.</p>}
+            {c.creating ? <CreateHub c={c} /> : c.selected ? <HubPage c={c} readOnly={readOnly} /> : <p className="powers-empty">Choose a hub, or create one. A hub joins cards of different profiles of this working space; each card keeps its own agent and logins.</p>}
           </div>
         </div>
       </div>

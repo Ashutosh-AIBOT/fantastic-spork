@@ -51,7 +51,7 @@ describe('FreshStartOnboardingModal (3-Step Setup)', () => {
     cleanup()
   })
 
-  it('renders Step 1 Company on initial render and advances to Step 2 upon company submission', async () => {
+  it('renders Step 1 Working Space on initial render and advances to Step 2 upon working space submission', async () => {
     render(
       <FreshStartOnboardingModal
         open={true}
@@ -63,7 +63,7 @@ describe('FreshStartOnboardingModal (3-Step Setup)', () => {
       />
     )
 
-    expect(screen.getByText('🏢 Create Your Company')).toBeTruthy()
+    expect(screen.getByText('🏢 Create Your Working Space')).toBeTruthy()
     const companyInput = screen.getByPlaceholderText(/e\.g\. Acme Studio/i)
     const submitBtn = screen.getByRole('button', { name: /Continue to Profile/i })
 
@@ -106,7 +106,7 @@ describe('FreshStartOnboardingModal (3-Step Setup)', () => {
 
     // Click back button
     fireEvent.click(screen.getByRole('button', { name: /← Back/i }))
-    expect(screen.getByText('🏢 Create Your Company')).toBeTruthy()
+    expect(screen.getByText('🏢 Create Your Working Space')).toBeTruthy()
   })
 
   it('submits Step 2 Profile and advances to Step 3 AI configuration', async () => {

@@ -20,7 +20,7 @@ export function MembersTab({ c, readOnly }: { c: HubsCtx; readOnly: boolean }): 
           </li>
         ))}
       </ul>
-      {readOnly ? null : addable.length === 0 ? <p className="powers-hint">Every card of this company is already a member.</p> : (
+      {readOnly ? null : addable.length === 0 ? <p className="powers-hint">Every card of this working space is already a member.</p> : (
         <label className="hubs-add">Add a card <select value="" onChange={(e) => e.target.value && void c.addMember(e.target.value)} aria-label="Add a card">
           <option value="">Choose…</option>{addable.map((x) => <option key={x.cardId} value={x.cardId}>{x.cardName} · {x.profileName}</option>)}
         </select></label>

@@ -10,7 +10,7 @@ describe('card session registry', () => {
   it('an unknown card keeps the old name', () => {
     expect(partitionOfCardTab('proj-1', 'slack')).toBe('persist:card-proj-1-slack')
   })
-  it('a new card gets a company-scoped name once registered', () => {
+  it('a new card gets a working space-scoped name once registered', () => {
     registerCardSession({ id: 'c1', companyId: 'co-a', sessionScheme: 'v2' })
     expect(partitionOfCardTab('c1', 'slack')).toBe('persist:co.co-a.card.c1.tab.slack')
   })

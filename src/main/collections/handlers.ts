@@ -59,7 +59,7 @@ export function createCollectionsHandlers(deps: CollectionsDeps) {
           return ok(deps.trace.read(project.companyId, `card:${project.id}`, filter))
         }
         if (req?.scope === 'global' && text(req.companyId)) return ok(deps.trace.read(text(req.companyId), 'global', filter))
-        return { ok: false, error: 'Choose a card, or a company for the global view.' }
+        return { ok: false, error: 'Choose a card, or a working space for the global view.' }
       } catch (e) { return fail(e) }
     },
     async tabKeysList(projectId: string): Promise<CollectionsResult<TabKeyRow[]>> {

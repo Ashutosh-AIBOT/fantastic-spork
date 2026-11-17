@@ -520,7 +520,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                     color: '#94a3b8'
                   }}
                 >
-                  <div>🏢 Company: <strong style={{ color: '#cbd5e1' }}>{companyName}</strong></div>
+                  <div>🏢 Working Space: <strong style={{ color: '#cbd5e1' }}>{companyName}</strong></div>
                   {partitionKey && (
                     <div style={{ fontSize: 9.5, color: '#64748b', fontFamily: 'monospace', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       Partition: {partitionKey}
