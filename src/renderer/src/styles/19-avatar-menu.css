@@ -16,3 +16,6 @@
 .avatar-card-list { max-height: 112px; overflow-y: auto; }
 .avatar-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 2px 4px 4px; }
 .avatar-type-grid .avatar-chip { border-radius: 7px; justify-content: flex-start; }
+.avatar-current { display: flex; align-items: center; gap: 8px; margin: 2px 4px 4px; padding: 6px 10px; border-radius: 8px; background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.45); color: #fff; font-size: 12.5px; font-weight: 600; }
+.avatar-empty { margin: 2px 8px 6px; font-size: 11.5px; color: #64748b; font-style: italic; }
+.avatar-sub { margin: 4px 8px 0; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }

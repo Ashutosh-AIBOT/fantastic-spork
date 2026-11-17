@@ -21,26 +21,41 @@ describe('avatar menu', () => {
     render(<ScopeAvatarMenu {...props} />)
     expect(screen.getByLabelText('Profile and account menu').textContent).toBe('P')
   })
-  it('lists only the cards of the current profile, with the current one checked, and lets you pick one', () => {
+  it('shows only what is current (card, working space, cards type, profile) and no switch buttons for mode', () => {
     render(<ScopeAvatarMenu {...props} />)
     fireEvent.click(screen.getByLabelText('Profile and account menu'))
-    expect(screen.getByTestId('menu-card-k1').textContent).toContain('✓')
-    expect(screen.queryByTestId('menu-card-k2')).toBeNull()
-    fireEvent.click(screen.getByTestId('menu-card-k1'))
-    expect(base.onSelectProject).toHaveBeenCalledWith('k1')
+    expect(screen.getByTestId('menu-card-current').textContent).toContain('Alpha')
+    expect(screen.getByTestId('menu-company-current').textContent).toContain('Orbit Tech')
+    expect(screen.getByTestId('menu-cards-current').textContent).toContain('Individual Profile Cards')
+    expect(screen.getByTestId('menu-current-profile').textContent).toContain('Priya')
+    expect(screen.queryByTestId('menu-mode-home')).toBeNull()
+    expect(screen.queryByText('Customise profile')).toBeNull()
+    expect(screen.queryByText('Passwords and autofill')).toBeNull()
+    expect(screen.queryByText('Working Space Observability')).toBeNull()
   })
-  it('a new-card type button opens the create-card window with that type', () => {
+  it('Switch Card lists the other cards of the current profile only and picks one', () => {
+    const two = [...(cards as unknown as Array<{ id: string; name: string; profileId: string }>), { id: 'k3', name: 'Beta', profileId: 'p1' }]
+    render(<ScopeAvatarMenu {...({ ...props, allProjects: two } as typeof props)} />)
+    fireEvent.click(screen.getByLabelText('Profile and account menu'))
+    fireEvent.click(screen.getByTestId('menu-switch-card'))
+    expect(screen.queryByTestId('menu-card-k1')).toBeNull()
+    expect(screen.queryByTestId('menu-card-k2')).toBeNull()
+    fireEvent.click(screen.getByTestId('menu-card-k3'))
+    expect(base.onSelectProject).toHaveBeenCalledWith('k3')
+  })
+  it('+ New Card opens the create-card window', () => {
     render(<ScopeAvatarMenu {...props} />)
     fireEvent.click(screen.getByLabelText('Profile and account menu'))
     fireEvent.click(screen.getByTestId('menu-new-card'))
-    fireEvent.click(screen.getByTestId('menu-new-blog_writing'))
-    expect(useCreateCardUi.getState().type).toBe('blog_writing')
+    expect(useCreateCardUi.getState().type).toBe('freelance')
   })
-  it('cards type choice switches Individual / Hub', () => {
-    render(<ScopeAvatarMenu {...props} />)
+  it('Switch Working Space is always there; with another working space it switches to it', () => {
+    const other = { id: 'c2', name: 'Second', createdAt: '', updatedAt: '' }
+    render(<ScopeAvatarMenu {...({ ...props, companies: [company, other] } as typeof props)} />)
     fireEvent.click(screen.getByLabelText('Profile and account menu'))
-    fireEvent.click(screen.getByTestId('menu-cards-hub'))
-    expect(useCardsMode.getState().mode).toBe('hub')
+    fireEvent.click(screen.getByTestId('menu-switch-company'))
+    fireEvent.click(screen.getByTestId('menu-company-c2'))
+    expect(base.onSelectCompany).toHaveBeenCalledWith(other)
   })
   it('in Home mode the menu shows Home and only the simple items', () => {
     useNavMode.setState({ mode: 'home' })
@@ -48,6 +63,25 @@ describe('avatar menu', () => {
     fireEvent.click(screen.getByLabelText('Profile and account menu'))
     expect(screen.getByTestId('menu-section-home')).toBeTruthy()
     expect(screen.queryByTestId('menu-section-card')).toBeNull()
+    expect(screen.getByTestId('menu-mode-current').textContent).toContain('Home')
     expect(screen.getByTestId('menu-settings')).toBeTruthy()
+  })
+  it('Switch buttons are always shown, with a short note when there is nothing else', () => {
+    render(<ScopeAvatarMenu {...props} />)
+    fireEvent.click(screen.getByLabelText('Profile and account menu'))
+    for (const id of ['menu-switch-company', 'menu-switch-profile', 'menu-switch-card']) expect(screen.getByTestId(id)).toBeTruthy()
+    fireEvent.click(screen.getByTestId('menu-switch-company'))
+    expect(screen.getByText('No other working space yet')).toBeTruthy()
+  })
+  it('Switch Profile lists the working space profiles and picking a Global profile also selects its card', () => {
+    const glob = { id: 'g1', companyId: undefined, displayName: 'Global One', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, accountScope: 'global', apps: {}, customLinks: [] }
+    const withGlobal = { ...props, profiles: [profile, glob], allProjects: [...(cards as unknown as unknown[]), { id: 'k9', name: 'Global card', profileId: 'g1' }] } as unknown as typeof props
+    const onSelectProfile = vi.fn(); const onSelectProject = vi.fn()
+    render(<ScopeAvatarMenu {...({ ...withGlobal, onSelectProfile, onSelectProject } as typeof props)} />)
+    fireEvent.click(screen.getByLabelText('Profile and account menu'))
+    fireEvent.click(screen.getByTestId('menu-switch-profile'))
+    fireEvent.click(screen.getByTestId('menu-profile-g1'))
+    expect(onSelectProfile).toHaveBeenCalledWith(glob)
+    expect(onSelectProject).toHaveBeenCalledWith('k9')
   })
 })

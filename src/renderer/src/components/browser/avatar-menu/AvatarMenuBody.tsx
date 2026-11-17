@@ -1,17 +1,21 @@
-import React from 'react'
+import React, { useState } from 'react'
 import type { Company } from '../../../../../shared/company-contract'
 import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../../shared/types'
-import { cardsOfCompany } from '../../../../../shared/company-scope'
+import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
+import { groupProfilesByKind } from '../../../../../shared/company-tree'
+import { cardToSelectForProfile } from '../../../../../shared/profile-card-select'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { useNavMode } from '../../../lib/nav-mode'
-import { Chip, MenuItem, MenuSection, Segmented } from './MenuItem'
-import { NewCardList } from './NewCardList'
+import { useCreateCardUi } from '../../../lib/create-card-ui'
+import { Chip, MenuItem, MenuSection } from './MenuItem'
 
 export interface AvatarMenuBodyProps {
   activeCompany: Company | null
   companies: Company[]
   activeProfile: Profile | null
+  profiles?: Profile[]
+  onSelectProfile?: (profile: Profile) => void
   allProjects?: DashboardProject[]
   activeProjectId?: string | null
   close: () => void
@@ -21,60 +25,76 @@ export interface AvatarMenuBodyProps {
   onOpenAddProfile?: () => void
   onOpenProfilesHub?: () => void
   onOpenSettings?: () => void
-  onOpenObservability?: () => void
   onNewProject?: () => void
   onObserver?: () => void
 }
 
-/** The avatar menu in order: mode, working space, cards mode, profile, card, settings. Nothing is hidden by a setting. */
+/** What is selected right now, shown as a plain line (no switch button). */
+const Current = ({ icon, label, testId }: { icon: string; label: string; testId?: string }): React.JSX.Element => (
+  <div className="avatar-current" data-testid={testId}><span aria-hidden>{icon}</span><span>{label}</span></div>
+)
+
+/** The avatar menu in order: mode, working space, cards type, profile, card, settings. Each section shows what is current; buttons add or switch. */
 export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
-  const { mode, setMode } = useNavMode()
-  const { mode: cardsMode, setMode: setCardsMode } = useCardsMode()
+  const mode = useNavMode((s) => s.mode)
+  const cardsMode = useCardsMode((s) => s.mode)
+  const [switchSpace, setSwitchSpace] = useState(false)
+  const [switchCard, setSwitchCard] = useState(false)
+  const [switchProfile, setSwitchProfile] = useState(false)
   const done = (fn?: () => void) => () => { p.close(); fn?.() }
   const profileName = p.activeProfile?.customName || p.activeProfile?.displayName || 'All Profiles'
   const cards = cardsOfCompany(p.activeCompany, p.companies, (p.allProjects ?? []) as Array<DashboardProject & { companyId?: string }>)
     .filter((c) => !p.activeProfile || c.profileId === p.activeProfile.id)
+  const spaceProfiles = groupProfilesByKind(profilesOfCompany(p.activeCompany, p.companies, (p.profiles ?? []).filter((x) => x.id !== 'global-account-profile')))
+  const pickProfile = (profile: Profile): void => {
+    p.close()
+    p.onSelectProfile?.(profile)
+    const auto = cardToSelectForProfile(profile, (p.allProjects ?? []) as Array<DashboardProject>)
+    if (auto) p.onSelectProject?.(auto)
+  }
+  const currentCard = cards.find((c) => c.id === p.activeProjectId)
   const settings = <MenuSection title="Settings"><MenuItem icon="⚙️" label="Settings" hint="Ctrl+," onClick={done(p.onOpenSettings)} testId="menu-settings" /></MenuSection>
   const modeSection = (
     <MenuSection title={mode === 'home' ? 'Home' : 'Working Space'}>
-      <Segmented value={mode} options={[
-        { id: 'home', icon: '🏠', label: 'Home', testId: 'menu-mode-home', onClick: () => { setMode('home'); p.close() } },
-        { id: 'company', icon: '🏢', label: 'Working Space', testId: 'menu-mode-company', onClick: () => { setMode('company'); p.close() } }
-      ]} />
+      <Current icon={mode === 'home' ? '🏠' : '🏢'} label={mode === 'home' ? 'Home' : 'Working Space'} testId="menu-mode-current" />
     </MenuSection>
   )
-  if (mode === 'home') {
-    return <>{modeSection}<MenuSection title="Account"><MenuItem icon="🔑" label="Passwords and autofill" onClick={done(p.onOpenSettings)} /></MenuSection>{settings}</>
-  }
+  if (mode === 'home') return <>{modeSection}{settings}</>
+  const others = p.companies.filter((c) => c.id !== p.activeCompany?.id)
   return (
     <>
       {modeSection}
       <MenuSection title="Working Space Name">
-        {p.companies.map((c) => <MenuItem key={c.id} icon="🏢" label={c.name} active={c.id === p.activeCompany?.id} onClick={() => { p.onSelectCompany(c); p.close() }} testId={`menu-company-${c.id}`} />)}
+        <Current icon="🏢" label={p.activeCompany?.name ?? 'No working space'} testId="menu-company-current" />
         <div className="avatar-chips">
           <Chip icon="➕" label="+ New Working Space" onClick={() => { p.close(); p.onAddCompany() }} testId="menu-new-company" />
-          {p.onOpenObservability ? <Chip icon="📊" label="Working Space Observability" onClick={done(p.onOpenObservability)} /> : null}
+          <Chip icon="⇄" label={`Switch Working Space ${switchSpace ? '▴' : '▾'}`} onClick={() => setSwitchSpace((o) => !o)} testId="menu-switch-company" />
         </div>
+        {switchSpace && others.length === 0 ? <div className="avatar-empty">No other working space yet</div> : null}
+        {switchSpace ? others.map((c) => <MenuItem key={c.id} icon="🏢" label={c.name} onClick={() => { p.onSelectCompany(c); p.close() }} testId={`menu-company-${c.id}`} />) : null}
       </MenuSection>
       <MenuSection title="Cards Type">
-        <Segmented value={cardsMode} options={[
-          { id: 'individual', icon: '👤', label: 'Individual Profile Cards', testId: 'menu-cards-individual', onClick: () => { setCardsMode('individual'); p.close() } },
-          { id: 'hub', icon: '🧩', label: 'Profile Card Hub', testId: 'menu-cards-hub', onClick: () => { setCardsMode('hub'); p.close() } }
-        ]} />
+        <Current icon={cardsMode === 'hub' ? '🧩' : '👤'} label={cardsMode === 'hub' ? 'Profile Card Hub' : 'Individual Profile Cards'} testId="menu-cards-current" />
       </MenuSection>
       <MenuSection title="Profile">
-        <MenuItem icon="👤" label={profileName} active testId="menu-current-profile" onClick={() => undefined} />
+        <Current icon="👤" label={profileName} testId="menu-current-profile" />
         <div className="avatar-chips">
           {p.onOpenAddProfile ? <Chip icon="➕" label="+ Profile" onClick={done(p.onOpenAddProfile)} testId="menu-add-profile" /> : null}
           {p.onObserver ? <Chip icon="🔭" label="Observer" onClick={done(p.onObserver)} testId="menu-observer" /> : null}
           <Chip icon="👥" label="Profiles Hub" onClick={done(p.onOpenProfilesHub ?? p.onOpenSettings)} testId="menu-profiles-hub" />
-          <Chip icon="✏️" label="Customise profile" onClick={done(p.onOpenSettings)} />
-          <Chip icon="🔑" label="Passwords and autofill" onClick={done(p.onOpenSettings)} />
+          <Chip icon="⇄" label={`Switch Profile ${switchProfile ? '▴' : '▾'}`} onClick={() => setSwitchProfile((o) => !o)} testId="menu-switch-profile" />
         </div>
+        {switchProfile ? <div className="avatar-card-list" data-testid="menu-profile-list">{spaceProfiles.length === 0 ? <div className="avatar-empty">No profiles yet</div> : spaceProfiles.map((sec) => <React.Fragment key={sec.kind}><div className="avatar-sub">{sec.label}</div>{sec.items.map((x) => <MenuItem key={`${sec.kind}-${x.id}`} icon="👤" label={x.customName || x.displayName} active={x.id === p.activeProfile?.id} onClick={() => pickProfile(x)} testId={`menu-profile-${x.id}`} />)}</React.Fragment>)}</div> : null}
       </MenuSection>
       <MenuSection title="Card">
-        <div className="avatar-card-list">{cards.map((c) => <MenuItem key={c.id} icon="📁" label={c.name} active={c.id === p.activeProjectId} onClick={() => { p.close(); p.onSelectProject?.(c.id) }} testId={`menu-card-${c.id}`} />)}</div>
-        <NewCardList onNewFreelancer={p.onNewProject} close={p.close} />
+        <Current icon="📁" label={currentCard?.name ?? 'No card selected'} testId="menu-card-current" />
+        <div className="avatar-chips">
+          <Chip icon="➕" label="+ New Card" onClick={() => { p.close(); useCreateCardUi.getState().open('freelance') }} testId="menu-new-card" />
+          {p.onNewProject ? <Chip icon="📁" label="+ Freelancer Project Card" onClick={done(p.onNewProject)} testId="menu-new-freelancer" /> : null}
+          <Chip icon="⇄" label={`Switch Card ${switchCard ? '▴' : '▾'}`} onClick={() => setSwitchCard((o) => !o)} testId="menu-switch-card" />
+        </div>
+        {switchCard && cards.filter((c) => c.id !== p.activeProjectId).length === 0 ? <div className="avatar-empty">No other cards for this profile</div> : null}
+        {switchCard ? <div className="avatar-card-list">{cards.filter((c) => c.id !== p.activeProjectId).map((c) => <MenuItem key={c.id} icon="📁" label={c.name} onClick={() => { p.close(); p.onSelectProject?.(c.id) }} testId={`menu-card-${c.id}`} />)}</div> : null}
       </MenuSection>
       {settings}
     </>

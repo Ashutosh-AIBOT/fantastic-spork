@@ -1,7 +1,7 @@
 import React from 'react'
 import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
-import { cardToSelectForProfile } from './profile-card-select'
+import { cardToSelectForProfile } from '../../../../../shared/profile-card-select'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, NavModeButton } from '../nav-mode'
