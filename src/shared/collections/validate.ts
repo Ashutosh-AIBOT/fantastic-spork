@@ -1,6 +1,6 @@
 import { validateManifest } from '../suites'
 import {
-  FULL_CONTROL_REQUIRED, SUITE_GROUPS, SUITE_PROVIDES,
+  FULL_CONTROL_REQUIRED, SLOT_TIER, SUITE_GROUPS, SUITE_PROVIDES, SUITE_SLOTS, SUITE_TIERS,
   type CardDescriptor, type CollectionRegistry, type SuiteDescriptor
 } from './types'
 
@@ -27,6 +27,29 @@ export function validateSuiteDescriptor(d: SuiteDescriptor): string[] {
   if (d.group === 'full-control') {
     for (const need of FULL_CONTROL_REQUIRED) {
       if (!provides.includes(need)) errors.push(`a full-control suite must provide "${need}".`)
+    }
+  }
+  errors.push(...validateTier(d))
+  return errors
+}
+
+/** Problems with `tier`, `modules` and `slots`. A suite that declares none of them is fine. */
+function validateTier(d: SuiteDescriptor): string[] {
+  const errors: string[] = []
+  const modules = d.modules ?? {}
+  if (d.tier !== undefined && !SUITE_TIERS.includes(d.tier)) errors.push('tier must be a number from 0 to 4.')
+  for (const [name, path] of Object.entries(modules)) {
+    if (typeof path !== 'string' || !path || path.startsWith('/') || path.includes('..')) errors.push(`module "${name}" must be a path inside the suite folder.`)
+  }
+  for (const [slot, how] of Object.entries(d.slots ?? {})) {
+    if (!SUITE_SLOTS.includes(slot as never)) errors.push(`slot "${slot}" is not known.`)
+    else if (how !== 'generic') errors.push(`slot "${slot}" can only be set to "generic".`)
+  }
+  if (d.tier !== undefined && d.tier >= SLOT_TIER) {
+    for (const slot of SUITE_SLOTS) {
+      if (!modules[`slot.${slot}`] && d.slots?.[slot] !== 'generic') {
+        errors.push(`a tier ${SLOT_TIER}+ suite must supply slot "${slot}" (module "slot.${slot}") or mark it "generic".`)
+      }
     }
   }
   return errors

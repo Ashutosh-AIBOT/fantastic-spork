@@ -40,4 +40,9 @@ describe('renderDoors', () => {
     const doors = renderDoors({ ...registry, suites: [...registry.suites, 'website-scrapers/upwork'] }, () => true)
     expect(doors['src/suites-collection/index.ts']).toContain("export * as upwork from './website-scrapers/upwork'")
   })
+  it('the screens door lists only suites whose renderer folder has an index.ts', () => {
+    const doors = renderDoors(registry, (p) => p === 'src/suites-collection/full-control/slack/renderer')
+    expect(doors['src/suites-collection/surfaces.ts']).toContain("export * as slack from './full-control/slack/renderer'")
+    expect(doors['src/suites-collection/surfaces.ts']).not.toContain('teams')
+  })
 })
