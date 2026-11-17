@@ -26,7 +26,7 @@
   "needsLogin": true,
   "tier": 2,
   "modules": {
-    "slot.controlPage": "renderer/control-page.tsx",
+    "slot.controlPage": "renderer/control-page",
     "slot.apis": "renderer/slots",
     "slot.storage": "renderer/slots",
     "slot.security": "renderer/slots",

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, waitFor, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { TeamsControlModal } from '../../src/suites-collection/full-control/teams/renderer/TeamsControlModal'
+import { PlatformControlModal } from '../../src/renderer/src/platforms/components/PlatformControlModal'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
@@ -90,9 +90,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
 
   it('renders modal with Teams Live Scraper header and hides native embed', async () => {
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={mockSource}
       />
@@ -105,9 +106,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
 
   it('loads discovered channels and displays 4-tier matrix permissions', async () => {
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={mockSource}
       />
@@ -128,9 +130,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
 
   it('toggles permission checkboxes and saves permissions', async () => {
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={mockSource}
       />
@@ -151,9 +154,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
 
   it('switches to Schedules tab and changes interval', async () => {
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={mockSource}
       />
@@ -177,9 +181,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
 
   it('switches to Scrape Logs tab and renders log explorer', async () => {
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={mockSource}
       />
@@ -205,9 +210,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
     })
 
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={mockSource}
       />
@@ -228,9 +234,10 @@ describe('TeamsControlModal UI & Permissions Matrix', () => {
 
     const emptySource = { ...mockSource, channels: [] }
     render(
-      <TeamsControlModal
+      <PlatformControlModal
         open={true}
         onClose={vi.fn()}
+        onSaved={vi.fn()}
         project={mockProject}
         source={emptySource}
       />

@@ -1,0 +1,85 @@
+// Chats tab of the Teams control page: heading, Clear/Select all/Save, search, error line, loading and empty states, and the groups.
+import React from 'react'
+import type { TeamsControlCtx } from './useControlModal'
+import { ChatGroup } from './ChatGroup'
+
+export function ChannelsTab({ c }: { c: TeamsControlCtx }): React.JSX.Element {
+  const { channelSearch, setChannelSearch, channelsLoading, savingChannels, channelsError, filteredChannels, grouped, clearAllPermissions, selectAllDashboard, handleSaveChannels } = c
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+            Teams Permissions &amp; Channel Matrix
+          </h3>
+          <p style={{ margin: '4px 0 0', fontSize: 12, color: '#94a3b8' }}>
+            Configure permissions for Dashboard Analytics, Agent Read Context, and Agent Write Dispatch across Microsoft Teams channels &amp; chats.
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <button
+            type="button"
+            className="btn ghost btn-sm"
+            onClick={clearAllPermissions}
+            style={{ fontSize: 12, padding: '5px 10px' }}
+          >
+            Clear all
+          </button>
+          <button
+            type="button"
+            className="btn ghost btn-sm"
+            onClick={selectAllDashboard}
+            style={{ fontSize: 12, padding: '5px 10px' }}
+          >
+            Select all
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => void handleSaveChannels()}
+            disabled={savingChannels}
+            style={{ fontSize: 12, padding: '6px 14px', background: '#6366f1', color: '#fff', borderRadius: 6, border: 'none', cursor: 'pointer' }}
+          >
+            {savingChannels ? 'Saving…' : 'Save Permissions'}
+          </button>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+        <input
+          type="text"
+          placeholder="Search Teams channels or chats…"
+          value={channelSearch}
+          onChange={(e) => setChannelSearch(e.target.value)}
+          style={{ flex: 1, background: '#1e293b', border: '1px solid #334155', borderRadius: 6, padding: '8px 12px', color: '#f8fafc', fontSize: 13 }}
+        />
+      </div>
+
+      {channelsError && (
+        <div style={{ padding: '8px 12px', background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.4)', borderRadius: 6, color: '#fca5a5', fontSize: 12 }}>
+          ⚠️ {channelsError}
+        </div>
+      )}
+
+      {channelsLoading ? (
+        <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
+          Discovering Teams channels &amp; chats…
+        </div>
+      ) : filteredChannels.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '48px 16px', color: '#94a3b8' }}>
+          <p style={{ fontWeight: 600, fontSize: 14, color: '#e2e8f0', marginBottom: 6 }}>
+            No active conversations found
+          </p>
+          <p style={{ fontSize: 12 }}>
+            Only conversations with a minimum of 1 message are displayed. New conversations will appear automatically as soon as messages are received or sent.
+          </p>
+        </div>
+      ) : (
+        <>
+          <ChatGroup c={c} label="Teams Channels" items={grouped.channelsList} emptyMessage="No Teams channels discovered." />
+          <ChatGroup c={c} label="Direct Chats & DMs" items={grouped.dms} emptyMessage="No direct chats discovered." />
+        </>
+      )}
+    </div>
+  )
+}

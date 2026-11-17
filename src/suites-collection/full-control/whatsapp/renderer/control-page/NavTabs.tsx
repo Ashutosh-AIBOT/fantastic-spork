@@ -1,0 +1,91 @@
+// The three tab buttons of the WhatsApp control page nav (channels, schedules, logs) with their counters.
+import React from 'react'
+import type { WhatsAppControlCtx } from './useControlModal'
+
+export function NavTabs({ c }: { c: WhatsAppControlCtx }): React.JSX.Element {
+  const { activeTab, setActiveTab, selectedDashboard, scheduleEnabled, intervalMinutes } = c
+  return (
+    <>
+      <button
+        type="button"
+        data-testid="tab-channels"
+        onClick={() => setActiveTab('channels')}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '10px 14px',
+          borderRadius: 8,
+          background: activeTab === 'channels' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
+          color: activeTab === 'channels' ? '#86efac' : '#cbd5e1',
+          border: activeTab === 'channels' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid transparent',
+          cursor: 'pointer',
+          fontSize: 13,
+          fontWeight: 600,
+          textAlign: 'left'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ fontSize: 16 }}>📋</span>
+          <span>Chats &amp; Contacts</span>
+        </div>
+        <span style={{ fontSize: 10, color: '#25d366', background: 'rgba(37, 211, 102, 0.12)', padding: '2px 6px', borderRadius: 4 }}>
+          {selectedDashboard.size} Dash
+        </span>
+      </button>
+
+      <button
+        type="button"
+        data-testid="tab-schedules"
+        onClick={() => setActiveTab('schedules')}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '10px 14px',
+          borderRadius: 8,
+          background: activeTab === 'schedules' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
+          color: activeTab === 'schedules' ? '#86efac' : '#cbd5e1',
+          border: activeTab === 'schedules' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid transparent',
+          cursor: 'pointer',
+          fontSize: 13,
+          fontWeight: 600,
+          textAlign: 'left'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ fontSize: 16 }}>⏱️</span>
+          <span>Schedules &amp; Trigger</span>
+        </div>
+        <span style={{ fontSize: 11, color: scheduleEnabled ? '#4ade80' : '#94a3b8', background: 'rgba(255, 255, 255, 0.06)', padding: '2px 6px', borderRadius: 4 }}>
+          {scheduleEnabled ? `${intervalMinutes}m` : 'Paused'}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        data-testid="tab-logs"
+        onClick={() => setActiveTab('logs')}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '10px 14px',
+          borderRadius: 8,
+          background: activeTab === 'logs' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
+          color: activeTab === 'logs' ? '#86efac' : '#cbd5e1',
+          border: activeTab === 'logs' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid transparent',
+          cursor: 'pointer',
+          fontSize: 13,
+          fontWeight: 600,
+          textAlign: 'left'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ fontSize: 16 }}>🕷️</span>
+          <span>Scrape Logs</span>
+        </div>
+      </button>
+    </>
+  )
+}
