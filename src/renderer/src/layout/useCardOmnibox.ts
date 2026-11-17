@@ -9,6 +9,7 @@ import { getBaseLayoutItems } from '../../../shared/base-app-presets'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
 import { viewportBounds } from './AppGeometry'
+import { platformOfTab } from './platform-control'
 import { pinnedProjectsFor, selectProjectFromNavbar, visibleNavbarProjects } from './navbar-project'
 
 export interface UseCardOmniboxProps {
@@ -76,9 +77,8 @@ export function useCardOmnibox({
   const activeAgentPlatform = useMemo(() => {
     if (isDashboardActive) return 'dashboard'
     if (topbarMode === 'browser') return 'web'
-    if (basicActiveTab === 'slack') return 'slack'
-    if (basicActiveTab === 'teams' || basicActiveTab === 'c:teams') return 'teams'
-    if (basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp') return 'whatsapp'
+    const tabPlatform = platformOfTab(basicActiveTab)
+    if (tabPlatform) return tabPlatform
     if (basicActiveTab?.startsWith('c:link:') || basicActiveTab?.startsWith('c:preset:')) return 'web'
     return 'web'
   }, [isDashboardActive, topbarMode, basicActiveTab])
@@ -87,13 +87,7 @@ export function useCardOmnibox({
     const card = resolvedActiveCardProject
     if (!card?.sources || card.sources.length === 0) return null
     const platform =
-      basicActiveTab === 'slack'
-        ? 'slack'
-        : basicActiveTab === 'teams' || basicActiveTab === 'c:teams'
-          ? 'teams'
-          : basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp'
-            ? 'whatsapp'
-            : null
+      platformOfTab(basicActiveTab)
     if (platform) {
       const match = card.sources.find((s) => s.platform === platform)
       return match || null
@@ -106,13 +100,7 @@ export function useCardOmnibox({
     if (topbarMode === 'browser') return true
     if (!resolvedActiveCardProject) return false
     const platform =
-      basicActiveTab === 'slack'
-        ? 'slack'
-        : basicActiveTab === 'teams' || basicActiveTab === 'c:teams'
-          ? 'teams'
-          : basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp'
-            ? 'whatsapp'
-            : null
+      platformOfTab(basicActiveTab)
     if (platform) {
       if (!activePlatformSource) return false
       return activePlatformSource.status === 'connected'

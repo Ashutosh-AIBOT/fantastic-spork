@@ -10,6 +10,7 @@ import type {
   ScrapeRunQuery,
   ScrapeRunStatus
 } from '../../shared/dashboard-contract'
+import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
 
 /** Kept as aliases so older imports keep compiling. */
 export type RunLogMessageSnippet = ScrapeRunMessageSnippet
@@ -96,11 +97,7 @@ function normalizeEntry(raw: unknown): ScrapeRunLog | null {
     sourceKind: r.sourceKind === 'token' ? 'token' : 'browser',
     platform:
       (r.platform as any) ||
-      (String(r.sourceId ?? '').includes('teams')
-        ? 'teams'
-        : String(r.sourceId ?? '').includes('whatsapp')
-          ? 'whatsapp'
-          : 'slack'),
+      platformOfSourceId(String(r.sourceId ?? '')),
     engineMode: r.engineMode === 'browser' ? 'browser' : 'direct_api',
     workspaceId: String(r.workspaceId ?? ''),
     workspaceName:

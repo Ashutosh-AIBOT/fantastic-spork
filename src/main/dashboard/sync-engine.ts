@@ -36,6 +36,7 @@ import { summarizeProject } from './summary-engine'
 import { log } from '../logging'
 import { computeMetrics } from './metrics'
 import { shouldAutoReplyToMessage } from './agent-action-engine'
+import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
 
 export interface DashboardPoller {
   fetchHistory(input: {
@@ -1387,11 +1388,7 @@ export class DashboardSyncEngine {
         sourceKind: 'browser',
         platform:
           (source.platform as AppId | undefined) ||
-          (source.id.includes('teams')
-            ? 'teams'
-            : source.id.includes('whatsapp')
-              ? 'whatsapp'
-              : 'slack'),
+          platformOfSourceId(source.id),
         engineMode: activeEngineMode,
         workspaceId: source.workspaceId,
         workspaceName: effectiveWorkspaceName,

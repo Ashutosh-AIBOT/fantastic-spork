@@ -73,6 +73,7 @@ import { RunLogStore } from '../dashboard/run-log-store'
 import type { DashboardDeltaStore } from '../dashboard/delta-store'
 import { platformBackendRegistry } from '../platforms/registry'
 import type { BrowserViewManager } from '../profiles/browser-view-manager'
+import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
 
 export interface DashboardIpcDeps {
   monitorStore: MonitorStore
@@ -234,15 +235,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
       const platform =
         payload.platform ||
         source?.platform ||
-        (payload.sourceId?.includes('teams')
-          ? 'teams'
-          : payload.sourceId?.includes('whatsapp')
-            ? 'whatsapp'
-            : source?.id?.includes('teams')
-              ? 'teams'
-              : source?.id?.includes('whatsapp')
-                ? 'whatsapp'
-                : 'slack')
+        platformOfSourceId(payload.sourceId, platformOfSourceId(source?.id))
 
       const existingView =
         deps.findViewForApp?.(platform, payload.projectId, profileId) ??
@@ -1203,11 +1196,7 @@ function filterRuns<
     if (query.platform && query.platform !== 'all') {
       const rowPlatform =
         row.platform ||
-        (row.sourceId?.includes('teams')
-          ? 'teams'
-          : row.sourceId?.includes('whatsapp')
-            ? 'whatsapp'
-            : 'slack')
+        platformOfSourceId(row.sourceId)
       if (rowPlatform !== query.platform) return false
     }
     return true

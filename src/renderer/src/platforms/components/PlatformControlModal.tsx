@@ -4,6 +4,7 @@ import type { ControlHost } from '../../../../components/kit'
 import { ScrapeLogExplorer, WorkspaceSchedulesSection } from '../../../../cards-collection/freelancer/renderer'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { surfaceControlPage } from '../../lib/suite-slots'
+import { platformOfSourceId } from '../../../../shared/platforms/platform-of-source'
 
 export interface PlatformControlModalProps {
   open: boolean
@@ -31,11 +32,7 @@ export const PlatformControlModal: React.FC<PlatformControlModalProps> = ({
 
   const platform =
     source.platform ||
-    (source.id.includes('teams')
-      ? 'teams'
-      : source.id.includes('whatsapp')
-        ? 'whatsapp'
-        : 'slack')
+    platformOfSourceId(source.id)
 
   const ControlPage = surfaceControlPage(platform) ?? surfaceControlPage('slack')
   if (!ControlPage) return null

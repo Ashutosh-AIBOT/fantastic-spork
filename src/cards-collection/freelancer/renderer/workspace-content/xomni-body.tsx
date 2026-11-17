@@ -8,6 +8,7 @@ import { resolveControlSource } from '../../../../renderer/src/layout/platform-c
 import { isSocialChatId, socialSourceIdOf, xomniModeOf, type SelectionId } from '../workspace-nav'
 import type { ContentData } from './use-workspace-content'
 import type { AppId } from '../../../../shared/types'
+import { platformOfSourceId } from '../../../../shared/platforms/platform-of-source'
 
 /** Picks what the centre shows for the current selection. */
 
@@ -24,7 +25,7 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
       const sourceId = socialSourceIdOf(nav.selection)
       let targetSource = (project.sources ?? []).find((s) => s.id === sourceId) ?? null
       if (!targetSource && sourceId.startsWith('src-synth-')) {
-        const platform = sourceId.includes('teams') ? 'teams' : sourceId.includes('whatsapp') ? 'whatsapp' : 'slack'
+        const platform = platformOfSourceId(sourceId)
         targetSource = {
           id: sourceId,
           kind: 'browser',
@@ -46,8 +47,7 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
           updatedAt: new Date().toISOString()
         }
       } else if (!targetSource) {
-        const lowerId = sourceId.toLowerCase()
-        const platform = lowerId.includes('teams') ? 'teams' : lowerId.includes('whatsapp') ? 'whatsapp' : 'slack'
+        const platform = platformOfSourceId(sourceId.toLowerCase())
         const existingForPlatform = (project.sources ?? []).find(
           (s) =>
             (s.platform || 'slack').toLowerCase() === platform &&

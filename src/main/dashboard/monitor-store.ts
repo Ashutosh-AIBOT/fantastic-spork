@@ -10,6 +10,7 @@ import {
   type ProjectSource,
   DASHBOARD_SCHEDULE_INTERVALS
 } from '../../shared/dashboard-contract'
+import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
 
 /** Workspace facts discovered when a manual token was validated. */
 export interface ManualTokenMeta {
@@ -106,9 +107,7 @@ export class MonitorStore {
           throw new Error('Source not found')
         }
 
-        const platform =
-          (patch.platform as any) ||
-          (sourceId.includes('teams') ? 'teams' : sourceId.includes('whatsapp') ? 'whatsapp' : 'slack')
+        const platform = (patch.platform as any) || platformOfSourceId(sourceId)
         const newSource: ProjectSource = {
           id: sourceId,
           workspaceName:
