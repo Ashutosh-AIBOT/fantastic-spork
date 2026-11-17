@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs'
+import { readCss } from '../helpers/read-css'
 import { resolve } from 'node:path'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
@@ -13,7 +14,7 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest'
  * keep the footer pinned, plus the wrapper class used by SidebarContainer.
  */
 const SRC = resolve(__dirname, '../../src/renderer/src')
-const baseCss = readFileSync(resolve(SRC, 'styles/01-base.css'), 'utf8')
+const baseCss = readCss(resolve(SRC, 'styles/01-base.css'))
 const containerSrc = readFileSync(resolve(SRC, 'layout/SidebarContainer.tsx'), 'utf8')
 
 function mountSidebarSkeleton(): { panel: HTMLElement; aside: HTMLElement; footer: HTMLElement } {
