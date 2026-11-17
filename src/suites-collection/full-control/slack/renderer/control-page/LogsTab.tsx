@@ -1,10 +1,11 @@
+// Logs tab of the Slack control page: heading and the scrape log list (injected by the core) for this source.
 import React from 'react'
-import { ScrapeLogExplorer } from '../RunLogsModal'
 
 import type { WorkspaceControlModalCtx } from './useControlModal'
 
 export function LogsTab({ c }: { c: WorkspaceControlModalCtx }): React.JSX.Element {
-  const { project, source } = c
+  const { project, source, host } = c
+  const ScrapeLogExplorer = host.ScrapeLogs
   return (
     <>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>

@@ -23,7 +23,7 @@
   "src/cards-collection/freelancer/renderer/PlatformSettingsPanel.tsx": 356,
   "src/cards-collection/freelancer/renderer/PlatformSplitContainer.tsx": 355,
   "src/cards-collection/freelancer/renderer/ProjectCardLogsModal.tsx": 421,
-  "src/cards-collection/freelancer/renderer/ProjectSettingsTab.tsx": 747,
+  "src/cards-collection/freelancer/renderer/ProjectSettingsTab.tsx": 726,
   "src/cards-collection/freelancer/renderer/RightSidebar.tsx": 327,
   "src/cards-collection/freelancer/renderer/RunLogsModal.tsx": 800,
   "src/cards-collection/freelancer/renderer/SchedulesPage.tsx": 411,

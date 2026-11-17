@@ -19,9 +19,7 @@ import { LayoutMode, DEFAULT_LAYOUT } from './sidebar-layout'
 import { RunLogsModal } from './RunLogsModal'
 import { CardAddModal } from './CardAddModal'
 import { SourceChannelPicker } from './SourceChannelPicker'
-import { WorkspaceControlModal } from './WorkspaceControlModal'
-import { TeamsControlModal } from '../../../suites-collection/full-control/teams/renderer'
-import { WhatsAppControlModal } from '../../../suites-collection/full-control/whatsapp/renderer'
+import { PlatformControlModal } from '../../../renderer/src/platforms/components/PlatformControlModal'
 
 import type { SettingsTabKey } from './settings/settings-types'
 import { GeneralTab } from './settings/GeneralTab'
@@ -712,32 +710,13 @@ export default function ProjectSettingsTab({
         ? (() => {
             const ctrlSource = (project.sources ?? []).find((s) => s.id === controlSourceId)
             if (!ctrlSource) return null
-            if (ctrlSource.platform === 'teams') {
-              return (
-                <TeamsControlModal
-                  open
-                  project={project}
-                  source={ctrlSource}
-                  onClose={() => setControlSourceId(null)}
-                />
-              )
-            }
-            if (ctrlSource.platform === 'whatsapp') {
-              return (
-                <WhatsAppControlModal
-                  open
-                  project={project}
-                  source={ctrlSource}
-                  onClose={() => setControlSourceId(null)}
-                />
-              )
-            }
             return (
-              <WorkspaceControlModal
+              <PlatformControlModal
                 open
                 project={project}
                 source={ctrlSource}
                 onClose={() => setControlSourceId(null)}
+                onSaved={() => {}}
               />
             )
           })()

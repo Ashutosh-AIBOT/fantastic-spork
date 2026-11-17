@@ -1,3 +1,4 @@
+// Header of the Slack control page: title, subtitle, feedback line, Scrape Now and Close.
 import type { WorkspaceControlModalCtx } from './useControlModal'
 
 export function ControlHeader({ c }: { c: WorkspaceControlModalCtx }): React.JSX.Element | null {

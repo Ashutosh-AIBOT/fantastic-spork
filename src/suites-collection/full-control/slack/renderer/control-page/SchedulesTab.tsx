@@ -1,10 +1,11 @@
+// Schedules tab of the Slack control page: the schedule section (injected by the core) wired to the hook handlers.
 import React from 'react'
-import { WorkspaceSchedulesSection } from '../control/WorkspaceSchedulesSection'
 
 import type { WorkspaceControlModalCtx } from './useControlModal'
 
 export function SchedulesTab({ c }: { c: WorkspaceControlModalCtx }): React.JSX.Element {
-  const { scheduleEnabled, intervalMinutes, savingSchedule, manualSyncing, handleUpdateSchedule, handleManualScrapeNow } = c
+  const { scheduleEnabled, intervalMinutes, savingSchedule, manualSyncing, handleUpdateSchedule, handleManualScrapeNow, host } = c
+  const WorkspaceSchedulesSection = host.SchedulesSection
   return (
     <>
       <WorkspaceSchedulesSection

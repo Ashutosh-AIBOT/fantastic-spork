@@ -1,8 +1,9 @@
 import React from 'react'
 import type { DashboardProject, ProjectSource } from '../../../../shared/dashboard-contract'
-import { TeamsControlModal } from '../../../../suites-collection/full-control/teams/renderer'
-import { WhatsAppControlModal } from '../../../../suites-collection/full-control/whatsapp/renderer'
-import { WorkspaceControlModal } from '../../../../cards-collection/freelancer/renderer'
+import type { ControlHost } from '../../../../components/kit'
+import { ScrapeLogExplorer, WorkspaceSchedulesSection } from '../../../../cards-collection/freelancer/renderer'
+import { useDashboardStore } from '../../hooks/useDashboard'
+import { surfaceControlPage } from '../../lib/suite-slots'
 
 export interface PlatformControlModalProps {
   open: boolean
@@ -11,6 +12,13 @@ export interface PlatformControlModalProps {
   onClose: () => void
   onSaved: () => void
 }
+
+/** The core pieces a suite's control page may not import itself: the real store hook, the scrape logs and the schedule section. */
+const buildHost = (): ControlHost => ({
+  useStore: useDashboardStore,
+  ScrapeLogs: ScrapeLogExplorer,
+  SchedulesSection: WorkspaceSchedulesSection
+})
 
 export const PlatformControlModal: React.FC<PlatformControlModalProps> = ({
   open,
@@ -29,37 +37,17 @@ export const PlatformControlModal: React.FC<PlatformControlModalProps> = ({
         ? 'whatsapp'
         : 'slack')
 
-  if (platform === 'teams') {
-    return (
-      <TeamsControlModal
-        open={open}
-        project={project}
-        source={source}
-        onClose={onClose}
-        onSaved={onSaved}
-      />
-    )
-  }
-
-  if (platform === 'whatsapp') {
-    return (
-      <WhatsAppControlModal
-        open={open}
-        project={project}
-        source={source}
-        onClose={onClose}
-        onSaved={onSaved}
-      />
-    )
-  }
+  const ControlPage = surfaceControlPage(platform) ?? surfaceControlPage('slack')
+  if (!ControlPage) return null
 
   return (
-    <WorkspaceControlModal
+    <ControlPage
       open={open}
       project={project}
       source={source}
       onClose={onClose}
       onSaved={onSaved}
+      host={buildHost()}
     />
   )
 }

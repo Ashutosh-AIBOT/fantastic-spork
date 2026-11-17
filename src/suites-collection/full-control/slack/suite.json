@@ -37,14 +37,12 @@
     "permissions": "shared/permissions.ts",
     "screens": "renderer",
     "channels": "renderer/channels",
+    "slot.controlPage": "renderer/control-page",
     "slot.apis": "renderer/slots",
     "slot.storage": "renderer/slots",
     "slot.security": "renderer/slots",
     "slot.agentPrompt": "renderer/slots",
     "slot.agentWorking": "renderer/slots"
   },
-  "tier": 2,
-  "slots": {
-    "controlPage": "generic"
-  }
+  "tier": 2
 }

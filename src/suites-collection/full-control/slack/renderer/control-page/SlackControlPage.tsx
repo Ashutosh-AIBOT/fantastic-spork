@@ -1,15 +1,16 @@
+// Slack control page (modal): backdrop, panel, header, left nav and the active tab. Takes the core pieces as `host`.
 import React from 'react'
 
-import { useControlModal, type WorkspaceControlModalProps } from './control-modal/useControlModal'
-import { ControlHeader } from './control-modal/ControlHeader'
-import { ControlNav } from './control-modal/ControlNav'
-import { ChannelsTab } from './control-modal/ChannelsTab'
-import { SchedulesTab } from './control-modal/SchedulesTab'
-import { LogsTab } from './control-modal/LogsTab'
+import { useControlModal, type SlackControlPageProps } from './useControlModal'
+import { ControlHeader } from './ControlHeader'
+import { ControlNav } from './ControlNav'
+import { ChannelsTab } from './ChannelsTab'
+import { SchedulesTab } from './SchedulesTab'
+import { LogsTab } from './LogsTab'
 
-export type { WorkspaceControlModalProps }
+export type { SlackControlPageProps }
 
-export function WorkspaceControlModal(props: WorkspaceControlModalProps): React.JSX.Element | null {
+export function SlackControlPage(props: SlackControlPageProps): React.JSX.Element | null {
   const c = useControlModal(props)
   const { open, onClose, activeTab } = c
   if (!open) return null
