@@ -16,7 +16,7 @@ beforeEach(() => {
 const suites = [['whatsapp', whatsappSlots, 'send-messages'], ['teams', teamsSlots, 'send-messages'], ['agentwork', agentworkSlots, 'run-audits']] as const
 
 describe.each(suites)('%s rail slots', (id, slots, permission) => {
-  it('supplies the five pages and leaves the control page to the generic one', () => {
+  it('supplies the five rail pages; the control page is supplied separately by the suite modal (AgentWork has none)', () => {
     expect(Object.keys(slots).sort()).toEqual(['agentPrompt', 'agentWorking', 'apis', 'security', 'storage'])
   })
   it('APIs and Storage pages render facts', () => {

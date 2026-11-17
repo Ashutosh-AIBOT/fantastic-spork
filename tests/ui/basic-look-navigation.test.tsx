@@ -377,7 +377,7 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
     expect(queryByRole('dialog', { name: /workspace control/i })).toBeNull()
   })
 
-  it('renders PlatformControlSidebar for Teams and WhatsApp with Connected badge and Re-authenticate', () => {
+  it('renders the Teams and WhatsApp tabs with Connected badge and Re-authenticate', () => {
     useProfileStore.setState({
       profiles: [
         {

@@ -17,7 +17,7 @@ beforeEach(() => {
 })
 
 describe('Slack rail slots', () => {
-  it('supplies the five pages and leaves the control page to the generic one', () => {
+  it('supplies the five rail pages; the control page is supplied separately (controlPage), not in this map', () => {
     expect(Object.keys(slackSlots).sort()).toEqual(['agentPrompt', 'agentWorking', 'apis', 'security', 'storage'])
   })
   it('APIs page lists the Web API methods', () => {

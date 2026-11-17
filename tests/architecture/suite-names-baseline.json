@@ -104,7 +104,6 @@
   "renderer/src/layout/useCardOmnibox.ts": 16,
   "renderer/src/lib/workspace-theme.ts": 2,
   "renderer/src/platforms/components/PlatformControlModal.tsx": 1,
-  "renderer/src/platforms/components/PlatformControlSidebar.tsx": 7,
   "renderer/src/platforms/components/PlatformThinBar.tsx": 7,
   "shared/a2a/address.ts": 1,
   "shared/base-app-presets.ts": 12,
