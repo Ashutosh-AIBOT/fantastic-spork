@@ -119,6 +119,22 @@ describe('createFetcher', () => {
   })
 })
 
+describe('bounded body', () => {
+  it('streams the body and cancels as soon as the 2 MB limit is passed', async () => {
+    let cancelled = false
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new Uint8Array(2_000_001))
+      },
+      cancel() { cancelled = true }
+    })
+    const fetchImpl = (async () => new Response(body, { status: 200 })) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    await expect(http.get('https://x.com/huge')).rejects.toThrow(/body too large/)
+    expect(cancelled).toBe(true)
+  })
+})
+
 describe('retryDelayMs', () => {
   it('parses seconds, HTTP-dates and clamps to a sane maximum', () => {
     expect(retryDelayMs('2')).toBe(2000)

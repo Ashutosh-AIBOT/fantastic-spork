@@ -20,6 +20,29 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   })
 }
 
+export class BodyTooLargeError extends Error {
+  constructor() { super('body too large'); this.name = 'BodyTooLargeError' }
+}
+
+/** Read at most MAX_BODY bytes; cancel the stream as soon as the limit is passed. */
+export async function readLimited(res: Response, max = MAX_BODY): Promise<string> {
+  const declared = Number(res.headers.get('content-length'))
+  if (Number.isFinite(declared) && declared > max) throw new BodyTooLargeError()
+  if (!res.body) return ''
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let out = ''
+  let bytes = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    bytes += value.byteLength
+    if (bytes > max) { await reader.cancel(); throw new BodyTooLargeError() }
+    out += decoder.decode(value, { stream: true })
+  }
+  return out + decoder.decode()
+}
+
 /** The raw GET path: rate-limited and bounded, but it never consults robots.txt.
  * createRobots must be given this, not the robots-checked fetcher, to avoid recursion. */
 export function createRawFetcher(deps: {
@@ -45,8 +68,7 @@ export function createRawFetcher(deps: {
               headers: { 'User-Agent': 'CosmicBrowserScraper/1.0 (+https://cosmic.local/contact)', Accept: '*/*' },
               signal: controller.signal, redirect: 'follow'
             })
-            const body = await res.text()
-            if (body.length > MAX_BODY) throw new Error('body too large')
+            const body = await readLimited(res)
             const retryAfter = res.headers.get('retry-after')
             const blocked = { status: res.status, body: '', finalUrl: res.url, contentType: '' }
             if (res.status === 403 || (res.status === 429 && !retryAfter)) return blocked
@@ -60,6 +82,7 @@ export function createRawFetcher(deps: {
             if (res.ok) return { status: res.status, body, finalUrl: res.url, contentType: res.headers.get('content-type') ?? '' }
             last = new Error(`HTTP ${res.status}`)
           } catch (e) {
+            if (e instanceof BodyTooLargeError) throw e
             if (opts.signal?.aborted) throw e
             last = e
           } finally { clearTimeout(timer); opts.signal?.removeEventListener('abort', onAbort) }
