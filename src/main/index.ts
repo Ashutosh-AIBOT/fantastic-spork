@@ -293,7 +293,8 @@ if (!gotSingleInstanceLock) {
     normalizeHistoricalDeltaUsers(dashboardRoot)
     const dashboardMonitorStore = new MonitorStore({
       rootDir: dashboardRoot,
-      encryptionAvailable: (await import('electron')).safeStorage.isEncryptionAvailable()
+      encryptionAvailable: (await import('electron')).safeStorage.isEncryptionAvailable(),
+      companyOfProfile: async (id) => (await profileStore.get(id))?.companyId
     })
     const workspaceMappingStore = new WorkspaceMappingStore({ rootDir: dashboardRoot })
     const dashboardDeltaStore = new DashboardDeltaStore({ rootDir: dashboardRoot })
@@ -688,7 +689,9 @@ if (!gotSingleInstanceLock) {
       }
     )
 
-    registerCompanyIpc({ companyStore })
+    registerCompanyIpc({ companyStore, profileStore })
+    // Every company has exactly one read-only Observer.
+    void companyStore.listCompanies().then((list) => Promise.all(list.map((c) => profileStore.ensureObserver(c.id)))).catch((err) => log.warn('observer ensure failed', err))
     registerNetworkMonitorIpc({ networkMonitor })
     registerAgentWorkIpc({ monitorStore: dashboardMonitorStore })
     registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot })

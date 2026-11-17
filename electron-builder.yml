@@ -13,11 +13,8 @@ files:
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
 asarUnpack:
   - resources/**
-extraResources:
-  # Bundles local .env into the app Resources so packaged installs can sign in.
-  # Do not commit .env; only present on the machine that runs build:mac.
-  - from: .env
-    to: .env
+# The installer carries no secrets. Packaged installs read keys from the app's
+# Global Settings (stored encrypted) or from a .env placed in the user data folder.
 win:
   executableName: Cosmic
   icon: icon.ico

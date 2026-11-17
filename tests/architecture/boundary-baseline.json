@@ -1,4 +1,5 @@
 [
+  "no-deep-import: main/profiles/observer-rules.ts -> ../../shared/contracts/profiles/kind",
   "no-deep-import: renderer/src/App.tsx -> ./app/AppBody",
   "no-deep-import: renderer/src/App.tsx -> ./app/AppModals",
   "no-deep-import: renderer/src/App.tsx -> ./app/AppTopbar",

@@ -33,6 +33,7 @@ import {
   isGenericTeamsName,
   isTeamsPersonalTenantId
 } from './discover-workspaces'
+import { newObserver, observerLock, scopeChangeError } from './observer-rules'
 import { TEAMS_HOME_URL, WHATSAPP_WEB_URL } from './session-partition'
 
 const AVATAR_COLORS = ['#2BAC76', '#1264A3', '#E01E5A', '#ECB22E', '#611F69', '#1D9BD1']
@@ -616,6 +617,17 @@ export class ProfileStore {
     return globalProfile
   }
 
+  /** Every company has exactly one read-only Observer; create it when missing. */
+  async ensureObserver(companyId: string): Promise<Profile> {
+    const data = await this.read()
+    const found = data.profiles.find((p) => p.companyId === companyId && p.accountScope === 'observer')
+    if (found) return found
+    const observer = newObserver(companyId, data.profiles.length)
+    data.profiles.push(observer)
+    await this.write(data)
+    return observer
+  }
+
   async findByDisplayNameIgnoreCase(displayName: string): Promise<Profile | null> {
     const key = displayName.trim().toLowerCase()
     if (!key) return null
@@ -1130,6 +1142,9 @@ export class ProfileStore {
 
   async delete(profileId: string): Promise<void> {
     const data = await this.read()
+    const locked = data.profiles.find((p) => p.id === profileId)
+    const lockMessage = locked ? observerLock(locked) : null
+    if (lockMessage) throw new Error(lockMessage)
     const next = data.profiles.filter((p) => p.id !== profileId)
     if (next.length === data.profiles.length) {
       throw new Error(`Profile not found: ${profileId}`)
@@ -1151,6 +1166,8 @@ export class ProfileStore {
     const index = data.profiles.findIndex((p) => p.id === profileId)
     if (index < 0) throw new Error(`Profile not found: ${profileId}`)
     const current = data.profiles[index]
+    const lockMessage = observerLock(current)
+    if (lockMessage) throw new Error(lockMessage)
     const trimmed = customName?.trim() || undefined
     const updated: Profile = { ...current }
     if (trimmed) updated.customName = trimmed
@@ -1388,6 +1405,8 @@ export class ProfileStore {
     if (index === -1) {
       throw new Error(`Profile not found: ${profileId}`)
     }
+    const blocked = scopeChangeError(data.profiles, data.profiles[index]!, scope)
+    if (blocked) throw new Error(blocked)
     const updatedProfile: Profile = {
       ...data.profiles[index]!,
       accountScope: scope,

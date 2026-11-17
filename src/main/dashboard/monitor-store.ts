@@ -70,9 +70,12 @@ export class MonitorStore {
   private encryptionAvailable: boolean
 
   private vaultOverride: EncryptedVault | null
+  /** The company wall: a card may only use profiles of its own company. */
+  private readonly companyOfProfile: ((profileId: string) => Promise<string | undefined>) | null
   /** Serializes source patches so two settings toggles cannot clobber each other. */
   private mutationQueue: Promise<unknown> = Promise.resolve()
-  constructor(options: { rootDir: string; encryptionAvailable: boolean; vault?: EncryptedVault }) {
+  constructor(options: { rootDir: string; encryptionAvailable: boolean; vault?: EncryptedVault; companyOfProfile?: (profileId: string) => Promise<string | undefined> }) {
+    this.companyOfProfile = options.companyOfProfile ?? null
     this.filePath = join(options.rootDir, 'monitors.json')
     this.encryptionAvailable = options.encryptionAvailable
     this.vaultOverride = options.vault ?? null
@@ -224,6 +227,12 @@ export class MonitorStore {
     const data = await this.read()
     let project: DashboardProject
     const incoming = input.project
+    if (this.companyOfProfile && incoming.profileId && incoming.companyId) {
+      const profileCompany = await this.companyOfProfile(incoming.profileId)
+      if (profileCompany && profileCompany !== incoming.companyId) {
+        throw new Error('A card can only use profiles of its own company.')
+      }
+    }
     const existingId = 'id' in incoming && incoming.id ? incoming.id : null
     const existing = existingId ? data.projects.find((p) => p.id === existingId) : undefined
 
