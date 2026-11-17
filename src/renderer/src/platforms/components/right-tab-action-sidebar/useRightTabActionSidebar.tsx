@@ -1,0 +1,184 @@
+// State and derived values of RightTabActionSidebar. The blocks only draw.
+import React, { useState, useRef, useCallback, useEffect } from 'react'
+import { formatShortModelName } from '../../../../../cards-collection/freelancer/renderer'
+import { RightTabActionSidebarProps } from './parts'
+
+export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
+  const {
+  open,
+  onClose,
+  onToggleOpen,
+  currentUrl,
+  activeTabTitle,
+  platformControl,
+  onReauthenticate,
+  companyName,
+  profileName,
+  projectName,
+  projectClient,
+  projectDescription,
+  platform,
+  connectionStatus = 'Connected',
+  cardType,
+  initialWidth = 330,
+  onWidthChange,
+  agentName,
+  agentModel,
+  agentWriteEnabled = true,
+  isSplitMode: _isSplitMode = false,
+  onToggleSplitView: _onToggleSplitView,
+  defaultView = 'tab',
+  isDashboard = false,
+  onOpenDashboardSettings,
+  onOpenDashboardEdit,
+  onOpenProjectSettings,
+  onOpenAgentPrompt,
+  onOpenAgentWorking,
+  onOpenProjectObservability,
+  onOpenProjectCardLogs,
+  onOpenTabObservability
+} = props
+  const [width, setWidth] = useState(initialWidth)
+  const [activeView, setActiveView] = useState<'tab' | 'agent'>(defaultView)
+
+  const triggerTabObservability = (tab: 'apis' | 'storage' | 'security') => {
+    onOpenTabObservability?.(tab, 'tab')
+  }
+
+  useEffect(() => {
+    setActiveView(defaultView)
+  }, [defaultView])
+
+  const isDragging = useRef(false)
+  const startX = useRef(0)
+  const startWidth = useRef(initialWidth)
+
+  const handlePointerDown = useCallback((e: React.PointerEvent) => {
+    e.preventDefault()
+    isDragging.current = true
+    startX.current = e.clientX
+    startWidth.current = width
+
+    const handlePointerMove = (ev: PointerEvent) => {
+      if (!isDragging.current) return
+      const delta = startX.current - ev.clientX
+      const newWidth = Math.max(260, Math.min(640, startWidth.current + delta))
+      setWidth(newWidth)
+      onWidthChange?.(newWidth)
+    }
+
+    const handlePointerUp = () => {
+      isDragging.current = false
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerUp)
+    }
+
+    window.addEventListener('pointermove', handlePointerMove)
+    window.addEventListener('pointerup', handlePointerUp)
+  }, [width, onWidthChange])
+
+  const domain = currentUrl ? currentUrl.replace(/^https?:\/\//i, '').split('/')[0] : ''
+  const resolvedPlatform = (platform || (isDashboard ? 'dashboard' : 'web')).toLowerCase()
+  const platformLabel = isDashboard
+    ? 'Dashboard Analytics'
+    : resolvedPlatform === 'teams'
+      ? 'Teams'
+      : resolvedPlatform === 'whatsapp'
+        ? 'WhatsApp'
+        : resolvedPlatform === 'slack'
+          ? 'Slack'
+          : 'Web Platform'
+  const platformIcon = isDashboard
+    ? '📊'
+    : resolvedPlatform === 'teams'
+      ? '👥'
+      : resolvedPlatform === 'whatsapp'
+        ? '📱'
+        : resolvedPlatform === 'slack'
+          ? '⚡'
+          : '🌐'
+  const resolvedAgentTitle = agentName || (isDashboard ? 'Dashboard Analytical Copilot' : `${platformLabel} Agent`)
+  const resolvedShortModel = formatShortModelName(agentModel || 'nvidia/nemotron-3.5')
+
+  const actionBtnStyle = (bg: string, border: string): React.CSSProperties => ({
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: 12,
+    padding: '12px 14px',
+    background: bg,
+    border: `1px solid ${border}`,
+    borderRadius: 8,
+    cursor: 'pointer',
+    textAlign: 'left',
+    color: '#f8fafc',
+    transition: 'all 0.15s ease'
+  })
+
+  const railBtnStyle: React.CSSProperties = {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    background: 'transparent',
+    border: '1px solid transparent',
+    color: '#94a3b8',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+    fontSize: 16
+  }
+
+  const infoBoxStyle: React.CSSProperties = {
+    background: 'rgba(255, 255, 255, 0.02)',
+    border: '1px solid rgba(255, 255, 255, 0.05)',
+    borderRadius: 6,
+    padding: '8px 10px'
+  }
+
+  const headerBtnStyle: React.CSSProperties = {
+    background: 'transparent',
+    border: 'none',
+    color: '#94a3b8',
+    cursor: 'pointer',
+    padding: '4px 6px',
+    borderRadius: 4,
+    fontSize: 14,
+    lineHeight: 1
+  }
+
+  const agentBtnBaseStyle: React.CSSProperties = {
+    width: '100%',
+    padding: '9px 14px',
+    borderRadius: 8,
+    cursor: 'pointer',
+    fontSize: 12.5,
+    fontWeight: 650,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    transition: 'all 0.15s ease'
+  }
+
+  const footerBtnStyle = (bg: string, border: string): React.CSSProperties => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    width: '100%',
+    padding: '9px 12px',
+    background: bg,
+    border: `1px solid ${border}`,
+    borderRadius: 8,
+    cursor: 'pointer',
+    textAlign: 'left',
+    color: '#f8fafc',
+    transition: 'all 0.15s ease'
+  })
+
+  // Collapsed Mode: 44px Slim Vertical Rail (Symmetrical to Left Sidebar Rail)
+
+  // Expanded Mode: Dual-Panel Drawer (Current Tab / Current Agent)
+  return { open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt, onOpenAgentWorking, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, railBtnStyle, infoBoxStyle, headerBtnStyle, agentBtnBaseStyle, footerBtnStyle }
+}
+
+export type RightTabActionSidebarCtx = ReturnType<typeof useRightTabActionSidebar>

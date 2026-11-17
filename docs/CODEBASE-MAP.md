@@ -18,21 +18,23 @@ Read the `AGENTS.md` in a folder before editing it. Every folder under `componen
 ```
 src/
   registry.json                 names of cards and suites (the only file you edit to add one)
-  suites-collection/            one folder per suite, fully separate
-    full-control/
-      slack/       suite.json  index.ts (door)  main/{api,reader,platform,child-agent,port}  renderer/  shared/
-      whatsapp/    suite.json  index.ts (door)  main/{reader,platform}
-      teams/       suite.json  index.ts (door)  main/{reader,platform}
-      agentwork/   suite.json  index.ts (door)  main/  renderer/ (door: renderer/index.ts)
-    website-scrapers/  automation-flows/        empty, ready for suites
+  cards-collection/             one folder per card type
+    freelancer/                 card.json (5 presets), index.ts, renderer/ (all screens, one door: renderer/index.ts)
+    content-creation/ auto-job-apply/ domain-scraper/ social-media/   card.json + AGENTS.md + index.ts each
     index.ts                    generated from registry.json
-  xomni/                        the card agent: delegation/ is built; actions, chat, memory, powers, ui hold their rules
-  cards-collection/freelancer/  card.json (presets) - the card's code has not moved yet
-  components/                   shared UI, kit, logging, keys, auth (rules only; code still in renderer/main)
-  main/ preload/ renderer/ shared/   the app shell
+  suites-collection/            one folder per suite, fully separate
+    full-control/{slack,whatsapp,teams,agentwork}/  suite.json, index.ts (door), main/, renderer/ (door)
+    website-scrapers/  automation-flows/            empty, ready for suites
+  xomni/                        the card agent: delegation/ chat/ powers/ actions/ (incl. actions/run + ports.ts)
+  hubs/                         collection hub rules: model, rules, grants, routing, store (pure; no screens yet)
+  components/                   shared UI, kit, logging, keys, auth
+  shared/                       contracts and pure rules (collections, a2a, trace, isolation, keys, powers, card-types)
+  main/ preload/ renderer/      the app shell; big screens are a thin file plus a `<name>/` folder (hook + blocks)
 ```
 
-**Not moved yet (still in the shell):** the freelancer card UI (`renderer/.../dashboard`), the Xomni services that need the app's stores (`main/dashboard/chat-service`, `agent-actions/`, `chat-send/`, `chat-read/`, `agent-action-detector`), and the shared UI kit. Slack, WhatsApp and Teams screens and Xomni's six pure rule files are moved. Two shims at `src/main/slack/` exist only for files another session is still editing.
+**How a big screen is laid out:** `Screen.tsx` calls one `use<Screen>` hook (all state) and draws blocks from the folder next to it. Edit state in the hook, markup in the block.
+
+**Still in the shell (main side):** the card's services in `main/dashboard` (sync engine, chat service, stores), `main/profiles`, and the IPC files.
 
 ## Rules that tests enforce
 - A card, suite or Xomni part imports only itself, `components/` and `shared/`; never a sibling.

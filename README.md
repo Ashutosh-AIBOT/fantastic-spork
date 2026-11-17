@@ -151,7 +151,6 @@ Architecture guards run inside the test suite: no source file over 300 lines (ex
 3. [docs/PERMISSIONS_AND_HIERARCHY.md](docs/PERMISSIONS_AND_HIERARCHY.md) — accounts, permission flags, policies, personas.
 4. [docs/CONTROLLER_PAGE_GUIDE.md](docs/CONTROLLER_PAGE_GUIDE.md) — the platform control modal.
 5. [GLOSSARY.md](GLOSSARY.md) — shared vocabulary.
-6. [FINAL_COSMIC_DUAL_REPO_STABILIZATION_POLICY.md](FINAL_COSMIC_DUAL_REPO_STABILIZATION_POLICY.md) — stabilization policy.
 
 ## Project layout
 
