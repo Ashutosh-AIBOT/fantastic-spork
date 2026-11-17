@@ -1,3 +1,4 @@
+import { LAYOUT_OPTIONS } from './layout-options'
 import React from 'react'
 import type { SettingsCtx } from './use-settings-state'
 
@@ -227,11 +228,9 @@ export function AdvanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                   cursor: 'pointer'
                 }}
               >
-                <option value="none">Option 0: Minimal (Dashboard + Agent only, no preset websites; a card's own Slack/Teams/WhatsApp tabs still show)</option>
-                <option value="standard">Option 1: Standard (Dashboard + Agent + Slack, Teams, WhatsApp tabs)</option>
-                <option value="extended">Option 2 (Default): Extended (Standard + Claude, ChatGPT, AgentWork)</option>
-                <option value="full">Option 3: All-in-One (Standard + AgentWork + 6 top tools)</option>
-                <option value="focus">Option 4: AI Focus (Claude, ChatGPT, Perplexity, AgentWork, Notion; no chat apps)</option>
+                {LAYOUT_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
               </select>
             </div>
           </div>
