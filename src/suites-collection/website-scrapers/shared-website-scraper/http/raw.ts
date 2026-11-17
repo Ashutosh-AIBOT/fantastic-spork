@@ -1,3 +1,4 @@
+import { scraperContact, scraperUserAgent } from '../../../../shared/scraper-contact'
 import type { PoliteHttp } from '../types'
 import type { RateLimiter } from './rate-limit'
 
@@ -49,8 +50,11 @@ export function createRawFetcher(deps: {
   limiter: RateLimiter
   fetchImpl?: typeof fetch
   now?: () => number
+  contact?: string
 }): PoliteHttp {
   const fetchImpl = deps.fetchImpl ?? fetch
+  const contact = scraperContact(deps.contact)
+  const userAgent = scraperUserAgent(contact)
   return {
     async get(url, opts = {}) {
       const release = await deps.limiter.take(new URL(url).hostname, opts.signal)
@@ -65,7 +69,7 @@ export function createRawFetcher(deps: {
           try {
             const res = await fetchImpl(url, {
               method: 'GET',
-              headers: { 'User-Agent': 'CosmicBrowserScraper/1.0 (+https://cosmic.local/contact)', Accept: '*/*' },
+              headers: { 'User-Agent': userAgent, Accept: '*/*' },
               signal: controller.signal, redirect: 'follow'
             })
             const body = await readLimited(res)

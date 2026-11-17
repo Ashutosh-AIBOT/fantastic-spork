@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { scraperContact, scraperUserAgent } from '../../../src/shared/scraper-contact'
 import { createFetcher, createRawFetcher, retryDelayMs, RobotsDenied } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/fetcher'
 import { createRobots } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/robots'
 import { RateLimiter } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/rate-limit'
@@ -19,8 +20,29 @@ describe('RateLimiter', () => {
   })
 })
 
+const CONTACT = 'https://scraper.orbitdashboards.dev/contact'
+beforeAll(() => { process.env.COSMIC_SCRAPER_CONTACT_URL = CONTACT })
+afterAll(() => { delete process.env.COSMIC_SCRAPER_CONTACT_URL })
+
 const openRobots = { allows: async () => ({ allowed: true }) }
 const limiter = () => new RateLimiter(0, 4, () => 0)
+
+describe('scraper contact', () => {
+  it('refuses a made-up local contact', () => {
+    expect(() => scraperContact('https://cosmic.local/contact')).toThrow(/real contact URL/)
+    expect(() => scraperContact('')).toThrow(/real contact URL/)
+  })
+  it('sends the configured contact in the User-Agent', async () => {
+    let seen = ''
+    const fetchImpl = (async (_u: string, init?: RequestInit) => {
+      seen = String((init?.headers as Record<string, string>)['User-Agent'])
+      return new Response('ok')
+    }) as typeof fetch
+    await createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl }).get('https://x.com/ua')
+    expect(seen).toBe(scraperUserAgent(CONTACT))
+    expect(seen).toContain(CONTACT)
+  })
+})
 
 describe('createFetcher', () => {
   it('never fetches a robots-disallowed URL and surfaces the matched rule', async () => {

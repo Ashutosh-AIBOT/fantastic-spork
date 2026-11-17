@@ -19,6 +19,7 @@ export function createFetcher(deps: {
   robots: { allows(url: string): Promise<{ allowed: boolean; rule?: string; degraded?: boolean }> }
   fetchImpl?: typeof fetch
   now?: () => number
+  contact?: string
 }): PoliteHttp {
   const raw = createRawFetcher(deps)
   return {
