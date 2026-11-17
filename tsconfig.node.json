@@ -6,6 +6,7 @@
     "src/preload/**/*",
     "src/shared/**/*",
     "src/xomni/**/*",
+    "src/hubs/**/*",
     "src/*-collection/index.ts",
     "src/*-collection/**/main/**/*",
     "src/*-collection/**/shared/**/*",
