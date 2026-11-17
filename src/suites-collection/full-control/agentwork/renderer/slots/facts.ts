@@ -17,19 +17,18 @@ export const agentworkFacts: SuiteFacts = {
   },
   storage: [
     { label: 'Web login', value: 'Session partition of the profile', note: 'The same login the AgentWork tab uses; signing in in the tab signs in the panel.' },
-    { label: 'Run history', value: 'Saved with the project card', note: 'Status of each run and its last events.' },
+    { label: 'Run history', value: 'Browser storage of this computer', note: 'Only the status of each run (title, status, ids, error), per project. No task text or events.' },
     { label: 'Panel state', value: 'Kept in the app while it is open', note: 'Chosen agent and the last command.' }
   ],
   permissions: [
-    { label: 'run-audits', value: 'Needed to start an audit' },
-    { label: 'send-tasks', value: 'Needed to send a task to an agent' }
+    { label: 'run-audits', value: 'Declared by the suite for starting an audit', note: 'The app does not check it yet.' },
+    { label: 'send-tasks', value: 'Declared by the suite for sending a task', note: 'The app does not check it yet.' }
   ],
   actions: [
-    { label: 'run_audit', value: 'Start an audit', note: 'Permission: run-audits' },
-    { label: 'send_task', value: 'Send a task to an agent', note: 'Permission: send-tasks' }
+    { label: 'run_audit', value: 'Start an audit', note: 'Declared permission: run-audits' },
+    { label: 'send_task', value: 'Send a task to an agent', note: 'Declared permission: send-tasks' }
   ],
   rules: [
-    { label: 'Start', value: 'Only after a permission check' },
     { label: 'Progress', value: 'Shown from the portal events, never guessed' },
     { label: 'Result', value: 'A failed call is shown as failed with the portal\'s reason' }
   ]

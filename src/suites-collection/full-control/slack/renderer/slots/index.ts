@@ -1,4 +1,4 @@
-// The pages Slack hands to the right rail. The control page is not here yet: that button keeps the generic page until it moves.
+// The pages Slack hands to the right rail. The control page is supplied separately as `suiteSurface.controlPage` (`../control-page`).
 import { AgentPromptPage } from './AgentPromptPage'
 import { AgentWorkingPage } from './AgentWorkingPage'
 import { ApisPage } from './ApisPage'
