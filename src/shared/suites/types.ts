@@ -38,8 +38,12 @@ export interface SiteSuiteManifest {
   /** Unique, lower-case, e.g. `slack`. */
   id: string
   name: string
+  /** Short form of the name for tight places (`Teams` for `Microsoft Teams`). Default: name. */
+  shortName?: string
   /** One emoji or short symbol. */
   icon: string
+  /** Brand/accent colour as `#rrggbb`. Default: a neutral grey. */
+  accent?: string
   urlPatterns: SuiteUrlPattern[]
   description?: string
   capabilities?: SuiteCapability[]

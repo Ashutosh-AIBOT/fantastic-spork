@@ -1,5 +1,6 @@
 // Platform list and popular preset links shown on the Add Platform page.
 import type { AppId } from '../../../../shared/types'
+import { suiteIcon, suiteName } from '../../../../shared/suites'
 
 export interface PlatformEntry {
   id: AppId | 'upwork' | 'discord' | 'google-chat'
@@ -29,31 +30,20 @@ export const POPULAR_PRESETS: PresetLink[] = [
   { name: 'Google Drive', url: 'https://drive.google.com', icon: '📁', category: 'Productivity & Dev' }
 ]
 
+/** A chat app entry; its name and icon come from the suite registry. */
+const chatApp = (id: AppId, description: string): PlatformEntry => ({
+  id,
+  name: suiteName(id),
+  icon: suiteIcon(id),
+  status: 'needs-login',
+  supported: true,
+  description
+})
+
 export const PLATFORMS: PlatformEntry[] = [
-  {
-    id: 'slack',
-    name: 'Slack',
-    icon: '💬',
-    status: 'needs-login',
-    supported: true,
-    description: 'Connect a Slack workspace and map its messages to project cards.'
-  },
-  {
-    id: 'teams',
-    name: 'Microsoft Teams',
-    icon: '👥',
-    status: 'needs-login',
-    supported: true,
-    description: 'Connect a Teams workspace and read messages from project cards.'
-  },
-  {
-    id: 'whatsapp',
-    name: 'WhatsApp',
-    icon: '📱',
-    status: 'needs-login',
-    supported: true,
-    description: 'Read-only WhatsApp Web session for client communication.'
-  },
+  chatApp('slack', 'Connect a Slack workspace and map its messages to project cards.'),
+  chatApp('teams', 'Connect a Teams workspace and read messages from project cards.'),
+  chatApp('whatsapp', 'Read-only WhatsApp Web session for client communication.'),
   {
     id: 'upwork',
     name: 'Upwork',

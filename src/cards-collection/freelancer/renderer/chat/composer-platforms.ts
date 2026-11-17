@@ -1,3 +1,4 @@
+import { suiteAccent, suiteIcon, suiteName, suiteShortName } from '../../../../shared/suites'
 import { isPowerOn, type CardPowers } from '../../../../shared/powers'
 
 export interface PlatformMention {
@@ -10,11 +11,21 @@ export interface PlatformMention {
   icon: string
 }
 
+const mention = (plat: PlatformMention['plat'], what: string): PlatformMention => ({
+  id: `platform-${plat}`,
+  plat,
+  label: `@${plat}`,
+  sublabel: `${suiteName(plat)} Platform · Dispatch across ${suiteShortName(plat)} ${what}`,
+  badge: plat.toUpperCase(),
+  color: suiteAccent(plat),
+  icon: suiteIcon(plat)
+})
+
 /** The platform names `@` offers at the top of the composer. */
 export const PLATFORM_MENTIONS: PlatformMention[] = [
-  { id: 'platform-slack', plat: 'slack', label: '@slack', sublabel: 'Slack Platform · Dispatch across Slack channels & DMs', badge: 'SLACK', color: '#a855f7', icon: '⚡' },
-  { id: 'platform-whatsapp', plat: 'whatsapp', label: '@whatsapp', sublabel: 'WhatsApp Platform · Dispatch across WhatsApp chats & groups', badge: 'WHATSAPP', color: '#22c55e', icon: '📱' },
-  { id: 'platform-teams', plat: 'teams', label: '@teams', sublabel: 'Microsoft Teams Platform · Dispatch across Teams channels & chats', badge: 'TEAMS', color: '#3b82f6', icon: '👥' }
+  mention('slack', 'channels & DMs'),
+  mention('whatsapp', 'chats & groups'),
+  mention('teams', 'channels & chats')
 ]
 
 /** Only platforms whose power is on are offered. A card without a powers record (older cards) offers all of them. */

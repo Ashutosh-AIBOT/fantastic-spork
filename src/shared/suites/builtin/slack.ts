@@ -4,6 +4,7 @@ export const slackSuite: SiteSuiteManifest = {
   id: 'slack',
   name: 'Slack',
   icon: '💬',
+  accent: '#a855f7',
   description: 'Slack workspaces: channels, direct messages, agent send and read, scheduled sync.',
   urlPatterns: [{ host: 'app.slack.com' }, { host: '*.slack.com' }],
   capabilities: ['control-panel', 'agent-control', 'split-view', 'channels', 'schedule', 'commands'],

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { ProjectSource, ProjectSourceChannel } from '../../../shared/dashboard-contract'
 import type { CardPowers } from '../../../shared/powers'
+import { suiteAccent, suiteIcon } from '../../../shared/suites'
 import { platformAllowed, visiblePlatformMentions } from './chat/composer-platforms'
 
 export interface AutocompleteItem {
@@ -81,7 +82,7 @@ export default function ComposerAutocompletePopover({
 
         const platBadge = plat.toUpperCase()
         const badgeColor =
-          plat === 'teams' ? '#3b82f6' : plat === 'whatsapp' ? '#22c55e' : plat === 'discord' ? '#5865f2' : '#a855f7'
+          suiteAccent(plat, plat === 'discord' ? '#5865f2' : '#a855f7')
 
         accounts.push({
           id: s.id,
@@ -89,7 +90,7 @@ export default function ComposerAutocompletePopover({
           sublabel: `${platBadge} Session · ${s.channels?.length || 0} channels`,
           badge: platBadge,
           badgeColor,
-          icon: plat === 'teams' ? '👥' : plat === 'whatsapp' ? '📱' : plat === 'discord' ? '🎮' : '⚡',
+          icon: suiteIcon(plat, plat === 'discord' ? '🎮' : '⚡'),
           insertText: `@${cleanToken} `,
           category: 'account'
         })
@@ -124,9 +125,8 @@ export default function ComposerAutocompletePopover({
 
         const platBadge = plat.toUpperCase()
         const platColor =
-          plat === 'teams' ? '#3b82f6' : plat === 'whatsapp' ? '#22c55e' : plat === 'discord' ? '#5865f2' : '#a855f7'
-        const platIcon =
-          plat === 'teams' ? '👥' : plat === 'whatsapp' ? '📱' : '⚡'
+          suiteAccent(plat, plat === 'discord' ? '#5865f2' : '#a855f7')
+        const platIcon = suiteIcon(plat, '⚡')
 
         const symbol = isDm ? '@' : '#'
         const typeDesc = isDm ? 'Direct Contact / Person' : (ch.isPrivate ? 'Private Channel' : 'Public Channel')

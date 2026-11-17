@@ -9,6 +9,7 @@ import { isSocialChatId, socialSourceIdOf, xomniModeOf, type SelectionId } from 
 import type { ContentData } from './use-workspace-content'
 import type { AppId } from '../../../../shared/types'
 import { platformOfSourceId } from '../../../../shared/platforms/platform-of-source'
+import { suiteName } from '../../../../shared/suites'
 
 /** Picks what the centre shows for the current selection. */
 
@@ -33,11 +34,9 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
           profileId: project.profileId,
           workspaceId: platform === 'slack' ? (effectiveSlackTeamId || project.teamId || 'team') : `${platform}-main`,
           workspaceName:
-            platform === 'teams'
-              ? 'Microsoft Teams'
-              : platform === 'whatsapp'
-                ? 'WhatsApp'
-                : (project.teamName || 'Slack Workspace'),
+            platform === 'slack'
+              ? (project.teamName || 'Slack Workspace')
+              : suiteName(platform),
           channels: [],
           role: 'ours',
           enabled: true,
@@ -64,11 +63,9 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
             profileId: project.profileId,
             workspaceId: platform === 'slack' ? (effectiveSlackTeamId || project.teamId || 'team') : `${platform}-main`,
             workspaceName:
-              platform === 'teams'
-                ? 'Microsoft Teams'
-                : platform === 'whatsapp'
-                  ? 'WhatsApp'
-                  : (project.teamName || 'Slack Workspace'),
+              platform === 'slack'
+                ? (project.teamName || 'Slack Workspace')
+                : suiteName(platform),
             channels: [],
             role: 'ours',
             enabled: true,

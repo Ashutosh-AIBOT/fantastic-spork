@@ -5,6 +5,7 @@ import { RightTabActionSidebarProps } from './parts'
 import { AppIcon } from '../../../components/AppIcon'
 import { wrapSlot } from '../../../lib/use-suite-slots'
 import { APP_IDS } from '../../../../../shared/types'
+import { suiteShortName } from '../../../../../shared/suites'
 
 export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const {
@@ -90,13 +91,7 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const resolvedPlatform = (platform || (isDashboard ? 'dashboard' : 'web')).toLowerCase()
   const platformLabel = isDashboard
     ? 'Dashboard Analytics'
-    : resolvedPlatform === 'teams'
-      ? 'Teams'
-      : resolvedPlatform === 'whatsapp'
-        ? 'WhatsApp'
-        : resolvedPlatform === 'slack'
-          ? 'Slack'
-          : 'Web Platform'
+    : suiteShortName(resolvedPlatform, 'Web Platform')
   /** The tab's own logo: the app's brand mark for Slack, Teams and WhatsApp, a globe for any other website. */
   const logoApp = APP_IDS.find((a) => a === resolvedPlatform)
   const platformIcon: React.ReactNode = isDashboard ? '📊' : logoApp ? <AppIcon appId={logoApp} size={16} /> : '🌐'

@@ -1,8 +1,11 @@
 import type React from 'react'
+import { suiteIcon, suiteName, suiteShortName } from '../../../../shared/suites'
 import { age, initials } from './format'
 import { SourceChip } from './widgets'
 import { classifyMessageIntent } from '../message-reasoning'
 import type { DashboardData } from './use-dashboard-data'
+
+const [SLACK, TEAMS, WHATSAPP] = ['slack', 'teams', 'whatsapp'] as const
 
 export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | null {
   const { onSelect, showActivityFeed, platformFilter, setPlatformFilter, recentMessages, platformCounts, displayMessages, jumpToMessage } = d
@@ -12,9 +15,8 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
         <div className="dash-panel-head" style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'stretch' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h5 style={{ margin: 0 }}>Latest messages · Multiplatform</h5>
-            <span className="dash-muted">Slack, Teams &amp; WhatsApp</span>
+            <span className="dash-muted">{suiteName(SLACK)}, {suiteShortName(TEAMS)} &amp; {suiteName(WHATSAPP)}</span>
           </div>
-      
           {/* Platform Filter Pills */}
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '2px' }}>
             <button
@@ -36,69 +38,68 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
             {platformCounts.slack > 0 || (platformCounts.teams === 0 && platformCounts.whatsapp === 0) ? (
               <button
                 type="button"
-                onClick={() => setPlatformFilter('slack')}
+                onClick={() => setPlatformFilter(SLACK)}
                 style={{
-                  background: platformFilter === 'slack' ? '#6366f1' : 'rgba(255, 255, 255, 0.08)',
-                  color: platformFilter === 'slack' ? '#ffffff' : '#94a3b8',
+                  background: platformFilter === SLACK ? '#6366f1' : 'rgba(255, 255, 255, 0.08)',
+                  color: platformFilter === SLACK ? '#ffffff' : '#94a3b8',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '3px 10px',
                   fontSize: '11.5px',
-                  fontWeight: platformFilter === 'slack' ? 600 : 400,
+                  fontWeight: platformFilter === SLACK ? 600 : 400,
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px'
                 }}
               >
-                💬 Slack ({platformCounts.slack})
+                {suiteIcon(SLACK)} {suiteName(SLACK)} ({platformCounts.slack})
               </button>
             ) : null}
             {platformCounts.teams > 0 ? (
               <button
                 type="button"
-                onClick={() => setPlatformFilter('teams')}
+                onClick={() => setPlatformFilter(TEAMS)}
                 style={{
-                  background: platformFilter === 'teams' ? '#4f46e5' : 'rgba(255, 255, 255, 0.08)',
-                  color: platformFilter === 'teams' ? '#ffffff' : '#94a3b8',
+                  background: platformFilter === TEAMS ? '#4f46e5' : 'rgba(255, 255, 255, 0.08)',
+                  color: platformFilter === TEAMS ? '#ffffff' : '#94a3b8',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '3px 10px',
                   fontSize: '11.5px',
-                  fontWeight: platformFilter === 'teams' ? 600 : 400,
+                  fontWeight: platformFilter === TEAMS ? 600 : 400,
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px'
                 }}
               >
-                👥 Teams ({platformCounts.teams})
+                {suiteIcon(TEAMS)} {suiteShortName(TEAMS)} ({platformCounts.teams})
               </button>
             ) : null}
             {platformCounts.whatsapp > 0 ? (
               <button
                 type="button"
-                onClick={() => setPlatformFilter('whatsapp')}
+                onClick={() => setPlatformFilter(WHATSAPP)}
                 style={{
-                  background: platformFilter === 'whatsapp' ? '#16a34a' : 'rgba(255, 255, 255, 0.08)',
-                  color: platformFilter === 'whatsapp' ? '#ffffff' : '#94a3b8',
+                  background: platformFilter === WHATSAPP ? '#16a34a' : 'rgba(255, 255, 255, 0.08)',
+                  color: platformFilter === WHATSAPP ? '#ffffff' : '#94a3b8',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '3px 10px',
                   fontSize: '11.5px',
-                  fontWeight: platformFilter === 'whatsapp' ? 600 : 400,
+                  fontWeight: platformFilter === WHATSAPP ? 600 : 400,
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px'
                 }}
               >
-                🟢 WhatsApp ({platformCounts.whatsapp})
+                🟢 {suiteName(WHATSAPP)} ({platformCounts.whatsapp})
               </button>
             ) : null}
           </div>
         </div>
-      
         <ul className="dash-msgs">
           {displayMessages.map((message) => (
             <li key={`${message.source}-${message.channelId}-${message.ts}`}>
@@ -115,11 +116,10 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                   <span className="dash-msg-meta">
                     <span className="dash-msg-name">{message.userName}</span>
                     <span>{age(message.atIso)}</span>
-      
                     {/* Platform Badge */}
                     {(() => {
-                      const plat = message.platform ?? 'slack'
-                      if (plat === 'whatsapp') {
+                      const plat = message.platform ?? SLACK
+                      if (plat === WHATSAPP) {
                         return (
                           <span
                             style={{
@@ -135,11 +135,11 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                               gap: '3px'
                             }}
                           >
-                            🟢 WhatsApp
+                            🟢 {suiteName(WHATSAPP)}
                           </span>
                         )
                       }
-                      if (plat === 'teams') {
+                      if (plat === TEAMS) {
                         return (
                           <span
                             style={{
@@ -155,7 +155,7 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                               gap: '3px'
                             }}
                           >
-                            👥 Teams
+                            {suiteIcon(TEAMS)} {suiteShortName(TEAMS)}
                           </span>
                         )
                       }
@@ -174,7 +174,7 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                             gap: '3px'
                           }}
                         >
-                          💬 Slack
+                          {suiteIcon(SLACK)} {suiteName(SLACK)}
                         </span>
                       )
                     })()}

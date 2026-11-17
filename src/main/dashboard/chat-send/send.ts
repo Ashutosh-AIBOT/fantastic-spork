@@ -3,9 +3,9 @@ import { findChannel, findSourceWithChannel } from './channel-match'
 import { TEAMS, WHATSAPP, sendViaBrowser } from './browser-send'
 import type { ChatSendEnv } from './env'
 import { sendViaSlack } from './slack-send'
+import { suiteShortName } from '../../../shared/suites'
 
 export const MAX_TEXT_LENGTH = 4000
-const PLATFORM_NAME = { whatsapp: 'WhatsApp', teams: 'Teams' } as const
 
 /** Validate a chat message and send it through the platform that owns the target channel. */
 export async function sendChatMessage(
@@ -21,7 +21,7 @@ export async function sendChatMessage(
   const targetSource = findSourceWithChannel(project.sources, payload.channelId)
   const platform = targetSource?.platform
   if (text.length > MAX_TEXT_LENGTH) {
-    const name = platform === 'whatsapp' || platform === 'teams' ? PLATFORM_NAME[platform] : 'Slack'
+    const name = suiteShortName(platform ?? '', suiteShortName('slack'))
     return { ok: false, code: 'invalid_text', error: `${name} messages are limited to ${MAX_TEXT_LENGTH} characters.` }
   }
   if (targetSource && (platform === 'whatsapp' || platform === 'teams')) {

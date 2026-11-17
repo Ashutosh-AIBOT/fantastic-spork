@@ -5,6 +5,7 @@ export const agentworkSuite: SiteSuiteManifest = {
   id: 'agentwork',
   name: 'AgentWork',
   icon: '⚡',
+  accent: '#a855f7',
   description: 'AgentWork portal: agents, audit runs, live run events. Controls open on its address.',
   urlPatterns: [{ host: new URL(DEFAULT_AGENTWORK_URL).hostname }],
   capabilities: ['control-panel', 'agent-control', 'commands'],

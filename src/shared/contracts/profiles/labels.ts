@@ -1,14 +1,9 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
+import { suiteShortName } from '../../suites'
 import type { AppId } from './model'
 
 export function appLabel(appId: AppId): string {
-  if (appId === 'slack') {
-    return 'Slack'
-  }
-  if (appId === 'teams') {
-    return 'Teams'
-  }
-  return 'WhatsApp'
+  return suiteShortName(appId)
 }
 
 /** Cleans up raw titles or legacy captured strings like "channel (Channel) - Workspace" into a clean workspace name. */

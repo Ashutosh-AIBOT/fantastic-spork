@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import type { ProjectSource, ProjectSourceChannel } from '../../../shared/dashboard-contract'
+import { suiteShortName } from '../../../shared/suites'
 
 export interface SocialChannelSidebarProps {
   source: ProjectSource
@@ -61,7 +62,6 @@ export default function SocialChannelSidebar({
       return next
     })
   }, [])
-
   const startResizing = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault()
@@ -125,7 +125,7 @@ export default function SocialChannelSidebar({
   }, [filteredChannels])
 
   const platform = (source.platform || 'slack').toLowerCase()
-  const workspaceTitle = source.workspaceName || (platform === 'teams' ? 'Teams' : platform === 'whatsapp' ? 'WhatsApp' : 'Slack')
+  const workspaceTitle = source.workspaceName || suiteShortName(platform, suiteShortName('slack'))
 
   // Render collapsed compact icon bar (48px)
   if (isCollapsed) {

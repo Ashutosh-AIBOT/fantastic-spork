@@ -2,6 +2,7 @@ import { SUITE_CAPABILITIES, type SiteSuiteManifest } from './types'
 
 const ID = /^[a-z][a-z0-9-]{1,31}$/
 const HOST = /^(\*\.)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/
+const COLOR = /^#[0-9a-fA-F]{6}$/
 const COMMAND = /^[a-z][a-z0-9-]{0,31}$/
 
 /** Every problem with a manifest, in plain words. Empty array = valid. */
@@ -11,6 +12,8 @@ export function validateManifest(m: SiteSuiteManifest): string[] {
   if (!ID.test(m.id ?? '')) errors.push('id must be 2-32 characters: lower-case letters, digits and dashes, starting with a letter.')
   if (!m.name || m.name.length > 40) errors.push('name is required and at most 40 characters.')
   if (!m.icon || [...m.icon].length > 8) errors.push('icon is required (one emoji or short symbol).')
+  if (m.shortName !== undefined && (!m.shortName || m.shortName.length > 40)) errors.push('shortName must be 1-40 characters when given.')
+  if (m.accent !== undefined && !COLOR.test(m.accent)) errors.push('accent must be a colour like "#25d366".')
   if (!Array.isArray(m.urlPatterns) || m.urlPatterns.length === 0) {
     errors.push('urlPatterns needs at least one pattern.')
   } else if (m.urlPatterns.length > 10) {

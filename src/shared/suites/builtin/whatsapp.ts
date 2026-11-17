@@ -4,6 +4,7 @@ export const whatsappSuite: SiteSuiteManifest = {
   id: 'whatsapp',
   name: 'WhatsApp',
   icon: '📱',
+  accent: '#22c55e',
   description: 'WhatsApp Web: chats and contacts, agent send and read, scheduled sync.',
   urlPatterns: [{ host: 'web.whatsapp.com' }],
   capabilities: ['control-panel', 'agent-control', 'split-view', 'channels', 'schedule', 'commands'],

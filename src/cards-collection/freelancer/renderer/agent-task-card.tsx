@@ -1,4 +1,5 @@
 import React from 'react'
+import { suiteAccent, suiteIcon, suiteShortName } from '../../../shared/suites'
 import type { A2ATaskEvent, A2AResultEvent } from '../../../renderer/src/lib/a2a-bus'
 
 interface A2ADispatchCardProps {
@@ -7,15 +8,10 @@ interface A2ADispatchCardProps {
 
 export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
   const platColor =
-    task.toAgent === 'teams' ? '#3b82f6' : task.toAgent === 'whatsapp' ? '#22c55e' : '#a855f7'
+    suiteAccent(task.toAgent)
   const platIcon =
-    task.toAgent === 'teams' ? '👥' : task.toAgent === 'whatsapp' ? '📱' : '⚡'
-  const agentTitle =
-    task.toAgent === 'teams'
-      ? 'Teams Agent'
-      : task.toAgent === 'whatsapp'
-        ? 'WhatsApp Agent'
-        : 'Slack Agent'
+    suiteIcon(task.toAgent)
+  const agentTitle = `${suiteShortName(task.toAgent)} Agent`
 
   return (
     <div
@@ -165,13 +161,8 @@ interface A2AResultCardProps {
 export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
   const isOk = result.ok
   const platColor =
-    result.fromAgent === 'teams' ? '#3b82f6' : result.fromAgent === 'whatsapp' ? '#22c55e' : '#a855f7'
-  const agentTitle =
-    result.fromAgent === 'teams'
-      ? 'Teams Agent'
-      : result.fromAgent === 'whatsapp'
-        ? 'WhatsApp Agent'
-        : 'Slack Agent'
+    suiteAccent(result.fromAgent)
+  const agentTitle = `${suiteShortName(result.fromAgent)} Agent`
 
   return (
     <div

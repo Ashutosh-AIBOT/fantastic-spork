@@ -1,4 +1,5 @@
 import type { AppId } from './contracts/profiles'
+import { suiteIcon, suiteName } from './suites'
 export interface BaseAppPresetItem {
   id: string
   name: string
@@ -13,34 +14,37 @@ export type BaseAppLayoutKey = 'none' | 'standard' | 'extended' | 'full' | 'focu
 /** Layout a new install starts with (Option 2: Extended). Code that needs a literal fallback must equal this. */
 export const DEFAULT_BASE_APP_LAYOUT: BaseAppLayoutKey = 'extended'
 
+/** A built-in chat app entry; name and icon come from the suite registry. */
+const appItem = (id: AppId): BaseAppPresetItem => ({ id, name: suiteName(id), type: 'app', appId: id, icon: suiteIcon(id) })
+
 /** The AgentWork portal, opened as a card tab; the AgentWork suite attaches its controls to this address. */
 const AGENTWORK_ITEM: BaseAppPresetItem = {
   id: 'agentwork',
-  name: 'AgentWork',
+  name: suiteName('agentwork'),
   type: 'link',
   url: 'https://agents.excellencetechnologies.in',
-  icon: '⚡'
+  icon: suiteIcon('agentwork')
 }
 
 export const BASE_APP_PRESETS: Record<BaseAppLayoutKey, BaseAppPresetItem[]> = {
   none: [],
   standard: [
-    { id: 'slack', name: 'Slack', type: 'app', appId: 'slack', icon: '💬' },
-    { id: 'teams', name: 'Microsoft Teams', type: 'app', appId: 'teams', icon: '👥' },
-    { id: 'whatsapp', name: 'WhatsApp', type: 'app', appId: 'whatsapp', icon: '📱' }
+    appItem('slack'),
+    appItem('teams'),
+    appItem('whatsapp')
   ],
   extended: [
-    { id: 'slack', name: 'Slack', type: 'app', appId: 'slack', icon: '💬' },
-    { id: 'teams', name: 'Microsoft Teams', type: 'app', appId: 'teams', icon: '👥' },
-    { id: 'whatsapp', name: 'WhatsApp', type: 'app', appId: 'whatsapp', icon: '📱' },
+    appItem('slack'),
+    appItem('teams'),
+    appItem('whatsapp'),
     { id: 'claude', name: 'Claude', type: 'link', url: 'https://claude.ai', icon: '🤖' },
     { id: 'chatgpt', name: 'ChatGPT', type: 'link', url: 'https://chatgpt.com', icon: '✨' },
     AGENTWORK_ITEM
   ],
   full: [
-    { id: 'slack', name: 'Slack', type: 'app', appId: 'slack', icon: '💬' },
-    { id: 'teams', name: 'Microsoft Teams', type: 'app', appId: 'teams', icon: '👥' },
-    { id: 'whatsapp', name: 'WhatsApp', type: 'app', appId: 'whatsapp', icon: '📱' },
+    appItem('slack'),
+    appItem('teams'),
+    appItem('whatsapp'),
     { id: 'claude', name: 'Claude', type: 'link', url: 'https://claude.ai', icon: '🤖' },
     { id: 'chatgpt', name: 'ChatGPT', type: 'link', url: 'https://chatgpt.com', icon: '✨' },
     AGENTWORK_ITEM,

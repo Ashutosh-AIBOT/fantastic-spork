@@ -4,6 +4,7 @@ import type {
   ProjectSource,
   ProjectSourceChannel
 } from '../../../../shared/dashboard-contract'
+import { suiteIcon, suiteName, suiteShortName } from '../../../../shared/suites'
 import { SidebarPanelIcon } from '../../../../renderer/src/components/SidebarPanelIcon'
 import { formatShortModelName, modelSourceLabel } from './chat-helpers'
 
@@ -56,19 +57,17 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
         <div className="chat-head-main">
           {mode === 'social' && socialSource ? (() => {
             const platform = (socialSource.platform || 'slack').toLowerCase()
-            const pName = platform === 'teams' ? 'Teams' : platform === 'whatsapp' ? 'WhatsApp' : 'Slack'
-            const platformLabel = platform === 'teams' ? 'Teams Agent' : platform === 'whatsapp' ? 'WhatsApp Agent' : 'Slack Agent'
-            const platformBadge = platform === 'teams' ? 'TEAMS AGENT' : platform === 'whatsapp' ? 'WHATSAPP AGENT' : 'SLACK AGENT'
+            const pName = suiteShortName(platform)
+            const platformLabel = `${pName} Agent`
+            const platformBadge = `${pName.toUpperCase()} AGENT`
 
             const rawWsName = socialSource.workspaceName?.trim()
             const workspaceName =
               rawWsName && rawWsName.toLowerCase() !== 'agentwork'
                 ? rawWsName
-                : platform === 'teams'
-                  ? 'Microsoft Teams'
-                  : platform === 'whatsapp'
-                    ? 'WhatsApp'
-                    : 'Slack Workspace'
+                : platform === 'slack'
+                  ? 'Slack Workspace'
+                  : suiteName(platform)
 
             const fullTitle = `🤖 ${platformLabel} · ${workspaceName}${activeChanDisplay ? ` · ${activeChanDisplay.fullName}` : ' · All Channels'}`
             const displayTitle = isSplitMode
@@ -223,11 +222,9 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                         const chipName =
                           rawName && rawName.toLowerCase() !== 'agentwork'
                             ? rawName
-                            : plat === 'teams'
-                              ? 'Teams'
-                              : plat === 'whatsapp'
-                                ? 'WhatsApp'
-                                : 'Slack Workspace'
+                            : plat === 'slack'
+                              ? 'Slack Workspace'
+                              : suiteShortName(plat)
                         return (
                           <span
                             key={s.id}
@@ -256,7 +253,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                                     : '1px solid rgba(34, 197, 94, 0.3)'
                             }}
                           >
-                            {plat === 'slack' ? '⚡ Slack' : plat === 'teams' ? '👥 Teams' : '📱 WhatsApp'}: {chipName}
+                            {plat === 'slack' ? '⚡' : suiteIcon(plat)} {suiteShortName(plat)}: {chipName}
                           </span>
                         )
                       })}

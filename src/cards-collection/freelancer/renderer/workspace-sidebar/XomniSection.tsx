@@ -1,4 +1,5 @@
 import type React from 'react'
+import { suiteName, suiteShortName } from '../../../../shared/suites'
 import NavIcon from '../nav-icons'
 import { type SelectionId } from '../workspace-nav'
 
@@ -67,7 +68,7 @@ export function XomniSection({ d, section }: { d: SidebarData; section: NavSecti
                 <div className="ws-nav-sublist" style={{ paddingLeft: 6, marginTop: 2 }}>
                   {effectiveSocialSources.length === 0 ? (
                     <p className="ws-nav-note" style={{ paddingLeft: 22, fontStyle: 'italic', color: '#64748b' }}>
-                      No active social sessions. Connect Slack, Teams or WhatsApp in Settings.
+                      No active social sessions. Connect {suiteName('slack')}, {suiteShortName('teams')} or {suiteName('whatsapp')} in Settings.
                     </p>
                   ) : (
                     effectiveSocialSources.map((source) => {
@@ -79,13 +80,10 @@ export function XomniSection({ d, section }: { d: SidebarData; section: NavSecti
                       const displayName =
                         rawName && rawName.toLowerCase() !== 'agentwork'
                           ? rawName
-                          : platform === 'teams'
-                            ? 'Microsoft Teams'
-                            : platform === 'whatsapp'
-                              ? 'WhatsApp'
-                              : 'Slack Workspace'
-                      const agentLabel =
-                        platform === 'teams' ? 'Teams Agent' : platform === 'whatsapp' ? 'WhatsApp Agent' : 'Slack Agent'
+                          : platform === 'slack'
+                            ? 'Slack Workspace'
+                            : suiteName(platform)
+                      const agentLabel = `${suiteShortName(platform)} Agent`
                       const itemLabel = `${displayName} (${agentLabel})`
                       const tagBadge = `${platform.toUpperCase()} AGENT`
                       const itemTooltip = `Chat with ${platform} Agent for ${displayName}`

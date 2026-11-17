@@ -10,6 +10,7 @@ import { useProfileStore } from '../../../../renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
 import { isChannelId, isGlobalWorkspaceId, isSocialChatId, type ConnectorChannelLists, type SelectionId, type WorkspaceNavState } from '../workspace-nav'
 import type { AppId } from '../../../../shared/types'
+import { suiteName } from '../../../../shared/suites'
 export interface WorkspaceContentProps {
   view: CardView
   summary: CardSummary
@@ -86,7 +87,6 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
       cancelled = true
     }
   }, [project?.id, authBusyApp])
-
   useEffect(() => {
     if (nav.selection !== 'm:schedules') return
     const scheduled = (project.sources ?? []).some(
@@ -217,7 +217,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
           const now = new Date().toISOString()
           const newSourceId = `src-${appId}-${Date.now()}`
           const defaultWsName =
-            appId === 'teams' ? 'Microsoft Teams' : appId === 'whatsapp' ? 'WhatsApp' : 'Slack Workspace'
+            appId === 'slack' ? 'Slack Workspace' : suiteName(appId)
           const newSource: ProjectSource = {
             id: newSourceId,
             kind: 'browser',

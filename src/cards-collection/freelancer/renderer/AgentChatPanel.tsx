@@ -33,6 +33,7 @@ import { useComposerAutocomplete } from './chat/use-composer-autocomplete'
 import { useDirectPlatformReply } from './chat/use-direct-platform-reply'
 import { handleParentCommand, isParentCommand } from './chat/parent-commands'
 import { upsertById } from './chat/message-list'
+import { suiteShortName } from '../../../shared/suites'
 
 export { formatChannelDisplayName, formatShortModelName }
 export type { DisplayChatMessage }
@@ -138,9 +139,7 @@ export default function AgentChatPanel({
 
   const platformName = useMemo(() => {
     const plat = currentSource?.platform || socialSource?.platform
-    if (plat === 'whatsapp') return 'WhatsApp'
-    if (plat === 'teams') return 'Teams'
-    return 'Slack'
+    return suiteShortName(plat ?? '', suiteShortName('slack'))
   }, [currentSource, socialSource])
 
   const {

@@ -5,6 +5,7 @@ import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-
 import type { AgentPromptConfig, ProjectAgentPromptSettings } from '../../../shared/agent-audit-types'
 import type { AppSettings } from '../../../shared/ipc-contract'
 import type { BrowserTab, ProjectCardTabItem } from '../components/browser/OmniboxBar'
+import { suiteIcon, suiteShortName } from '../../../shared/suites'
 import { getBaseLayoutItems } from '../../../shared/base-app-presets'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
@@ -125,10 +126,8 @@ export function useCardOmnibox({
 
   const activeAgentName = useMemo(() => {
     if (activeAgentPlatform === 'dashboard') return 'Dashboard Analytical Copilot'
-    if (activeAgentPlatform === 'teams') return 'Teams Agent'
-    if (activeAgentPlatform === 'whatsapp') return 'WhatsApp Agent'
     if (activeAgentPlatform === 'web') return 'Webview Copilot'
-    return 'Slack Agent'
+    return `${suiteShortName(activeAgentPlatform, suiteShortName('slack'))} Agent`
   }, [activeAgentPlatform])
 
   const activeViewUrl = useMemo(() => {
@@ -472,7 +471,7 @@ export function useCardOmnibox({
       if (preset.type === 'app' && preset.appId) {
         handledAppIds.add(preset.appId)
         const appId = preset.appId
-        const icon = appId === 'slack' ? '💬' : appId === 'teams' ? '👥' : '🟢'
+        const icon = suiteIcon(appId)
         const isActive =
           topbarMode === 'card' &&
           (basicActiveTab === appId ||
@@ -518,8 +517,8 @@ export function useCardOmnibox({
       if (!src.platform || handledAppIds.has(src.platform)) return
       handledAppIds.add(src.platform)
       const appId = src.platform
-      const icon = appId === 'slack' ? '💬' : appId === 'teams' ? '👥' : appId === 'whatsapp' ? '🟢' : '🔌'
-      const name = src.workspaceName || (appId.charAt(0).toUpperCase() + appId.slice(1))
+      const icon = suiteIcon(appId)
+      const name = src.workspaceName || suiteShortName(appId, appId.charAt(0).toUpperCase() + appId.slice(1))
       const isActive =
         topbarMode === 'card' &&
         (basicActiveTab === appId ||

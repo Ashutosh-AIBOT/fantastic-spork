@@ -3,6 +3,7 @@ import type {
   DashboardProjectChatSourceRef,
   DashboardProjectChatStatus
 } from '../../../../shared/dashboard-contract'
+import { suiteShortName } from '../../../../shared/suites'
 
 export function cleanChannel(name: string): string {
   return name.trim().replace(/^[#@]+/, '').replace(/_/g, ' ').toLowerCase()
@@ -52,7 +53,6 @@ export function parseActionCard(content: string): {
       card = null
     }
   }
-
   // Strip all ACTION_CARD comments
   let cleanContent = content.replace(/<!--\s*ACTION_?CARD:\s*[\s\S]*?\s*-->/gi, '').trim()
 
@@ -165,7 +165,7 @@ export function timeLabel(iso: string): string {
 }
 
 export function sourceLabel(source: DashboardProjectChatSourceRef['source'], platform?: string): string {
-  const p = platform === 'whatsapp' ? 'WhatsApp' : platform === 'teams' ? 'Teams' : 'Slack'
+  const p = suiteShortName(platform ?? '', suiteShortName('slack'))
   return source === 'ours' ? `Our ${p}` : `Client ${p}`
 }
 

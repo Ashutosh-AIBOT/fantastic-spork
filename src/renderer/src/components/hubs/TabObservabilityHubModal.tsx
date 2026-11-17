@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react'
 import { TabApisSection } from './tab-observability/TabApisSection'
 import { TabStorageSection } from './tab-observability/TabStorageSection'
 import { TabSecurityRadarSection } from './tab-observability/TabSecurityRadarSection'
+import { suiteIcon, suiteName, suiteShortName } from '../../../../shared/suites'
 import type { ProjectSource } from '../../../../shared/dashboard-contract'
 import type { TabObservabilityScope } from '../../../../shared/tab-observability-types'
 
@@ -49,35 +50,28 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
     if (!projectSources || projectSources.length === 0) {
       if (platform) {
         const p = platform.toLowerCase()
-        const icon = p === 'whatsapp' ? '📱' : p === 'teams' ? '👥' : p === 'slack' ? '⚡' : '🌐'
-        const label =
-          p === 'whatsapp'
-            ? 'WhatsApp'
-            : p === 'teams'
-              ? 'Microsoft Teams'
-              : p === 'slack'
-                ? 'Slack'
-                : p.toUpperCase()
+        const icon = suiteIcon(p, '🌐')
+        const label = suiteName(p, p.toUpperCase())
         const partKey = partitionKey || `persist:${p}`
         return [{ platform: p, label, icon, partitionKey: partKey }]
       }
       return [
         {
           platform: 'slack',
-          label: 'Slack',
-          icon: '⚡',
+          label: suiteName('slack'),
+          icon: suiteIcon('slack'),
           partitionKey: projectCardId ? `persist:card-${projectCardId}-slack` : 'persist:slack'
         },
         {
           platform: 'whatsapp',
-          label: 'WhatsApp',
-          icon: '📱',
+          label: suiteName('whatsapp'),
+          icon: suiteIcon('whatsapp'),
           partitionKey: projectCardId ? `persist:card-${projectCardId}-whatsapp` : 'persist:whatsapp'
         },
         {
           platform: 'teams',
-          label: 'Teams',
-          icon: '👥',
+          label: suiteShortName('teams'),
+          icon: suiteIcon('teams'),
           partitionKey: projectCardId ? `persist:card-${projectCardId}-teams` : 'persist:teams'
         }
       ]
@@ -88,15 +82,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
       const p = (src.platform || 'slack').toLowerCase()
       if (!seen.has(p)) {
         seen.add(p)
-        const icon = p === 'whatsapp' ? '📱' : p === 'teams' ? '👥' : p === 'slack' ? '⚡' : '🌐'
-        const label =
-          p === 'whatsapp'
-            ? 'WhatsApp'
-            : p === 'teams'
-              ? 'Microsoft Teams'
-              : p === 'slack'
-                ? 'Slack'
-                : p.toUpperCase()
+        const icon = suiteIcon(p, '🌐')
+        const label = suiteName(p, p.toUpperCase())
         const partKey = projectCardId
           ? `persist:card-${projectCardId}-${p}`
           : (partitionKey || `persist:${p}`)
@@ -111,23 +98,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
   const isProjectScope = scope === 'project'
 
   const resolvedPlatform = (platform || 'web').toLowerCase()
-  const platformIcon =
-    resolvedPlatform === 'whatsapp'
-      ? '📱'
-      : resolvedPlatform === 'teams'
-        ? '👥'
-        : resolvedPlatform === 'slack'
-          ? '⚡'
-          : '🌐'
-
-  const platformLabel =
-    resolvedPlatform === 'whatsapp'
-      ? 'WhatsApp'
-      : resolvedPlatform === 'teams'
-        ? 'Microsoft Teams'
-        : resolvedPlatform === 'slack'
-          ? 'Slack'
-          : 'Web Platform'
+  const platformIcon = suiteIcon(resolvedPlatform, '🌐')
+  const platformLabel = suiteName(resolvedPlatform, 'Web Platform')
 
   // Determine active section parameters based on scope and source switcher
   const activeSectionPlatform = isProjectScope

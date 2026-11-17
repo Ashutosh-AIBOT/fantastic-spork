@@ -1,4 +1,5 @@
 import React from 'react'
+import { suiteShortName } from '../../../../shared/suites'
 
 export interface ActionCardProps {
   card: { type: string; ok: boolean; data?: any }
@@ -67,7 +68,6 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
           : []
     const lockedList: Array<{ id: string; name: string }> =
       card.data?.locked && Array.isArray(card.data.locked) ? card.data.locked : []
-
     return (
       <div
         style={{
@@ -84,7 +84,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#4ade80', fontWeight: 600, fontSize: 12 }}>
             <span>⚡</span>
-            <span>{card.data?.platform === 'whatsapp' ? 'WhatsApp' : card.data?.platform === 'teams' ? 'Teams' : 'Slack'} Message Dispatched</span>
+            <span>{suiteShortName(card.data?.platform ?? '', suiteShortName('slack'))} Message Dispatched</span>
             <span
               style={{
                 fontSize: 10,

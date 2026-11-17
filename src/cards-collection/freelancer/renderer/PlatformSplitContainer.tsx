@@ -6,6 +6,7 @@ import { requestMessageJump } from './jump-to-message'
 import { useDashboardStore, type SplitViewMode } from '../../../renderer/src/hooks/useDashboard'
 import type { SelectionId } from './workspace-nav'
 import type { AppId } from '../../../shared/types'
+import { suiteName } from '../../../shared/suites'
 
 export interface PlatformSplitContainerProps {
   appId: AppId
@@ -109,11 +110,9 @@ export function PlatformSplitContainer({
       profileId: project.profileId,
       workspaceId: appId === 'slack' ? (effectiveSlackTeamId || project.teamId || 'team') : `${appId}-main`,
       workspaceName:
-        appId === 'teams'
-          ? 'Microsoft Teams'
-          : appId === 'whatsapp'
-            ? 'WhatsApp'
-            : (project.teamName || identity.teamName || 'Slack Workspace'),
+        appId === 'slack'
+          ? (project.teamName || identity.teamName || 'Slack Workspace')
+          : suiteName(appId),
       channels: [],
       role: 'ours' as const,
       enabled: true,
