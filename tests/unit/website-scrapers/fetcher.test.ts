@@ -64,6 +64,32 @@ describe('createFetcher', () => {
     expect(res).toMatchObject({ status: 200, body: 'ok' })
     expect(Date.now() - started).toBeGreaterThanOrEqual(900)
   }, 5000)
+  it('terminates on abort during the Retry-After wait without a second fetch', async () => {
+    let calls = 0
+    let firstCalled!: () => void
+    const firstCall = new Promise<void>((r) => { firstCalled = r })
+    const fetchImpl = (async () => {
+      calls++
+      firstCalled()
+      return new Response('', { status: 429, headers: { 'Retry-After': '1' } })
+    }) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    const ac = new AbortController()
+    const pending = http.get('https://x.com/abort-wait', { signal: ac.signal })
+    await firstCall
+    await new Promise((r) => setTimeout(r, 20))
+    ac.abort()
+    await expect(pending).rejects.toThrow(/abort/i)
+    expect(calls).toBe(1)
+  })
+  it('does not fetch at all when the caller signal is already aborted', async () => {
+    let calls = 0
+    const fetchImpl = (async () => { calls++; return new Response('ok') }) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    const ac = new AbortController(); ac.abort()
+    await expect(http.get('https://x.com/pre-aborted', { signal: ac.signal })).rejects.toThrow(/abort/i)
+    expect(calls).toBe(0)
+  })
   it('returns the terminal blocked response for a 429 without Retry-After', async () => {
     let calls = 0
     const fetchImpl = (async () => { calls++; return new Response('', { status: 429 }) }) as typeof fetch

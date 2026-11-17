@@ -12,6 +12,8 @@ export function retryDelayMs(header: string, now: () => number = Date.now): numb
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
+    // An already-aborted signal never fires addEventListener('abort'), so reject up front.
+    if (signal?.aborted) { reject(new Error('aborted')); return }
     const t = setTimeout(() => { signal?.removeEventListener('abort', onAbort); resolve() }, ms)
     const onAbort = () => { clearTimeout(t); reject(new Error('aborted')) }
     signal?.addEventListener('abort', onAbort, { once: true })
@@ -36,6 +38,7 @@ export function createFetcher(deps: {
       try {
         let last: unknown
         for (let attempt = 0; attempt < 3; attempt++) {
+          if (opts.signal?.aborted) throw new Error('aborted')
           // Per-attempt timeout: a long Retry-After wait must not abort the next fetch.
           const controller = new AbortController()
           const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 15000)
@@ -60,8 +63,11 @@ export function createFetcher(deps: {
             }
             if (res.ok) return { status: res.status, body, finalUrl: res.url, contentType: res.headers.get('content-type') ?? '' }
             last = new Error(`HTTP ${res.status}`)
-          } catch (e) { last = e }
-          finally { clearTimeout(timer); opts.signal?.removeEventListener('abort', onAbort) }
+          } catch (e) {
+            // Aborting a wait is terminal: never turn it into another attempt.
+            if (opts.signal?.aborted) throw e
+            last = e
+          } finally { clearTimeout(timer); opts.signal?.removeEventListener('abort', onAbort) }
           if (attempt < 2) await sleep(400 * 2 ** attempt, opts.signal)
         }
         throw last instanceof Error ? last : new Error(String(last))
