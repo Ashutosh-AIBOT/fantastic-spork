@@ -9,6 +9,7 @@ import { TabKeyStore } from '../dashboard/tab-key-store'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { traceHub } from '../trace'
+import { registerHubsIpc } from '../hubs/ipc'
 import { createCollectionsHandlers } from './handlers'
 import { electronVault } from './vault'
 
@@ -25,6 +26,9 @@ export interface CollectionsIpcDeps {
   monitorStore: Pick<MonitorStore, 'listProjects' | 'upsertProject'>
   chatService: Pick<DashboardChatService, 'sendMessage' | 'loadMessages'>
   dashboardRoot: string
+  /** With userData, enables the collection hubs. */
+  profileStore?: Parameters<typeof registerHubsIpc>[0]['profileStore']
+  userData?: string
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */
@@ -41,5 +45,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
+  if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore })
   return { agents }
 }

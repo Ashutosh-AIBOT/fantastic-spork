@@ -34,6 +34,9 @@ export class HubStore {
   async listHubs(companyId: string): Promise<Hub[]> {
     return (await this.persist.load()).hubs.filter((h) => h.companyId === companyId)
   }
+  async listHubsAll(): Promise<Hub[]> {
+    return (await this.persist.load()).hubs
+  }
   async tasksOf(hubId: string): Promise<HubTask[]> {
     return (await this.persist.load()).tasks.filter((t) => t.hubId === hubId)
   }

@@ -17,6 +17,7 @@
     "tests/architecture/**/*",
     "vitest.config.ts"
   ],
+  "exclude": ["src/hubs/ui/**"],
   "compilerOptions": {
     "composite": true,
     "types": ["electron-vite/node"],

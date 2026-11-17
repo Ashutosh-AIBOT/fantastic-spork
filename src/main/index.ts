@@ -694,7 +694,7 @@ if (!gotSingleInstanceLock) {
     void companyStore.listCompanies().then((list) => Promise.all(list.map((c) => profileStore.ensureObserver(c.id)))).catch((err) => log.warn('observer ensure failed', err))
     registerNetworkMonitorIpc({ networkMonitor })
     registerAgentWorkIpc({ monitorStore: dashboardMonitorStore })
-    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot })
+    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot, profileStore, userData })
     registerProfileIpc({
       profileStore,
       browserViewManager,
