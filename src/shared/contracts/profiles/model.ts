@@ -3,6 +3,9 @@ export type AppId = 'slack' | 'teams' | 'whatsapp'
 
 export const APP_IDS: readonly AppId[] = ['slack', 'teams', 'whatsapp'] as const
 
+/** App used when a caller names none; also the app whose profile session holds the Google identity. */
+export const DEFAULT_APP_ID: AppId = 'slack'
+
 /** Slack browser-session login phases (Google → Slack SSO). */
 export type SlackSessionStatus =
   'not-signed-in' | 'signing-in-google' | 'signing-in-slack' | 'signed-in'

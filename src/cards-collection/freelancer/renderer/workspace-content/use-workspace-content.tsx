@@ -9,7 +9,7 @@ import { embedVisibleForLayout } from '../embed-layout'
 import { useProfileStore } from '../../../../renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
 import { isChannelId, isGlobalWorkspaceId, isSocialChatId, type ConnectorChannelLists, type SelectionId, type WorkspaceNavState } from '../workspace-nav'
-import type { AppId } from '../../../../shared/types'
+import { APP_IDS, DEFAULT_APP_ID, type AppId } from '../../../../shared/types'
 import { suiteName } from '../../../../shared/suites'
 export interface WorkspaceContentProps {
   view: CardView
@@ -27,6 +27,9 @@ export interface WorkspaceContentProps {
   onConsumeChatDraft?: () => void
 }
 
+const cardAuthOf = (v: boolean | null): Record<AppId, boolean | null> =>
+  Object.fromEntries(APP_IDS.map((appId) => [appId, v])) as Record<AppId, boolean | null>
+
 export function useWorkspaceContent({ view, summary, project, snapshot, nav, channels, syncing, onSync, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft }: WorkspaceContentProps) {
   const { centre, leftSidebar, rightSidebar, identity } = view
   const { title, desc } = panelMeta(nav, channels)
@@ -39,15 +42,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
   const [authError, setAuthError] = useState<string | null>(null)
   const [slackViewMode, setSlackViewMode] = useState<'messages' | 'live'>('live')
   const [cardAuthenticated, setCardAuthenticated] = useState<boolean | null>(null)
-  const [_cardAuth, setCardAuth] = useState<{
-    slack: boolean | null
-    teams: boolean | null
-    whatsapp: boolean | null
-  }>({
-    slack: null,
-    teams: null,
-    whatsapp: null
-  })
+  const [_cardAuth, setCardAuth] = useState<Record<AppId, boolean | null>>(() => cardAuthOf(null))
   const [channelPickerSourceId, setChannelPickerSourceId] = useState<string | null>(null)
   const [controlSource, setControlSource] = useState<ProjectSource | null>(null)
 
@@ -61,22 +56,18 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
 
     const checkAll = async () => {
       try {
-        const [slackAuth, teamsAuth, whatsappAuth] = await Promise.all([
-          window.api?.dashboard?.checkCardAuth?.({ projectId: project.id, appId: 'slack' }).catch(() => false),
-          window.api?.dashboard?.checkCardAuth?.({ projectId: project.id, appId: 'teams' }).catch(() => false),
-          window.api?.dashboard?.checkCardAuth?.({ projectId: project.id, appId: 'whatsapp' }).catch(() => false)
-        ])
+        const results = await Promise.all(
+          APP_IDS.map((appId) =>
+            window.api?.dashboard?.checkCardAuth?.({ projectId: project.id, appId }).catch(() => false)
+          )
+        )
         if (!cancelled) {
-          setCardAuth({
-            slack: Boolean(slackAuth),
-            teams: Boolean(teamsAuth),
-            whatsapp: Boolean(whatsappAuth)
-          })
-          setCardAuthenticated(Boolean(slackAuth))
+          setCardAuth(Object.fromEntries(APP_IDS.map((appId, i) => [appId, Boolean(results[i])])) as Record<AppId, boolean>)
+          setCardAuthenticated(Boolean(results[APP_IDS.indexOf(DEFAULT_APP_ID)]))
         }
       } catch {
         if (!cancelled) {
-          setCardAuth({ slack: false, teams: false, whatsapp: false })
+          setCardAuth(cardAuthOf(false))
           setCardAuthenticated(false)
         }
       }
@@ -201,7 +192,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
       }
       const isAuth = await window.api.dashboard.checkCardAuth({ projectId, appId })
       setCardAuth((prev) => ({ ...prev, [appId]: Boolean(isAuth) }))
-      if (appId === 'slack') {
+      if (appId === DEFAULT_APP_ID) {
         setCardAuthenticated(Boolean(isAuth))
       }
       if (isAuth) {

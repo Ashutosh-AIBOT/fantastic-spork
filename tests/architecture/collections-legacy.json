@@ -87,7 +87,7 @@
   "src/cards-collection/freelancer/renderer/StorageCleanerPanel.tsx": 319,
   "src/cards-collection/freelancer/renderer/UnifiedSettingsModal.tsx": 257,
   "src/cards-collection/freelancer/renderer/workspace-content/slackMessagesBody.tsx": 130,
-  "src/cards-collection/freelancer/renderer/workspace-content/use-workspace-content.tsx": 298,
+  "src/cards-collection/freelancer/renderer/workspace-content/use-workspace-content.tsx": 289,
   "src/cards-collection/freelancer/renderer/workspace-content/xomni-body.tsx": 162,
   "src/cards-collection/freelancer/renderer/workspace-nav.ts": 765,
   "src/cards-collection/freelancer/renderer/workspace-sidebar/ConnectorGroup.tsx": 300,

@@ -17,6 +17,7 @@ import type {
 } from '../../shared/types'
 import {
   APP_IDS,
+  DEFAULT_APP_ID,
   GLOBAL_PROFILE_ID,
   emptyProfileApps,
   emptySlackSession,
@@ -34,7 +35,8 @@ import {
   isTeamsPersonalTenantId
 } from './discover-workspaces'
 import { newObserver, observerLock, scopeChangeError } from './observer-rules'
-import { TEAMS_HOME_URL, WHATSAPP_WEB_URL } from './session-partition'
+import { TEAMS_HOME_URL } from './session-partition'
+import { platformCaps } from '../../shared/suites'
 
 const AVATAR_COLORS = ['#2BAC76', '#1264A3', '#E01E5A', '#ECB22E', '#611F69', '#1D9BD1']
 
@@ -118,13 +120,7 @@ function emptySessionFor(appId: AppId): AppSession {
 }
 
 function defaultOpenUrlForApp(appId: AppId): string {
-  if (appId === 'slack') {
-    return 'https://app.slack.com/client'
-  }
-  if (appId === 'teams') {
-    return TEAMS_HOME_URL
-  }
-  return WHATSAPP_WEB_URL
+  return platformCaps(appId).homeUrl
 }
 
 function preferSlackOpenUrl(nextUrl: string, prevUrl?: string): string {
@@ -140,7 +136,7 @@ function workspaceFromRaw(
   openUrl?: string,
   teamDomain?: string,
   lastSeenAt?: string,
-  appId: AppId = 'slack',
+  appId: AppId = DEFAULT_APP_ID,
   lastChannelName?: string
 ): AvailableWorkspace {
   let id = teamId.trim()
@@ -225,7 +221,7 @@ function collapseTeamsWorkspaces(list: AvailableWorkspace[]): AvailableWorkspace
   return distinctOrgs
 }
 
-function normalizeAvailableList(raw: unknown, appId: AppId = 'slack'): AvailableWorkspace[] {
+function normalizeAvailableList(raw: unknown, appId: AppId = DEFAULT_APP_ID): AvailableWorkspace[] {
   const seen = new Set<string>()
   const out: AvailableWorkspace[] = []
   if (!Array.isArray(raw)) {
@@ -267,7 +263,7 @@ function normalizeAvailableList(raw: unknown, appId: AppId = 'slack'): Available
 function normalizePinnedWorkspaces(
   raw: unknown,
   legacyTeamIds?: unknown,
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): PinnedWorkspace[] {
   const seen = new Set<string>()
   const out: PinnedWorkspace[] = []
@@ -887,7 +883,8 @@ export class ProfileStore {
       lastChannelName?: string
     }
   ): Promise<Profile> {
-    if (appId === 'whatsapp') {
+    const caps = platformCaps(appId)
+    if (caps.known && !caps.hasWorkspaces) {
       const current = await this.get(profileId)
       if (!current) {
         throw new Error(`Profile not found: ${profileId}`)

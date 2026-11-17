@@ -18,6 +18,7 @@ import { APP_IDS,
   ViewportBounds
 } from '../../shared/types'
 import { slackClientUrlForTeam } from '../../shared/slack-url'
+import { platformCaps } from '../../shared/suites'
 import { log } from '../logging'
 import type { BrowserViewManager } from '../profiles/browser-view-manager'
 import type { ProfileStore } from '../profiles/profile-store'
@@ -698,21 +699,17 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
     }
     const status = profile.apps[payload.appId].sessionStatus
     // WhatsApp QR and Microsoft Teams login live in the embed before link completes.
-    if (status !== 'signed-in' && payload.appId !== 'whatsapp' && payload.appId !== 'teams') {
+    if (status !== 'signed-in' && !platformCaps(payload.appId).embedLogin) {
       throw new Error(`Sign in to ${payload.appId} first`)
-    }
-
-    if (payload.appId === 'slack') {
-      closeChromeStayEmbed()
-      deps.browserViewManager.setEmbedVisible(mainWindow, true)
-      deps.browserViewManager.activate(payload.profileId, payload.appId, mainWindow, payload.bounds)
-      void deps.browserViewManager.sampleAndEmitSlackTheme(payload.profileId)
-      return
     }
 
     closeChromeStayEmbed()
     deps.browserViewManager.setEmbedVisible(mainWindow, true)
     deps.browserViewManager.activate(payload.profileId, payload.appId, mainWindow, payload.bounds)
+    if (payload.appId === 'slack') {
+      void deps.browserViewManager.sampleAndEmitSlackTheme(payload.profileId)
+      return
+    }
     deps.browserViewManager.emitDefaultTheme(payload.profileId, payload.appId)
   })
 

@@ -52,4 +52,17 @@ export interface SiteSuiteManifest {
   platformId?: string
   /** Where the web session is kept: per profile (shared by its cards) or per card. Default `profile`. */
   sessionScope?: 'profile' | 'card'
+  /** Page the embedded view opens first. Read through `platformCaps`. */
+  homeUrl?: string
+  /** Embed background `#rrggbb` while the page loads. Default: dark neutral. */
+  background?: string
+  /** The suite has a list of workspaces/orgs to pick from. Default false. */
+  hasWorkspaces?: boolean
+  /** Workspaces and channels can be listed through the suite's API (not only scraped). Default false. */
+  workspaceApi?: boolean
+  /** How the user signs in. `google-sso` signs in beside a Google profile; `microsoft` and `qr` sign in inside the embed. */
+  loginKind?: SuiteLoginKind
 }
+
+export type SuiteLoginKind = 'google-sso' | 'microsoft' | 'qr'
+export const SUITE_LOGIN_KINDS: readonly SuiteLoginKind[] = ['google-sso', 'microsoft', 'qr']

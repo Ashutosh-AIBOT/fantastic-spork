@@ -15,5 +15,8 @@ export const teamsSuite: SiteSuiteManifest = {
     { name: 'ask', description: 'Answer in chat only, nothing is posted: @teams #chat /ask : question' }
   ],
   platformId: 'teams',
-  sessionScope: 'profile'
+  sessionScope: 'profile',
+  homeUrl: 'https://teams.microsoft.com/v2/',
+  hasWorkspaces: true,
+  loginKind: 'microsoft'
 }

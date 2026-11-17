@@ -15,7 +15,7 @@
 import { session as electronSession } from 'electron'
 import { log } from '../logging'
 import { partitionForProfile, partitionForCard } from './session-partition'
-import type { AppId } from '../../shared/types'
+import { APP_IDS, DEFAULT_APP_ID, type AppId } from '../../shared/types'
 
 /**
  * Domains that belong to Google identity / authentication.
@@ -138,13 +138,13 @@ export async function syncGoogleCookiesBetween(
 export async function syncGoogleSessionFromProfileToCard(
   profileId: string,
   projectId: string,
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): Promise<number> {
   const dstPartition = partitionForCard(projectId, appId)
   const appPartition = partitionForProfile(profileId, appId)
   let count = await syncGoogleCookiesBetween(appPartition, dstPartition)
-  if (count === 0 && appId !== 'slack') {
-    const slackPartition = partitionForProfile(profileId, 'slack')
+  if (count === 0 && appId !== DEFAULT_APP_ID) {
+    const slackPartition = partitionForProfile(profileId, DEFAULT_APP_ID)
     count = await syncGoogleCookiesBetween(slackPartition, dstPartition)
   }
   return count
@@ -157,7 +157,7 @@ export async function syncGoogleSessionFromProfileToCard(
 export async function syncGoogleSessionToPartition(
   profileId: string,
   dstPartition: string,
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): Promise<number> {
   const srcPartition = partitionForProfile(profileId, appId)
   return syncGoogleCookiesBetween(srcPartition, dstPartition)
@@ -170,7 +170,7 @@ export async function syncGoogleSessionToPartition(
 export async function syncGoogleSessionFromPartitionToProfile(
   srcPartition: string,
   profileId: string,
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): Promise<number> {
   const dstPartition = partitionForProfile(profileId, appId)
   return syncGoogleCookiesBetween(srcPartition, dstPartition)
@@ -241,7 +241,7 @@ export function watchPartitionForGoogleAuthUpdates(
 export async function syncGoogleSessionToProfileCards(
   profileId: string,
   cardProjectIds: string[],
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): Promise<void> {
   if (cardProjectIds.length === 0) return
 
@@ -272,19 +272,15 @@ export async function syncGoogleSessionToAllProfilePartitions(
 
   // Sync to all card project apps
   for (const projectId of cardProjectIds) {
-    syncPromises.push(syncGoogleSessionFromProfileToCard(profileId, projectId, 'slack'))
-    syncPromises.push(
-      syncGoogleCookiesBetween(
-        partitionForProfile(profileId, 'slack'),
-        partitionForCard(projectId, 'teams')
+    // Every app's card is seeded from the Google identity held by the default app's profile session.
+    for (const appId of APP_IDS) {
+      syncPromises.push(
+        syncGoogleCookiesBetween(
+          partitionForProfile(profileId, DEFAULT_APP_ID),
+          partitionForCard(projectId, appId)
+        )
       )
-    )
-    syncPromises.push(
-      syncGoogleCookiesBetween(
-        partitionForProfile(profileId, 'slack'),
-        partitionForCard(projectId, 'whatsapp')
-      )
-    )
+    }
   }
 
   // Always sync to AgentWork partition

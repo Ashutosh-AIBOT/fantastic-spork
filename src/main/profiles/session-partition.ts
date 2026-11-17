@@ -5,8 +5,8 @@ import {
   type WebContents,
   type WebPreferences
 } from 'electron'
-import type { AppId } from '../../shared/types'
-import { SLACK_CLIENT_URL } from '../../shared/slack-url'
+import { DEFAULT_APP_ID, type AppId } from '../../shared/types'
+import { platformCaps } from '../../shared/suites'
 import { log } from '../logging'
 import { partitionOfCardTab } from './card-session-registry'
 
@@ -137,14 +137,14 @@ export function isMicrosoftIdentityHost(hostname: string): boolean {
  * Session isolation per profile + app.
  * First-login window and embedded view MUST use the same string for profileId+appId.
  */
-export function partitionForProfile(profileId: string, appId: AppId = 'slack'): string {
+export function partitionForProfile(profileId: string, appId: AppId = DEFAULT_APP_ID): string {
   return `persist:profile-${profileId}-${appId}`
 }
 
 /**
  * Session per project card + app (old cards keep old names, new cards are company-scoped).
  */
-export function partitionForCard(projectId: string, appId: AppId = 'slack'): string {
+export function partitionForCard(projectId: string, appId: AppId = DEFAULT_APP_ID): string {
   return partitionOfCardTab(projectId, appId)
 }
 
@@ -155,7 +155,7 @@ export function partitionForProfileLegacy(profileId: string): string {
 
 export function profileSessionWebPreferences(
   profileId: string,
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): Pick<WebPreferences, 'partition' | 'sandbox' | 'contextIsolation' | 'nodeIntegration'> {
   const partition = partitionForProfile(profileId, appId)
   // Apply before any BrowserWindow/WebContentsView is created on this partition.
@@ -170,7 +170,7 @@ export function profileSessionWebPreferences(
 
 export function cardSessionWebPreferences(
   projectId: string,
-  appId: AppId = 'slack'
+  appId: AppId = DEFAULT_APP_ID
 ): Pick<WebPreferences, 'partition' | 'sandbox' | 'contextIsolation' | 'nodeIntegration'> {
   const partition = partitionForCard(projectId, appId)
   applyChromeSessionTweaks(partition)
@@ -183,13 +183,7 @@ export function cardSessionWebPreferences(
 }
 
 export function homeUrlForApp(appId: AppId): string {
-  if (appId === 'teams') {
-    return TEAMS_HOME_URL
-  }
-  if (appId === 'whatsapp') {
-    return WHATSAPP_WEB_URL
-  }
-  return SLACK_CLIENT_URL
+  return platformCaps(appId).homeUrl
 }
 
 export function isTeamsAppUrl(urlString: string): boolean {

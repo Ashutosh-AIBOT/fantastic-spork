@@ -1,7 +1,7 @@
-import { type BrowserWindow, type Rectangle, WebContentsView } from 'electron'
+import { type BrowserWindow, type Rectangle, type WebContents, WebContentsView } from 'electron'
 import type { PassiveNetworkMonitor } from '../network/passive-network-monitor'
 import { join } from 'node:path'
-import { APP_IDS,
+import { APP_IDS, DEFAULT_APP_ID,
   AppId,
   AvailableWorkspace,
   DiscoveredWorkspace,
@@ -12,6 +12,7 @@ import {
   resolvePinnedOpenUrl,
   slackClientUrlForTeam
 } from '../../shared/slack-url'
+import { platformCaps } from '../../shared/suites'
 import { log } from '../logging'
 import {
   applySlackWebContentsTweaks,
@@ -72,6 +73,13 @@ export type CardWorkspaceSeenHandler = (
     lastChannelName?: string
   }
 ) => void | Promise<void>
+
+/** Per-app page tweaks; an app without its own gets the Slack ones (unchanged behaviour). */
+function applyAppTweaks(appId: AppId, wc: WebContents): void {
+  if (appId === 'teams') applyTeamsWebContentsTweaks(wc)
+  else if (appId === 'whatsapp') applyWhatsAppWebContentsTweaks(wc)
+  else applySlackWebContentsTweaks(wc)
+}
 
 /**
  * One WebContentsView per profile+app. Switching attaches/detaches — never reloads.
@@ -214,7 +222,7 @@ export class BrowserViewManager {
     this.themeSampler.emitDefaultTheme(profileId, appId)
   }
 
-  static partitionFor(profileId: string, appId: AppId = 'slack'): string {
+  static partitionFor(profileId: string, appId: AppId = DEFAULT_APP_ID): string {
     return partitionForProfile(profileId, appId)
   }
 
@@ -244,16 +252,10 @@ export class BrowserViewManager {
     const view = new WebContentsView({
       webPreferences: profileSessionWebPreferences(profileId, appId)
     })
-    view.setBackgroundColor(appId === 'whatsapp' ? '#111B21' : '#0C0D11')
+    view.setBackgroundColor(platformCaps(appId).background)
     view.webContents.setZoomFactor(1)
 
-    if (appId === 'teams') {
-      applyTeamsWebContentsTweaks(view.webContents)
-    } else if (appId === 'whatsapp') {
-      applyWhatsAppWebContentsTweaks(view.webContents)
-    } else {
-      applySlackWebContentsTweaks(view.webContents)
-    }
+    applyAppTweaks(appId, view.webContents)
 
     view.webContents.on('dom-ready', () => {
       if (appId === 'slack') {
@@ -303,15 +305,9 @@ export class BrowserViewManager {
       }
     })
     view.setBounds({ x: -10000, y: -10000, width: 1280, height: 900 })
-    view.setBackgroundColor(appId === 'whatsapp' ? '#111B21' : '#0C0D11')
+    view.setBackgroundColor(platformCaps(appId).background)
 
-    if (appId === 'teams') {
-      applyTeamsWebContentsTweaks(view.webContents)
-    } else if (appId === 'whatsapp') {
-      applyWhatsAppWebContentsTweaks(view.webContents)
-    } else {
-      applySlackWebContentsTweaks(view.webContents)
-    }
+    applyAppTweaks(appId, view.webContents)
 
     this.workspaceObserver.wireCardPassiveCapture(projectId, appId, view, key)
     wireNetworkAndContextMenu(
@@ -570,7 +566,7 @@ export class BrowserViewManager {
     teamId: string,
     mainWindow: BrowserWindow,
     bounds: Rectangle,
-    appId: AppId = 'slack',
+    appId: AppId = DEFAULT_APP_ID,
     projectId?: string
   ): Promise<void> {
     const key = projectId ? cardViewKey(projectId, appId) : viewKey(profileId, appId)
@@ -700,7 +696,7 @@ export class BrowserViewManager {
     }
   }
 
-  async isCardSessionAuthenticated(projectId: string, appId: AppId = 'slack'): Promise<boolean> {
+  async isCardSessionAuthenticated(projectId: string, appId: AppId = DEFAULT_APP_ID): Promise<boolean> {
     return checkCardSessionAuthenticated(
       projectId,
       appId,

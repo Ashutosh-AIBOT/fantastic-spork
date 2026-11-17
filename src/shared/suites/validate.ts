@@ -1,4 +1,4 @@
-import { SUITE_CAPABILITIES, type SiteSuiteManifest } from './types'
+import { SUITE_CAPABILITIES, SUITE_LOGIN_KINDS, type SiteSuiteManifest } from './types'
 
 const ID = /^[a-z][a-z0-9-]{1,31}$/
 const HOST = /^(\*\.)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/
@@ -39,6 +39,13 @@ export function validateManifest(m: SiteSuiteManifest): string[] {
   }
   if (m.sessionScope !== undefined && m.sessionScope !== 'profile' && m.sessionScope !== 'card') {
     errors.push('sessionScope must be "profile" or "card".')
+  }
+  if (m.homeUrl !== undefined && !/^https:\/\/\S+$/.test(m.homeUrl)) errors.push('homeUrl must be an https URL.')
+  if (m.background !== undefined && !COLOR.test(m.background)) errors.push('background must be a colour like "#111b21".')
+  if (m.hasWorkspaces !== undefined && typeof m.hasWorkspaces !== 'boolean') errors.push('hasWorkspaces must be true or false.')
+  if (m.workspaceApi !== undefined && typeof m.workspaceApi !== 'boolean') errors.push('workspaceApi must be true or false.')
+  if (m.loginKind !== undefined && !SUITE_LOGIN_KINDS.includes(m.loginKind)) {
+    errors.push(`loginKind must be one of: ${SUITE_LOGIN_KINDS.join(', ')}.`)
   }
   return errors
 }

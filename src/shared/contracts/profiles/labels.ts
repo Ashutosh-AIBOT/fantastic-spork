@@ -1,5 +1,5 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
-import { suiteShortName } from '../../suites'
+import { platformCaps, suiteShortName } from '../../suites'
 import type { AppId } from './model'
 
 export function appLabel(appId: AppId): string {
@@ -31,7 +31,7 @@ export function sidebarAppLabel(appId: AppId): string {
   return appLabel(appId)
 }
 
-/** WhatsApp has a single Web session — no workspace tree. */
+/** Apps with a single web session (no workspace tree) declare no workspaces. */
 export function appSupportsWorkspaces(appId: AppId): boolean {
-  return appId === 'slack' || appId === 'teams'
+  return platformCaps(appId).hasWorkspaces
 }

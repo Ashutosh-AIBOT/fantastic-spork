@@ -7,6 +7,7 @@ import {
   SlackWorkspaceLink,
   ViewportBounds
 } from '../../../shared/types'
+import { platformCaps } from '../../../shared/suites'
 
 interface ProfileState {
   profiles: Profile[]
@@ -239,7 +240,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       }
 
       if (profile.apps[appId].sessionStatus !== 'signed-in') {
-        if (appId === 'whatsapp' || appId === 'teams') {
+        if (platformCaps(appId).embedLogin) {
           set({
             activeProfileId: profileId,
             activeAppId: appId,
@@ -252,7 +253,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       }
       const refreshed = get().profiles.find((p) => p.id === profileId)
       if (refreshed?.apps[appId].sessionStatus !== 'signed-in') {
-        if (appId === 'whatsapp' || appId === 'teams') {
+        if (platformCaps(appId).embedLogin) {
           // Keep WhatsApp QR / Microsoft sign-in visible even if not linked yet.
           try {
             await window.api.profiles.activateApp(profileId, appId, bounds)
@@ -276,7 +277,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
         channels: [],
         selectedTeamId: null
       })
-      if (appId === 'slack') {
+      if (platformCaps(appId).workspaceApi) {
         await get().loadWorkspaces(profileId)
       } else {
         set({ workspaces: [] })
@@ -326,12 +327,9 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       // Optimistic busy state so ✓ never sticks during in-flight auth.
       const current = get().profiles.find((p) => p.id === profileId)
       if (current) {
-        let busyStatus = current.apps[appId].sessionStatus
-        if (appId === 'slack') {
-          busyStatus = 'signing-in-slack'
-        } else if (appId === 'teams' || appId === 'whatsapp') {
-          busyStatus = 'signing-in'
-        }
+        const caps = platformCaps(appId)
+        const busyStatus: AppSessionStatus =
+          caps.loginKind === 'google-sso' ? 'signing-in-slack' : caps.embedLogin ? 'signing-in' : current.apps[appId].sessionStatus
         set({
           profiles: replaceProfile(get().profiles, {
             ...current,
@@ -340,7 +338,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
               [appId]: { ...current.apps[appId], sessionStatus: busyStatus }
             }
           }),
-          ...(appId === 'whatsapp' || appId === 'teams'
+          ...(platformCaps(appId).embedLogin
             ? {
                 activeProfileId: profileId,
                 activeAppId: appId,
@@ -350,10 +348,10 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
               }
             : {})
         })
-      } else if (appId === 'whatsapp') {
+      } else if (platformCaps(appId).loginKind === 'qr') {
         set({
           activeProfileId: profileId,
-          activeAppId: 'whatsapp',
+          activeAppId: appId,
           channels: [],
           selectedTeamId: null,
           workspaces: []
@@ -362,8 +360,8 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       const updated = await window.api.profiles.startAppLogin(profileId, appId, bounds)
       set({ profiles: replaceProfile(get().profiles, updated) })
       // Keep WhatsApp Web visible after QR wait ends (signed-in or still pending).
-      if (appId === 'whatsapp' && get().activeProfileId === profileId) {
-        set({ activeAppId: 'whatsapp' })
+      if (platformCaps(appId).loginKind === 'qr' && get().activeProfileId === profileId) {
+        set({ activeAppId: appId })
       }
     } catch (err) {
       set({ error: String(err) })
@@ -461,7 +459,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
         channels: [],
         selectedTeamId: teamId
       })
-      if (appId === 'slack') {
+      if (platformCaps(appId).workspaceApi) {
         await get().loadWorkspaces(profileId)
         const apiLinked = (get().workspacesByProfileId[profileId] ?? []).some(
           (w) => w.teamId === teamId

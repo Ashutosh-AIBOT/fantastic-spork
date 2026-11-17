@@ -40,6 +40,23 @@ describe('validateManifest: the minimum is id, name, icon and one address', () =
   })
 })
 
+describe('validateManifest: platform capability fields', () => {
+  const bad = (extra: object) => validateManifest({ ...base, ...extra } as SiteSuiteManifest).join(' ')
+  it('accepts valid values', () => {
+    expect(validateManifest({ ...base, homeUrl: 'https://app.acme.com/', background: '#111b21', hasWorkspaces: true, workspaceApi: false, loginKind: 'qr' })).toEqual([])
+  })
+  it('rejects a bad homeUrl', () => {
+    expect(bad({ homeUrl: 'http://app.acme.com' })).toMatch(/homeUrl/)
+    expect(bad({ homeUrl: 'app.acme.com' })).toMatch(/homeUrl/)
+  })
+  it('rejects a bad background colour', () => expect(bad({ background: 'red' })).toMatch(/background/))
+  it('rejects an unknown loginKind', () => expect(bad({ loginKind: 'password' })).toMatch(/loginKind/))
+  it('rejects non-boolean flags', () => {
+    expect(bad({ hasWorkspaces: 'yes' })).toMatch(/hasWorkspaces/)
+    expect(bad({ workspaceApi: 1 })).toMatch(/workspaceApi/)
+  })
+})
+
 describe('matching addresses to suites', () => {
   const reg = suiteRegistry
   it.each([

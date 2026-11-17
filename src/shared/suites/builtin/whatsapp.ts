@@ -14,5 +14,8 @@ export const whatsappSuite: SiteSuiteManifest = {
     { name: 'ask', description: 'Answer in chat only, nothing is sent: @whatsapp #chat /ask : question' }
   ],
   platformId: 'whatsapp',
-  sessionScope: 'profile'
+  sessionScope: 'profile',
+  homeUrl: 'https://web.whatsapp.com/',
+  background: '#111B21',
+  loginKind: 'qr'
 }

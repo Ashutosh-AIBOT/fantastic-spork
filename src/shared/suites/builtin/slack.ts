@@ -14,5 +14,9 @@ export const slackSuite: SiteSuiteManifest = {
     { name: 'ask', description: 'Answer in chat only, nothing is posted: @slack #channel /ask : question' }
   ],
   platformId: 'slack',
-  sessionScope: 'profile'
+  sessionScope: 'profile',
+  homeUrl: 'https://app.slack.com/client',
+  hasWorkspaces: true,
+  workspaceApi: true,
+  loginKind: 'google-sso'
 }
