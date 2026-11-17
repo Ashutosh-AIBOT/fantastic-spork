@@ -10,14 +10,15 @@ import type {
   PlatformMetadata,
   IPlatformBackendAdapter
 } from '../../shared/platforms/platform-contract'
-import { SlackPlatformSuite } from '../../suites-collection/full-control/slack'
-import { TeamsPlatformSuite } from '../../suites-collection/full-control/teams'
-import { WhatsAppPlatformSuite } from '../../suites-collection/full-control/whatsapp'
+import * as suites from '../../suites-collection'
 import { log } from '../logging'
+
+const DEFAULT_FALLBACK_ID = 'slack'
 
 export class PlatformBackendRegistry {
   private static instance: PlatformBackendRegistry | null = null
   private adapters = new Map<string, IPlatformBackendAdapter>()
+  private defaultIds = new Set<string>()
 
   public static getInstance(): PlatformBackendRegistry {
     if (!PlatformBackendRegistry.instance) {
@@ -27,15 +28,19 @@ export class PlatformBackendRegistry {
     return PlatformBackendRegistry.instance
   }
 
+  /**
+   * The ONE registration path. Every suite door exports its adapter as a class named `*PlatformSuite`;
+   * each one found is registered under its own `metadata.id`. A new suite needs no edit here.
+   */
   public registerDefaultSuites(): void {
-    if (!this.adapters.has('slack')) {
-      this.adapters.set('slack', new SlackPlatformSuite())
-    }
-    if (!this.adapters.has('teams')) {
-      this.adapters.set('teams', new TeamsPlatformSuite())
-    }
-    if (!this.adapters.has('whatsapp')) {
-      this.adapters.set('whatsapp', new WhatsAppPlatformSuite())
+    for (const door of Object.values(suites) as Array<Record<string, unknown>>) {
+      for (const [name, Ctor] of Object.entries(door)) {
+        if (!name.endsWith('PlatformSuite') || typeof Ctor !== 'function') continue
+        const adapter = new (Ctor as new () => IPlatformBackendAdapter)()
+        const key = adapter.metadata.id.toLowerCase()
+        if (!this.adapters.has(key)) this.adapters.set(key, adapter)
+        this.defaultIds.add(key)
+      }
     }
   }
 
@@ -57,16 +62,12 @@ export class PlatformBackendRegistry {
     const adapter = this.adapters.get(key)
     if (adapter) return adapter
 
-    // Fallback: Check if key matches an existing adapter or default to slack
-    if (key.includes('teams') && this.adapters.has('teams')) {
-      return this.adapters.get('teams')!
+    // Fallback for ids that merely contain a default suite id (e.g. "teams-xyz"); anything else gets the
+    // DEFAULT_FALLBACK_ID adapter. Callers rely on this, so it lives here and nowhere else.
+    for (const id of this.defaultIds) {
+      if (id !== DEFAULT_FALLBACK_ID && key.includes(id) && this.adapters.has(id)) return this.adapters.get(id)!
     }
-    if (key.includes('whatsapp') && this.adapters.has('whatsapp')) {
-      return this.adapters.get('whatsapp')!
-    }
-    if (this.adapters.has('slack')) {
-      return this.adapters.get('slack')!
-    }
+    if (this.adapters.has(DEFAULT_FALLBACK_ID)) return this.adapters.get(DEFAULT_FALLBACK_ID)!
 
     throw new Error(`[PlatformRegistry] No adapter registered for platform: "${platformId}"`)
   }
@@ -79,6 +80,7 @@ export class PlatformBackendRegistry {
   /** Clear all registered adapters (useful for unit tests) */
   public clear(): void {
     this.adapters.clear()
+    this.defaultIds.clear()
   }
 }
 

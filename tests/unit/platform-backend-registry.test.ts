@@ -91,3 +91,26 @@ describe('PlatformBackendRegistry Pluggable Architecture', () => {
     )
   })
 })
+
+describe('PlatformBackendRegistry lookup fallback (pinned)', () => {
+  const reg = () => {
+    const r = new PlatformBackendRegistry()
+    r.registerDefaultSuites()
+    return r
+  }
+
+  it('maps ids that contain a suite id to that suite', () => {
+    expect(reg().get('my-teams-source').metadata.id).toBe('teams')
+    expect(reg().get('x_whatsapp_1').metadata.id).toBe('whatsapp')
+  })
+
+  it('falls back to slack for unknown ids', () => {
+    expect(reg().get('unknown-thing').metadata.id).toBe('slack')
+  })
+
+  it('registers exactly slack, teams, whatsapp and is idempotent', () => {
+    const r = reg()
+    r.registerDefaultSuites()
+    expect(r.list().map((m) => m.id).sort()).toEqual(['slack', 'teams', 'whatsapp'])
+  })
+})

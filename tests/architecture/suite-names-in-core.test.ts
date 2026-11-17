@@ -12,13 +12,22 @@ import { SRC_ROOT, UPDATE_BASELINES, posixRel, readText, walk, writeJson } from 
 const BASELINE_FILE = join(__dirname, 'suite-names-baseline.json')
 const NAME = /['"`](slack|teams|whatsapp|agentwork)['"`]/g
 const ALLOWED = [/^suites-collection\//, /^shared\/suites\//, /^shared\/collections\//, /^registry\.json$/]
+/** Whole files that ARE a registry of platforms and so legitimately name them. One reason each. Add nothing else. */
+const ALLOWED_FILES: Record<string, string> = {
+  'shared/contracts/profiles/model.ts': 'AppId / APP_IDS and the per-app session status types are the list of platforms',
+  'shared/platforms/platform-contract.ts': 'the platform contract defines the platform id type and its known ids',
+  'main/platforms/registry.ts': 'the single backend registration file; holds the default fallback id for unknown platforms'
+}
+/** A line carrying this marker is a persisted-data key (stored in user files), so the id cannot be renamed. Max 15 in total. */
+const PERSISTED_MARKER = 'suite-id: persisted'
 
 function measure(): Record<string, number> {
   const out: Record<string, number> = {}
   for (const abs of walk(SRC_ROOT, (n) => /\.(ts|tsx)$/.test(n))) {
     const rel = posixRel(abs).replace(/^src\//, '')
-    if (ALLOWED.some((a) => a.test(rel))) continue
-    const n = (readText(abs).match(NAME) ?? []).length
+    if (ALLOWED.some((a) => a.test(rel)) || rel in ALLOWED_FILES) continue
+    const text = readText(abs).split('\n').filter((l) => !l.includes(PERSISTED_MARKER)).join('\n')
+    const n = (text.match(NAME) ?? []).length
     if (n > 0) out[rel] = n
   }
   return out
