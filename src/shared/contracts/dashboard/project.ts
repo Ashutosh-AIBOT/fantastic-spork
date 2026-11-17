@@ -85,6 +85,8 @@ export interface DashboardProject {
   companyId?: string
   /** Specialized card discriminator: freelance (default), content_creation, or knowledge_scraper */
   cardType?: ProjectCardType
+  /** 'v2' cards use company-scoped session names from the factory; missing means the old names (kept so logins survive). */
+  sessionScheme?: 'v1' | 'v2'
   /** Display name, e.g. "Acme redesign". */
   name: string
   /** Client person/company shown on the card. */

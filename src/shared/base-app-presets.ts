@@ -7,7 +7,7 @@ export interface BaseAppPresetItem {
   icon?: string
 }
 
-export type BaseAppLayoutKey = 'none' | 'standard' | 'extended' | 'full'
+export type BaseAppLayoutKey = 'none' | 'standard' | 'extended' | 'full' | 'focus'
 
 /** Layout a new install starts with (Option 2: Extended). Code that needs a literal fallback must equal this. */
 export const DEFAULT_BASE_APP_LAYOUT: BaseAppLayoutKey = 'extended'
@@ -47,6 +47,14 @@ export const BASE_APP_PRESETS: Record<BaseAppLayoutKey, BaseAppPresetItem[]> = {
     { id: 'github', name: 'GitHub', type: 'link', url: 'https://github.com', icon: '🐙' },
     { id: 'notion', name: 'Notion', type: 'link', url: 'https://notion.so', icon: '📝' },
     { id: 'linear', name: 'Linear', type: 'link', url: 'https://linear.app', icon: '📐' }
+  ],
+  /** Option 4: AI tools and notes only, no chat apps. */
+  focus: [
+    { id: 'claude', name: 'Claude', type: 'link', url: 'https://claude.ai', icon: '🤖' },
+    { id: 'chatgpt', name: 'ChatGPT', type: 'link', url: 'https://chatgpt.com', icon: '✨' },
+    { id: 'perplexity', name: 'Perplexity', type: 'link', url: 'https://perplexity.ai', icon: '🔍' },
+    AGENTWORK_ITEM,
+    { id: 'notion', name: 'Notion', type: 'link', url: 'https://notion.so', icon: '📝' }
   ]
 }
 

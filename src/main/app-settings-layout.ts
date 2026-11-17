@@ -3,7 +3,7 @@ import { DEFAULT_BASE_APP_LAYOUT, type BaseAppLayoutKey } from '../shared/base-a
 /** Bump when the default card layout changes; stored with the settings so a choice is migrated once. */
 export const LAYOUT_DEFAULT_VERSION = 2
 
-const VALID: readonly string[] = ['none', 'standard', 'extended', 'full']
+const VALID: readonly string[] = ['none', 'standard', 'extended', 'full', 'focus']
 
 /**
  * Card layout from stored settings. A file written before the default became Option 2 (no version)

@@ -214,7 +214,7 @@ export function AdvanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                 value={settings.baseAppLayout ?? 'extended'}
                 onChange={(e) =>
                   onChangeSettings({
-                    baseAppLayout: e.target.value as 'none' | 'standard' | 'extended' | 'full'
+                    baseAppLayout: e.target.value as 'none' | 'standard' | 'extended' | 'full' | 'focus'
                   })
                 }
                 style={{
@@ -231,6 +231,7 @@ export function AdvanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                 <option value="standard">Option 1: Standard (Dashboard + Agent + Slack, Teams, WhatsApp tabs)</option>
                 <option value="extended">Option 2 (Default): Extended (Standard + Claude, ChatGPT, AgentWork)</option>
                 <option value="full">Option 3: All-in-One (Standard + AgentWork + 6 top tools)</option>
+                <option value="focus">Option 4: AI Focus (Claude, ChatGPT, Perplexity, AgentWork, Notion; no chat apps)</option>
               </select>
             </div>
           </div>

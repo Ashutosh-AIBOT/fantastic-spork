@@ -61,7 +61,7 @@ export interface ProfileSidebarProps {
   showRecentSection?: boolean
   showGoogleEmailInputInSidebar?: boolean
   showObserverViewHeader?: boolean
-  baseAppLayout?: 'none' | 'standard' | 'extended' | 'full'
+  baseAppLayout?: 'none' | 'standard' | 'extended' | 'full' | 'focus'
   showSidebarItemActions?: boolean
   showSidebarProfileHideButton?: boolean
   showSidebarProfileNavButton?: boolean

@@ -1,7 +1,7 @@
 {
   "id": "freelancer",
   "name": "Freelancer",
-  "icon": "\ud83d\udcbc",
+  "icon": "💼",
   "version": "1.0.0",
   "powers": {
     "allowed": [
@@ -26,21 +26,21 @@
           "id": "slack",
           "name": "Slack",
           "type": "app",
-          "icon": "\ud83d\udcac",
+          "icon": "💬",
           "appId": "slack"
         },
         {
           "id": "teams",
           "name": "Microsoft Teams",
           "type": "app",
-          "icon": "\ud83d\udc65",
+          "icon": "👥",
           "appId": "teams"
         },
         {
           "id": "whatsapp",
           "name": "WhatsApp",
           "type": "app",
-          "icon": "\ud83d\udcf1",
+          "icon": "📱",
           "appId": "whatsapp"
         }
       ]
@@ -53,42 +53,42 @@
           "id": "slack",
           "name": "Slack",
           "type": "app",
-          "icon": "\ud83d\udcac",
+          "icon": "💬",
           "appId": "slack"
         },
         {
           "id": "teams",
           "name": "Microsoft Teams",
           "type": "app",
-          "icon": "\ud83d\udc65",
+          "icon": "👥",
           "appId": "teams"
         },
         {
           "id": "whatsapp",
           "name": "WhatsApp",
           "type": "app",
-          "icon": "\ud83d\udcf1",
+          "icon": "📱",
           "appId": "whatsapp"
         },
         {
           "id": "claude",
           "name": "Claude",
           "type": "link",
-          "icon": "\ud83e\udd16",
+          "icon": "🤖",
           "url": "https://claude.ai"
         },
         {
           "id": "chatgpt",
           "name": "ChatGPT",
           "type": "link",
-          "icon": "\u2728",
+          "icon": "✨",
           "url": "https://chatgpt.com"
         },
         {
           "id": "agentwork",
           "name": "AgentWork",
           "type": "link",
-          "icon": "\u26a1",
+          "icon": "⚡",
           "url": "https://agents.excellencetechnologies.in"
         }
       ]
@@ -101,71 +101,112 @@
           "id": "slack",
           "name": "Slack",
           "type": "app",
-          "icon": "\ud83d\udcac",
+          "icon": "💬",
           "appId": "slack"
         },
         {
           "id": "teams",
           "name": "Microsoft Teams",
           "type": "app",
-          "icon": "\ud83d\udc65",
+          "icon": "👥",
           "appId": "teams"
         },
         {
           "id": "whatsapp",
           "name": "WhatsApp",
           "type": "app",
-          "icon": "\ud83d\udcf1",
+          "icon": "📱",
           "appId": "whatsapp"
         },
         {
           "id": "claude",
           "name": "Claude",
           "type": "link",
-          "icon": "\ud83e\udd16",
+          "icon": "🤖",
           "url": "https://claude.ai"
         },
         {
           "id": "chatgpt",
           "name": "ChatGPT",
           "type": "link",
-          "icon": "\u2728",
+          "icon": "✨",
           "url": "https://chatgpt.com"
         },
         {
           "id": "agentwork",
           "name": "AgentWork",
           "type": "link",
-          "icon": "\u26a1",
+          "icon": "⚡",
           "url": "https://agents.excellencetechnologies.in"
         },
         {
           "id": "perplexity",
           "name": "Perplexity",
           "type": "link",
-          "icon": "\ud83d\udd0d",
+          "icon": "🔍",
           "url": "https://perplexity.ai"
         },
         {
           "id": "github",
           "name": "GitHub",
           "type": "link",
-          "icon": "\ud83d\udc19",
+          "icon": "🐙",
           "url": "https://github.com"
         },
         {
           "id": "notion",
           "name": "Notion",
           "type": "link",
-          "icon": "\ud83d\udcdd",
+          "icon": "📝",
           "url": "https://notion.so"
         },
         {
           "id": "linear",
           "name": "Linear",
           "type": "link",
-          "icon": "\ud83d\udcd0",
+          "icon": "📐",
           "url": "https://linear.app"
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "label": "Option 4: AI Focus",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "type": "link",
+          "icon": "🔍",
+          "url": "https://perplexity.ai"
+        },
+        {
+          "id": "agentwork",
+          "name": "AgentWork",
+          "type": "link",
+          "icon": "⚡",
+          "url": "https://agents.excellencetechnologies.in"
+        },
+        {
+          "id": "notion",
+          "name": "Notion",
+          "type": "link",
+          "icon": "📝",
+          "url": "https://notion.so"
         }
       ]
     }

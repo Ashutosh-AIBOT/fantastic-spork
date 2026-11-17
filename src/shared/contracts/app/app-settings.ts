@@ -39,7 +39,7 @@ export interface AppSettings {
   /** When true, display Project Cards (Freelancer Cards) section in the profile avatar popover menu. Default: true. */
   showProjectCardsInProfileMenu?: boolean
   /** Base layout presets for sidebar apps: none (empty), standard (Slack, Teams, WhatsApp), extended, full */
-  baseAppLayout?: 'none' | 'standard' | 'extended' | 'full'
+  baseAppLayout?: 'none' | 'standard' | 'extended' | 'full' | 'focus'
   /** Internal: which default card layout this file was last migrated to (see main/app-settings-layout). */
   layoutDefaultVersion?: number
   /** When true, display quick actions (hide/remove) on sidebar items hover. Default: true. */
