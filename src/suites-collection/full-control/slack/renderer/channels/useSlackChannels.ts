@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { DashboardProject, DashboardSource } from '../../../shared/dashboard-contract'
+import type { DashboardProject, DashboardSource } from '../../../../../shared/dashboard-contract'
 
 export interface SlackChannelListing {
   loading: boolean

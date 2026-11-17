@@ -1,6 +1,6 @@
 import type { DashboardStoredMessage } from './delta-store'
 import type { SlackSessionCredentials } from '../../suites-collection/full-control/slack'
-import { reportSlackRateLimit, slackTokenKey, withSlackLimit } from './slack-throttle'
+import { reportSlackRateLimit, slackTokenKey, withSlackLimit } from '../../suites-collection/full-control/slack'
 import { log } from '../logging'
 
 export interface DirectApiChannelOptions {

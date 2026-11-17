@@ -4,7 +4,7 @@
  * a key must be safe to log, never the token itself.
  */
 import { createHash } from 'node:crypto'
-import { log } from '../logging'
+import { log } from '../../../../../main/logging'
 
 /** Slack tolerates a small burst per token; 2 in flight stays well under 429s. */
 const MAX_IN_FLIGHT_PER_TOKEN = 2

@@ -1,6 +1,6 @@
 /** Slack API polling dedicated to the dashboard (existing client untouched). */
 import type { DashboardStoredMessage } from './delta-store'
-import { reportSlackRateLimit, slackTokenKey, withSlackLimit } from './slack-throttle'
+import { reportSlackRateLimit, slackTokenKey, withSlackLimit } from '../../suites-collection/full-control/slack'
 
 export interface PollFetchResult {
   messages: DashboardStoredMessage[]

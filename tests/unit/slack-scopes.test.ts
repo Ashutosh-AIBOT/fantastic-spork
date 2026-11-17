@@ -3,7 +3,7 @@ import {
   describeMissingScopes,
   missingSlackScopes,
   REQUIRED_SLACK_SCOPES
-} from '../../src/main/dashboard/slack-scopes'
+} from '../../src/suites-collection/full-control/slack'
 
 describe('slack scopes', () => {
   it('accepts a token with every required scope', () => {

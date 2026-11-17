@@ -1,5 +1,5 @@
 import { SlackPoller, isSlackAuthFailure } from './slack-poller'
-import { slackTokenKey } from './slack-throttle'
+import { slackTokenKey } from '../../suites-collection/full-control/slack'
 import type { InsightEngine } from './insight-engine'
 import { SlackReaderView, type ScrapeStepEvent } from '../../suites-collection/full-control/slack'
 import { platformBackendRegistry } from '../platforms/registry'

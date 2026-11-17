@@ -12,7 +12,7 @@ import type { AppSettings } from '../../shared/ipc-contract'
 import type { DashboardDeltaStore } from './delta-store'
 import type { MonitorStore } from './monitor-store'
 import { SlackPoller } from './slack-poller'
-import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE } from './slack-send-errors'
+import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE } from '../../suites-collection/full-control/slack'
 import {
   ACTIVITY_CACHE_TTL_MS,
   emptyActivity,

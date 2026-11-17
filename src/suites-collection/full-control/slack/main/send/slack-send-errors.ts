@@ -1,4 +1,4 @@
-import type { DashboardSendErrorCode } from '../../shared/dashboard-contract'
+import type { DashboardSendErrorCode } from '../../../../../shared/dashboard-contract'
 
 export const MISSING_SCOPE_MESSAGE =
   "This Slack token is missing the chat:write scope, so Cosmic cannot post replies. Add chat:write to the Slack app's User Token Scopes (OAuth & Permissions), reinstall or reconnect the workspace, then try again."

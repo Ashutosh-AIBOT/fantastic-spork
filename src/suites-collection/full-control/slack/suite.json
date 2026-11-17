@@ -27,5 +27,15 @@
     "send-messages",
     "list-channels"
   ],
-  "needsLogin": true
+  "needsLogin": true,
+  "modules": {
+    "api": "main/api",
+    "reader": "main/reader",
+    "platform": "main/platform",
+    "send": "main/send",
+    "agent": "main/child-agent.ts",
+    "permissions": "shared/permissions.ts",
+    "screens": "renderer",
+    "channels": "renderer/channels"
+  }
 }

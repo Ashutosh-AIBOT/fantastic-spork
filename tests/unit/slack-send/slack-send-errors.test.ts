@@ -4,7 +4,7 @@ import {
   NOT_CONNECTED_MESSAGE,
   describeSlackSendFailure,
   isSlackChannelId
-} from '../../../src/main/dashboard/slack-send-errors'
+} from '../../../src/suites-collection/full-control/slack'
 
 /** F1: the user must see Slack's REAL error, and the fallback's error must not be dropped. */
 describe('describeSlackSendFailure', () => {

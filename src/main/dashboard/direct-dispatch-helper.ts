@@ -7,7 +7,7 @@ import type {
   ProjectSource
 } from '../../shared/dashboard-contract'
 import type { DashboardDeltaStore } from './delta-store'
-import { isSlackChannelId } from './slack-send-errors'
+import { isSlackChannelId } from '../../suites-collection/full-control/slack'
 import { traceHub } from '../trace'
 
 export interface DirectDispatchParams {

@@ -3,7 +3,7 @@ import {
   reportSlackRateLimit,
   slackTokenKey,
   withSlackLimit
-} from '../../src/main/dashboard/slack-throttle'
+} from '../../src/suites-collection/full-control/slack'
 import { SlackPoller } from '../../src/main/dashboard/slack-poller'
 
 afterEach(() => {

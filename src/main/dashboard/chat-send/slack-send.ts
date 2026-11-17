@@ -4,7 +4,7 @@ import type {
 import type { ChatWorkspace, ChatWorkspaceContext } from '../chat-types'
 import { checkAgentWrite } from '../../../xomni'
 import { postViaDirectApiOrBrowser } from '../direct-dispatch-helper'
-import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE, describeSlackSendFailure } from '../slack-send-errors'
+import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE, describeSlackSendFailure } from '../../../suites-collection/full-control/slack'
 import { findChannel, findMonitor, findSourceWithChannel } from './channel-match'
 import type { ChatSendEnv } from './env'
 
