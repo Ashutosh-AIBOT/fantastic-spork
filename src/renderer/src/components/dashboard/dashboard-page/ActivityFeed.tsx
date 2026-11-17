@@ -1,0 +1,217 @@
+import type React from 'react'
+import { age, initials } from './format'
+import { SourceChip } from './widgets'
+import { classifyMessageIntent } from '../message-reasoning'
+import type { DashboardData } from './use-dashboard-data'
+
+export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | null {
+  const { onSelect, showActivityFeed, platformFilter, setPlatformFilter, recentMessages, platformCounts, displayMessages, jumpToMessage } = d
+  return (
+    showActivityFeed && recentMessages.length > 0 ? (
+      <section className="dash-panel" aria-label="Latest messages">
+        <div className="dash-panel-head" style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'stretch' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h5 style={{ margin: 0 }}>Latest messages · Multiplatform</h5>
+            <span className="dash-muted">Slack, Teams &amp; WhatsApp</span>
+          </div>
+      
+          {/* Platform Filter Pills */}
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '2px' }}>
+            <button
+              type="button"
+              onClick={() => setPlatformFilter('all')}
+              style={{
+                background: platformFilter === 'all' ? '#3b82f6' : 'rgba(255, 255, 255, 0.08)',
+                color: platformFilter === 'all' ? '#ffffff' : '#94a3b8',
+                border: 'none',
+                borderRadius: '12px',
+                padding: '3px 10px',
+                fontSize: '11.5px',
+                fontWeight: platformFilter === 'all' ? 600 : 400,
+                cursor: 'pointer'
+              }}
+            >
+              All ({platformCounts.all})
+            </button>
+            {platformCounts.slack > 0 || (platformCounts.teams === 0 && platformCounts.whatsapp === 0) ? (
+              <button
+                type="button"
+                onClick={() => setPlatformFilter('slack')}
+                style={{
+                  background: platformFilter === 'slack' ? '#6366f1' : 'rgba(255, 255, 255, 0.08)',
+                  color: platformFilter === 'slack' ? '#ffffff' : '#94a3b8',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '3px 10px',
+                  fontSize: '11.5px',
+                  fontWeight: platformFilter === 'slack' ? 600 : 400,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+              >
+                💬 Slack ({platformCounts.slack})
+              </button>
+            ) : null}
+            {platformCounts.teams > 0 ? (
+              <button
+                type="button"
+                onClick={() => setPlatformFilter('teams')}
+                style={{
+                  background: platformFilter === 'teams' ? '#4f46e5' : 'rgba(255, 255, 255, 0.08)',
+                  color: platformFilter === 'teams' ? '#ffffff' : '#94a3b8',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '3px 10px',
+                  fontSize: '11.5px',
+                  fontWeight: platformFilter === 'teams' ? 600 : 400,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+              >
+                👥 Teams ({platformCounts.teams})
+              </button>
+            ) : null}
+            {platformCounts.whatsapp > 0 ? (
+              <button
+                type="button"
+                onClick={() => setPlatformFilter('whatsapp')}
+                style={{
+                  background: platformFilter === 'whatsapp' ? '#16a34a' : 'rgba(255, 255, 255, 0.08)',
+                  color: platformFilter === 'whatsapp' ? '#ffffff' : '#94a3b8',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '3px 10px',
+                  fontSize: '11.5px',
+                  fontWeight: platformFilter === 'whatsapp' ? 600 : 400,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+              >
+                🟢 WhatsApp ({platformCounts.whatsapp})
+              </button>
+            ) : null}
+          </div>
+        </div>
+      
+        <ul className="dash-msgs">
+          {displayMessages.map((message) => (
+            <li key={`${message.source}-${message.channelId}-${message.ts}`}>
+              <button
+                type="button"
+                className="dash-msg"
+                onClick={() => jumpToMessage(message)}
+                title={`Open in #${message.channelName || message.channelId}`}
+              >
+                <span className="dash-avatar" aria-hidden="true">
+                  {initials(message.userName)}
+                </span>
+                <span className="dash-msg-body">
+                  <span className="dash-msg-meta">
+                    <span className="dash-msg-name">{message.userName}</span>
+                    <span>{age(message.atIso)}</span>
+      
+                    {/* Platform Badge */}
+                    {(() => {
+                      const plat = message.platform ?? 'slack'
+                      if (plat === 'whatsapp') {
+                        return (
+                          <span
+                            style={{
+                              fontSize: '10px',
+                              fontWeight: 650,
+                              padding: '1px 6px',
+                              borderRadius: '4px',
+                              background: 'rgba(34, 197, 94, 0.15)',
+                              color: '#4ade80',
+                              border: '1px solid rgba(34, 197, 94, 0.3)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '3px'
+                            }}
+                          >
+                            🟢 WhatsApp
+                          </span>
+                        )
+                      }
+                      if (plat === 'teams') {
+                        return (
+                          <span
+                            style={{
+                              fontSize: '10px',
+                              fontWeight: 650,
+                              padding: '1px 6px',
+                              borderRadius: '4px',
+                              background: 'rgba(99, 102, 241, 0.15)',
+                              color: '#a5b4fc',
+                              border: '1px solid rgba(99, 102, 241, 0.3)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '3px'
+                            }}
+                          >
+                            👥 Teams
+                          </span>
+                        )
+                      }
+                      return (
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 650,
+                            padding: '1px 6px',
+                            borderRadius: '4px',
+                            background: 'rgba(234, 179, 8, 0.12)',
+                            color: '#fde047',
+                            border: '1px solid rgba(234, 179, 8, 0.25)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '3px'
+                          }}
+                        >
+                          💬 Slack
+                        </span>
+                      )
+                    })()}
+      
+                    <span className="dash-msg-channel">
+                      #{message.channelName || message.channelId}
+                    </span>
+                    <SourceChip source={message.source} />
+                    {(() => {
+                      const intent = classifyMessageIntent(message.text)
+                      return (
+                        <span
+                          className={`dash-intent-badge is-${intent.tone}`}
+                          title={intent.label}
+                        >
+                          {intent.icon ? `${intent.icon} ` : ''}
+                          {intent.label}
+                        </span>
+                      )
+                    })()}
+                  </span>
+                  <span className="dash-msg-text">{message.text}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="dash-msg-foot">
+          <button
+            type="button"
+            className="dash-link"
+            onClick={() => onSelect('s:client')}
+          >
+            View all
+          </button>
+        </div>
+      </section>
+    ) : null
+  )
+}

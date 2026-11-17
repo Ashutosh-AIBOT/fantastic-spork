@@ -38,7 +38,6 @@
   "src/renderer/src/components/dashboard/ComposerAutocompletePopover.tsx": 523,
   "src/renderer/src/components/dashboard/CosmicSidebarNav.tsx": 551,
   "src/renderer/src/components/dashboard/CosmicWorkspaceView.tsx": 432,
-  "src/renderer/src/components/dashboard/DashboardPage.tsx": 1407,
   "src/renderer/src/components/dashboard/DashboardView.tsx": 885,
   "src/renderer/src/components/dashboard/DashboardWizard.tsx": 820,
   "src/renderer/src/components/dashboard/DeleteConfirmNoticeModal.tsx": 407,
