@@ -291,7 +291,7 @@ if (!gotSingleInstanceLock) {
     const dashboardMonitorStore = new MonitorStore({
       rootDir: dashboardRoot,
       encryptionAvailable: (await import('electron')).safeStorage.isEncryptionAvailable(),
-      companyOfProfile: async (id) => (await profileStore.get(id))?.companyId
+      companyOfProfile: async (id) => (await profileStore.get(id))?.companyId, profileOf: (id) => profileStore.get(id)
     })
     const workspaceMappingStore = new WorkspaceMappingStore({ rootDir: dashboardRoot })
     const dashboardDeltaStore = new DashboardDeltaStore({ rootDir: dashboardRoot })

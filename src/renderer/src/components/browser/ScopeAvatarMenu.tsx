@@ -29,18 +29,15 @@ interface ScopeAvatarMenuProps {
   }
 }
 
-const PROFILE_COLORS = ['#8B5CF6', '#10B981', '#3B82F6', '#F59E0B', '#EC4899', '#06B6D4', '#E11D48']
 
 export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   activeCompany,
   companies = [],
   activeProfile,
-  profiles = [],
   allProjects: _allProjects,
   onSelectProject: _onSelectProject,
   onSelectCompany,
   onCreateCompany,
-  onSelectProfile,
   onOpenObservability,
   onOpenAddProfile,
   onOpenProfilesHub,
@@ -98,9 +95,6 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   const profileName = activeProfile?.customName || activeProfile?.displayName || 'Work'
   const profileInitial = profileName.charAt(0).toUpperCase()
 
-  // Filter other profiles (Image 2)
-  const otherProfiles = profiles.filter((p) => p.id !== activeProfile?.id)
-
   return (
     <div style={{ position: 'relative', display: 'inline-block' }} ref={dropdownRef}>
       {/* Chrome Image 4 Circular Profile Avatar Trigger Button */}
@@ -108,7 +102,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="cosmic-profile-avatar-btn"
-        title={`Profile: ${profileName} (${activeCompany?.name || 'Company'})`}
+        title={`Profile: ${profileName} (${activeCompany?.name || 'Working Space'})`}
         aria-label="Profile and account menu"
       >
         <span>{profileInitial}</span>
@@ -275,7 +269,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
                 }}
                 title="Create new working space"
               >
-                + New Company
+                + New Working Space
               </button>
             </div>
             {companies.map((c) => {
@@ -305,42 +299,6 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
               )
             })}
           </div>
-
-          {/* Other Cosmic Profiles Section */}
-          <div className="cosmic-popover-section">
-            <div className="cosmic-popover-section-title">Other Cosmic Profiles</div>
-            {otherProfiles.length === 0 ? (
-              <div style={{ padding: '6px 10px', fontSize: '11px', color: '#727A8C' }}>
-                No other profiles in this company.
-              </div>
-            ) : (
-              otherProfiles.map((p, idx) => {
-                const pColor = PROFILE_COLORS[idx % PROFILE_COLORS.length]
-                const pName = p.customName || p.displayName || 'Profile'
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className="cosmic-popover-item"
-                    onClick={() => {
-                      onSelectProfile(p)
-                      setIsOpen(false)
-                    }}
-                  >
-                    <div
-                      className="cosmic-profile-color-dot"
-                      style={{ backgroundColor: pColor }}
-                    >
-                      {pName.charAt(0).toUpperCase()}
-                    </div>
-                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {pName}
-                    </span>
-                  </button>
-                )
-              })
-            )}
-          </div>
         </div>
       )}
 
@@ -349,10 +307,10 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
         <div className="cosmic-modal-overlay">
           <div className="cosmic-modal-card">
             <h3 style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px', color: '#FFFFFF' }}>
-              Create New Company
+              Create New Working Space
             </h3>
             <p style={{ fontSize: '12px', color: '#8C94A6', marginBottom: '16px' }}>
-              Enter the company name. All profiles, project cards, and observability will be isolated to this company.
+              Enter the working space name. All profiles, project cards, and observability will be isolated to this working space.
             </p>
 
             <form onSubmit={handleCreateCompanySubmit}>

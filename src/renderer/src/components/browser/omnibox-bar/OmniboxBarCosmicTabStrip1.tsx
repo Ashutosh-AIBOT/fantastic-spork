@@ -1,6 +1,7 @@
 import React from 'react'
 import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
+import { cardToSelectForProfile } from './profile-card-select'
 import { useNavMode } from '../../../lib/nav-mode'
 import { CompanyButton, NavModeButton } from '../nav-mode'
 import type { OmniboxBarCtx } from './useOmniboxBar'
@@ -70,7 +71,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                             type="button"
                             className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
                             onClick={() => {
-                              onSelectProfile(p)
+                              onSelectProfile(p); const autoCard = cardToSelectForProfile(p, cardsOfCompany(activeCompany, companies, availableProjects)); if (autoCard) onSelectProject?.(autoCard)
                               setProfileDropdownOpen(false)
                             }}
                             role="menuitem"

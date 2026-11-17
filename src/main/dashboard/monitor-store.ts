@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
 import { join } from 'node:path'
+import { assertProfileCardRules, type ProfileCardRuleDeps } from './profile-card-cap'
 import {
   type DashboardProject,
   type DashboardProjectDefaults,
@@ -55,9 +56,11 @@ export class MonitorStore {
   private vaultOverride: EncryptedVault | null
   /** The company wall: a card may only use profiles of its own company. */
   private readonly companyOfProfile: ((profileId: string) => Promise<string | undefined>) | null
+  private readonly profileOf: ProfileCardRuleDeps['profileOf']
   /** Serializes source patches so two settings toggles cannot clobber each other. */
   private mutationQueue: Promise<unknown> = Promise.resolve()
-  constructor(options: { rootDir: string; encryptionAvailable: boolean; vault?: EncryptedVault; companyOfProfile?: (profileId: string) => Promise<string | undefined> }) {
+  constructor(options: { rootDir: string; encryptionAvailable: boolean; vault?: EncryptedVault; companyOfProfile?: (profileId: string) => Promise<string | undefined>; profileOf?: ProfileCardRuleDeps['profileOf'] }) {
+    this.profileOf = options.profileOf ?? null
     this.companyOfProfile = options.companyOfProfile ?? null
     this.filePath = join(options.rootDir, 'monitors.json')
     this.encryptionAvailable = options.encryptionAvailable
@@ -209,14 +212,9 @@ export class MonitorStore {
     const data = await this.read()
     let project: DashboardProject
     const incoming = input.project
-    if (this.companyOfProfile && incoming.profileId && incoming.companyId) {
-      const profileCompany = await this.companyOfProfile(incoming.profileId)
-      if (profileCompany && profileCompany !== incoming.companyId) {
-        throw new Error('A card can only use profiles of its own working space.')
-      }
-    }
     const existingId = 'id' in incoming && incoming.id ? incoming.id : null
     const existing = existingId ? data.projects.find((p) => p.id === existingId) : undefined
+    await assertProfileCardRules({ companyOfProfile: this.companyOfProfile, profileOf: this.profileOf }, incoming, !existing, data.projects)
 
     // v2.2 — one card = one workspace. Stamp the workspace from the vault
     // metadata when the caller did not provide it, and never let a card
