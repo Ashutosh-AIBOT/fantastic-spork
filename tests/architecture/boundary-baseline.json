@@ -34,7 +34,7 @@
   "no-deep-import: renderer/src/components/hubs/ProjectSettingsHubModal.tsx -> ./project-settings-hub-modal/parts",
   "no-deep-import: renderer/src/components/hubs/ProjectSettingsHubModal.tsx -> ./project-settings-hub-modal/parts",
   "no-deep-import: renderer/src/components/hubs/ProjectSettingsHubModal.tsx -> ./project-settings-hub-modal/useProjectSettingsHubModal",
-  "no-deep-import: renderer/src/components/profile-sidebar/BottomActions.tsx -> ../../../../hubs/ui",
+  "no-deep-import: renderer/src/layout/AppViewRouter.tsx -> ../../../hubs/ui",
   "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/RightTabActionSidebarRightSidebarStickyFooter3",
   "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/RightTabActionSidebardiv1",
   "no-deep-import: renderer/src/platforms/components/RightTabActionSidebar.tsx -> ./right-tab-action-sidebar/RightTabActionSidebardiv2",

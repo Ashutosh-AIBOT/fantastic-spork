@@ -1,5 +1,3 @@
-import { OpenHubsButton } from '../../../../hubs/ui'
-
 import type { SidebarCtx } from './use-profile-sidebar'
 
 export function BottomActions({ c }: { c: SidebarCtx }): React.JSX.Element | null {
@@ -118,7 +116,6 @@ export function BottomActions({ c }: { c: SidebarCtx }): React.JSX.Element | nul
               <span className="nav-btn-text">Profiles</span>
             </button>
           ) : null}
-          <OpenHubsButton />
         </div>
       </div>
     </>
