@@ -1,5 +1,5 @@
 import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
-import { resolveProjectChannel } from '../../../xomni'
+import { resolveProjectChannel } from '../agent-channel-resolver'
 import { powerRefusalFor } from './power'
 import { refuse, wrapCardReply } from './reply'
 import type { ActionRunner } from './types'

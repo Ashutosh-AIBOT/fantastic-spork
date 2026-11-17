@@ -1,4 +1,4 @@
-import { applySchedule, planSchedule, scheduleReply } from '../../../xomni'
+import { applySchedule, planSchedule, scheduleReply } from '../schedule-action'
 import { refuse, wrapCardReply } from './reply'
 import type { ActionRunner } from './types'
 

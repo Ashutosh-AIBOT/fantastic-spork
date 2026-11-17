@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { executeAgentAction, type AgentAction, type AgentActionContext } from '../../../src/main/dashboard/agent-actions'
-import { sendReply } from '../../../src/main/dashboard/agent-actions/send-slack-reply'
-import { synthesizeReply } from '../../../src/main/dashboard/agent-actions/ai-reply-text'
-import { helpTitle } from '../../../src/main/dashboard/agent-actions/help-text'
+import { sendReply } from '../../../src/xomni/actions/run/send-slack-reply'
+import { synthesizeReply } from '../../../src/xomni/actions/run/ai-reply-text'
+import { helpTitle } from '../../../src/xomni/actions/run/help-text'
 
 vi.mock('electron', () => ({ app: { getPath: () => '/tmp' } }))
 
@@ -108,7 +108,7 @@ describe('help and private answers', () => {
     expect(r.replyMarkdown).toContain('Could not generate AI response: quota')
   })
   it('AI reply: falls back to the persona template when the model fails', async () => {
-    const out = await synthesizeReply(ctx(project([]), { llmGenerate: async () => { throw new Error('down') } }), 'friendly', 'ops', 'say hi', [])
+    const out = await synthesizeReply(ctx(project([]), { llmGenerate: async () => { throw new Error('down') } }) as never, 'friendly', 'ops', 'say hi', [])
     expect(typeof out).toBe('string'); expect(out.length).toBeGreaterThan(0)
   })
   it('AI reply: refuses a channel without agent write before drafting anything', async () => {

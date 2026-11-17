@@ -1,7 +1,6 @@
 import { chatOnlyQuery } from './chat-only-query'
 import { generateAiReply } from './generate-ai-reply'
 import { gateAction } from './power'
-import { traceHub } from '../../trace'
 import { listCapabilities } from './list-capabilities'
 import { readChannel } from './read-channel'
 import { sendSlack } from './send-slack'
@@ -32,10 +31,10 @@ function classify(result: AgentActionResult): { outcome: 'ok' | 'denied' | 'erro
 }
 
 /** Executes the resolved agent action against backend dependencies. Unknown actions are left unhandled. Every action is traced. */
-export async function executeAgentAction(action: AgentAction, ctx: AgentActionContext): Promise<AgentActionResult> {
+export async function runAgentAction(action: AgentAction, ctx: AgentActionContext): Promise<AgentActionResult> {
   const run = RUNNERS[action.type]
   if (!run) return { handled: false, ok: false, replyMarkdown: '' }
-  return traceHub.run(
+  return ctx.trace.run(
     { event: `agent.${action.type}`, companyId: ctx.project.companyId, cardId: ctx.projectId, controller: 'xomni', meta: { type: action.type }, classify: (r) => classify(r as AgentActionResult) },
     async () => gateAction(action, ctx.project) ?? run(action, ctx)
   )

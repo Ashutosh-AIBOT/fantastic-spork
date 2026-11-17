@@ -3,11 +3,11 @@ import type { AddPlatformPageCtx } from './useAddPlatformState'
 
 
 export function CardGlobalTab({ c }: { c: AddPlatformPageCtx }): React.JSX.Element | null {
-  const { busy, currentCard, handleAddWorkspaceToCard, profileGroups } = c
+  const { busy, currentCard, handleAddWorkspaceToCard, profileGroups, cardTab } = c
   if (!currentCard) return null
   return (
     <>
-      cardTab === 'global' && (
+      {cardTab === 'global' && (
         <div>
           <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#94a3b8' }}>
             Add workspaces or links already connected in your global pool to this card:
@@ -97,7 +97,7 @@ export function CardGlobalTab({ c }: { c: AddPlatformPageCtx }): React.JSX.Eleme
             </div>
           )}
         </div>
-      )
+      )}
     </>
   )
 }

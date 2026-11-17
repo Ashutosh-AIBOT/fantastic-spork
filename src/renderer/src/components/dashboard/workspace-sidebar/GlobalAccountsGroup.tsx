@@ -6,10 +6,10 @@ import { Chevron } from './parts'
 import type { SidebarData } from './use-workspace-sidebar-data'
 
 export function GlobalAccountsGroup({ d }: { d: SidebarData }): React.JSX.Element | null {
-  const { nav, onSelect, scrapingWorkspaceId, handleScrapeWorkspace, globalAccountsOpen, setGlobalAccountsOpen, globalProfileGroups, totalGlobalItemsCount } = d
+  const { nav, onSelect, scrapingWorkspaceId, handleScrapeWorkspace, globalAccountsOpen, setGlobalAccountsOpen, globalProfileGroups, totalGlobalItemsCount, isMinimal, layout } = d
   return (
     <>
-      !isMinimal && !layout.custom.hiddenItems?.['slack']?.includes('global_accounts') && (
+      {!isMinimal && !layout.custom.hiddenItems?.['slack']?.includes('global_accounts') && (
         <div className="ws-nav-group" style={{ marginBottom: 4 }}>
           <button
             type="button"
@@ -169,7 +169,7 @@ export function GlobalAccountsGroup({ d }: { d: SidebarData }): React.JSX.Elemen
             </>
           )}
         </div>
-      )
+      )}
     </>
   )
 }

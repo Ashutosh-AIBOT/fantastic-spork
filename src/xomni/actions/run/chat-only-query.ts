@@ -1,5 +1,5 @@
 import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
-import { resolveProjectChannel } from '../../../xomni'
+import { resolveProjectChannel } from '../agent-channel-resolver'
 import type { ActionRunner } from './types'
 
 /** A private question answered only in the chat window. Nothing is ever posted to a channel. */

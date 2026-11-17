@@ -1,10 +1,7 @@
 import type { DashboardProject } from '../../../shared/dashboard-contract'
-import type { DashboardChatService } from '../chat-service'
-import type { DashboardSyncEngine } from '../sync-engine'
-import type { DashboardScheduleStore } from '../schedule-store'
-import type { MonitorStore } from '../monitor-store'
 
-import type { AgentAction } from '../../../xomni'
+import type { AgentAction } from '../action-types'
+import type { ChatPort, LogPort, StorePort, SyncPort, TracePort } from '../ports'
 export type { AgentAction }
 
 export interface AgentActionResult {
@@ -23,13 +20,15 @@ export interface AgentActionResult {
   replyMarkdown: string
 }
 
-export interface AgentActionContext {
+/** The app's logger and tracer, handed in by the shell. */
+export interface ActionRuntime { log: LogPort; trace: TracePort }
+
+export interface AgentActionContext extends ActionRuntime {
   projectId: string
   project: DashboardProject
-  chatService?: DashboardChatService
-  syncEngine?: DashboardSyncEngine
-  scheduleStore?: DashboardScheduleStore
-  monitorStore?: Pick<MonitorStore, 'listProjects'> & Partial<Pick<MonitorStore, 'upsertProject'>>
+  chatService?: ChatPort
+  syncEngine?: SyncPort
+  monitorStore?: StorePort
   llmGenerate?: (prompt: string, systemPrompt?: string) => Promise<string>
 }
 

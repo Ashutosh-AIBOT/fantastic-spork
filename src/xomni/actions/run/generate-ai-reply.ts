@@ -1,6 +1,5 @@
 import type { DashboardChatMessage } from '../../../shared/dashboard-contract'
-import { log } from '../../logging'
-import { normalizePlatformName, resolveProjectChannel } from '../../../xomni'
+import { normalizePlatformName, resolveProjectChannel } from '../agent-channel-resolver'
 import { synthesizeReply } from './ai-reply-text'
 import { powerRefusalFor } from './power'
 import { clockTime, refuse, wrapCardReply } from './reply'
@@ -28,7 +27,7 @@ export const generateAiReply: ActionRunner = async (action, ctx) => {
   const persona = action.persona || channel.autoReplyPersona || 'professional'
   const instruction = action.text || 'Please provide an appropriate response to the latest conversation.'
   const text = await synthesizeReply(ctx, persona, channel.name, instruction, history)
-  log.project(projectId, 'info', 'ai', `Synthesized AI response with [${persona}] persona for #${channel.name}`, { persona, length: text.length }, project.name)
+  ctx.log.project(projectId, 'info', 'ai', `Synthesized AI response with [${persona}] persona for #${channel.name}`, { persona, length: text.length }, project.name)
   if (!chatService) return refuse(action, 'Chat service is unavailable to dispatch AI response.')
 
   const res = await chatService.sendMessage({ projectId, channelId: channel.id, text, isAgent: true })

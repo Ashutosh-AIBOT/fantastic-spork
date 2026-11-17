@@ -76,7 +76,6 @@
   "src/renderer/src/components/hubs/TabObservabilityHubModal.tsx": 582,
   "src/renderer/src/components/layout/DualSidebarLayout.tsx": 547,
   "src/renderer/src/components/network/UniversalApiMonitorDrawer.tsx": 429,
-  "src/renderer/src/components/ProfileSidebar.tsx": 1132,
   "src/renderer/src/demo/fixtures.ts": 356,
   "src/renderer/src/hooks/useProfiles.ts": 478,
   "src/renderer/src/layout/ModalOrchestrator.tsx": 617,

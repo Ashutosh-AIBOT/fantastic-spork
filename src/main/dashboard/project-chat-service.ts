@@ -129,7 +129,6 @@ export class ProjectChatService {
   private readonly providerFactory: ChatProviderFactory
   private readonly chatService?: DashboardChatService
   private readonly syncEngine?: DashboardSyncEngine
-  private readonly scheduleStore?: DashboardScheduleStore
   private readonly runs = new Map<string, ActiveRun>()
   private readonly history = new ChatHistoryFiles()
 
@@ -141,7 +140,6 @@ export class ProjectChatService {
     this.retriever = deps.retriever
     this.chatService = deps.chatService
     this.syncEngine = deps.syncEngine
-    this.scheduleStore = deps.scheduleStore
     this.providerFactory =
       deps.providerFactory ??
       ((input) =>
@@ -350,7 +348,6 @@ export class ProjectChatService {
           project,
           chatService: this.chatService,
           syncEngine: this.syncEngine,
-          scheduleStore: this.scheduleStore,
           monitorStore: this.monitorStore,
           llmGenerate: makeLlmGenerate(this.providerFactory({ apiKey, model: settings.chatModel }), controller.signal)
         })
@@ -494,7 +491,6 @@ export class ProjectChatService {
           project,
           chatService: this.chatService,
           syncEngine: this.syncEngine,
-          scheduleStore: this.scheduleStore,
           monitorStore: this.monitorStore
         })
         if (actionRes.handled) {

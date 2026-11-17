@@ -3,10 +3,10 @@ import type { AddPlatformPageCtx } from './useAddPlatformState'
 
 
 export function CardClientTab({ c }: { c: AddPlatformPageCtx }): React.JSX.Element | null {
-  const { cardItemPlatform, setCardItemPlatform, cardItemName, setCardItemName, cardItemUrl, setCardItemUrl, busy, handleAddCardSource } = c
+  const { cardItemPlatform, setCardItemPlatform, cardItemName, setCardItemName, cardItemUrl, setCardItemUrl, busy, handleAddCardSource, cardTab } = c
   return (
     <>
-      cardTab === 'client' && (
+      {cardTab === 'client' && (
         <div
           style={{
             background: 'rgba(15, 23, 42, 0.4)',
@@ -102,7 +102,7 @@ export function CardClientTab({ c }: { c: AddPlatformPageCtx }): React.JSX.Eleme
             </button>
           </div>
         </div>
-      )
+      )}
     </>
   )
 }

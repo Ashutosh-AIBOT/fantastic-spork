@@ -1,4 +1,10 @@
 [
+  "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/BottomActions",
+  "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/GlobalSidebarTree",
+  "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/GoogleEmailBlock",
+  "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/NewCosmicBlock",
+  "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/props",
+  "no-deep-import: renderer/src/components/ProfileSidebar.tsx -> ./profile-sidebar/use-profile-sidebar",
   "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/AddPlatformNav",
   "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/GlobalSection",
   "no-deep-import: renderer/src/components/dashboard/AddPlatformPage.tsx -> ./add-platform/IndividualSection",
