@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo } from 'react'
 import { splitBounds, viewportBounds } from '../layout/AppGeometry'
 import { useAppNavigation } from '../layout/useAppNavigation'
+import { useNavModeSync } from './use-nav-mode-sync'
 import { useCardOmnibox } from '../layout/useCardOmnibox'
 import { pickControlProject } from '../layout/platform-control'
 import { useActivePlatformControl } from '../layout/suite-controls'
@@ -104,6 +105,8 @@ export function useAppLayout(a: AppStateA) {
     activeCustomLinkId,
     setActiveCustomLinkId
   })
+
+  useNavModeSync({ activeTabId, handleSelectTab, activeCardId: (activeCardProject ?? resolvedActiveCardProject)?.id ?? null, handleSelectProjectFromNavbar, setTopbarMode })
 
   const commandPaletteProjects = useMemo(() => {
     if (!snapshot?.projects) return []

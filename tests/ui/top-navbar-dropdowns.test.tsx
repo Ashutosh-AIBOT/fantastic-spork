@@ -6,7 +6,7 @@ import type { Company } from '../../src/shared/company-contract'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
 
-describe('Top Navbar Profile & Project Card Dropdown Switchers', () => {
+describe('Top navbar: mode button and company picker', () => {
   afterEach(cleanup)
 
   const mockCompany: Company = {
@@ -87,79 +87,54 @@ describe('Top Navbar Profile & Project Card Dropdown Switchers', () => {
     onOpenObservability: vi.fn()
   }
 
-  it('renders profile and project card buttons in top navbar', () => {
+  it('shows the Home / Company button and the company picker, in that order, left of the tabs', () => {
     const { container } = render(<OmniboxBar {...baseProps} />)
-    const profileBtn = screen.getByRole('button', { name: /profile selector/i })
-    const cardBtn = screen.getByRole('button', { name: /project card selector/i })
-
-    expect(profileBtn).toBeTruthy()
-    expect(cardBtn).toBeTruthy()
-    expect(profileBtn.textContent).toContain('Ashutosh-Profile')
-    expect(cardBtn.textContent).toContain('ashutosh-test-02')
-
-    // Verify .cosmic-navbar-selectors-group is NOT inside .cosmic-tabs-scroll-area
-    const scrollArea = container.querySelector('.cosmic-tabs-scroll-area')
-    const selectorsGroup = container.querySelector('.cosmic-navbar-selectors-group')
-    expect(scrollArea).toBeTruthy()
-    expect(selectorsGroup).toBeTruthy()
-    expect(scrollArea?.contains(selectorsGroup)).toBe(false)
+    const mode = screen.getByTestId('nav-mode-btn')
+    const picker = screen.getByTestId('company-picker-btn')
+    expect(mode.textContent).toContain('Company')
+    expect(picker.textContent).toContain('Orbit Tech Inc › Ashutosh-Profile › ashutosh-test-02')
+    const group = container.querySelector('.cosmic-navbar-selectors-group')!
+    expect(group.firstElementChild?.contains(mode)).toBe(true)
+    expect(container.querySelector('.cosmic-tabs-scroll-area')?.contains(group)).toBe(false)
   })
 
-  it('toggles profile dropdown menu and displays company header and profile items', () => {
-    const onSelectProfile = vi.fn()
-    render(<OmniboxBar {...baseProps} onSelectProfile={onSelectProfile} />)
-
-    const profileBtn = screen.getByRole('button', { name: /profile selector/i })
+  it('opens the picker: search, All profiles, profiles, cards in sections by type with the client name', () => {
+    render(<OmniboxBar {...baseProps} />)
     expect(screen.queryByRole('menu')).toBeNull()
-
-    // Click to open
-    fireEvent.click(profileBtn)
-    expect(screen.getByRole('menu')).toBeTruthy()
-    expect(screen.getByText('🏢 Orbit Tech Inc')).toBeTruthy()
-    expect(screen.getByText('▦ All Profiles')).toBeTruthy()
-    expect(screen.getByText('👤 Secondary-Profile')).toBeTruthy()
-
-    // Select secondary profile
-    fireEvent.click(screen.getByText('👤 Secondary-Profile'))
-    expect(onSelectProfile).toHaveBeenCalledWith(mockProfiles[1])
-    expect(screen.queryByRole('menu')).toBeNull()
-  })
-
-  it('toggles project card dropdown and calls onSelectProject with selected card id', () => {
-    const onSelectProject = vi.fn()
-    render(<OmniboxBar {...baseProps} onSelectProject={onSelectProject} />)
-
-    const cardBtn = screen.getByRole('button', { name: /project card selector/i })
-    fireEvent.click(cardBtn)
-
+    fireEvent.click(screen.getByTestId('company-picker-btn'))
     const menu = screen.getByRole('menu')
-    expect(menu).toBeTruthy()
-    expect(within(menu).getByText(/Freelancer Project Cards/i)).toBeTruthy()
+    expect(within(menu).getByLabelText('Search cards and profiles')).toBeTruthy()
+    expect(within(menu).getByText('▦ All profiles')).toBeTruthy()
+    expect(within(menu).getByText(/Ashutosh-Profile/)).toBeTruthy()
+    expect(within(menu).getByText(/Secondary-Profile/)).toBeTruthy()
+    expect(within(menu).getByText('No cards yet')).toBeTruthy()
+    expect(within(menu).getByText(/Freelancing/)).toBeTruthy()
     expect(within(menu).getByText('ashutosh-test-02')).toBeTruthy()
-    expect(within(menu).getByText('design-system-v2')).toBeTruthy()
     expect(within(menu).getByText('[Acme-Corp]')).toBeTruthy()
+  })
 
-    // Click second card
-    fireEvent.click(within(menu).getByText('design-system-v2'))
+  it('choosing a profile or a card calls the existing handlers and closes the picker', () => {
+    const onSelectProfile = vi.fn(); const onSelectProject = vi.fn()
+    render(<OmniboxBar {...baseProps} onSelectProfile={onSelectProfile} onSelectProject={onSelectProject} />)
+    fireEvent.click(screen.getByTestId('company-picker-btn'))
+    fireEvent.click(screen.getByText(/Secondary-Profile/))
+    expect(onSelectProfile).toHaveBeenCalledWith(mockProfiles[1])
+    fireEvent.click(within(screen.getByRole('menu')).getByText('All profiles', { exact: false }))
+    expect(onSelectProfile).toHaveBeenLastCalledWith(null)
+    fireEvent.click(within(screen.getByRole('menu')).getByText('design-system-v2'))
     expect(onSelectProject).toHaveBeenCalledWith('proj-2')
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('opening card selector closes profile selector, and pressing Escape closes active dropdown', () => {
+  it('searches, and Escape closes the picker', () => {
     render(<OmniboxBar {...baseProps} />)
-    const profileBtn = screen.getByRole('button', { name: /profile selector/i })
-    const cardBtn = screen.getByRole('button', { name: /project card selector/i })
-
-    // Open profile
-    fireEvent.click(profileBtn)
-    expect(screen.getByText('👤 Secondary-Profile')).toBeTruthy()
-
-    // Open card -> closes profile
-    fireEvent.click(cardBtn)
-    expect(screen.queryByText('👤 Secondary-Profile')).toBeNull()
-    expect(screen.getByText('design-system-v2')).toBeTruthy()
-
-    // Press Escape -> closes card menu
+    fireEvent.click(screen.getByTestId('company-picker-btn'))
+    fireEvent.change(screen.getByLabelText('Search cards and profiles'), { target: { value: 'design' } })
+    const menu = screen.getByRole('menu')
+    expect(within(menu).getByText('design-system-v2')).toBeTruthy()
+    expect(within(menu).queryByText('ashutosh-test-02')).toBeNull()
+    fireEvent.change(screen.getByLabelText('Search cards and profiles'), { target: { value: 'zzz' } })
+    expect(screen.getByText('Nothing matches your search.')).toBeTruthy()
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByRole('menu')).toBeNull()
   })

@@ -1,9 +1,11 @@
 import React from 'react'
 import { ScopeAvatarMenu } from '../ScopeAvatarMenu'
 import { ChromiumColonMenu } from '../ChromiumColonMenu'
+import { useNavMode } from '../../../lib/nav-mode'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
+  const home = useNavMode((s) => s.mode) === 'home'
   const { activeCompany, companies, activeProfile, profiles, allProjects, onSelectProject, onNewTab, onNavigate, onGoBack, onGoForward, onReload, onSelectCompany, onCreateCompany, onSelectProfile, onToggleRightSidebar, _onToggleFullScreen, onOpenObservability, onOpenAddProfile, onOpenSettings, sidebarButtons, onAddPlatform, onNewProject, onObserver, onOpenProfilesHub, showProjectCards, onRenameProject, inputValue, setInputValue, handleKeyDown } = c
   return (
     <>
@@ -93,6 +95,7 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
     
           {/* Right Actions: Observability + API Drawer + Circular Profile Avatar Menu */}
           <div className="cosmic-nav-actions">
+            {!home && (<>
             <button
               type="button"
               onClick={onOpenObservability}
@@ -146,6 +149,8 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
               onOpenProfilesHub={onOpenProfilesHub}
             />
     
+            </>)}
+
             {/* Chromium-Style 3-Colon (⋮) Menu (Images 2 & 4 Parity) */}
             <ChromiumColonMenu
               sidebarButtons={sidebarButtons}

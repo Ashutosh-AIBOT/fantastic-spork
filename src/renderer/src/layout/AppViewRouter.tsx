@@ -5,6 +5,7 @@ import type { Profile } from '../../../shared/types'
 import { AuthChromePane, type AuthChromePhase } from '../components/AuthChromePane'
 import { CompanyObservabilityView } from '../components/observability/CompanyObservabilityView'
 import { ProfileHubView } from '../components/hubs/ProfileHubView'
+import { HomeMessage } from '../components/browser/nav-mode'
 import { StartPage } from '../components/browser/StartPage'
 import { SlackViewport } from '../../../suites-collection/full-control/slack/renderer'
 import { ObserverView } from '../../../cards-collection/freelancer/renderer'
@@ -40,6 +41,8 @@ export interface AppViewRouterProps {
   showDashboard: boolean
   showEmbed: boolean
   basicActiveTab: string
+  /** Home mode on its first, empty tab: the small Home message instead of the New Tab page. */
+  homeStart?: boolean
 }
 
 export const AppViewRouter: React.FC<AppViewRouterProps> = ({
@@ -69,7 +72,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   sidebarLook,
   showDashboard,
   showEmbed,
-  basicActiveTab
+  basicActiveTab,
+  homeStart
 }) => {
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
@@ -114,7 +118,9 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
           }}
         />
       ) : topbarMode === 'browser' ? (
-        isNewTab ? (
+        isNewTab && homeStart ? (
+          <HomeMessage />
+        ) : isNewTab ? (
           <StartPage
             onNavigate={handleOmniboxNavigate}
             onOpenCreateCard={() => setCreateCardModalOpen(true)}

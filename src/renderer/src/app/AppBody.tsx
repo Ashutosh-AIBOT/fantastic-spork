@@ -1,5 +1,6 @@
 import { isPowerOn } from '../../../shared/powers'
 import { suiteRegistry } from '../../../shared/suites'
+import { useNavMode } from '../lib/nav-mode'
 import { useAddPowerUi } from '../lib/add-power-ui'
 import type { AppId } from '../../../shared/types'
 import { SidebarContainer } from '../layout/SidebarContainer'
@@ -11,15 +12,17 @@ import { AppViewRouter } from '../layout/AppViewRouter'
 import type { AppCtx } from './use-app'
 
 export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setAddPlatformOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, setCardPickerOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setCreateCardModalOpen, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange } = c
+  const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setAddPlatformOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, setCardPickerOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setCreateCardModalOpen, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange, activeTabId } = c
   // A full-control suite is shown only when this card has added its power (Add Power).
   const powerProject = activeCardProject ?? resolvedActiveCardProject
   const suiteId = activePlatformControl?.platform
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId) } : null
+  const home = useNavMode((s) => s.mode) === 'home'
   const openAddPower = (): void => { if (powerProject) useAddPowerUi.getState().show(powerProject.id) }
   return (
     <>
       <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">
+        {!home && (
         <SidebarContainer
           settings={settings}
           setSettings={setSettings}
@@ -67,8 +70,10 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           handleSidebarResizeStart={handleSidebarResizeStart}
           snapshot={snapshot}
         />
+        )}
       
         <AppViewRouter
+          homeStart={home && activeTabId === 'tab_start'}
           splitOn={splitOn}
           browserAuthBusy={browserAuthBusy}
           authPhase={authPhase}
@@ -98,6 +103,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           basicActiveTab={basicActiveTab}
         />
       
+        {!home && (
         <RightTabActionSidebar
           open={rightControlSidebarOpen}
           onClose={() => setRightControlSidebarOpen(false)}
@@ -178,6 +184,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
             }
           }}
         />
+        )}
       </div>
     </>
   )

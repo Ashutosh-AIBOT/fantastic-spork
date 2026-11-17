@@ -243,28 +243,14 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
       />
     )
 
-    // 1. Profile selector renders in top navbar
-    const profileBtn = getByLabelText('Profile selector')
-    expect(profileBtn).toBeDefined()
-    expect(profileBtn.textContent).toContain('All Profiles')
-
-    // Click profile selector to open dropdown menu
-    fireEvent.click(profileBtn)
-    const profileOption = getByText(/Alpha Profile/)
-    expect(profileOption).toBeDefined()
-    fireEvent.click(profileOption)
+    // The picker replaces the old profile and card chips: one button, then profiles and cards inside it
+    const picker = getByLabelText('Company, profile and card picker')
+    expect(picker.textContent).toContain('All profiles')
+    expect(picker.textContent).toContain('Alpha Project 1')
+    fireEvent.click(picker)
+    fireEvent.click(getByText(/Alpha Profile/))
     expect(handleSelectProfile).toHaveBeenCalledWith(mockProfiles[0])
-
-    // 2. Project card selector renders in top navbar
-    const cardBtn = getByLabelText('Project card selector')
-    expect(cardBtn).toBeDefined()
-    expect(cardBtn.textContent).toContain('Alpha Project 1')
-
-    // Click card selector to open dropdown menu
-    fireEvent.click(cardBtn)
-    const cardOption = getByText(/Beta Project 2/)
-    expect(cardOption).toBeDefined()
-    fireEvent.click(cardOption)
+    fireEvent.click(getByText(/Beta Project 2/))
     expect(handleSelectProject).toHaveBeenCalledWith('proj-2')
   })
 
