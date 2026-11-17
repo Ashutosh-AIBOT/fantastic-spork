@@ -1,0 +1,242 @@
+
+.cosmic-card-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ECEEF3;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+.cosmic-card-item:hover {
+  background: #1C202C;
+  border-color: #2B3040;
+}
+.cosmic-card-item.is-active {
+  background: rgba(255, 85, 0, 0.15);
+  border-color: rgba(255, 85, 0, 0.35);
+  color: #FF8800;
+  font-weight: 600;
+}
+
+.cosmic-sidebar-footer {
+  padding: 10px 8px;
+  border-top: 1px solid #232734;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cosmic-sidebar-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cosmic-sidebar-action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #232734;
+  background: #141620;
+  color: #A0A8BA;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cosmic-sidebar-action-btn:hover {
+  background: #1E2230;
+  color: #FFFFFF;
+  border-color: #353B4F;
+}
+
+.cosmic-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #FF5500;
+  background: #FF5500;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cosmic-btn-primary:hover {
+  background: #E04B00;
+}
+
+.cosmic-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #2B3040;
+  background: #161822;
+  color: #ECEEF3;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cosmic-btn-secondary:hover {
+  background: #202432;
+  border-color: #3B4256;
+}
+
+/* --- 5. Center Viewport Stage --- */
+.cosmic-center-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: #0A0B0E;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- 6. Start Page (Minimal Cosmic with Daily Quotes - Modern Dark) --- */
+.cosmic-start-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: #121215;
+  overflow-y: auto;
+  user-select: none;
+}
+
+.cosmic-start-app-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 25px rgba(168, 85, 247, 0.2);
+  margin-bottom: 14px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.cosmic-start-app-icon:hover {
+  transform: scale(1.04);
+}
+
+.cosmic-start-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #f8fafc;
+  margin: 0 0 8px;
+}
+
+.cosmic-start-principle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cosmic-start-principle-quote {
+  color: #c084fc;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Firefox-Style Clean Dark Search Pill */
+.cosmic-start-search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 680px;
+  height: 50px;
+  background: #23222b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 26px;
+  padding: 0 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  margin-bottom: 28px;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cosmic-start-search-box:hover {
+  background: #2b2a34;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.cosmic-start-search-box:focus-within {
+  background: #2b2a34;
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Complete suppression of inner input outlines on all focus states */
+.cosmic-start-search-box input,
+.cosmic-start-search-box input:focus,
+.cosmic-start-search-box input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.cosmic-start-search-box input::placeholder {
+  color: #8f8f9d;
+}
+
+/* Clean Dark Card for Quotes - High Legibility & Refined Typography */
+.cosmic-start-quote-card {
+  width: 100%;
+  max-width: 680px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.025) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 22px 28px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.25s ease;
+}
+
+.cosmic-start-quote-card:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.cosmic-start-quote-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

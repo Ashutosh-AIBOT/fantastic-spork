@@ -1,0 +1,242 @@
+/* Hallmark · v2.0.0 · shape: app screen · genre: modern-minimal (inferred) · scope: app · depth: full · date: 2026-10-24 */
+/* critique: the shell spent violet on chrome and gradients, mixed five control heights, and tracked its labels in caps; accent now marks only the primary action, selection and state. */
+/* waive: 47a (app icons are the product's own brand marks, not decorative emoji) */
+/* waive: 24b on .ws-nav* / .ws-content* / .ws-agent* — the approved design reference fixes the
+   nav metrics (32px rows at 0 10px padding, 26px leaf indent, 10px list/footer gutters, 40/48px
+   centre padding); matching the mock outranks the 4px scale, and the numbers are one family. */
+
+:root { color-scheme: dark; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+button, input, select, textarea, summary {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, strong, b {
+  color: inherit;
+}
+
+/* Global high-contrast selection for light and dark themes */
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+::-moz-selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Design tokens — Chromium dark neutral palette */
+  --bg: #1f1f1f;
+  --surface: #202124;
+  --surface-2: #292a2d;
+  --hover: #2f3033;
+  --border: #3c4043;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --shadow-strong: rgba(0, 0, 0, 0.38);
+
+  /* text */
+  --text: #ECEEF3;        /* ~16:1 on --bg */
+  --text-muted: #A8AEBB;  /* ~7.5:1 on --surface-2 */
+  --text-faint: #8890A0;  /* ~5.3:1 on --surface-2 */
+
+  /* accent */
+  --accent: #ECEEF3;
+  --accent-btn: #32353D;
+  --accent-btn-hover: #3F434D;
+  --link: #8AB4F8;
+
+  /* code box */
+  --code-bg: #08090C;
+  --code-text: #E6E8F0;
+
+  /* status */
+  --success: #4ADE80;
+  --warn: #FBBF24;
+  --danger: #F87171;
+
+  /* Legacy aliases (section 1) — map to new palette */
+  --bg-page: var(--bg);
+  --bg-app-side: var(--surface);
+  --bg-card: var(--surface-2);
+  --bg-panel: var(--surface-2);
+  --bg-panel-open: var(--surface-2);
+  --bg-chip: var(--surface-2);
+  --bg-track: var(--surface-2);
+  --border-card: var(--border);
+  --border-card-open: var(--border);
+  --border-panel: var(--border);
+  --border-side: var(--border);
+  --border-btn: var(--border);
+  --text-soft: var(--text);
+  --text-label: var(--text-muted);
+  --on-accent: #FFFFFF;
+  --info: var(--link);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-card: 16px;
+  --radius-panel: 14px;
+  --radius-row: 12px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --radius-chip: 6px;
+  --muted: var(--text-muted);
+  --accent-soft: rgba(169, 155, 255, 0.14);
+  --accent-dim: var(--accent-btn-hover);
+  --accent-on: var(--on-accent);
+  --border-soft: color-mix(in srgb, var(--border) 55%, transparent);
+  --sidebar-tint: var(--surface);
+  --sidebar-width: 300px;
+  --radius: 12px;
+  --nav-pad-y: 6px;
+  --nav-gap: 10px;
+  --glow-lavender: rgba(169, 155, 255, 0.06);
+
+  /* workspace sidebar rail — sits one step below the content panel */
+  --nav-bg: var(--surface);
+  --content-bg: var(--surface-2);
+  --nav-hover: color-mix(in srgb, var(--text) 6%, transparent);
+  --nav-selected: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F7F8FA;
+  --surface: #F0F2F5;
+  --surface-2: #E6E9EE;
+  --hover: #DEE2E9;
+  --border: #C9CED8;
+  --overlay: rgba(12, 13, 17, 0.15);
+  --shadow-strong: rgba(12, 13, 17, 0.18);
+
+  --text: #16181D;
+  --text-muted: #4A515D;
+  --text-faint: #5F6773;
+
+  --accent: #5F44D8;
+  --accent-btn: #5B3AD6;
+  --accent-btn-hover: #4B2FB8;
+  --link: #4B2FB8;
+
+  --code-bg: #F0F2F5;
+  --code-text: #252A33;
+
+  --success: #2E7D32;
+  --warn: #F57F17;
+  --danger: #C62828;
+
+  /* Legacy aliases */
+  --bg-page: var(--bg);
+  --bg-app-side: var(--surface);
+  --bg-card: var(--surface-2);
+  --bg-panel: var(--surface-2);
+  --bg-panel-open: var(--surface-2);
+  --bg-chip: var(--surface-2);
+  --bg-track: var(--surface-2);
+  --border-card: var(--border);
+  --border-card-open: var(--border);
+  --border-panel: var(--border);
+  --border-side: var(--border);
+  --border-btn: var(--border);
+  --text-soft: var(--text);
+  --text-label: var(--text-muted);
+  --on-accent: #FFFFFF;
+  --info: var(--link);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-card: 16px;
+  --radius-panel: 14px;
+  --radius-row: 12px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --radius-chip: 6px;
+  --muted: var(--text-muted);
+  --accent-soft: rgba(95, 68, 216, 0.1);
+  --accent-dim: var(--accent-btn-hover);
+  --accent-on: var(--on-accent);
+  --border-soft: color-mix(in srgb, var(--border) 55%, transparent);
+  --sidebar-tint: var(--surface);
+  --sidebar-width: 300px;
+  --radius: 12px;
+  --nav-pad-y: 6px;
+  --nav-gap: 10px;
+  --glow-lavender: rgba(95, 68, 216, 0.05);
+
+  /* workspace sidebar rail — in the light ramp the lower step is the darker one */
+  --nav-bg: var(--surface-2);
+  --content-bg: var(--surface);
+}
+
+:root[data-density='compact'] {
+  --nav-pad-y: 4px;
+  --nav-gap: 6px;
+}
+
+:root[data-density='compact'] .sidebar {
+  gap: var(--nav-gap);
+  padding: 10px;
+}
+
+:root[data-density='compact'] .nav-profile-select,
+:root[data-density='compact'] .nav-app-select {
+  padding-top: var(--nav-pad-y);
+  padding-bottom: var(--nav-pad-y);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  background: var(--bg-page);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--glow-lavender), transparent 55%), var(--bg);
+  position: relative;
+  transition: background 0.25s ease;
+}

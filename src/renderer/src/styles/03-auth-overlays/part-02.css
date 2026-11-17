@@ -1,0 +1,239 @@
+
+.admin-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.admin-login-field input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.admin-login-field input:focus,
+.admin-login-field input:focus-visible,
+.admin-login-field input:active {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--accent);
+}
+
+.admin-login-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-login-remember input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.admin-login-card .btn:focus,
+.admin-login-card .btn:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.admin-login-error {
+  margin: 0;
+  color: #e57373;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.admin-login-error code {
+  font-size: 0.78rem;
+}
+
+.admin-login-path {
+  display: inline-block;
+  margin-top: 6px;
+  word-break: break-all;
+  font-size: 0.72rem !important;
+  color: #ffcdd2;
+}
+
+.lock-card {
+  text-align: center;
+  padding: 32px;
+  max-width: 360px;
+}
+
+.lock-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.lock-card p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-brand-row .brand {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-brand-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  padding: 4px 8px;
+  min-width: 32px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  color: var(--text);
+}
+
+.sidebar-panel-icon {
+  display: block;
+}
+
+.sidebar-collapsed-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 8px;
+  border-right: 1px solid var(--border);
+  background: var(--sidebar-tint);
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease 0.08s,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-rail.is-collapsed .sidebar-collapsed-rail {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.sidebar-reopen {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sidebar-reopen:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sidebar-rail-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sidebar-rail-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-rail-btn.active {
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.4);
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.sidebar-rail-btn:active {
+  transform: scale(0.95);
+}
+
+.app-shell.is-sidebar-collapsed .main-column {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+}
+
+.nav-profile.is-muted .nav-profile-name {
+  opacity: 0.65;
+}
+
+.nav-mute {
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.nav-mute:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.nav-mute.is-muted {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+.mute-mark {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--danger);
+  opacity: 0.85;
+}

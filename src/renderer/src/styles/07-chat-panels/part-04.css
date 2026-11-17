@@ -1,0 +1,145 @@
+
+.centre-next-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.centre-highlights,
+.centre-questions {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.centre-highlight {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 9px 0;
+}
+
+.centre-highlight + .centre-highlight {
+  border-top: 1px solid var(--border-panel);
+}
+
+.centre-highlights > .centre-highlight:first-child {
+  padding-top: 2px;
+}
+
+.centre-highlight-what {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.centre-highlight-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.centre-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.centre-reply {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.centre-flag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.centre-urgency {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.centre-quote {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.centre-meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.centre-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--warn) 50%, transparent);
+}
+
+.centre-questions li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.centre-empty {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+@container (max-width: 560px) {
+  .centre-section {
+    padding: 14px 16px;
+  }
+}
+
+/* Auto-adjust: when the card itself gets narrow, collapse the workspace rail to
+   its icon strip regardless of the user's chosen width. The centre always
+   reflows via minmax(0, 1fr), so the card never overflows horizontally. */
+@container (max-width: 720px) {
+  .ws-body,
+  .ws-body.is-collapsed {
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+  }
+  .ws-nav .ws-nav-item,
+  .ws-nav .ws-nav-subitem,
+  .ws-nav .ws-nav-label,
+  .ws-nav .ws-nav-count,
+  .ws-nav .ws-nav-section,
+  .ws-nav .ws-nav-group,
+  .ws-nav .ws-nav-resizer {
+    display: none !important;
+  }
+  .ws-nav .ws-nav-fixed,
+  .ws-nav .ws-nav-railonly {
+    display: flex !important;
+    justify-content: center;
+    padding: 0;
+  }
+  .ws-nav .ws-nav-fixed.is-active::before,
+  .ws-nav .ws-nav-railonly.is-active::before { left: -8px; }
+  .ws-nav .ws-nav-collapse { justify-content: center; }
+  .ws-nav .ws-nav-footer { padding: 8px; }
+}

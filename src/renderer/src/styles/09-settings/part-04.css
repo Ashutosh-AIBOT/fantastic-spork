@@ -1,0 +1,143 @@
+
+.dash-recent-status.is-blocked {
+  background: color-mix(in srgb, var(--danger) 13%, transparent);
+  color: var(--danger);
+}
+
+.dash-recent-status.is-at-risk,
+.dash-recent-status.is-waiting-on-client {
+  background: color-mix(in srgb, var(--warn) 13%, transparent);
+  color: var(--warn);
+}
+
+.dash-recent-status.is-on-track {
+  background: color-mix(in srgb, var(--success) 13%, transparent);
+  color: var(--success);
+}
+
+.dash-recent-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-recent-line {
+  display: -webkit-box;
+  min-height: 32px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.dash-recent-foot {
+  margin-top: auto;
+}
+
+.dash-recent-reason {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text-muted) 10%, transparent);
+  color: var(--text-muted);
+  font-size: 9.5px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dash-recent-reason.is-reply-owed,
+.dash-recent-reason.is-blocked {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+.dash-recent-reason.is-at-risk,
+.dash-recent-reason.is-waiting-on-client {
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  color: var(--warn);
+}
+
+.dash-recent-age,
+.dash-recent-channel {
+  font-size: 10px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-pinned-slot {
+  position: relative;
+}
+
+.dash-pinned-slot.is-dragging {
+  opacity: 0.45;
+}
+
+.dash-pinned-slot.is-drop-target::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -2px;
+  right: 8px;
+  left: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.dash-grip {
+  position: absolute;
+  z-index: 1;
+  top: 13px;
+  left: 1px;
+  width: 22px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.45;
+  cursor: grab;
+}
+
+.dash-grip:hover,
+.dash-grip:focus-visible {
+  opacity: 1;
+  background: var(--hover);
+  color: var(--text);
+}
+
+.dash-grip:active {
+  cursor: grabbing;
+}
+
+.dash-grip {
+  touch-action: none;
+  user-select: none;
+}
+
+.dash-pinned-slot .proj-row {
+  padding-left: 24px;
+}
+
+/* Dense row: three aligned anchors — accent bar, content, metrics. */
+.proj-row {
+  display: grid;
+  grid-template-columns: 3px minmax(0, 1fr) 116px;
+  align-items: stretch;
+  column-gap: 14px;
+  min-height: 124px;
+  padding: 12px 12px 12px 0;
+  outline: none;
+}

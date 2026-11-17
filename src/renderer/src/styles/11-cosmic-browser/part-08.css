@@ -1,0 +1,243 @@
+
+.xomni-sidebar-panel .chat-head-sub {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+.xomni-sidebar-panel .chat-head-actions {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.xomni-sidebar-panel .chat-model-chip {
+  display: none !important;
+}
+
+.xomni-sidebar-panel .chat-action-btn {
+  padding: 3px 6px;
+  height: 24px;
+}
+
+.xomni-sidebar-panel .chat-clear {
+  padding: 2px 6px;
+  font-size: 11px;
+  height: 24px;
+  white-space: nowrap;
+}
+
+.xomni-sidebar-panel .chat-composer {
+  padding: 6px 10px;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #16171d;
+}
+
+.xomni-sidebar-panel .chat-composer textarea {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 76px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-sizing: border-box !important;
+}
+
+.xomni-sidebar-panel .chat-composer textarea::placeholder {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 11.5px;
+}
+
+.xomni-sidebar-panel .chat-supervisor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.xomni-sidebar-panel .chat-supervisor-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.xomni-sidebar-panel .chat-supervisor-field select {
+  font-size: 11px;
+  max-width: 130px;
+  height: 24px;
+  padding: 1px 4px;
+}
+
+
+/* ==========================================================================
+   Bookmarks Bar Look Switcher & Chromium 3-Colon (⋮) Menu Styling
+   ========================================================================== */
+.cosmic-look-dropdown-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  margin-right: 4px;
+}
+
+.cosmic-look-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.cosmic-look-dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cosmic-look-arrow {
+  font-size: 9px;
+  color: #64748b;
+  transition: transform 0.15s ease;
+}
+
+.cosmic-look-dropdown-btn:hover .cosmic-look-arrow {
+  color: #c084fc;
+}
+
+.cosmic-look-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 130px;
+  background: #14161f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6);
+  padding: 4px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cosmic-look-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.cosmic-look-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.cosmic-look-dropdown-item.is-active {
+  background: rgba(139, 92, 246, 0.2);
+  color: #c084fc;
+  font-weight: 600;
+}
+
+.cosmic-look-check {
+  color: #a855f7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 3-Colon (⋮) Menu Button & Popover */
+.cosmic-colon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-left: 2px;
+}
+
+.cosmic-colon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.cosmic-colon-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 240px;
+  background: #161923;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  padding: 6px;
+  z-index: 1000;
+}
+
+.cosmic-colon-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cosmic-colon-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 8px 2px;
+}
+
+.cosmic-colon-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  text-align: left;
+}

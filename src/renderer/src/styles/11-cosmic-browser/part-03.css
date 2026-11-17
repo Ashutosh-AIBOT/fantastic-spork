@@ -1,0 +1,241 @@
+
+.cosmic-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cosmic-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #a8aebb;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+.cosmic-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+.cosmic-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.cosmic-bookmark-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: #a8aebb;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.cosmic-bookmark-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.cosmic-bookmark-toggle-btn.is-expanded {
+  color: #e8eaed;
+}
+
+.cosmic-bookmark-toggle-btn.is-collapsed {
+  color: #80868b;
+}
+
+.cosmic-bookmark-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.cosmic-bookmarks-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cosmic-bookmark-split-btn {
+  width: auto;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  border: 1px solid transparent;
+}
+
+.cosmic-bookmark-split-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.cosmic-bookmark-split-btn.is-active {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.cosmic-bookmark-split-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cosmic-split-label {
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* 3-Mode Split Container & Resizable Divider */
+.cosmic-split-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-split-pane-left {
+  height: 100%;
+  min-width: 20%;
+  max-width: 80%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cosmic-split-pane-right {
+  height: 100%;
+  min-width: 20%;
+  max-width: 80%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cosmic-split-divider {
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 15;
+  user-select: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.cosmic-split-divider:hover,
+.cosmic-split-divider.is-dragging {
+  background: #6366f1;
+}
+
+.cosmic-split-divider::after {
+  content: '';
+  width: 2px;
+  height: 24px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cosmic-split-divider:hover::after,
+.cosmic-split-divider.is-dragging::after {
+  background: #ffffff;
+}
+
+.cosmic-split-drag-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  cursor: col-resize !important;
+  user-select: none;
+  background: transparent;
+}
+
+/* Split Mode & Compact Agent Styling */
+.cosmic-split-container .chat-panel {
+  padding: 10px 14px 10px;
+}
+.cosmic-split-container .chat-head {
+  padding-bottom: 8px;
+  gap: 6px 8px;
+}
+.cosmic-split-container .chat-head-sub {
+  display: none !important;
+}
+.cosmic-split-container .chat-model-chip {
+  max-width: 115px;
+  height: 24px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+.cosmic-split-container .chat-live-embed-btn,
+.chat-panel.is-compact .chat-live-embed-btn {
+  display: none !important;
+}
+.cosmic-split-container .chat-hint {
+  display: none !important;
+}
+.cosmic-split-container .chat-composer-mode-bar {
+  padding: 3px 6px;
+}
+
+.cosmic-bookmark-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #58a6ff;
+  background: rgba(31, 111, 235, 0.18);
+  border: 1px solid rgba(56, 139, 253, 0.4);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.cosmic-bookmark-control-btn:hover {
+  background: rgba(31, 111, 235, 0.32);
+  border-color: rgba(56, 139, 253, 0.6);
+  color: #ffffff;
+}
+
+.cosmic-bookmark-control-btn:active {
+  transform: scale(0.96);
+}
+
+.cosmic-bookmarks-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 3px;
+  flex-shrink: 0;
+}

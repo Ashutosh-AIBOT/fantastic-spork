@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Cosmic Browser — Dedicated Shell & Chrome Stylesheet
+   (Chrome Top Bar + Brave Dual Sidebar + High-Performance Design System)
+   ========================================================================== */
+
+/* --- SVG & Icon Safety Rule: Absolutely no SVG may blow up to container width --- */
+svg.cosmic-icon,
+.cosmic-icon svg,
+svg[class*="w-"],
+svg {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.cosmic-icon-xs { width: 12px; height: 12px; min-width: 12px; min-height: 12px; }
+.cosmic-icon-sm { width: 14px; height: 14px; min-width: 14px; min-height: 14px; }
+.cosmic-icon    { width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
+.cosmic-icon-md { width: 18px; height: 18px; min-width: 18px; min-height: 18px; }
+.cosmic-icon-lg { width: 22px; height: 22px; min-width: 22px; min-height: 22px; }
+.cosmic-icon-xl { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
+
+/* --- 1. Shell Root Layout --- */
+.cosmic-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #1f1f1f;
+  color: #ECEEF3;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* --- 2. Chrome Top Chrome (Row 1: Tabs | Row 2: Omnibox & Profile | Row 3: Bookmarks) --- */
+.cosmic-topbar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #202124;
+  border-bottom: 1px solid #3c4043;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+/* Row 1: Chrome Tab Strip */
+.cosmic-tab-strip {
+  display: flex;
+  align-items: stretch;
+  height: 38px;
+  padding: 4px 0 0 8px;
+  background: #1f1f1f;
+  overflow: visible;
+  z-index: 100;
+  -webkit-app-region: drag;
+  position: relative;
+}
+
+.cosmic-tabs-scroll-area {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-app-region: drag;
+}
+
+.cosmic-tabs-scroll-area::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.cosmic-tab-strip-spacer {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  -webkit-app-region: drag;
+}
+
+.cosmic-tabs-locked-controls {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  flex-shrink: 0;
+  margin-left: 0;
+  -webkit-app-region: no-drag;
+}
+
+.cosmic-tabs-locked-controls .cosmic-tab-pinned-settings {
+  align-self: flex-end;
+  margin-right: 4px;
+}
+
+.cosmic-window-controls {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.cosmic-win-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  padding: 0;
+}
+.cosmic-win-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+.cosmic-win-close:hover {
+  background: #e81123 !important;
+  color: #FFFFFF !important;
+}
+
+/* Top Navbar Profile & Project Card Selectors */
+.cosmic-navbar-selectors-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 6px;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+  position: relative;
+  z-index: 1000;
+}
+
+.cosmic-navbar-selector-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cosmic-navbar-selector-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+.cosmic-navbar-selector-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.cosmic-profile-selector-btn.is-active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.cosmic-card-selector-btn.has-card {
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.3);
+  color: #fef08a;
+}
+
+.cosmic-navbar-selector-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.cosmic-navbar-selector-label {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cosmic-navbar-selector-arrow {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-left: 2px;
+}
+
+.cosmic-navbar-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 220px;
+  max-width: 320px;
+  max-height: 380px;
+  overflow-y: auto;
+  background: #181920;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+  padding: 6px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  backdrop-filter: blur(12px);
+  -webkit-app-region: no-drag;
+}
+
+.cosmic-navbar-dropdown-header {
+  padding: 4px 8px 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.cosmic-navbar-company-badge {
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}

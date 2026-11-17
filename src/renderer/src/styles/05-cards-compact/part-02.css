@@ -1,0 +1,247 @@
+.ws-nav-collapse {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 10px 2px;
+  flex-shrink: 0;
+}
+.ws-nav-collapse-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 14px;
+  cursor: pointer;
+}
+.ws-nav-collapse-btn:hover { color: var(--text); background: var(--surface-2); }
+
+/* Drag handle on the rail's right edge — invisible until hover/drag. */
+.ws-nav-resizer {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 7px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 6;
+  background: transparent;
+  touch-action: none;
+}
+.ws-nav-resizer::after {
+  content: '';
+  position: absolute;
+  inset: 0 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+.ws-nav-resizer:hover::after,
+.ws-nav-resizer:focus-visible::after,
+.ws-nav-resizer.is-dragging::after {
+  background: var(--accent);
+}
+.ws-nav-resizer:focus-visible { outline: none; }
+body.is-resizing-nav { cursor: col-resize; user-select: none; }
+
+.ws-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 10px 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ws-nav-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  flex-shrink: 0;
+}
+
+/* One row shape for every selectable line: 32px rail rows, 30px leaves. */
+.ws-nav-item,
+.ws-nav-subitem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.ws-nav-item:hover,
+.ws-nav-subitem:hover { background: var(--nav-hover); color: var(--text); }
+.ws-nav-item.is-active,
+.ws-nav-subitem.is-active { background: var(--nav-selected); color: var(--text); }
+.ws-nav-item.is-active .ws-nav-icon { color: var(--accent); }
+.ws-nav-item:focus-visible,
+.ws-nav-subitem:focus-visible,
+.ws-nav-section:focus-visible,
+.ws-nav-groupbtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* the accent marker: 3 x 14px, flush with the rail's left edge. A closed
+   section or sub-group that owns the active body carries it instead. */
+.ws-nav-item.is-active::before,
+.ws-nav-subitem.is-active::before,
+.ws-nav-section.is-holding::before,
+.ws-nav-groupbtn.is-holding::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+.ws-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+.ws-nav-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ws-nav-chevron { transform: rotate(-90deg); transition: transform 0.15s ease; }
+.ws-nav-chevron.is-open { transform: rotate(0deg); }
+
+/* section header — a quiet, clickable label with a chevron */
+.ws-nav-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  flex-shrink: 0;
+  margin: 12px 0 2px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.ws-nav-section:hover { background: var(--nav-hover); color: var(--text-muted); }
+.ws-nav-section.is-open { color: var(--text-muted); }
+.ws-nav-section.is-holding { color: var(--text); }
+
+/* Project info sub-group header */
+.ws-nav-group { display: flex; flex-direction: column; gap: 2px; }
+.ws-nav-groupbtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.ws-nav-groupbtn:hover { background: var(--nav-hover); color: var(--text); }
+.ws-nav-groupbtn.is-open { color: var(--text); }
+.ws-nav-groupbtn.is-holding { color: var(--text); }
+.ws-nav-groupbtn.is-holding .ws-nav-icon { color: var(--accent); }
+
+/* leaves under a sub-group: no icon, indented to the group's text column */
+.ws-nav-subitem { height: 30px; padding-left: 26px; }
+.ws-nav-sublabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ws-nav-count {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+.ws-nav-item.is-empty,
+.ws-nav-subitem.is-empty { color: var(--text-faint); }
+/* A real state word after a row label — 'synced' on a channel this card reads. */
+.ws-nav-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+/* One honest line inside a dropdown that has nothing to list yet. */
+.ws-nav-note {
+  margin: 4px 8px 6px 26px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-faint);
+}
+.ws-nav-note.is-error { color: var(--danger); }
+/* Inert rows use aria-disabled, not the disabled attribute: a disabled button
+   swallows its tooltip, and the reason is the whole point of the row. */
+.ws-nav-item[aria-disabled='true'],
+.ws-nav-subitem[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.ws-nav-item[aria-disabled='true']:hover,
+.ws-nav-subitem[aria-disabled='true']:hover { background: transparent; color: var(--text-faint); }
+
+/* collapsed 56px icon rail: sections merge into one icon each, and every
+   rail button carries its name as a tooltip */
+.ws-nav-railonly { display: none; }
+.ws-nav.is-collapsed .ws-nav-label,
+.ws-nav.is-collapsed .ws-nav-count,
+.ws-nav.is-collapsed .ws-nav-section,
+.ws-nav.is-collapsed .ws-nav-group,
+.ws-nav.is-collapsed .ws-nav-subitem,
+.ws-nav.is-collapsed .ws-nav-item { display: none; }
+.ws-nav.is-collapsed .ws-nav-item { justify-content: center; padding: 0; }
+.ws-nav.is-collapsed .ws-nav-fixed,
+.ws-nav.is-collapsed .ws-nav-railonly { display: flex; }
+.ws-nav.is-collapsed .ws-nav-collapse { justify-content: center; }
+.ws-nav.is-collapsed .ws-nav-footer { padding: 8px; }
+.ws-nav.is-collapsed .ws-nav-item.is-active::before,
+.ws-nav.is-collapsed .ws-nav-subitem.is-active::before { left: -8px; }
+
+/* ===== Xomni chat panel ===== */
+.ws-agent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 18px 22px;
+}

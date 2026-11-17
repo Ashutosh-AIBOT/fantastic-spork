@@ -1,0 +1,255 @@
+
+/* ===== v2.5 — Summary tab: collapsible sidebars + full-width data tabs ===== */
+
+.ws-summary {
+  display: grid;
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr) minmax(230px, 290px);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.ws-summary.is-left-collapsed {
+  grid-template-columns: 40px minmax(0, 1fr) minmax(230px, 290px);
+}
+.ws-summary.is-right-collapsed {
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr) 40px;
+}
+.ws-summary.is-left-collapsed.is-right-collapsed {
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+}
+
+.ws-summary-side-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+}
+
+.ws-rail-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-btn);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ws-rail-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.ws-summary-left.is-collapsed .ws-panel-head,
+.ws-summary-right.is-collapsed .ws-panel-head {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 0;
+  border-bottom: none;
+}
+.ws-summary-left.is-collapsed,
+.ws-summary-right.is-collapsed {
+  align-items: center;
+}
+
+.ws-nav-spacer { width: 36px; flex-shrink: 0; }
+
+.ws-tab-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+.ws-tab-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-panel);
+  flex-shrink: 0;
+}
+.ws-tab-panel-head h4 {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+.ws-tab-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 18px;
+}
+
+.ws-placeholder {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 32px;
+}
+.ws-placeholder-icon { font-size: 30px; opacity: 0.7; }
+.ws-placeholder h5 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.ws-placeholder p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 460px;
+}
+
+@container (max-width: 1100px) {
+  .ws-summary {
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(200px, 240px);
+  }
+  .ws-summary.is-left-collapsed {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(200px, 240px);
+  }
+  .ws-summary.is-right-collapsed {
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) 40px;
+  }
+  .ws-summary.is-left-collapsed.is-right-collapsed {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+  }
+}
+
+@container (max-width: 760px) {
+  .ws-summary,
+  .ws-summary.is-left-collapsed,
+  .ws-summary.is-right-collapsed,
+  .ws-summary.is-left-collapsed.is-right-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Stacked panels have no row to stretch into — give them their own height. */
+  .ws-summary-left,
+  .ws-summary-right { min-height: 240px; max-height: 38vh; }
+  .ws-summary-centre { min-height: 420px; }
+}
+/* ===== v2.7 — AI settings + project Settings tab ===== */
+.wizard-inline {
+  width: 100%;
+}
+.wizard-panel.is-inline {
+  width: 100%;
+  max-height: none;
+  box-shadow: none;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-panel);
+  padding: 0 18px 18px;
+  background: var(--bg-card);
+}
+.wizard-panel.is-inline .wizard-header {
+  background: var(--bg-card);
+}
+
+.ws-settings {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  user-select: none;
+}
+
+.ws-settings-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left vertical navigation layout for Project Settings */
+.ws-settings-layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+}
+
+.ws-settings-nav-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.ws-settings-nav-sidebar.is-collapsed {
+  width: 56px;
+}
+
+.ws-settings-nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.05));
+}
+
+.ws-settings-nav-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+.ws-settings-nav-toggle-btn:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.ws-settings-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  list-style: none;
+  margin: 0;
+}
+
+.ws-settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-align: left;
+}
