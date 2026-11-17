@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ScopeAvatarMenu } from '../../src/renderer/src/components/browser/ScopeAvatarMenu'
 import { useNavMode } from '../../src/renderer/src/lib/nav-mode'
 import { useCardsMode } from '../../src/renderer/src/lib/cards-mode'
+import { useDomainPick } from '../../src/renderer/src/lib/domain-pick'
 import { useCreateCardUi } from '../../src/renderer/src/lib/create-card-ui'
 
 const company = { id: 'c1', name: 'Orbit Tech', createdAt: '', updatedAt: '' }
@@ -14,7 +15,7 @@ const base = { activeCompany: company, companies: [company], activeProfile: prof
 
 const props = base as unknown as ComponentProps<typeof ScopeAvatarMenu>
 
-afterEach(() => { cleanup(); useNavMode.setState({ mode: 'company' }); useCardsMode.setState({ mode: 'individual' }); useCreateCardUi.setState({ type: null }) })
+afterEach(() => { cleanup(); useNavMode.setState({ mode: 'company' }); useCardsMode.setState({ mode: 'individual' }); useCreateCardUi.setState({ type: null }); useDomainPick.setState({ byCard: {}, filter: null }) })
 
 describe('avatar menu', () => {
   it('the circle shows the first letter of the profile name', () => {
@@ -84,4 +85,25 @@ describe('avatar menu', () => {
     expect(onSelectProfile).toHaveBeenCalledWith(glob)
     expect(onSelectProject).not.toHaveBeenCalled()
   })
+  it('Domain section (after Profile) shows the current domain and switches it', () => {
+    useDomainPick.setState({ byCard: {}, filter: null })
+    render(<ScopeAvatarMenu {...props} />)
+    fireEvent.click(screen.getByLabelText('Profile and account menu'))
+    expect(screen.getByTestId('menu-domain-current').textContent).toContain('All Domains')
+    const sections = [...document.querySelectorAll('[data-testid^="menu-section-"]')].map((e) => e.getAttribute('data-testid'))
+    expect(sections.indexOf('menu-section-domain')).toBe(sections.indexOf('menu-section-profile') + 1)
+    fireEvent.click(screen.getByTestId('menu-switch-domain'))
+    fireEvent.click(screen.getByTestId('menu-domain-3'))
+    expect(useDomainPick.getState().filter).toBe(3)
+    expect(screen.getByTestId('menu-domain-current').textContent).toContain('Physics')
+  })
+  it('for a Global profile the domain is fixed to All Domains with no switch', () => {
+    const glob = { ...(profile as object), id: 'g1', accountScope: 'global' } as never
+    useDomainPick.setState({ byCard: {}, filter: 3 })
+    render(<ScopeAvatarMenu {...({ ...props, activeProfile: glob } as typeof props)} />)
+    fireEvent.click(screen.getByLabelText('Profile and account menu'))
+    expect(screen.getByTestId('menu-domain-current').textContent).toContain('All Domains')
+    expect(screen.queryByTestId('menu-switch-domain')).toBeNull()
+  })
 })
+

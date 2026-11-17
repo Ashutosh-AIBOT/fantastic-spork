@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { NewCardDomainField, assignNewCardDomain } from './NewCardDomainField'
 import { useProfileStore } from '../../../renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import { isIndividualProfile } from '../../../shared/types'
@@ -39,6 +40,7 @@ export function NewProjectModal({
   })
   const [projectName, setProjectName] = useState('')
   const [clientName, setClientName] = useState('')
+  const [domain, setDomain] = useState<number | null>(null)
   const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -60,9 +62,7 @@ export function NewProjectModal({
     }
     return undefined
   }, [open, embedded])
-
   if (!open) return null
-
   const handleCreate = async () => {
     if (!projectName.trim()) {
       setError('Please enter a project name.')
@@ -73,13 +73,11 @@ export function NewProjectModal({
       setError('Please select or create an individual profile first.')
       return
     }
-
     setCreating(true)
     setError(null)
     try {
       const newProjectId = `proj-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
       const activeSources: ProjectSource[] = []
-
       // Pick the primary source or fallback to profile's authentic Slack workspace
       const primarySource = activeSources[0]
       const selectedProf = individualProfiles.find((p) => p.id === profileId)
@@ -113,6 +111,7 @@ export function NewProjectModal({
       }
 
       await upsertProject(newProject)
+      assignNewCardDomain(newProjectId, domain)
       void syncNow(newProjectId)
       onSuccess?.(newProjectId)
       onClose()
@@ -400,6 +399,7 @@ export function NewProjectModal({
               }}
             />
           </div>
+          <NewCardDomainField value={domain} onChange={setDomain} />
 
         </div>
       </div>

@@ -53,10 +53,17 @@ describe('Top navbar: card dropdown for each kind of profile', () => {
     expect(screen.getByTestId('card-profile-entry').textContent).toContain('glob')
     expect(screen.queryByText('card-c-glob')).toBeNull()
   })
-  it('Observer and Global profiles have no Domains button; an Independent profile does', () => {
-    setup(profiles[0]!); expect(screen.queryByTestId('domains-btn')).toBeNull(); cleanup()
-    setup(profiles[1]!); expect(screen.queryByTestId('domains-btn')).toBeNull(); cleanup()
-    setup(profiles[2]!); expect(screen.getByTestId('domains-btn').textContent).toContain('All Domains')
+  it('the Domains button is always there; for Observer and Global it only offers All Domains', () => {
+    useDomainPick.setState({ byCard: {}, filter: 3 })
+    setup(profiles[0]!)
+    expect(screen.getByTestId('domains-btn').textContent).toContain('All Domains')
+    fireEvent.click(screen.getByTestId('domains-btn'))
+    expect(screen.queryByTestId('domain-3')).toBeNull()
+    expect(screen.getByTestId('domain-none')).toBeTruthy()
+    cleanup(); useDomainPick.setState({ byCard: {}, filter: null })
+    setup(profiles[2]!)
+    fireEvent.click(screen.getByTestId('domains-btn'))
+    expect(screen.getByTestId('domain-3')).toBeTruthy()
   })
   it('Independent profile: All Domains shows all its cards; a domain shows only the cards of that domain', () => {
     const two = [card('c1', 'indie'), card('c2', 'indie')]
