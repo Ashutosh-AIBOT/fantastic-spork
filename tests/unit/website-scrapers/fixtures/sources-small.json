@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-17T00:00:00.000Z",
+  "sites": {
+    "example-org": [
+      {
+        "id": "example-org-1",
+        "name": "Example",
+        "url": "https://example.org/news",
+        "use": "News",
+        "section": "News",
+        "sectionKind": "news",
+        "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ]
+  }
+}

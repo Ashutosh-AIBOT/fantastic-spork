@@ -1,11 +1,12 @@
 // scripts/import-domain-sources.mjs
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = join(ROOT, '..', 'Domain_Sources_v2')
 export const OUT = join(ROOT, 'src/suites-collection/website-scrapers/shared-website-scraper/websites.json')
+export const SOURCES_OUT = join(ROOT, 'resources/website-scraper-sources.json')
 
 const SECTION_KIND = [
   [/official/i, 'official'], [/news and magazines/i, 'news'], [/newsletters/i, 'newsletter'],
@@ -93,10 +94,32 @@ export function parseAll() {
   return buildRegistry(parsed, jobPortals)
 }
 
+/** The app bundle gets only the small registry. Per-source rows live in resources/
+ * and are loaded on demand by the main process, never bundled into renderer code. */
+export function splitForApp(full) {
+  return {
+    slim: {
+      version: full.version, generatedFrom: full.generatedFrom, generatedAt: full.generatedAt,
+      stats: full.stats,
+      sites: full.sites.map(({ id, name, host, url, kind, domain, status }) => ({ id, name, host, url, kind, domain, status }))
+    },
+    sources: {
+      version: full.version, generatedAt: full.generatedAt,
+      sites: Object.fromEntries(full.sites.map((s) => [s.id, s.sources]))
+    }
+  }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check')
-  const next = JSON.stringify(parseAll(), null, 2) + '\n'
-  if (check) {
-    if (readFileSync(OUT, 'utf8') !== next) { console.error('out of date: websites.json'); process.exit(1) }
-  } else { mkdirSync(dirname(OUT), { recursive: true }); writeFileSync(OUT, next); console.log(`wrote ${OUT}`) }
+  const { slim, sources } = splitForApp(parseAll())
+  const files = [[OUT, slim], [SOURCES_OUT, sources]]
+  let stale = 0
+  for (const [path, value] of files) {
+    const next = JSON.stringify(value, null, 2) + '\n'
+    if (check) {
+      if (!existsSync(path) || readFileSync(path, 'utf8') !== next) { console.error(`out of date: ${path}`); stale++ }
+    } else { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, next); console.log(`wrote ${path}`) }
+  }
+  if (check && stale) process.exit(1)
 }

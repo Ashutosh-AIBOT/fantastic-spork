@@ -1,7 +1,7 @@
 <!-- src/suites-collection/website-scrapers/shared-website-scraper/AGENTS.md -->
 # Shared website scraper kit
 
-**Purpose:** the one copy of everything common to all scraper sites (polite HTTP, robots, parsing, store, scheduling, health, trace, ladder). The registry JSON lives here too.
+**Purpose:** the one copy of everything common to all scraper sites (polite HTTP, robots, parsing, store, scheduling, health, trace, ladder). The slim registry JSON lives here; per-source rows are in `resources/website-scraper-sources.json` and are loaded on demand by the main process only.
 
 **Public API:** `index.ts` only. Import from `../../shared-website-scraper`.
 

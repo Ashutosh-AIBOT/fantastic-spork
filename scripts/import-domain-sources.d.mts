@@ -1,4 +1,5 @@
 export const OUT: string
+export const SOURCES_OUT: string
 export const slug: (host: string) => string
 export const hostOf: (url: string) => string
 
@@ -71,3 +72,7 @@ export function parseDomainFile(text: string, fileName: string): ParsedSource[]
 export function mergeSources(rows: ParsedSource[]): MergeResult
 export function buildRegistry(parsed: ParsedSource[], jobPortals: Site[]): Registry
 export function parseAll(): Registry
+export function splitForApp(full: Registry): {
+  slim: Omit<Registry, 'sites'> & { sites: Array<Pick<Site, 'id' | 'name' | 'host' | 'url' | 'kind' | 'domain' | 'status'>> }
+  sources: { version: number; generatedAt: string; sites: Record<string, SourceEntry[]> }
+}

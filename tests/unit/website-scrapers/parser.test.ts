@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseDomainFile, mergeSources, buildRegistry } from '../../../scripts/import-domain-sources.mjs'
+import { parseDomainFile, mergeSources, buildRegistry, splitForApp } from '../../../scripts/import-domain-sources.mjs'
 
 const standard = `# Domain 31 — Artificial intelligence
 
@@ -61,4 +61,21 @@ it('registry timestamps are deterministic', () => {
   expect(r.generatedAt).toBe('2026-11-17T00:00:00.000Z')
   const parsed = parseDomainFile(standard, '031_Artificial_intelligence.md')
   expect(buildRegistry(parsed, []).generatedAt).toBe(buildRegistry(parsed, []).generatedAt)
+})
+
+it('keeps the app registry slim and moves source rows to resources/', () => {
+  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/suites-collection/website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
+  expect(Object.keys(r.sites[0]).sort()).toEqual(['domain', 'host', 'id', 'kind', 'name', 'status', 'url'])
+  expect(r.sites[0].sources).toBeUndefined()
+  const s = JSON.parse(readFileSync(join(process.cwd(), 'resources/website-scraper-sources.json'), 'utf8'))
+  expect(Object.keys(s.sites).length).toBe(8383)
+  expect(Object.values(s.sites).flat()).toHaveLength(15257)
+})
+
+it('splitForApp produces the two shapes', () => {
+  const full = buildRegistry(parseDomainFile(standard, '031_Artificial_intelligence.md'), [])
+  const { slim, sources } = splitForApp(full)
+  expect(slim.sites[0]).not.toHaveProperty('sources')
+  expect(sources.sites['nptel-ac-in']).toHaveLength(1)
+  expect(Object.values(sources.sites).flat()).toHaveLength(2)
 })

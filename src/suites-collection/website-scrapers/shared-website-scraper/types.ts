@@ -15,9 +15,13 @@ export interface SourceRecord {
   sectionKind: string; sourceType: string | null; india: boolean
   methodHint: Rung | 'blocked'; rung: Rung | null; lastRunAt: string | null; error: string | null
 }
-export interface SiteRecord {
+/** The only site fields bundled into the app. */
+export interface SiteSummaryRecord {
   id: string; name: string; host: string; url: string; kind: SiteKind
-  domain: number | null; domainName: string | null; country: 'global' | 'IN'
+  domain: number | null; status: SiteStatus
+}
+export interface SiteRecord extends SiteSummaryRecord {
+  domainName: string | null; country: 'global' | 'IN'
   status: SiteStatus; statusReason: string | null; adapter: string | null
   schedule: { timesPerDay: number; windowStartHour: number; windowEndHour: number }
   latestN: number; killSwitch: boolean
@@ -27,7 +31,11 @@ export interface SiteRecord {
 export interface Registry {
   version: number; generatedFrom: string; generatedAt: string
   stats: { domainFiles: number; sourceRows: number; uniqueUrls: number; hosts: number }
-  sites: SiteRecord[]
+  sites: SiteSummaryRecord[]
+}
+/** Loaded only in the main process, on demand; never imported by renderer code. */
+export interface SourcesFile {
+  version: number; generatedAt: string; sites: Record<string, SourceRecord[]>
 }
 export interface SiteConfig {
   id: string; method: Rung; rateLimitMs?: number; timeoutMs?: number; latestN?: number
