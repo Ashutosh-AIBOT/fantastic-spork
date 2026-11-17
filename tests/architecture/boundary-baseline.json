@@ -1,4 +1,8 @@
 [
+  "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/ClientAccountsTab",
+  "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/GlobalLinksTab",
+  "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/MyAccountsTab",
+  "no-deep-import: renderer/src/components/dashboard/CardAddModal.tsx -> ./card-add/use-card-add-state",
   "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/AccountsTab",
   "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/AdvanceTab",
   "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/AiTab",

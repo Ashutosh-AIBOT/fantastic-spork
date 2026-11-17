@@ -32,7 +32,6 @@
   "src/renderer/src/components/dashboard/AiSettingsForm.tsx": 460,
   "src/renderer/src/components/dashboard/BasicSidebarProjectTree.tsx": 455,
   "src/renderer/src/components/dashboard/card-view.ts": 829,
-  "src/renderer/src/components/dashboard/CardAddModal.tsx": 1272,
   "src/renderer/src/components/dashboard/CardRemoveOrDeleteModal.tsx": 325,
   "src/renderer/src/components/dashboard/chat/chat-head.tsx": 407,
   "src/renderer/src/components/dashboard/CompactCard.tsx": 504,
