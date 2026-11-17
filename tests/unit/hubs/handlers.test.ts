@@ -5,7 +5,7 @@ import { TraceBuffer, withTrace } from '../../../src/shared/trace'
 
 const card = (id: string, companyId: string, profileId = 'p1', name = id) => ({ id, name, companyId, profileId, sources: [], powers: {} }) as never
 
-function setup(projects: unknown[]) {
+function setup(projects: unknown[], firstCompanyId?: string) {
   const m: HubPersist & { data: HubData } = { data: emptyHubData(), load: async () => structuredClone(m.data), save: async (d) => { m.data = structuredClone(d) } }
   const buffer = new TraceBuffer()
   let n = 0
@@ -14,6 +14,7 @@ function setup(projects: unknown[]) {
     store,
     listProjects: async () => projects as never,
     profileName: async (id) => `Profile ${id}`,
+    firstCompanyId: async () => firstCompanyId,
     trace: buffer,
     traceRun: (options, fn) => withTrace(options, () => fn(), { sink: (e) => buffer.add(e) })
   })
@@ -29,6 +30,15 @@ describe('hub handlers', () => {
     const c = val<Array<{ cardId: string; profileName: string }>>(await h.candidates({ companyId: 'co-a' }))
     expect(c.map((x) => x.cardId)).toEqual(['c1', 'c2'])
     expect(c[1].profileName).toBe('Profile p2')
+  })
+  it('an older card without a company counts as the first company', async () => {
+    const legacy = { id: 'old', name: 'Old', profileId: 'p1', sources: [], powers: {} } as never
+    const { h } = setup([legacy, ...cards], 'co-a')
+    const c = val<Array<{ cardId: string }>>(await h.candidates({ companyId: 'co-a' }))
+    expect(c.map((x) => x.cardId)).toEqual(['old', 'c1', 'c2'])
+    expect(val<Array<{ cardId: string }>>(await h.candidates({ companyId: 'co-b' })).map((x) => x.cardId)).toEqual(['x1'])
+    const hub = val<{ memberCardIds: string[] }>(await h.create({ companyId: 'co-a', name: 'L', cardIds: ['old'] }))
+    expect(hub.memberCardIds).toEqual(['old'])
   })
   it('creates a hub with cards of two profiles, and refuses a card of another company (traced as denied)', async () => {
     const { h, buffer } = setup(cards)

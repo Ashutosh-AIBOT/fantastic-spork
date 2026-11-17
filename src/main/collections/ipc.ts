@@ -29,6 +29,7 @@ export interface CollectionsIpcDeps {
   /** With userData, enables the collection hubs. */
   profileStore?: Parameters<typeof registerHubsIpc>[0]['profileStore']
   userData?: string
+  companyStore?: Parameters<typeof registerHubsIpc>[0]['companyStore']
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */
@@ -45,6 +46,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
-  if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore })
+  if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
   return { agents }
 }

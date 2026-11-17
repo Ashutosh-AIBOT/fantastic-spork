@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto'
 import { HubStore } from '../../hubs'
 import { IpcChannels } from '../../shared/ipc-contract'
+import type { CompanyStore } from '../company/company-store'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import { handleInvoke } from '../ipc/handle'
 import type { ProfileStore } from '../profiles/profile-store'
@@ -12,6 +13,7 @@ export interface HubsIpcDeps {
   userData: string
   monitorStore: Pick<MonitorStore, 'listProjects'>
   profileStore: Pick<ProfileStore, 'get'>
+  companyStore?: Pick<CompanyStore, 'listCompanies'>
 }
 
 /** Collection hubs for the screens: list, view, create, members, grants, delete, activity. */
@@ -21,6 +23,7 @@ export function registerHubsIpc(deps: HubsIpcDeps): void {
     store,
     listProjects: () => deps.monitorStore.listProjects(),
     profileName: async (id) => { const p = await deps.profileStore.get(id); return p?.customName || p?.displayName || 'Unknown profile' },
+    firstCompanyId: async () => (await deps.companyStore?.listCompanies())?.[0]?.id,
     trace: traceHub.buffer,
     traceRun: (options, fn) => traceHub.run(options, fn)
   })

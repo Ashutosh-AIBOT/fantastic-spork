@@ -10,6 +10,8 @@ export interface HubsDeps {
   store: HubStore
   listProjects: () => Promise<DashboardProject[]>
   profileName: (profileId: string) => Promise<string>
+  /** Older cards have no company; they belong to the first one (the same rule the screens use). */
+  firstCompanyId?: () => Promise<string | undefined>
   trace: Pick<TraceBuffer, 'read'>
   /** Runs a call and writes exactly one terminal trace event for it. */
   traceRun: <T>(options: TraceOptions, fn: () => Promise<T>) => Promise<T>
@@ -29,7 +31,8 @@ export function createHubsHandlers(d: HubsDeps) {
     if (!hub) throw new Error('This hub no longer exists.')
     return hub
   }
-  const refOf = (p: DashboardProject) => ({ id: p.id, companyId: p.companyId ?? '', profileId: p.profileId })
+  const companyOf = async (p: DashboardProject): Promise<string> => p.companyId ?? (await d.firstCompanyId?.()) ?? ''
+  const refOf = async (p: DashboardProject) => ({ id: p.id, companyId: await companyOf(p), profileId: p.profileId })
 
   async function viewOf(hubId: string): Promise<HubView> {
     const all = await d.store.listHubsAll()
@@ -60,19 +63,20 @@ export function createHubsHandlers(d: HubsDeps) {
     async candidates(req: { companyId: string; hubId?: string }): Promise<HubsResult<HubCandidate[]>> {
       return run(async () => {
         const hub = req.hubId ? (await d.store.listHubsAll()).find((h) => h.id === req.hubId) : undefined
-        const cards = (await d.listProjects()).filter((p) => p.companyId === text(req.companyId))
+        const all = await d.listProjects()
+        const cards = (await Promise.all(all.map(async (p) => ((await companyOf(p)) === text(req.companyId) ? p : null)))).filter((p): p is DashboardProject => p !== null)
         return Promise.all(cards.map(async (p) => ({ cardId: p.id, cardName: p.name, profileId: p.profileId, profileName: await d.profileName(p.profileId), member: hub?.memberCardIds.includes(p.id) ?? false })))
       })
     },
     view: (hubId: string) => run(() => viewOf(text(hubId))),
     create: (req: HubCreateRequest) => run(async () => {
       const cards = await Promise.all((req?.cardIds ?? []).map(cardOf))
-      return traced('hub.create', text(req?.companyId), undefined, () => d.store.create({ companyId: text(req?.companyId), name: text(req?.name), createdBy: 'owner', cards: cards.map(refOf) }))
+      return traced('hub.create', text(req?.companyId), undefined, async () => d.store.create({ companyId: text(req?.companyId), name: text(req?.name), createdBy: 'owner', cards: await Promise.all(cards.map(refOf)) }))
     }),
     addMember: (req: HubMemberRequest) => run(async () => {
       const hub = await hubOf(req?.hubId)
       const card = await cardOf(req?.cardId)
-      await traced('hub.add-member', hub.companyId, hub.id, () => d.store.add(hub.id, refOf(card)))
+      await traced('hub.add-member', hub.companyId, hub.id, async () => d.store.add(hub.id, await refOf(card)))
       return viewOf(hub.id)
     }),
     removeMember: (req: HubMemberRequest) => run(async () => {
