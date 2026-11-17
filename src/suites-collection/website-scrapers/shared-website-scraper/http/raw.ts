@@ -80,6 +80,8 @@ export function createRawFetcher(deps: {
               continue
             }
             if (res.ok) return { status: res.status, body, finalUrl: res.url, contentType: res.headers.get('content-type') ?? '' }
+            // 4xx (except the 429+Retry-After case handled above) is terminal: never retry.
+            if (res.status < 500) return blocked
             last = new Error(`HTTP ${res.status}`)
           } catch (e) {
             if (e instanceof BodyTooLargeError) throw e

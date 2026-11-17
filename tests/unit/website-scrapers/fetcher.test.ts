@@ -119,6 +119,26 @@ describe('createFetcher', () => {
   })
 })
 
+describe('retry classification', () => {
+  it('never retries a 404 or other terminal 4xx', async () => {
+    let calls = 0
+    const fetchImpl = (async () => { calls++; return new Response('', { status: 404 }) }) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    expect((await http.get('https://x.com/missing')).status).toBe(404)
+    expect(calls).toBe(1)
+  })
+  it('retries a 5xx without Retry-After', async () => {
+    let calls = 0
+    const fetchImpl = (async () => {
+      calls++
+      return calls === 1 ? new Response('', { status: 500 }) : new Response('ok', { status: 200 })
+    }) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    expect((await http.get('https://x.com/flaky')).status).toBe(200)
+    expect(calls).toBe(2)
+  }, 5000)
+})
+
 describe('bounded body', () => {
   it('streams the body and cancels as soon as the 2 MB limit is passed', async () => {
     let cancelled = false
