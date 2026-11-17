@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createFetcher, RobotsDenied } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/fetcher'
+import { createFetcher, retryDelayMs, RobotsDenied } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/fetcher'
 import { RateLimiter } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/rate-limit'
 
 describe('RateLimiter', () => {
@@ -48,5 +48,41 @@ describe('createFetcher', () => {
     expect(await http.get('https://x.com/a')).toMatchObject({
       status: 200, body: 'hello', contentType: 'text/plain'
     })
+  })
+  it('honours Retry-After on a 429 and succeeds on the retry', async () => {
+    let calls = 0
+    const fetchImpl = (async () => {
+      calls++
+      return calls === 1
+        ? new Response('', { status: 429, headers: { 'Retry-After': '1' } })
+        : new Response('ok', { status: 200, headers: { 'content-type': 'text/plain' } })
+    }) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    const started = Date.now()
+    const res = await http.get('https://x.com/rate-limited')
+    expect(calls).toBe(2)
+    expect(res).toMatchObject({ status: 200, body: 'ok' })
+    expect(Date.now() - started).toBeGreaterThanOrEqual(900)
+  }, 5000)
+  it('returns the terminal blocked response for a 429 without Retry-After', async () => {
+    let calls = 0
+    const fetchImpl = (async () => { calls++; return new Response('', { status: 429 }) }) as typeof fetch
+    const http = createFetcher({ limiter: limiter(), robots: openRobots, fetchImpl })
+    const res = await http.get('https://x.com/no-header')
+    expect(res.status).toBe(429)
+    expect(res.body).toBe('')
+    expect(calls).toBe(1)
+  })
+})
+
+describe('retryDelayMs', () => {
+  it('parses seconds, HTTP-dates and clamps to a sane maximum', () => {
+    expect(retryDelayMs('2')).toBe(2000)
+    expect(retryDelayMs('120')).toBe(60000)
+    expect(retryDelayMs('-5')).toBe(0)
+    expect(retryDelayMs('not-a-date')).toBe(0)
+    const at = Date.UTC(2026, 0, 1, 0, 0, 0)
+    expect(retryDelayMs(new Date(at + 3000).toUTCString(), () => at)).toBe(3000)
+    expect(retryDelayMs(new Date(at - 5000).toUTCString(), () => at)).toBe(0)
   })
 })
