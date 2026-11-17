@@ -1,0 +1,71 @@
+import React from 'react'
+import type { AppSettings } from '../../../../../../shared/ipc-contract'
+import type { SettingsCtx } from './use-settings-state'
+
+export function AppearanceCard({ c }: { c: SettingsCtx }): React.JSX.Element {
+  const { settings, onChangeSettings } = c
+  return (
+      <div
+        style={{
+          background: 'rgba(15, 23, 42, 0.4)',
+          padding: '18px 20px',
+          borderRadius: '10px',
+          border: '1px solid rgba(255, 255, 255, 0.07)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div>
+            <h4 style={{ margin: 0, fontSize: '14px', color: '#e2e8f0', fontWeight: 600 }}>
+              🎨 Application Appearance &amp; Theme
+            </h4>
+            <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '2px' }}>
+              Visual styling and spacing applied across all views
+            </span>
+          </div>
+          <span
+            style={{
+              fontSize: '10.5px',
+              fontWeight: 600,
+              padding: '2px 8px',
+              borderRadius: '6px',
+              background: 'rgba(99, 102, 241, 0.15)',
+              color: '#c7d2fe',
+              border: '1px solid rgba(99, 102, 241, 0.3)'
+            }}
+          >
+            Entire App
+          </span>
+        </div>
+  
+        <label className="settings-row">
+          <span>Theme</span>
+          <select
+            value={settings.theme}
+            onChange={(e) => onChangeSettings({ theme: e.target.value as AppSettings['theme'] })}
+          >
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="system">System</option>
+          </select>
+        </label>
+  
+        <label className="settings-row">
+          <span>Sidebar density</span>
+          <select
+            value={settings.sidebarDensity}
+            onChange={(e) =>
+              onChangeSettings({
+                sidebarDensity: e.target.value as AppSettings['sidebarDensity']
+              })
+            }
+          >
+            <option value="comfortable">Comfortable</option>
+            <option value="compact">Compact</option>
+          </select>
+        </label>
+      </div>
+  )
+}

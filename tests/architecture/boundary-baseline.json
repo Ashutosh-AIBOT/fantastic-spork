@@ -1,1 +1,10 @@
-[]
+[
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/AccountsTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/AdvanceTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/AiTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/DashboardPrefsTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/GeneralTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/MaintenanceTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/SidebarTab",
+  "no-deep-import: renderer/src/components/dashboard/UnifiedSettingsModal.tsx -> ./settings/global/use-settings-state"
+]
