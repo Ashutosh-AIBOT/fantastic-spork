@@ -1,0 +1,49 @@
+export type SiteKind = 'source' | 'job'
+export type SiteStatus = 'pending' | 'custom' | 'done' | 'blocked'
+export type Health = 'healthy' | 'degraded' | 'broken' | 'blocked'
+export type Rung = 'api' | 'feed' | 'structured' | 'listing' | 'selectors' | 'browser'
+export interface ScrapeItem {
+  title: string; url: string; publishedAt: string | null; snippet: string
+  sourceId: string; siteId: string; hash: string; fetchedAt: string
+}
+export interface JobItem extends ScrapeItem {
+  company: string; location: string; remote: boolean
+  salaryText: string | null; postedAt: string | null; applyUrl: string
+}
+export interface SourceRecord {
+  id: string; name: string; url: string; use: string; section: string
+  sectionKind: string; sourceType: string | null; india: boolean
+  methodHint: Rung | 'blocked'; rung: Rung | null; lastRunAt: string | null; error: string | null
+}
+export interface SiteRecord {
+  id: string; name: string; host: string; url: string; kind: SiteKind
+  domain: number | null; domainName: string | null; country: 'global' | 'IN'
+  status: SiteStatus; statusReason: string | null; adapter: string | null
+  schedule: { timesPerDay: number; windowStartHour: number; windowEndHour: number }
+  latestN: number; killSwitch: boolean
+  robots: 'allowed' | 'disallowed' | 'unknown'; tos: 'allowed' | 'unknown' | 'prohibited'
+  notes: string; sources: SourceRecord[]
+}
+export interface Registry {
+  version: number; generatedFrom: string; generatedAt: string
+  stats: { domainFiles: number; sourceRows: number; uniqueUrls: number; hosts: number }
+  sites: SiteRecord[]
+}
+export interface SiteConfig {
+  id: string; method: Rung; rateLimitMs?: number; timeoutMs?: number; latestN?: number
+  api?: { base: string; params: Record<string, string> }
+  selectors?: { item: string; title: string; url: string; date?: string; snippet?: string }
+  quirks?: string[]; robots?: string; tos?: string; needsAccount?: boolean
+}
+export interface PoliteHttp {
+  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal }): Promise<{
+    status: number; body: string; finalUrl: string; contentType: string
+  }>
+}
+export interface ScrapeContext {
+  site: SiteRecord; source: SourceRecord; config: SiteConfig
+  http: PoliteHttp; now: () => number; signal: AbortSignal
+}
+export interface ScrapeOutcome { items: ScrapeItem[]; rung: Rung; health: Health; reason?: string }
+export interface SiteScraper { id: string; scrape(ctx: ScrapeContext): Promise<ScrapeOutcome> }
+export interface RobotsDecision { allowed: boolean; rule?: string }
