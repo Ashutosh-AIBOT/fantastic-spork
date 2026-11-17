@@ -2,7 +2,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { OmniboxBar } from '../../../src/renderer/src/components/browser/OmniboxBar'
-import { BottomActions } from '../../../src/renderer/src/components/profile-sidebar/BottomActions'
 import { useNavMode } from '../../../src/renderer/src/lib/nav-mode'
 import { useCardsMode } from '../../../src/renderer/src/lib/cards-mode'
 
@@ -47,10 +46,5 @@ describe('Cards mode button', () => {
     render(<OmniboxBar {...props} />)
     expect(screen.queryByTestId('cards-mode-btn')).toBeNull()
     expect(screen.getByLabelText('Open new tab')).toBeTruthy()
-  })
-  it('the left sidebar has no Hubs button', () => {
-    render(<BottomActions c={{ sidebarButtons: {}, onOpenAccountsSettings: vi.fn() } as never} />)
-    expect(screen.queryByLabelText('Collection hubs')).toBeNull()
-    expect(screen.queryByText('Hubs')).toBeNull()
   })
 })

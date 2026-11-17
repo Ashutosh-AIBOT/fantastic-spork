@@ -46,12 +46,8 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   onObserver,
   showProjectCards: _showProjectCards = true,
   onRenameProject: _onRenameProject,
-  sidebarButtons = {
-    newProject: false,
-    newProfile: true,
-    observer: false,
-    profilesHub: true
-  }
+  // The avatar menu's action buttons are permanent: all four are shown unless a caller passes its own choice.
+  sidebarButtons = { newProject: true, newProfile: true, observer: true, profilesHub: true }
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [showAddCompanyModal, setShowAddCompanyModal] = useState(false)

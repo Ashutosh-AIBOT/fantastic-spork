@@ -192,34 +192,11 @@ describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
     expect(screen.queryByRole('button', { name: /Continue with Google/i })).toBeNull()
   })
 
-  it('renders bottom action container with Settings permanent anchor and toggles', () => {
-    const { container, rerender } = render(
-      <ProfileSidebar
-        {...defaultProps}
-        onOpenAccountsSettings={vi.fn()}
-      />
-    )
-
-    // Permanent Settings button is present in bottom container
-    expect(container.querySelector('.nav-action-compact-container')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Settings' })).toBeTruthy()
-
-    // When newProject is enabled, renders + Freelancer Card
-    rerender(
-      <ProfileSidebar
-        {...defaultProps}
-        onOpenAccountsSettings={vi.fn()}
-        onNewProject={vi.fn()}
-        sidebarButtons={{
-          newProject: true,
-          newProfile: false,
-          observer: false,
-          profilesHub: false
-        }}
-      />
-    )
-    expect(screen.getByRole('button', { name: 'New Freelancer Project Card' })).toBeTruthy()
-    expect(screen.getByText('+ Freelancer')).toBeTruthy()
+  it('the open sidebar has no bottom buttons (Settings is in the avatar menu and the collapsed rail)', () => {
+    const { container } = render(<ProfileSidebar {...defaultProps} onOpenAccountsSettings={vi.fn()} onNewProject={vi.fn()} />)
+    expect(container.querySelector('.nav-action-compact-container')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Settings' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'New Freelancer Project Card' })).toBeNull()
   })
 
   it('shows streamlined Application Observability and Zoom controls in ChromiumColonMenu', () => {

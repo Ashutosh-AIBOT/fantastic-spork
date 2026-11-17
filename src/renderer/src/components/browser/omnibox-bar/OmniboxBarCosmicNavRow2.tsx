@@ -144,7 +144,6 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
               onObserver={onObserver}
               showProjectCards={showProjectCards}
               onRenameProject={onRenameProject}
-              sidebarButtons={sidebarButtons}
               onOpenProfilesHub={onOpenProfilesHub}
             />
     

@@ -73,7 +73,6 @@
   "src/cards-collection/freelancer/renderer/settings/GeneralTab.tsx": 296,
   "src/cards-collection/freelancer/renderer/settings/global/AccountsTab.tsx": 198,
   "src/cards-collection/freelancer/renderer/settings/global/AdvanceTab.tsx": 241,
-  "src/cards-collection/freelancer/renderer/settings/global/BottomButtonsCard.tsx": 158,
   "src/cards-collection/freelancer/renderer/settings/global/DashboardPrefsTab.tsx": 288,
   "src/cards-collection/freelancer/renderer/settings/global/LeftRailCard.tsx": 170,
   "src/cards-collection/freelancer/renderer/settings/global/use-settings-state.ts": 154,

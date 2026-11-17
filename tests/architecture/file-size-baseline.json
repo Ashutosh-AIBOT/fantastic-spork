@@ -57,7 +57,7 @@
   "src/main/profiles/profile-store.ts": 1539,
   "src/main/profiles/session-partition.ts": 410,
   "src/preload/index.ts": 552,
-  "src/renderer/src/components/browser/ScopeAvatarMenu.tsx": 362,
+  "src/renderer/src/components/browser/ScopeAvatarMenu.tsx": 358,
   "src/renderer/src/components/hubs/agent-prompt-hub-modal/AgentPromptHubModalAddPlatformPanel1.tsx": 507,
   "src/renderer/src/components/hubs/agent-working-hub-modal/AgentWorkingHubModalAddPlatformPanel1.tsx": 462,
   "src/renderer/src/components/hubs/dashboard-settings-hub-view/DashboardSettingsHubViewAddPlatformPanel1.tsx": 523,
