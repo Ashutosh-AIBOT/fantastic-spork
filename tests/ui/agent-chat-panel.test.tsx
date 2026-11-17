@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import AgentChatPanel, { formatShortModelName } from '../../src/renderer/src/components/dashboard/AgentChatPanel'
+import AgentChatPanel, { formatShortModelName } from '../../src/cards-collection/freelancer/renderer/AgentChatPanel'
 import type {
   DashboardProjectChatChunkEvent,
   DashboardProjectChatDoneEvent,

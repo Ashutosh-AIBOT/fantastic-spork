@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import ComposerAutocompletePopover from '../../../src/renderer/src/components/dashboard/ComposerAutocompletePopover'
-import { PLATFORM_MENTIONS, platformAllowed, visiblePlatformMentions } from '../../../src/renderer/src/components/dashboard/chat/composer-platforms'
+import ComposerAutocompletePopover from '../../../src/cards-collection/freelancer/renderer/ComposerAutocompletePopover'
+import { PLATFORM_MENTIONS, platformAllowed, visiblePlatformMentions } from '../../../src/cards-collection/freelancer/renderer/chat/composer-platforms'
 
 afterEach(cleanup)
 const on = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, { enabled: true, addedAt: 'x', status: 'added' as const }]))

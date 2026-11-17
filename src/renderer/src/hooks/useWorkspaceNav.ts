@@ -1,23 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import {
-  DEFAULT_NAV,
-  migrateNavState,
-  navFromEntryProps,
-  openGroupNav,
-  resizeNav,
-  restoreDashboardOpen,
-  selectNav,
-  toggleConnectorNav,
-  toggleInfoGroupNav,
-  toggleSectionNav,
-  type ConnectorKey,
-  type InfoGroupKey,
-  type NavEntry,
-  type OpenGroup,
-  type SectionKey,
-  type SelectionId,
-  type WorkspaceNavState
-} from '../components/dashboard/workspace-nav'
+import { DEFAULT_NAV, migrateNavState, navFromEntryProps, openGroupNav, resizeNav, restoreDashboardOpen, selectNav, toggleConnectorNav, toggleInfoGroupNav, toggleSectionNav, type ConnectorKey, type InfoGroupKey, type NavEntry, type OpenGroup, type SectionKey, type SelectionId, type WorkspaceNavState } from '../../../cards-collection/freelancer/renderer'
 
 const STORAGE_PREFIX = 'orbit.workspace.nav.'
 

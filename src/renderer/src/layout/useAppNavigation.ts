@@ -6,7 +6,7 @@ import { useDashboardStore } from '../hooks/useDashboard'
 import { nextPaint, viewportBounds } from './AppGeometry'
 import { applySidebarWidth } from '../lib/workspace-theme'
 import { sidebarToastFor } from '../lib/sidebar-toast'
-import type { SettingsTabKey } from '../components/dashboard/UnifiedSettingsModal'
+import type { SettingsTabKey } from '../../../cards-collection/freelancer/renderer'
 
 export interface UseAppNavigationProps {
   adminAuthenticated: boolean

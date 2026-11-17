@@ -4,8 +4,8 @@ import type {
   DashboardProjectActivity,
   DashboardSchedulesState
 } from '../../../shared/dashboard-contract'
-import DashboardPage from '../components/dashboard/DashboardPage'
-import { buildCardSummary, buildCardView } from '../components/dashboard/card-view'
+import { DashboardPage } from '../../../cards-collection/freelancer/renderer'
+import { buildCardSummary, buildCardView } from '../../../cards-collection/freelancer/renderer'
 import { setDashboardApi } from '../lib/dashboard-api'
 import { emptyActivity, richActivity, richSnapshot, sparseSnapshot } from './fixtures'
 import './demo.css'

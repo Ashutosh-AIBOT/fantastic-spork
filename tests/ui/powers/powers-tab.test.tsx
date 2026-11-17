@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PowersTab } from '../../../src/renderer/src/components/dashboard/settings/PowersTab'
-import { SETTINGS_NAV_ITEMS } from '../../../src/renderer/src/components/dashboard/settings/nav-items'
+import { PowersTab } from '../../../src/cards-collection/freelancer/renderer/settings/PowersTab'
+import { SETTINGS_NAV_ITEMS } from '../../../src/cards-collection/freelancer/renderer/settings/nav-items'
 
 const rows = (states: Record<string, string> = {}) => ['slack', 'teams', 'whatsapp', 'agentwork'].map((id) => ({
   id, name: { slack: 'Slack', teams: 'Microsoft Teams', whatsapp: 'WhatsApp', agentwork: 'AgentWork' }[id], icon: '🔌', group: 'full-control', state: states[id] ?? 'not-added'

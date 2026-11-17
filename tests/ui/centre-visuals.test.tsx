@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import CentreVisuals from '../../src/renderer/src/components/dashboard/CentreVisuals'
-import type { CardCentreVisuals } from '../../src/renderer/src/components/dashboard/card-view'
+import CentreVisuals from '../../src/cards-collection/freelancer/renderer/CentreVisuals'
+import type { CardCentreVisuals } from '../../src/cards-collection/freelancer/renderer/card-view'
 
 afterEach(cleanup)
 

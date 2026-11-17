@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { boundsEqual, createRafThrottle } from '../../../../renderer/src/lib/perf'
-import { ScrapeNavbar, type NavbarState, type ScrapeSnippet } from '../../../../renderer/src/components/dashboard/overlay/ScrapeNavbar'
+import { ScrapeNavbar, type NavbarState, type ScrapeSnippet } from '../../../../cards-collection/freelancer/renderer'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
 
 interface SlackViewportProps {

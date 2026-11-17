@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { DeleteConfirmNoticeModal } from '../../src/renderer/src/components/dashboard/DeleteConfirmNoticeModal'
+import { DeleteConfirmNoticeModal } from '../../src/cards-collection/freelancer/renderer/DeleteConfirmNoticeModal'
 
 describe('DeleteConfirmNoticeModal', () => {
   afterEach(cleanup)

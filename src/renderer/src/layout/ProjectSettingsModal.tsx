@@ -1,6 +1,6 @@
 import React from 'react'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
-import ProjectSettingsTab from '../components/dashboard/ProjectSettingsTab'
+import { ProjectSettingsTab } from '../../../cards-collection/freelancer/renderer'
 import { ModalShell } from './ModalShell'
 
 /**

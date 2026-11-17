@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { GlobalActivity } from '../../../src/renderer/src/components/dashboard/GlobalActivity'
-import { GLOBAL_NAV_ITEMS } from '../../../src/renderer/src/components/dashboard/global-settings-nav'
+import { GlobalActivity } from '../../../src/cards-collection/freelancer/renderer/GlobalActivity'
+import { GLOBAL_NAV_ITEMS } from '../../../src/cards-collection/freelancer/renderer/global-settings-nav'
 
 const ev = (over: any = {}) => ({ id: Math.random().toString(36), ts: '2026-11-17T10:00:00Z', event: 'slack.send_message', outcome: 'ok', durationMs: 20, ...over })
 let traceRead: ReturnType<typeof vi.fn>, list: ReturnType<typeof vi.fn>

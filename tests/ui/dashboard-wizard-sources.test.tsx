@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi, afterEach, beforeAll } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-import DashboardWizard from '../../src/renderer/src/components/dashboard/DashboardWizard'
+import DashboardWizard from '../../src/cards-collection/freelancer/renderer/DashboardWizard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 
 beforeAll(() => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, waitFor, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import ProjectSettingsTab from '../../src/renderer/src/components/dashboard/ProjectSettingsTab'
+import ProjectSettingsTab from '../../src/cards-collection/freelancer/renderer/ProjectSettingsTab'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'

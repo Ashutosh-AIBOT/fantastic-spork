@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest'
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
-import { UnifiedSettingsModal } from '../../src/renderer/src/components/dashboard/UnifiedSettingsModal'
+import { UnifiedSettingsModal } from '../../src/cards-collection/freelancer/renderer/UnifiedSettingsModal'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import { DEFAULT_APP_SETTINGS } from '../../src/shared/ipc-contract'
 

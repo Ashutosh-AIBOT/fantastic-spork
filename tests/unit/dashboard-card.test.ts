@@ -328,7 +328,7 @@ describe('card view-model (three zones)', () => {
   }
 
   it('falls back to the heuristics when there is no insight', async () => {
-    const { buildCardView } = await import('../../src/renderer/src/components/dashboard/card-view')
+    const { buildCardView } = await import('../../src/cards-collection/freelancer/renderer/card-view')
     const view = buildCardView(base, 0)
     expect(view.centre.status).toBeNull()
     expect(view.identity.progress).toBe(40)
@@ -342,7 +342,7 @@ describe('card view-model (three zones)', () => {
   })
 
   it('lets the AI insight win over the heuristics', async () => {
-    const { buildCardView } = await import('../../src/renderer/src/components/dashboard/card-view')
+    const { buildCardView } = await import('../../src/cards-collection/freelancer/renderer/card-view')
     const view = buildCardView({
       ...base,
       insight: {

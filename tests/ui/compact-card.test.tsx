@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import CompactCard from '../../src/renderer/src/components/dashboard/CompactCard'
-import type { CardSummary } from '../../src/renderer/src/components/dashboard/card-view'
+import CompactCard from '../../src/cards-collection/freelancer/renderer/CompactCard'
+import type { CardSummary } from '../../src/cards-collection/freelancer/renderer/card-view'
 
 afterEach(cleanup)
 

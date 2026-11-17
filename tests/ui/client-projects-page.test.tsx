@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import DashboardView from '../../src/renderer/src/components/dashboard/DashboardView'
-import RecentStrip from '../../src/renderer/src/components/dashboard/RecentStrip'
+import DashboardView from '../../src/cards-collection/freelancer/renderer/DashboardView'
+import RecentStrip from '../../src/cards-collection/freelancer/renderer/RecentStrip'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { richSnapshot } from '../../src/renderer/src/demo/fixtures'
 import type { DashboardSnapshot, RecentActivity } from '../../src/shared/dashboard-contract'

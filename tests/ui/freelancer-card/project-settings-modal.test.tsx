@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ModalShell } from '../../../src/renderer/src/layout/ModalShell'
 import { ProjectSettingsModal } from '../../../src/renderer/src/layout/ProjectSettingsModal'
-import ProjectSettingsTab from '../../../src/renderer/src/components/dashboard/ProjectSettingsTab'
+import ProjectSettingsTab from '../../../src/cards-collection/freelancer/renderer/ProjectSettingsTab'
 import type { DashboardProject } from '../../../src/shared/dashboard-contract'
 
 const project = { id: 'p1', profileId: 'pf', name: 'Acme', clientName: 'C', teamId: 'T1', appId: 'slack', tokenSource: 'manual', monitors: [], createdAt: '' } as unknown as DashboardProject

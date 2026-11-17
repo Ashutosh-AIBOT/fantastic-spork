@@ -13,7 +13,7 @@ import {
   BackfillSelect,
   AutomationNotice,
   SourceStatusBadge
-} from '../../src/renderer/src/components/dashboard/sources'
+} from '../../src/cards-collection/freelancer/renderer/sources'
 
 describe('Sources UI Components (SLK-4)', () => {
   it('SourcePicker allows toggling between browser and token sources', () => {

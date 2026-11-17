@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import { NewProjectModal } from '../../src/renderer/src/components/dashboard/NewProjectModal'
+import { NewProjectModal } from '../../src/cards-collection/freelancer/renderer/NewProjectModal'
 import { normalizeAppSettings } from '../../src/main/app-settings'
 import { DEFAULT_APP_SETTINGS } from '../../src/shared/ipc-contract'
 

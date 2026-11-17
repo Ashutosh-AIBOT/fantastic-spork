@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import DashboardPage from '../../src/renderer/src/components/dashboard/DashboardPage'
-import { buildCardSummary, buildCardView } from '../../src/renderer/src/components/dashboard/card-view'
+import DashboardPage from '../../src/cards-collection/freelancer/renderer/DashboardPage'
+import { buildCardSummary, buildCardView } from '../../src/cards-collection/freelancer/renderer/card-view'
 import { richSnapshot } from '../../src/renderer/src/demo/fixtures'
 import { setDashboardApi } from '../../src/renderer/src/lib/dashboard-api'
 import type { DashboardActivityMessage, DashboardProjectActivity } from '../../src/shared/dashboard-contract'

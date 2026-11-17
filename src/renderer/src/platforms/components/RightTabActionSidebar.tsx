@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react'
-import { formatShortModelName } from '../../components/dashboard/AgentChatPanel'
+import { formatShortModelName } from '../../../../cards-collection/freelancer/renderer'
 import { RightSidebarCollapsedRail } from './RightSidebarCollapsedRail'
 
 export interface RightTabActionSidebarProps {

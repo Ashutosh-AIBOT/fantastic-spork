@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ScrapeLogExplorer } from '../../src/renderer/src/components/dashboard/RunLogsModal'
+import { ScrapeLogExplorer } from '../../src/cards-collection/freelancer/renderer/RunLogsModal'
 import type { ScrapeRunLog } from '../../src/shared/dashboard-contract'
 
 describe('ScrapeLogExplorer UI', () => {

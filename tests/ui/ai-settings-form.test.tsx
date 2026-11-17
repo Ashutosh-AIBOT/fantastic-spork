@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react'
-import AiSettingsForm from '../../src/renderer/src/components/dashboard/AiSettingsForm'
+import AiSettingsForm from '../../src/cards-collection/freelancer/renderer/AiSettingsForm'
 
 afterEach(() => {
   cleanup()

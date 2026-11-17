@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { delegateToChild } from '../../../src/renderer/src/components/dashboard/chat/delegate-to-child'
-import { parseDelegation } from '../../../src/renderer/src/components/dashboard/chat/parse-delegation'
-import { useA2AAgentBus } from '../../../src/renderer/src/components/dashboard/chat/use-a2a-agent-bus'
+import { delegateToChild } from '../../../src/cards-collection/freelancer/renderer/chat/delegate-to-child'
+import { parseDelegation } from '../../../src/cards-collection/freelancer/renderer/chat/parse-delegation'
+import { useA2AAgentBus } from '../../../src/cards-collection/freelancer/renderer/chat/use-a2a-agent-bus'
 import { emitA2AResult, emitA2ATask, type A2ATaskEvent } from '../../../src/renderer/src/lib/a2a-bus'
 
 /**

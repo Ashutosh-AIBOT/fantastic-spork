@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import ComposerAutocompletePopover from '../../src/renderer/src/components/dashboard/ComposerAutocompletePopover'
+import ComposerAutocompletePopover from '../../src/cards-collection/freelancer/renderer/ComposerAutocompletePopover'
 import type { ProjectSource } from '../../src/shared/dashboard-contract'
 
 describe('ComposerAutocompletePopover UI tests', () => {

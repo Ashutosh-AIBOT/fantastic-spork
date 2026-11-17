@@ -2,8 +2,8 @@ import type { AppId } from '../../../../shared/types'
 import { displayWorkspaceName, monogramFromLabel } from './parts'
 import { APP_IDS, profileDisplayLabel, sidebarAppLabel } from '../../../../shared/types'
 import { AppIcon } from '../AppIcon'
-import { CosmicSidebarContent } from '../dashboard/CosmicSidebarNav'
-import { BasicSidebarProjectTree } from '../dashboard/BasicSidebarProjectTree'
+import { CosmicSidebarContent } from '../../../../cards-collection/freelancer/renderer'
+import { BasicSidebarProjectTree } from '../../../../cards-collection/freelancer/renderer'
 
 import type { SidebarCtx } from './use-profile-sidebar'
 

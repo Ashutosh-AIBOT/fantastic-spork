@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { childDirectSendText } from '../../../src/renderer/src/components/dashboard/chat/chat-helpers'
+import { childDirectSendText } from '../../../src/cards-collection/freelancer/renderer/chat/chat-helpers'
 
 /**
  * F8: inside a channel-scoped CHILD chat, text without a command is posted to that channel (no

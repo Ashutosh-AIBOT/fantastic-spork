@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ActivityTab } from '../../../src/renderer/src/components/dashboard/settings/ActivityTab'
-import { SETTINGS_NAV_ITEMS } from '../../../src/renderer/src/components/dashboard/settings/nav-items'
-import { duration, outcomeCounts, suitesIn, visibleEvents } from '../../../src/renderer/src/components/dashboard/settings/activity-view'
+import { ActivityTab } from '../../../src/cards-collection/freelancer/renderer/settings/ActivityTab'
+import { SETTINGS_NAV_ITEMS } from '../../../src/cards-collection/freelancer/renderer/settings/nav-items'
+import { duration, outcomeCounts, suitesIn, visibleEvents } from '../../../src/cards-collection/freelancer/renderer/settings/activity-view'
 
 const ev = (over: any = {}) => ({ id: Math.random().toString(36), ts: '2026-11-17T10:00:00Z', event: 'agent.send_slack', outcome: 'ok', durationMs: 120, cardId: 'p1', companyId: 'co', ...over })
 const project: any = { id: 'p1', name: 'Acme' }

@@ -7,9 +7,9 @@ import { CompanyObservabilityView } from '../components/observability/CompanyObs
 import { ProfileHubView } from '../components/hubs/ProfileHubView'
 import { StartPage } from '../components/browser/StartPage'
 import { SlackViewport } from '../../../suites-collection/full-control/slack/renderer'
-import ObserverView from '../components/dashboard/ObserverView'
-import { CosmicWorkspaceView } from '../components/dashboard/CosmicWorkspaceView'
-import DashboardView from '../components/dashboard/DashboardView'
+import { ObserverView } from '../../../cards-collection/freelancer/renderer'
+import { CosmicWorkspaceView } from '../../../cards-collection/freelancer/renderer'
+import { DashboardView } from '../../../cards-collection/freelancer/renderer'
 import { useDashboardStore } from '../hooks/useDashboard'
 
 export interface AppViewRouterProps {

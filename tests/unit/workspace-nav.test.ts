@@ -26,7 +26,7 @@ import {
   toggleSectionNav,
   xomniModeOf,
   type WorkspaceNavState
-} from '../../src/renderer/src/components/dashboard/workspace-nav'
+} from '../../src/cards-collection/freelancer/renderer/workspace-nav'
 
 describe('nav model shape (v6)', () => {
   it('has four dropdown sections in the reference order', () => {

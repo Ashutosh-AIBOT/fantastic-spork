@@ -6,7 +6,7 @@ import type {
   ProjectSourceSelectionMode
 } from '../../../../shared/dashboard-contract'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
-import { ScrapeLogExplorer } from '../../../../renderer/src/components/dashboard/RunLogsModal'
+import { ScrapeLogExplorer } from '../../../../cards-collection/freelancer/renderer'
 
 export interface TeamsControlModalProps {
   open: boolean

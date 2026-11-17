@@ -7,7 +7,7 @@ import type {
 } from '../../../../shared/dashboard-contract'
 import { AppIcon } from '../../components/AppIcon'
 import { useDashboardStore } from '../../hooks/useDashboard'
-import { ScrapeLogExplorer } from '../../components/dashboard/RunLogsModal'
+import { ScrapeLogExplorer } from '../../../../cards-collection/freelancer/renderer'
 
 export interface PlatformControlSidebarProps {
   open: boolean

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { SourceChannelPicker } from '../../src/renderer/src/components/dashboard/SourceChannelPicker'
+import { SourceChannelPicker } from '../../src/cards-collection/freelancer/renderer/SourceChannelPicker'
 import type { ProjectSource } from '../../src/shared/dashboard-contract'
 
 const source: ProjectSource = {

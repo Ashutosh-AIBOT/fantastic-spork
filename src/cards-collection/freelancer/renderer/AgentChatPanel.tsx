@@ -1,0 +1,879 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type {
+  DashboardProjectChatErrorCode,
+  DashboardProjectChatPayload,
+  DashboardProjectChatSourceRef,
+  DashboardProjectChatStatus,
+  ProjectSource,
+  ProjectSourceChannel
+} from '../../../shared/dashboard-contract'
+import SocialChannelSidebar from './SocialChannelSidebar'
+import { AgentWorkPanel } from '../../../suites-collection/full-control/agentwork/renderer'
+import type { AutocompleteItem } from './ComposerAutocompletePopover'
+import type { XomniModeKey } from './workspace-nav'
+import { emitXomniSync, subscribeXomniSync } from './xomni-sync'
+import {
+  copyText,
+  dropOptimisticUser,
+  childDirectSendText,
+  extractDirectSendText,
+  formatChannelDisplayName,
+  formatShortModelName,
+  isSlashCommandOrExplicitDispatch,
+  retryableCode
+} from './chat/chat-helpers'
+import { DisplayChatMessage } from './chat/chat-message-item'
+import { ChatHead } from './chat/chat-head'
+import { ChatLogView } from './chat/chat-log-view'
+import { ChatComposerBar } from './chat/chat-composer-bar'
+import { fetchUnifiedChatHistory } from './chat/chat-history-loader'
+import { useAutoReplyPolicy } from './chat/use-auto-reply-policy'
+import { useA2AAgentBus } from './chat/use-a2a-agent-bus'
+import { useComposerAutocomplete } from './chat/use-composer-autocomplete'
+import { useDirectPlatformReply } from './chat/use-direct-platform-reply'
+import { handleParentCommand, isParentCommand } from './chat/parent-commands'
+import { upsertById } from './chat/message-list'
+
+export { formatChannelDisplayName, formatShortModelName }
+export type { DisplayChatMessage }
+
+interface AgentChatPanelProps {
+  projectName: string
+  projectId: string
+  mode: XomniModeKey | 'social'
+  socialSource?: ProjectSource | null
+  sources?: ProjectSource[]
+  /** Optional question handed to the project chat on mount. */
+  initialQuestion?: string | null
+  onConsumeInitial?: () => void
+  onOpenSettings?: () => void
+  onOpenControl?: (sourceId?: string) => void
+  onOpenLiveEmbed?: () => void
+  onOpenSource?: (ref: DashboardProjectChatSourceRef) => void
+  onBack?: () => void
+  onToggleSidebar?: () => void
+  onOpenFull?: () => void
+  isSplitMode?: boolean
+}
+
+type RetryMode = 'append' | 'retry' | 'none'
+
+interface ChatFailure {
+  message: string
+  retryable: boolean
+  mode: RetryMode
+  question: string
+}
+
+export default function AgentChatPanel({
+  projectName,
+  projectId,
+  mode,
+  socialSource,
+  sources,
+  initialQuestion,
+  onConsumeInitial,
+  onOpenSettings,
+  onOpenControl,
+  onOpenLiveEmbed,
+  onOpenSource,
+  onBack,
+  onToggleSidebar,
+  onOpenFull,
+  isSplitMode = false
+}: AgentChatPanelProps): React.ReactElement {
+  const [messages, setMessages] = useState<DisplayChatMessage[]>([])
+  const [loadingHistory, setLoadingHistory] = useState(true)
+  const [status, setStatus] = useState<DashboardProjectChatStatus | null>(null)
+  const [draft, setDraft] = useState<string>(() => initialQuestion ?? '')
+  const [streaming, setStreaming] = useState(false)
+  const [streamText, setStreamText] = useState('')
+  const [stopping, setStopping] = useState(false)
+  const [failure, setFailure] = useState<ChatFailure | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [confirmClear, setConfirmClear] = useState(false)
+  const [showJump, setShowJump] = useState(false)
+  const [copiedKey, setCopiedKey] = useState<string | null>(null)
+
+  const {
+    autocompleteTrigger,
+    setAutocompleteTrigger,
+    autocompleteQuery,
+    justSelectedRef,
+    handleDraftChange: onDraftChange,
+    handleSelectAutocomplete: onSelectAutocomplete
+  } = useComposerAutocomplete()
+
+  // Track active channel when in social mode
+  const [activeChannelId, setActiveChannelId] = useState<string | null>(() => {
+    if (mode === 'social' && socialSource?.channels && socialSource.channels.length > 0) {
+      const firstEnabled = socialSource.channels.find((c) => c.enabled !== false)
+      return firstEnabled ? firstEnabled.id : null
+    }
+    return null
+  })
+
+  // Synchronize active channel when switching sources or mode
+  useEffect(() => {
+    if (mode === 'social' && socialSource?.channels && socialSource.channels.length > 0) {
+      const firstEnabled = socialSource.channels.find((c) => c.enabled !== false)
+      setActiveChannelId(firstEnabled ? firstEnabled.id : null)
+    } else {
+      setActiveChannelId(null)
+    }
+  }, [mode, socialSource?.id])
+
+  const activeChannel = useMemo(() => {
+    if (!activeChannelId || !socialSource?.channels) return null
+    return socialSource.channels.find((c) => c.id === activeChannelId) ?? null
+  }, [activeChannelId, socialSource])
+
+  const currentSource = useMemo(() => {
+    if (socialSource) return socialSource
+    if (activeChannelId && sources) {
+      return sources.find((s) => (s.channels ?? []).some((c) => c.id === activeChannelId)) ?? null
+    }
+    return null
+  }, [socialSource, activeChannelId, sources])
+
+  const platformName = useMemo(() => {
+    const plat = currentSource?.platform || socialSource?.platform
+    if (plat === 'whatsapp') return 'WhatsApp'
+    if (plat === 'teams') return 'Teams'
+    return 'Slack'
+  }, [currentSource, socialSource])
+
+  const {
+    masterPolicy,
+    masterPersona,
+    handleUpdatePolicy,
+    handleUpdatePersona
+  } = useAutoReplyPolicy({
+    mode,
+    projectId,
+    sources,
+    socialSource,
+    activeChannel,
+    setNotice
+  })
+
+  const handleDraftChange = useCallback(
+    (text: string) => {
+      onDraftChange(text, composerRef.current, setDraft)
+    },
+    [onDraftChange]
+  )
+
+  const handleSelectAutocomplete = useCallback(
+    (item: AutocompleteItem) => {
+      onSelectAutocomplete(item, composerRef.current, draft, setDraft)
+    },
+    [onSelectAutocomplete, draft]
+  )
+
+  const allAvailableChannels = useMemo(() => {
+    if (mode === 'social' && socialSource?.channels && socialSource.channels.length > 0) {
+      return socialSource.channels.map((ch) => ({
+        ...ch,
+        platform: socialSource.platform || 'slack',
+        workspaceName: socialSource.workspaceName
+      }))
+    }
+    const list: (ProjectSourceChannel & { platform?: string; workspaceName?: string })[] = []
+    const seen = new Set<string>()
+    for (const src of sources || []) {
+      if (src.enabled === false) continue
+      for (const ch of src.channels || []) {
+        const key = `${src.platform || 'slack'}:${ch.id || ch.name}`
+        if (!seen.has(key)) {
+          seen.add(key)
+          list.push({
+            ...ch,
+            platform: src.platform || 'slack',
+            workspaceName: src.workspaceName
+          })
+        }
+      }
+    }
+    if (list.length > 0) return list
+    return activeChannel ? [{ ...activeChannel, platform: socialSource?.platform || 'slack' }] : []
+  }, [mode, socialSource, sources, activeChannel])
+
+  const runIdRef = useRef<string | null>(null)
+  const completedRef = useRef<Set<string>>(new Set())
+  const pendingInitialRef = useRef<string | null>(null)
+  const lastQuestionRef = useRef('')
+  const stickRef = useRef(true)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const composerRef = useRef<HTMLTextAreaElement>(null)
+  const composingRef = useRef(false)
+
+  const keyMissing = status !== null && !status.hasKey
+
+  const scrollToBottom = useCallback((smooth: boolean): void => {
+    const element = scrollRef.current
+    if (!element) return
+    const behavior = smooth ? 'smooth' : 'auto'
+    try {
+      element.scrollTo({ top: element.scrollHeight, behavior })
+    } catch {
+      element.scrollTop = element.scrollHeight
+    }
+  }, [])
+
+  const handleScroll = useCallback((): void => {
+    const element = scrollRef.current
+    if (!element) return
+    const distance = element.scrollHeight - element.scrollTop - element.clientHeight
+    const nearBottom = distance < 48
+    stickRef.current = nearBottom
+    setShowJump(!nearBottom)
+  }, [])
+
+  const jumpToLatest = useCallback((): void => {
+    stickRef.current = true
+    setShowJump(false)
+    scrollToBottom(true)
+  }, [scrollToBottom])
+
+  const openModelSettings = useCallback((): void => {
+    try {
+      window.history.replaceState(null, '', '#project-ai-settings')
+    } catch {
+      /* file:// history is best-effort */
+    }
+    onOpenSettings?.()
+  }, [onOpenSettings])
+
+  // ---- unified channel & chat history loader ----------------------------
+  const loadChannelAndChatHistory = useCallback(async (): Promise<void> => {
+    const unified = await fetchUnifiedChatHistory({
+      projectId,
+      activeChannelId,
+      socialSourceId: socialSource?.id,
+      mode,
+      activeChannel
+    })
+    setMessages(unified)
+  }, [projectId, activeChannelId, socialSource?.id, mode, activeChannel])
+
+  const streamingRef = useRef(streaming)
+  streamingRef.current = streaming
+
+  useEffect(() => {
+    let cancelled = false
+    setLoadingHistory(true)
+    loadChannelAndChatHistory()
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) setLoadingHistory(false)
+      })
+
+    const offSnapshot =
+      typeof window.api.dashboard?.onSnapshotChanged === 'function'
+        ? window.api.dashboard.onSnapshotChanged(() => {
+            if (!cancelled) void loadChannelAndChatHistory()
+          })
+        : () => {}
+
+    if (activeChannelId && socialSource?.platform === 'whatsapp' && typeof window.api.dashboard?.syncNow === 'function') {
+      void window.api.dashboard.syncNow({ projectId }).catch(() => undefined)
+    }
+
+    let timer: NodeJS.Timeout | null = null
+    if (activeChannelId) {
+      timer = setInterval(() => {
+        if (!cancelled && !streamingRef.current) void loadChannelAndChatHistory()
+      }, 5000)
+    }
+
+    return () => {
+      cancelled = true
+      offSnapshot()
+      if (timer) clearInterval(timer)
+    }
+  }, [loadChannelAndChatHistory, activeChannelId])
+
+  // ---- direct message sending to current active platform channel --------
+  const { sendingReply, sendDirectPlatformReply } = useDirectPlatformReply({
+    projectId,
+    activeChannelId,
+    activeChannelName: activeChannel?.name || activeChannelId || undefined,
+    platformName,
+    socialSource,
+    draft,
+    setDraft,
+    setMessages,
+    setNotice,
+    setFailure,
+    scrollToBottom,
+    stickRef
+  })
+
+  const refreshStatus = useCallback((): void => {
+    void window.api.dashboard
+      .getProjectChatStatus(projectId)
+      .then((next) => setStatus(next))
+      .catch(() => undefined)
+  }, [projectId])
+
+  useEffect(() => {
+    refreshStatus()
+    return window.api.dashboard.onConfigChanged(() => refreshStatus())
+  }, [refreshStatus])
+
+  // ---- stream subscriptions --------------------------------------------
+  const onChunk = useCallback(
+    (event: { projectId: string; runId: string; chunk: string }): void => {
+      if (event.projectId !== projectId) return
+      if (!runIdRef.current || event.runId !== runIdRef.current) return
+      setStreaming(true)
+      setStreamText((previous) => previous + event.chunk)
+    },
+    [projectId]
+  )
+
+  const onDone = useCallback(
+    (event: {
+      projectId: string
+      runId: string
+      reply?: string
+      content?: string
+      sources?: DashboardProjectChatSourceRef[]
+      stopped?: boolean
+    }): void => {
+      if (event.projectId !== projectId) return
+      if (!runIdRef.current || event.runId !== runIdRef.current) return
+      completedRef.current.add(event.runId)
+      runIdRef.current = null
+      setStreaming(false)
+      setStopping(false)
+      setStreamText('')
+      const text = event.reply ?? event.content
+      if (text) {
+        setMessages((previous) => [
+          ...previous,
+          {
+            id: `asst-${Date.now()}`,
+            role: 'assistant',
+            authorName: 'Cosmic',
+            content: text,
+            atIso: new Date().toISOString(),
+            sources: event.sources,
+            stopped: event.stopped
+          }
+        ])
+      } else if (event.stopped) {
+        setNotice('Stopped before an answer was written.')
+      }
+    },
+    [projectId]
+  )
+
+  const onError = useCallback(
+    (event: {
+      projectId: string
+      runId: string
+      code: DashboardProjectChatErrorCode
+      error: string
+      retryable: boolean
+    }): void => {
+      if (event.projectId !== projectId) return
+      if (!runIdRef.current || event.runId !== runIdRef.current) return
+      completedRef.current.add(event.runId)
+      runIdRef.current = null
+      setStreaming(false)
+      setStopping(false)
+      setStreamText('')
+      setFailure({
+        message: event.error,
+        retryable: event.retryable,
+        mode: 'retry',
+        question: lastQuestionRef.current
+      })
+      if (event.code === 'AI_KEY_MISSING') refreshStatus()
+    },
+    [projectId, refreshStatus]
+  )
+
+  useEffect(() => {
+    const api = window.api.dashboard
+    const offs = [
+      api.onProjectChatChunk(onChunk),
+      api.onProjectChatDone(onDone),
+      api.onProjectChatError(onError)
+    ]
+    return () => offs.forEach((off) => off())
+  }, [onChunk, onDone, onError])
+
+  // ---- real-time xomni panel synchronization ----------------------------
+  useEffect(() => {
+    const unsub = subscribeXomniSync((event) => {
+      if (event.projectId !== projectId) return
+      const currentScope = mode === 'social' ? 'social' : 'xomni'
+      if (event.scope && event.scope !== currentScope) return
+      if (currentScope === 'social') {
+        if (event.sourceId && socialSource?.id && event.sourceId !== socialSource.id) return
+        if (event.channelId && activeChannelId && event.channelId !== activeChannelId) return
+      }
+
+      if (event.type === 'user-message' && event.payload) {
+        const msg = event.payload as DisplayChatMessage
+        setMessages((prev) => {
+          const exists = prev.some(
+            (m) =>
+              m.id === msg.id ||
+              (m.content.trim() === msg.content.trim() &&
+                m.role === 'user' &&
+                Math.abs(new Date(m.atIso).getTime() - new Date(msg.atIso).getTime()) < 4000)
+          )
+          if (exists) return prev
+          return [...prev, msg]
+        })
+        stickRef.current = true
+        scrollToBottom(true)
+      } else if (event.type === 'clear-chat') {
+        setMessages([])
+        setStreamText('')
+        setFailure(null)
+      }
+    })
+    return () => unsub()
+  }, [projectId, mode, socialSource?.id, activeChannelId, scrollToBottom])
+
+  // ---- A2A (Agent-to-Agent) Child Presence & Incoming Task Bus ----------
+  useA2AAgentBus({
+    mode,
+    socialSource,
+    activeChannelId,
+    projectId,
+    platformName,
+    setMessages,
+    stickRef,
+    scrollToBottom
+  })
+
+  // ---- scrolling --------------------------------------------------------
+  useEffect(() => {
+    if (!stickRef.current) return
+    scrollToBottom(!streaming)
+  }, [messages, streamText, streaming, scrollToBottom])
+
+  useEffect(() => {
+    const element = composerRef.current
+    if (!element) return
+    if (!draft.trim()) {
+      element.style.height = '40px'
+      element.style.overflowY = 'hidden'
+      return
+    }
+    element.style.height = 'auto'
+    const newHeight = Math.min(Math.max(element.scrollHeight, 40), 120)
+    element.style.height = `${newHeight}px`
+    element.style.overflowY = element.scrollHeight > 120 ? 'auto' : 'hidden'
+  }, [draft])
+
+  useEffect(() => {
+    if (!initialQuestion) return
+    pendingInitialRef.current = initialQuestion
+    onConsumeInitial?.()
+    requestAnimationFrame(() => {
+      composerRef.current?.focus()
+      composerRef.current?.select()
+    })
+  }, [initialQuestion, onConsumeInitial])
+
+  // ---- sending ----------------------------------------------------------
+  const send = useCallback(
+    async (textOverride?: string): Promise<void> => {
+      const text = (textOverride ?? draft).trim()
+      if (!text || streaming || keyMissing) return
+      if (text.toLowerCase() === '/clear') {
+        setDraft('')
+        void clearChat()
+        return
+      }
+
+      // Context 1: Inside child agent channel (mode === 'social' and activeChannelId)
+      if (mode === 'social' && activeChannelId) {
+        // Defaults to /send: plain text (e.g. "hiii", "hi @bob") or "/send : text" posts to this channel
+        const sendText = childDirectSendText(text)
+        if (sendText) {
+          setDraft('')
+          void sendDirectPlatformReply(sendText)
+          return
+        }
+      }
+
+      lastQuestionRef.current = text
+      setDraft('')
+      setFailure(null)
+      setNotice(null)
+      setStreamText('')
+      setStopping(false)
+      stickRef.current = true
+
+      const userMsg: DisplayChatMessage = {
+        id: `user-${Date.now()}`,
+        role: 'user',
+        authorName: 'You',
+        content: text,
+        atIso: new Date().toISOString()
+      }
+      setMessages((previous) => [...previous, userMsg])
+      emitXomniSync({
+        projectId,
+        scope: mode === 'social' ? 'social' : 'xomni',
+        channelId: activeChannelId ?? undefined,
+        sourceId: socialSource?.id,
+        type: 'user-message',
+        payload: userMsg
+      })
+
+      // Parent (Xomni) only: `@agentwork /cmd` goes to AgentWork, an explicit @slack | @teams |
+      // @whatsapp message to that child agent. Everything else is answered by the parent itself.
+      if (mode !== 'social' && isParentCommand(text)) {
+        const upsertLocal = (m: DisplayChatMessage): void => setMessages((prev) => upsertById(prev, m))
+        await handleParentCommand({ text, projectId, projectName, sources, upsertLocal })
+        return
+      }
+
+      // Standard direct dispatch via backend projectChat
+      setStreaming(true)
+      try {
+        const payload: DashboardProjectChatPayload = {
+          projectId,
+          message: text,
+          channelId: activeChannelId ?? undefined,
+          sourceId: socialSource?.id
+        }
+        const result = await window.api.dashboard.projectChat(payload)
+        if (!result.ok) {
+          setStreaming(false)
+          setMessages((previous) => dropOptimisticUser(previous, text))
+          setFailure({
+            message: result.error,
+            retryable: retryableCode(result.code),
+            mode: 'append',
+            question: text
+          })
+          if (result.code === 'AI_KEY_MISSING') refreshStatus()
+          return
+        }
+        if (completedRef.current.has(result.runId)) {
+          runIdRef.current = null
+          setStreaming(false)
+          return
+        }
+        runIdRef.current = result.runId
+      } catch (err) {
+        setStreaming(false)
+        setMessages((previous) => dropOptimisticUser(previous, text))
+        setFailure({
+          message: err instanceof Error ? err.message : 'Chat failed. Try again in a moment.',
+          retryable: true,
+          mode: 'append',
+          question: text
+        })
+      }
+    },
+    [
+      draft,
+      streaming,
+      keyMissing,
+      projectId,
+      activeChannelId,
+      socialSource?.id,
+      mode,
+      refreshStatus,
+      sendDirectPlatformReply,
+      sources
+    ]
+  )
+
+  useEffect(() => {
+    const question = pendingInitialRef.current
+    if (!question || status === null) return
+    pendingInitialRef.current = null
+    if (!status.hasKey) return
+    void send(question)
+  }, [status, send])
+
+  const stop = useCallback(async (): Promise<void> => {
+    if (!streaming) return
+    setStopping(true)
+    try {
+      const result = await window.api.dashboard.cancelProjectChat({
+        projectId,
+        runId: runIdRef.current ?? undefined,
+        channelId: activeChannelId ?? undefined,
+        sourceId: socialSource?.id
+      })
+      if (!result.ok) {
+        setStopping(false)
+        setStreaming(false)
+        setStreamText('')
+        void loadChannelAndChatHistory()
+      }
+    } catch {
+      setStopping(false)
+    }
+  }, [streaming, projectId, activeChannelId, socialSource?.id, loadChannelAndChatHistory])
+
+  const retry = useCallback(async (): Promise<void> => {
+    if (!failure || !failure.retryable || failure.mode === 'none' || streaming) return
+    const { question, mode: retryMode } = failure
+    lastQuestionRef.current = question
+    setFailure(null)
+    setNotice(null)
+    setStreamText('')
+    setStopping(false)
+    setStreaming(true)
+    stickRef.current = true
+    if (retryMode === 'append') {
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: `retry-${Date.now()}`,
+          role: 'user',
+          authorName: 'You',
+          content: question,
+          atIso: new Date().toISOString()
+        }
+      ])
+    }
+    try {
+      const payload: DashboardProjectChatPayload = {
+        projectId,
+        message: question,
+        channelId: activeChannelId ?? undefined,
+        sourceId: socialSource?.id,
+        retry: retryMode === 'retry'
+      }
+      const result = await window.api.dashboard.projectChat(payload)
+      if (!result.ok) {
+        setStreaming(false)
+        if (retryMode === 'append')
+          setMessages((previous) => dropOptimisticUser(previous, question))
+        setFailure({
+          message: result.error,
+          retryable: retryableCode(result.code),
+          mode: 'append',
+          question
+        })
+        return
+      }
+      if (completedRef.current.has(result.runId)) {
+        runIdRef.current = null
+        setStreaming(false)
+        return
+      }
+      runIdRef.current = result.runId
+    } catch (err) {
+      setStreaming(false)
+      setFailure({
+        message: err instanceof Error ? err.message : 'Chat failed. Try again in a moment.',
+        retryable: true,
+        mode: 'append',
+        question
+      })
+    }
+  }, [failure, streaming, projectId, activeChannelId, socialSource?.id])
+
+  const clearChat = useCallback(async (): Promise<void> => {
+    if (streaming) return
+    setConfirmClear(false)
+    const query = activeChannelId
+      ? { projectId, channelId: activeChannelId, sourceId: socialSource?.id }
+      : mode === 'social' && socialSource?.id
+        ? { projectId, sourceId: socialSource.id }
+        : projectId
+    try {
+      await window.api.dashboard.clearProjectChat(query)
+      setMessages([])
+      setFailure(null)
+      setNotice(null)
+      setStreamText('')
+      stickRef.current = true
+      emitXomniSync({
+        projectId,
+        scope: mode === 'social' ? 'social' : 'xomni',
+        channelId: activeChannelId ?? undefined,
+        sourceId: socialSource?.id,
+        type: 'clear-chat'
+      })
+    } catch {
+      setFailure({
+        message: 'Could not clear this conversation. Try again in a moment.',
+        retryable: true,
+        mode: 'none',
+        question: ''
+      })
+    }
+  }, [streaming, projectId, activeChannelId, socialSource?.id, mode])
+
+  const applySuggestion = useCallback(
+    (text: string): void => {
+      if (keyMissing) {
+        onOpenSettings?.()
+        return
+      }
+      setDraft(text)
+      requestAnimationFrame(() => composerRef.current?.focus())
+    },
+    [keyMissing, onOpenSettings]
+  )
+
+  const copyMessage = useCallback(async (key: string, text: string): Promise<void> => {
+    const ok = await copyText(text)
+    if (!ok) return
+    setCopiedKey(key)
+    window.setTimeout(() => setCopiedKey((current) => (current === key ? null : current)), 1400)
+  }, [])
+
+  const handleComposerKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLTextAreaElement>): void => {
+      if (event.key !== 'Enter' || event.shiftKey) return
+      if (composingRef.current || event.nativeEvent.isComposing) return
+
+      if (autocompleteTrigger !== null || justSelectedRef.current) {
+        event.preventDefault()
+        return
+      }
+
+      event.preventDefault()
+      const directText = extractDirectSendText(draft)
+      if (activeChannel && directText) {
+        void sendDirectPlatformReply(directText)
+      } else if (activeChannel && !isSlashCommandOrExplicitDispatch(draft)) {
+        void sendDirectPlatformReply()
+      } else {
+        void send()
+      }
+    },
+    [autocompleteTrigger, activeChannel, draft, sendDirectPlatformReply, send]
+  )
+
+  if (mode === 'agentwork') return <AgentWorkPanel projectId={projectId} projectName={projectName} />
+
+  const liveMessage = failure
+    ? 'Chat error'
+    : streaming
+      ? streamText
+        ? 'Answer streaming'
+        : 'Thinking'
+      : stopping
+        ? 'Stopping'
+        : ''
+
+  const activeChanDisplay = activeChannel ? formatChannelDisplayName(activeChannel) : null
+
+  return (
+    <div style={{ display: 'flex', width: '100%', height: '100%', overflow: 'hidden' }}>
+      {mode === 'social' && socialSource && (
+        <SocialChannelSidebar
+          source={socialSource}
+          activeChannelId={activeChannelId}
+          onSelectChannel={(chId) => setActiveChannelId(chId)}
+          defaultCollapsed={isSplitMode}
+        />
+      )}
+      <section
+        className={`chat-panel${isSplitMode ? ' is-compact' : ''}`}
+        style={{ flex: 1, minWidth: 0, height: '100%' }}
+        aria-label={`Chat with ${projectName}`}
+      >
+        <ChatHead
+          projectName={projectName}
+          mode={mode}
+          socialSource={socialSource}
+          sources={sources}
+          isSplitMode={isSplitMode}
+          activeChanDisplay={activeChanDisplay}
+          activeChannel={activeChannel}
+          onBack={onBack}
+          onOpenLiveEmbed={onOpenLiveEmbed}
+          status={status}
+          keyMissing={keyMissing}
+          openModelSettings={openModelSettings}
+          messagesCount={messages.length}
+          confirmClear={confirmClear}
+          setConfirmClear={setConfirmClear}
+          clearChat={() => void clearChat()}
+          streaming={streaming}
+          onOpenFull={onOpenFull}
+          onToggleSidebar={onToggleSidebar}
+        />
+
+        <ChatLogView
+          loadingHistory={loadingHistory}
+          messages={messages}
+          streaming={streaming}
+          streamText={streamText}
+          activeChanDisplay={activeChanDisplay}
+          projectName={projectName}
+          keyMissing={keyMissing}
+          platformName={platformName}
+          applySuggestion={applySuggestion}
+          copiedKey={copiedKey}
+          copyMessage={(key, text) => void copyMessage(key, text)}
+          onOpenSource={onOpenSource}
+          onOpenControl={
+            onOpenControl
+              ? () => onOpenControl(currentSource?.id)
+              : undefined
+          }
+          sources={sources}
+          scrollRef={scrollRef}
+          handleScroll={handleScroll}
+          showJump={showJump}
+          jumpToLatest={jumpToLatest}
+          notice={notice}
+        />
+
+        {failure ? (
+          <div className="chat-error" role="alert">
+            <span>{failure.message}</span>
+            {failure.retryable && failure.mode !== 'none' && !streaming ? (
+              <button type="button" onClick={() => void retry()}>
+                Retry
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+
+        <ChatComposerBar
+          projectId={projectId}
+          mode={mode}
+          socialSource={socialSource}
+          sources={sources}
+          activeChannel={activeChannel}
+          activeChanDisplay={activeChanDisplay}
+          masterPolicy={masterPolicy}
+          masterPersona={masterPersona}
+          onUpdatePolicy={(p) => void handleUpdatePolicy(p)}
+          onUpdatePersona={(p) => void handleUpdatePersona(p)}
+          draft={draft}
+          composerRef={composerRef}
+          composingRef={composingRef}
+          autocompleteTrigger={autocompleteTrigger}
+          setAutocompleteTrigger={setAutocompleteTrigger}
+          autocompleteQuery={autocompleteQuery}
+          allAvailableChannels={allAvailableChannels}
+          onSelectAutocomplete={handleSelectAutocomplete}
+          onDraftChange={handleDraftChange}
+          onComposerKeyDown={handleComposerKeyDown}
+          keyMissing={keyMissing}
+          streaming={streaming}
+          sendingReply={sendingReply}
+          stopping={stopping}
+          onStop={() => void stop()}
+          onSend={() => void send()}
+          onSendDirectPlatformReply={(override) => void sendDirectPlatformReply(override)}
+          platformName={platformName}
+          liveMessage={liveMessage}
+        />
+      </section>
+    </div>
+  )
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parseDelegation } from '../../../src/renderer/src/components/dashboard/chat/parse-delegation'
-import { resolveChildChannel } from '../../../src/renderer/src/components/dashboard/chat/resolve-child-channel'
+import { parseDelegation } from '../../../src/cards-collection/freelancer/renderer/chat/parse-delegation'
+import { resolveChildChannel } from '../../../src/cards-collection/freelancer/renderer/chat/resolve-child-channel'
 import {
   emitA2ATask,
   isAgentOnline,

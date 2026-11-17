@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { AgentCockpitCard } from '../../src/renderer/src/components/dashboard/AgentCockpitCard'
+import { AgentCockpitCard } from '../../src/cards-collection/freelancer/renderer/AgentCockpitCard'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 describe('AgentCockpitCard', () => {

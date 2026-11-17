@@ -4,7 +4,7 @@ import {
   buildCardSummary,
   buildCardView,
   plural
-} from '../../src/renderer/src/components/dashboard/card-view'
+} from '../../src/cards-collection/freelancer/renderer/card-view'
 
 const baseProject = (
   id: string,

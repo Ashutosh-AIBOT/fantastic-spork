@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 import { render, cleanup, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import WorkspaceContent from '../../src/renderer/src/components/dashboard/WorkspaceContent'
+import WorkspaceContent from '../../src/cards-collection/freelancer/renderer/WorkspaceContent'
 import CardLiveSlackEmbed from '../../src/suites-collection/full-control/slack/renderer/CardLiveSlackEmbed'
-import CosmicSidebarNav from '../../src/renderer/src/components/dashboard/CosmicSidebarNav'
-import DashboardRail from '../../src/renderer/src/components/dashboard/DashboardRail'
-import DashboardView from '../../src/renderer/src/components/dashboard/DashboardView'
+import CosmicSidebarNav from '../../src/cards-collection/freelancer/renderer/CosmicSidebarNav'
+import DashboardRail from '../../src/cards-collection/freelancer/renderer/DashboardRail'
+import DashboardView from '../../src/cards-collection/freelancer/renderer/DashboardView'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import type { DashboardProject, DashboardProjectSnapshot } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
 
-import { buildCardView, buildCardSummary } from '../../src/renderer/src/components/dashboard/card-view'
+import { buildCardView, buildCardSummary } from '../../src/cards-collection/freelancer/renderer/card-view'
 
 describe('WorkspaceContent & Embed De-Occlusion Lifecycle', () => {
   let setEmbedVisibleMock: ReturnType<typeof vi.fn>

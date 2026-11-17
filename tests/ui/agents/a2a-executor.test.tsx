@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { executeA2ATask } from '../../../src/renderer/src/components/dashboard/chat/a2a-execution-runner'
-import { runProjectChatAndWait } from '../../../src/renderer/src/components/dashboard/chat/await-chat-run'
+import { executeA2ATask } from '../../../src/cards-collection/freelancer/renderer/chat/a2a-execution-runner'
+import { runProjectChatAndWait } from '../../../src/cards-collection/freelancer/renderer/chat/await-chat-run'
 import type { A2ATaskEvent } from '../../../src/renderer/src/lib/a2a-bus'
 
 /**

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { render, screen, act } from '@testing-library/react'
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import WorkspaceSidebar from '../../src/renderer/src/components/dashboard/WorkspaceSidebar'
-import { saveSidebarLayout } from '../../src/renderer/src/components/dashboard/use-sidebar-layout'
-import type { CardView } from '../../src/renderer/src/components/dashboard/card-view'
-import type { WorkspaceNavState } from '../../src/renderer/src/components/dashboard/workspace-nav'
+import WorkspaceSidebar from '../../src/cards-collection/freelancer/renderer/WorkspaceSidebar'
+import { saveSidebarLayout } from '../../src/cards-collection/freelancer/renderer/use-sidebar-layout'
+import type { CardView } from '../../src/cards-collection/freelancer/renderer/card-view'
+import type { WorkspaceNavState } from '../../src/cards-collection/freelancer/renderer/workspace-nav'
 
 const mockView: CardView = {
   identity: {

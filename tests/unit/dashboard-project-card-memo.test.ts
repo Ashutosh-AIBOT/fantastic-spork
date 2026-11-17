@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
-import { sameProjectForCard } from '../../src/renderer/src/components/dashboard/project-card-compare'
+import { sameProjectForCard } from '../../src/cards-collection/freelancer/renderer/project-card-compare'
 
 const base = (): DashboardProject => ({
   id: 'p1',

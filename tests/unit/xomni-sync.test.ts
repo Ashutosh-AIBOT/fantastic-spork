@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { emitXomniSync, subscribeXomniSync, type XomniSyncEvent } from '../../src/renderer/src/components/dashboard/xomni-sync'
+import { emitXomniSync, subscribeXomniSync, type XomniSyncEvent } from '../../src/cards-collection/freelancer/renderer/xomni-sync'
 
 describe('Xomni Real-Time Sync Bus', () => {
   it('broadcasts user message events across subscribers', () => {

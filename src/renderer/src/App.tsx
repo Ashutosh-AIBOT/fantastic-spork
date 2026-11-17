@@ -1,6 +1,6 @@
 import { AdminLoginOverlay } from './components/AdminLoginOverlay'
 import { SuiteControlHost } from './layout/suite-controls'
-import { ProjectCardLogsModal } from './components/dashboard/ProjectCardLogsModal'
+import { ProjectCardLogsModal } from '../../cards-collection/freelancer/renderer'
 
 
 import { useApp } from './app/use-app'

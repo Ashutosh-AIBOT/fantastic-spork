@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parseAgentWorkCommand, runAgentWorkCommand } from '../../../src/suites-collection/full-control/agentwork/renderer'
 import { createAgentWorkStore } from '../../../src/suites-collection/full-control/agentwork/renderer/agentwork-store'
-import { handleParentCommand, isParentCommand } from '../../../src/renderer/src/components/dashboard/chat/parent-commands'
+import { handleParentCommand, isParentCommand } from '../../../src/cards-collection/freelancer/renderer/chat/parent-commands'
 import type { AgentWorkApi } from '../../../src/shared/contracts/ipc'
 
 const ok = <T,>(v: T) => Promise.resolve({ ok: true as const, ...v })

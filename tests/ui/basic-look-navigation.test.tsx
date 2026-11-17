@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { render, fireEvent, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { BasicSidebarProjectTree } from '../../src/renderer/src/components/dashboard/BasicSidebarProjectTree'
+import { BasicSidebarProjectTree } from '../../src/cards-collection/freelancer/renderer/BasicSidebarProjectTree'
 import { ProfileSidebar } from '../../src/renderer/src/components/ProfileSidebar'
 import CardLiveSlackEmbed from '../../src/suites-collection/full-control/slack/renderer/CardLiveSlackEmbed'
-import { CosmicWorkspaceView } from '../../src/renderer/src/components/dashboard/CosmicWorkspaceView'
+import { CosmicWorkspaceView } from '../../src/cards-collection/freelancer/renderer/CosmicWorkspaceView'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 

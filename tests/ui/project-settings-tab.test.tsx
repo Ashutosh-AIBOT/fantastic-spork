@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-import ProjectSettingsTab from '../../src/renderer/src/components/dashboard/ProjectSettingsTab'
+import ProjectSettingsTab from '../../src/cards-collection/freelancer/renderer/ProjectSettingsTab'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 afterEach(() => {

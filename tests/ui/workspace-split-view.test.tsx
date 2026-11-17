@@ -2,14 +2,14 @@
 import { render, cleanup, fireEvent, screen } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
-import WorkspaceContent from '../../src/renderer/src/components/dashboard/WorkspaceContent'
-import WorkspaceSidebar from '../../src/renderer/src/components/dashboard/WorkspaceSidebar'
+import WorkspaceContent from '../../src/cards-collection/freelancer/renderer/WorkspaceContent'
+import WorkspaceSidebar from '../../src/cards-collection/freelancer/renderer/WorkspaceSidebar'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import type { DashboardProject, DashboardProjectSnapshot } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
-import { buildCardView, buildCardSummary } from '../../src/renderer/src/components/dashboard/card-view'
-import { DEFAULT_NAV } from '../../src/renderer/src/components/dashboard/workspace-nav'
+import { buildCardView, buildCardSummary } from '../../src/cards-collection/freelancer/renderer/card-view'
+import { DEFAULT_NAV } from '../../src/cards-collection/freelancer/renderer/workspace-nav'
 
 describe('3-Mode Resizable Split View & Chat with Socials', () => {
   beforeEach(() => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { embedVisibleForLayout } from '../../src/renderer/src/components/dashboard/embed-layout'
+import { embedVisibleForLayout } from '../../src/cards-collection/freelancer/renderer/embed-layout'
 
 vi.mock('../../src/renderer/src/platforms/components/PlatformControlModal', () => ({
   PlatformControlModal: (p: { onClose: () => void; onSaved: () => void }) => (

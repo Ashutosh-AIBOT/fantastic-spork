@@ -2,7 +2,7 @@ import React from 'react'
 import type { DashboardProject, ProjectSource } from '../../../../shared/dashboard-contract'
 import { TeamsControlModal } from '../../../../suites-collection/full-control/teams/renderer'
 import { WhatsAppControlModal } from '../../../../suites-collection/full-control/whatsapp/renderer'
-import { WorkspaceControlModal } from '../../components/dashboard/WorkspaceControlModal'
+import { WorkspaceControlModal } from '../../../../cards-collection/freelancer/renderer'
 
 export interface PlatformControlModalProps {
   open: boolean

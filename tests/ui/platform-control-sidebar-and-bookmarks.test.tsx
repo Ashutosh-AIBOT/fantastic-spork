@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import { PlatformControlSidebar } from '../../src/renderer/src/platforms/components/PlatformControlSidebar'
 import { RightTabActionSidebar } from '../../src/renderer/src/platforms/components/RightTabActionSidebar'
-import { CosmicSidebarNav } from '../../src/renderer/src/components/dashboard/CosmicSidebarNav'
+import { CosmicSidebarNav } from '../../src/cards-collection/freelancer/renderer/CosmicSidebarNav'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import type { DashboardProject, ProjectSource } from '../../src/shared/dashboard-contract'
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DashboardProjectSnapshot, RecentActivity } from '../../src/shared/dashboard-contract'
-import type { CardSummary } from '../../src/renderer/src/components/dashboard/card-view'
+import type { CardSummary } from '../../src/cards-collection/freelancer/renderer/card-view'
 import {
   ballInCourt,
   filterCounts,
@@ -14,7 +14,7 @@ import {
   sortUnpinned,
   unpinProject,
   type ProjectEntry
-} from '../../src/renderer/src/components/dashboard/dashboard-page-selectors'
+} from '../../src/cards-collection/freelancer/renderer/dashboard-page-selectors'
 
 const NOW = Date.parse('2026-10-26T12:00:00Z')
 

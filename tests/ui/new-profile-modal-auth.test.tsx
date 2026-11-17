@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-import { NewProfileModal } from '../../src/renderer/src/components/dashboard/NewProfileModal'
+import { NewProfileModal } from '../../src/cards-collection/freelancer/renderer/NewProfileModal'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import type { Profile } from '../../src/shared/types'
 

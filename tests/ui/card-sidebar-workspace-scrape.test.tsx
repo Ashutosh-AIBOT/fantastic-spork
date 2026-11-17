@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, waitFor, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import WorkspaceSidebar from '../../src/renderer/src/components/dashboard/WorkspaceSidebar'
+import WorkspaceSidebar from '../../src/cards-collection/freelancer/renderer/WorkspaceSidebar'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
-import type { CardView } from '../../src/renderer/src/components/dashboard/card-view'
-import { DEFAULT_NAV, type WorkspaceNavState, type ConnectorChannelLists } from '../../src/renderer/src/components/dashboard/workspace-nav'
+import type { CardView } from '../../src/cards-collection/freelancer/renderer/card-view'
+import { DEFAULT_NAV, type WorkspaceNavState, type ConnectorChannelLists } from '../../src/cards-collection/freelancer/renderer/workspace-nav'
 
 describe('WorkspaceSidebar: Card Workspace Scrape Inline Actions', () => {
   const syncSourceMock = vi.fn().mockResolvedValue({

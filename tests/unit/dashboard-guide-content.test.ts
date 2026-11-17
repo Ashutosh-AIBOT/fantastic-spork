@@ -3,13 +3,13 @@ import type {
   CardCentre,
   CardLeftSidebar,
   CardRightSidebar
-} from '../../src/renderer/src/components/dashboard/card-view'
+} from '../../src/cards-collection/freelancer/renderer/card-view'
 import {
   buildInsightThread,
   detailMeta,
   guideComplete,
   guideHint
-} from '../../src/renderer/src/components/dashboard/guide-model'
+} from '../../src/cards-collection/freelancer/renderer/guide-model'
 
 const emptyLeft = (): CardLeftSidebar => ({
   startTimeline: {

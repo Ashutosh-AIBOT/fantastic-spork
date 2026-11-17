@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { FreshStartOnboardingModal } from '../../src/renderer/src/components/dashboard/FreshStartOnboardingModal'
+import { FreshStartOnboardingModal } from '../../src/cards-collection/freelancer/renderer/FreshStartOnboardingModal'
 
 describe('FreshStartOnboardingModal (3-Step Setup)', () => {
   const mockCreateCompany = vi.fn()

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { BasicSidebarProjectTree } from '../../src/renderer/src/components/dashboard/BasicSidebarProjectTree'
-import { AccountsManagementModal } from '../../src/renderer/src/components/dashboard/AccountsManagementModal'
+import { BasicSidebarProjectTree } from '../../src/cards-collection/freelancer/renderer/BasicSidebarProjectTree'
+import { AccountsManagementModal } from '../../src/cards-collection/freelancer/renderer/AccountsManagementModal'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
