@@ -11,6 +11,18 @@ export type ProjectCardType =
   | 'auto_job_apply'
   | 'domain_scraper'
   | 'social_media'
+  | 'website_scraping'
+  | 'blog_writing'
+  | 'business'
+  | 'company_creation'
+  | 'youtube_channel'
+  | 'affiliate_marketing'
+  | 'ecommerce_store'
+  | 'online_courses'
+  | 'lead_generation'
+  | 'seo_agency'
+  | 'newsletter'
+  | 'saas_startup'
 
 export interface ContentPostDraft {
   id: string

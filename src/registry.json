@@ -4,7 +4,19 @@
     "content-creation",
     "auto-job-apply",
     "domain-scraper",
-    "social-media"
+    "social-media",
+    "website-scraping",
+    "blog-writing",
+    "business",
+    "company-creation",
+    "youtube-channel",
+    "affiliate-marketing",
+    "ecommerce-store",
+    "online-courses",
+    "lead-generation",
+    "seo-agency",
+    "newsletter",
+    "saas-startup"
   ],
   "suites": [
     "full-control/slack",
