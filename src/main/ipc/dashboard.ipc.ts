@@ -1,7 +1,7 @@
 import { BrowserWindow, session } from 'electron'
 import type { WebContentsView } from 'electron'
 import { partitionForCard } from '../profiles/session-partition'
-import { syncGoogleSessionFromProfileToCard } from '../profiles/google-session-sync'
+import { syncGoogleSessionToAllProfilePartitions } from '../profiles/google-session-sync'
 import { seedChromeCardProfile } from '../profiles/chrome-browser-auth'
 import { IpcChannels } from '../../shared/ipc-contract'
 import type {
@@ -246,9 +246,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
 
       const existingView =
         deps.findViewForApp?.(platform, payload.projectId, profileId) ??
-        (payload.projectId
-          ? deps.getExistingCardView?.(payload.projectId, platform)
-          : null) ??
+        (payload.projectId ? deps.getExistingCardView?.(payload.projectId, platform) : null) ??
         deps.getExistingProfileView?.(profileId, platform) ??
         null
 
@@ -341,9 +339,9 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
       await deps.workspaceMapping.syncProjectWorkspaces(proj.id, workspaceIds)
     }
 
-    // Immediately seed the profile's authenticated Google session into this card
+    // Immediately seed the profile's authenticated Google session into this card (all apps & AgentWork)
     if (proj.profileId && proj.id) {
-      void syncGoogleSessionFromProfileToCard(proj.profileId, proj.id, 'slack').catch(() => undefined)
+      void syncGoogleSessionToAllProfilePartitions(proj.profileId, [proj.id]).catch(() => undefined)
       seedChromeCardProfile(proj.profileId, `card-${proj.id}`)
     }
 
@@ -372,28 +370,22 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
     }
   )
 
-  handleInvoke(
-    IpcChannels.DashboardSyncSource,
-    async (payload: DashboardScrapePayload) => {
-      const res = await deps.engine.syncProjectSource(payload.projectId, payload.sourceId, {
-        trigger: payload.trigger,
-        options: payload.options
-      })
-      if (res.newMessages > 0) {
-        deps.chatService?.invalidateActivityCache(payload.projectId)
-      }
-      await broadcastSnapshot()
-      return res
+  handleInvoke(IpcChannels.DashboardSyncSource, async (payload: DashboardScrapePayload) => {
+    const res = await deps.engine.syncProjectSource(payload.projectId, payload.sourceId, {
+      trigger: payload.trigger,
+      options: payload.options
+    })
+    if (res.newMessages > 0) {
+      deps.chatService?.invalidateActivityCache(payload.projectId)
     }
-  )
+    await broadcastSnapshot()
+    return res
+  })
 
-  handleInvoke(
-    IpcChannels.DashboardCancelScrape,
-    async (payload: DashboardCancelScrapePayload) => {
-      const cancelled = deps.engine.cancelScrape(payload)
-      return { ok: cancelled > 0, cancelled }
-    }
-  )
+  handleInvoke(IpcChannels.DashboardCancelScrape, async (payload: DashboardCancelScrapePayload) => {
+    const cancelled = deps.engine.cancelScrape(payload)
+    return { ok: cancelled > 0, cancelled }
+  })
 
   handleInvoke(
     IpcChannels.DashboardSetSourceSchedule,
@@ -472,7 +464,9 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
   )
 
   handleInvoke(IpcChannels.DashboardGetScrapeRuns, async (payload: ScrapeRunQuery) => {
-    const store = deps.runLogStore ?? (deps.deltaStore?.rootDir ? new RunLogStore({ rootDir: deps.deltaStore.rootDir }) : null)
+    const store =
+      deps.runLogStore ??
+      (deps.deltaStore?.rootDir ? new RunLogStore({ rootDir: deps.deltaStore.rootDir }) : null)
     if (!store) return []
     if (payload.projectId) {
       return filterRuns(await store.read(payload.projectId, payload.limit ?? 100), payload)
@@ -505,9 +499,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
             const who = (m.user || 'unknown').trim()
             const role =
               personRoles[who.toLowerCase()] ||
-              (project.selfUserId && m.user === project.selfUserId
-                ? 'me'
-                : 'client')
+              (project.selfUserId && m.user === project.selfUserId ? 'me' : 'client')
             return {
               ...m,
               role
@@ -530,12 +522,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
 
   handleInvoke(
     IpcChannels.DashboardUploadDocument,
-    async (payload: {
-      projectId: string
-      name: string
-      mimeType: string
-      dataBase64: string
-    }) => {
+    async (payload: { projectId: string; name: string; mimeType: string; dataBase64: string }) => {
       try {
         const { extractTextFromBuffer } = await import('../dashboard/document-parser')
         const buf = Buffer.from(payload.dataBase64, 'base64')
@@ -572,14 +559,11 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
     }
   )
 
-  handleInvoke(
-    IpcChannels.DashboardListDocuments,
-    async (payload: { projectId: string }) => {
-      const projects = await deps.monitorStore.listProjects()
-      const project = projects.find((p) => p.id === payload.projectId)
-      return project?.documents || []
-    }
-  )
+  handleInvoke(IpcChannels.DashboardListDocuments, async (payload: { projectId: string }) => {
+    const projects = await deps.monitorStore.listProjects()
+    const project = projects.find((p) => p.id === payload.projectId)
+    return project?.documents || []
+  })
 
   handleInvoke(
     IpcChannels.DashboardDeleteDocument,
@@ -844,7 +828,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
     handleInvoke(
       IpcChannels.DashboardProjectChatHistory,
       async (query: string | { projectId: string; channelId?: string; sourceId?: string }) => {
-        const pId = typeof query === 'string' ? query : query?.projectId ?? ''
+        const pId = typeof query === 'string' ? query : (query?.projectId ?? '')
         const chId = typeof query === 'object' ? query?.channelId : undefined
         const sId = typeof query === 'object' ? query?.sourceId : undefined
         return {
@@ -858,7 +842,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
     handleInvoke(
       IpcChannels.DashboardProjectChatClear,
       async (query: string | { projectId: string; channelId?: string; sourceId?: string }) => {
-        const pId = typeof query === 'string' ? query : query?.projectId ?? ''
+        const pId = typeof query === 'string' ? query : (query?.projectId ?? '')
         const chId = typeof query === 'object' ? query?.channelId : undefined
         const sId = typeof query === 'object' ? query?.sourceId : undefined
         await service.clearHistory(String(pId), chId, sId)
@@ -1012,14 +996,20 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
       async (payload: { workspaceId: string; projectIds: string[] }): Promise<void> => {
         const projects = await deps.monitorStore.listProjects()
         const validProjectIds = projects.map((p) => p.id)
-        await deps.workspaceMapping!.saveMapping(payload.workspaceId, payload.projectIds, validProjectIds)
+        await deps.workspaceMapping!.saveMapping(
+          payload.workspaceId,
+          payload.projectIds,
+          validProjectIds
+        )
 
         // Synchronize projects:
         // 1. Newly mapped projects get a browser source for this workspace
         for (const pId of payload.projectIds) {
           const targetProj = projects.find((p) => p.id === pId)
           if (targetProj) {
-            const hasSource = (targetProj.sources ?? []).some((s) => s.workspaceId === payload.workspaceId)
+            const hasSource = (targetProj.sources ?? []).some(
+              (s) => s.workspaceId === payload.workspaceId
+            )
             if (!hasSource) {
               const now = new Date().toISOString()
               const updatedSources = [
@@ -1055,9 +1045,13 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
         const newProjectIdsSet = new Set(payload.projectIds)
         for (const targetProj of projects) {
           if (!newProjectIdsSet.has(targetProj.id)) {
-            const hasSource = (targetProj.sources ?? []).some((s) => s.workspaceId === payload.workspaceId)
+            const hasSource = (targetProj.sources ?? []).some(
+              (s) => s.workspaceId === payload.workspaceId
+            )
             if (hasSource) {
-              const updatedSources = (targetProj.sources ?? []).filter((s) => s.workspaceId !== payload.workspaceId)
+              const updatedSources = (targetProj.sources ?? []).filter(
+                (s) => s.workspaceId !== payload.workspaceId
+              )
               await deps.monitorStore.upsertProject({
                 project: {
                   ...targetProj,
@@ -1081,7 +1075,9 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
   // Phase 3 — list lightweight project info for mapping UI
   handleInvoke(
     IpcChannels.DashboardGetProjects,
-    async (): Promise<Array<{ id: string; name: string; clientName: string; teamId: string; profileId: string }>> => {
+    async (): Promise<
+      Array<{ id: string; name: string; clientName: string; teamId: string; profileId: string }>
+    > => {
       const projects = await deps.monitorStore.listProjects()
       return projects.map((p) => ({
         id: p.id,
@@ -1110,15 +1106,17 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
         }
         if (appId === 'teams') {
           const cookies = await sess.cookies.get({})
-          return cookies.some((c) =>
-            /(?:^|\.)(?:microsoft\.com|microsoftonline\.com|live\.com|teams\.microsoft\.com)$/i.test(c.domain || '') &&
-            Boolean(c.value)
+          return cookies.some(
+            (c) =>
+              /(?:^|\.)(?:microsoft\.com|microsoftonline\.com|live\.com|teams\.microsoft\.com)$/i.test(
+                c.domain || ''
+              ) && Boolean(c.value)
           )
         }
         if (appId === 'whatsapp') {
           const cookies = await sess.cookies.get({})
-          return cookies.some((c) =>
-            /(?:^|\.)(?:whatsapp\.com|wa\.me)$/i.test(c.domain || '') && Boolean(c.value)
+          return cookies.some(
+            (c) => /(?:^|\.)(?:whatsapp\.com|wa\.me)$/i.test(c.domain || '') && Boolean(c.value)
           )
         }
         return false

@@ -21,7 +21,12 @@ import { slackClientUrlForTeam } from '../../shared/slack-url'
 import { log } from '../logging'
 import type { BrowserViewManager } from '../profiles/browser-view-manager'
 import type { ProfileStore } from '../profiles/profile-store'
-import { partitionForProfile, partitionForCard, TEAMS_HOME_URL, WHATSAPP_WEB_URL } from '../profiles/session-partition'
+import {
+  partitionForProfile,
+  partitionForCard,
+  TEAMS_HOME_URL,
+  WHATSAPP_WEB_URL
+} from '../profiles/session-partition'
 import {
   cancelChromeBrowserAuth,
   closeChromeStayEmbed,
@@ -31,8 +36,9 @@ import {
   syncChromeBrowserBounds
 } from '../profiles/chrome-browser-auth'
 import {
-  syncGoogleSessionToProfileCards,
-  syncGoogleSessionFromProfileToCard
+  syncGoogleSessionFromProfileToCard,
+  syncGoogleSessionToAllProfilePartitions,
+  syncGoogleSessionToPartition
 } from '../profiles/google-session-sync'
 import { runTeamsLoginForProfile } from '../profiles/teams-first-login-flow'
 import { waitForWhatsAppSignedIn } from '../profiles/whatsapp-login-flow'
@@ -178,12 +184,18 @@ async function runGoogleBrowserAuth(
       // so that OAuth "Continue with Google" flows inside each card already show the
       // authenticated account without requiring a fresh email/password entry.
       if (deps.monitorStore) {
-        void deps.monitorStore.listProjects().then((projects) => {
-          const cardIds = projects
-            .filter((p) => p.profileId === profileId)
-            .map((p) => p.id)
-          return syncGoogleSessionToProfileCards(profileId, cardIds, 'slack')
-        }).catch(() => undefined)
+        void deps.monitorStore
+          .listProjects()
+          .then((projects) => {
+            const cardIds = projects.filter((p) => p.profileId === profileId).map((p) => p.id)
+            return syncGoogleSessionToAllProfilePartitions(profileId, cardIds)
+          })
+          .catch(() => undefined)
+      } else {
+        void syncGoogleSessionToPartition(
+          profileId,
+          `persist:profile-${profileId}-link-agentwork`
+        ).catch(() => undefined)
       }
 
       return updated
@@ -474,7 +486,8 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
       // They do NOT leak or register into the global profile availableWorkspaces.
 
       // Auto-attach as an active source to this project card
-      const existingSources: import('../../shared/dashboard-contract').ProjectSource[] = project.sources ?? []
+      const existingSources: import('../../shared/dashboard-contract').ProjectSource[] =
+        project.sources ?? []
       const existingIndex = existingSources.findIndex(
         (s: import('../../shared/dashboard-contract').ProjectSource) =>
           s.workspaceId === workspace.teamId && (s.profileId === project.profileId || !s.profileId)
@@ -541,7 +554,10 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
   handleInvoke(IpcChannels.ProfileList, async () => deps.profileStore.list())
 
   handleInvoke(IpcChannels.ProfileCreate, async (payload: CreateProfileInput) => {
-    const { profile, created } = await deps.profileStore.createOrGet(payload.displayName, payload.companyId)
+    const { profile, created } = await deps.profileStore.createOrGet(
+      payload.displayName,
+      payload.companyId
+    )
     if (created) {
       freshUnsignedProfileIds.add(profile.id)
     }
@@ -718,7 +734,13 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
 
   handleInvoke(
     IpcChannels.ProfileActivateCardSlackEmbed,
-    async (payload: { projectId?: string; profileId: string; teamId?: string; appId?: AppId; bounds: ViewportBounds }) => {
+    async (payload: {
+      projectId?: string
+      profileId: string
+      teamId?: string
+      appId?: AppId
+      bounds: ViewportBounds
+    }) => {
       const mainWindow = deps.getMainWindow()
       if (!mainWindow) {
         return
@@ -764,11 +786,18 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
 
   handleInvoke(
     IpcChannels.ProfileStartCardAppLogin,
-    async (payload: { projectId: string; profileId: string; appId: AppId; bounds?: ViewportBounds }) => {
+    async (payload: {
+      projectId: string
+      profileId: string
+      appId: AppId
+      bounds?: ViewportBounds
+    }) => {
       const appId = payload.appId || 'slack'
 
       // Pre-seed Google session cookies into card partition
-      await syncGoogleSessionFromProfileToCard(payload.profileId, payload.projectId, appId).catch(() => undefined)
+      await syncGoogleSessionFromProfileToCard(payload.profileId, payload.projectId, appId).catch(
+        () => undefined
+      )
 
       if (appId === 'slack') {
         notifyAuthProgress(deps.getMainWindow, 'Waiting for Slack sign-in for card…')
@@ -823,7 +852,10 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
             'whatsapp',
             payload.projectId
           )
-          const cardView = deps.browserViewManager.getOrCreateCardView(payload.projectId, 'whatsapp')
+          const cardView = deps.browserViewManager.getOrCreateCardView(
+            payload.projectId,
+            'whatsapp'
+          )
           if (cardView && !cardView.webContents.isDestroyed()) {
             void cardView.webContents.loadURL(WHATSAPP_WEB_URL)
           }
@@ -1107,17 +1139,17 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
     }
   )
 
-  handleInvoke(
-    IpcChannels.ProfileListCustomLinks,
-    async (payload: { profileId: string }) => {
-      return deps.profileStore.listCustomLinks(payload.profileId)
-    }
-  )
+  handleInvoke(IpcChannels.ProfileListCustomLinks, async (payload: { profileId: string }) => {
+    return deps.profileStore.listCustomLinks(payload.profileId)
+  })
 
   handleInvoke(
     IpcChannels.ProfileSetHiddenInSidebar,
     async (payload: { profileId: string; hidden: boolean }) => {
-      const updated = await deps.profileStore.setSidebarVisibility(payload.profileId, payload.hidden)
+      const updated = await deps.profileStore.setSidebarVisibility(
+        payload.profileId,
+        payload.hidden
+      )
       notifyProfileUpdated(deps.getMainWindow, updated)
       return updated
     }
@@ -1147,12 +1179,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
 
   handleInvoke(
     IpcChannels.ProfileActivateCustomLink,
-    async (payload: {
-      profileId: string
-      linkId: string
-      url: string
-      bounds: ViewportBounds
-    }) => {
+    async (payload: { profileId: string; linkId: string; url: string; bounds: ViewportBounds }) => {
       const mainWindow = deps.getMainWindow()
       if (!mainWindow) throw new Error('Main window is not available')
       closeChromeStayEmbed()
@@ -1178,14 +1205,22 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
     IpcChannels.ProfileDestroyCustomLink,
     async (payload: { profileId: string; linkId: string }) => {
       const mainWindow = deps.getMainWindow()
-      deps.browserViewManager.destroyCustomLink(payload.profileId, payload.linkId, mainWindow ?? undefined)
+      deps.browserViewManager.destroyCustomLink(
+        payload.profileId,
+        payload.linkId,
+        mainWindow ?? undefined
+      )
     }
   )
 
   handleInvoke(
     IpcChannels.ProfileNavigateCustomLink,
     async (payload: { profileId: string; linkId: string; direction: 'back' | 'forward' }) => {
-      deps.browserViewManager.navigateCustomLink(payload.profileId, payload.linkId, payload.direction)
+      deps.browserViewManager.navigateCustomLink(
+        payload.profileId,
+        payload.linkId,
+        payload.direction
+      )
     }
   )
 }

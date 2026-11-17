@@ -1,11 +1,12 @@
-import {
-  type BrowserWindow,
-  type Rectangle,
-  WebContentsView
-} from 'electron'
+import { type BrowserWindow, type Rectangle, WebContentsView } from 'electron'
 import type { PassiveNetworkMonitor } from '../network/passive-network-monitor'
 import { join } from 'node:path'
-import type { AppId, AvailableWorkspace, DiscoveredWorkspace, WorkspaceThemePayload } from '../../shared/types'
+import type {
+  AppId,
+  AvailableWorkspace,
+  DiscoveredWorkspace,
+  WorkspaceThemePayload
+} from '../../shared/types'
 import {
   parseTeamIdFromSlackClientUrl,
   resolvePinnedOpenUrl,
@@ -28,7 +29,10 @@ import {
   TEAMS_HOME_URL,
   WHATSAPP_WEB_URL
 } from './session-partition'
-import { syncGoogleSessionFromProfileToCard } from './google-session-sync'
+import {
+  syncGoogleSessionFromProfileToCard,
+  syncGoogleSessionToPartition
+} from './google-session-sync'
 import { wireNetworkAndContextMenu } from './view-context-menu'
 import { ViewUnreadPoller } from './view-unread-poller'
 import { ViewThemeSampler } from './view-theme-sampler'
@@ -570,7 +574,9 @@ export class BrowserViewManager {
     projectId?: string
   ): Promise<void> {
     const key = projectId ? cardViewKey(projectId, appId) : viewKey(profileId, appId)
-    const view = projectId ? this.getOrCreateCardView(projectId, appId) : this.getOrCreate(profileId, appId)
+    const view = projectId
+      ? this.getOrCreateCardView(projectId, appId)
+      : this.getOrCreate(profileId, appId)
 
     if (projectId && profileId) {
       void syncGoogleSessionFromProfileToCard(profileId, projectId, appId).catch(() => undefined)
@@ -635,6 +641,12 @@ export class BrowserViewManager {
     bounds: Rectangle
   ): void {
     const key = `card:link:${projectId || profileId}:${linkId}`
+    const partition = `persist:profile-${profileId || 'default'}-link-${linkId}`
+
+    if (profileId) {
+      void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+    }
+
     let view = this.views.get(key)
     if (!view || view.webContents.isDestroyed()) {
       view = createCardWebEmbedView(profileId, linkId, url)

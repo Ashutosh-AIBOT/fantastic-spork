@@ -24,7 +24,7 @@ export function GlobalActivity(): React.JSX.Element {
       {loadError ? <p role="alert" className="powers-error">{loadError}</p> : null}
       {companies && companies.length === 0 ? <p className="powers-empty">Create a company to see its agent activity here.</p> : null}
       {companies && companies.length === 0 ? null : (
-        <ActivityPanel {...state} loading={state.loading || companies === null} title="Agent Activity" extra={picker}
+        <ActivityPanel {...state} loading={state.loading || companies === null || request === null} title="Agent Activity" extra={picker}
           intro="The last 15 minutes of what the agents of this company did, across all its cards. Each company is separate; message text and keys are never shown." />
       )}
     </>

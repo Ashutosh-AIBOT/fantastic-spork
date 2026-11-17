@@ -2,10 +2,16 @@ import { WebContentsView } from 'electron'
 import type { AppId } from '../../shared/types'
 import { log } from '../logging'
 import {
+  applyChromeSessionTweaks,
   SLACK_CLIENT_URL,
   TEAMS_HOME_URL,
   WHATSAPP_WEB_URL
 } from './session-partition'
+import {
+  syncGoogleSessionToPartition,
+  syncGoogleSessionFromPartitionToProfile,
+  watchPartitionForGoogleAuthUpdates
+} from './google-session-sync'
 
 export async function navigateCardEmbedApp(
   view: WebContentsView,
@@ -68,15 +74,30 @@ export function createCardWebEmbedView(
   linkId: string,
   url: string
 ): WebContentsView {
+  const partition = `persist:profile-${profileId || 'default'}-link-${linkId}`
+  applyChromeSessionTweaks(partition)
+
+  if (profileId) {
+    void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+  }
+
   const view = new WebContentsView({
     webPreferences: {
-      partition: `persist:profile-${profileId || 'default'}-link-${linkId}`,
+      partition,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
     }
   })
   view.setBackgroundColor('#0C0D11')
+
+  if (profileId) {
+    const unwatch = watchPartitionForGoogleAuthUpdates(partition, () => {
+      void syncGoogleSessionFromPartitionToProfile(partition, profileId).catch(() => undefined)
+    })
+    view.webContents.on('destroyed', () => unwatch())
+  }
+
   view.webContents.setWindowOpenHandler(({ url: openUrl }) => {
     void view.webContents.loadURL(openUrl)
     return { action: 'deny' }

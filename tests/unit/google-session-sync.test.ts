@@ -33,36 +33,55 @@ function getStore(partition: string): FakeCookie[] {
   return partitionStores.get(partition)!
 }
 
-vi.mock('electron', () => ({
-  session: {
-    fromPartition: (partition: string) => ({
-      cookies: {
-        get: async (filter?: Record<string, unknown>) => {
-          const store = getStore(partition)
-          if (!filter || Object.keys(filter).length === 0) return [...store]
-          // simple domain filter
-          if (filter.domain) {
-            return store.filter((c) => c.domain.includes(filter.domain as string))
+vi.mock('electron', () => {
+  const listeners = new Map<string, Array<Function>>()
+  return {
+    session: {
+      fromPartition: (partition: string) => ({
+        cookies: {
+          get: async (filter?: Record<string, unknown>) => {
+            const store = getStore(partition)
+            if (!filter || Object.keys(filter).length === 0) return [...store]
+            // simple domain filter
+            if (filter.domain) {
+              return store.filter((c) => c.domain.includes(filter.domain as string))
+            }
+            return [...store]
+          },
+          set: async (cookie: FakeCookie) => {
+            const store = getStore(partition)
+            // replace if same name+domain
+            const idx = store.findIndex((c) => c.name === cookie.name && c.domain === cookie.domain)
+            if (idx >= 0) {
+              store[idx] = cookie
+            } else {
+              store.push(cookie)
+            }
+            // trigger listeners
+            const list = listeners.get(partition) ?? []
+            for (const fn of list) {
+              fn({}, cookie, 'explicit', false)
+            }
+          },
+          flushStore: async () => {},
+          on: (event: string, fn: Function) => {
+            if (event === 'changed') {
+              if (!listeners.has(partition)) listeners.set(partition, [])
+              listeners.get(partition)!.push(fn)
+            }
+          },
+          removeListener: (event: string, fn: Function) => {
+            if (event === 'changed' && listeners.has(partition)) {
+              const arr = listeners.get(partition)!
+              const idx = arr.indexOf(fn)
+              if (idx >= 0) arr.splice(idx, 1)
+            }
           }
-          return [...store]
-        },
-        set: async (cookie: FakeCookie) => {
-          const store = getStore(partition)
-          // replace if same name+domain
-          const idx = store.findIndex(
-            (c) => c.name === cookie.name && c.domain === cookie.domain
-          )
-          if (idx >= 0) {
-            store[idx] = cookie
-          } else {
-            store.push(cookie)
-          }
-        },
-        flushStore: async () => {}
-      }
-    })
+        }
+      })
+    }
   }
-}))
+})
 
 vi.mock('../../src/main/logging', () => ({
   log: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }
@@ -71,8 +90,7 @@ vi.mock('../../src/main/logging', () => ({
 vi.mock('../../src/main/profiles/session-partition', () => ({
   partitionForProfile: (profileId: string, appId: string) =>
     `persist:profile-${profileId}-${appId}`,
-  partitionForCard: (projectId: string, appId: string) =>
-    `persist:card-${projectId}-${appId}`
+  partitionForCard: (projectId: string, appId: string) => `persist:card-${projectId}-${appId}`
 }))
 
 // ── Import after mocks ────────────────────────────────────────────────────────
@@ -80,7 +98,12 @@ vi.mock('../../src/main/profiles/session-partition', () => ({
 import {
   isGoogleCookieDomain,
   syncGoogleSessionFromProfileToCard,
-  syncGoogleSessionToProfileCards
+  syncGoogleSessionToProfileCards,
+  syncGoogleCookiesBetween,
+  syncGoogleSessionToPartition,
+  syncGoogleSessionFromPartitionToProfile,
+  syncGoogleSessionToAllProfilePartitions,
+  watchPartitionForGoogleAuthUpdates
 } from '../../src/main/profiles/google-session-sync'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -315,3 +338,107 @@ describe('syncGoogleSessionToProfileCards', () => {
   })
 })
 
+// ── Tests: Partition-to-Partition and Bidirectional Sync ────────────────────────
+
+describe('syncGoogleCookiesBetween', () => {
+  it('syncs Google cookies between arbitrary partitions', async () => {
+    const src = 'persist:profile-user1-slack'
+    const dst = 'persist:profile-user1-link-agentwork'
+    seedPartition(src, [
+      makeCookie({ name: 'SID', domain: '.google.com' }),
+      makeCookie({ name: 'custom_token', domain: '.mycustomsite.com' })
+    ])
+
+    const count = await syncGoogleCookiesBetween(src, dst)
+    expect(count).toBe(1)
+
+    const dstStore = getStore(dst)
+    expect(dstStore.some((c) => c.name === 'SID')).toBe(true)
+    expect(dstStore.some((c) => c.name === 'custom_token')).toBe(false)
+  })
+
+  it('returns 0 when src and dst are identical or empty', async () => {
+    expect(await syncGoogleCookiesBetween('', 'persist:dst')).toBe(0)
+    expect(await syncGoogleCookiesBetween('persist:same', 'persist:same')).toBe(0)
+  })
+})
+
+describe('syncGoogleSessionToPartition & syncGoogleSessionFromPartitionToProfile', () => {
+  const profileId = 'user-abc'
+
+  it('syncs from profile slack partition to target partition', async () => {
+    const profilePart = `persist:profile-${profileId}-slack`
+    const targetPart = `persist:profile-${profileId}-link-agentwork`
+    seedPartition(profilePart, [makeCookie({ name: '__Secure-1PSID', domain: '.google.com' })])
+
+    const synced = await syncGoogleSessionToPartition(profileId, targetPart)
+    expect(synced).toBe(1)
+    expect(getStore(targetPart).some((c) => c.name === '__Secure-1PSID')).toBe(true)
+  })
+
+  it('syncs updated tokens back from partition to profile (reverse sync)', async () => {
+    const profilePart = `persist:profile-${profileId}-slack`
+    const targetPart = `persist:profile-${profileId}-link-agentwork`
+    seedPartition(targetPart, [
+      makeCookie({ name: 'NEW_GOOGLE_OAUTH_TOKEN', domain: '.accounts.google.com' })
+    ])
+
+    const synced = await syncGoogleSessionFromPartitionToProfile(targetPart, profileId)
+    expect(synced).toBe(1)
+    expect(getStore(profilePart).some((c) => c.name === 'NEW_GOOGLE_OAUTH_TOKEN')).toBe(true)
+  })
+})
+
+describe('syncGoogleSessionToAllProfilePartitions', () => {
+  const profileId = 'prof-multi'
+  const cardProjects = ['p1', 'p2']
+
+  it('syncs Google cookies to card apps, agentwork, and extra partitions', async () => {
+    const profilePart = `persist:profile-${profileId}-slack`
+    seedPartition(profilePart, [makeCookie({ name: 'SSID', domain: '.google.com' })])
+
+    await syncGoogleSessionToAllProfilePartitions(profileId, cardProjects, [
+      `persist:profile-${profileId}-link-custom1`
+    ])
+
+    // Card 1
+    expect(getStore('persist:card-p1-slack').some((c) => c.name === 'SSID')).toBe(true)
+    expect(getStore('persist:card-p1-teams').some((c) => c.name === 'SSID')).toBe(true)
+    expect(getStore('persist:card-p1-whatsapp').some((c) => c.name === 'SSID')).toBe(true)
+
+    // AgentWork
+    expect(
+      getStore(`persist:profile-${profileId}-link-agentwork`).some((c) => c.name === 'SSID')
+    ).toBe(true)
+
+    // Extra partition
+    expect(
+      getStore(`persist:profile-${profileId}-link-custom1`).some((c) => c.name === 'SSID')
+    ).toBe(true)
+  })
+})
+
+describe('watchPartitionForGoogleAuthUpdates', () => {
+  it('triggers callback when a Google cookie is added or updated', async () => {
+    vi.useFakeTimers()
+    const part = 'persist:watch-test'
+    let triggered = 0
+    const unwatch = watchPartitionForGoogleAuthUpdates(part, () => {
+      triggered += 1
+    })
+
+    // Set a non-google cookie - should NOT trigger
+    const ses = (await import('electron')).session.fromPartition(part)
+    await (ses.cookies.set as any)(makeCookie({ name: 'slack_token', domain: '.slack.com' }))
+    vi.advanceTimersByTime(500)
+    expect(triggered).toBe(0)
+
+    // Set a Google cookie - should trigger
+    await (ses.cookies.set as any)(makeCookie({ name: 'HSID', domain: '.google.com' }))
+    vi.advanceTimersByTime(500)
+    expect(triggered).toBe(1)
+
+    unwatch()
+    vi.useRealTimers()
+  })
+})

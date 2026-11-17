@@ -1,5 +1,11 @@
 import { BrowserWindow, Rectangle, WebContentsView } from 'electron'
 import { log } from '../logging'
+import { applyChromeSessionTweaks } from './session-partition'
+import {
+  syncGoogleSessionToPartition,
+  syncGoogleSessionFromPartitionToProfile,
+  watchPartitionForGoogleAuthUpdates
+} from './google-session-sync'
 
 export function customLinkKey(profileId: string, linkId: string): string {
   return `${profileId}:link:${linkId}`
@@ -30,17 +36,32 @@ export class CustomLinkManager {
     bounds: Rectangle
   ): void {
     const key = customLinkKey(profileId, linkId)
+    const partition = `persist:profile-${profileId}-link-${linkId}`
+    applyChromeSessionTweaks(partition)
+
+    if (profileId) {
+      void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+    }
+
     let view = this.ctx.getView(key)
     if (!view || view.webContents.isDestroyed()) {
       view = new WebContentsView({
         webPreferences: {
-          partition: `persist:profile-${profileId}-link-${linkId}`,
+          partition,
           contextIsolation: true,
           nodeIntegration: false,
           sandbox: true
         }
       })
       view.setBackgroundColor('#0C0D11')
+
+      if (profileId) {
+        const unwatch = watchPartitionForGoogleAuthUpdates(partition, () => {
+          void syncGoogleSessionFromPartitionToProfile(partition, profileId).catch(() => undefined)
+        })
+        view.webContents.on('destroyed', () => unwatch())
+      }
+
       view.webContents.setWindowOpenHandler(({ url: openUrl }) => {
         void view?.webContents.loadURL(openUrl)
         return { action: 'deny' }
