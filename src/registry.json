@@ -16,7 +16,21 @@
     "lead-generation",
     "seo-agency",
     "newsletter",
-    "saas-startup"
+    "saas-startup",
+    "auto-trading",
+    "crypto-trading",
+    "dropshipping",
+    "print-on-demand",
+    "tutoring-coaching",
+    "web-agency",
+    "virtual-assistant",
+    "bug-bounty",
+    "podcast",
+    "domain-flipping",
+    "exam-prep",
+    "language-learning",
+    "coding-skills",
+    "research-study"
   ],
   "suites": [
     "full-control/slack",

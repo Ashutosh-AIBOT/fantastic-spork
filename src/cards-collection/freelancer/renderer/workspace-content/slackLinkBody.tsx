@@ -1,12 +1,11 @@
 import React from 'react'
 import CardLiveWebEmbed from '../CardLiveWebEmbed'
+import { LinkChromeSignIn } from './LinkChromeSignIn'
 import { BASE_APP_PRESETS } from '../../../../shared/base-app-presets'
 
 import type { ContentData } from './use-workspace-content'
 
 /** Picks what the centre shows for the current selection. */
-
-
 export function slackLinkBody(d: ContentData): React.ReactNode {
   const { project, sel, targetProfile, channelPickerSourceId } = d
   if (!sel) return null
@@ -70,6 +69,7 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <LinkChromeSignIn profileId={targetProfile?.id} linkId={linkKey} />
             <button
               type="button"
               onClick={handleReload}
