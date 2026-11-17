@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createFetcher, retryDelayMs, RobotsDenied } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/fetcher'
+import { createFetcher, createRawFetcher, retryDelayMs, RobotsDenied } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/fetcher'
+import { createRobots } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/robots'
 import { RateLimiter } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/rate-limit'
 
 describe('RateLimiter', () => {
@@ -98,6 +99,23 @@ describe('createFetcher', () => {
     expect(res.status).toBe(429)
     expect(res.body).toBe('')
     expect(calls).toBe(1)
+  })
+  it('does not recurse: robots.txt is fetched through the raw path, not the checked one', async () => {
+    let fetches = 0
+    const fetchImpl = (async (url: string) => {
+      fetches++
+      return String(url).endsWith('/robots.txt')
+        ? new Response('User-agent: *\nAllow: /', { headers: { 'content-type': 'text/plain' } })
+        : new Response('ok', { headers: { 'content-type': 'text/plain' } })
+    }) as typeof fetch
+    const raw = createRawFetcher({ limiter: limiter(), fetchImpl })
+    const base = createRobots(raw)
+    let allowsCalls = 0
+    const robots = { allows: async (url: string) => { allowsCalls++; return base.allows(url) } }
+    const http = createFetcher({ limiter: limiter(), robots, fetchImpl })
+    expect((await http.get('https://norecurse.test/page')).body).toBe('ok')
+    expect(allowsCalls).toBe(1)
+    expect(fetches).toBe(2)
   })
 })
 
