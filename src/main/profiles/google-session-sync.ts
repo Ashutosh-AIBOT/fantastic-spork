@@ -51,6 +51,8 @@ export async function syncGoogleCookiesBetween(
   dstPartition: string
 ): Promise<number> {
   if (!srcPartition || !dstPartition || srcPartition === dstPartition) return 0
+  // Website tabs sign in with Google on their own; copied cookies are rejected (see google-link-cookies.ts).
+  if (/-link-/.test(srcPartition) || /-link-/.test(dstPartition)) return 0
 
   try {
     const srcSession = electronSession.fromPartition(srcPartition)
@@ -282,11 +284,6 @@ export async function syncGoogleSessionToAllProfilePartitions(
       )
     }
   }
-
-  // Always sync to AgentWork partition
-  syncPromises.push(
-    syncGoogleSessionToPartition(profileId, `persist:profile-${profileId}-link-agentwork`)
-  )
 
   // Sync to any extra partitions provided (e.g. active links/tabs)
   for (const part of extraPartitions) {

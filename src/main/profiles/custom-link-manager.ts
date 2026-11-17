@@ -2,10 +2,10 @@ import { BrowserWindow, Rectangle, WebContentsView } from 'electron'
 import { log } from '../logging'
 import { applyChromeSessionTweaks } from './session-partition'
 import {
-  syncGoogleSessionToPartition,
   syncGoogleSessionFromPartitionToProfile,
   watchPartitionForGoogleAuthUpdates
 } from './google-session-sync'
+import { removeSeededGoogleCookies } from './google-link-cookies'
 
 export function customLinkKey(profileId: string, linkId: string): string {
   return `${profileId}:link:${linkId}`
@@ -40,7 +40,7 @@ export class CustomLinkManager {
     applyChromeSessionTweaks(partition)
 
     if (profileId) {
-      void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+      void removeSeededGoogleCookies(profileId, partition)
     }
 
     let view = this.ctx.getView(key)

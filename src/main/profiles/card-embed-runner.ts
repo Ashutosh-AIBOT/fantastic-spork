@@ -8,10 +8,10 @@ import {
   WHATSAPP_WEB_URL
 } from './session-partition'
 import {
-  syncGoogleSessionToPartition,
   syncGoogleSessionFromPartitionToProfile,
   watchPartitionForGoogleAuthUpdates
 } from './google-session-sync'
+import { removeSeededGoogleCookies } from './google-link-cookies'
 
 export async function navigateCardEmbedApp(
   view: WebContentsView,
@@ -78,7 +78,7 @@ export function createCardWebEmbedView(
   applyChromeSessionTweaks(partition)
 
   if (profileId) {
-    void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+    void removeSeededGoogleCookies(profileId, partition)
   }
 
   const view = new WebContentsView({

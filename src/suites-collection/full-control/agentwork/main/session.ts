@@ -1,10 +1,10 @@
 import { BrowserWindow, session } from 'electron'
 import { applyChromeSessionTweaks } from '../../../../main/profiles/session-partition'
 import {
-  syncGoogleSessionToPartition,
   syncGoogleSessionFromPartitionToProfile,
   watchPartitionForGoogleAuthUpdates
 } from '../../../../main/profiles/google-session-sync'
+import { removeSeededGoogleCookies } from '../../../../main/profiles/google-link-cookies'
 import type { PortalFetch } from './portal-http'
 
 /**
@@ -22,7 +22,7 @@ export function fetchForCard(projectId: string, profileId?: string): PortalFetch
   const partition = partitionForAgentWork(projectId, profileId)
   applyChromeSessionTweaks(partition)
   if (profileId) {
-    void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+    void removeSeededGoogleCookies(profileId, partition)
   }
   const ses = session.fromPartition(partition)
   return (url, init) => ses.fetch(url, init)
@@ -44,7 +44,7 @@ export async function openSignInWindow(
   }
   applyChromeSessionTweaks(partition)
   if (profileId) {
-    await syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
+    await removeSeededGoogleCookies(profileId, partition)
   }
   const win = new BrowserWindow({
     width: 520,

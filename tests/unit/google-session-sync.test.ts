@@ -343,7 +343,7 @@ describe('syncGoogleSessionToProfileCards', () => {
 describe('syncGoogleCookiesBetween', () => {
   it('syncs Google cookies between arbitrary partitions', async () => {
     const src = 'persist:profile-user1-slack'
-    const dst = 'persist:profile-user1-link-agentwork'
+    const dst = 'persist:profile-user1-teams'
     seedPartition(src, [
       makeCookie({ name: 'SID', domain: '.google.com' }),
       makeCookie({ name: 'custom_token', domain: '.mycustomsite.com' })
@@ -366,9 +366,9 @@ describe('syncGoogleCookiesBetween', () => {
 describe('syncGoogleSessionToPartition & syncGoogleSessionFromPartitionToProfile', () => {
   const profileId = 'user-abc'
 
-  it('syncs from profile slack partition to target partition', async () => {
+  it('syncs from the profile slack partition to an app partition', async () => {
     const profilePart = `persist:profile-${profileId}-slack`
-    const targetPart = `persist:profile-${profileId}-link-agentwork`
+    const targetPart = `persist:profile-${profileId}-teams`
     seedPartition(profilePart, [makeCookie({ name: '__Secure-1PSID', domain: '.google.com' })])
 
     const synced = await syncGoogleSessionToPartition(profileId, targetPart)
@@ -376,16 +376,22 @@ describe('syncGoogleSessionToPartition & syncGoogleSessionFromPartitionToProfile
     expect(getStore(targetPart).some((c) => c.name === '__Secure-1PSID')).toBe(true)
   })
 
-  it('syncs updated tokens back from partition to profile (reverse sync)', async () => {
+  it('never seeds a website tab (link) session: Google rejects copied cookies there', async () => {
     const profilePart = `persist:profile-${profileId}-slack`
     const targetPart = `persist:profile-${profileId}-link-agentwork`
-    seedPartition(targetPart, [
-      makeCookie({ name: 'NEW_GOOGLE_OAUTH_TOKEN', domain: '.accounts.google.com' })
-    ])
+    seedPartition(profilePart, [makeCookie({ name: '__Secure-1PSID', domain: '.google.com' })])
 
-    const synced = await syncGoogleSessionFromPartitionToProfile(targetPart, profileId)
-    expect(synced).toBe(1)
-    expect(getStore(profilePart).some((c) => c.name === 'NEW_GOOGLE_OAUTH_TOKEN')).toBe(true)
+    expect(await syncGoogleSessionToPartition(profileId, targetPart)).toBe(0)
+    expect(getStore(targetPart)).toEqual([])
+  })
+
+  it('never hands cookies from a website tab session back to the profile', async () => {
+    const profilePart = `persist:profile-${profileId}-slack`
+    const targetPart = `persist:profile-${profileId}-link-agentwork`
+    seedPartition(targetPart, [makeCookie({ name: 'NEW_GOOGLE_OAUTH_TOKEN', domain: '.accounts.google.com' })])
+
+    expect(await syncGoogleSessionFromPartitionToProfile(targetPart, profileId)).toBe(0)
+    expect(getStore(profilePart).some((c) => c.name === 'NEW_GOOGLE_OAUTH_TOKEN')).toBe(false)
   })
 })
 
@@ -393,7 +399,7 @@ describe('syncGoogleSessionToAllProfilePartitions', () => {
   const profileId = 'prof-multi'
   const cardProjects = ['p1', 'p2']
 
-  it('syncs Google cookies to card apps, agentwork, and extra partitions', async () => {
+  it('syncs Google cookies to every card app and skips website tabs', async () => {
     const profilePart = `persist:profile-${profileId}-slack`
     seedPartition(profilePart, [makeCookie({ name: 'SSID', domain: '.google.com' })])
 
@@ -406,15 +412,9 @@ describe('syncGoogleSessionToAllProfilePartitions', () => {
     expect(getStore('persist:card-p1-teams').some((c) => c.name === 'SSID')).toBe(true)
     expect(getStore('persist:card-p1-whatsapp').some((c) => c.name === 'SSID')).toBe(true)
 
-    // AgentWork
-    expect(
-      getStore(`persist:profile-${profileId}-link-agentwork`).some((c) => c.name === 'SSID')
-    ).toBe(true)
-
-    // Extra partition
-    expect(
-      getStore(`persist:profile-${profileId}-link-custom1`).some((c) => c.name === 'SSID')
-    ).toBe(true)
+    // Website tabs (AgentWork and other links) sign in on their own: nothing is copied into them
+    expect(getStore(`persist:profile-${profileId}-link-agentwork`)).toEqual([])
+    expect(getStore(`persist:profile-${profileId}-link-custom1`)).toEqual([])
   })
 })
 

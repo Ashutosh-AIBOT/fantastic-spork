@@ -53,7 +53,7 @@
   "src/main/profiles/discover-workspaces.ts": 594,
   "src/main/profiles/embedded-browser-auth.ts": 320,
   "src/main/profiles/first-login-flow.ts": 337,
-  "src/main/profiles/google-session-sync.ts": 305,
+  "src/main/profiles/google-session-sync.ts": 302,
   "src/main/profiles/profile-store.ts": 1539,
   "src/main/profiles/session-partition.ts": 410,
   "src/preload/index.ts": 552,
