@@ -10,3 +10,9 @@
 .cosmic-navbar-section-header { padding: 6px 8px 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #94a3b8; user-select: none; }
 .cosmic-navbar-section-empty { padding: 2px 8px 4px 22px; font-size: 11px; color: #64748b; font-style: italic; }
 [data-testid^="profile-section-"] + [data-testid^="profile-section-"] { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 4px; }
+
+/* Domains dropdown: search box and a scrolling grouped list */
+.domains-menu { min-width: 320px; }
+.domains-search { margin: 4px 6px 6px; padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border, #2b3040); background: #0e1017; color: #e2e8f0; font-size: 12px; outline: none; }
+.domains-search:focus { border-color: #6366f1; }
+.domains-list { max-height: min(420px, calc(100vh - 160px)); overflow-y: auto; }
