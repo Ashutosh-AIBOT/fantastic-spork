@@ -1,0 +1,78 @@
+{
+  "id": "dropshipping",
+  "name": "Dropshipping",
+  "icon": "📦",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "full-control/*",
+      "website-scrapers/*",
+      "automation-flows/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2: Extended",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "id": "shopify",
+          "name": "Shopify",
+          "type": "link",
+          "icon": "🛒",
+          "url": "https://www.shopify.com"
+        },
+        {
+          "id": "aliexpress",
+          "name": "AliExpress",
+          "type": "link",
+          "icon": "📦",
+          "url": "https://www.aliexpress.com"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}

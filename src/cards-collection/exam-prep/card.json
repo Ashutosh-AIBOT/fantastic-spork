@@ -1,0 +1,78 @@
+{
+  "id": "exam-prep",
+  "name": "Exam Preparation",
+  "icon": "🎯",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "full-control/*",
+      "website-scrapers/*",
+      "automation-flows/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2: Extended",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "id": "khan",
+          "name": "Khan Academy",
+          "type": "link",
+          "icon": "📘",
+          "url": "https://www.khanacademy.org"
+        },
+        {
+          "id": "nptel",
+          "name": "NPTEL",
+          "type": "link",
+          "icon": "🎓",
+          "url": "https://nptel.ac.in"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}

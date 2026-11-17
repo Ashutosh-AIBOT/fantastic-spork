@@ -1,0 +1,78 @@
+{
+  "id": "tutoring-coaching",
+  "name": "Tutoring & Coaching",
+  "icon": "🧑‍🏫",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "full-control/*",
+      "website-scrapers/*",
+      "automation-flows/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Standard",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Option 2: Extended",
+      "tabs": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "id": "zoom",
+          "name": "Zoom",
+          "type": "link",
+          "icon": "🎥",
+          "url": "https://zoom.us"
+        },
+        {
+          "id": "meet",
+          "name": "Google Meet",
+          "type": "link",
+          "icon": "🎥",
+          "url": "https://meet.google.com"
+        }
+      ]
+    }
+  ],
+  "defaultPreset": "extended"
+}

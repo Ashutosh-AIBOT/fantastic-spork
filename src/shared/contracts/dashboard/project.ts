@@ -23,6 +23,20 @@ export type ProjectCardType =
   | 'seo_agency'
   | 'newsletter'
   | 'saas_startup'
+  | 'auto_trading'
+  | 'crypto_trading'
+  | 'dropshipping'
+  | 'print_on_demand'
+  | 'tutoring_coaching'
+  | 'web_agency'
+  | 'virtual_assistant'
+  | 'bug_bounty'
+  | 'podcast'
+  | 'domain_flipping'
+  | 'exam_prep'
+  | 'language_learning'
+  | 'coding_skills'
+  | 'research_study'
 
 export interface ContentPostDraft {
   id: string
