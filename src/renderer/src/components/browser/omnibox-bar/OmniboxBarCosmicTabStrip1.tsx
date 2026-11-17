@@ -59,7 +59,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                   </button>
                   {groupProfilesByKind(profilesOfCompany(activeCompany, companies, profiles).filter((p) => p.id !== 'global-account-profile')).map((sec) => (
                     <div key={sec.kind} data-testid={`profile-section-${sec.kind}`}>
-                      <div className="cosmic-navbar-dropdown-header">{sec.label} ({sec.items.length})</div>
+                      <div className="cosmic-navbar-section-header">{sec.label} ({sec.items.length})</div>
+                      {sec.items.length === 0 ? <div className="cosmic-navbar-section-empty">None yet</div> : null}
                       {sec.items.map((p) => {
                         const label = p.customName || p.displayName
                         const isSelected = activeProfile?.id === p.id

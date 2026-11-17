@@ -20,7 +20,7 @@ const KIND_LABEL = { observer: 'Observer', global: 'Global Profiles', independen
 
 /**
  * Profiles in sections: Observer (one per company), Global, Independent, in that order. A profile of both kinds is in both
- * sections. An Observer with no company is an old leftover and is not shown. Empty sections are left out.
+ * sections. An Observer with no company is an old leftover and is not shown. All three sections are always returned, even when empty, so the dropdown always shows where a profile would go.
  */
 export function groupProfilesByKind<T extends Pick<Profile, 'accountScope' | 'companyId' | 'hiddenInSidebar' | 'isGlobalProfile' | 'id'>>(items: readonly T[]): Array<ProfileSection<T>> {
   const kinds = (p: T): Array<'observer' | 'global' | 'independent'> => {
@@ -30,5 +30,4 @@ export function groupProfilesByKind<T extends Pick<Profile, 'accountScope' | 'co
   }
   return (['observer', 'global', 'independent'] as const)
     .map((kind) => ({ kind, label: KIND_LABEL[kind], items: items.filter((p) => kinds(p).includes(kind)) }))
-    .filter((s) => s.items.length > 0)
 }

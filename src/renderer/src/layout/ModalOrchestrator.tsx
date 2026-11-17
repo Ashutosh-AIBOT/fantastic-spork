@@ -456,7 +456,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         }}
         onCreate={handleCreateAndAuthProfile}
         initialEmail={initialNewProfileEmail || undefined}
-        showScopeSelector={settings.showProfileScopeSelector ?? false}
+        showScopeSelector
       />
 
       {platformSettings ? (

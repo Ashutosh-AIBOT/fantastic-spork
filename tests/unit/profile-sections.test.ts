@@ -11,7 +11,7 @@ describe('groupProfilesByKind', () => {
   })
   it('lists a both profile under global and independent, and hides an observer with no company', () => {
     const s = groupProfilesByKind([p('b', { accountScope: 'both' }), p('old', { accountScope: 'observer', companyId: undefined })])
-    expect(s.map((x) => [x.kind, x.items.length])).toEqual([['global', 1], ['independent', 1]])
+    expect(s.map((x) => [x.kind, x.items.length])).toEqual([['observer', 0], ['global', 1], ['independent', 1]])
   })
   it('an observer is never a global account, even with the old global flag', () => {
     expect(isGlobalAccountProfile({ id: 'x', accountScope: 'observer', isGlobalProfile: true } as never)).toBe(false)

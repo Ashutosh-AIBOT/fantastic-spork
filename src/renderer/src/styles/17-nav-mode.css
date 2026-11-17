@@ -5,3 +5,8 @@
 .home-message p { margin: 0; max-width: 420px; font-size: 13px; line-height: 1.5; }
 .home-message-icon { font-size: 40px; }
 .cosmic-navbar-card-section + .cosmic-navbar-card-section { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 2px; }
+
+/* Profile dropdown sections: Observer, Global, Independent */
+.cosmic-navbar-section-header { padding: 6px 8px 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #94a3b8; user-select: none; }
+.cosmic-navbar-section-empty { padding: 2px 8px 4px 22px; font-size: 11px; color: #64748b; font-style: italic; }
+[data-testid^="profile-section-"] + [data-testid^="profile-section-"] { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 4px; }
