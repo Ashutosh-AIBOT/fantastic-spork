@@ -6,17 +6,34 @@ import { RateLimiter } from '../../../src/suites-collection/website-scrapers/sha
 
 describe('RateLimiter', () => {
   it('spaces two requests to the same host', async () => {
-    let t = 0
-    const limiter = new RateLimiter(2000, 4, () => t)
-    const a = await limiter.take('x.com'); t = 500
-    let acquired = false
-    const pending = limiter.take('x.com').then((release) => { acquired = true; release() })
-    await Promise.resolve(); await new Promise((r) => setTimeout(r, 10))
-    expect(acquired).toBe(false)
-    t = 2500
-    await pending
-    expect(acquired).toBe(true)
-    a()
+    const limiter = new RateLimiter(30, 4)
+    const a = await limiter.take('x.com')
+    const started = Date.now()
+    const releaseB = await limiter.take('x.com')
+    expect(Date.now() - started).toBeGreaterThanOrEqual(20)
+    releaseB(); a()
+  }, 2000)
+  it('never exceeds the global cap across 100 hosts', async () => {
+    const limiter = new RateLimiter(0, 4)
+    let active = 0
+    let peak = 0
+    const releases: Array<() => void> = []
+    const pending = Array.from({ length: 100 }, (_, i) => limiter.take(`host-${i}.test`).then((r) => {
+      releases.push(r); active++; peak = Math.max(peak, active)
+      return new Promise<void>((done) => setTimeout(() => { r(); active--; done() }, 1))
+    }))
+    await Promise.all(pending)
+    expect(peak).toBeLessThanOrEqual(4)
+    expect(releases).toHaveLength(100)
+  }, 5000)
+  it('rejects an already-aborted queued request', async () => {
+    const limiter = new RateLimiter(100, 1)
+    const first = await limiter.take('abort.test')
+    const ac = new AbortController()
+    const pending = limiter.take('abort.test', ac.signal)
+    ac.abort()
+    await expect(pending).rejects.toThrow(/abort/i)
+    first()
   })
 })
 
