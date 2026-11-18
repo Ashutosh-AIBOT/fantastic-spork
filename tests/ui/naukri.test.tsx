@@ -3,12 +3,13 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { NaukriAgentPanel, NaukriControlPanel, NaukriJobsPage, NaukriRailStats, filterJobs, DEFAULT_FILTER } from '../../src/suites-collection/jobportals-scrapper/naukri/renderer'
 import type { NaukriJobView, NaukriState } from '../../src/shared/ipc-contract'
+import { DEFAULT_SETTINGS } from '../../src/suites-collection/jobportals-scrapper/naukri'
 
 const NOW = new Date().toISOString()
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/job-1', postedText: 'Just now', salaryText: null, snippet: '', firstSeen: NOW, lastSeen: NOW, score: 70, reasons: ['Title has python'], appliedAt: null, ...o })
 const jobs = [job({ title: 'Python Developer', score: 90 }), job({ title: 'Data Analyst', postedText: '1 day ago', score: 40, company: 'Zed', remote: true }), job({ title: 'AI Engineer', postedText: 'Few hours ago', score: 80 })]
 const state = (o: Partial<NaukriState> = {}): NaukriState => ({
-  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15, maxPerHour: 5 }, jobs, stats: { scrapedToday: 5, scrapedTotal: 40, appliedToday: 2, appliedTotal: 7 }, applyLog: [], running: false, progress: null, nextRunAt: null, profileReady: true,
+  settings: { ...DEFAULT_SETTINGS, enabled: false, searches: ['python'] }, jobs, stats: { scrapedToday: 5, scrapedTotal: 40, appliedToday: 2, appliedTotal: 7 }, applyLog: [], running: false, progress: null, nextRunAt: null, profileReady: true,
   runs: [{ at: NOW, trigger: 'manual', durationMs: 12000, searches: ['python'], scanned: 40, fresh: 3, blocked: null, newTitles: ['Python Developer · Acme'] }], ...o
 })
 const saveSettings = vi.fn(async () => ({ ok: true as const, value: state().settings }))
@@ -21,8 +22,12 @@ const setAnswer = vi.fn(async () => ({ ok: true as const, value: me }))
 const applyOpen = vi.fn(async (_k: string) => ({ ok: true as const, value: { title: 'Python Developer', company: 'Acme', state: 'ready', detail: 'The Apply button is ready.' } }))
 const applyPress = vi.fn(async (_k: string) => ({ ok: true as const, value: { ok: true as const, state: 'applied', detail: 'Naukri says the application was sent.', questions: [] as Array<{ label: string; type: string; options: string[] }> } }))
 const applyClose = vi.fn(async () => ({ ok: true as const, value: null }))
+const applyDraft = vi.fn(async (_k: string) => ({ ok: true as const, value: [{ label: 'Notice period', type: 'text', options: [] as string[], value: 'Immediate', source: 'saved' as const }, { label: 'Why this job?', type: 'text', options: [] as string[], value: null, source: 'missing' as const }] }))
+const applyFill = vi.fn(async (_k: string, _d: unknown[]) => ({ ok: true as const, value: 1 }))
+const autoStatus = vi.fn(async () => ({ ok: true as const, value: { queue: ['a', 'b'], nextAt: NOW, lastRoundAt: NOW, stopped: null as string | null } }))
+const autoReset = vi.fn(async () => ({ ok: true as const, value: null }))
 const markApplied = vi.fn(async () => ({ ok: true as const, value: null }))
-const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, person, refreshPerson, setAnswer, applyOpen, applyPress, applyClose, onChanged: vi.fn(() => () => undefined) } } }
+const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, person, refreshPerson, setAnswer, applyOpen, applyPress, applyClose, applyDraft, applyFill, autoStatus, autoReset, onChanged: vi.fn(() => () => undefined) } } }
 
 beforeEach(() => { saveSettings.mockClear(); run.mockClear(); agent.mockClear(); markApplied.mockClear(); applyOpen.mockClear(); applyPress.mockClear(); applyClose.mockClear(); localStorage.clear(); mock(state()) })
 afterEach(cleanup)
@@ -141,6 +146,24 @@ describe('Naukri agent, rail numbers, split and applied', () => {
     await waitFor(() => screen.getAllByTestId('naukri-job-card')); fireEvent.click(screen.getAllByText('Apply…')[0])
     await waitFor(() => screen.getByLabelText(/I want to apply/)); fireEvent.click(screen.getByLabelText(/I want to apply/))
     await act(async () => { fireEvent.click(screen.getByText('Press Apply on Naukri')) })
-    await waitFor(() => expect(screen.getByText('Notice period')).toBeTruthy()); expect(screen.getByText(/count it as applied/)).toBeTruthy()
+    await waitFor(() => expect(screen.getByTestId('naukri-drafts')).toBeTruthy()); expect((screen.getByLabelText('Answer to Notice period') as HTMLInputElement).value).toBe('Immediate')
+    expect(screen.getByText(/your saved answer/)).toBeTruthy(); expect(screen.getByText(/no answer yet/)).toBeTruthy(); expect(screen.getByText(/count it as applied/)).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Answer to Why this job?'), { target: { value: 'I like applied ML.' } })
+    await act(async () => { fireEvent.click(screen.getByText('Fill into the Naukri window')) })
+    expect(applyFill).toHaveBeenCalledWith('Python Developer', [expect.objectContaining({ value: 'Immediate' }), expect.objectContaining({ value: 'I like applied ML.' })]); await waitFor(() => screen.getByText(/Filled 1 of 2/))
+  })
+  it('the Auto apply tab shows the switch, the queue and every limit, and saves changes', async () => {
+    render(<NaukriControlPanel />)
+    await waitFor(() => screen.getByTestId('naukri-overview-tab')); fireEvent.click(screen.getByRole('tab', { name: /Auto apply/ }))
+    await waitFor(() => screen.getByTestId('naukri-auto-tab'))
+    expect(screen.getByText('Auto apply is off')).toBeTruthy()
+    fireEvent.click(screen.getByLabelText(/Auto apply is off/)); expect(saveSettings).toHaveBeenCalledWith({ autoApply: true, applyEnabled: true })
+    fireEvent.change(screen.getByLabelText('Gap at least (min)'), { target: { value: '8' } }); expect(saveSettings).toHaveBeenCalledWith({ gapMinMinutes: 8 })
+    fireEvent.change(screen.getByLabelText('Most per hour'), { target: { value: '3' } }); expect(saveSettings).toHaveBeenCalledWith({ maxPerHour: 3 })
+    fireEvent.change(screen.getByLabelText('Jobs per round'), { target: { value: '2' } }); expect(saveSettings).toHaveBeenCalledWith({ picksPerRound: 2 })
+    fireEvent.click(screen.getByLabelText(/Let my AI write answers/)); expect(saveSettings).toHaveBeenCalledWith({ aiAnswers: true })
+    fireEvent.change(screen.getByLabelText('Skip companies'), { target: { value: 'Bad Corp\n\nOther Ltd' } }); fireEvent.blur(screen.getByLabelText('Skip companies')); expect(saveSettings).toHaveBeenCalledWith({ skipCompanies: ['Bad Corp', 'Other Ltd'] })
+    fireEvent.click(screen.getByLabelText(/Quiet hours/)); expect(saveSettings).toHaveBeenCalledWith({ quietEnabled: true })
+    expect(screen.getByText('Nothing applied or tried yet.')).toBeTruthy()
   })
 })

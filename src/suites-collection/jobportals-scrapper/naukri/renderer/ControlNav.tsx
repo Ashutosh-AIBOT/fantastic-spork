@@ -1,7 +1,7 @@
 import React from 'react'
 import type { NaukriState } from '../../../../shared/contracts/ipc/naukri-api'
 
-export type Tab = 'overview' | 'profile' | 'searches' | 'schedule' | 'logs' | 'permissions'
+export type Tab = 'overview' | 'profile' | 'searches' | 'schedule' | 'auto' | 'logs' | 'permissions'
 
 /** The left rail: the options, each with a live counter, and a box saying how reading and applying work. */
 export function ControlNav({ tab, onTab, st }: { tab: Tab; onTab: (t: Tab) => void; st: NaukriState | null }): React.JSX.Element {
@@ -11,6 +11,7 @@ export function ControlNav({ tab, onTab, st }: { tab: Tab; onTab: (t: Tab) => vo
     ['profile', '👤', 'Profile', 'resumes'],
     ['searches', '🔎', 'Searches', String(s?.searches.length ?? 0)],
     ['schedule', '⏱️', 'Schedule', s?.enabled ? `every ${s.everyMinutes >= 60 ? `${s.everyMinutes / 60} h` : `${s.everyMinutes} min`}` : 'off'],
+    ['auto', '🤖', 'Auto apply', s?.autoApply ? 'on' : 'off'],
     ['logs', '🕷️', 'Logs', String(st?.runs.length ?? 0)],
     ['permissions', '🛡️', 'Permissions', s?.applyEnabled ? 'apply on' : 'apply off']
   ]

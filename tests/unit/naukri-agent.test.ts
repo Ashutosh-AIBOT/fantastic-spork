@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createNaukriAgent, applyCandidates } from '../../src/suites-collection/jobportals-scrapper/naukri'
+import { createNaukriAgent, applyCandidates, DEFAULT_SETTINGS } from '../../src/suites-collection/jobportals-scrapper/naukri'
 import type { NaukriJobView, NaukriPerson, NaukriSettings, NaukriState } from '../../src/shared/ipc-contract'
 
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/j', postedText: 'Just now', salaryText: null, snippet: 'About', firstSeen: '', lastSeen: '', score: 80, reasons: ['Title has python'], appliedAt: null, ...o })
-const settings: NaukriSettings = { enabled: true, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 3, maxPerHour: 5 }
+const settings: NaukriSettings = { ...DEFAULT_SETTINGS, searches: ['python'], dailyApplyCap: 3 }
 const state = (jobs: NaukriJobView[], o: Partial<NaukriState> = {}): NaukriState => ({ settings, jobs, runs: [{ at: '', trigger: 'manual', durationMs: 1, searches: [], scanned: 9, fresh: 4, blocked: null, newTitles: [] }], stats: { scrapedToday: 4, scrapedTotal: 50, appliedToday: 1, appliedTotal: 6 }, applyLog: [], running: false, progress: null, nextRunAt: null, profileReady: true, ...o })
 const jobs = [job({ title: 'Python Intern', score: 95, experience: '0-1 Yrs' }), job({ title: 'AI Engineer', score: 85 }), job({ title: 'Senior ML Lead', score: 90, experience: '5-9 Yrs' }), job({ title: 'Data Analyst', score: 50 }), job({ title: 'Applied Already', score: 99, appliedAt: 'x' })]
 const me: NaukriPerson = { name: 'Asha Rao', headline: 'Data Scientist', email: 'a@b.co', phone: '', summary: 'Python analyst.', skills: ['Python', 'SQL'], education: ['B.Tech, 2026'], experienceYears: 0, resumes: [{ file: 'a.pdf', role: 'Data Scientist' }], answers: { 'notice period': 'Immediate' }, updatedAt: null }
@@ -64,5 +64,21 @@ describe('naukri agent', () => {
     const ask = vi.fn(async () => 'ok'); await make({ ask, resumeText: async () => 'RESUME TEXT HERE' }).agent('what should I say about my projects?')
     const sys = (ask.mock.calls[0] as unknown as [Array<{ content: string }>])[0][0].content
     expect(sys).toMatch(/Asha Rao/); expect(sys).toMatch(/RESUME TEXT HERE/); expect(sys).toMatch(/never invent/)
+  })
+  it('starts and stops auto apply, with the limits spelled out; shows its status', async () => {
+    const auto = { status: vi.fn(async () => ({ queue: ['a', 'b'], nextAt: '2026-11-18T12:07:00Z', stopped: null })), reset: vi.fn(async () => undefined) }
+    const m = make({ auto })
+    const r = (await m.agent('start auto apply')).reply
+    expect(m.saveSettings).toHaveBeenCalledWith({ autoApply: true, applyEnabled: true }); expect(auto.reset).toHaveBeenCalled()
+    expect(r).toMatch(/6-9 minutes apart/); expect(r).toMatch(/at most 5 an hour and 3 a day/)
+    expect((await m.agent('stop auto apply')).reply).toBe('Auto apply is off.'); expect(m.saveSettings).toHaveBeenCalledWith({ autoApply: false })
+    expect((await make({ auto, state: async () => state(jobs, { settings: { ...settings, autoApply: true } }) }).agent('auto apply status')).reply).toMatch(/2 job\(s\) waiting/)
+    expect((await make({ auto: { ...auto, status: async () => ({ queue: [], nextAt: null, stopped: 'Naukri showed a check' }) }, state: async () => state(jobs, { settings: { ...settings, autoApply: true } }) }).agent('auto apply status')).reply).toMatch(/stopped: Naukri showed a check/)
+  })
+  it('tells what was applied, and points to the Apply button for one job', async () => {
+    const log = [{ at: '', key: 'k', title: 'AI Intern', company: 'Acme', state: 'applied', detail: 'sent' }, { at: '', key: 'k2', title: 'X', company: 'Y', state: 'skipped-questions', detail: 'asked' }]
+    expect((await make({ state: async () => state(jobs, { applyLog: log }) }).agent('what did you apply to?')).reply).toMatch(/1 applied today, 6 in total.*Latest: AI Intern at Acme/s)
+    expect((await make().agent('apply to job 1')).reply).toMatch(/Job 1 is .* Open Naukri Jobs.*Apply…/)
+    expect((await make().agent('apply to job 99')).reply).toMatch(/no job number 99/)
   })
 })

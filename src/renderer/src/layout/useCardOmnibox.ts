@@ -140,7 +140,7 @@ export function useCardOmnibox({
       if (basicActiveTab === 'teams' || basicActiveTab === 'c:teams') return 'https://teams.microsoft.com/v2/'
       if (basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp') return 'https://web.whatsapp.com'
       if (basicActiveTab?.startsWith('c:link:') || basicActiveTab?.startsWith('c:preset:')) {
-        const item = layoutItemsFor(settings.baseAppLayout, activeCardProject.cardType)
+        const item = layoutItemsFor(settings.baseAppLayout, activeCardProject.cardType, settings.jobCardLayout)
           .find((it) => `c:preset:${it.id}` === basicActiveTab)
         return item?.url || `https://${basicActiveTab}`
       }
@@ -148,7 +148,7 @@ export function useCardOmnibox({
       return `cosmic://${activeCardProject.name || 'project'}/${basicActiveTab}`
     }
     return browserUrl
-  }, [topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout])
+  }, [topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout, settings.jobCardLayout])
 
   const resolvedActiveTabTitle = useMemo(() => {
     if (topbarMode === 'browser') {
@@ -464,7 +464,7 @@ export function useCardOmnibox({
       })
     }
 
-    const basePresets = layoutItemsFor(appLayout, activeCardProject.cardType)
+    const basePresets = layoutItemsFor(appLayout, activeCardProject.cardType, settings.jobCardLayout)
     const handledAppIds = new Set<string>()
 
     basePresets.forEach((preset) => {
@@ -562,7 +562,7 @@ export function useCardOmnibox({
     })
 
     return tabsList
-  }, [activeCardProject, topbarMode, basicActiveTab, profiles, settings.sidebarLook, settings.baseAppLayout, setShowCompanyObservability, setActiveHub, setSidebarPanelMode])
+  }, [activeCardProject, topbarMode, basicActiveTab, profiles, settings.sidebarLook, settings.baseAppLayout, settings.jobCardLayout, setShowCompanyObservability, setActiveHub, setSidebarPanelMode])
 
   return {
     topbarMode,

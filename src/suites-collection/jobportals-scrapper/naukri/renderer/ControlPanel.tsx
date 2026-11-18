@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { AutoTab } from './AutoTab'
 import { ControlHeader } from './ControlHeader'
 import { ControlNav, type Tab } from './ControlNav'
 import { LogsTab } from './LogsTab'
@@ -22,6 +23,7 @@ export function NaukriControlPanel({ projectName = '', onClose }: { projectName?
           {error ? <p role="alert" className="nk-error">{error}</p> : null}
           {!state ? <p className="nk-empty">Loading…</p> : tab === 'overview' ? <OverviewTab st={state} />
             : tab === 'profile' ? <ProfileTab />
+            : tab === 'auto' ? <AutoTab st={state} onSave={save} />
             : tab === 'schedule' ? <ScheduleTab st={state} busy={busy} onSave={save} onRun={runNow} />
             : tab === 'searches' ? <SearchesTab s={state.settings} onSave={save} />
             : tab === 'logs' ? <LogsTab runs={state.runs} /> : <PermissionsTab s={state.settings} onSave={save} />}

@@ -106,6 +106,7 @@ export function normalizeAppSettings(parsed: Partial<AppSettings>): AppSettings 
         ? parsed.showObserverViewHeader
         : DEFAULT_APP_SETTINGS.showObserverViewHeader ?? false,
     baseAppLayout: resolveBaseAppLayout(parsed),
+    jobCardLayout: typeof parsed.jobCardLayout === 'string' && ['none', 'standard', 'extended', 'full', 'focus'].includes(parsed.jobCardLayout) ? (parsed.jobCardLayout as 'extended') : 'extended',
     layoutDefaultVersion: LAYOUT_DEFAULT_VERSION,
     showSidebarItemActions:
       typeof parsed.showSidebarItemActions === 'boolean'

@@ -1,3 +1,4 @@
+import { CardDefaultsTab } from './settings/global/CardDefaultsTab'
 import React from 'react'
 import { DeleteConfirmNoticeModal } from './DeleteConfirmNoticeModal'
 import { LogsObservabilityTab } from './LogsObservabilityTab'
@@ -215,11 +216,10 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
             {/* TAB: GENERAL / PREFERENCES */}
             {activeTab === 'general' && <GeneralTab c={c} />}
 
-            {/* TAB: DASHBOARD PREFERENCES */}
             {activeTab === 'dashboard' && <DashboardPrefsTab c={c} />}
 
-            {/* TAB: ADVANCE CONTROL */}
             {activeTab === 'advance' && <AdvanceTab c={c} />}
+            {activeTab === 'card-defaults' && <CardDefaultsTab c={c} />}
 
             {/* TAB: SIDEBAR & NAVIGATION */}
             {activeTab === 'sidebar' && <SidebarTab c={c} />}

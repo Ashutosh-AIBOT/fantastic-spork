@@ -63,21 +63,45 @@ export const BASE_APP_PRESETS: Record<BaseAppLayoutKey, BaseAppPresetItem[]> = {
   ]
 }
 
-/** Tabs of an Auto Job Apply card: the job portals only. No Slack, Teams or WhatsApp; the Dashboard and the Agent are always there. */
+/** Every job portal the Auto Job Apply card can show as a tab. */
 export const JOB_PORTAL_ITEMS: BaseAppPresetItem[] = [
   { id: 'naukri', name: 'Naukri', type: 'link', url: 'https://www.naukri.com', icon: '💼' },
   { id: 'linkedin', name: 'LinkedIn Jobs', type: 'link', url: 'https://www.linkedin.com/jobs', icon: '🔗' },
+  { id: 'indeed', name: 'Indeed', type: 'link', url: 'https://in.indeed.com', icon: '🔎' },
   { id: 'unstop', name: 'Unstop', type: 'link', url: 'https://unstop.com/jobs', icon: '🚀' },
   { id: 'internshala', name: 'Internshala', type: 'link', url: 'https://internshala.com/jobs/', icon: '🎓' },
-  { id: 'foundit', name: 'Foundit', type: 'link', url: 'https://www.foundit.in', icon: '🔎' },
+  { id: 'foundit', name: 'Foundit', type: 'link', url: 'https://www.foundit.in', icon: '🕵️' },
   { id: 'shine', name: 'Shine', type: 'link', url: 'https://www.shine.com', icon: '✨' },
   { id: 'timesjobs', name: 'TimesJobs', type: 'link', url: 'https://www.timesjobs.com', icon: '📰' },
   { id: 'instahyre', name: 'Instahyre', type: 'link', url: 'https://www.instahyre.com', icon: '🤝' }
 ]
 
-/** The tabs a card shows: its own set for an Auto Job Apply card, otherwise the chosen layout. */
-export function layoutItemsFor(layout: BaseAppLayoutKey | undefined, cardType?: string | null): BaseAppPresetItem[] {
-  return cardType === 'auto_job_apply' ? JOB_PORTAL_ITEMS : getBaseLayoutItems(layout)
+/** The five starting layouts of an Auto Job Apply card (the same keys as the Freelancer options). The Dashboard and the Agent are always there. */
+export type JobLayoutKey = BaseAppLayoutKey
+export const DEFAULT_JOB_LAYOUT: JobLayoutKey = 'extended'
+const portals = (...ids: string[]): BaseAppPresetItem[] => ids.map((id) => JOB_PORTAL_ITEMS.find((p) => p.id === id)!)
+const AI_TOOLS: BaseAppPresetItem[] = [
+  { id: 'claude', name: 'Claude', type: 'link', url: 'https://claude.ai', icon: '🤖' },
+  { id: 'chatgpt', name: 'ChatGPT', type: 'link', url: 'https://chatgpt.com', icon: '✨' }
+]
+export const JOB_LAYOUTS: Record<JobLayoutKey, BaseAppPresetItem[]> = {
+  none: [],
+  standard: portals('naukri', 'linkedin', 'indeed'),
+  extended: [...JOB_PORTAL_ITEMS],
+  full: [...JOB_PORTAL_ITEMS, ...AI_TOOLS],
+  focus: portals('internshala', 'unstop', 'naukri', 'indeed')
+}
+export const JOB_LAYOUT_OPTIONS: ReadonlyArray<{ value: JobLayoutKey; label: string }> = [
+  { value: 'none', label: 'Option 0: Minimal (Dashboard + Agent only, no portal tabs)' },
+  { value: 'standard', label: 'Option 1: Top 3 (Naukri, LinkedIn Jobs, Indeed)' },
+  { value: 'extended', label: 'Option 2 (Default): All portals (Naukri, LinkedIn, Indeed, Unstop, Internshala, Foundit, Shine, TimesJobs, Instahyre)' },
+  { value: 'full', label: 'Option 3: All portals + AI tools (Claude, ChatGPT)' },
+  { value: 'focus', label: 'Option 4: Fresher Focus (Internshala, Unstop, Naukri, Indeed)' }
+]
+
+/** The tabs a card shows: an Auto Job Apply card uses its own job layout, other cards the chosen layout. */
+export function layoutItemsFor(layout: BaseAppLayoutKey | undefined, cardType?: string | null, jobLayout?: JobLayoutKey): BaseAppPresetItem[] {
+  return cardType === 'auto_job_apply' ? JOB_LAYOUTS[jobLayout ?? DEFAULT_JOB_LAYOUT] ?? JOB_LAYOUTS[DEFAULT_JOB_LAYOUT] : getBaseLayoutItems(layout)
 }
 
 /** Any built-in tab by id: found in every layout and in the job portals. */

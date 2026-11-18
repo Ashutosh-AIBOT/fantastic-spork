@@ -38,6 +38,8 @@ export interface AppSettings {
   showProjectCardsInProfileMenu?: boolean
   /** Base layout presets for sidebar apps: none (empty), standard (Slack, Teams, WhatsApp), extended, full */
   baseAppLayout?: 'none' | 'standard' | 'extended' | 'full' | 'focus'
+  /** Starting layout of Auto Job Apply cards (Option 0-4, see JOB_LAYOUT_OPTIONS). Default Option 2. */
+  jobCardLayout?: 'none' | 'standard' | 'extended' | 'full' | 'focus'
   /** Internal: which default card layout this file was last migrated to (see main/app-settings-layout). */
   layoutDefaultVersion?: number
   /** When true, display quick actions (hide/remove) on sidebar items hover. Default: true. */
@@ -76,6 +78,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   showDashboardAttention: true,
   showDashboardDecisionVault: true,
   baseAppLayout: 'extended', // Option 2 (DEFAULT_BASE_APP_LAYOUT in shared/base-app-presets)
+  jobCardLayout: 'extended', // Option 2 (DEFAULT_JOB_LAYOUT in shared/base-app-presets)
   showSidebarItemActions: true,
   showSidebarProfileHideButton: false,
   showSidebarProfileNavButton: true,

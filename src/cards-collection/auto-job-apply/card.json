@@ -22,7 +22,7 @@
     },
     {
       "id": "standard",
-      "label": "Option 1: Top portals",
+      "label": "Option 1: Top 3",
       "tabs": [
         {
           "id": "naukri",
@@ -39,18 +39,11 @@
           "url": "https://www.linkedin.com/jobs"
         },
         {
-          "id": "unstop",
-          "name": "Unstop",
+          "id": "indeed",
+          "name": "Indeed",
           "type": "link",
-          "icon": "🚀",
-          "url": "https://unstop.com/jobs"
-        },
-        {
-          "id": "internshala",
-          "name": "Internshala",
-          "type": "link",
-          "icon": "🎓",
-          "url": "https://internshala.com/jobs/"
+          "icon": "🔎",
+          "url": "https://in.indeed.com"
         }
       ]
     },
@@ -73,6 +66,13 @@
           "url": "https://www.linkedin.com/jobs"
         },
         {
+          "id": "indeed",
+          "name": "Indeed",
+          "type": "link",
+          "icon": "🔎",
+          "url": "https://in.indeed.com"
+        },
+        {
           "id": "unstop",
           "name": "Unstop",
           "type": "link",
@@ -90,7 +90,7 @@
           "id": "foundit",
           "name": "Foundit",
           "type": "link",
-          "icon": "🔎",
+          "icon": "🕵️",
           "url": "https://www.foundit.in"
         },
         {
@@ -113,6 +113,123 @@
           "type": "link",
           "icon": "🤝",
           "url": "https://www.instahyre.com"
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "label": "Option 3: All portals + AI tools",
+      "tabs": [
+        {
+          "id": "naukri",
+          "name": "Naukri",
+          "type": "link",
+          "icon": "💼",
+          "url": "https://www.naukri.com"
+        },
+        {
+          "id": "linkedin",
+          "name": "LinkedIn Jobs",
+          "type": "link",
+          "icon": "🔗",
+          "url": "https://www.linkedin.com/jobs"
+        },
+        {
+          "id": "indeed",
+          "name": "Indeed",
+          "type": "link",
+          "icon": "🔎",
+          "url": "https://in.indeed.com"
+        },
+        {
+          "id": "unstop",
+          "name": "Unstop",
+          "type": "link",
+          "icon": "🚀",
+          "url": "https://unstop.com/jobs"
+        },
+        {
+          "id": "internshala",
+          "name": "Internshala",
+          "type": "link",
+          "icon": "🎓",
+          "url": "https://internshala.com/jobs/"
+        },
+        {
+          "id": "foundit",
+          "name": "Foundit",
+          "type": "link",
+          "icon": "🕵️",
+          "url": "https://www.foundit.in"
+        },
+        {
+          "id": "shine",
+          "name": "Shine",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://www.shine.com"
+        },
+        {
+          "id": "timesjobs",
+          "name": "TimesJobs",
+          "type": "link",
+          "icon": "📰",
+          "url": "https://www.timesjobs.com"
+        },
+        {
+          "id": "instahyre",
+          "name": "Instahyre",
+          "type": "link",
+          "icon": "🤝",
+          "url": "https://www.instahyre.com"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "link",
+          "icon": "🤖",
+          "url": "https://claude.ai"
+        },
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://chatgpt.com"
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "label": "Option 4: Fresher Focus",
+      "tabs": [
+        {
+          "id": "internshala",
+          "name": "Internshala",
+          "type": "link",
+          "icon": "🎓",
+          "url": "https://internshala.com/jobs/"
+        },
+        {
+          "id": "unstop",
+          "name": "Unstop",
+          "type": "link",
+          "icon": "🚀",
+          "url": "https://unstop.com/jobs"
+        },
+        {
+          "id": "naukri",
+          "name": "Naukri",
+          "type": "link",
+          "icon": "💼",
+          "url": "https://www.naukri.com"
+        },
+        {
+          "id": "indeed",
+          "name": "Indeed",
+          "type": "link",
+          "icon": "🔎",
+          "url": "https://in.indeed.com"
         }
       ]
     }

@@ -14,6 +14,8 @@ export interface NaukriAgentDeps {
   person: () => Promise<NaukriPerson>
   setAnswer: (label: string, value: string | null) => Promise<NaukriPerson>
   resumeText?: () => Promise<string>
+  /** Auto mode: where it is, and start it again after a stop. */
+  auto?: { status: () => Promise<{ queue: string[]; nextAt: string | null; stopped: string | null }>; reset: () => Promise<void> }
 }
 
 const num = (t: string, d: number): number => { const m = /\b(\d{1,3})\b/.exec(t); return m ? Number(m[1]) : d }
@@ -37,7 +39,22 @@ export function createNaukriAgent(d: NaukriAgentDeps) {
     const remember = /^(?:remember|save|set)\s+(?:that\s+)?(?:my\s+)?(.{2,40}?)\s+(?:is|=|:|to)\s+(.+)$/.exec(t) ?? /^my\s+(.{2,40}?)\s+is\s+(.+)$/.exec(t)
     if (remember && !/\b(name|skills?|resume)\b/.test(remember[1])) { await d.setAnswer(remember[1], message.trim().slice(message.toLowerCase().indexOf(remember[2]))); return ok(`Saved: ${remember[1]} = ${remember[2]}. I will use it when Naukri asks.`) }
     if (/\b(about me|about myself|myself|who am i|my (resume|profile|skills|background|answers))\b/.test(t) || /what do you know/.test(t)) return ok(aboutAnswer(await d.person()))
+    if (/\bauto\b/.test(t) && /\b(start|turn on|enable|begin)\b/.test(t)) {
+      const s = await d.saveSettings({ autoApply: true, applyEnabled: true }); await d.auto?.reset()
+      return ok(`Auto apply is on. Each ${s.roundEveryMinutes} minutes I pick up to ${s.picksPerRound} best jobs and apply one by one, ${s.gapMinMinutes}-${s.gapMaxMinutes} minutes apart, at most ${s.maxPerHour} an hour and ${s.dailyApplyCap} a day. I skip a job that asks something I have no answer for, and I stop at any Naukri check. Say "stop auto apply" any time.`)
+    }
+    if (/\bauto\b/.test(t) && /\b(stop|turn off|disable|pause)\b/.test(t)) { await d.saveSettings({ autoApply: false }); return ok('Auto apply is off.') }
+    if (/\b(auto|queue|next)\b.*\b(status|apply|job)\b|what('s| is) next/.test(t) && !/\b(best|top)\b/.test(t)) {
+      const a = await d.auto?.status(); const s0 = await d.state()
+      return ok(!s0.settings.autoApply ? 'Auto apply is off.' : a?.stopped ? `Auto apply stopped: ${a.stopped}` : `Auto apply is on. ${a?.queue.length ?? 0} job(s) waiting${a?.nextAt ? `, the next at ${new Date(a.nextAt).toLocaleTimeString()}` : ''}.`)
+    }
     const st = await d.state(); const years = await d.years()
+    if (/(what|which).*(did you apply|have i applied|applied)|apply (log|history)/.test(t)) {
+      const sent = st.applyLog.filter((e) => e.state === 'applied')
+      return ok(`${st.stats.appliedToday} applied today, ${st.stats.appliedTotal} in total.${sent.length ? `\nLatest: ${sent.slice(0, 5).map((e) => `${e.title} at ${e.company}`).join('; ')}` : ''}${st.applyLog[0] && st.applyLog[0].state !== 'applied' ? `\nLast attempt: ${st.applyLog[0].state} — ${st.applyLog[0].detail}` : ''}`)
+    }
+    const applyTo = /\bapply\b\s*(?:to|for)?\s*(?:job|number|no\.?|#)?\s*(\d{1,3})\b/.exec(t)
+    if (applyTo) { const j = [...st.jobs].sort((x, y) => y.score - x.score)[Number(applyTo[1]) - 1]; return ok(j ? `Job ${applyTo[1]} is ${j.title} at ${j.company}. Open Naukri Jobs, find it and press "Apply…": it opens the job in a window you can watch and I will answer the questions from your resume. Or say "start auto apply" and I will do the best ones for you.` : `I have no job number ${applyTo[1]}.`) }
     if (/\b(detail|details|read|about|open)\b/.test(t) && /\d/.test(t)) return ok(detailAnswer(st, num(t, 1)))
     if (/(how many|today|total|stats|numbers|scraped|applied)/.test(t) && !/\b(apply|should)\b/.test(t)) return ok(statsAnswer(st))
     if (/\b(apply|best|top|recommend|which jobs?)\b/.test(t)) return ok(applyAnswer(st, years, Math.min(15, num(t, 5))))

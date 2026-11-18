@@ -1,3 +1,4 @@
+import { useJobLayout } from '../../../renderer/src/lib/use-job-layout'
 import React, { useMemo, useState, useEffect } from 'react'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../../renderer/src/hooks/useProfiles'
@@ -6,7 +7,6 @@ import { layoutItemsFor, type BaseAppLayoutKey } from '../../../shared/base-app-
 import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
-
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
   onNewProject?: () => void
@@ -40,6 +40,7 @@ export function BasicSidebarProjectTree({
   onNewProject,
   onToast
 }: BasicSidebarProjectTreeProps): React.JSX.Element {
+  const jobLayout = useJobLayout()
   const snapshot = useDashboardStore((s) => s.snapshot)
   const loadSnapshot = useDashboardStore((s) => s.loadSnapshot)
   const setPinnedOrder = useDashboardStore((s) => s.setPinnedOrder)
@@ -101,7 +102,6 @@ export function BasicSidebarProjectTree({
     }
   }, [cosmicSelectedCardId, activeProjects, setBasicNavigation])
 
-  // Preset links based on baseAppLayout setting (standard = option 1, extended = option 2, full = option 3)
   const toggleProjectExpand = (projectId: string, e: React.MouseEvent): void => {
     e.stopPropagation()
     setExpandedProjects((prev) => {
@@ -356,7 +356,7 @@ export function BasicSidebarProjectTree({
                   })()}
 
                   {/* 3. Preset Apps/Links (Slack, Teams, WhatsApp, etc.) */}
-                  {layoutItemsFor(baseAppLayout, project.cardType).map((preset) => {
+                  {layoutItemsFor(baseAppLayout, project.cardType, jobLayout).map((preset) => {
                     const tabKey = preset.appId ?? `c:preset:${preset.id}`
                     const isActive = isSelectedProject && basicActiveTab === tabKey
 

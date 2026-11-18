@@ -25,6 +25,20 @@ export interface NaukriSettings {
   applyEnabled: boolean; dailyApplyCap: number
   /** Most applications in one hour. */
   maxPerHour: number
+  /** Auto mode: every round the app picks the best jobs and applies one by one with a random gap. Off until the person turns it on. */
+  autoApply: boolean
+  /** How many jobs one round picks, and how often a round starts (minutes). */
+  picksPerRound: number; roundEveryMinutes: number
+  /** The random gap between two applications (minutes). */
+  gapMinMinutes: number; gapMaxMinutes: number
+  /** Auto mode may use answers written by the person's AI (from the resume). Off: auto mode only uses saved answers and profile facts, and skips a job that asks anything else. */
+  aiAnswers: boolean
+  /** Lowest fit a job needs to be applied to. */
+  minApplyFit: number
+  /** Never apply to these companies, or to jobs whose title has these words. */
+  skipCompanies: string[]; skipWords: string[]
+  /** No applying between these hours (0-23) when quiet hours are on. */
+  quietEnabled: boolean; quietFrom: number; quietTo: number
 }
 
 /** One run of the scraper, for the log. */
@@ -60,6 +74,11 @@ export interface NaukriApplyOpened { title: string; company: string; state: stri
 /** The result of pressing Apply: refused (with the reason) or what Naukri showed. */
 export type NaukriApplyPressed = { ok: false; reason: string } | { ok: true; state: string; detail: string; questions: Array<{ label: string; type: string; options: string[] }> }
 
+/** One drafted answer for a Naukri question, with where it came from. */
+export interface NaukriDraft { label: string; type: string; options: string[]; value: string | null; source: 'saved' | 'profile' | 'ai' | 'missing' }
+/** Where auto mode is: the jobs waiting, when the next application is due, and why it stopped (if it did). */
+export interface NaukriAutoStatus { queue: string[]; nextAt: string | null; lastRoundAt: string | null; stopped: string | null }
+
 export interface NaukriAgentTurn { role: 'user' | 'agent'; text: string }
 
 export interface NaukriState {
@@ -83,6 +102,12 @@ export interface NaukriApi {
   /** Press Apply on the open job, after every limit is checked. Only called after the person confirmed. */
   applyPress: (key: string) => Promise<NaukriResult<NaukriApplyPressed>>
   applyClose: () => Promise<NaukriResult<null>>
+  /** Draft answers for the questions Naukri asked after Apply was pressed (saved answers, profile, then the person's AI). */
+  applyDraft: (key: string) => Promise<NaukriResult<NaukriDraft[]>>
+  /** Put answers into the open Naukri window (never submits). Returns how many fields were filled. */
+  applyFill: (key: string, drafts: NaukriDraft[]) => Promise<NaukriResult<number>>
+  autoStatus: () => Promise<NaukriResult<NaukriAutoStatus>>
+  autoReset: () => Promise<NaukriResult<null>>
   /** The person applied to a job (or undoes it). */
   markApplied: (key: string, applied: boolean) => Promise<NaukriResult<null>>
   /** Ask the Naukri agent; it reads the saved jobs and answers, and can run a search or change the schedule. */

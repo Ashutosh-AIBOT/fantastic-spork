@@ -1,4 +1,5 @@
 // Card-level state of the workspace sidebar: look, layout, auth flags, scrape action, resize.
+import { useJobLayout } from '../../../../renderer/src/lib/use-job-layout'
 import { useRef, useMemo, useState, useEffect } from 'react'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import type { AppSettings } from '../../../../shared/ipc-contract'
@@ -15,7 +16,7 @@ export function useSidebarCardState({ projectId = '', sources = [], view, nav, c
   const asideRef = useRef<HTMLElement>(null)
   const { layout } = useSidebarLayout(projectId)
   const profiles = useProfileStore((s) => s.profiles)
-  const [appLook, setAppLook] = useState<'minimal' | 'ancient' | 'new-cosmic' | 'basic'>('ancient')
+  const jobLayout = useJobLayout(); const [appLook, setAppLook] = useState<'minimal' | 'ancient' | 'new-cosmic' | 'basic'>('ancient')
   const [baseAppLayout, setBaseAppLayout] = useState<BaseAppLayoutKey>(propBaseAppLayout ?? 'extended')
   const [cardSlackAuth, setCardSlackAuth] = useState<boolean>(false)
   const [cardAuth, setCardAuth] = useState<{
@@ -152,8 +153,7 @@ export function useSidebarCardState({ projectId = '', sources = [], view, nav, c
       window.removeEventListener('orbit:settings-changed', handleCustom)
     }
   }, [])
-
-  const baseItems = useMemo(() => layoutItemsFor(baseAppLayout, snapshot?.projects?.find((p) => p.project.id === projectId)?.project.cardType), [baseAppLayout, snapshot, projectId])
+  const baseItems = useMemo(() => layoutItemsFor(baseAppLayout, snapshot?.projects?.find((p) => p.project.id === projectId)?.project.cardType, jobLayout), [baseAppLayout, snapshot, projectId, jobLayout])
 
   const isMinimal =
     layout.mode === 'minimal' ||

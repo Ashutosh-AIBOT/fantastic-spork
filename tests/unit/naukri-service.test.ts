@@ -93,4 +93,9 @@ describe('naukri service', () => {
     expect(s.stats).toMatchObject({ appliedToday: 1, appliedTotal: 1 }); expect(s.jobs.find((j) => j.appliedAt)?.key).toBe(s.jobs[0].key)
     await svc.markApplied(s.jobs[0].key, false); expect((await svc.state()).stats.appliedTotal).toBe(0)
   })
+  it('cleans the auto-apply settings: the gap never inverts, lists are lowercase and unique, auto and AI answers start off', () => {
+    expect(DEFAULT_SETTINGS).toMatchObject({ autoApply: false, aiAnswers: false, picksPerRound: 5, maxPerHour: 5, gapMinMinutes: 6, gapMaxMinutes: 9, quietEnabled: false })
+    const c = cleanSettings({ gapMinMinutes: 12, gapMaxMinutes: 5, picksPerRound: 99, maxPerHour: 99, skipCompanies: ['Bad Corp', 'bad corp', ' '], minApplyFit: 500, quietFrom: 30 }, DEFAULT_SETTINGS)
+    expect(c).toMatchObject({ gapMinMinutes: 12, gapMaxMinutes: 12, picksPerRound: 10, maxPerHour: 10, skipCompanies: ['bad corp'], minApplyFit: 100, quietFrom: 23 })
+  })
 })

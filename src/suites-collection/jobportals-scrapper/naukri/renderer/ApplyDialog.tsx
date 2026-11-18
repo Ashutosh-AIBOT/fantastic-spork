@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { QuestionDrafts } from './QuestionDrafts'
 import { useApply } from './use-apply'
 
 const MEANING: Record<string, string> = {
@@ -30,7 +31,7 @@ export function ApplyDialog({ job, applyEnabled, onClose, onApplied }: { job: { 
         {phase.kind === 'done' ? (phase.result.ok ? <>
           <p>{MEANING[phase.result.state] ?? phase.result.detail}</p><p className="nk-note">{phase.result.detail}</p>
           {phase.result.questions.length ? <ul className="nk-toplist">{phase.result.questions.map((q, i) => <li key={i}><div><b>{q.label}</b><small>{q.type}{q.options.length ? `: ${q.options.join(' / ')}` : ''}</small></div></li>)}</ul> : null}
-          {phase.result.state === 'questions' ? <><p className="nk-note">The Naukri window is still open: answer there yourself. Press the button below when you finished and Naukri accepted it.</p><button type="button" onClick={() => { onApplied(job.key); leave() }}>I finished — count it as applied</button></> : null}
+          {phase.result.state === 'questions' ? <><QuestionDrafts jobKey={job.key} /><p className="nk-note">The Naukri window is still open. Press the button below when Naukri accepted your answers.</p><button type="button" onClick={() => { onApplied(job.key); leave() }}>I finished — count it as applied</button></> : null}
         </> : <p role="alert" className="nk-error">{phase.result.reason}</p>) : null}
         <div className="nk-row"><button type="button" onClick={leave}>{phase.kind === 'done' || phase.kind === 'error' ? 'Close' : 'Cancel'}</button></div>
       </div>
