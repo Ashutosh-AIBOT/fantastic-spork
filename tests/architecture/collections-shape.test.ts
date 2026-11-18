@@ -33,7 +33,7 @@ const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
  * checks are relaxed, and only for the exact paths below.
  */
 const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobportals-scrapper', 'leads-scrapper']
-const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
+const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'jobportals-scrapper/shared-jobportal', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
 const isScraperSupport = (p: string): boolean =>
   SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/'))
 
@@ -109,7 +109,11 @@ describe('isolation between siblings', () => {
           (SCRAPER_GROUPS.some((g) => mine === `${g}/sites`) && theirs === KIT) ||
           // an engine loads the sites of its own group
           (mine === 'domains-scrapper/domain-engine' && theirs === 'domains-scrapper/sites') ||
-          (mine === 'jobportals-scrapper/job-engine' && theirs === 'jobportals-scrapper/sites')
+          (mine === 'jobportals-scrapper/job-engine' && theirs === 'jobportals-scrapper/sites') ||
+          // the job framework uses the kit; every job-portal suite uses the framework and the kit; the engine loads the portal suites of its group
+          (mine === 'jobportals-scrapper/shared-jobportal' && theirs === KIT) ||
+          (mine.startsWith('jobportals-scrapper/') && !['jobportals-scrapper/job-engine', 'jobportals-scrapper/sites'].includes(mine) && (theirs === KIT || theirs === 'jobportals-scrapper/shared-jobportal')) ||
+          (mine === 'jobportals-scrapper/job-engine' && Boolean(theirs?.startsWith('jobportals-scrapper/')))
         if (theirs && theirs !== mine && !viaIndex && !scraperAllowed) {
           found.push(`${relative(SRC_ROOT, file)} -> ${spec}`)
         }
