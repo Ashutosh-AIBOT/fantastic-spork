@@ -1,0 +1,386 @@
+{
+  "about": "Real numbers for the Observatory pages, keyed by planet id from cosmos.json. A planet with no entry shows 'No data yet'. Update asOf and source when you change numbers.",
+  "asOf": "2025",
+  "source": "NASA Planetary Fact Sheet; UN World Population Prospects 2024 (rounded)",
+  "planets": {
+    "mercury": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "4,879 km"
+        },
+        {
+          "label": "Mass",
+          "value": "3.30 × 10²³ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "59 Earth days"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "88 Earth days"
+        },
+        {
+          "label": "Moons",
+          "value": "0"
+        },
+        {
+          "label": "Average temperature",
+          "value": "167 °C"
+        },
+        {
+          "label": "Gravity",
+          "value": "3.7 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live here.",
+        "headline": [],
+        "top": []
+      }
+    },
+    "venus": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "12,104 km"
+        },
+        {
+          "label": "Mass",
+          "value": "4.87 × 10²⁴ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "243 Earth days (backwards)"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "225 Earth days"
+        },
+        {
+          "label": "Moons",
+          "value": "0"
+        },
+        {
+          "label": "Average temperature",
+          "value": "464 °C"
+        },
+        {
+          "label": "Gravity",
+          "value": "8.9 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live here.",
+        "headline": [],
+        "top": []
+      }
+    },
+    "earth": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "12,756 km"
+        },
+        {
+          "label": "Mass",
+          "value": "5.97 × 10²⁴ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "24 hours"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "365.25 days"
+        },
+        {
+          "label": "Moons",
+          "value": "1 (the Moon)"
+        },
+        {
+          "label": "Average temperature",
+          "value": "15 °C"
+        },
+        {
+          "label": "Gravity",
+          "value": "9.8 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "About 8.2 billion people live on Earth.",
+        "headline": [
+          {
+            "label": "Population (2025)",
+            "value": "≈ 8.2 billion"
+          },
+          {
+            "label": "Growth per year",
+            "value": "≈ 0.9 %"
+          },
+          {
+            "label": "Median age",
+            "value": "≈ 30 years"
+          }
+        ],
+        "top": [
+          {
+            "name": "India",
+            "value": "≈ 1.46 billion"
+          },
+          {
+            "name": "China",
+            "value": "≈ 1.42 billion"
+          },
+          {
+            "name": "United States",
+            "value": "≈ 347 million"
+          },
+          {
+            "name": "Indonesia",
+            "value": "≈ 285 million"
+          },
+          {
+            "name": "Pakistan",
+            "value": "≈ 255 million"
+          }
+        ],
+        "topTitle": "Five most populous countries"
+      },
+      "growth": {
+        "title": "World population (billions)",
+        "unit": "billion",
+        "series": [
+          {
+            "year": 1950,
+            "value": 2.5
+          },
+          {
+            "year": 1960,
+            "value": 3.0
+          },
+          {
+            "year": 1970,
+            "value": 3.7
+          },
+          {
+            "year": 1980,
+            "value": 4.4
+          },
+          {
+            "year": 1990,
+            "value": 5.3
+          },
+          {
+            "year": 2000,
+            "value": 6.1
+          },
+          {
+            "year": 2010,
+            "value": 7.0
+          },
+          {
+            "year": 2020,
+            "value": 7.8
+          },
+          {
+            "year": 2025,
+            "value": 8.2
+          },
+          {
+            "year": 2050,
+            "value": 9.7,
+            "projected": true
+          }
+        ],
+        "note": "2050 is a UN projection. The UN expects the peak, about 10.3 billion, in the 2080s."
+      }
+    },
+    "mars": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "6,792 km"
+        },
+        {
+          "label": "Mass",
+          "value": "6.42 × 10²³ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "24 h 37 min"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "687 Earth days"
+        },
+        {
+          "label": "Moons",
+          "value": "2 (Phobos, Deimos)"
+        },
+        {
+          "label": "Average temperature",
+          "value": "−65 °C"
+        },
+        {
+          "label": "Gravity",
+          "value": "3.7 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live on Mars yet. Only rovers and orbiters work there.",
+        "headline": [],
+        "top": []
+      }
+    },
+    "jupiter": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "142,984 km"
+        },
+        {
+          "label": "Mass",
+          "value": "1.898 × 10²⁷ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "9 h 56 min"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "11.9 Earth years"
+        },
+        {
+          "label": "Moons",
+          "value": "95+"
+        },
+        {
+          "label": "Average temperature",
+          "value": "−110 °C (cloud tops)"
+        },
+        {
+          "label": "Gravity",
+          "value": "23.1 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live here.",
+        "headline": [],
+        "top": []
+      }
+    },
+    "saturn": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "120,536 km"
+        },
+        {
+          "label": "Mass",
+          "value": "5.68 × 10²⁶ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "10 h 42 min"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "29.4 Earth years"
+        },
+        {
+          "label": "Moons",
+          "value": "274"
+        },
+        {
+          "label": "Average temperature",
+          "value": "−140 °C (cloud tops)"
+        },
+        {
+          "label": "Gravity",
+          "value": "9.0 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live here.",
+        "headline": [],
+        "top": []
+      }
+    },
+    "uranus": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "51,118 km"
+        },
+        {
+          "label": "Mass",
+          "value": "8.68 × 10²⁵ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "17 h 14 min (sideways)"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "84 Earth years"
+        },
+        {
+          "label": "Moons",
+          "value": "29"
+        },
+        {
+          "label": "Average temperature",
+          "value": "−195 °C"
+        },
+        {
+          "label": "Gravity",
+          "value": "8.7 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live here.",
+        "headline": [],
+        "top": []
+      }
+    },
+    "neptune": {
+      "stats": [
+        {
+          "label": "Diameter",
+          "value": "49,528 km"
+        },
+        {
+          "label": "Mass",
+          "value": "1.02 × 10²⁶ kg"
+        },
+        {
+          "label": "Day (one rotation)",
+          "value": "16 h 6 min"
+        },
+        {
+          "label": "Year (one orbit)",
+          "value": "164.8 Earth years"
+        },
+        {
+          "label": "Moons",
+          "value": "16"
+        },
+        {
+          "label": "Average temperature",
+          "value": "−200 °C"
+        },
+        {
+          "label": "Gravity",
+          "value": "11.0 m/s²"
+        }
+      ],
+      "people": {
+        "summary": "No people live here.",
+        "headline": [],
+        "top": []
+      }
+    }
+  }
+}

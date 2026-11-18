@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
 import { useCosmos, useOnEarth } from '../../../lib/cosmos'
 import { NavModeButton } from './NavModeButton'
+import { Observatory } from './Observatory'
 
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
@@ -51,6 +52,7 @@ export function CosmosPath(): React.JSX.Element {
       <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => pick('arm', id)} />
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />
+      <Observatory />
       {onEarth ? <NavModeButton /> : null}
     </>
   )
