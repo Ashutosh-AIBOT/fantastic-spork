@@ -47,3 +47,6 @@ export function useHomeView(): boolean {
   const mode = useNavMode((s) => s.mode)
   return !shows || mode === 'home'
 }
+
+/** The title of the start tab in the Home view: Home on Earth, Coming soon anywhere else. */
+export const homeTabTitle = (): string => (isEarth(useCosmos.getState().path) ? 'Home' : 'Coming soon')

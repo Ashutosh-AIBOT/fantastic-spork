@@ -1,5 +1,5 @@
 import React from 'react'
-import { useNavMode } from '../../lib/nav-mode'
+import { useHomeView } from '../../lib/cosmos'
 import { useCardsMode } from '../../lib/cards-mode'
 import { useOmniboxBar } from './omnibox-bar/useOmniboxBar'
 import { OmniboxBarCosmicTabStrip1 } from './omnibox-bar/OmniboxBarCosmicTabStrip1'
@@ -11,7 +11,7 @@ export type { OmniboxBarProps }
 
 export const OmniboxBar: React.FC<OmniboxBarProps> = (props) => {
   const c = useOmniboxBar(props)
-  const home = useNavMode((s) => s.mode) === 'home'
+  const home = useHomeView()
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   return (
     <header className="cosmic-topbar" aria-label="Browser navigation and tabs">

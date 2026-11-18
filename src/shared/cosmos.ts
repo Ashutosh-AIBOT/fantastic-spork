@@ -17,6 +17,11 @@ export const armsOf = (galaxyId: string): CosmosArm[] => live(galaxies().find((g
 export const systemsOf = (armId: string): CosmosSystem[] => live(GALAXIES.flatMap((g) => g.arms).find((a) => a.id === armId)?.systems ?? [])
 export const planetsOf = (systemId: string): CosmosItem[] => live(GALAXIES.flatMap((g) => g.arms).flatMap((a) => a.systems).find((s) => s.id === systemId)?.planets ?? [])
 
+/** The name of the deepest place chosen (a planet, or the galaxy when nothing real lies below it). */
+export function placeName(p: CosmosPath): string {
+  return planetsOf(p.system).find((x) => x.id === p.planet)?.name ?? systemsOf(p.arm).find((x) => x.id === p.system)?.name ?? armsOf(p.galaxy).find((x) => x.id === p.arm)?.name ?? galaxies().find((x) => x.id === p.galaxy)?.name ?? ''
+}
+
 /** Earth is where Home and the working spaces live. */
 export const isEarth = (p: CosmosPath): boolean => p.galaxy === HOME_PATH.galaxy && p.arm === HOME_PATH.arm && p.system === HOME_PATH.system && p.planet === HOME_PATH.planet
 

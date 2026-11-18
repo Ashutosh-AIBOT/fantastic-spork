@@ -4,6 +4,6 @@
 
 **Interface:** `NavModeButton`, `CompanyButton`, `HomeMessage`. The mode lives in `lib/nav-mode.ts`; sections come from `shared/company-tree.ts` (`groupCardsByType`); company filtering from `shared/company-scope.ts`.
 
-**Rules:** Four buttons in Company mode: mode, company, profile, card. Home shows only the mode button (no company, profile or card selectors, no sidebars). The buttons only call the existing selection handlers.
+**Rules:** Cards, profiles, working spaces and sidebars show only on Earth › Planet People (`useHomeView` in `lib/cosmos.ts` decides); anywhere else the Home view shows a Coming soon page. Four buttons in Company mode: mode, company, profile, card. Home shows only the mode button (no company, profile or card selectors, no sidebars). The buttons only call the existing selection handlers.
 
 **Test:** `npx vitest run tests/ui/nav-mode tests/unit/company-tree.test.ts tests/unit/nav-mode.test.ts`.

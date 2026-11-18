@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useNavMode } from '../lib/nav-mode'
+import { useHomeView } from '../lib/cosmos'
 
 interface Hooks {
   activeTabId: string
@@ -12,7 +12,7 @@ interface Hooks {
 
 /** Moves the app between Home (browser tabs only) and Company (cards) when the mode changes, and once at start if Home was saved. */
 export function useNavModeSync(h: Hooks): void {
-  const mode = useNavMode((s) => s.mode)
+  const mode = useHomeView() ? 'home' : 'company'
   const started = useRef(false)
   const latest = useRef(h)
   latest.current = h

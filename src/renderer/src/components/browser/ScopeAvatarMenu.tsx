@@ -3,7 +3,7 @@ import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { AvatarMenuBody } from './avatar-menu/AvatarMenuBody'
-import { useNavMode } from '../../lib/nav-mode'
+import { useHomeView } from '../../lib/cosmos'
 
 interface ScopeAvatarMenuProps {
   activeCompany: Company | null
@@ -94,7 +94,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
 
   const profileName = activeProfile?.customName || activeProfile?.displayName || 'Work'
   const profileInitial = (profileName.trim().charAt(0) || '?').toUpperCase()
-  const home = useNavMode((st) => st.mode) === 'home'
+  const home = useHomeView()
 
   return (
     <div style={{ position: 'relative', display: 'inline-block' }} ref={dropdownRef}>

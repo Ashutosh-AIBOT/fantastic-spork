@@ -1,11 +1,11 @@
 import React from 'react'
 import { ScopeAvatarMenu } from '../ScopeAvatarMenu'
 import { ChromiumColonMenu } from '../ChromiumColonMenu'
-import { useNavMode } from '../../../lib/nav-mode'
+import { useHomeView } from '../../../lib/cosmos'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
-  const home = useNavMode((s) => s.mode) === 'home'
+  const home = useHomeView()
   const { activeCompany, companies, activeProfile, profiles, allProjects, onSelectProject, onNewTab, onNavigate, onGoBack, onGoForward, onReload, onSelectCompany, onCreateCompany, onSelectProfile, onToggleRightSidebar, _onToggleFullScreen, onOpenObservability, onOpenAddProfile, onOpenSettings, sidebarButtons, onNewProject, onObserver, onOpenProfilesHub, showProjectCards, onRenameProject, inputValue, setInputValue, handleKeyDown } = c
   return (
     <>

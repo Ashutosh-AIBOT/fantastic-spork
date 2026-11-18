@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { isPowerOn } from '../../../shared/powers'
 import { suiteRegistry } from '../../../shared/suites'
-import { useNavMode } from '../lib/nav-mode'
+import { useHomeView } from '../lib/cosmos'
 import { useCardsMode } from '../lib/cards-mode'
 import { useAddPowerUi } from '../lib/add-power-ui'
 import type { AppId } from '../../../shared/types'
@@ -19,7 +19,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const powerProject = activeCardProject ?? resolvedActiveCardProject
   const suiteId = activePlatformControl?.platform
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId), projectId: powerProject.id } : null
-  const home = useNavMode((s) => s.mode) === 'home'
+  const home = useHomeView()
   const hubMode = useCardsMode((s) => s.mode) === 'hub' && !home
   // Site tabs are native views drawn above the page: hide them while the hub page is shown, bring them back after.
   useEffect(() => {

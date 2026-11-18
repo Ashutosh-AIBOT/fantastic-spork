@@ -6,7 +6,7 @@ import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company
 import { groupProfilesByKind } from '../../../../../shared/company-tree'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useCardsMode } from '../../../lib/cards-mode'
-import { useNavMode } from '../../../lib/nav-mode'
+import { useHomeView } from '../../../lib/cosmos'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useDomainPick } from '../../../lib/domain-pick'
 import { KNOWLEDGE_DOMAINS, domainByNumber } from '../../../../../shared/knowledge-domains'
@@ -38,7 +38,7 @@ const Current = ({ icon, label, testId }: { icon: string; label: string; testId?
 
 /** The avatar menu in order: mode, working space, cards type, profile, card, settings. Each section shows what is current; buttons add or switch. */
 export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
-  const mode = useNavMode((s) => s.mode)
+  const mode = useHomeView() ? 'home' : 'company'
   const cardsMode = useCardsMode((s) => s.mode)
   const [switchSpace, setSwitchSpace] = useState(false)
   const [switchCard, setSwitchCard] = useState(false)

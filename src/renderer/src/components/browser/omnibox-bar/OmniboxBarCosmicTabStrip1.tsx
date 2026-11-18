@@ -5,7 +5,7 @@ import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton } from '../nav-mode'
-import { useHomeView } from '../../../lib/cosmos'
+import { homeTabTitle, useHomeView } from '../../../lib/cosmos'
 import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
@@ -221,7 +221,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                   <span className="cosmic-tab-favicon">
                     {tab.url.includes('claude') ? '🤖' : tab.url.includes('whatsapp') ? '🟢' : '🌐'}
                   </span>
-                  <span className="cosmic-tab-title">{home && tab.id === 'tab_start' && !tab.url ? 'Home' : tab.title || 'New Tab'}</span>
+                  <span className="cosmic-tab-title">{home && tab.id === 'tab_start' && !tab.url ? homeTabTitle() : tab.title || 'New Tab'}</span>
                   {tabs.length > 1 && (
                     <button
                       type="button"
