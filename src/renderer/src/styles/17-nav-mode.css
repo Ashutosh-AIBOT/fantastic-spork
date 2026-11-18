@@ -42,3 +42,6 @@
 .cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:focus-within .cosmic-navbar-selector-btn .cosmos-you,
 .cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:has(.cosmic-navbar-dropdown-menu) .cosmic-navbar-selector-btn .cosmos-you { display: inline; }
 .domain-no { display: inline-block; min-width: 22px; margin-right: 4px; text-align: right; color: #818cf8; font-weight: 700; }
+/* The Add card row sticks to the bottom of the card dropdown: the cards scroll, this button never does. */
+.cosmic-navbar-dropdown-menu .cosmic-navbar-dropdown-footer { position: sticky; bottom: -6px; margin: 6px -6px -6px; padding: 6px; background: #181920; border-top: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0 0 8px 8px; }
+.cosmic-navbar-add-card { font-weight: 650; color: #a5b4fc; }

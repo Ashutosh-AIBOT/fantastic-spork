@@ -1,0 +1,74 @@
+import React from 'react'
+import { groupCardsByType } from '../../../../../shared/company-tree'
+import type { DashboardProject } from '../../../../../shared/dashboard-contract'
+import type { ProfileKind } from '../../../../../shared/contracts/profiles'
+import { useCreateCardUi } from '../../../lib/create-card-ui'
+import type { OmniboxBarCtx } from './useOmniboxBar'
+
+export interface CardDropdownProps {
+  c: OmniboxBarCtx
+  visibleCards: DashboardProject[]
+  /** An Observer or Global profile: the dropdown has one entry, the profile itself. */
+  special: boolean
+  specialKind: ProfileKind | null
+  specialName: string
+  domainFiltered: boolean
+}
+
+/** The project card dropdown. The cards scroll; the Add card button is always the last row and never scrolls away, even when there are no cards. */
+export function CardDropdown({ c, visibleCards, special, specialKind, specialName, domainFiltered }: CardDropdownProps): React.JSX.Element {
+  const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef } = c
+  return (
+    <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
+      <button
+        type="button"
+        className={`cosmic-navbar-selector-btn cosmic-card-selector-btn ${activeProjectName ? 'has-card' : ''}`}
+        onClick={() => { setCardDropdownOpen((prev) => !prev); setProfileDropdownOpen(false) }}
+        title={special ? `Current: ${specialName}` : activeProjectName ? `Active Card: ${activeProjectName}` : 'Select Project Card'}
+        aria-label="Project card selector"
+        aria-expanded={cardDropdownOpen}
+      >
+        <span className="cosmic-navbar-selector-icon">🎴</span>
+        <span className="cosmic-navbar-selector-label">{special ? specialName : activeProjectName || 'Select Card'}</span>
+        <span className="cosmic-navbar-selector-arrow">▾</span>
+      </button>
+
+      {cardDropdownOpen && (
+        <div className="cosmic-navbar-dropdown-menu" role="menu">
+          {special ? (
+            <button type="button" className="cosmic-navbar-dropdown-item is-selected" data-testid="card-profile-entry" role="menuitem" onClick={() => { setCardDropdownOpen(false); if (specialKind === 'observer') c.onObserver?.() }}>
+              <span>{specialKind === 'observer' ? '🔭' : '👤'} {specialName}</span>
+              <span className="cosmic-navbar-check">✓</span>
+            </button>
+          ) : visibleCards.length === 0 ? (
+            <div className="cosmic-navbar-dropdown-empty">{domainFiltered ? 'No cards in this domain' : 'No project cards available'}</div>
+          ) : (
+            groupCardsByType(visibleCards).map((section) => (
+              <div key={section.typeId} className="cosmic-navbar-card-section" data-testid={`card-section-${section.typeId}`}>
+                <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">{section.label} ({section.items.length})</span></div>
+                {section.items.map((p) => {
+                  const isSelected = activeProjectId === p.id
+                  return (
+                    <button key={p.id} type="button" className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`} onClick={() => { onSelectProject?.(p.id); setCardDropdownOpen(false) }} role="menuitem">
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <span>📁</span>
+                        <span style={{ fontWeight: 600 }}>{p.name || p.teamName || 'Project'}</span>
+                        {p.clientName && <span style={{ fontSize: '11px', color: '#94a3b8' }}>[{p.clientName}]</span>}
+                      </span>
+                      {isSelected && <span className="cosmic-navbar-check">✓</span>}
+                    </button>
+                  )
+                })}
+              </div>
+            ))
+          )}
+          <div className="cosmic-navbar-dropdown-footer">
+            <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="card-add-btn" role="menuitem" onClick={() => { setCardDropdownOpen(false); useCreateCardUi.getState().open('freelance') }}>
+              <span>➕ Add card</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

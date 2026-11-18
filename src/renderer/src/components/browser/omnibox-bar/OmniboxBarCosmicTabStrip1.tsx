@@ -1,18 +1,19 @@
 import React from 'react'
-import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/company-tree'
+import { groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton } from '../nav-mode'
 import { homeTabTitle, useHomeView } from '../../../lib/cosmos'
+import { CardDropdown } from './CardDropdown'
 import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const home = useHomeView()
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
-  const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
+  const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, setCardDropdownOpen, profileDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
   const [domains, pinned] = [useDomainPick(), useNavPin((st) => st.pinned)]
   const specialKind = activeProfile ? profileKind(activeProfile) : null
   /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
@@ -101,82 +102,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             {/* Domains: one of the 101 knowledge domains for the current card */}
             <DomainsButton locked={special} />
 
-            {/* 2. Project Card Selector Dropdown */}
-            <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
-              <button
-                type="button"
-                className={`cosmic-navbar-selector-btn cosmic-card-selector-btn ${activeProjectName ? 'has-card' : ''}`}
-                onClick={() => {
-                  setCardDropdownOpen((prev) => !prev)
-                  setProfileDropdownOpen(false)
-                }}
-                title={special ? `Current: ${specialName}` : activeProjectName ? `Active Card: ${activeProjectName}` : 'Select Project Card'}
-                aria-label="Project card selector"
-                aria-expanded={cardDropdownOpen}
-              >
-                <span className="cosmic-navbar-selector-icon">🎴</span>
-                <span className="cosmic-navbar-selector-label">
-                  {special ? specialName : activeProjectName || 'Select Card'}
-                </span>
-                <span className="cosmic-navbar-selector-arrow">▾</span>
-              </button>
-    
-              {cardDropdownOpen && (
-                <div className="cosmic-navbar-dropdown-menu" role="menu">
-                  {special ? (
-                    <button
-                      type="button"
-                      className="cosmic-navbar-dropdown-item is-selected"
-                      data-testid="card-profile-entry"
-                      role="menuitem"
-                      onClick={() => { setCardDropdownOpen(false); if (specialKind === 'observer') c.onObserver?.() }}
-                    >
-                      <span>{specialKind === 'observer' ? '🔭' : '👤'} {specialName}</span>
-                      <span className="cosmic-navbar-check">✓</span>
-                    </button>
-                  ) : visibleCards.length === 0 ? (
-                    <div className="cosmic-navbar-dropdown-empty">
-                      {domains.filter !== null ? 'No cards in this domain' : 'No project cards available'}
-                    </div>
-                  ) : (
-                    groupCardsByType(visibleCards).map((section) => (
-                      <div key={section.typeId} className="cosmic-navbar-card-section" data-testid={`card-section-${section.typeId}`}>
-                        <div className="cosmic-navbar-dropdown-header">
-                          <span className="cosmic-navbar-header-title">{section.label} ({section.items.length})</span>
-                        </div>
-                        {section.items.map((p) => {
-                      const isSelected = activeProjectId === p.id
-                      const name = p.name || p.teamName || 'Project'
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
-                          onClick={() => {
-                            onSelectProject?.(p.id)
-                            setCardDropdownOpen(false)
-                          }}
-                          role="menuitem"
-                        >
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <span>📁</span>
-                            <span style={{ fontWeight: 600 }}>{name}</span>
-                            {p.clientName && (
-                              <span style={{ fontSize: '11px', color: '#94a3b8' }}>
-                                [{p.clientName}]
-                              </span>
-                            )}
-                          </span>
-                          {isSelected && <span className="cosmic-navbar-check">✓</span>}
-                        </button>
-                      )
-                        })}
-                      </div>
-                    ))
-                  )}
-                </div>
-              )}
-            </div>
+            <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />
             </>)}
           </div>
     
