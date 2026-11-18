@@ -19,7 +19,6 @@ export interface SidebarLayoutTabProps {
   handleToggleAllowedGlobalLink: (id: string, all: string[]) => void
   handleToggleSubItem: (parent: string, sub: string) => void
   handleRemoveSource: (id: string) => Promise<void>
-  setPickerSourceId: (id: string | null) => void
   setControlSourceId: (id: string | null) => void
   setCardAddModalTab: (tab: 'global' | 'my') => void
   setCardAddModalOpen: (open: boolean) => void
@@ -40,7 +39,6 @@ export function SidebarLayoutTab({
   handleToggleAllowedGlobalLink,
   handleToggleSubItem,
   handleRemoveSource,
-  setPickerSourceId: _setPickerSourceId,
   setControlSourceId: _setControlSourceId,
   setCardAddModalTab,
   setCardAddModalOpen,

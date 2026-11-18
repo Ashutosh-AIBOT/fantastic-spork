@@ -11,7 +11,7 @@ import type { ContentData } from './use-workspace-content'
 
 
 export function slackMessagesBody(d: ContentData): React.ReactNode {
-  const { summary, project, nav, channels, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, sel, targetProfile, slackViewMode, setSlackViewMode, cardAuthenticated, channelPickerSourceId, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, primarySource } = d
+  const { summary, project, nav, channels, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, sel, targetProfile, slackViewMode, setSlackViewMode, cardAuthenticated, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, primarySource } = d
   let body: React.ReactNode
     const source = slackSourceOf(nav) === 'team' ? 'ours' : 'client'
     const listed = channels[connectorOfSelection(sel) === 'team' ? 'team' : 'client']
@@ -23,7 +23,7 @@ export function slackMessagesBody(d: ContentData): React.ReactNode {
           projectId={project.id}
           appId="slack"
           profileId={targetProfile?.id}
-          hidden={Boolean(channelPickerSourceId) || splitMode === 'agent'}
+          hidden={splitMode === 'agent'}
           teamId={
             effectiveSlackTeamId ||
             (project.teamId &&

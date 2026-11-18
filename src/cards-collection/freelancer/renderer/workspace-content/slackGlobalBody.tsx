@@ -9,7 +9,7 @@ import type { ContentData } from './use-workspace-content'
 
 
 export function slackGlobalBody(d: ContentData): React.ReactNode {
-  const { summary, project, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, sel, channelPickerSourceId, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, primarySource } = d
+  const { summary, project, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, sel, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, primarySource } = d
   if (!sel) return null
   let body: React.ReactNode
     // Global workspace selected: mount real live Slack WebContentsView inside this card
@@ -21,7 +21,7 @@ export function slackGlobalBody(d: ContentData): React.ReactNode {
         profileId={pId}
         teamId={tId}
         appId="slack"
-        hidden={Boolean(channelPickerSourceId) || splitMode === 'agent'}
+        hidden={splitMode === 'agent'}
       />
     )
     body = (

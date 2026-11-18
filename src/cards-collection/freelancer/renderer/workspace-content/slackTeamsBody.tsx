@@ -9,7 +9,7 @@ import type { ContentData } from './use-workspace-content'
 
 
 export function slackTeamsBody(d: ContentData): React.ReactNode {
-  const { summary, project, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, targetProfile, channelPickerSourceId, controlSource, setControlSource, splitMode, splitRatio, setSplitRatio, primarySource } = d
+  const { summary, project, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, targetProfile, controlSource, setControlSource, splitMode, splitRatio, setSplitRatio, primarySource } = d
   let body: React.ReactNode
     const embedNode = (
       <CardLiveSlackEmbed
@@ -17,7 +17,7 @@ export function slackTeamsBody(d: ContentData): React.ReactNode {
         appId="teams"
         projectId={project.id}
         profileId={targetProfile?.id}
-        hidden={Boolean(channelPickerSourceId) || Boolean(controlSource) || splitMode === 'agent'}
+        hidden={Boolean(controlSource) || splitMode === 'agent'}
       />
     )
     body = (

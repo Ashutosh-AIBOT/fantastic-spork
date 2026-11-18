@@ -13,7 +13,6 @@ export interface SourcesTabProps {
   setLogsOpen: (open: boolean) => void
   setCardAddModalOpen: (open: boolean) => void
   setCardAddModalTab: (tab: "global" | "my") => void
-  setPickerSourceId: (id: string | null) => void
   setControlSourceId: (id: string | null) => void
   handleToggleSourceEnabled: (sourceId: string, currentEnabled: boolean) => Promise<void>
   handleScrapeSource: (sourceId: string) => Promise<void>
@@ -33,7 +32,6 @@ export function SourcesTab({
   setLogsOpen,
   setCardAddModalOpen: _setCardAddModalOpen,
   setCardAddModalTab: _setCardAddModalTab,
-  setPickerSourceId,
   setControlSourceId,
   handleToggleSourceEnabled,
   handleScrapeSource,
@@ -347,8 +345,8 @@ export function SourcesTab({
                                   type="button"
                                   className="dash-subtle"
                                   style={{ fontSize: 12, padding: '4px 10px' }}
-                                  onClick={() => setPickerSourceId(src.id)}
-                                  title="Discover the sidebar and choose exactly which channels this card reads"
+                                  onClick={() => setControlSourceId(src.id)}
+                                  title="Open the Slack control page to choose exactly which channels this card reads"
                                 >
                                   ☑ Channels ({src.channels.filter((c) => c.enabled !== false).length})
                                 </button>

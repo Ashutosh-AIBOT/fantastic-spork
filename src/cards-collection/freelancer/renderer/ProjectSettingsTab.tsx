@@ -18,7 +18,6 @@ import { LayoutMode, DEFAULT_LAYOUT } from './sidebar-layout'
 
 import { RunLogsModal } from './RunLogsModal'
 import { CardAddModal } from './CardAddModal'
-import { SourceChannelPicker } from './SourceChannelPicker'
 import { PlatformControlModal } from '../../../renderer/src/platforms/components/PlatformControlModal'
 
 import type { SettingsTabKey } from './settings/settings-types'
@@ -57,7 +56,6 @@ export default function ProjectSettingsTab({
   const [logsOpen, setLogsOpen] = useState(false)
   const [cardAddModalOpen, setCardAddModalOpen] = useState(false)
   const [cardAddModalTab, setCardAddModalTab] = useState<'global' | 'my'>('my')
-  const [pickerSourceId, setPickerSourceId] = useState<string | null>(null)
   const [controlSourceId, setControlSourceId] = useState<string | null>(null)
 
   // Schedule state
@@ -166,10 +164,6 @@ export default function ProjectSettingsTab({
   useEffect(() => {
     void window.api?.profiles?.setEmbedVisible?.(false)
   }, [])
-
-  const closeChannelPicker = (): void => {
-    setPickerSourceId(null)
-  }
 
   const handleModeChange = (mode: LayoutMode): void => {
     updateLayout({ ...layout, mode })
@@ -380,7 +374,7 @@ export default function ProjectSettingsTab({
       if (existing.enabled === false) {
         await handleToggleSourceEnabled(existing.id, false)
       }
-      if (!existing.channelsReviewedAt) setPickerSourceId(existing.id)
+      if (!existing.channelsReviewedAt) setControlSourceId(existing.id)
       return existing.id
     }
 
@@ -407,7 +401,7 @@ export default function ProjectSettingsTab({
       ...project,
       sources: [...currentSources, newSource]
     })
-    setPickerSourceId(newSourceId)
+    setControlSourceId(newSourceId)
     setSourceNotice(`Added ${teamName}. Choose the channels to scrape.`)
     setTimeout(() => setSourceNotice(null), 4000)
     return newSourceId
@@ -424,7 +418,7 @@ export default function ProjectSettingsTab({
       .find((item) => item.project.id === project.id)
       ?.project.sources?.find((item) => item.id === sourceId)
     if (!source?.channelsReviewedAt) {
-      setPickerSourceId(sourceId)
+      setControlSourceId(sourceId)
       setSourceNotice('Choose at least one channel before the first scrape.')
       return
     }
@@ -434,7 +428,7 @@ export default function ProjectSettingsTab({
   const handleScrapeSource = async (sourceId: string): Promise<void> => {
     const source = (project.sources ?? []).find((item) => item.id === sourceId)
     if (!source?.channelsReviewedAt) {
-      setPickerSourceId(sourceId)
+      setControlSourceId(sourceId)
       setSourceNotice('Review and select channels before scraping this workspace.')
       return
     }
@@ -442,7 +436,7 @@ export default function ProjectSettingsTab({
       (source.selectionMode ?? 'include') === 'include' &&
       !source.channels.some((channel) => channel.enabled !== false)
     ) {
-      setPickerSourceId(sourceId)
+      setControlSourceId(sourceId)
       setSourceNotice('No channels selected. Choose at least one channel first.')
       return
     }
@@ -561,7 +555,6 @@ export default function ProjectSettingsTab({
                   setLogsOpen={setLogsOpen}
                   setCardAddModalOpen={setCardAddModalOpen}
                   setCardAddModalTab={setCardAddModalTab}
-                  setPickerSourceId={setPickerSourceId}
                   setControlSourceId={setControlSourceId}
                   handleToggleSourceEnabled={handleToggleSourceEnabled}
                   handleScrapeSource={handleScrapeSource}
@@ -623,7 +616,6 @@ export default function ProjectSettingsTab({
                   handleToggleAllowedGlobalLink={handleToggleAllowedGlobalLink}
                   handleToggleSubItem={handleToggleSubItem}
                   handleRemoveSource={handleRemoveSource}
-                  setPickerSourceId={setPickerSourceId}
                   setControlSourceId={setControlSourceId}
                   setCardAddModalTab={setCardAddModalTab}
                   setCardAddModalOpen={setCardAddModalOpen}
@@ -686,25 +678,6 @@ export default function ProjectSettingsTab({
         onClose={() => setCardAddModalOpen(false)}
         onSuccess={() => setCardAddModalOpen(false)}
       />
-
-      {pickerSourceId
-        ? (() => {
-            const pickerSource = (project.sources ?? []).find((source) => source.id === pickerSourceId)
-            if (!pickerSource) return null
-            return (
-              <SourceChannelPicker
-                projectId={project.id}
-                source={pickerSource}
-                open
-                onClose={closeChannelPicker}
-                onSaved={() => {
-                  setSourceNotice('Channel selection saved')
-                  setTimeout(() => setSourceNotice(null), 3000)
-                }}
-              />
-            )
-          })()
-        : null}
 
       {controlSourceId
         ? (() => {

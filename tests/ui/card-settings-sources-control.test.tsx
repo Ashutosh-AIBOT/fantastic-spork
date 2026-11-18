@@ -265,7 +265,7 @@ describe('ProjectSettingsTab: Sources Tab Categorized Sections & Scrape Control'
     })
   })
 
-  it('does not auto-trigger channel picker modal for unreviewed sources, but opens on manual click', async () => {
+  it('does not auto-open anything for unreviewed sources; Channels opens the Slack control page, never the old channel picker', async () => {
     const unreviewedProject = {
       ...mockProject,
       sources: [
@@ -290,8 +290,8 @@ describe('ProjectSettingsTab: Sources Tab Categorized Sections & Scrape Control'
 
     render(<ProjectSettingsTab project={unreviewedProject} />)
 
-    // Modal must NOT pop up automatically
-    expect(screen.queryByRole('dialog', { name: /select channels to scrape/i })).toBeNull()
+    // Nothing pops up automatically
+    expect(screen.queryByRole('dialog')).toBeNull()
 
     // Switch to Sources tab
     const sourcesTabBtn = screen.getByRole('tab', { name: /Sources/i })
@@ -302,7 +302,8 @@ describe('ProjectSettingsTab: Sources Tab Categorized Sections & Scrape Control'
     fireEvent.click(channelsBtn)
 
     await waitFor(() => {
-      expect(screen.getByRole('dialog', { name: /select channels to scrape/i })).toBeDefined()
+      expect(screen.getByRole('dialog', { name: /Workspace Control/i })).toBeDefined()
     })
+    expect(screen.queryByRole('dialog', { name: /select channels to scrape/i })).toBeNull()
   })
 })

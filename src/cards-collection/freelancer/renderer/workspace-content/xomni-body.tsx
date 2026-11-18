@@ -14,7 +14,7 @@ import { suiteName } from '../../../../shared/suites'
 /** Picks what the centre shows for the current selection. */
 
 export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolean } {
-  const { summary, project, nav, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, targetProfile, channelPickerSourceId, controlSource, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, primarySource } = d
+  const { summary, project, nav, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, identity, targetProfile, controlSource, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, primarySource } = d
   let body: React.ReactNode
   let bare = false
     if (xomniModeOf(nav) === 'schedules') {
@@ -100,7 +100,7 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
                   : undefined))
               : undefined
           }
-          hidden={Boolean(channelPickerSourceId) || Boolean(controlSource)}
+          hidden={Boolean(controlSource)}
         />
       )
       body = (

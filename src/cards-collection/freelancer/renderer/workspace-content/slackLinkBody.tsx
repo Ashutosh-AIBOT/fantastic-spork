@@ -8,7 +8,7 @@ import type { ContentData } from './use-workspace-content'
 
 
 export function slackLinkBody(d: ContentData): React.ReactNode {
-  const { project, sel, targetProfile, channelPickerSourceId } = d
+  const { project, sel, targetProfile } = d
   if (!sel) return null
   let body: React.ReactNode
     let url = 'https://google.com'
@@ -110,7 +110,6 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
             profileId={targetProfile?.id}
             linkId={linkKey}
             url={url}
-            hidden={Boolean(channelPickerSourceId)}
           />
         </div>
       </div>

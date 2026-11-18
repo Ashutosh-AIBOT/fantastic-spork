@@ -3,7 +3,6 @@ import { useState, useEffect, useMemo } from 'react'
 import type { CardView, CardSummary } from '../card-view'
 import type { DashboardProject, DashboardProjectSnapshot, ProjectSource } from '../../../../shared/dashboard-contract'
 import { panelMeta } from '../workspace-meta'
-import { SourceChannelPicker } from '../SourceChannelPicker'
 import { ControlModalHost } from '../../../../renderer/src/layout/ControlModalHost'
 import { embedVisibleForLayout } from '../embed-layout'
 import { useProfileStore } from '../../../../renderer/src/hooks/useProfiles'
@@ -43,7 +42,6 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
   const [slackViewMode, setSlackViewMode] = useState<'messages' | 'live'>('live')
   const [cardAuthenticated, setCardAuthenticated] = useState<boolean | null>(null)
   const [_cardAuth, setCardAuth] = useState<Record<AppId, boolean | null>>(() => cardAuthOf(null))
-  const [channelPickerSourceId, setChannelPickerSourceId] = useState<string | null>(null)
   const [controlSource, setControlSource] = useState<ProjectSource | null>(null)
 
   const splitMode = useDashboardStore((s) => s.splitMode)
@@ -126,7 +124,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
   const isEmbedActive = useMemo(() => {
     if (isSocialSelection) return !controlSource && embedVisibleForLayout(true, splitMode)
     if (nav.openGroup !== 'slack') return false
-    if (channelPickerSourceId || controlSource) return false
+    if (controlSource) return false
     if (!sel) {
       return (
         slackViewMode === 'live' &&
@@ -146,7 +144,6 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
     sel,
     isSocialSelection,
     splitMode,
-    channelPickerSourceId,
     controlSource,
     slackViewMode,
     cardAuthenticated,
@@ -164,7 +161,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
     } else {
       void window.api?.profiles?.setEmbedVisible?.(true)
     }
-  }, [nav.openGroup, sel, channelPickerSourceId, controlSource, isEmbedActive, isSocialSelection, splitMode])
+  }, [nav.openGroup, sel, controlSource, isEmbedActive, isSocialSelection, splitMode])
 
   useEffect(() => {
     return () => {
@@ -233,7 +230,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
           await useDashboardStore.getState().loadSnapshot()
         }
         if (existingSource && !existingSource.channelsReviewedAt) {
-          setChannelPickerSourceId(existingSource.id)
+          setControlSource(existingSource)
         }
       }
     } catch (err) {
@@ -259,31 +256,7 @@ export function useWorkspaceContent({ view, summary, project, snapshot, nav, cha
     />
   )
 
-  // Dashboard brings its own scroll surface and width; the generic panel header
-  // would repeat the project name above the freshness line.
-  const channelPickerElement = channelPickerSourceId
-    ? (() => {
-        const pickerSource = (project.sources ?? []).find(
-          (source) => source.id === channelPickerSourceId
-        )
-        if (!pickerSource) return null
-        return (
-          <SourceChannelPicker
-            projectId={project.id}
-            source={pickerSource}
-            open={true}
-            onClose={() => {
-              setChannelPickerSourceId(null)
-            }}
-            onSaved={() => {
-              void useDashboardStore.getState().loadSnapshot()
-              setChannelPickerSourceId(null)
-            }}
-          />
-        )
-      })()
-    : null
-  return { view, summary, project, snapshot, nav, channels, syncing, onSync, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, centre, leftSidebar, rightSidebar, identity, title, desc, sel, profiles, targetProfile, authBusyApp, setAuthBusyApp, authError, setAuthError, slackViewMode, setSlackViewMode, cardAuthenticated, setCardAuthenticated, _cardAuth, setCardAuth, channelPickerSourceId, setChannelPickerSourceId, controlSource, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, isSocialSelection, isEmbedActive, handleStartCardAppLogin, primarySource, controlModalElement, channelPickerElement }
+  return { view, summary, project, snapshot, nav, channels, syncing, onSync, onOpenSettings, onSelect, chatDraft, onConsumeChatDraft, centre, leftSidebar, rightSidebar, identity, title, desc, sel, profiles, targetProfile, authBusyApp, setAuthBusyApp, authError, setAuthError, slackViewMode, setSlackViewMode, cardAuthenticated, setCardAuthenticated, _cardAuth, setCardAuth, controlSource, setControlSource, splitMode, splitRatio, setSplitRatio, effectiveSlackTeamId, isSocialSelection, isEmbedActive, handleStartCardAppLogin, primarySource, controlModalElement }
 }
 
 export type ContentData = ReturnType<typeof useWorkspaceContent>

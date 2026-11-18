@@ -7,7 +7,7 @@ export type { WorkspaceContentProps }
 
 export default function WorkspaceContent(props: WorkspaceContentProps): React.ReactElement {
   const d = useWorkspaceContent(props)
-  const { view, summary, project, snapshot, nav, syncing, onSync, onOpenSettings, onSelect, identity, title, desc, setControlSource, primarySource, controlModalElement, channelPickerElement } = d
+  const { view, summary, project, snapshot, nav, syncing, onSync, onOpenSettings, onSelect, identity, title, desc, setControlSource, primarySource, controlModalElement } = d
   if (nav.openGroup === 'dash') {
     return (
       <section className="ws-content is-bare" aria-label="Dashboard">
@@ -41,7 +41,6 @@ export default function WorkspaceContent(props: WorkspaceContentProps): React.Re
         >
           {body}
         </section>
-        {channelPickerElement}
         {controlModalElement}
       </>
     )
@@ -63,7 +62,6 @@ export default function WorkspaceContent(props: WorkspaceContentProps): React.Re
           </div>
         </div>
       </section>
-      {channelPickerElement}
       {controlModalElement}
     </>
   )
