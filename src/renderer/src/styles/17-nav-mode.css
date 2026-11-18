@@ -37,3 +37,4 @@
 .cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:focus-within .cosmic-navbar-selector-arrow,
 .cosmic-navbar-selectors-group.is-compact .cosmic-navbar-selector-container:has(.cosmic-navbar-dropdown-menu) .cosmic-navbar-selector-arrow { display: inline; }
 .cosmic-navbar-selectors-group.is-compact .cosmic-navbar-dropdown-menu { top: 34px; }
+.domain-no { display: inline-block; min-width: 22px; margin-right: 4px; text-align: right; color: #818cf8; font-weight: 700; }
