@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
-import { useCosmos, useOnEarth } from '../../../lib/cosmos'
+import { useCosmos, useShowsPeople } from '../../../lib/cosmos'
 import { NavModeButton } from './NavModeButton'
 import { Observatory } from './Observatory'
 
@@ -45,7 +45,7 @@ function Level({ label, items, value, onPick }: { label: Label; items: readonly 
 /** The cosmic buttons before the working space: Galaxy → Spiral Arm → Star System → Planet. Each list depends on the choice before it, and a level with nothing real below it is not shown. Home / Working Space appears only on Earth. */
 export function CosmosPath(): React.JSX.Element {
   const { path, pick } = useCosmos()
-  const onEarth = useOnEarth()
+  const shows = useShowsPeople()
   return (
     <>
       <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} />
@@ -53,7 +53,7 @@ export function CosmosPath(): React.JSX.Element {
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />
       <Observatory />
-      {onEarth ? <NavModeButton /> : null}
+      {shows ? <NavModeButton /> : null}
     </>
   )
 }

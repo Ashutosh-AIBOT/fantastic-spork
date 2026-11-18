@@ -1,7 +1,7 @@
 {
-  "about": "Real numbers for the Observatory pages, keyed by planet id from cosmos.json. A planet with no entry shows 'No data yet'. Update asOf and source when you change numbers.",
+  "about": "Real numbers for the Planet Stats page, keyed by planet id from cosmos.json. A planet with no entry shows 'Coming soon'. Update asOf and source when you change numbers.",
   "asOf": "2025",
-  "source": "NASA Planetary Fact Sheet; UN World Population Prospects 2024 (rounded)",
+  "source": "NASA Planetary Fact Sheet (rounded)",
   "planets": {
     "mercury": {
       "stats": [
@@ -33,12 +33,7 @@
           "label": "Gravity",
           "value": "3.7 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live here.",
-        "headline": [],
-        "top": []
-      }
+      ]
     },
     "venus": {
       "stats": [
@@ -70,12 +65,7 @@
           "label": "Gravity",
           "value": "8.9 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live here.",
-        "headline": [],
-        "top": []
-      }
+      ]
     },
     "earth": {
       "stats": [
@@ -107,95 +97,7 @@
           "label": "Gravity",
           "value": "9.8 m/s²"
         }
-      ],
-      "people": {
-        "summary": "About 8.2 billion people live on Earth.",
-        "headline": [
-          {
-            "label": "Population (2025)",
-            "value": "≈ 8.2 billion"
-          },
-          {
-            "label": "Growth per year",
-            "value": "≈ 0.9 %"
-          },
-          {
-            "label": "Median age",
-            "value": "≈ 30 years"
-          }
-        ],
-        "top": [
-          {
-            "name": "India",
-            "value": "≈ 1.46 billion"
-          },
-          {
-            "name": "China",
-            "value": "≈ 1.42 billion"
-          },
-          {
-            "name": "United States",
-            "value": "≈ 347 million"
-          },
-          {
-            "name": "Indonesia",
-            "value": "≈ 285 million"
-          },
-          {
-            "name": "Pakistan",
-            "value": "≈ 255 million"
-          }
-        ],
-        "topTitle": "Five most populous countries"
-      },
-      "growth": {
-        "title": "World population (billions)",
-        "unit": "billion",
-        "series": [
-          {
-            "year": 1950,
-            "value": 2.5
-          },
-          {
-            "year": 1960,
-            "value": 3.0
-          },
-          {
-            "year": 1970,
-            "value": 3.7
-          },
-          {
-            "year": 1980,
-            "value": 4.4
-          },
-          {
-            "year": 1990,
-            "value": 5.3
-          },
-          {
-            "year": 2000,
-            "value": 6.1
-          },
-          {
-            "year": 2010,
-            "value": 7.0
-          },
-          {
-            "year": 2020,
-            "value": 7.8
-          },
-          {
-            "year": 2025,
-            "value": 8.2
-          },
-          {
-            "year": 2050,
-            "value": 9.7,
-            "projected": true
-          }
-        ],
-        "note": "2050 is a UN projection. The UN expects the peak, about 10.3 billion, in the 2080s."
-      }
+      ]
     },
     "mars": {
       "stats": [
@@ -227,12 +129,7 @@
           "label": "Gravity",
           "value": "3.7 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live on Mars yet. Only rovers and orbiters work there.",
-        "headline": [],
-        "top": []
-      }
+      ]
     },
     "jupiter": {
       "stats": [
@@ -264,12 +161,7 @@
           "label": "Gravity",
           "value": "23.1 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live here.",
-        "headline": [],
-        "top": []
-      }
+      ]
     },
     "saturn": {
       "stats": [
@@ -301,12 +193,7 @@
           "label": "Gravity",
           "value": "9.0 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live here.",
-        "headline": [],
-        "top": []
-      }
+      ]
     },
     "uranus": {
       "stats": [
@@ -338,12 +225,7 @@
           "label": "Gravity",
           "value": "8.7 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live here.",
-        "headline": [],
-        "top": []
-      }
+      ]
     },
     "neptune": {
       "stats": [
@@ -375,12 +257,7 @@
           "label": "Gravity",
           "value": "11.0 m/s²"
         }
-      ],
-      "people": {
-        "summary": "No people live here.",
-        "headline": [],
-        "top": []
-      }
+      ]
     }
   }
 }

@@ -1,22 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { factsOf } from '../../../../../shared/planet-facts'
 import { planetsOf } from '../../../../../shared/cosmos'
-import { useCosmos } from '../../../lib/cosmos'
+import { useCosmos, useObservatory, useOnEarth, type ObservatoryView } from '../../../lib/cosmos'
 import { ModalShell } from '../../../layout/ModalShell'
-import { PlanetGrowthPage, PlanetPeople, PlanetStats, SourceNote } from './PlanetPages'
+import { ComingSoon, PlanetStats } from './PlanetPages'
 
-const PAGES = [
+const PAGES: ReadonlyArray<{ id: ObservatoryView; icon: string; name: string }> = [
   { id: 'stats', icon: '📊', name: 'Planet Stats' },
   { id: 'people', icon: '👥', name: 'Planet People' },
   { id: 'growth', icon: '📈', name: 'Planet Growth' }
-] as const
-type PageId = (typeof PAGES)[number]['id']
+]
 
-/** The Observatory dropdown after the planet: three pages about the chosen planet, each opening in a window. Shown only when a planet is chosen. */
+/**
+ * The Observatory dropdown after the planet. Planet People shows Home, working spaces, profiles and cards (on Earth); Planet Stats tells
+ * about the planet; Planet Growth is coming soon. Anything not written yet, and People anywhere but Earth, says "Coming soon".
+ */
 export function Observatory(): React.JSX.Element | null {
-  const { galaxy: _g, system, planet } = useCosmos((s) => s.path)
+  const { system, planet } = useCosmos((s) => s.path)
+  const { view, setView } = useObservatory()
+  const onEarth = useOnEarth()
   const [open, setOpen] = useState(false)
-  const [page, setPage] = useState<PageId | null>(null)
+  const [page, setPage] = useState<ObservatoryView | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -27,21 +31,25 @@ export function Observatory(): React.JSX.Element | null {
   }, [open])
   const current = planetsOf(system).find((p) => p.id === planet)
   if (!current) return null
-  const facts = factsOf(current.id)
+  const active = PAGES.find((p) => p.id === view) ?? PAGES[1]!
   const shown = PAGES.find((p) => p.id === page)
+  const choose = (id: ObservatoryView): void => {
+    setView(id); setOpen(false)
+    setPage(id === 'people' && onEarth ? null : id)
+  }
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Observatory selector" aria-expanded={open} data-testid="observatory-btn" title={`Observatory: facts about ${current.name}`} onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">🔭</span>
-        <span className="cosmic-navbar-selector-label">Observatory</span>
+      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Observatory selector" aria-expanded={open} data-testid="observatory-btn" title={`Observatory: ${current.name}`} onClick={() => setOpen((o) => !o)}>
+        <span className="cosmic-navbar-selector-icon">{active.icon}</span>
+        <span className="cosmic-navbar-selector-label">{active.name}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
           <div className="cosmic-navbar-dropdown-header">Observatory · {current.name}</div>
           {PAGES.map((p) => (
-            <button key={p.id} type="button" role="menuitem" data-testid={`observatory-${p.id}`} className="cosmic-navbar-dropdown-item" onClick={() => { setPage(p.id); setOpen(false) }}>
-              <span>{p.icon} {p.name}</span>
+            <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === view} data-testid={`observatory-${p.id}`} className={`cosmic-navbar-dropdown-item${p.id === view ? ' is-selected' : ''}`} onClick={() => choose(p.id)}>
+              <span>{p.icon} {p.name}</span>{p.id === view ? <span className="cosmic-navbar-check">✓</span> : null}
             </button>
           ))}
         </div>
@@ -49,8 +57,7 @@ export function Observatory(): React.JSX.Element | null {
       {shown ? (
         <ModalShell title={shown.name} icon={shown.icon} subtitle={current.name} label={`${shown.name} of ${current.name}`} onClose={() => setPage(null)}>
           <div data-testid={`observatory-page-${shown.id}`} style={{ padding: '4px 8px' }}>
-            {shown.id === 'stats' ? <PlanetStats facts={facts} /> : shown.id === 'people' ? <PlanetPeople facts={facts} /> : <PlanetGrowthPage facts={facts} />}
-            <SourceNote />
+            {shown.id === 'stats' ? <PlanetStats facts={factsOf(current.id)} /> : <ComingSoon />}
           </div>
         </ModalShell>
       ) : null}
