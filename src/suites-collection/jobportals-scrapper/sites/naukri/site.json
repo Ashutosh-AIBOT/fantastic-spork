@@ -1,0 +1,12 @@
+{
+  "id": "naukri",
+  "name": "Naukri",
+  "host": "naukri.com",
+  "method": "browser",
+  "robots": "unknown",
+  "tos": "prohibited",
+  "needsAccount": true,
+  "status": "custom",
+  "india": true,
+  "quirks": ["Search pages are rendered by script, so jobs are read from the page the app's own browser shows, in the person's own signed-in tab. Naukri's terms forbid automation: read slowly, never bypass a challenge, apply only with the person's approval."]
+}

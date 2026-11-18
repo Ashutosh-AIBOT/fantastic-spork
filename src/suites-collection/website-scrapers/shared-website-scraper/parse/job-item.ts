@@ -4,7 +4,7 @@ import type { JobItem } from '../types'
 export interface JobFields {
   title: string; url: string; company?: string; location?: string; remote?: boolean
   postedAt?: string | null; salaryText?: string | null; snippet?: string
-  experience?: string; skills?: string[]; employmentType?: string; portalJobId?: string
+  experience?: string; skills?: string[]; employmentType?: string; portalJobId?: string; postedText?: string
 }
 export interface JobCtx { siteId: string; sourceId: string; now: () => number }
 
@@ -24,6 +24,6 @@ export function makeJob(f: JobFields, ctx: JobCtx): JobItem {
     company: f.company ?? '', location: f.location ?? '', remote: f.remote ?? false,
     salaryText: f.salaryText ?? null, postedAt, applyUrl: f.url,
     ...(f.experience ? { experience: f.experience } : {}), ...(f.skills?.length ? { skills: f.skills } : {}),
-    ...(f.employmentType ? { employmentType: f.employmentType } : {}), ...(f.portalJobId ? { portalJobId: f.portalJobId } : {})
+    ...(f.employmentType ? { employmentType: f.employmentType } : {}), ...(f.postedText ? { postedText: f.postedText } : {}), ...(f.portalJobId ? { portalJobId: f.portalJobId } : {})
   }
 }

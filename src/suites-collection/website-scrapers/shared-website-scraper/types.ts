@@ -11,6 +11,8 @@ export interface JobItem extends ScrapeItem {
   salaryText: string | null; postedAt: string | null; applyUrl: string
   /** Optional details some portals give: experience wanted, skills, kind of job and the portal's own job id. */
   experience?: string; skills?: string[]; employmentType?: string; portalJobId?: string
+  /** The portal's own words for how old the job is ("Just now", "1 day ago"). */
+  postedText?: string
 }
 export interface SourceRecord {
   id: string; name: string; url: string; use: string; section: string

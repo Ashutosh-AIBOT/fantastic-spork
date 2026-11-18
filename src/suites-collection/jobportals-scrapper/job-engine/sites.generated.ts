@@ -5,6 +5,7 @@ export const CUSTOM_SITES: Record<string, () => Promise<unknown>> = {
   'hn-hiring': () => import('../sites/hn-hiring/main/scrape'),
   'internshala': () => import('../sites/internshala/main/scrape'),
   'jobicy': () => import('../sites/jobicy/main/scrape'),
+  'naukri': () => import('../sites/naukri/main/scrape'),
   'remoteok': () => import('../sites/remoteok/main/scrape'),
   'weworkremotely': () => import('../sites/weworkremotely/main/scrape'),
   'workingnomads': () => import('../sites/workingnomads/main/scrape'),

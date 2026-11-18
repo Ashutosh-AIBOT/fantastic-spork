@@ -7,6 +7,7 @@ import {
 } from '../../suites-collection/website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../suites-collection/domains-scrapper/domain-engine'
+import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
@@ -15,7 +16,7 @@ import { traceHub } from '../trace'
 const loaders: Record<string, () => Promise<unknown>> = { ...sourceSites, ...jobSites }
 const FEEDS = new Set(['weworkremotely', 'arxiv-org', 'himalayas'])
 /** How a site is read: a feed, a public API, or its server-rendered listing page. */
-const RUNG = (id: string): 'api' | 'feed' | 'listing' => (FEEDS.has(id) ? 'feed' : id === 'internshala' ? 'listing' : 'api')
+const RUNG = (id: string): 'api' | 'feed' | 'listing' | 'browser' => (FEEDS.has(id) ? 'feed' : id === 'naukri' ? 'browser' : id === 'internshala' ? 'listing' : 'api')
 
 const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
@@ -37,7 +38,7 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
     const limiter = new RateLimiter(2000, 4)
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
-      http: createFetcher({ limiter, robots }), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites,
+      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites,
       load: async (id) => adaptSite(id, await loaders[id]!(), RUNG(id)),
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })

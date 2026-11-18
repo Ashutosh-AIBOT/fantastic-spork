@@ -45232,7 +45232,7 @@
       "url": "https://www.naukri.com",
       "kind": "job",
       "domain": null,
-      "status": "blocked"
+      "status": "custom"
     },
     {
       "id": "naukri-com",
