@@ -3,18 +3,17 @@ import { groupCardsByType, groupProfilesByKind } from '../../../../../shared/com
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
-import { useNavMode } from '../../../lib/nav-mode'
 import { useCardsMode } from '../../../lib/cards-mode'
-import { CardsModeButton, CompanyButton, DomainsButton, NavModeButton, PinNavButton } from '../nav-mode'
+import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton } from '../nav-mode'
+import { useHomeView } from '../../../lib/cosmos'
 import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
-  const home = useNavMode((s) => s.mode) === 'home'
+  const home = useHomeView()
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
-  const domains = useDomainPick()
-  const pinned = useNavPin((st) => st.pinned)
+  const [domains, pinned] = [useDomainPick(), useNavPin((st) => st.pinned)]
   const specialKind = activeProfile ? profileKind(activeProfile) : null
   /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
   const special = specialKind === 'observer' || specialKind === 'global'
@@ -26,7 +25,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
           {/* Top Navbar Selectors: 1. Profile Dropdown, 2. Respective Project Card Dropdown */}
           <div className={`cosmic-navbar-selectors-group${pinned ? '' : ' is-compact'}`}>
             <PinNavButton />
-            <NavModeButton />
+            <CosmosPath />
             {!home && (
               <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} />
             )}

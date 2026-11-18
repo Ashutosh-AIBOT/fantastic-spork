@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "about": "Real astronomical directory for the cosmic navbar: Galaxy -> Spiral arm -> Star system -> Planet (or star). Only names astronomers use. A level with no list means: nothing is shown below it. ids are permanent; never reuse one.",
+  "you": { "galaxy": "milky-way", "arm": "orion-spur", "system": "solar-system", "planet": "earth", "marker": "🌍", "label": "You are here" },
+  "galaxies": [
+    {
+      "id": "milky-way", "name": "Milky Way", "alsoCalled": "Akashganga", "type": "Barred spiral galaxy", "ours": true, "marker": "🌍",
+      "arms": [
+        { "id": "scutum-centaurus", "name": "Scutum–Centaurus Arm", "systems": [], "note": "No planet-host star systems are assigned to this arm in a list we can trust." },
+        { "id": "perseus", "name": "Perseus Arm", "systems": [], "note": "No planet-host star systems are assigned to this arm in a list we can trust." },
+        { "id": "sagittarius", "name": "Sagittarius Arm", "systems": [], "note": "No planet-host star systems are assigned to this arm in a list we can trust." },
+        { "id": "norma-outer", "name": "Norma–Outer Arm", "systems": [], "note": "No planet-host star systems are assigned to this arm in a list we can trust." },
+        {
+          "id": "orion-spur", "name": "Orion Spur (Orion Arm)", "ours": true, "marker": "🌍", "note": "A minor spur between the Perseus and Sagittarius arms. Our region.",
+          "systems": [
+            {
+              "id": "solar-system", "name": "Solar System", "star": "Sun", "ours": true, "marker": "🌍",
+              "planets": [
+                { "id": "mercury", "name": "Mercury", "kind": "planet" },
+                { "id": "venus", "name": "Venus", "kind": "planet" },
+                { "id": "earth", "name": "Earth", "kind": "planet", "ours": true, "marker": "🌍", "moons": ["Moon"] },
+                { "id": "mars", "name": "Mars", "kind": "planet", "moons": ["Phobos", "Deimos"] },
+                { "id": "jupiter", "name": "Jupiter", "kind": "planet", "moons": ["Io", "Europa", "Ganymede", "Callisto"] },
+                { "id": "saturn", "name": "Saturn", "kind": "planet", "moons": ["Titan", "Enceladus"] },
+                { "id": "uranus", "name": "Uranus", "kind": "planet", "moons": ["Titania", "Oberon"] },
+                { "id": "neptune", "name": "Neptune", "kind": "planet", "moons": ["Triton"] }
+              ]
+            },
+            {
+              "id": "alpha-centauri", "name": "Alpha Centauri", "stars": ["Rigil Kentaurus (Alpha Centauri A)", "Toliman (Alpha Centauri B)", "Proxima Centauri"],
+              "planets": [
+                { "id": "proxima-b", "name": "Proxima Centauri b", "kind": "planet", "status": "confirmed" },
+                { "id": "proxima-d", "name": "Proxima Centauri d", "kind": "planet", "status": "confirmed" },
+                { "id": "proxima-c", "name": "Proxima Centauri c", "kind": "planet", "status": "candidate, disputed" }
+              ]
+            },
+            {
+              "id": "barnards-star", "name": "Barnard's Star", "stars": ["Barnard's Star"],
+              "planets": [
+                { "id": "barnard-b", "name": "Barnard's Star b", "kind": "planet", "status": "confirmed" },
+                { "id": "barnard-c", "name": "Barnard's Star c", "kind": "planet", "status": "confirmed" },
+                { "id": "barnard-d", "name": "Barnard's Star d", "kind": "planet", "status": "confirmed" },
+                { "id": "barnard-e", "name": "Barnard's Star e", "kind": "planet", "status": "confirmed" }
+              ]
+            },
+            {
+              "id": "sirius", "name": "Sirius System", "stars": ["Sirius A", "Sirius B"],
+              "planets": [], "note": "No confirmed planets. Only its two stars are listed."
+            },
+            {
+              "id": "epsilon-eridani", "name": "Epsilon Eridani", "stars": ["Epsilon Eridani"],
+              "planets": [
+                { "id": "epsilon-eridani-b", "name": "Epsilon Eridani b (Ægir)", "kind": "planet", "status": "confirmed" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "andromeda", "name": "Andromeda Galaxy (M31)", "type": "Spiral galaxy", "arms": [], "note": "Astronomers have no agreed list of named arms, so nothing is shown below it." },
+    { "id": "triangulum", "name": "Triangulum Galaxy (M33)", "type": "Spiral galaxy", "arms": [], "note": "Astronomers have no agreed list of named arms, so nothing is shown below it." },
+    { "id": "whirlpool", "name": "Whirlpool Galaxy (M51)", "type": "Spiral galaxy", "arms": [], "note": "Astronomers have no agreed list of named arms, so nothing is shown below it." },
+    { "id": "pinwheel", "name": "Pinwheel Galaxy (M101)", "type": "Spiral galaxy", "arms": [], "note": "Astronomers have no agreed list of named arms, so nothing is shown below it." }
+  ]
+}

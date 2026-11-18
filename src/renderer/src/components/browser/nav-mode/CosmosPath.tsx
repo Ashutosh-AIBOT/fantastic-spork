@@ -1,0 +1,57 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
+import { useCosmos, useOnEarth } from '../../../lib/cosmos'
+import { NavModeButton } from './NavModeButton'
+
+const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
+type Label = keyof typeof ICON
+
+function Level({ label, items, value, onPick }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void }): React.JSX.Element | null {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (e: MouseEvent): void => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
+    const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', close); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc) }
+  }, [open])
+  if (items.length === 0) return null
+  const cur = items.find((i) => i.id === value) ?? items[0]!
+  const you = (i: CosmosItem): React.JSX.Element | null => i.ours ? <span role="img" aria-label="You are here" title="You are here" data-testid="cosmos-you" style={{ color: '#3ecf8e', marginLeft: 6 }}>●</span> : null
+  return (
+    <div className="cosmic-navbar-selector-container" ref={ref}>
+      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label={`${label} selector`} aria-expanded={open} data-testid={`cosmos-${label.toLowerCase().replace(' ', '-')}`} title={`Choose ${label.toLowerCase()}`} onClick={() => setOpen((o) => !o)}>
+        <span className="cosmic-navbar-selector-icon">{ICON[label]}</span>
+        <span className="cosmic-navbar-selector-label">{cur.name}</span>{you(cur)}
+        <span className="cosmic-navbar-selector-arrow">▾</span>
+      </button>
+      {open ? (
+        <div className="cosmic-navbar-dropdown-menu" role="menu">
+          <div className="cosmic-navbar-dropdown-header">{label}</div>
+          {items.map((i) => (
+            <button key={i.id} type="button" role="menuitemradio" aria-checked={i.id === cur.id} className={`cosmic-navbar-dropdown-item${i.id === cur.id ? ' is-selected' : ''}`} onClick={() => { onPick(i.id); setOpen(false) }}>
+              <span>{ICON[label]} {i.name}{you(i)}{i.stars?.length ? <small style={{ display: 'block', opacity: 0.6 }}>{i.stars.join(', ')}</small> : null}</span>
+              {i.id === cur.id ? <span className="cosmic-navbar-check">✓</span> : null}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+/** The cosmic buttons before the working space: Galaxy → Spiral Arm → Star System → Planet. Each list depends on the choice before it, and a level with nothing real below it is not shown. Home / Working Space appears only on Earth. */
+export function CosmosPath(): React.JSX.Element {
+  const { path, pick } = useCosmos()
+  const onEarth = useOnEarth()
+  return (
+    <>
+      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} />
+      <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => pick('arm', id)} />
+      <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
+      <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />
+      {onEarth ? <NavModeButton /> : null}
+    </>
+  )
+}

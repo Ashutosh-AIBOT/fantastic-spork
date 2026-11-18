@@ -32,10 +32,10 @@ describe('navbar pin', () => {
     fireEvent.click(screen.getByTestId('navbar-pin'))
     expect(group.classList.contains('is-compact')).toBe(true)
   })
-  it('all six buttons keep their names in the page (shown on hover or when pinned) and their order', () => {
+  it('all buttons keep their names in the page (shown on hover or when pinned) and their order', () => {
     const { container } = render(bar)
     const labels = [...container.querySelectorAll('.cosmic-navbar-selectors-group .cosmic-navbar-selector-label')].map((e) => e.textContent)
-    expect(labels).toEqual(['Working Space', 'Orbit', 'Individual Profile Cards', 'All Profiles', 'All Domains', 'Select Card'])
+    expect(labels).toEqual(['Milky Way', 'Orion Spur (Orion Arm)', 'Solar System', 'Earth', 'Working Space', 'Orbit', 'Individual Profile Cards', 'All Profiles', 'All Domains', 'Select Card'])
   })
   it('the choice is remembered', () => {
     useNavPin.getState().toggle()
