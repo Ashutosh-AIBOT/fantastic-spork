@@ -38,7 +38,7 @@ describe('buildCardProject', () => {
   })
   it('builds only card types that are built; a Coming soon type is refused', () => {
     expect(buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'freelance', ...fixed }).cardType).toBe('freelance')
-    expect(buildCardProject({ name: 'Jobs', profile: p('i', 'individual'), cardType: 'auto_job_apply', ...fixed })).toMatchObject({ cardType: 'auto_job_apply', powers: {} })
+    expect(buildCardProject({ name: 'Jobs', profile: p('i', 'individual'), cardType: 'auto_job_apply', ...fixed })).toMatchObject({ cardType: 'auto_job_apply', powers: { naukri: { enabled: true } } })
     expect(() => buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'blog_writing', ...fixed })).toThrow(/coming soon/i)
   })
   it('starts every new card with no powers on, so no site is integrated until Add Power', () => {

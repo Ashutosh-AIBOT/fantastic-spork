@@ -27,7 +27,7 @@ describe('powers', () => {
     const r = await setup().h.powersList('card1')
     expect(r).toMatchObject({ ok: true, value: { projectId: 'card1', gated: false } })
     if (!r.ok) throw new Error()
-    expect(r.value.powers.map((p) => p.id).sort()).toEqual(['agentwork', 'slack', 'teams', 'whatsapp'])
+    expect(r.value.powers.map((p) => p.id).sort()).toEqual(['agentwork', 'naukri', 'slack', 'teams', 'whatsapp'])
     expect(new Set(r.value.powers.map((p) => p.state))).toEqual(new Set(['not-added']))
   })
   it('switching a power on gates the card, shows the state, and tells the agents to follow', async () => {

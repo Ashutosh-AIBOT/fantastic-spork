@@ -8,7 +8,6 @@ import {
 import { CUSTOM_SITES as jobSites } from '../../suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../suites-collection/domains-scrapper/domain-engine'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
-import { runNaukriSearch } from './job-run'
 import { probePageFromEnv } from './page-probe'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
@@ -33,7 +32,6 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
     write: async (k: string, t: string): Promise<void> => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) }
   }
   void probePageFromEnv(userData)
-  if (process.env.COSMIC_JOB_RUN === 'naukri') void runNaukriSearch(userData).catch((e) => log.warn('job-run failed', { error: String(e) }))
   const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
   let service: ScraperService | null = null
   let timer: ReturnType<typeof setInterval> | null = null

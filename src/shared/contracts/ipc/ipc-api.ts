@@ -4,6 +4,7 @@ import type { NetworkApi } from './network-api'
 import type { AgentWorkApi } from './agentwork-api'
 import type { CollectionsApi } from './collections-api'
 import type { HubsApi } from '../hubs'
+import type { NaukriApi } from './naukri-api'
 import type { WebsiteScrapersApi } from './website-scrapers-api'
 import type { PeopleApi } from './people-api'
 import type { ProfilesApi } from './profiles-api'
@@ -21,6 +22,7 @@ export interface IpcApi {
   collections: CollectionsApi
   hubs: HubsApi
   websiteScrapers: WebsiteScrapersApi
+  naukri: NaukriApi
   people: PeopleApi
   profiles: ProfilesApi
   app: AppApi

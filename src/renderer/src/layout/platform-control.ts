@@ -94,6 +94,7 @@ export interface SuiteControl {
   platform: string
   label: string
   hint?: string
+  views?: SiteSuiteManifest['views']
 }
 
 /**
@@ -120,5 +121,5 @@ export function suiteControlFor(input: {
   const address = input.topbarMode === 'card' ? tabAddress(input.basicActiveTab, input.layout, input.links) : input.activeUrl
   const suite = address ? registry.match(address) : null
   if (!suite || suite.platformId || !suite.capabilities?.includes('control-panel')) return null
-  return { suite, kind: 'panel', platform: suite.id, label: `${suite.name} Control`, hint: suite.description }
+  return { suite, kind: 'panel', platform: suite.id, label: `${suite.name} Control`, hint: suite.description, views: suite.views }
 }

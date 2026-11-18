@@ -1,0 +1,11 @@
+{
+  "id": "naukri-portal",
+  "group": "jobportals-scrapper",
+  "name": "Naukri",
+  "version": "1.0.0",
+  "icon": "💼",
+  "urlPatterns": [{ "host": "naukri.com" }, { "host": "*.naukri.com" }],
+  "provides": ["observability", "control-page", "logs", "permissions", "health"],
+  "permissions": ["search-jobs", "read-jobs", "apply-jobs"],
+  "needsLogin": true
+}

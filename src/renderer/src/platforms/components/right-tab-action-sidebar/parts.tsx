@@ -9,6 +9,7 @@ export interface RightTabActionSidebarProps {
     platform: string
     label: string; hint?: string
     onClick: () => void
+    views?: Array<{ id: string; label: string; icon: string; hint?: string; onClick: () => void }>
   } | null
   onReauthenticate?: () => void
   companyName?: string | null

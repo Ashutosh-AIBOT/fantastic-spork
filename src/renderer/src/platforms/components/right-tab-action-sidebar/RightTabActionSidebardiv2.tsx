@@ -1,9 +1,9 @@
 import React from 'react'
+import { SuiteViewButtons } from './SuiteViewButtons'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 import { AgentActionButtons } from './AgentActionButtons'
 import { DomainInfo } from '../../../components/browser/nav-mode'
 import { SuiteLocked } from '../../../components/SuiteLocked'
-
 export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
   const { locked, suitePower, onOpenAddPower, currentUrl, activeTabTitle, platformControl, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, agentModel, agentWriteEnabled, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, activeView, triggerTabObservability, domain, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, infoBoxStyle } = c
   return (
@@ -309,7 +309,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     Available Actions
                   </div>
     
-                  {/* 1. Platform Control Suite Button (if available) */}
+                  <SuiteViewButtons views={platformControl?.views} actionBtnStyle={actionBtnStyle} />
                   {platformControl && (
                     <button
                       type="button"

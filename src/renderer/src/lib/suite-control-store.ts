@@ -4,6 +4,8 @@ export interface OpenSuiteControl {
   suiteId: string
   projectId: string
   projectName: string
+  /** An extra page of the suite (for example `jobs`) instead of its control panel. */
+  view?: string
 }
 
 /** Which suite control panel is open (one at a time) and for which card. */

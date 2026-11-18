@@ -34,6 +34,9 @@ export interface SuiteCommand {
   description: string
 }
 
+/** An extra page a suite offers in the right rail, next to its control (for example the Jobs page). */
+export interface SuiteView { id: string; label: string; icon: string; hint?: string }
+
 export interface SiteSuiteManifest {
   /** Unique, lower-case, e.g. `slack`. */
   id: string
@@ -48,6 +51,8 @@ export interface SiteSuiteManifest {
   description?: string
   capabilities?: SuiteCapability[]
   commands?: SuiteCommand[]
+  /** Extra pages shown in the right rail before the control button. */
+  views?: SuiteView[]
   /** Existing backend platform adapter this suite uses, when it has one (slack | teams | whatsapp). */
   platformId?: string
   /** Where the web session is kept: per profile (shared by its cards) or per card. Default `profile`. */

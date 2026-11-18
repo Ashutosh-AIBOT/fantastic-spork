@@ -9,6 +9,8 @@ export interface ActiveControl {
   label: string
   hint?: string
   onClick: () => void
+  /** Extra pages the suite offers beside its control. */
+  views?: Array<{ id: string; label: string; icon: string; hint?: string; onClick: () => void }>
 }
 
 /**
@@ -34,6 +36,7 @@ export function useActivePlatformControl(a: {
       c.kind === 'platform' || !project
         ? openPlatformControl
         : () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name })
-    return { platform: c.platform, label: c.label, hint: c.hint, onClick }
+    const views = project ? c.views?.map((v) => ({ ...v, onClick: () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name, view: v.id }) })) : undefined
+    return { platform: c.platform, label: c.label, hint: c.hint, onClick, views }
   }, [topbarMode, project, basicActiveTab, activeUrl, layout, links, openPlatformControl, openSuite])
 }

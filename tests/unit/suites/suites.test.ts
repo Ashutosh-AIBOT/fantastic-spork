@@ -134,7 +134,7 @@ describe('registry', () => {
 
 describe('built-in suites', () => {
   it('are Slack, Teams, WhatsApp and AgentWork, all valid and non-overlapping', () => {
-    expect(BUILTIN_SUITES.map((s) => s.id)).toEqual(['slack', 'teams', 'whatsapp', 'agentwork'])
+    expect(BUILTIN_SUITES.map((s) => s.id)).toEqual(['slack', 'teams', 'whatsapp', 'agentwork', 'naukri'])
     for (const s of BUILTIN_SUITES) expect(validateManifest(s), s.id).toEqual([])
     expect(() => createSuiteRegistry(BUILTIN_SUITES)).not.toThrow()
   })

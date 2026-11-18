@@ -1,0 +1,9 @@
+import { ipcRenderer } from 'electron'
+import { IpcChannels, type NaukriApi } from '../shared/ipc-contract'
+
+/** window.api.naukri bridge: thin wrappers, all validation happens in main. */
+export const naukriApi: NaukriApi = {
+  state: () => ipcRenderer.invoke(IpcChannels.NaukriState),
+  run: () => ipcRenderer.invoke(IpcChannels.NaukriRun),
+  saveSettings: (patch) => ipcRenderer.invoke(IpcChannels.NaukriSaveSettings, patch)
+}
