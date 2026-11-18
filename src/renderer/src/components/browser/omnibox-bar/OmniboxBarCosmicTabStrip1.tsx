@@ -7,6 +7,7 @@ import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton } from '../nav-mode'
 import { homeTabTitle, useHomeView } from '../../../lib/cosmos'
 import { CardDropdown } from './CardDropdown'
+import { useSetupNav } from '../../welcome'
 import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
@@ -15,6 +16,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, setCardDropdownOpen, profileDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
   const [domains, pinned] = [useDomainPick(), useNavPin((st) => st.pinned)]
+  /** While a new member is being set up only what they have created so far shows, and the tabs and + are hidden. */
+  const setup = useSetupNav(companies, profiles)
   const specialKind = activeProfile ? profileKind(activeProfile) : null
   /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
   const special = specialKind === 'observer' || specialKind === 'global'
@@ -26,12 +29,12 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
           {/* Top Navbar Selectors: 1. Profile Dropdown, 2. Respective Project Card Dropdown */}
           <div className={`cosmic-navbar-selectors-group${pinned ? '' : ' is-compact'}`}>
             <PinNavButton />
-            <CosmosPath />
-            {!home && (
+            <CosmosPath setup={setup} />
+            {(setup ? setup.hasCompany : !home) && (
               <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} onCreateCompany={c.onCreateCompany} />
             )}
-            {!home && <CardsModeButton />}
-            {!home && !hubMode && (<>
+            {!setup && !home && <CardsModeButton />}
+            {(setup ? setup.hasProfile : !home && !hubMode) && (<>
             {/* 1. Profile Selector Dropdown */}
             <div className="cosmic-navbar-selector-container" ref={profileDropdownRef}>
               <button
@@ -107,14 +110,14 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             </div>
     
             {/* Domains: one of the 101 knowledge domains for the current card */}
-            <DomainsButton locked={special} />
+            {!setup && <DomainsButton locked={special} />}
 
-            <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />
+            {!setup && <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />}
             </>)}
           </div>
     
           {/* Scrollable Tabs Container with Chrome/Brave-style flex shrinking & wheel scroll */}
-          <div className="cosmic-tabs-scroll-area" ref={tabsScrollRef} onWheel={handleTabsWheel}>
+          <div className="cosmic-tabs-scroll-area" ref={tabsScrollRef} onWheel={handleTabsWheel} style={setup ? { display: 'none' } : undefined}>
     
             {/* If an active project is selected, project its inner workspace sections as tabs */}
             {!home && !hubMode && cardTabs && cardTabs.length > 0 && (

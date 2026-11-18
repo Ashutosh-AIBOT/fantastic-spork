@@ -3,12 +3,13 @@ import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../.
 import { useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
 import { NavModeButton } from './NavModeButton'
 import { Observatory } from './Observatory'
+import type { SetupNav } from '../../welcome'
 import { PeopleButton } from './PeopleButton'
 
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
 
-function Level({ label, items, value, onPick }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void }): React.JSX.Element | null {
+function Level({ label, items, value, onPick, locked }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean }): React.JSX.Element | null {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -23,12 +24,12 @@ function Level({ label, items, value, onPick }: { label: Label; items: readonly 
   const you = (i: CosmosItem): React.JSX.Element | null => i.ours ? <span role="img" aria-label="You are here" title="You are here" className="cosmos-you" data-testid="cosmos-you" style={{ color: '#3ecf8e', marginLeft: 6 }}>●</span> : null
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label={`${label} selector`} aria-expanded={open} data-testid={`cosmos-${label.toLowerCase().replace(' ', '-')}`} title={`Choose ${label.toLowerCase()}`} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label={`${label} selector`} aria-expanded={open} data-testid={`cosmos-${label.toLowerCase().replace(' ', '-')}`} title={`Choose ${label.toLowerCase()}`} onClick={() => { if (!locked) setOpen((o) => !o) }}>
         <span className="cosmic-navbar-selector-icon">{cur.icon ?? ICON[label]}</span>
         <span className="cosmic-navbar-selector-label">{cur.name}</span>{you(cur)}
-        <span className="cosmic-navbar-selector-arrow">▾</span>
+        {locked ? null : <span className="cosmic-navbar-selector-arrow">▾</span>}
       </button>
-      {open ? (
+      {open && !locked ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
           <div className="cosmic-navbar-dropdown-header">{label}</div>
           {items.map((i) => (
@@ -44,10 +45,23 @@ function Level({ label, items, value, onPick }: { label: Label; items: readonly 
 }
 
 /** The cosmic buttons before the working space: Galaxy → Spiral Arm → Star System → Planet. Each list depends on the choice before it, and a level with nothing real below it is not shown. Home / Working Space appears only on Earth. */
-export function CosmosPath(): React.JSX.Element {
+export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.Element {
   const { path, pick } = useCosmos()
   const shows = useShowsPeople()
   const peopleView = useObservatory((s) => s.view) === 'people'
+  if (setup) {
+    // First-time setup: only what the new member has chosen so far shows, read-only; the welcome page is where choices are made.
+    const { place } = setup
+    return (
+      <>
+        {place.galaxy ? <Level label="Galaxy" items={galaxies()} value={place.galaxy} onPick={() => undefined} locked /> : null}
+        {place.arm ? <Level label="Spiral Arm" items={armsOf(place.galaxy ?? '')} value={place.arm} onPick={() => undefined} locked /> : null}
+        {place.system ? <Level label="Star System" items={systemsOf(place.arm ?? '')} value={place.system} onPick={() => undefined} locked /> : null}
+        {place.planet ? <Level label="Planet" items={planetsOf(place.system ?? '')} value={place.planet} onPick={() => undefined} locked /> : null}
+        {setup.hasPerson ? <PeopleButton /> : null}
+      </>
+    )
+  }
   return (
     <>
       <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} />

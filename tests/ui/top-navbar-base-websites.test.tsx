@@ -39,7 +39,7 @@ describe('Top Tab Navbar Base Websites & App Presets Synchronization', () => {
   const defaultOmniboxProps = {
     currentUrl: '',
     activeCompany: null,
-    companies: [],
+    companies: [{ id: 'c1', name: 'Co', createdAt: '', updatedAt: '' }],
     activeProfile: mockProfile,
     profiles: [mockProfile],
     onNavigate: vi.fn(),

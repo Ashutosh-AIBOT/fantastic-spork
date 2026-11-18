@@ -31,6 +31,17 @@ export function stepOf(s: { hasPerson: boolean; companies: readonly Company[]; p
   return s.ui.tail ?? 'finished'
 }
 
+/** What the top bar shows while a new member is still being set up: only what has been chosen or created so far, one thing at a time. Null once the setup is over. */
+export interface SetupNav { place: Partial<CosmosPath>; hasPerson: boolean; hasCompany: boolean; hasProfile: boolean }
+
+export function useSetupNav(companies: readonly Company[], profiles: readonly Profile[]): SetupNav | null {
+  const step = useWelcomeStep(companies, profiles)
+  const place = useWelcomeUi((s) => s.place)
+  const hasPerson = usePeople((s) => s.people.some((p) => p.id === s.activeId))
+  if (step === 'finished') return null
+  return { place, hasPerson, hasCompany: companies.length > 0, hasProfile: profiles.some((p) => profileKind(p) !== 'observer') }
+}
+
 export function useWelcomeStep(companies: readonly Company[], profiles: readonly Profile[]): WelcomeStep {
   const hasPerson = usePeople((s) => s.people.some((p) => p.id === s.activeId))
   const loaded = usePeople((s) => s.loaded)

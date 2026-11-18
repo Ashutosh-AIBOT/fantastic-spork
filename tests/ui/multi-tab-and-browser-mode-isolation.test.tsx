@@ -6,7 +6,7 @@ import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar
 describe('Multi-Tab Creation & Browser Mode Isolation', () => {
   const baseProps = {
     activeCompany: null,
-    companies: [],
+    companies: [{ id: 'c1', name: 'Co', createdAt: '', updatedAt: '' }],
     activeProfile: null,
     profiles: [],
     onNavigate: vi.fn(),

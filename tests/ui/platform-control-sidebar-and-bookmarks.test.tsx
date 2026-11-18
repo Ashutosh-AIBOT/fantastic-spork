@@ -53,7 +53,7 @@ describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
       <OmniboxBar
         currentUrl="https://app.slack.com/client/T12345"
         activeCompany={null}
-        companies={[]}
+        companies={[{ id: 'c1', name: 'Co', createdAt: '', updatedAt: '' }]}
         activeProfile={null}
         profiles={[]}
         onNavigate={vi.fn()}
@@ -147,7 +147,7 @@ describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
       <OmniboxBar
         currentUrl="https://app.slack.com/client/T12345"
         activeCompany={null}
-        companies={[]}
+        companies={[{ id: 'c1', name: 'Co', createdAt: '', updatedAt: '' }]}
         activeProfile={null}
         profiles={[]}
         pinnedProjects={[pinnedProject1, pinnedProject2]}
@@ -195,7 +195,7 @@ describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
       <OmniboxBar
         currentUrl="https://app.slack.com/client/T12345"
         activeCompany={null}
-        companies={[]}
+        companies={[{ id: 'c1', name: 'Co', createdAt: '', updatedAt: '' }]}
         activeProfile={null}
         profiles={[]}
         pinnedProjects={[]}
@@ -304,7 +304,7 @@ describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
       <OmniboxBar
         currentUrl="https://app.slack.com/client/T12345"
         activeCompany={null}
-        companies={[]}
+        companies={[{ id: 'c1', name: 'Co', createdAt: '', updatedAt: '' }]}
         activeProfile={null}
         profiles={[]}
         tabs={[
