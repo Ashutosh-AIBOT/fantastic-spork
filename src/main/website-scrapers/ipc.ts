@@ -5,8 +5,8 @@ import {
   RateLimiter, adaptSite, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, registry,
   type ScraperService, type SiteSummaryRecord
 } from '../../suites-collection/website-scrapers/shared-website-scraper'
-import { CUSTOM_SITES as jobSites } from '../../suites-collection/website-scrapers/job-engine'
-import { CUSTOM_SITES as sourceSites } from '../../suites-collection/website-scrapers/domain-engine'
+import { CUSTOM_SITES as jobSites } from '../../suites-collection/jobportals-scrapper/job-engine'
+import { CUSTOM_SITES as sourceSites } from '../../suites-collection/domains-scrapper/domain-engine'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'

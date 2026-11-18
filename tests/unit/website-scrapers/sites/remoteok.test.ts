@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import scrape from '../../../../src/suites-collection/website-scrapers/sites/remoteok/main/scrape'
+import scrape from '../../../../src/suites-collection/jobportals-scrapper/sites/remoteok/main/scrape'
 import type { PoliteHttp } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
 
-const fixture = readFileSync(join(process.cwd(), 'src/suites-collection/website-scrapers/sites/remoteok/tests/fixtures/jobs.json'), 'utf8')
+const fixture = readFileSync(join(process.cwd(), 'src/suites-collection/jobportals-scrapper/sites/remoteok/tests/fixtures/jobs.json'), 'utf8')
 const http: PoliteHttp = { get: async () => ({ status: 200, body: fixture, finalUrl: '', contentType: 'application/json' }) }
 
 describe('remoteok demo', () => {

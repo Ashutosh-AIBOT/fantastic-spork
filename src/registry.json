@@ -37,7 +37,7 @@
     "full-control/whatsapp",
     "full-control/teams",
     "full-control/agentwork",
-    "website-scrapers/domain-engine",
-    "website-scrapers/job-engine"
+    "domains-scrapper/domain-engine",
+    "jobportals-scrapper/job-engine"
   ]
 }

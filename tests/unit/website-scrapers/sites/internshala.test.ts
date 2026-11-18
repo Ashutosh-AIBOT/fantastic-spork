@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseListing } from '../../../../src/suites-collection/website-scrapers/sites/internshala/main/scrape'
+import { parseListing } from '../../../../src/suites-collection/jobportals-scrapper/sites/internshala/main/scrape'
 
-const html = readFileSync(join(process.cwd(), 'src/suites-collection/website-scrapers/sites/internshala/tests/fixtures/jobs.html'), 'utf8')
+const html = readFileSync(join(process.cwd(), 'src/suites-collection/jobportals-scrapper/sites/internshala/tests/fixtures/jobs.html'), 'utf8')
 const items = parseListing(html, 'internshala', 'internshala', () => Date.parse('2026-11-18T00:00:00Z'))
 
 describe('Internshala listing parser (real saved page)', () => {

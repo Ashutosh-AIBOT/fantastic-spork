@@ -1,8 +1,8 @@
 # website-scrapers/sites
 
-**Purpose:** One folder per custom website scraper (a site that needs its own parsing). Sites without a folder use the generic ladder of the shared kit.
+**Purpose:** One folder per general website that needs its own parsing (not a job portal, domain source or lead source: those have their own groups).
 
-**Public API:** Each site folder holds `site.json`, `AGENTS.md`, `main/parse.ts` (and later `main/scrape.ts`) and `tests/fixtures/`.
+**Public API:** Each site folder holds `site.json`, `AGENTS.md`, `main/scrape.ts` and `tests/fixtures/`.
 
 **Rules:**
 - One site per folder; the folder name is the site id from the registry.

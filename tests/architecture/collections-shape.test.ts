@@ -32,7 +32,8 @@ const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
  * still obey the 120-line rule; only the "must be a registered suite" and sibling-import
  * checks are relaxed, and only for the exact paths below.
  */
-const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/sites']
+const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobportals-scrapper', 'leads-scrapper']
+const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
 const isScraperSupport = (p: string): boolean =>
   SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/'))
 
@@ -102,9 +103,13 @@ describe('isolation between siblings', () => {
         if (!target.startsWith(join(SRC_ROOT, root) + sep)) continue
         const theirs = siblingOf(root, depth, target + '.ts')
         const viaIndex = root === 'xomni' && /^\.\.\/[a-z-]+\/?$/.test(spec) // xomni parts may use each other's index
+        const KIT = 'website-scrapers/shared-website-scraper'
         const scraperAllowed =
-          (mine === 'website-scrapers/sites' && theirs === 'website-scrapers/shared-website-scraper') ||
-          ((mine === 'website-scrapers/domain-engine' || mine === 'website-scrapers/job-engine') && theirs === 'website-scrapers/sites')
+          // a scraper site (in any scraper group) uses the shared kit through its door
+          (SCRAPER_GROUPS.some((g) => mine === `${g}/sites`) && theirs === KIT) ||
+          // an engine loads the sites of its own group
+          (mine === 'domains-scrapper/domain-engine' && theirs === 'domains-scrapper/sites') ||
+          (mine === 'jobportals-scrapper/job-engine' && theirs === 'jobportals-scrapper/sites')
         if (theirs && theirs !== mine && !viaIndex && !scraperAllowed) {
           found.push(`${relative(SRC_ROOT, file)} -> ${spec}`)
         }

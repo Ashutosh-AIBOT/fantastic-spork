@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "powers": {
     "allowed": [
-      "website-scrapers/*",
+      "website-scrapers/*", "domains-scrapper/*", "jobportals-scrapper/*",
       "automation-flows/*"
     ]
   },

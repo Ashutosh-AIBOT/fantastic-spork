@@ -6,7 +6,7 @@
   "powers": {
     "allowed": [
       "full-control/*",
-      "website-scrapers/*"
+      "website-scrapers/*", "domains-scrapper/*", "jobportals-scrapper/*"
     ]
   },
   "agent": {
