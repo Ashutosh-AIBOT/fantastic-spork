@@ -5,7 +5,7 @@ import type { NaukriSettings } from '../../../../shared/contracts/ipc/naukri-api
 export function SearchesTab({ s, onSave }: { s: NaukriSettings; onSave: (p: Partial<NaukriSettings>) => Promise<void> }): React.JSX.Element {
   const [text, setText] = useState(s.searches.join('\n'))
   return (
-    <div className="nk-tab" data-testid="naukri-searches-tab">
+    <div className="nk-tab nk-section" data-testid="naukri-searches-tab"><h3>🔎 Naukri searches</h3>
       <p className="nk-note">One Naukri search per line, written like the address (for example <code>python-developer</code>). Each run reads them newest first, slowly, one page at a time.</p>
       <textarea aria-label="Search words" rows={7} value={text} onChange={(e) => setText(e.target.value)} />
       <div className="nk-row">

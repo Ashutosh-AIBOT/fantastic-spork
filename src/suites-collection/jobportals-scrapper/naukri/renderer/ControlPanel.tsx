@@ -1,26 +1,30 @@
 import React, { useState } from 'react'
+import { ControlHeader } from './ControlHeader'
+import { ControlNav, type Tab } from './ControlNav'
 import { LogsTab } from './LogsTab'
+import { OverviewTab } from './OverviewTab'
 import { PermissionsTab } from './PermissionsTab'
 import { ScheduleTab } from './ScheduleTab'
 import { SearchesTab } from './SearchesTab'
 import { useNaukri } from './use-naukri'
 
-const TABS = [['schedule', 'Schedule'], ['searches', 'Searches'], ['logs', 'Logs'], ['permissions', 'Permissions']] as const
-type Tab = (typeof TABS)[number][0]
-
-/** Naukri control, like the Slack control: Schedule, Searches, Logs (what was scraped, run by run) and Permissions. */
-export function NaukriControlPanel(): React.JSX.Element {
-  const [tab, setTab] = useState<Tab>('schedule')
+/** Naukri control, built like the Slack control: header with status and Run now, a left rail of options with counters, and the chosen page on the right. */
+export function NaukriControlPanel({ projectName = '', onClose }: { projectName?: string; onClose?: () => void }): React.JSX.Element {
+  const [tab, setTab] = useState<Tab>('overview')
   const { state, error, busy, runNow, save } = useNaukri()
   return (
-    <section className="nk-page" aria-label="Naukri control" data-testid="naukri-control-panel">
-      <div role="tablist" className="nk-tabs">
-        {TABS.map(([id, label]) => <button key={id} role="tab" type="button" aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>)}
+    <section className="nk-ctl" aria-label="Naukri control" data-testid="naukri-control-panel">
+      <ControlHeader project={projectName} st={state} busy={busy} onRun={() => void runNow()} onClose={onClose} />
+      <div className="nk-ctl-body">
+        <ControlNav tab={tab} onTab={setTab} st={state} />
+        <main className="nk-ctl-main">
+          {error ? <p role="alert" className="nk-error">{error}</p> : null}
+          {!state ? <p className="nk-empty">Loading…</p> : tab === 'overview' ? <OverviewTab st={state} />
+            : tab === 'schedule' ? <ScheduleTab st={state} busy={busy} onSave={save} onRun={runNow} />
+            : tab === 'searches' ? <SearchesTab s={state.settings} onSave={save} />
+            : tab === 'logs' ? <LogsTab runs={state.runs} /> : <PermissionsTab s={state.settings} onSave={save} />}
+        </main>
       </div>
-      {error ? <p role="alert" className="nk-error">{error}</p> : null}
-      {!state ? <p className="nk-empty">Loading…</p> : tab === 'schedule' ? <ScheduleTab st={state} busy={busy} onSave={save} onRun={runNow} />
-        : tab === 'searches' ? <SearchesTab s={state.settings} onSave={save} />
-        : tab === 'logs' ? <LogsTab runs={state.runs} /> : <PermissionsTab s={state.settings} onSave={save} />}
     </section>
   )
 }

@@ -59,11 +59,14 @@ describe('Naukri jobs page', () => {
 describe('Naukri control panel', () => {
   it('has Schedule, Searches, Logs and Permissions; the schedule switch saves', async () => {
     render(<NaukriControlPanel />)
-    await waitFor(() => screen.getByTestId('naukri-schedule-tab'))
+    await waitFor(() => screen.getByTestId('naukri-overview-tab'))
+    expect(screen.getByText('Best matches right now')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: /Overview/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: /Schedule/ }))
     fireEvent.click(screen.getByLabelText(/Schedule is off/)); expect(saveSettings).toHaveBeenCalledWith({ enabled: true })
-    fireEvent.click(screen.getByRole('tab', { name: 'Logs' })); expect(screen.getByText('Python Developer · Acme')).toBeTruthy()
-    fireEvent.click(screen.getByRole('tab', { name: 'Searches' })); fireEvent.click(screen.getByText('Save searches')); expect(saveSettings).toHaveBeenCalledWith({ searches: ['python'] })
-    fireEvent.click(screen.getByRole('tab', { name: 'Permissions' }))
+    fireEvent.click(screen.getByRole('tab', { name: /Logs/ })); expect(screen.getByText('Python Developer · Acme')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: /Searches/ })); fireEvent.click(screen.getByText('Save searches')); expect(saveSettings).toHaveBeenCalledWith({ searches: ['python'] })
+    fireEvent.click(screen.getByRole('tab', { name: /Permissions/ }))
     expect(screen.getByText('Apply to jobs').nextSibling?.textContent).toBe('off')
     fireEvent.click(screen.getByLabelText(/Allow applying/)); expect(saveSettings).toHaveBeenCalledWith({ applyEnabled: true })
   })

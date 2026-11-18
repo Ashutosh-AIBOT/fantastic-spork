@@ -8,7 +8,7 @@ const EVERY = [[30, 'every 30 minutes'], [60, 'every hour'], [120, 'every 2 hour
 export function ScheduleTab({ st, busy, onSave, onRun }: { st: NaukriState; busy: boolean; onSave: (p: Partial<NaukriState['settings']>) => Promise<void>; onRun: () => Promise<void> }): React.JSX.Element {
   const s = st.settings
   return (
-    <div className="nk-tab" data-testid="naukri-schedule-tab">
+    <div className="nk-tab nk-section" data-testid="naukri-schedule-tab"><h3>⏱️ Automatic schedule</h3>
       <label className="nk-switch"><input type="checkbox" checked={s.enabled} onChange={(e) => void onSave({ enabled: e.target.checked })} /> <b>{s.enabled ? 'Schedule is on' : 'Schedule is off'}</b></label>
       <div className="nk-row">
         <label>Run <select value={s.everyMinutes} onChange={(e) => void onSave({ everyMinutes: Number(e.target.value) })}>{EVERY.map(([m, l]) => <option key={m} value={m}>{l}</option>)}</select></label>

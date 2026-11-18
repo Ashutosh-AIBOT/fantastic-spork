@@ -4,7 +4,7 @@ import type { NaukriSettings } from '../../../../shared/contracts/ipc/naukri-api
 /** What the app may do on Naukri. Reading is always on; applying is off until switched on, one job at a time with the person's approval. */
 export function PermissionsTab({ s, onSave }: { s: NaukriSettings; onSave: (p: Partial<NaukriSettings>) => Promise<void> }): React.JSX.Element {
   return (
-    <div className="nk-tab" data-testid="naukri-permissions-tab">
+    <div className="nk-tab nk-section" data-testid="naukri-permissions-tab"><h3>🛡️ What the app may do on Naukri</h3>
       <ul className="nk-perms">
         <li><b>Search jobs</b><span className="nk-on">on</span><small>Reads the newest jobs for your searches.</small></li>
         <li><b>Read jobs</b><span className="nk-on">on</span><small>Reads job pages and saves them on this computer.</small></li>

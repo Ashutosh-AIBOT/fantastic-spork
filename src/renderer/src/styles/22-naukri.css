@@ -64,3 +64,43 @@
 @keyframes nk-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
 .nk-new { margin-right: 6px; padding: 1px 6px; border-radius: 6px; background: #16a34a; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; vertical-align: 1px; }
 .nk-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* Naukri control page: header, left rail with counters, card sections (same shape as the Slack control). */
+.suite-modal-body:has(> .nk-ctl), .suite-modal-body:has(> .nk-full) { display: flex; flex-direction: column; }
+.nk-ctl { display: flex; flex-direction: column; flex: 1; min-height: 0; background: #090d16; color: var(--text); }
+.nk-ctl-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(15, 23, 42, 0.85); }
+.nk-ctl-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.nk-ctl-icon { font-size: 26px; }
+.nk-ctl-title h2 { margin: 0; font-size: 18px; font-weight: 700; color: #f8fafc; }
+.nk-ctl-title p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+.nk-ctl-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.nk-ctl-actions button, .nk-bar button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 14px; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.nk-ctl-actions .nk-primary, .nk-bar .nk-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+.nk-ctl-actions button:disabled, .nk-bar button:disabled { opacity: 0.55; cursor: default; }
+.nk-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+.nk-chip.is-ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+.nk-chip.is-live { background: rgba(37, 99, 235, 0.2); color: #93c5fd; }
+.nk-chip.is-bad { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+.nk-ctl-body { display: flex; flex: 1; min-height: 0; }
+.nk-ctl-nav { width: 260px; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 18px 14px; border-right: 1px solid rgba(255, 255, 255, 0.08); background: rgba(15, 23, 42, 0.5); overflow-y: auto; }
+.nk-ctl-label { padding: 0 8px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+.nk-ctl-tabs { display: flex; flex-direction: column; gap: 6px; }
+.nk-ctl-tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #cbd5e1; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+.nk-ctl-tabs button:hover { background: rgba(255, 255, 255, 0.04); }
+.nk-ctl-tabs button[aria-selected=true] { background: rgba(99, 102, 241, 0.18); border-color: rgba(99, 102, 241, 0.4); color: #a5b4fc; }
+.nk-ctl-tabs em { font-style: normal; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: #94a3b8; }
+.nk-ctl-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.nk-ctl-box p { margin: 6px 8px; font-size: 12px; line-height: 1.45; color: #94a3b8; }
+.nk-ctl-box b { color: #cbd5e1; }
+.nk-ctl-main { flex: 1; min-width: 0; overflow-y: auto; padding: 24px 32px; background: #090d16; }
+.nk-ctl-main .nk-tab { max-width: 880px; }
+.nk-section { padding: 16px 18px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: rgba(15, 23, 42, 0.6); }
+.nk-section h3, .nk-h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #f8fafc; }
+.nk-cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.nk-stat { display: flex; flex-direction: column; gap: 4px; }
+.nk-stat b { font-size: 24px; color: #f8fafc; }
+.nk-stat span { font-size: 12px; color: #94a3b8; }
+.nk-toplist { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.nk-toplist li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); }
+.nk-toplist b { display: block; font-size: 13px; }
+.nk-toplist small { color: #94a3b8; font-size: 12px; }

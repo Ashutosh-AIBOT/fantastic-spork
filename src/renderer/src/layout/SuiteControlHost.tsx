@@ -7,7 +7,7 @@ import { useSuiteControlStore } from '../lib/suite-control-store'
 import { useTabUrl } from '../lib/tab-url'
 import { ModalShell } from './ModalShell'
 
-type PanelProps = { projectId: string; projectName: string }
+type PanelProps = { projectId: string; projectName: string; onClose?: () => void }
 
 /**
  * Where a suite's own control panel plugs into the app: suite id -> panel component. A new suite that
@@ -19,11 +19,12 @@ const PANELS: Record<string, React.ComponentType<PanelProps>> = {
 }
 
 /** Extra pages of a suite (`views` in its manifest): suite id -> view id -> page. */
-const VIEWS: Record<string, Record<string, React.ComponentType<{ onOpenUrl: (url: string) => void }>>> = { naukri: { jobs: NaukriJobsPage } }
+const VIEWS: Record<string, Record<string, React.ComponentType<{ onOpenUrl: (url: string) => void; onClose?: () => void }>>> = { naukri: { jobs: NaukriJobsPage } }
 
 export function SuiteControlHost(): React.JSX.Element | null {
   const open = useSuiteControlStore((s) => s.open)
   const close = useSuiteControlStore((s) => s.close)
+  const leave = (): void => { close(); window.dispatchEvent(new CustomEvent('layout-bounds-change')) }
   /** Show a job inside the card's own website tab (its signed-in session), then close the page. */
   const openJob = (projectId: string, url: string): void => {
     useTabUrl.getState().show(projectId, open?.suiteId ?? 'naukri', url)
@@ -36,8 +37,8 @@ export function SuiteControlHost(): React.JSX.Element | null {
   if (!open || !suite || !(View ?? Panel)) return null
   const title = open.view ? suite.views?.find((v) => v.id === open.view)?.label ?? suite.name : `${suite.name} Control`
   return (
-    <ModalShell title={title} icon={suite.icon} subtitle={open.projectName} label={`${suite.name} control`} wide={suite.wide} onClose={close}>
-      {View ? <View onOpenUrl={(url) => openJob(open.projectId, url)} /> : Panel ? <Panel projectId={open.projectId} projectName={open.projectName} /> : null}
+    <ModalShell title={title} icon={suite.icon} subtitle={open.projectName} label={`${suite.name} control`} wide={suite.wide} bare={suite.wide} onClose={close}>
+      {View ? <View onOpenUrl={(url) => openJob(open.projectId, url)} onClose={leave} /> : Panel ? <Panel projectId={open.projectId} projectName={open.projectName} onClose={leave} /> : null}
     </ModalShell>
   )
 }

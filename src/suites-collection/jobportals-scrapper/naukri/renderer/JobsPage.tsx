@@ -6,7 +6,7 @@ import { DEFAULT_FILTER, filterJobs } from './filter-jobs'
 import { useNaukri } from './use-naukri'
 
 /** Full page of the jobs found on Naukri: live (updates when a run changes anything), stats, filters, cards with posted and found times. A first visit starts the first run itself. */
-export function NaukriJobsPage({ onOpenUrl }: { onOpenUrl?: (url: string) => void }): React.JSX.Element {
+export function NaukriJobsPage({ onOpenUrl, onClose }: { onOpenUrl?: (url: string) => void; onClose?: () => void }): React.JSX.Element {
   const { state, error, busy, runNow } = useNaukri({ autoRun: true })
   const [f, setF] = useState(DEFAULT_FILTER)
   const openedAt = useRef(Date.now())
@@ -18,7 +18,7 @@ export function NaukriJobsPage({ onOpenUrl }: { onOpenUrl?: (url: string) => voi
     <section className="nk-page nk-full" aria-label="Naukri jobs" data-testid="naukri-jobs-page">
       <header className="nk-bar">
         <div><h3>Naukri jobs</h3><p>Newest jobs for your profile, updated live.</p></div>
-        <button type="button" className="nk-primary" disabled={busy} onClick={() => void runNow()}>{busy ? 'Running…' : 'Run now'}</button>
+        <div className="nk-ctl-actions"><button type="button" className="nk-primary" disabled={busy} onClick={() => void runNow()}>{busy ? 'Running…' : 'Run now'}</button>{onClose ? <button type="button" onClick={onClose}>✕ Close</button> : null}</div>
       </header>
       {state ? <JobStats st={state} jobs={state.jobs} now={now} /> : null}
       {error ? <p role="alert" className="nk-error">{error}</p> : null}

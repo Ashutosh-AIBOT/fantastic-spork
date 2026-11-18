@@ -6,7 +6,7 @@ import { clock } from './format'
 export function LogsTab({ runs }: { runs: NaukriRunLog[] }): React.JSX.Element {
   if (runs.length === 0) return <p className="nk-empty" data-testid="naukri-logs-tab">No runs yet. Press Run now.</p>
   return (
-    <ol className="nk-logs" data-testid="naukri-logs-tab">
+    <div className="nk-tab" data-testid="naukri-logs-tab"><h3 className="nk-h3">🕷️ Run logs</h3><ol className="nk-logs">
       {runs.map((r) => (
         <li key={r.at}>
           <div className="nk-log-head"><b>{clock(r.at)}</b><span>{r.trigger}</span><span>{Math.round(r.durationMs / 1000)} s</span>
@@ -15,6 +15,6 @@ export function LogsTab({ runs }: { runs: NaukriRunLog[] }): React.JSX.Element {
           {r.newTitles.length ? <ul>{r.newTitles.map((t) => <li key={t}>{t}</li>)}</ul> : <p className="nk-note">No new jobs in this run.</p>}
         </li>
       ))}
-    </ol>
+    </ol></div>
   )
 }

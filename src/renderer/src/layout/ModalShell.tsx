@@ -11,6 +11,7 @@ export function ModalShell({
   subtitle,
   label,
   wide,
+  bare,
   onClose,
   children
 }: {
@@ -20,6 +21,8 @@ export function ModalShell({
   label?: string
   /** Nearly the whole window, for pages with lists or cards. */
   wide?: boolean
+  /** No title bar: the page draws its own header (and its own Close). */
+  bare?: boolean
   onClose: () => void
   children: React.ReactNode
 }): React.JSX.Element {
@@ -39,14 +42,14 @@ export function ModalShell({
   return (
     <div className="suite-modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && dismiss()}>
       <div className={`suite-modal${wide ? ' is-wide' : ''}`} role="dialog" aria-modal="true" aria-label={label ?? title}>
-        <header className="suite-modal-head">
+        {!bare && <header className="suite-modal-head">
           {icon && <span className="suite-modal-icon" aria-hidden="true">{icon}</span>}
           <h2>{title}</h2>
           {subtitle && <span className="suite-modal-project">{subtitle}</span>}
           <button type="button" className="suite-modal-close" aria-label="Close" onClick={dismiss}>
             ✕
           </button>
-        </header>
+        </header>}
         <div className="suite-modal-body">{children}</div>
       </div>
     </div>
