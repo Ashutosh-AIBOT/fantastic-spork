@@ -58,6 +58,15 @@ describe('stepOf (worked out from what exists)', () => {
 })
 
 describe('Welcome page', () => {
+  it('numbers the steps and starts exactly under the top bar', () => {
+    const bar = document.createElement('div'); bar.className = 'cosmic-topbar'
+    bar.getBoundingClientRect = () => ({ bottom: 118 }) as DOMRect
+    document.body.appendChild(bar)
+    render(<Harness />)
+    expect(screen.getByTestId('welcome-stepline').textContent).toBe('Step 1 of 6')
+    expect(screen.getByTestId('welcome-page').style.top).toBe('118px')
+    bar.remove()
+  })
   it('shows nothing to a returning member', () => {
     usePeople.setState({ people: [person], activeId: 'u1', loaded: true }); profiles = [profile('individual')]
     render(<Harness initial={[company('Acme')]} />)

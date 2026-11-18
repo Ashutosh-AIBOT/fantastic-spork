@@ -1,6 +1,6 @@
 /* Welcome page: a calm, professional dark theme (slate surfaces, one indigo accent). It sits below the top bar (z-index 50) so the top bar dropdowns open over it, never cut off by it. */
 .welcome-page { --w-bg: #0a0e17; --w-side: #0d1220; --w-card: #121929; --w-line: rgba(148, 163, 184, .16); --w-text: #e6eaf2; --w-muted: #94a3b8; --w-accent: #6366f1; --w-accent-soft: rgba(99, 102, 241, .14); --w-ok: #34d399;
-  position: fixed; inset: 76px 0 0 0; z-index: 40; display: flex; background: radial-gradient(1400px 700px at 70% -20%, rgba(99, 102, 241, .10), transparent 60%), var(--w-bg); color: var(--w-text); overflow: auto; font-feature-settings: "cv11", "ss01"; }
+  position: fixed; inset: 112px 0 0 0; z-index: 40; display: flex; background: radial-gradient(1400px 700px at 70% -20%, rgba(99, 102, 241, .10), transparent 60%), var(--w-bg); color: var(--w-text); overflow: auto; font-feature-settings: "cv11", "ss01"; }
 .welcome-side { width: 260px; flex: none; padding: 28px 18px; border-right: 1px solid var(--w-line); background: var(--w-side); }
 .welcome-brand { font-size: 13px; font-weight: 800; letter-spacing: .32em; text-transform: uppercase; color: var(--w-muted); margin: 4px 10px 26px; }
 .welcome-rail { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -12,9 +12,11 @@
 .welcome-rail-dot { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 8px; background: rgba(148, 163, 184, .10); font-size: 14px; }
 .welcome-rail-item.is-current .welcome-rail-dot { background: rgba(99, 102, 241, .25); }
 .welcome-rail-item.is-done .welcome-rail-dot { background: rgba(52, 211, 153, .16); color: var(--w-ok); font-weight: 700; }
-.welcome-main { flex: 1; min-width: 0; display: flex; justify-content: center; align-items: flex-start; padding: 36px 40px 64px; }
-.welcome-card { width: min(880px, 100%); padding: 32px 36px; border-radius: 16px; background: var(--w-card); border: 1px solid var(--w-line); box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 24px 60px rgba(0, 0, 0, .45); }
-.welcome-card.is-wide { width: min(1240px, 100%); }
+.welcome-main { flex: 1; min-width: 0; display: flex; justify-content: center; padding: 32px 40px 56px; }
+.welcome-stage { width: min(820px, 100%); margin-block: auto; }
+.welcome-stage.is-wide { width: min(1240px, 100%); }
+.welcome-stepline { margin: 0 0 12px 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--w-muted); }
+.welcome-card { width: 100%; padding: 32px 36px; border-radius: 16px; background: var(--w-card); border: 1px solid var(--w-line); box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 24px 60px rgba(0, 0, 0, .45); }
 .welcome-card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
 .welcome-card h4 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--w-muted); }
 .welcome-lead { margin: 0 0 22px; color: var(--w-muted); font-size: 14.5px; line-height: 1.55; }
@@ -41,9 +43,9 @@
 .welcome-gets li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--w-line); background: rgba(148, 163, 184, .05); }
 .welcome-gets li > span:first-child { font-size: 20px; }
 .welcome-gets b { font-size: 13.5px; }
-.welcome-form { display: grid; gap: 16px; margin-top: 22px; max-width: 560px; }
+.welcome-form { display: grid; gap: 16px; margin-top: 22px; }
 .welcome-form label { display: grid; gap: 7px; font-size: 12.5px; font-weight: 600; color: #cbd5e1; }
-.welcome-form input { padding: 11px 13px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, .28); background: #0b1220; color: var(--w-text); font-size: 14px; }
+.welcome-form input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, .28); background: #0b1220; color: var(--w-text); font-size: 14px; }
 .welcome-form input::placeholder { color: #64748b; }
 .welcome-form input:focus { outline: none; border-color: var(--w-accent); box-shadow: 0 0 0 3px rgba(99, 102, 241, .25); }
 .welcome-error { margin: 0; color: #f87171; font-size: 13px; }
