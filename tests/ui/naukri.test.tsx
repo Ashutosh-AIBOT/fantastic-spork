@@ -1,21 +1,23 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { NaukriControlPanel, NaukriJobsPage, filterJobs, DEFAULT_FILTER } from '../../src/suites-collection/jobportals-scrapper/naukri/renderer'
+import { NaukriAgentPanel, NaukriControlPanel, NaukriJobsPage, NaukriRailStats, filterJobs, DEFAULT_FILTER } from '../../src/suites-collection/jobportals-scrapper/naukri/renderer'
 import type { NaukriJobView, NaukriState } from '../../src/shared/ipc-contract'
 
 const NOW = new Date().toISOString()
-const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/job-1', postedText: 'Just now', salaryText: null, snippet: '', firstSeen: NOW, lastSeen: NOW, score: 70, reasons: ['Title has python'], ...o })
+const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/job-1', postedText: 'Just now', salaryText: null, snippet: '', firstSeen: NOW, lastSeen: NOW, score: 70, reasons: ['Title has python'], appliedAt: null, ...o })
 const jobs = [job({ title: 'Python Developer', score: 90 }), job({ title: 'Data Analyst', postedText: '1 day ago', score: 40, company: 'Zed', remote: true }), job({ title: 'AI Engineer', postedText: 'Few hours ago', score: 80 })]
 const state = (o: Partial<NaukriState> = {}): NaukriState => ({
-  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15 }, jobs, running: false, progress: null, nextRunAt: null, profileReady: true,
+  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15 }, jobs, stats: { scrapedToday: 5, scrapedTotal: 40, appliedToday: 2, appliedTotal: 7 }, running: false, progress: null, nextRunAt: null, profileReady: true,
   runs: [{ at: NOW, trigger: 'manual', durationMs: 12000, searches: ['python'], scanned: 40, fresh: 3, blocked: null, newTitles: ['Python Developer · Acme'] }], ...o
 })
 const saveSettings = vi.fn(async () => ({ ok: true as const, value: state().settings }))
 const run = vi.fn(async () => ({ ok: true as const, value: null }))
-const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings } } }
+const agent = vi.fn(async (m: string, _history: unknown[] = []) => ({ ok: true as const, value: { reply: `You asked: ${m}`, usedAi: false } }))
+const markApplied = vi.fn(async () => ({ ok: true as const, value: null }))
+const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, onChanged: vi.fn(() => () => undefined) } } }
 
-beforeEach(() => { saveSettings.mockClear(); run.mockClear(); mock(state()) })
+beforeEach(() => { saveSettings.mockClear(); run.mockClear(); agent.mockClear(); markApplied.mockClear(); localStorage.clear(); mock(state()) })
 afterEach(cleanup)
 
 describe('filterJobs', () => {
@@ -69,5 +71,31 @@ describe('Naukri control panel', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Permissions/ }))
     expect(screen.getByText('Apply to jobs').nextSibling?.textContent).toBe('off')
     fireEvent.click(screen.getByLabelText(/Allow applying/)); expect(saveSettings).toHaveBeenCalledWith({ applyEnabled: true })
+  })
+})
+
+describe('Naukri agent, rail numbers, split and applied', () => {
+  it('the agent panel suggests questions, sends them and shows the answer', async () => {
+    render(<NaukriAgentPanel projectId="p1" />)
+    fireEvent.click(screen.getByText('How many jobs today?'))
+    await waitFor(() => expect(screen.getByText('You asked: How many jobs today?')).toBeTruthy())
+    expect(agent).toHaveBeenCalledWith('How many jobs today?', [])
+    fireEvent.change(screen.getByLabelText('Ask the Naukri agent'), { target: { value: 'details 1' } })
+    await act(async () => { fireEvent.click(screen.getByText('Send')) })
+    await waitFor(() => expect(screen.getByText('You asked: details 1')).toBeTruthy())
+    expect(agent.mock.calls[1][1]).toHaveLength(2)
+  })
+  it('the rail shows scraped and applied numbers', async () => {
+    render(<NaukriRailStats />)
+    await waitFor(() => expect(screen.getByText('40')).toBeTruthy())
+    expect(screen.getByText('Scraped today').previousSibling?.textContent).toBe('5')
+    expect(screen.getByText('Applied total').previousSibling?.textContent).toBe('7')
+  })
+  it('Mark applied tells the service, and an applied job shows as applied', async () => {
+    render(<NaukriJobsPage />)
+    await waitFor(() => screen.getAllByTestId('naukri-job-card'))
+    fireEvent.click(screen.getAllByText('Mark applied')[0]); expect(markApplied).toHaveBeenCalledWith('Python Developer', true)
+    cleanup(); mock(state({ jobs: [job({ title: 'Done Job', appliedAt: NOW })] }))
+    render(<NaukriJobsPage />); await waitFor(() => screen.getByText('✓ Applied'))
   })
 })

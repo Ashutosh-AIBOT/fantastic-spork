@@ -182,6 +182,8 @@ export const IpcChannels = {
   NaukriRun: 'naukri:run',
   NaukriSaveSettings: 'naukri:save-settings',
   NaukriChanged: 'naukri:changed',
+  NaukriMarkApplied: 'naukri:mark-applied',
+  NaukriAgent: 'naukri:agent',
   WebsiteScrapersList: 'website-scrapers:list',
   WebsiteScrapersRun: 'website-scrapers:run',
   WebsiteScrapersRuns: 'website-scrapers:runs',

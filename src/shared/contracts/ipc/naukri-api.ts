@@ -7,6 +7,8 @@ export interface NaukriJobView {
   /** When this app first / last saw the job in a run (ISO). */
   firstSeen: string; lastSeen: string
   score: number; reasons: string[]
+  /** The person applied (marked by them or by an approved apply). */
+  appliedAt: string | null
 }
 
 /** What the person can change on the Naukri control page. */
@@ -35,9 +37,14 @@ export interface NaukriRunLog {
 /** How far a run in progress has got: the page being read out of all pages. */
 export interface NaukriProgress { done: number; total: number; label: string }
 
+/** The numbers of the dashboard: what the scraper found and what the person applied to. */
+export interface NaukriStats { scrapedToday: number; scrapedTotal: number; appliedToday: number; appliedTotal: number }
+
+export interface NaukriAgentTurn { role: 'user' | 'agent'; text: string }
+
 export interface NaukriState {
   settings: NaukriSettings; jobs: NaukriJobView[]; runs: NaukriRunLog[]
-  running: boolean; progress: NaukriProgress | null; nextRunAt: string | null; profileReady: boolean
+  stats: NaukriStats; running: boolean; progress: NaukriProgress | null; nextRunAt: string | null; profileReady: boolean
 }
 
 /** window.api.naukri: the Naukri suite's data and actions. Validation happens in main. */
@@ -45,6 +52,10 @@ export interface NaukriApi {
   state: () => Promise<NaukriResult<NaukriState>>
   run: () => Promise<NaukriResult<NaukriRunLog | null>>
   saveSettings: (patch: Partial<NaukriSettings>) => Promise<NaukriResult<NaukriSettings>>
+  /** The person applied to a job (or undoes it). */
+  markApplied: (key: string, applied: boolean) => Promise<NaukriResult<null>>
+  /** Ask the Naukri agent; it reads the saved jobs and answers, and can run a search or change the schedule. */
+  agent: (message: string, history: NaukriAgentTurn[]) => Promise<NaukriResult<{ reply: string; usedAi: boolean }>>
   /** Called whenever the service changes (a run starts, moves on or ends; settings saved). Returns the unsubscribe. */
   onChanged: (cb: () => void) => () => void
 }

@@ -104,3 +104,28 @@
 .nk-toplist li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); }
 .nk-toplist b { display: block; font-size: 13px; }
 .nk-toplist small { color: #94a3b8; font-size: 12px; }
+
+/* Naukri agent chat (beside the tab) and the numbers block in the right rail. */
+.nk-agent { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--bg-page); color: var(--text); font-size: 13px; }
+.nk-agent-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.nk-agent-head > span { font-size: 20px; }
+.nk-agent-head div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.nk-agent-head small { color: var(--text-muted); font-size: 11px; }
+.nk-agent-head button, .nk-asks button, .nk-agent-form button, .nk-card-foot button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.nk-card-foot button.nk-done { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #86efac; }
+.nk-agent-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.nk-agent-empty { margin: auto; text-align: center; color: var(--text-muted); }
+.nk-asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.nk-msg { max-width: 92%; padding: 9px 12px; border-radius: 12px; white-space: pre-wrap; line-height: 1.45; word-break: break-word; }
+.nk-msg.is-user { align-self: flex-end; background: #2563eb; color: #fff; }
+.nk-msg.is-agent { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+.nk-msg.is-busy { color: var(--text-muted); font-style: italic; }
+.nk-agent-form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+.nk-agent-form input { flex: 1; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 8px 10px; font: inherit; }
+.nk-agent-form .nk-primary { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 600; }
+.nk-rail { padding: 10px 12px; border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 10px; background: rgba(34, 197, 94, 0.06); }
+.nk-rail-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #86efac; }
+.nk-rail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nk-rail-grid div { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.nk-rail-grid b { font-size: 18px; color: #f8fafc; }
+.nk-rail-grid span { font-size: 10px; color: #94a3b8; }

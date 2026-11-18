@@ -309,7 +309,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     Available Actions
                   </div>
     
-                  <SuiteViewButtons views={platformControl?.views} actionBtnStyle={actionBtnStyle} />
+                  <SuiteViewButtons suiteId={platformControl?.platform} views={platformControl?.views} actionBtnStyle={actionBtnStyle} />
                   {platformControl && (
                     <button
                       type="button"

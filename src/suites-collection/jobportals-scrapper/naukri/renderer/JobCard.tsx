@@ -5,7 +5,7 @@ import { ago } from './format'
 const tone = (s: number): string => (s >= 70 ? 'nk-score is-high' : s >= 40 ? 'nk-score is-mid' : 'nk-score')
 
 /** One saved job: title, company, facts, skills, why it fits, when Naukri posted it and when the app found it. */
-export function JobCard({ job, now, fresh = false, onOpen }: { job: NaukriJobView; now: number; fresh?: boolean; onOpen: (url: string) => void }): React.JSX.Element {
+export function JobCard({ job, now, fresh = false, onOpen, onApplied }: { job: NaukriJobView; now: number; fresh?: boolean; onOpen: (url: string) => void; onApplied?: (key: string, applied: boolean) => void }): React.JSX.Element {
   return (
     <article className={fresh ? 'nk-card is-fresh' : 'nk-card'} data-testid="naukri-job-card">
       <header className="nk-card-head">
@@ -21,6 +21,7 @@ export function JobCard({ job, now, fresh = false, onOpen }: { job: NaukriJobVie
       <footer className="nk-card-foot">
         <span className={job.postedText?.toLowerCase() === 'just now' ? 'nk-posted is-new' : 'nk-posted'}>Posted: {job.postedText ?? 'unknown'}</span>
         <span className="nk-found">Found {ago(job.firstSeen, now)}</span>
+        {onApplied ? <button type="button" className={job.appliedAt ? 'nk-done' : ''} onClick={() => onApplied(job.key, !job.appliedAt)} title="Tell the app you applied, so it counts">{job.appliedAt ? '✓ Applied' : 'Mark applied'}</button> : null}
         <button type="button" onClick={() => onOpen(job.url)} title="Open this job in your Naukri tab">Open in Naukri</button>
       </footer>
     </article>

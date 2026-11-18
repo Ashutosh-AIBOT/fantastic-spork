@@ -1,6 +1,7 @@
-import { mergeJobs, scoreJob, type IndexedJob, type JobItem, type MatchProfile } from '../../suites-collection/jobportals-scrapper/shared-jobportal'
-import type { NaukriJobView, NaukriProgress, NaukriRunLog, NaukriSettings, NaukriState } from '../../shared/ipc-contract'
-import type { PoliteHttp } from '../../suites-collection/website-scrapers/shared-website-scraper'
+import { mergeJobs, scoreJob, type IndexedJob, type JobItem, type MatchProfile } from '../../shared-jobportal'
+import type { NaukriJobView, NaukriProgress, NaukriRunLog, NaukriSettings, NaukriState, NaukriStats } from '../../../../shared/ipc-contract'
+import { DEFAULT_SEARCHES, DEFAULT_SETTINGS, cleanSettings, pageUrl } from './settings'
+import type { PoliteHttp } from '../../../website-scrapers/shared-website-scraper'
 
 export interface NaukriDeps {
   http: PoliteHttp
@@ -14,33 +15,13 @@ export interface NaukriDeps {
   onChange?: () => void
 }
 
-interface Stored { v?: number; settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[] }
+interface Stored { v?: number; settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[]; applied?: Record<string, string>; scrapedTotal?: number }
 interface ProfileFile { match: MatchProfile; searches?: string[] }
+const dayStart = (t: number): number => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
 
 const STATE = 'naukri/state.json'
 const PROFILE = 'job-profile.json'
 const MAX_RUNS = 100
-export const DEFAULT_SEARCHES = ['python-developer', 'data-scientist', 'machine-learning-engineer', 'generative-ai-engineer', 'ai-engineer', 'data-analyst']
-
-export const DEFAULT_SETTINGS: NaukriSettings = { enabled: true, everyMinutes: 60, searches: DEFAULT_SEARCHES, pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15 }
-
-const pageUrl = (slug: string, page: number): string => `https://www.naukri.com/${slug}-jobs${page > 1 ? `-${page}` : ''}?jobAge=1&sort=f&experience=1`
-
-/** Clean a settings patch: numbers kept in a sensible range, search words reduced to safe slugs. Anything else is ignored. */
-export function cleanSettings(patch: Partial<NaukriSettings>, base: NaukriSettings): NaukriSettings {
-  const num = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : d)
-  const slugs = Array.isArray(patch.searches) ? patch.searches.map((s) => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')).filter(Boolean).slice(0, 12) : base.searches
-  return {
-    enabled: typeof patch.enabled === 'boolean' ? patch.enabled : base.enabled,
-    everyMinutes: num(patch.everyMinutes ?? base.everyMinutes, 30, 1440, base.everyMinutes),
-    searches: slugs.length ? slugs : base.searches,
-    pagesPerSearch: num(patch.pagesPerSearch ?? base.pagesPerSearch, 1, 4, base.pagesPerSearch),
-    keep: num(patch.keep ?? base.keep, 20, 1000, base.keep),
-    minFit: num(patch.minFit ?? base.minFit, 0, 90, base.minFit),
-    applyEnabled: typeof patch.applyEnabled === 'boolean' ? patch.applyEnabled : base.applyEnabled,
-    dailyApplyCap: num(patch.dailyApplyCap ?? base.dailyApplyCap, 1, 50, base.dailyApplyCap)
-  }
-}
 
 /** The Naukri suite's brain: settings, saved jobs, run log, one run at a time, and a scheduler step. No Electron here. */
 export function createNaukriService(d: NaukriDeps) {
@@ -54,16 +35,21 @@ export function createNaukriService(d: NaukriDeps) {
     try { stored = JSON.parse((await d.io.read(STATE)) ?? '') as Stored } catch { stored = null }
     const old = stored
     // State saved before version 1 had the schedule off by default; it is on by default now.
-    stored = { v: 1, settings: { ...DEFAULT_SETTINGS, ...(old?.settings ?? {}), ...(old && !old.v ? { enabled: true } : {}) }, jobs: old?.jobs ?? [], runs: old?.runs ?? [] }
+    stored = { v: 1, settings: { ...DEFAULT_SETTINGS, ...(old?.settings ?? {}), ...(old && !old.v ? { enabled: true } : {}) }, jobs: old?.jobs ?? [], runs: old?.runs ?? [], applied: old?.applied ?? {}, scrapedTotal: old?.scrapedTotal ?? (old?.runs ?? []).reduce((n, r) => n + r.fresh, 0) }
     return stored
   }
   const save = async (s: Stored): Promise<void> => { stored = s; await d.io.write(STATE, JSON.stringify(s)) }
   const profile = async (): Promise<ProfileFile | null> => { try { return JSON.parse((await d.io.read(PROFILE)) ?? '') as ProfileFile } catch { return null } }
 
-  const view = (j: IndexedJob, p: MatchProfile | null): NaukriJobView => {
+  const view = (j: IndexedJob, p: MatchProfile | null, applied: Record<string, string>): NaukriJobView => {
     const m = p ? scoreJob(j, p) : { score: 0, reasons: [] }
     return { key: j.key, title: j.title, company: j.company, location: j.location, remote: j.remote, experience: j.experience ?? null, skills: j.skills ?? [], url: j.url,
-      postedText: j.postedText ?? null, salaryText: j.salaryText, snippet: j.snippet, firstSeen: j.firstSeen, lastSeen: j.lastSeen, score: m.score, reasons: m.reasons }
+      postedText: j.postedText ?? null, salaryText: j.salaryText, snippet: j.snippet, firstSeen: j.firstSeen, lastSeen: j.lastSeen, score: m.score, reasons: m.reasons, appliedAt: applied[j.key] ?? null }
+  }
+
+  const stats = (s: Stored): NaukriStats => {
+    const from = dayStart(now()); const applied = Object.values(s.applied ?? {})
+    return { scrapedToday: s.runs.filter((r) => Date.parse(r.at) >= from).reduce((n, r) => n + r.fresh, 0), scrapedTotal: s.scrapedTotal ?? 0, appliedToday: applied.filter((t) => Date.parse(t) >= from).length, appliedTotal: applied.length }
   }
 
   const nextRunAt = (s: Stored): string | null => (s.settings.enabled ? new Date((s.runs[0] ? Date.parse(s.runs[0].at) + s.settings.everyMinutes * 60_000 : now())).toISOString() : null)
@@ -71,7 +57,7 @@ export function createNaukriService(d: NaukriDeps) {
   return {
     async state(): Promise<NaukriState> {
       const s = await load(); const p = await profile()
-      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null)).filter((j) => !p?.match || j.score >= s.settings.minFit), runs: s.runs, running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
+      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null, s.applied ?? {})).filter((j) => !p?.match || j.score >= s.settings.minFit), runs: s.runs, stats: stats(s), running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
     },
     async saveSettings(patch: Partial<NaukriSettings>): Promise<NaukriSettings> {
       const s = await load(); const settings = cleanSettings(patch, s.settings)
@@ -93,7 +79,7 @@ export function createNaukriService(d: NaukriDeps) {
           for (let page = 1; page <= s.settings.pagesPerSearch && !blocked; page += 1) {
             progress = { done: searches.indexOf(slug) * s.settings.pagesPerSearch + page - 1, total, label: `Reading "${slug}" page ${page}` }
             changed()
-            const res = await d.http.get(pageUrl(slug, page), { timeoutMs: 45000 })
+            const res = await d.http.get(pageUrl(slug, page, p?.match.experienceYears ?? 1), { timeoutMs: 45000 })
             if (res.status === 403 || res.status === 429) { blocked = `Naukri showed a check on "${slug}" page ${page}; the run stopped`; break }
             d.parse(res.body, 'naukri', 'naukri', now).forEach((j) => { if (!p?.match || scoreJob(j, p.match).score >= s.settings.minFit) found.set(j.hash, j) })
             d.log?.('naukri page', { slug, page, total: found.size })
@@ -105,9 +91,15 @@ export function createNaukriService(d: NaukriDeps) {
         const jobs = mergeJobs(s.jobs, [...found.values()], 'naukri', at).slice(0, s.settings.keep)
         const fresh = jobs.filter((j) => !known.has(j.key))
         const log: NaukriRunLog = { at, trigger, durationMs: now() - started, searches, scanned: found.size, fresh: fresh.length, blocked, newTitles: fresh.slice(0, 30).map((j) => `${j.title} · ${j.company}`) }
-        await save({ ...s, jobs, runs: [log, ...s.runs].slice(0, MAX_RUNS) })
+        await save({ ...s, jobs, runs: [log, ...s.runs].slice(0, MAX_RUNS), scrapedTotal: (s.scrapedTotal ?? 0) + fresh.length })
         return log
       } finally { running = false; progress = null; changed() }
+    },
+    /** The person applied to a job (or takes it back). Stored by job key. */
+    async markApplied(key: string, applied: boolean): Promise<void> {
+      const s = await load(); const map = { ...(s.applied ?? {}) }
+      if (applied) map[key] = new Date(now()).toISOString(); else delete map[key]
+      await save({ ...s, applied: map }); changed()
     },
     /** Called every minute: runs when the schedule is on and the interval has passed since the last run. */
     async tick(): Promise<boolean> {

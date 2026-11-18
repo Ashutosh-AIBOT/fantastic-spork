@@ -31,6 +31,8 @@ export interface CollectionsIpcDeps {
   /** With userData, enables the collection hubs. */
   profileStore?: Parameters<typeof registerHubsIpc>[0]['profileStore']
   userData?: string
+  /** The person's AI (their own key), for agents that answer with it. */
+  aiProvider?: (projectId?: string) => Promise<{ chat: (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, opts?: { maxTokens?: number; temperature?: number }) => Promise<{ content: string }> } | null>
   companyStore?: Parameters<typeof registerHubsIpc>[0]['companyStore']
 }
 
@@ -49,6 +51,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
-  if (deps.userData) { registerWebsiteScrapersIpc(deps.userData); registerNaukriIpc(deps.userData); registerPeopleIpc(deps.userData) }
+  if (deps.userData) { registerWebsiteScrapersIpc(deps.userData); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
   return { agents }
 }

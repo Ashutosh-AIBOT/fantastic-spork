@@ -1,6 +1,8 @@
 import React from 'react'
 import CardLiveWebEmbed from '../CardLiveWebEmbed'
 import { findPresetItem } from '../../../../shared/base-app-presets'
+import { SUITE_AGENT } from '../../../../renderer/src/layout/suite-extras'
+import { SuiteSplit } from '../../../../renderer/src/layout/SuiteSplit'
 
 import type { ContentData } from './use-workspace-content'
 
@@ -34,6 +36,7 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
       }
     }
 
+    const Agent = SUITE_AGENT[linkKey]
     const handleReload = () => {
       void window.api?.profiles?.reloadCardEmbed?.()
     }
@@ -104,14 +107,8 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
             </button>
           </div>
         </div>
-        <div style={{ flex: '1 1 0%', minHeight: 0, height: '100%', width: '100%', position: 'relative' }}>
-          <CardLiveWebEmbed
-            projectId={project.id}
-            profileId={targetProfile?.id}
-            linkId={linkKey}
-            url={url}
-          />
-        </div>
+        <SuiteSplit mode={d.splitMode} ratio={d.splitRatio} onRatio={d.setSplitRatio} agent={Agent ? <Agent projectId={project.id} /> : null}
+          embed={<div style={{ flex: '1 1 0%', minHeight: 0, height: '100%', width: '100%', position: 'relative' }}><CardLiveWebEmbed projectId={project.id} profileId={targetProfile?.id} linkId={linkKey} url={url} hidden={Boolean(Agent) && d.splitMode === 'agent'} /></div>} />
       </div>
     )
   return body

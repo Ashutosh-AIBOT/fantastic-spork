@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { createNaukriService, cleanSettings, DEFAULT_SETTINGS } from '../../src/main/naukri/service'
+import { createNaukriService, cleanSettings, DEFAULT_SETTINGS } from '../../src/suites-collection/jobportals-scrapper/naukri'
 import { parseSearch } from '../../src/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
 
 const html = readFileSync('src/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
@@ -83,5 +83,14 @@ describe('naukri service', () => {
     const old = JSON.stringify({ settings: { ...DEFAULT_SETTINGS, enabled: false }, jobs: [], runs: [] })
     const svc = createNaukriService({ http: okHttp([]), io: mem({ 'naukri/state.json': old }).io, parse: parseSearch })
     expect((await svc.state()).settings.enabled).toBe(true)
+  })
+  it('counts what was found today and what the person applied to', async () => {
+    const { io } = mem({ 'job-profile.json': profile }); let t = Date.parse('2026-11-18T10:00:00Z')
+    const svc = createNaukriService({ http: okHttp([]), io, parse: parseSearch, now: () => (t += 1000) })
+    await svc.saveSettings({ searches: ['python'], pagesPerSearch: 1, minFit: 0 }); await svc.run('manual')
+    let s = await svc.state(); expect(s.stats).toMatchObject({ scrapedToday: 6, scrapedTotal: 6, appliedToday: 0, appliedTotal: 0 })
+    await svc.markApplied(s.jobs[0].key, true); s = await svc.state()
+    expect(s.stats).toMatchObject({ appliedToday: 1, appliedTotal: 1 }); expect(s.jobs.find((j) => j.appliedAt)?.key).toBe(s.jobs[0].key)
+    await svc.markApplied(s.jobs[0].key, false); expect((await svc.state()).stats.appliedTotal).toBe(0)
   })
 })

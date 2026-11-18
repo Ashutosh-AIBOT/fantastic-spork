@@ -28,7 +28,7 @@ export function NaukriJobsPage({ onOpenUrl, onClose }: { onOpenUrl?: (url: strin
         {state && state.jobs.length === 0 ? <p className="nk-empty">{busy ? 'Reading Naukri for the first time… jobs appear here as soon as the run finishes.' : 'No jobs saved yet. Press Run now.'}</p> : null}
         {state && state.jobs.length > 0 && jobs.length === 0 ? <p className="nk-empty">No job matches these filters.</p> : null}
         {state && !state.profileReady ? <p className="nk-empty">Fit scores are 0 until your job profile is saved (job-profile.json in the app data folder).</p> : null}
-        <div className="nk-grid">{jobs.map((j) => <JobCard key={j.key} job={j} now={now} fresh={Date.parse(j.firstSeen) > openedAt.current} onOpen={open} />)}</div>
+        <div className="nk-grid">{jobs.map((j) => <JobCard key={j.key} job={j} now={now} fresh={Date.parse(j.firstSeen) > openedAt.current} onOpen={open} onApplied={(k, a) => void window.api?.naukri?.markApplied(k, a)} />)}</div>
       </div>
     </section>
   )

@@ -1,0 +1,53 @@
+import { describe, expect, it, vi } from 'vitest'
+import { createNaukriAgent, applyCandidates } from '../../src/suites-collection/jobportals-scrapper/naukri'
+import type { NaukriJobView, NaukriSettings, NaukriState } from '../../src/shared/ipc-contract'
+
+const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/j', postedText: 'Just now', salaryText: null, snippet: 'About', firstSeen: '', lastSeen: '', score: 80, reasons: ['Title has python'], appliedAt: null, ...o })
+const settings: NaukriSettings = { enabled: true, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 3 }
+const state = (jobs: NaukriJobView[], o: Partial<NaukriState> = {}): NaukriState => ({ settings, jobs, runs: [{ at: '', trigger: 'manual', durationMs: 1, searches: [], scanned: 9, fresh: 4, blocked: null, newTitles: [] }], stats: { scrapedToday: 4, scrapedTotal: 50, appliedToday: 1, appliedTotal: 6 }, running: false, progress: null, nextRunAt: null, profileReady: true, ...o })
+const jobs = [job({ title: 'Python Intern', score: 95, experience: '0-1 Yrs' }), job({ title: 'AI Engineer', score: 85 }), job({ title: 'Senior ML Lead', score: 90, experience: '5-9 Yrs' }), job({ title: 'Data Analyst', score: 50 }), job({ title: 'Applied Already', score: 99, appliedAt: 'x' })]
+const make = (o: Partial<Parameters<typeof createNaukriAgent>[0]> = {}) => {
+  const run = vi.fn(async () => undefined); const saveSettings = vi.fn(async (p: Partial<NaukriSettings>) => ({ ...settings, ...p }))
+  return { run, saveSettings, agent: createNaukriAgent({ state: async () => state(jobs), run, saveSettings, years: async () => 0, ...o }) }
+}
+
+describe('who to apply to', () => {
+  it('skips applied, weak and too-senior jobs for a fresher, best first', () => {
+    expect(applyCandidates(state(jobs), 0).map((j) => j.title)).toEqual(['Python Intern', 'AI Engineer'])
+  })
+})
+
+describe('naukri agent', () => {
+  it('answers the numbers', async () => {
+    const r = await make().agent('how many jobs today?')
+    expect(r.reply).toMatch(/found 4 new jobs \(50 in total\).*applied to 1 today and 6 in total/s); expect(r.usedAi).toBe(false)
+  })
+  it('recommends what to apply to with the cap and years', async () => {
+    const r = (await make().agent('which jobs should I apply to?')).reply
+    expect(r).toMatch(/0 years/); expect(r).toMatch(/2 saved jobs are good/); expect(r).toMatch(/apply to 2 today \(your daily cap is 3, 1 used\)/); expect(r).toMatch(/1\. Python Intern/)
+    expect(r).not.toMatch(/Senior ML Lead|Applied Already/)
+  })
+  it('reads a job by number', async () => {
+    const r = (await make().agent('details 1')).reply
+    expect(r).toMatch(/Applied Already|Senior ML Lead/); expect(r).toMatch(/naukri\.com/)
+    expect((await make().agent('details 99')).reply).toMatch(/no job number 99/)
+  })
+  it('runs a search and changes the schedule', async () => {
+    const m = make(); expect((await m.agent('run now')).reply).toMatch(/Read 9 jobs.*4 new/); expect(m.run).toHaveBeenCalled()
+    expect((await m.agent('run every 2 hours')).reply).toMatch(/every 120 minutes/); expect(m.saveSettings).toHaveBeenCalledWith({ enabled: true, everyMinutes: 120 })
+    expect((await m.agent('turn the schedule off')).reply).toBe('Schedule is off.'); expect(m.saveSettings).toHaveBeenCalledWith({ enabled: false })
+  })
+  it('stops and says so when Naukri shows a check', async () => {
+    const m = make({ state: async () => state(jobs, { runs: [{ at: '', trigger: 'manual', durationMs: 1, searches: [], scanned: 0, fresh: 0, blocked: 'check on page 1', newTitles: [] }] }) })
+    expect((await m.agent('scrape now')).reply).toMatch(/showed a check/)
+  })
+  it('uses the person\'s AI for other questions, with the data in the prompt; falls back to help', async () => {
+    const ask = vi.fn(async () => 'Focus on AI roles.')
+    const r = await make({ ask }).agent('what kind of roles suit me?')
+    expect(r).toEqual({ reply: 'Focus on AI roles.', usedAi: true })
+    const sys = (ask.mock.calls[0] as unknown as [Array<{ content: string }>])[0][0].content
+    expect(sys).toMatch(/0 years/); expect(sys).toMatch(/Python Intern/); expect(sys).toMatch(/never invent/)
+    expect((await make().agent('tell me a joke')).reply).toMatch(/I can tell you today/)
+    expect((await make({ ask: async () => { throw new Error('x') } }).agent('tell me a joke')).reply).toMatch(/I can tell you today/)
+  })
+})

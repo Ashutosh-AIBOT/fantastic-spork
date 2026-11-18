@@ -6,6 +6,8 @@ export const naukriApi: NaukriApi = {
   state: () => ipcRenderer.invoke(IpcChannels.NaukriState),
   run: () => ipcRenderer.invoke(IpcChannels.NaukriRun),
   saveSettings: (patch) => ipcRenderer.invoke(IpcChannels.NaukriSaveSettings, patch),
+  markApplied: (key, applied) => ipcRenderer.invoke(IpcChannels.NaukriMarkApplied, { key, applied }),
+  agent: (message, history) => ipcRenderer.invoke(IpcChannels.NaukriAgent, { message, history }),
   onChanged: (cb) => {
     const h = (): void => cb()
     ipcRenderer.on(IpcChannels.NaukriChanged, h)
