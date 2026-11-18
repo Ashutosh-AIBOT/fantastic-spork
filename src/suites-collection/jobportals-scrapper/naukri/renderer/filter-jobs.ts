@@ -2,7 +2,7 @@ import type { NaukriJobView } from '../../../../shared/contracts/ipc/naukri-api'
 
 export type Fresh = 'any' | 'now' | 'hours' | 'today'
 export interface JobFilter { q: string; minScore: number; fresh: Fresh; remote: boolean; sort: 'newest' | 'best' }
-export const DEFAULT_FILTER: JobFilter = { q: '', minScore: 0, fresh: 'any', remote: false, sort: 'newest' }
+export const DEFAULT_FILTER: JobFilter = { q: '', minScore: 0, fresh: 'any', remote: false, sort: 'best' }
 
 /** How fresh Naukri says a job is: "Just now" > "Few hours ago" > "Today" > older. */
 const RANK = (t: string | null): number => { const x = (t ?? '').toLowerCase(); return x === 'just now' ? 3 : /hour/.test(x) ? 2 : x === 'today' ? 1 : 0 }

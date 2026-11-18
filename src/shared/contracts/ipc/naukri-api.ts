@@ -17,6 +17,8 @@ export interface NaukriSettings {
   searches: string[]; pagesPerSearch: number
   /** How many saved jobs to keep, newest first. */
   keep: number
+  /** Lowest fit score (0-100) a job needs to be saved. Jobs that do not fit the person's profile are dropped. */
+  minFit: number
   /** Applying through the app. Off until the person turns it on; always one job at a time with their approval. */
   applyEnabled: boolean; dailyApplyCap: number
 }

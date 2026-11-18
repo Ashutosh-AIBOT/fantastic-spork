@@ -14,7 +14,7 @@ export interface NaukriDeps {
   onChange?: () => void
 }
 
-interface Stored { settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[] }
+interface Stored { v?: number; settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[] }
 interface ProfileFile { match: MatchProfile; searches?: string[] }
 
 const STATE = 'naukri/state.json'
@@ -22,7 +22,7 @@ const PROFILE = 'job-profile.json'
 const MAX_RUNS = 100
 export const DEFAULT_SEARCHES = ['python-developer', 'data-scientist', 'machine-learning-engineer', 'generative-ai-engineer', 'ai-engineer', 'data-analyst']
 
-export const DEFAULT_SETTINGS: NaukriSettings = { enabled: true, everyMinutes: 60, searches: DEFAULT_SEARCHES, pagesPerSearch: 2, keep: 200, applyEnabled: false, dailyApplyCap: 15 }
+export const DEFAULT_SETTINGS: NaukriSettings = { enabled: true, everyMinutes: 60, searches: DEFAULT_SEARCHES, pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15 }
 
 const pageUrl = (slug: string, page: number): string => `https://www.naukri.com/${slug}-jobs${page > 1 ? `-${page}` : ''}?jobAge=1&sort=f&experience=1`
 
@@ -36,6 +36,7 @@ export function cleanSettings(patch: Partial<NaukriSettings>, base: NaukriSettin
     searches: slugs.length ? slugs : base.searches,
     pagesPerSearch: num(patch.pagesPerSearch ?? base.pagesPerSearch, 1, 4, base.pagesPerSearch),
     keep: num(patch.keep ?? base.keep, 20, 1000, base.keep),
+    minFit: num(patch.minFit ?? base.minFit, 0, 90, base.minFit),
     applyEnabled: typeof patch.applyEnabled === 'boolean' ? patch.applyEnabled : base.applyEnabled,
     dailyApplyCap: num(patch.dailyApplyCap ?? base.dailyApplyCap, 1, 50, base.dailyApplyCap)
   }
@@ -51,7 +52,9 @@ export function createNaukriService(d: NaukriDeps) {
   const load = async (): Promise<Stored> => {
     if (stored) return stored
     try { stored = JSON.parse((await d.io.read(STATE)) ?? '') as Stored } catch { stored = null }
-    stored = { settings: { ...DEFAULT_SETTINGS, ...(stored?.settings ?? {}) }, jobs: stored?.jobs ?? [], runs: stored?.runs ?? [] }
+    const old = stored
+    // State saved before version 1 had the schedule off by default; it is on by default now.
+    stored = { v: 1, settings: { ...DEFAULT_SETTINGS, ...(old?.settings ?? {}), ...(old && !old.v ? { enabled: true } : {}) }, jobs: old?.jobs ?? [], runs: old?.runs ?? [] }
     return stored
   }
   const save = async (s: Stored): Promise<void> => { stored = s; await d.io.write(STATE, JSON.stringify(s)) }
@@ -68,7 +71,7 @@ export function createNaukriService(d: NaukriDeps) {
   return {
     async state(): Promise<NaukriState> {
       const s = await load(); const p = await profile()
-      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null)), runs: s.runs, running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
+      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null)).filter((j) => !p?.match || j.score >= s.settings.minFit), runs: s.runs, running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
     },
     async saveSettings(patch: Partial<NaukriSettings>): Promise<NaukriSettings> {
       const s = await load(); const settings = cleanSettings(patch, s.settings)
@@ -92,7 +95,7 @@ export function createNaukriService(d: NaukriDeps) {
             changed()
             const res = await d.http.get(pageUrl(slug, page), { timeoutMs: 45000 })
             if (res.status === 403 || res.status === 429) { blocked = `Naukri showed a check on "${slug}" page ${page}; the run stopped`; break }
-            d.parse(res.body, 'naukri', 'naukri', now).forEach((j) => found.set(j.hash, j))
+            d.parse(res.body, 'naukri', 'naukri', now).forEach((j) => { if (!p?.match || scoreJob(j, p.match).score >= s.settings.minFit) found.set(j.hash, j) })
             d.log?.('naukri page', { slug, page, total: found.size })
           }
           if (blocked) break
