@@ -2,282 +2,517 @@
   "about": "Text for the Universe pages opened from the Galaxy dropdown (Information section). Plain, rounded, current scientific estimates. Edit here; the pages read it.",
   "footnote": "Figures are rounded scientific estimates (Planck satellite, Hubble and James Webb telescopes). They change a little as measurements improve.",
   "pages": {
-    "about": {
-      "title": "Cosmos · The Universe",
-      "subtitle": "What it is, where it came from and what is in it",
-      "sections": [
-        {
-          "id": "what",
-          "icon": "🌌",
-          "title": "What is the universe?",
-          "paragraphs": [
-            "The universe is everything there is: all of space and time, every star, planet, atom, light ray and law of physics. Nothing exists outside it, because \"outside\" would also be space.",
-            "We can only see part of it. Light needs time to travel, so we see a bubble called the observable universe, about 93 billion light-years across, with us at the centre of our view. It holds an estimated two trillion galaxies. The whole universe is larger, perhaps much larger, perhaps infinite."
-          ]
-        },
-        {
-          "id": "bigbang",
-          "icon": "💥",
-          "title": "The Big Bang: from a hot, dense start to everything",
-          "paragraphs": [
-            "About 13.8 billion years ago the universe was extremely hot, extremely dense and tiny: all of its energy squeezed into almost nothing. It was not an explosion inside empty space. Space itself began to expand, and it has been expanding ever since.",
-            "In the first tiny fraction of a second the universe may have grown enormously fast (inflation). It cooled, and energy turned into matter: quarks, then protons and neutrons, then the first hydrogen and helium.",
-            "About 380,000 years later it was cool enough for atoms to form and light to travel freely. That first light is still around us today as a faint glow called the cosmic microwave background, now cooled to 2.7 degrees above absolute zero.",
-            "Roughly 100 to 200 million years after the Big Bang the first stars lit up, and gravity gathered gas and dark matter into the first galaxies."
-          ],
-          "facts": [
-            {
-              "label": "Age of the universe",
-              "value": "about 13.8 billion years"
-            },
-            {
-              "label": "First atoms and the first light",
-              "value": "about 380,000 years after the Big Bang"
-            },
-            {
-              "label": "First stars",
-              "value": "about 100 to 200 million years after"
-            },
-            {
-              "label": "Afterglow today (cosmic microwave background)",
-              "value": "2.725 K, about −270.4 °C"
-            }
-          ]
-        },
-        {
-          "id": "expanding",
-          "icon": "📈",
-          "title": "Why everything is moving apart",
-          "paragraphs": [
-            "In 1929 Edwin Hubble showed that distant galaxies move away from us, and the farther they are, the faster they go. Space between galaxies stretches, like dots on a balloon being blown up. Nothing is at the centre; every place sees the others moving away.",
-            "For about the first nine billion years gravity slowed the expansion. Since then it has been speeding up, pushed by a mysterious dark energy.",
-            "What we understand is a small part: about 5% of the universe is ordinary matter (stars, planets, us), about 27% is dark matter that we only detect through its gravity, and about 68% is dark energy."
-          ],
-          "composition": [
-            {
-              "label": "Ordinary matter",
-              "percent": 5
-            },
-            {
-              "label": "Dark matter",
-              "percent": 27
-            },
-            {
-              "label": "Dark energy",
-              "percent": 68
-            }
-          ]
-        },
-        {
-          "id": "galaxies",
-          "icon": "🌀",
-          "title": "Galaxies we know",
-          "paragraphs": [
-            "A galaxy is a huge family of stars, gas, dust and dark matter held together by gravity. Ours holds a few hundred billion stars. These are some we have found and named:"
-          ],
-          "table": [
-            {
-              "name": "Milky Way (Akashganga)",
-              "note": "Our home, a barred spiral. The Solar System sits in the Orion Spur, about 26,000 light-years from the centre."
-            },
-            {
-              "name": "Large Magellanic Cloud",
-              "note": "A small companion of the Milky Way, about 160,000 light-years away."
-            },
-            {
-              "name": "Small Magellanic Cloud",
-              "note": "Another companion, about 200,000 light-years away."
-            },
-            {
-              "name": "Andromeda (M31)",
-              "note": "The nearest big spiral, about 2.5 million light-years away. It is heading toward us."
-            },
-            {
-              "name": "Triangulum (M33)",
-              "note": "The third big galaxy of our Local Group, about 2.7 million light-years away."
-            },
-            {
-              "name": "Centaurus A",
-              "note": "A galaxy with a giant jet from its black hole, about 13 million light-years away."
-            },
-            {
-              "name": "Pinwheel (M101)",
-              "note": "A face-on spiral, about 21 million light-years away."
-            },
-            {
-              "name": "Whirlpool (M51)",
-              "note": "A spiral pulled by a smaller galaxy, about 23 million light-years away."
-            },
-            {
-              "name": "Sombrero (M104)",
-              "note": "A bright bulge in a dusty ring, about 29 million light-years away."
-            },
-            {
-              "name": "Messier 87",
-              "note": "A giant galaxy whose black hole gave the first picture of a black hole, about 54 million light-years away."
-            },
-            {
-              "name": "Cartwheel",
-              "note": "A ring galaxy made by a collision, about 500 million light-years away."
-            },
-            {
-              "name": "JADES-GS-z14-0",
-              "note": "One of the most distant galaxies seen so far (James Webb), as it was about 290 million years after the Big Bang."
-            }
-          ]
-        },
-        {
-          "id": "address",
-          "icon": "📍",
-          "title": "Our cosmic address",
-          "paragraphs": [
-            "Earth › Solar System › Orion Spur › Milky Way › Local Group › Virgo Supercluster › Laniakea Supercluster › the observable universe. This is the same path the Galaxy, Spiral Arm, Star System and Planet dropdowns follow, from the Milky Way down to your planet."
-          ]
-        }
-      ],
-      "highlights": [
-        {
-          "value": "13.8 billion",
-          "label": "years old"
-        },
-        {
-          "value": "93 billion",
-          "label": "light-years across (observable)"
-        },
-        {
-          "value": "≈ 2 trillion",
-          "label": "galaxies"
-        },
-        {
-          "value": "2.725 K",
-          "label": "afterglow temperature"
-        }
-      ]
-    },
-    "health": {
-      "title": "Universe Health",
-      "subtitle": "Vital signs, the long forecast and what it means for us",
-      "vitals": [
-        {
-          "icon": "🎂",
-          "label": "Age",
-          "value": "13.8 billion years",
-          "state": "Middle-aged for a star-forming universe, still young for a universe that can live far longer"
-        },
-        {
-          "icon": "🌡️",
-          "label": "Temperature",
-          "value": "2.725 K (about −270 °C)",
-          "state": "Cooling slowly as space expands"
-        },
-        {
-          "icon": "📏",
-          "label": "Shape",
-          "value": "Flat, within about 0.4%",
-          "state": "Healthy: no sign of curving back on itself"
-        },
-        {
-          "icon": "🚀",
-          "label": "Expansion rate",
-          "value": "about 67 to 73 km/s per megaparsec",
-          "state": "Speeding up. Two ways of measuring it disagree a little (the Hubble tension), which scientists are still studying"
-        },
-        {
-          "icon": "⭐",
-          "label": "Star making",
-          "value": "far below its peak",
-          "state": "Peaked about 10 billion years ago; slowly fading as gas runs out"
-        },
-        {
-          "icon": "⚫",
-          "label": "Dark energy",
-          "value": "about 68% of everything",
-          "state": "Steady, pushing galaxies apart faster over time"
-        }
-      ],
-      "diagnosis": "Stable, quietly cooling and expanding. Nothing sudden is expected. The long forecast below is a matter of billions to unimaginably many years.",
-      "forecastTitle": "The long forecast: how the universe ends",
-      "forecast": [
-        {
-          "when": "In about 1 billion years",
-          "what": "The Sun keeps getting brighter. Earth's oceans are expected to evaporate and Earth stops being comfortable for life."
-        },
-        {
-          "when": "In about 4.5 billion years",
-          "what": "Andromeda and the Milky Way merge into one larger galaxy. The stars are so far apart that few will actually collide."
-        },
-        {
-          "when": "In about 5 billion years",
-          "what": "The Sun swells into a red giant, then shrinks to a white dwarf."
-        },
-        {
-          "when": "In about 100 billion years",
-          "what": "Expansion carries every other galaxy beyond our view. Only our merged galaxy is left in the sky."
-        },
-        {
-          "when": "In about 100 trillion years",
-          "what": "The last stars burn out. New stars are no longer born, and the universe goes dim."
-        },
-        {
-          "when": "In about 10^100 years",
-          "what": "Even the biggest black holes have slowly evaporated. What remains is a cold, dark, nearly empty universe."
-        }
-      ],
-      "endings": [
-        {
-          "name": "Heat death (Big Freeze)",
-          "text": "The most likely ending by current evidence: expansion goes on forever, everything cools and spreads thin, and nothing more happens. It takes about 10^100 years.",
-          "likelihood": "Most likely"
-        },
-        {
-          "name": "Big Rip",
-          "text": "If dark energy grew stronger, it could tear apart galaxies, stars and atoms, no sooner than tens of billions of years from now. Current data does not support it.",
-          "likelihood": "Not supported by data"
-        },
-        {
-          "name": "Big Crunch",
-          "text": "If the expansion reversed, everything would fall back together. The universe is expanding faster, so this is not expected.",
-          "likelihood": "Not expected"
-        },
-        {
-          "name": "Vacuum decay",
-          "text": "A speculative idea that space could suddenly change to a lower-energy state. It cannot be predicted and there is no sign of it.",
-          "likelihood": "Speculative"
-        }
-      ],
-      "closingTitle": "So, should we worry?",
-      "closing": [
-        "No. The universe has about 10^100 years left, and that is far more time than anyone needs.",
-        "Humans, on the other hand, are quite selfish, and we are likely to wear out our own planet long before the Sun or the universe ever gets the chance. So the real health check is closer to home.",
-        "The good news: our efforts matter. Caring for Earth well can keep it safe for another thousand years or more. We do not have to save the whole cosmos, and we do not have to worry about the end of it. We just need a target we can actually live for: 500 years.",
-        "Look after one planet for the next 500 years, and the universe will take care of the rest."
-      ],
-      "status": {
-        "label": "Stable",
-        "note": "No sign of anything sudden"
+    "universe": {
+      "about": {
+        "title": "Cosmos · The Universe",
+        "subtitle": "What it is, where it came from and what is in it",
+        "sections": [
+          {
+            "id": "what",
+            "icon": "🌌",
+            "title": "What is the universe?",
+            "paragraphs": [
+              "The universe is everything there is: all of space and time, every star, planet, atom, light ray and law of physics. Nothing exists outside it, because \"outside\" would also be space.",
+              "We can only see part of it. Light needs time to travel, so we see a bubble called the observable universe, about 93 billion light-years across, with us at the centre of our view. It holds an estimated two trillion galaxies. The whole universe is larger, perhaps much larger, perhaps infinite."
+            ]
+          },
+          {
+            "id": "bigbang",
+            "icon": "💥",
+            "title": "The Big Bang: from a hot, dense start to everything",
+            "paragraphs": [
+              "About 13.8 billion years ago the universe was extremely hot, extremely dense and tiny: all of its energy squeezed into almost nothing. It was not an explosion inside empty space. Space itself began to expand, and it has been expanding ever since.",
+              "In the first tiny fraction of a second the universe may have grown enormously fast (inflation). It cooled, and energy turned into matter: quarks, then protons and neutrons, then the first hydrogen and helium.",
+              "About 380,000 years later it was cool enough for atoms to form and light to travel freely. That first light is still around us today as a faint glow called the cosmic microwave background, now cooled to 2.7 degrees above absolute zero.",
+              "Roughly 100 to 200 million years after the Big Bang the first stars lit up, and gravity gathered gas and dark matter into the first galaxies."
+            ],
+            "facts": [
+              {
+                "label": "Age of the universe",
+                "value": "about 13.8 billion years"
+              },
+              {
+                "label": "First atoms and the first light",
+                "value": "about 380,000 years after the Big Bang"
+              },
+              {
+                "label": "First stars",
+                "value": "about 100 to 200 million years after"
+              },
+              {
+                "label": "Afterglow today (cosmic microwave background)",
+                "value": "2.725 K, about −270.4 °C"
+              }
+            ]
+          },
+          {
+            "id": "expanding",
+            "icon": "📈",
+            "title": "Why everything is moving apart",
+            "paragraphs": [
+              "In 1929 Edwin Hubble showed that distant galaxies move away from us, and the farther they are, the faster they go. Space between galaxies stretches, like dots on a balloon being blown up. Nothing is at the centre; every place sees the others moving away.",
+              "For about the first nine billion years gravity slowed the expansion. Since then it has been speeding up, pushed by a mysterious dark energy.",
+              "What we understand is a small part: about 5% of the universe is ordinary matter (stars, planets, us), about 27% is dark matter that we only detect through its gravity, and about 68% is dark energy."
+            ],
+            "composition": [
+              {
+                "label": "Ordinary matter",
+                "percent": 5
+              },
+              {
+                "label": "Dark matter",
+                "percent": 27
+              },
+              {
+                "label": "Dark energy",
+                "percent": 68
+              }
+            ]
+          },
+          {
+            "id": "galaxies",
+            "icon": "🌀",
+            "title": "Galaxies we know",
+            "paragraphs": [
+              "A galaxy is a huge family of stars, gas, dust and dark matter held together by gravity. Ours holds a few hundred billion stars. These are some we have found and named:"
+            ],
+            "table": [
+              {
+                "name": "Milky Way (Akashganga)",
+                "note": "Our home, a barred spiral. The Solar System sits in the Orion Spur, about 26,000 light-years from the centre."
+              },
+              {
+                "name": "Large Magellanic Cloud",
+                "note": "A small companion of the Milky Way, about 160,000 light-years away."
+              },
+              {
+                "name": "Small Magellanic Cloud",
+                "note": "Another companion, about 200,000 light-years away."
+              },
+              {
+                "name": "Andromeda (M31)",
+                "note": "The nearest big spiral, about 2.5 million light-years away. It is heading toward us."
+              },
+              {
+                "name": "Triangulum (M33)",
+                "note": "The third big galaxy of our Local Group, about 2.7 million light-years away."
+              },
+              {
+                "name": "Centaurus A",
+                "note": "A galaxy with a giant jet from its black hole, about 13 million light-years away."
+              },
+              {
+                "name": "Pinwheel (M101)",
+                "note": "A face-on spiral, about 21 million light-years away."
+              },
+              {
+                "name": "Whirlpool (M51)",
+                "note": "A spiral pulled by a smaller galaxy, about 23 million light-years away."
+              },
+              {
+                "name": "Sombrero (M104)",
+                "note": "A bright bulge in a dusty ring, about 29 million light-years away."
+              },
+              {
+                "name": "Messier 87",
+                "note": "A giant galaxy whose black hole gave the first picture of a black hole, about 54 million light-years away."
+              },
+              {
+                "name": "Cartwheel",
+                "note": "A ring galaxy made by a collision, about 500 million light-years away."
+              },
+              {
+                "name": "JADES-GS-z14-0",
+                "note": "One of the most distant galaxies seen so far (James Webb), as it was about 290 million years after the Big Bang."
+              }
+            ]
+          },
+          {
+            "id": "address",
+            "icon": "📍",
+            "title": "Our cosmic address",
+            "paragraphs": [
+              "Earth › Solar System › Orion Spur › Milky Way › Local Group › Virgo Supercluster › Laniakea Supercluster › the observable universe. This is the same path the Galaxy, Spiral Arm, Star System and Planet dropdowns follow, from the Milky Way down to your planet."
+            ]
+          }
+        ],
+        "highlights": [
+          {
+            "value": "13.8 billion",
+            "label": "years old"
+          },
+          {
+            "value": "93 billion",
+            "label": "light-years across (observable)"
+          },
+          {
+            "value": "≈ 2 trillion",
+            "label": "galaxies"
+          },
+          {
+            "value": "2.725 K",
+            "label": "afterglow temperature"
+          }
+        ],
+        "short": "Cosmos · About",
+        "menu": "Cosmos · Universe · About",
+        "icon": "🌌"
       },
-      "sections": [
-        {
-          "id": "vitals",
-          "icon": "🩺",
-          "title": "Vital signs"
+      "health": {
+        "title": "Universe Health",
+        "subtitle": "Vital signs, the long forecast and what it means for us",
+        "vitals": [
+          {
+            "icon": "🎂",
+            "label": "Age",
+            "value": "13.8 billion years",
+            "state": "Middle-aged for a star-forming universe, still young for a universe that can live far longer"
+          },
+          {
+            "icon": "🌡️",
+            "label": "Temperature",
+            "value": "2.725 K (about −270 °C)",
+            "state": "Cooling slowly as space expands"
+          },
+          {
+            "icon": "📏",
+            "label": "Shape",
+            "value": "Flat, within about 0.4%",
+            "state": "Healthy: no sign of curving back on itself"
+          },
+          {
+            "icon": "🚀",
+            "label": "Expansion rate",
+            "value": "about 67 to 73 km/s per megaparsec",
+            "state": "Speeding up. Two ways of measuring it disagree a little (the Hubble tension), which scientists are still studying"
+          },
+          {
+            "icon": "⭐",
+            "label": "Star making",
+            "value": "far below its peak",
+            "state": "Peaked about 10 billion years ago; slowly fading as gas runs out"
+          },
+          {
+            "icon": "⚫",
+            "label": "Dark energy",
+            "value": "about 68% of everything",
+            "state": "Steady, pushing galaxies apart faster over time"
+          }
+        ],
+        "diagnosis": "Stable, quietly cooling and expanding. Nothing sudden is expected. The long forecast below is a matter of billions to unimaginably many years.",
+        "forecastTitle": "The long forecast: how the universe ends",
+        "forecast": [
+          {
+            "when": "In about 1 billion years",
+            "what": "The Sun keeps getting brighter. Earth's oceans are expected to evaporate and Earth stops being comfortable for life."
+          },
+          {
+            "when": "In about 4.5 billion years",
+            "what": "Andromeda and the Milky Way merge into one larger galaxy. The stars are so far apart that few will actually collide."
+          },
+          {
+            "when": "In about 5 billion years",
+            "what": "The Sun swells into a red giant, then shrinks to a white dwarf."
+          },
+          {
+            "when": "In about 100 billion years",
+            "what": "Expansion carries every other galaxy beyond our view. Only our merged galaxy is left in the sky."
+          },
+          {
+            "when": "In about 100 trillion years",
+            "what": "The last stars burn out. New stars are no longer born, and the universe goes dim."
+          },
+          {
+            "when": "In about 10^100 years",
+            "what": "Even the biggest black holes have slowly evaporated. What remains is a cold, dark, nearly empty universe."
+          }
+        ],
+        "endings": [
+          {
+            "name": "Heat death (Big Freeze)",
+            "text": "The most likely ending by current evidence: expansion goes on forever, everything cools and spreads thin, and nothing more happens. It takes about 10^100 years.",
+            "likelihood": "Most likely"
+          },
+          {
+            "name": "Big Rip",
+            "text": "If dark energy grew stronger, it could tear apart galaxies, stars and atoms, no sooner than tens of billions of years from now. Current data does not support it.",
+            "likelihood": "Not supported by data"
+          },
+          {
+            "name": "Big Crunch",
+            "text": "If the expansion reversed, everything would fall back together. The universe is expanding faster, so this is not expected.",
+            "likelihood": "Not expected"
+          },
+          {
+            "name": "Vacuum decay",
+            "text": "A speculative idea that space could suddenly change to a lower-energy state. It cannot be predicted and there is no sign of it.",
+            "likelihood": "Speculative"
+          }
+        ],
+        "closingTitle": "So, should we worry?",
+        "closing": [
+          "No. The universe has about 10^100 years left, and that is far more time than anyone needs.",
+          "Humans, on the other hand, are quite selfish, and we are likely to wear out our own planet long before the Sun or the universe ever gets the chance. So the real health check is closer to home.",
+          "The good news: our efforts matter. Caring for Earth well can keep it safe for another thousand years or more. We do not have to save the whole cosmos, and we do not have to worry about the end of it. We just need a target we can actually live for: 500 years.",
+          "Look after one planet for the next 500 years, and the universe will take care of the rest."
+        ],
+        "status": {
+          "label": "Stable",
+          "note": "No sign of anything sudden"
         },
-        {
-          "id": "forecast",
-          "icon": "⏳",
-          "title": "The long forecast"
+        "sections": [
+          {
+            "id": "vitals",
+            "icon": "🩺",
+            "title": "Vital signs"
+          },
+          {
+            "id": "forecast",
+            "icon": "⏳",
+            "title": "The long forecast"
+          },
+          {
+            "id": "endings",
+            "icon": "🔚",
+            "title": "Possible endings"
+          },
+          {
+            "id": "closing",
+            "icon": "🌍",
+            "title": "So, should we worry?"
+          }
+        ],
+        "short": "Universe Health",
+        "menu": "Universe Health",
+        "icon": "💓"
+      }
+    },
+    "milky-way": {
+      "about": {
+        "short": "Milky Way · About",
+        "menu": "Milky Way · About",
+        "icon": "🌌",
+        "title": "Milky Way · Our Galaxy",
+        "subtitle": "Akashganga: what it is, how it is built and where we live in it",
+        "highlights": [
+          {
+            "value": "100 to 400 billion",
+            "label": "stars"
+          },
+          {
+            "value": "≈ 100,000",
+            "label": "light-years across"
+          },
+          {
+            "value": "≈ 26,000",
+            "label": "light-years from us to the centre"
+          },
+          {
+            "value": "≈ 230 million",
+            "label": "years for the Sun to orbit once"
+          }
+        ],
+        "sections": [
+          {
+            "id": "what",
+            "icon": "🌌",
+            "title": "What is the Milky Way?",
+            "paragraphs": [
+              "The Milky Way, called Akashganga in Hindi, is the galaxy that holds the Sun, the Earth and every star you can see in the night sky. It is a barred spiral galaxy: a bright central bulge with a bar of stars across it, and a thin flat disk with spiral arms winding around.",
+              "The faint white band across a dark sky is the disk seen from the inside. We are in it, so we can never photograph the whole galaxy from outside, only map it, most recently with the Gaia satellite.",
+              "Its stars are only a small part of it. Most of its mass, about 1.5 trillion times the mass of the Sun in total, is invisible dark matter spread in a huge halo around the disk."
+            ]
+          },
+          {
+            "id": "structure",
+            "icon": "🧭",
+            "title": "How it is built",
+            "paragraphs": [
+              "At the centre is a dense bulge and a bar of old stars. In the middle of it sits a supermassive black hole called Sagittarius A*, about 4.3 million times the mass of the Sun. Astronomers took its first picture in 2022. It is quiet and not harmful to us.",
+              "Around the centre is the thin disk, only about 1,000 light-years thick but about 100,000 light-years across. The disk is surrounded by a faint halo of very old stars and globular clusters."
+            ],
+            "facts": [
+              {
+                "label": "Type",
+                "value": "barred spiral galaxy"
+              },
+              {
+                "label": "Age of its oldest stars",
+                "value": "about 13.6 billion years"
+              },
+              {
+                "label": "Central black hole",
+                "value": "Sagittarius A*, about 4.3 million Suns"
+              },
+              {
+                "label": "Thickness of the disk",
+                "value": "about 1,000 light-years"
+              }
+            ]
+          },
+          {
+            "id": "arms",
+            "icon": "🌀",
+            "title": "The spiral arms",
+            "paragraphs": [
+              "The arms are regions where stars, gas and dust are packed more densely, and where most new stars are born. The main arms and our own small spur are listed below."
+            ],
+            "table": [
+              {
+                "name": "Scutum–Centaurus Arm",
+                "note": "One of the two major arms, curving past the galactic centre."
+              },
+              {
+                "name": "Perseus Arm",
+                "note": "A major arm on the far side of us from the centre."
+              },
+              {
+                "name": "Sagittarius Arm",
+                "note": "The arm just inward of us, toward the centre. It is rich in star-forming nebulae."
+              },
+              {
+                "name": "Norma Arm",
+                "note": "An inner arm near the centre of the galaxy."
+              },
+              {
+                "name": "Outer Arm",
+                "note": "The outermost arm, far from the centre."
+              },
+              {
+                "name": "Orion Spur (Orion Arm)",
+                "note": "A smaller spur between the Perseus and Sagittarius arms. The Sun and Earth are here."
+              }
+            ]
+          },
+          {
+            "id": "address",
+            "icon": "📍",
+            "title": "Where we are, and how we move",
+            "paragraphs": [
+              "The Sun lies about 26,000 light-years from the centre, in the Orion Spur, close to the middle plane of the disk. It travels at about 230 kilometres per second around the galaxy. One full lap, a galactic year, takes about 230 million years: the dinosaurs lived about one galactic year ago.",
+              "The Milky Way belongs to the Local Group, a family of about 80 galaxies. Its biggest neighbours are Andromeda and Triangulum, and it has dozens of small satellite galaxies, the brightest being the Large and Small Magellanic Clouds."
+            ]
+          }
+        ]
+      },
+      "health": {
+        "short": "Milky Way Health",
+        "menu": "Milky Way Health",
+        "icon": "💓",
+        "title": "Milky Way Health",
+        "subtitle": "Vital signs, the next billions of years and what it means for us",
+        "status": {
+          "label": "Healthy and middle-aged",
+          "note": "Calm centre, steady star making"
         },
-        {
-          "id": "endings",
-          "icon": "🔚",
-          "title": "Possible endings"
-        },
-        {
-          "id": "closing",
-          "icon": "🌍",
-          "title": "So, should we worry?"
-        }
-      ]
+        "sections": [
+          {
+            "id": "vitals",
+            "icon": "🩺",
+            "title": "Vital signs"
+          },
+          {
+            "id": "forecast",
+            "icon": "⏳",
+            "title": "The next billions of years"
+          },
+          {
+            "id": "endings",
+            "icon": "🔚",
+            "title": "Possible fates"
+          },
+          {
+            "id": "closing",
+            "icon": "🌍",
+            "title": "So, should we worry?"
+          }
+        ],
+        "vitals": [
+          {
+            "icon": "⭐",
+            "label": "Stars",
+            "value": "100 to 400 billion",
+            "state": "A large, well-stocked galaxy"
+          },
+          {
+            "icon": "⚖️",
+            "label": "Mass",
+            "value": "about 1.5 trillion Suns",
+            "state": "Mostly dark matter; ordinary matter is a small part"
+          },
+          {
+            "icon": "🌱",
+            "label": "Star making",
+            "value": "about 1 to 2 Suns of new stars a year",
+            "state": "Steady, but slowly fading as its gas is used up"
+          },
+          {
+            "icon": "⚫",
+            "label": "Central black hole",
+            "value": "Sagittarius A*, quiet",
+            "state": "Dim and well fed; no sign it will wake up soon"
+          },
+          {
+            "icon": "🔁",
+            "label": "Bar and arms",
+            "value": "present and stable",
+            "state": "The structure that shapes where stars are born"
+          },
+          {
+            "icon": "🍽️",
+            "label": "Diet",
+            "value": "eating small galaxies",
+            "state": "It has absorbed dwarf galaxies before, and still does, such as the Sagittarius dwarf"
+          }
+        ],
+        "diagnosis": "A calm, healthy, middle-aged barred spiral. Nothing dangerous is expected in the next billion years; the big events are slow mergers.",
+        "forecastTitle": "The next billions of years",
+        "forecast": [
+          {
+            "when": "In about 2.4 billion years",
+            "what": "The Large Magellanic Cloud, the biggest satellite galaxy, is expected to fall in and merge with the Milky Way."
+          },
+          {
+            "when": "In about 4.5 billion years",
+            "what": "Andromeda is expected to collide with us, though recent studies say this is not certain. The two form one larger galaxy, sometimes called Milkomeda."
+          },
+          {
+            "when": "In about 5 billion years",
+            "what": "The Sun becomes a red giant. By then the Milky Way is already reshaping itself around it."
+          },
+          {
+            "when": "In tens of billions of years",
+            "what": "The gas that makes stars runs low and star making slows right down."
+          },
+          {
+            "when": "In trillions of years",
+            "what": "Only small red dwarf stars still shine, and the galaxy slowly goes dark."
+          }
+        ],
+        "endings": [
+          {
+            "name": "Merger with Andromeda",
+            "text": "Two galaxies join into one larger elliptical-like galaxy. The stars are so far apart that few will collide.",
+            "likelihood": "Expected"
+          },
+          {
+            "name": "Slow fading",
+            "text": "Gas runs out, stars age, and the galaxy dims over trillions of years.",
+            "likelihood": "Expected"
+          },
+          {
+            "name": "Black hole waking up",
+            "text": "If gas fell in, Sagittarius A* could shine like a quasar. Nothing suggests this is close.",
+            "likelihood": "Unlikely"
+          }
+        ],
+        "closingTitle": "So, should we worry?",
+        "closing": [
+          "No. Our galaxy is healthy, and its big changes take billions of years.",
+          "The Earth sits in a quiet, safe part of it, in the Orion Spur, far from the dangerous centre.",
+          "What can be damaged is much closer: one small planet. Looking after it well, for the next 500 years, is the target we can really work toward."
+        ]
+      }
     }
   }
 }

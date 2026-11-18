@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { INFO_FOOTNOTE, aboutPage, healthPage, tocOf } from '../../src/shared/cosmos-info'
+import { INFO_FOOTNOTE, aboutPage, hasInfo, healthPage, labelsOf, tocOf } from '../../src/shared/cosmos-info'
 
 describe('Universe pages text', () => {
   it('About explains the universe, the Big Bang and the expansion, with real numbers', () => {
@@ -36,7 +36,28 @@ describe('Universe pages text', () => {
     for (const e of healthPage().endings) expect(e.likelihood, e.name).toBeTruthy()
   })
   it('every section list entry points at a section that exists', () => {
-    expect(tocOf('about').map((t) => t.id)).toEqual(aboutPage().sections.map((x) => x.id))
-    expect(tocOf('health').map((t) => t.id)).toEqual(['vitals', 'forecast', 'endings', 'closing'])
+    expect(tocOf('universe', 'about').map((t) => t.id)).toEqual(aboutPage().sections.map((x) => x.id))
+    expect(tocOf('universe', 'health').map((t) => t.id)).toEqual(['vitals', 'forecast', 'endings', 'closing'])
+    expect(tocOf('milky-way', 'about').map((t) => t.id)).toEqual(aboutPage('milky-way').sections.map((x) => x.id))
+    expect(tocOf('milky-way', 'health').map((t) => t.id)).toEqual(['vitals', 'forecast', 'endings', 'closing'])
+  })
+  it('has pages for the universe and the Milky Way, with the button labels the dropdowns use', () => {
+    expect(hasInfo('universe')).toBe(true)
+    expect(hasInfo('milky-way')).toBe(true)
+    expect(hasInfo('andromeda')).toBe(false)
+    expect(labelsOf('universe', 'about').menu).toBe('Cosmos · Universe · About')
+    expect(labelsOf('universe', 'health').menu).toBe('Universe Health')
+    expect(labelsOf('milky-way', 'about').menu).toBe('Milky Way · About')
+    expect(labelsOf('milky-way', 'health').menu).toBe('Milky Way Health')
+  })
+  it('the Milky Way pages: its structure and all six arms, its health, a forecast with the Andromeda merger and the calm closing word', () => {
+    const about = JSON.stringify(aboutPage('milky-way'))
+    for (const w of ['barred spiral', 'Sagittarius A*', 'Orion Spur', 'Perseus Arm', 'Scutum–Centaurus Arm', 'Norma Arm', 'Outer Arm', 'Sagittarius Arm', '26,000', 'Local Group']) expect(about, w).toContain(w)
+    expect(aboutPage('milky-way').sections.find((x) => x.id === 'arms')!.table).toHaveLength(6)
+    const h = healthPage('milky-way')
+    expect(h.vitals.length).toBeGreaterThanOrEqual(5)
+    expect(JSON.stringify(h.forecast)).toContain('Andromeda')
+    for (const e of h.endings) expect(e.likelihood, e.name).toBeTruthy()
+    expect(h.closing.join(' ')).toMatch(/500 years/)
   })
 })

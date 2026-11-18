@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
-import type { InfoPage } from '../../../../../shared/cosmos-info'
+import { UNIVERSE, hasInfo, labelsOf, type InfoPage, type InfoScope } from '../../../../../shared/cosmos-info'
 import { useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { NavModeButton } from './NavModeButton'
@@ -11,7 +11,7 @@ import { PeopleButton } from './PeopleButton'
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
 
-function Level({ label, items, value, onPick, locked, header, shown }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean; header?: (close: () => void) => React.ReactNode; /** What the button shows instead of the chosen item, for example while the Universe About page is open. */ shown?: { icon: string; name: string } | null }): React.JSX.Element | null {
+function Level({ label, items, value, onPick, locked, header, shown }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean; header?: (close: () => void) => React.ReactNode; /** What the button shows instead of the chosen item, for example while the Universe About page is open. */ shown?: { icon: string; short: string } | null }): React.JSX.Element | null {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -28,7 +28,7 @@ function Level({ label, items, value, onPick, locked, header, shown }: { label: 
     <div className="cosmic-navbar-selector-container cosmos-level" ref={ref}>
       <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label={`${label} selector`} aria-expanded={open} data-testid={`cosmos-${label.toLowerCase().replace(' ', '-')}`} title={`Choose ${label.toLowerCase()}`} onClick={() => { if (!locked) setOpen((o) => !o) }}>
         <span className="cosmic-navbar-selector-icon">{shown?.icon ?? cur.icon ?? ICON[label]}</span>
-        <span className="cosmic-navbar-selector-label">{shown?.name ?? cur.name}</span>{shown ? null : you(cur)}
+        <span className="cosmic-navbar-selector-label">{shown?.short ?? cur.name}</span>{shown ? null : you(cur)}
         {locked ? null : <span className="cosmic-navbar-selector-arrow">▾</span>}
       </button>
       {open && !locked ? (
@@ -48,23 +48,29 @@ function Level({ label, items, value, onPick, locked, header, shown }: { label: 
 }
 
 /** The cosmic buttons before the working space: Galaxy → Spiral Arm → Star System → Planet. Each list depends on the choice before it, and a level with nothing real below it is not shown. Home / Working Space appears only on Earth. */
-/** What the Galaxy button shows while a Universe page is open. */
-const PAGE_BUTTON: Record<InfoPage, { icon: string; name: string }> = { about: { icon: '🌌', name: 'Cosmos · About' }, health: { icon: '💓', name: 'Universe Health' } }
-
-/** The Information section at the top of the Galaxy dropdown: two buttons that open the full-screen Universe pages. */
-const universeInfo = (close: () => void, active: InfoPage | null): React.ReactNode => (
-  <div className="cosmos-info-section" data-testid="cosmos-info-section">
-    <div className="cosmic-navbar-dropdown-header">Information</div>
-    <button type="button" role="menuitemradio" aria-checked={active === 'about'} className={`cosmic-navbar-dropdown-item${active === 'about' ? ' is-selected' : ''}`} data-testid="cosmos-info-about" onClick={() => { close(); useCosmosInfo.getState().open('about') }}><span>🌌 Cosmos · Universe · About</span>{active === 'about' ? <span className="cosmic-navbar-check">✓</span> : null}</button>
-    <button type="button" role="menuitemradio" aria-checked={active === 'health'} className={`cosmic-navbar-dropdown-item${active === 'health' ? ' is-selected' : ''}`} data-testid="cosmos-info-health" onClick={() => { close(); useCosmosInfo.getState().open('health') }}><span>💓 Universe Health</span>{active === 'health' ? <span className="cosmic-navbar-check">✓</span> : null}</button>
-  </div>
-)
+/** The Information section at the top of a dropdown: two buttons (About and Health) that open full-screen pages about the universe (Galaxy dropdown) or about the chosen galaxy (Spiral Arm dropdown). The open one is ticked. */
+function infoSection(scope: InfoScope, close: () => void, openScope: InfoScope, openPage: InfoPage | null): React.ReactNode {
+  return (
+    <div className="cosmos-info-section" data-testid={`cosmos-info-section-${scope}`}>
+      <div className="cosmic-navbar-dropdown-header">Information</div>
+      {(['about', 'health'] as const).map((page) => {
+        const labels = labelsOf(scope, page)
+        const on = openPage === page && openScope === scope
+        return (
+          <button key={page} type="button" role="menuitemradio" aria-checked={on} className={`cosmic-navbar-dropdown-item${on ? ' is-selected' : ''}`} data-testid={`cosmos-info-${scope === UNIVERSE ? '' : 'galaxy-'}${page}`} onClick={() => { close(); useCosmosInfo.getState().open(scope, page) }}>
+            <span>{labels.icon} {labels.menu}</span>{on ? <span className="cosmic-navbar-check">✓</span> : null}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.Element {
   const { path, pick } = useCosmos()
   const shows = useShowsPeople()
   const peopleView = useObservatory((s) => s.view) === 'people'
-  const infoPage = useCosmosInfo((s) => s.page)
+  const { scope: infoScope, page: infoPage } = useCosmosInfo()
   if (setup) {
     // First-time setup: only what the new member has chosen so far shows, read-only; the welcome page is where choices are made.
     const { place } = setup
@@ -80,8 +86,8 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   }
   return (
     <>
-      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => { useCosmosInfo.getState().close(); pick('galaxy', id) }} header={(close) => universeInfo(close, infoPage)} shown={infoPage ? PAGE_BUTTON[infoPage] : null} />
-      <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => pick('arm', id)} />
+      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => { useCosmosInfo.getState().close(); pick('galaxy', id) }} header={(close) => infoSection(UNIVERSE, close, infoScope, infoPage)} shown={infoPage && infoScope === UNIVERSE ? labelsOf(UNIVERSE, infoPage) : null} />
+      <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => { useCosmosInfo.getState().close(); pick('arm', id) }} header={hasInfo(path.galaxy) ? (close) => infoSection(path.galaxy, close, infoScope, infoPage) : undefined} shown={infoPage && infoScope === path.galaxy ? labelsOf(path.galaxy, infoPage) : null} />
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />
       <Observatory />

@@ -1,6 +1,7 @@
 /* The Universe pages (About and Health): a full-screen reading page under the top bar, in the same palette as the welcome page. */
 /* Only the dropdowns after the one that opened the page are hidden: the Galaxy dropdown stays, so the person can change it while reading (picking a galaxy closes the page). The card tabs hide too (they belong to a profile and a card). */
-.cosmic-navbar-selectors-group.is-info .cosmic-navbar-selector-container:not(:has([data-testid="cosmos-galaxy"])) { display: none; }
+.cosmic-navbar-selectors-group.is-info-1 .cosmic-navbar-selector-container:not(:has([data-testid="cosmos-galaxy"])) { display: none; }
+.cosmic-navbar-selectors-group.is-info-2 .cosmic-navbar-selector-container:not(:has([data-testid="cosmos-galaxy"])):not(:has([data-testid="cosmos-spiral-arm"])) { display: none; }
 .cosmos-info-section { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .info-page { --i-bg: #0a0e17; --i-card: #121929; --i-line: rgba(148, 163, 184, .16); --i-text: #e6eaf2; --i-muted: #94a3b8; --i-accent: #6366f1; --i-ok: #34d399;
   position: fixed; inset: 112px 0 0 0; z-index: 45; display: flex; flex-direction: column; background: radial-gradient(1400px 700px at 70% -20%, rgba(99, 102, 241, .10), transparent 60%), var(--i-bg); color: var(--i-text); }
@@ -8,12 +9,6 @@
 .info-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
 .info-head p { margin: 3px 0 0; font-size: 13px; color: var(--i-muted); }
 .info-head > div:first-child { flex: 1; min-width: 0; }
-.info-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: rgba(148, 163, 184, .08); border: 1px solid var(--i-line); }
-.info-tab, .info-close { padding: 8px 15px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #cbd5e1; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.info-tab:hover { background: rgba(148, 163, 184, .12); }
-.info-tab.is-current { background: var(--i-accent); color: #fff; }
-.info-close { border-color: rgba(148, 163, 184, .3); }
-.info-close:hover { background: rgba(148, 163, 184, .1); }
 .info-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 40px 72px; scroll-behavior: smooth; }
 .info-layout { width: min(1400px, 100%); margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
 .info-toc { position: sticky; top: 0; display: grid; gap: 2px; padding: 6px 0; }

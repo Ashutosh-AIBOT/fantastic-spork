@@ -4,8 +4,8 @@ import { healthPage } from '../../../../shared/cosmos-info'
 const TAG: Record<string, string> = { 'Most likely': 'is-likely', 'Not supported by data': 'is-no', 'Not expected': 'is-no', Speculative: 'is-maybe' }
 
 /** Universe Health: status, vital signs, how long it has to live, the possible endings and a calm word for humans. */
-export function HealthPage(): React.JSX.Element {
-  const h = healthPage()
+export function HealthPage({ scope }: { scope: string }): React.JSX.Element {
+  const h = healthPage(scope)
   return (
     <div className="info-body" data-testid="info-health">
       <div className="info-status" data-testid="info-status"><span className="info-pulse" aria-hidden="true" /><div><small>Overall status</small><b>{h.status.label}</b></div><p>{h.status.note}</p></div>

@@ -4,8 +4,8 @@ import { aboutPage } from '../../../../shared/cosmos-info'
 const TONES = ['#6366f1', '#22d3ee', '#a78bfa']
 
 /** Cosmos / Universe: what the universe is, the Big Bang, expansion, the galaxies we know and our address. Text comes from shared/cosmos-info.json. */
-export function AboutPage(): React.JSX.Element {
-  const page = aboutPage()
+export function AboutPage({ scope }: { scope: string }): React.JSX.Element {
+  const page = aboutPage(scope)
   return (
     <div className="info-body" data-testid="info-about">
       <div className="info-highlights" aria-label="Key numbers">
