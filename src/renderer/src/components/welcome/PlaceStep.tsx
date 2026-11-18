@@ -30,13 +30,15 @@ export function PlaceStep(): React.JSX.Element {
   const life = lifeOf(path.planet)
   const complete = Boolean(planet)
   return (
-    <div className="welcome-card" data-testid="welcome-place">
+    <div className="welcome-card is-wide" data-testid="welcome-place">
       <h2>Where are you?</h2>
       <p className="welcome-lead">Choose your galaxy, then each place inside it, down to your planet.</p>
+      <div className="welcome-levels">
       <Choices title="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} />
       <Choices title="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => pick('arm', id)} />
       <Choices title="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Choices title="Planet" items={planets} value={path.planet} onPick={(id) => pick('planet', id)} />
+      </div>
       {!complete ? <p className="welcome-note" role="status">Nothing real is listed below this choice yet. Pick another place to continue.</p> : null}
       {complete && !life.possible ? (
         <div className="welcome-note is-warn" role="alert" data-testid="welcome-no-life">
