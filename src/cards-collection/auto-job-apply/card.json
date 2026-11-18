@@ -5,7 +5,9 @@
   "version": "1.0.0",
   "powers": {
     "allowed": [
-      "website-scrapers/*", "domains-scrapper/*", "jobportals-scrapper/*",
+      "website-scrapers/*",
+      "domains-scrapper/*",
+      "jobportals-scrapper/*",
       "automation-flows/*"
     ]
   },
@@ -20,41 +22,97 @@
     },
     {
       "id": "standard",
-      "label": "Option 1: Standard",
+      "label": "Option 1: Top portals",
       "tabs": [
         {
+          "id": "naukri",
+          "name": "Naukri",
+          "type": "link",
+          "icon": "💼",
+          "url": "https://www.naukri.com"
+        },
+        {
           "id": "linkedin",
-          "name": "LinkedIn",
+          "name": "LinkedIn Jobs",
           "type": "link",
           "icon": "🔗",
           "url": "https://www.linkedin.com/jobs"
+        },
+        {
+          "id": "unstop",
+          "name": "Unstop",
+          "type": "link",
+          "icon": "🚀",
+          "url": "https://unstop.com/jobs"
+        },
+        {
+          "id": "internshala",
+          "name": "Internshala",
+          "type": "link",
+          "icon": "🎓",
+          "url": "https://internshala.com/jobs/"
         }
       ]
     },
     {
       "id": "extended",
-      "label": "Option 2: Extended",
+      "label": "Option 2 (Default): All portals",
       "tabs": [
         {
+          "id": "naukri",
+          "name": "Naukri",
+          "type": "link",
+          "icon": "💼",
+          "url": "https://www.naukri.com"
+        },
+        {
           "id": "linkedin",
-          "name": "LinkedIn",
+          "name": "LinkedIn Jobs",
           "type": "link",
           "icon": "🔗",
           "url": "https://www.linkedin.com/jobs"
         },
         {
-          "id": "indeed",
-          "name": "Indeed",
+          "id": "unstop",
+          "name": "Unstop",
           "type": "link",
-          "icon": "🔎",
-          "url": "https://www.indeed.com"
+          "icon": "🚀",
+          "url": "https://unstop.com/jobs"
         },
         {
-          "id": "claude",
-          "name": "Claude",
+          "id": "internshala",
+          "name": "Internshala",
           "type": "link",
-          "icon": "🤖",
-          "url": "https://claude.ai"
+          "icon": "🎓",
+          "url": "https://internshala.com/jobs/"
+        },
+        {
+          "id": "foundit",
+          "name": "Foundit",
+          "type": "link",
+          "icon": "🔎",
+          "url": "https://www.foundit.in"
+        },
+        {
+          "id": "shine",
+          "name": "Shine",
+          "type": "link",
+          "icon": "✨",
+          "url": "https://www.shine.com"
+        },
+        {
+          "id": "timesjobs",
+          "name": "TimesJobs",
+          "type": "link",
+          "icon": "📰",
+          "url": "https://www.timesjobs.com"
+        },
+        {
+          "id": "instahyre",
+          "name": "Instahyre",
+          "type": "link",
+          "icon": "🤝",
+          "url": "https://www.instahyre.com"
         }
       ]
     }

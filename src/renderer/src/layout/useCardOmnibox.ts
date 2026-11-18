@@ -6,7 +6,7 @@ import type { AgentPromptConfig, ProjectAgentPromptSettings } from '../../../sha
 import type { AppSettings } from '../../../shared/ipc-contract'
 import type { BrowserTab, ProjectCardTabItem } from '../components/browser/OmniboxBar'
 import { suiteIcon, suiteShortName } from '../../../shared/suites'
-import { getBaseLayoutItems } from '../../../shared/base-app-presets'
+import { layoutItemsFor } from '../../../shared/base-app-presets'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
 import { viewportBounds } from './AppGeometry'
@@ -140,7 +140,7 @@ export function useCardOmnibox({
       if (basicActiveTab === 'teams' || basicActiveTab === 'c:teams') return 'https://teams.microsoft.com/v2/'
       if (basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp') return 'https://web.whatsapp.com'
       if (basicActiveTab?.startsWith('c:link:') || basicActiveTab?.startsWith('c:preset:')) {
-        const item = getBaseLayoutItems(settings.baseAppLayout)
+        const item = layoutItemsFor(settings.baseAppLayout, activeCardProject.cardType)
           .find((it) => `c:preset:${it.id}` === basicActiveTab)
         return item?.url || `https://${basicActiveTab}`
       }
@@ -464,7 +464,7 @@ export function useCardOmnibox({
       })
     }
 
-    const basePresets = getBaseLayoutItems(appLayout)
+    const basePresets = layoutItemsFor(appLayout, activeCardProject.cardType)
     const handledAppIds = new Set<string>()
 
     basePresets.forEach((preset) => {

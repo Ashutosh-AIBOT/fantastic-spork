@@ -8,7 +8,7 @@
   "src/cards-collection/freelancer/renderer/AgentCockpitCard.tsx": 444,
   "src/cards-collection/freelancer/renderer/AiModelCombobox.tsx": 287,
   "src/cards-collection/freelancer/renderer/AiSettingsForm.tsx": 460,
-  "src/cards-collection/freelancer/renderer/BasicSidebarProjectTree.tsx": 455,
+  "src/cards-collection/freelancer/renderer/BasicSidebarProjectTree.tsx": 451,
   "src/cards-collection/freelancer/renderer/card-add/MyAccountsTab.tsx": 268,
   "src/cards-collection/freelancer/renderer/card-add/use-card-add-state.ts": 282,
   "src/cards-collection/freelancer/renderer/card-view.ts": 829,

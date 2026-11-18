@@ -63,6 +63,23 @@ export const BASE_APP_PRESETS: Record<BaseAppLayoutKey, BaseAppPresetItem[]> = {
   ]
 }
 
+/** Tabs of an Auto Job Apply card: the job portals only. No Slack, Teams or WhatsApp; the Dashboard and the Agent are always there. */
+export const JOB_PORTAL_ITEMS: BaseAppPresetItem[] = [
+  { id: 'naukri', name: 'Naukri', type: 'link', url: 'https://www.naukri.com', icon: '💼' },
+  { id: 'linkedin', name: 'LinkedIn Jobs', type: 'link', url: 'https://www.linkedin.com/jobs', icon: '🔗' },
+  { id: 'unstop', name: 'Unstop', type: 'link', url: 'https://unstop.com/jobs', icon: '🚀' },
+  { id: 'internshala', name: 'Internshala', type: 'link', url: 'https://internshala.com/jobs/', icon: '🎓' },
+  { id: 'foundit', name: 'Foundit', type: 'link', url: 'https://www.foundit.in', icon: '🔎' },
+  { id: 'shine', name: 'Shine', type: 'link', url: 'https://www.shine.com', icon: '✨' },
+  { id: 'timesjobs', name: 'TimesJobs', type: 'link', url: 'https://www.timesjobs.com', icon: '📰' },
+  { id: 'instahyre', name: 'Instahyre', type: 'link', url: 'https://www.instahyre.com', icon: '🤝' }
+]
+
+/** The tabs a card shows: its own set for an Auto Job Apply card, otherwise the chosen layout. */
+export function layoutItemsFor(layout: BaseAppLayoutKey | undefined, cardType?: string | null): BaseAppPresetItem[] {
+  return cardType === 'auto_job_apply' ? JOB_PORTAL_ITEMS : getBaseLayoutItems(layout)
+}
+
 export function getBaseLayoutItems(layout: BaseAppLayoutKey = DEFAULT_BASE_APP_LAYOUT): BaseAppPresetItem[] {
   return BASE_APP_PRESETS[layout] ?? BASE_APP_PRESETS[DEFAULT_BASE_APP_LAYOUT]
 }

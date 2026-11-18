@@ -1,4 +1,4 @@
-import { getBaseLayoutItems, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
+import { JOB_PORTAL_ITEMS, getBaseLayoutItems, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
 import { suiteRegistry, type SiteSuiteManifest, type SuiteRegistry } from '../../../shared/suites'
 import type { AppId } from '../../../shared/types'
@@ -78,7 +78,7 @@ export function tabAddress(
   if (!tab) return null
   if (tab.startsWith('c:preset:')) {
     const id = tab.slice('c:preset:'.length)
-    return getBaseLayoutItems(layout).find((i) => i.id === id)?.url ?? null
+    return getBaseLayoutItems(layout).find((i) => i.id === id)?.url ?? JOB_PORTAL_ITEMS.find((i) => i.id === id)?.url ?? null
   }
   if (tab.startsWith('c:link:')) {
     const id = tab.slice('c:link:'.length)

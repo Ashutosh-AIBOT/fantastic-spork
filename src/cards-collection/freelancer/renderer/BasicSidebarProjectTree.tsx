@@ -2,7 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../../renderer/src/hooks/useProfiles'
 import { AppIcon } from '../../../renderer/src/components/AppIcon'
-import { getBaseLayoutItems, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
+import { layoutItemsFor, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
@@ -102,10 +102,6 @@ export function BasicSidebarProjectTree({
   }, [cosmicSelectedCardId, activeProjects, setBasicNavigation])
 
   // Preset links based on baseAppLayout setting (standard = option 1, extended = option 2, full = option 3)
-  const presetItems = useMemo(() => {
-    return getBaseLayoutItems(baseAppLayout)
-  }, [baseAppLayout])
-
   const toggleProjectExpand = (projectId: string, e: React.MouseEvent): void => {
     e.stopPropagation()
     setExpandedProjects((prev) => {
@@ -360,7 +356,7 @@ export function BasicSidebarProjectTree({
                   })()}
 
                   {/* 3. Preset Apps/Links (Slack, Teams, WhatsApp, etc.) */}
-                  {presetItems.map((preset) => {
+                  {layoutItemsFor(baseAppLayout, project.cardType).map((preset) => {
                     const tabKey = preset.appId ?? `c:preset:${preset.id}`
                     const isActive = isSelectedProject && basicActiveTab === tabKey
 

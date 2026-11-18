@@ -2,7 +2,7 @@
 import { useRef, useMemo, useState, useEffect } from 'react'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import type { AppSettings } from '../../../../shared/ipc-contract'
-import { getBaseLayoutItems, type BaseAppLayoutKey } from '../../../../shared/base-app-presets'
+import { layoutItemsFor, type BaseAppLayoutKey } from '../../../../shared/base-app-presets'
 import { useSidebarLayout } from '../use-sidebar-layout'
 import { useProfileStore } from '../../../../renderer/src/hooks/useProfiles'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
@@ -153,7 +153,7 @@ export function useSidebarCardState({ projectId = '', sources = [], view, nav, c
     }
   }, [])
 
-  const baseItems = useMemo(() => getBaseLayoutItems(baseAppLayout), [baseAppLayout])
+  const baseItems = useMemo(() => layoutItemsFor(baseAppLayout, snapshot?.projects?.find((p) => p.project.id === projectId)?.project.cardType), [baseAppLayout, snapshot, projectId])
 
   const isMinimal =
     layout.mode === 'minimal' ||
