@@ -1,0 +1,51 @@
+import { TraceDenied, withTrace, type TraceDeps } from '../../../../shared/trace'
+import { RobotsDenied } from '../http/fetcher'
+import type { RunRecord } from '../health'
+import type { ScraperStore } from '../store/latest'
+import type { PoliteHttp, ScrapeOutcome, SiteConfig, SiteRecord, SiteScraper, SourceRecord } from '../types'
+
+export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number }
+export interface RunInput {
+  site: SiteRecord; source: SourceRecord; config: SiteConfig; scraper: SiteScraper
+  /** The power id the run is traced under (e.g. the engine suite id), and the card that asked, if any. */
+  suiteId: string; cardId?: string; signal?: AbortSignal
+}
+
+/**
+ * Run one site once: robots and rate limits are inside `http`, the site's own scraper reads the page, the items go to the store,
+ * the run goes to the run log and exactly ONE trace event is written. Failures become a RunRecord (blocked or error), never a throw.
+ */
+export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord> {
+  const now = deps.now ?? Date.now
+  const started = now()
+  const { site, source } = input
+  let outcome: ScrapeOutcome | null = null
+  let failure: { kind: 'blocked' | 'error'; reason: string } | null = null
+  try {
+    outcome = await withTrace(
+      {
+        event: 'website-scrapers.run', suiteId: input.suiteId, controller: 'website-scrapers', cardId: input.cardId, signal: input.signal,
+        meta: { siteId: site.id, sourceId: source.id },
+        classify: (r) => {
+          const o = r as ScrapeOutcome
+          if (o.health === 'blocked') return { outcome: 'denied', reason: o.reason }
+          return o.items.length === 0 ? { outcome: 'error', reason: o.reason ?? 'No items found' } : { outcome: 'ok' }
+        }
+      },
+      () => input.scraper.scrape({ site, source, config: input.config, http: deps.http, now, signal: input.signal ?? new AbortController().signal }),
+      { sink: deps.sink, now }
+    )
+  } catch (e) {
+    failure = e instanceof RobotsDenied ? { kind: 'blocked', reason: e.message } : e instanceof TraceDenied ? { kind: 'blocked', reason: e.message } : { kind: 'error', reason: e instanceof Error ? e.message : String(e) }
+  }
+  let newItems = 0
+  if (outcome && outcome.items.length > 0) newItems = await deps.store.putItems(source.id, outcome.items, input.config.latestN ?? site.latestN)
+  const run: RunRecord = failure
+    ? { at: started, outcome: failure.kind, rung: null, items: 0, newItems: 0, durationMs: now() - started, reason: failure.reason }
+    : {
+        at: started, rung: outcome!.rung, items: outcome!.items.length, newItems, durationMs: now() - started, reason: outcome!.reason,
+        outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 ? 'empty' : 'ok'
+      }
+  await deps.store.addRun(site.id, run)
+  return run
+}
