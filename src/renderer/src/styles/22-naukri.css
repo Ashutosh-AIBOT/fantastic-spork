@@ -50,7 +50,7 @@
 .nk-off { color: #f87171; font-weight: 700; }
 
 /* Full-size pages: the page fills the modal, the cards scroll under a fixed header. */
-.nk-full { height: 100%; box-sizing: border-box; overflow: hidden; }
+.nk-full { position: relative; height: 100%; box-sizing: border-box; overflow: hidden; }
 .nk-scroll { flex: 1; min-height: 0; overflow: auto; padding-right: 4px; }
 .nk-stats { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .nk-stats > div:not(.nk-live) { padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; }
@@ -132,3 +132,11 @@
 .nk-ctl-main .nk-tab form.nk-row input { flex: 1 1 180px; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 10px; font: inherit; }
 .nk-ctl-main .nk-tab .nk-row button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .nk-ctl-main .nk-tab .nk-row .nk-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+/* Supervised apply dialog (over the Jobs page). */
+.nk-dialog-backdrop { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(2, 6, 23, 0.7); }
+.nk-dialog { display: flex; flex-direction: column; gap: 10px; width: min(560px, 96%); max-height: 90%; overflow: auto; padding: 18px 20px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: #0f172a; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
+.nk-dialog h3 { margin: 0; font-size: 16px; }
+.nk-dialog button { align-self: flex-start; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.nk-dialog .nk-primary { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 650; }
+.nk-dialog button:disabled { opacity: 0.5; cursor: default; }

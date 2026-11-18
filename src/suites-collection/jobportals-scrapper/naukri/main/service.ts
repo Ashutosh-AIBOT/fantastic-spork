@@ -1,5 +1,6 @@
 import { mergeJobs, scoreJob, type IndexedJob, type JobItem, type MatchProfile } from '../../shared-jobportal'
-import type { NaukriJobView, NaukriProgress, NaukriRunLog, NaukriSettings, NaukriState, NaukriStats } from '../../../../shared/ipc-contract'
+import type { NaukriApplyEntry, NaukriProgress, NaukriRunLog, NaukriSettings, NaukriState } from '../../../../shared/ipc-contract'
+import { applyCounts, jobView, statsOf } from './views'
 import { DEFAULT_SEARCHES, DEFAULT_SETTINGS, cleanSettings, pageUrl } from './settings'
 import type { PoliteHttp } from '../../../website-scrapers/shared-website-scraper'
 
@@ -15,9 +16,8 @@ export interface NaukriDeps {
   onChange?: () => void
 }
 
-interface Stored { v?: number; settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[]; applied?: Record<string, string>; scrapedTotal?: number }
+interface Stored { v?: number; settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[]; applied?: Record<string, string>; scrapedTotal?: number; applyLog?: NaukriApplyEntry[] }
 interface ProfileFile { match: MatchProfile; searches?: string[] }
-const dayStart = (t: number): number => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
 
 const STATE = 'naukri/state.json'
 const PROFILE = 'job-profile.json'
@@ -41,23 +41,12 @@ export function createNaukriService(d: NaukriDeps) {
   const save = async (s: Stored): Promise<void> => { stored = s; await d.io.write(STATE, JSON.stringify(s)) }
   const profile = async (): Promise<ProfileFile | null> => { try { return JSON.parse((await d.io.read(PROFILE)) ?? '') as ProfileFile } catch { return null } }
 
-  const view = (j: IndexedJob, p: MatchProfile | null, applied: Record<string, string>): NaukriJobView => {
-    const m = p ? scoreJob(j, p) : { score: 0, reasons: [] }
-    return { key: j.key, title: j.title, company: j.company, location: j.location, remote: j.remote, experience: j.experience ?? null, skills: j.skills ?? [], url: j.url,
-      postedText: j.postedText ?? null, salaryText: j.salaryText, snippet: j.snippet, firstSeen: j.firstSeen, lastSeen: j.lastSeen, score: m.score, reasons: m.reasons, appliedAt: applied[j.key] ?? null }
-  }
-
-  const stats = (s: Stored): NaukriStats => {
-    const from = dayStart(now()); const applied = Object.values(s.applied ?? {})
-    return { scrapedToday: s.runs.filter((r) => Date.parse(r.at) >= from).reduce((n, r) => n + r.fresh, 0), scrapedTotal: s.scrapedTotal ?? 0, appliedToday: applied.filter((t) => Date.parse(t) >= from).length, appliedTotal: applied.length }
-  }
-
   const nextRunAt = (s: Stored): string | null => (s.settings.enabled ? new Date((s.runs[0] ? Date.parse(s.runs[0].at) + s.settings.everyMinutes * 60_000 : now())).toISOString() : null)
 
   return {
     async state(): Promise<NaukriState> {
       const s = await load(); const p = await profile()
-      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null, s.applied ?? {})).filter((j) => !p?.match || j.score >= s.settings.minFit), runs: s.runs, stats: stats(s), running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
+      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => jobView(j, p?.match ?? null, s.applied ?? {})).filter((j) => !p?.match || j.score >= s.settings.minFit), runs: s.runs, stats: statsOf(s.runs, s.applied ?? {}, s.scrapedTotal ?? 0, now()), applyLog: (s.applyLog ?? []).slice(0, 30), running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
     },
     async saveSettings(patch: Partial<NaukriSettings>): Promise<NaukriSettings> {
       const s = await load(); const settings = cleanSettings(patch, s.settings)
@@ -100,6 +89,17 @@ export function createNaukriService(d: NaukriDeps) {
       const s = await load(); const map = { ...(s.applied ?? {}) }
       if (applied) map[key] = new Date(now()).toISOString(); else delete map[key]
       await save({ ...s, applied: map }); changed()
+    },
+    /** A saved job by key. */
+    async job(key: string): Promise<IndexedJob | undefined> { return (await load()).jobs.find((j) => j.key === key) },
+    /** What the app may still do: applications sent today and in the last hour, and whether this job was already applied to. */
+    async applyRoom(key: string): Promise<{ today: number; lastHour: number; alreadyApplied: boolean; settings: NaukriSettings }> {
+      const s = await load(); return { ...applyCounts(s.applyLog ?? [], now()), alreadyApplied: Boolean(s.applied?.[key]), settings: s.settings }
+    },
+    /** One apply attempt into the log; a sent application also counts as applied. */
+    async recordApply(e: Omit<NaukriApplyEntry, 'at'>): Promise<void> {
+      const s = await load(); const at = new Date(now()).toISOString()
+      await save({ ...s, applyLog: [{ at, ...e }, ...(s.applyLog ?? [])].slice(0, 200), applied: e.state === 'applied' ? { ...(s.applied ?? {}), [e.key]: at } : s.applied }); changed()
     },
     /** Called every minute: runs when the schedule is on and the interval has passed since the last run. */
     async tick(): Promise<boolean> {

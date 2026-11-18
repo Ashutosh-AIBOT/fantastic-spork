@@ -6,6 +6,7 @@ import { parseSearch } from '../../suites-collection/jobportals-scrapper/job-eng
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
+import { createApplyController } from './apply-controller'
 import { readResumes } from './resume-files'
 import { createBrowserHttp, partitionForTab } from '../website-scrapers'
 import { createNaukriAgent, createNaukriService, createPersonStore, type ChatMessage, type NaukriService } from '../../suites-collection/jobportals-scrapper/naukri'
@@ -27,11 +28,15 @@ export function registerNaukriIpc(userData: string, ai?: { chat: (messages: Chat
   const person = createPersonStore({ io, resumes: () => readResumes(userData), years })
   const resumeText = async (): Promise<string> => (await readResumes(userData))[0]?.text ?? ''
   const agent = createNaukriAgent({ state: () => service.state(), run: () => service.run('manual'), saveSettings: (p) => service.saveSettings(p), ask: ai?.chat, years, person: () => person.get(), setAnswer: (k, v) => person.setAnswer(k, v), resumeText })
+  const apply = createApplyController(userData, service, io)
   const timer = setInterval(() => { void service.tick().catch((e) => log.warn('naukri tick failed', { error: String(e) })) }, 60_000)
   handleInvoke(IpcChannels.NaukriState, () => reply(() => service.state()))
   handleInvoke(IpcChannels.NaukriRun, () => reply(() => service.run('manual')))
   handleInvoke(IpcChannels.NaukriMarkApplied, (p: { key?: string; applied?: boolean }) => reply(async () => { await service.markApplied(String(p?.key ?? ''), p?.applied !== false); return null }))
   handleInvoke(IpcChannels.NaukriAgent, (p: { message?: string; history?: Array<{ role: 'user' | 'agent'; text: string }> }) => reply(() => agent(String(p?.message ?? ''), Array.isArray(p?.history) ? p.history : [])))
+  handleInvoke(IpcChannels.NaukriApplyOpen, (key: string) => reply(() => apply.open(String(key))))
+  handleInvoke(IpcChannels.NaukriApplyPress, (key: string) => reply(() => apply.press(String(key))))
+  handleInvoke(IpcChannels.NaukriApplyClose, () => reply(async () => { apply.close(); return null }))
   handleInvoke(IpcChannels.NaukriPerson, () => reply(() => person.get()))
   handleInvoke(IpcChannels.NaukriRefreshPerson, () => reply(() => person.refresh()))
   handleInvoke(IpcChannels.NaukriSetAnswer, (p: { label?: string; value?: string | null }) => reply(() => person.setAnswer(String(p?.label ?? ''), p?.value ?? null)))

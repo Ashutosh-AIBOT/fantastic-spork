@@ -8,7 +8,7 @@ const NOW = new Date().toISOString()
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/job-1', postedText: 'Just now', salaryText: null, snippet: '', firstSeen: NOW, lastSeen: NOW, score: 70, reasons: ['Title has python'], appliedAt: null, ...o })
 const jobs = [job({ title: 'Python Developer', score: 90 }), job({ title: 'Data Analyst', postedText: '1 day ago', score: 40, company: 'Zed', remote: true }), job({ title: 'AI Engineer', postedText: 'Few hours ago', score: 80 })]
 const state = (o: Partial<NaukriState> = {}): NaukriState => ({
-  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15 }, jobs, stats: { scrapedToday: 5, scrapedTotal: 40, appliedToday: 2, appliedTotal: 7 }, running: false, progress: null, nextRunAt: null, profileReady: true,
+  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 15, maxPerHour: 5 }, jobs, stats: { scrapedToday: 5, scrapedTotal: 40, appliedToday: 2, appliedTotal: 7 }, applyLog: [], running: false, progress: null, nextRunAt: null, profileReady: true,
   runs: [{ at: NOW, trigger: 'manual', durationMs: 12000, searches: ['python'], scanned: 40, fresh: 3, blocked: null, newTitles: ['Python Developer · Acme'] }], ...o
 })
 const saveSettings = vi.fn(async () => ({ ok: true as const, value: state().settings }))
@@ -18,10 +18,13 @@ const me = { name: 'Asha Rao', headline: 'Data Scientist', email: 'a@b.co', phon
 const person = vi.fn(async () => ({ ok: true as const, value: me }))
 const refreshPerson = vi.fn(async () => ({ ok: true as const, value: me }))
 const setAnswer = vi.fn(async () => ({ ok: true as const, value: me }))
+const applyOpen = vi.fn(async (_k: string) => ({ ok: true as const, value: { title: 'Python Developer', company: 'Acme', state: 'ready', detail: 'The Apply button is ready.' } }))
+const applyPress = vi.fn(async (_k: string) => ({ ok: true as const, value: { ok: true as const, state: 'applied', detail: 'Naukri says the application was sent.', questions: [] as Array<{ label: string; type: string; options: string[] }> } }))
+const applyClose = vi.fn(async () => ({ ok: true as const, value: null }))
 const markApplied = vi.fn(async () => ({ ok: true as const, value: null }))
-const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, person, refreshPerson, setAnswer, onChanged: vi.fn(() => () => undefined) } } }
+const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, person, refreshPerson, setAnswer, applyOpen, applyPress, applyClose, onChanged: vi.fn(() => () => undefined) } } }
 
-beforeEach(() => { saveSettings.mockClear(); run.mockClear(); agent.mockClear(); markApplied.mockClear(); localStorage.clear(); mock(state()) })
+beforeEach(() => { saveSettings.mockClear(); run.mockClear(); agent.mockClear(); markApplied.mockClear(); applyOpen.mockClear(); applyPress.mockClear(); applyClose.mockClear(); localStorage.clear(); mock(state()) })
 afterEach(cleanup)
 
 describe('filterJobs', () => {
@@ -112,5 +115,32 @@ describe('Naukri agent, rail numbers, split and applied', () => {
     await act(async () => { fireEvent.click(screen.getByText('Save answer')) }); expect(setAnswer).toHaveBeenCalledWith('expected ctc', '4 LPA')
     await act(async () => { fireEvent.click(screen.getByLabelText('Remove notice period')) }); expect(setAnswer).toHaveBeenCalledWith('notice period', null)
     await act(async () => { fireEvent.click(screen.getByText('Read my resumes')) }); expect(refreshPerson).toHaveBeenCalled()
+  })
+  it('supervised apply: reads the page, needs the box ticked and apply switched on, then presses', async () => {
+    mock(state({ settings: { ...state().settings, applyEnabled: true } }))
+    render(<NaukriJobsPage />)
+    await waitFor(() => screen.getAllByTestId('naukri-job-card'))
+    fireEvent.click(screen.getAllByText('Apply…')[0])
+    await waitFor(() => expect(screen.getByText('The Apply button is ready.')).toBeTruthy())
+    expect(applyOpen).toHaveBeenCalledWith('Python Developer'); expect(applyPress).not.toHaveBeenCalled()
+    const press = screen.getByText('Press Apply on Naukri') as HTMLButtonElement; expect(press.disabled).toBe(true)
+    fireEvent.click(screen.getByLabelText(/I want to apply/)); expect(press.disabled).toBe(false)
+    await act(async () => { fireEvent.click(press) })
+    await waitFor(() => expect(screen.getByText(/application was sent. It is counted/)).toBeTruthy())
+    expect(applyPress).toHaveBeenCalledWith('Python Developer')
+    fireEvent.click(screen.getByText('Close')); expect(applyClose).toHaveBeenCalled(); expect(screen.queryByTestId('naukri-apply-dialog')).toBeNull()
+  })
+  it('apply off: the dialog says so and the button stays disabled; questions are listed, not answered', async () => {
+    render(<NaukriJobsPage />)
+    await waitFor(() => screen.getAllByTestId('naukri-job-card'))
+    fireEvent.click(screen.getAllByText('Apply…')[0])
+    await waitFor(() => screen.getByText(/Applying is off/)); fireEvent.click(screen.getByLabelText(/I want to apply/))
+    expect((screen.getByText('Press Apply on Naukri') as HTMLButtonElement).disabled).toBe(true)
+    cleanup(); applyPress.mockImplementationOnce(async () => ({ ok: true as const, value: { ok: true as const, state: 'questions', detail: 'asking', questions: [{ label: 'Notice period', type: 'text', options: [] }] } }))
+    mock(state({ settings: { ...state().settings, applyEnabled: true } })); render(<NaukriJobsPage />)
+    await waitFor(() => screen.getAllByTestId('naukri-job-card')); fireEvent.click(screen.getAllByText('Apply…')[0])
+    await waitFor(() => screen.getByLabelText(/I want to apply/)); fireEvent.click(screen.getByLabelText(/I want to apply/))
+    await act(async () => { fireEvent.click(screen.getByText('Press Apply on Naukri')) })
+    await waitFor(() => expect(screen.getByText('Notice period')).toBeTruthy()); expect(screen.getByText(/count it as applied/)).toBeTruthy()
   })
 })

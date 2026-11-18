@@ -23,6 +23,8 @@ export interface NaukriSettings {
   minFit: number
   /** Applying through the app. Off until the person turns it on; always one job at a time with their approval. */
   applyEnabled: boolean; dailyApplyCap: number
+  /** Most applications in one hour. */
+  maxPerHour: number
 }
 
 /** One run of the scraper, for the log. */
@@ -50,11 +52,19 @@ export interface NaukriPerson {
   updatedAt: string | null
 }
 
+/** One apply attempt, for the apply log. `state` is what Naukri showed or what stopped it. */
+export interface NaukriApplyEntry { at: string; key: string; title: string; company: string; state: string; detail: string }
+
+/** What the apply window found on a job page before anything is pressed. */
+export interface NaukriApplyOpened { title: string; company: string; state: string; detail: string }
+/** The result of pressing Apply: refused (with the reason) or what Naukri showed. */
+export type NaukriApplyPressed = { ok: false; reason: string } | { ok: true; state: string; detail: string; questions: Array<{ label: string; type: string; options: string[] }> }
+
 export interface NaukriAgentTurn { role: 'user' | 'agent'; text: string }
 
 export interface NaukriState {
   settings: NaukriSettings; jobs: NaukriJobView[]; runs: NaukriRunLog[]
-  stats: NaukriStats; running: boolean; progress: NaukriProgress | null; nextRunAt: string | null; profileReady: boolean
+  stats: NaukriStats; applyLog: NaukriApplyEntry[]; running: boolean; progress: NaukriProgress | null; nextRunAt: string | null; profileReady: boolean
 }
 
 /** window.api.naukri: the Naukri suite's data and actions. Validation happens in main. */
@@ -68,6 +78,11 @@ export interface NaukriApi {
   refreshPerson: () => Promise<NaukriResult<NaukriPerson>>
   /** Save (or with null, remove) one answer. */
   setAnswer: (label: string, value: string | null) => Promise<NaukriResult<NaukriPerson>>
+  /** Open a saved job in the apply window (the person's signed-in Naukri session) and read what Naukri offers. Presses nothing. */
+  applyOpen: (key: string) => Promise<NaukriResult<NaukriApplyOpened>>
+  /** Press Apply on the open job, after every limit is checked. Only called after the person confirmed. */
+  applyPress: (key: string) => Promise<NaukriResult<NaukriApplyPressed>>
+  applyClose: () => Promise<NaukriResult<null>>
   /** The person applied to a job (or undoes it). */
   markApplied: (key: string, applied: boolean) => Promise<NaukriResult<null>>
   /** Ask the Naukri agent; it reads the saved jobs and answers, and can run a search or change the schedule. */
