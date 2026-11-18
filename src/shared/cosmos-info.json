@@ -513,6 +513,605 @@
           "What can be damaged is much closer: one small planet. Looking after it well, for the next 500 years, is the target we can really work toward."
         ]
       }
+    },
+    "orion-spur": {
+      "about": {
+        "short": "Orion Spur · About",
+        "menu": "Orion Spur · About",
+        "icon": "🌌",
+        "title": "Orion Spur · Our Neighbourhood",
+        "subtitle": "A smaller arm between two big ones, where the Sun lives",
+        "highlights": [
+          {
+            "value": "≈ 3,500",
+            "label": "light-years wide"
+          },
+          {
+            "value": "10,000+",
+            "label": "light-years long"
+          },
+          {
+            "value": "≈ 4.2",
+            "label": "light-years to the nearest star"
+          },
+          {
+            "value": "≈ 1,350",
+            "label": "light-years to the Orion Nebula"
+          }
+        ],
+        "sections": [
+          {
+            "id": "what",
+            "icon": "🌠",
+            "title": "What is the Orion Spur?",
+            "paragraphs": [
+              "The Orion Spur, also called the Orion Arm or the Local Arm, is the part of the Milky Way where the Sun and Earth live. It is a smaller strand of stars, gas and dust lying between two major spiral arms, the Perseus Arm on the outside and the Sagittarius Arm toward the centre.",
+              "It was once thought to be a minor bridge between the big arms. Newer maps, mostly from the Gaia satellite, show it is a real structure, at least 10,000 light-years long and about 3,500 light-years wide."
+            ]
+          },
+          {
+            "id": "inside",
+            "icon": "✨",
+            "title": "What is inside it",
+            "paragraphs": [
+              "Everything you see with the naked eye is in or near the Orion Spur: the bright stars of the constellation Orion, such as Betelgeuse and Rigel, the Orion Nebula where new stars are being born about 1,350 light-years away, and our nearest neighbours, the Alpha Centauri stars, only 4 light-years away.",
+              "The Sun sits inside the Local Bubble, a region of thin, hot gas about 300 light-years wide that earlier supernova explosions carved out."
+            ],
+            "facts": [
+              {
+                "label": "Nearest star system",
+                "value": "Alpha Centauri, about 4.2 light-years"
+              },
+              {
+                "label": "Star nursery",
+                "value": "Orion Nebula, about 1,350 light-years"
+              },
+              {
+                "label": "The Local Bubble",
+                "value": "about 300 light-years wide"
+              },
+              {
+                "label": "Between the arms",
+                "value": "Perseus Arm and Sagittarius Arm"
+              }
+            ]
+          },
+          {
+            "id": "stars",
+            "icon": "⭐",
+            "title": "Star systems near us",
+            "paragraphs": [
+              "These are the star systems this app lists for the spur, from the Solar System outward:"
+            ],
+            "table": [
+              {
+                "name": "Solar System",
+                "note": "Our home star, the Sun, with its eight planets."
+              },
+              {
+                "name": "Alpha Centauri",
+                "note": "Three stars, the closest to the Sun, including Proxima Centauri and its planets."
+              },
+              {
+                "name": "Barnard's Star",
+                "note": "A faint red dwarf about 6 light-years away with several small planets."
+              },
+              {
+                "name": "Sirius System",
+                "note": "The brightest star in our night sky, with a faint white dwarf companion."
+              },
+              {
+                "name": "Epsilon Eridani",
+                "note": "A young orange star about 10 light-years away, with at least one planet."
+              }
+            ]
+          },
+          {
+            "id": "motion",
+            "icon": "🔄",
+            "title": "It is not a fixed address",
+            "paragraphs": [
+              "The Sun circles the galaxy faster than the spiral pattern turns, so it drifts in and out of the arms. Over many hundreds of millions of years, the Solar System passes through the big arms and spurs in turn."
+            ]
+          }
+        ]
+      },
+      "health": {
+        "status": {
+          "label": "Calm and active",
+          "note": "New stars are forming, nothing dangerous nearby"
+        },
+        "sections": [
+          {
+            "id": "vitals",
+            "icon": "🩺",
+            "title": "Vital signs"
+          },
+          {
+            "id": "forecast",
+            "icon": "⏳",
+            "title": "The long forecast"
+          },
+          {
+            "id": "endings",
+            "icon": "🔚",
+            "title": "Possible fates"
+          },
+          {
+            "id": "closing",
+            "icon": "🌍",
+            "title": "So, should we worry?"
+          }
+        ],
+        "vitals": [
+          {
+            "icon": "🌱",
+            "label": "Star making",
+            "value": "active",
+            "state": "The Orion Nebula and nearby clouds are building new stars right now"
+          },
+          {
+            "icon": "💥",
+            "label": "Nearby supernovae",
+            "value": "none expected soon",
+            "state": "Old ones carved out the Local Bubble; the nearest likely candidates are tens of light-years or more away"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Danger zone",
+            "value": "far from the centre",
+            "state": "Away from the crowded and violent galactic core"
+          },
+          {
+            "icon": "🔄",
+            "label": "Shape",
+            "value": "stable spur",
+            "state": "Held together by gravity and passing gas"
+          }
+        ],
+        "diagnosis": "A quiet, comfortable neighbourhood. No stars near enough to threaten us are about to explode.",
+        "forecastTitle": "The long forecast",
+        "forecast": [
+          {
+            "when": "In tens of thousands of years",
+            "what": "The nearby stars slowly drift, so the pattern of the sky and the constellations changes."
+          },
+          {
+            "when": "In about 1.3 million years",
+            "what": "A star called Gliese 710 is expected to pass close to the Sun, near the Oort cloud, and stir up comets, which is not a danger to Earth soon."
+          },
+          {
+            "when": "In hundreds of millions of years",
+            "what": "The Sun slowly leaves this spur and moves across other parts of the Milky Way."
+          },
+          {
+            "when": "In a few billion years",
+            "what": "The whole Milky Way is reshaped by its merger with Andromeda."
+          }
+        ],
+        "endings": [
+          {
+            "name": "Drifting on",
+            "text": "The Sun keeps orbiting the galaxy and the spur's stars slowly scatter.",
+            "likelihood": "Expected"
+          },
+          {
+            "name": "A close supernova",
+            "text": "A very close exploding star could harm life. None is close enough for this to be likely.",
+            "likelihood": "Very unlikely"
+          }
+        ],
+        "closingTitle": "So, should we worry?",
+        "closing": [
+          "No. Our neighbourhood is quiet.",
+          "The stars around us are far apart, and the nearest dangers are tiny odds over millions of years.",
+          "What needs looking after is closer to home: the one planet in it."
+        ],
+        "short": "Orion Spur Health",
+        "menu": "Orion Spur Health",
+        "icon": "💓",
+        "title": "Orion Spur Health"
+      }
+    },
+    "solar-system": {
+      "about": {
+        "short": "Solar System · About",
+        "menu": "Solar System · About",
+        "icon": "🌌",
+        "title": "Solar System · Our Home System",
+        "subtitle": "The Sun, eight planets and everything in orbit around it",
+        "highlights": [
+          {
+            "value": "4.6 billion",
+            "label": "years old"
+          },
+          {
+            "value": "8",
+            "label": "planets"
+          },
+          {
+            "value": "99.86%",
+            "label": "of its mass is the Sun"
+          },
+          {
+            "value": "≈ 8 min 20 s",
+            "label": "for sunlight to reach Earth"
+          }
+        ],
+        "sections": [
+          {
+            "id": "what",
+            "icon": "☀️",
+            "title": "What is the Solar System?",
+            "paragraphs": [
+              "The Solar System is the Sun and everything held by its gravity: eight planets, their moons, dwarf planets, asteroids, comets and a great deal of dust. It formed about 4.6 billion years ago from a collapsing cloud of gas and dust.",
+              "The Sun holds 99.86% of all the mass. Jupiter alone has most of what is left."
+            ]
+          },
+          {
+            "id": "planets",
+            "icon": "🪐",
+            "title": "The eight planets",
+            "paragraphs": [
+              "In order from the Sun:"
+            ],
+            "table": [
+              {
+                "name": "Mercury",
+                "note": "The smallest and closest to the Sun, with almost no air."
+              },
+              {
+                "name": "Venus",
+                "note": "A scorching world under thick acid clouds."
+              },
+              {
+                "name": "Earth",
+                "note": "Our home, the only world known to have life."
+              },
+              {
+                "name": "Mars",
+                "note": "A cold, dry world with the biggest volcano known."
+              },
+              {
+                "name": "Jupiter",
+                "note": "A gas giant, bigger than all other planets together."
+              },
+              {
+                "name": "Saturn",
+                "note": "The ringed gas giant, lighter than water for its size."
+              },
+              {
+                "name": "Uranus",
+                "note": "An icy giant that rolls on its side."
+              },
+              {
+                "name": "Neptune",
+                "note": "The farthest planet, with the fastest winds."
+              }
+            ]
+          },
+          {
+            "id": "beyond",
+            "icon": "🌌",
+            "title": "Beyond the planets",
+            "paragraphs": [
+              "Between Mars and Jupiter lies the asteroid belt. Past Neptune lies the Kuiper belt, home to the dwarf planet Pluto. Much farther out, perhaps up to a light-year away, is the Oort cloud, a huge, faint shell of icy bodies that sends us long-period comets.",
+              "In 2012 the Voyager 1 spacecraft became the first human-made object to cross into interstellar space."
+            ],
+            "facts": [
+              {
+                "label": "Distance Earth to Sun",
+                "value": "about 150 million km (1 AU)"
+              },
+              {
+                "label": "Kuiper belt",
+                "value": "about 30 to 50 AU"
+              },
+              {
+                "label": "Oort cloud (estimated)",
+                "value": "up to about 100,000 AU"
+              },
+              {
+                "label": "Our orbit round the galaxy",
+                "value": "about 230 million years"
+              }
+            ]
+          }
+        ]
+      },
+      "health": {
+        "status": {
+          "label": "Stable",
+          "note": "The Sun is in the middle of its life"
+        },
+        "sections": [
+          {
+            "id": "vitals",
+            "icon": "🩺",
+            "title": "Vital signs"
+          },
+          {
+            "id": "forecast",
+            "icon": "⏳",
+            "title": "The long forecast"
+          },
+          {
+            "id": "endings",
+            "icon": "🔚",
+            "title": "Possible fates"
+          },
+          {
+            "id": "closing",
+            "icon": "🌍",
+            "title": "So, should we worry?"
+          }
+        ],
+        "vitals": [
+          {
+            "icon": "🎂",
+            "label": "Age",
+            "value": "4.6 billion years",
+            "state": "The Sun is about halfway through its main life"
+          },
+          {
+            "icon": "☀️",
+            "label": "Sun's brightness",
+            "value": "rising about 1% every 100 million years",
+            "state": "Slow, steady brightening"
+          },
+          {
+            "icon": "🔁",
+            "label": "Sunspot cycle",
+            "value": "about 11 years",
+            "state": "Normal ups and downs of solar activity"
+          },
+          {
+            "icon": "🧭",
+            "label": "Planet orbits",
+            "value": "stable for billions of years",
+            "state": "Tiny changes add up slowly, with no sign of danger"
+          }
+        ],
+        "diagnosis": "A calm, middle-aged system. The Sun keeps its steady output and the planets keep their orbits.",
+        "forecastTitle": "The long forecast",
+        "forecast": [
+          {
+            "when": "In about 1 billion years",
+            "what": "The brighter Sun heats the Earth until the oceans evaporate."
+          },
+          {
+            "when": "In about 5 billion years",
+            "what": "The Sun runs out of hydrogen in its core and swells into a red giant that swallows Mercury and Venus. Earth's fate is uncertain."
+          },
+          {
+            "when": "In about 7.5 billion years",
+            "what": "The Sun sheds its outer layers and shrinks to a white dwarf, a hot ember the size of Earth."
+          },
+          {
+            "when": "In trillions of years",
+            "what": "The white dwarf cools to a cold, dark cinder."
+          }
+        ],
+        "endings": [
+          {
+            "name": "Red giant, then white dwarf",
+            "text": "The expected end of the Sun, as with most stars of its size.",
+            "likelihood": "Expected"
+          },
+          {
+            "name": "A close encounter with another star",
+            "text": "A passing star could disturb the outer comets and, much more rarely, the planets.",
+            "likelihood": "Very unlikely"
+          }
+        ],
+        "closingTitle": "So, should we worry?",
+        "closing": [
+          "No. The Sun is healthy and has billions of years left.",
+          "The first real limit for Earth is about a billion years away, long after humans could be a problem for it or each other.",
+          "What we can affect is the planet itself, in the next few hundred years."
+        ],
+        "short": "Solar System Health",
+        "menu": "Solar System Health",
+        "icon": "💓",
+        "title": "Solar System Health"
+      }
+    },
+    "earth": {
+      "about": {
+        "short": "Earth · About",
+        "menu": "Earth · About",
+        "icon": "🌌",
+        "title": "Earth · Our Planet",
+        "subtitle": "The third planet from the Sun and the only world we know with life",
+        "highlights": [
+          {
+            "value": "4.54 billion",
+            "label": "years old"
+          },
+          {
+            "value": "12,742 km",
+            "label": "across"
+          },
+          {
+            "value": "≈ 71%",
+            "label": "covered by ocean"
+          },
+          {
+            "value": "≈ 8.2 billion",
+            "label": "people"
+          }
+        ],
+        "sections": [
+          {
+            "id": "what",
+            "icon": "🌍",
+            "title": "What is Earth?",
+            "paragraphs": [
+              "Earth is the third planet from the Sun and the only world we know to hold life. It formed about 4.54 billion years ago and has one natural satellite, the Moon, about 384,000 km away, which causes the tides and steadies the tilt of Earth's axis.",
+              "It spins once in about 24 hours and orbits the Sun once in about 365.25 days. The 23.4° tilt of its axis gives us the seasons."
+            ]
+          },
+          {
+            "id": "inside",
+            "icon": "🧱",
+            "title": "Inside and around",
+            "paragraphs": [
+              "Earth has a metal core, a hot rocky mantle and a thin crust that is broken into moving plates. The moving core makes a magnetic field that shields us from the solar wind.",
+              "The atmosphere is about 78% nitrogen and 21% oxygen. It holds in heat, carries weather, and its ozone layer filters harmful sunlight."
+            ],
+            "facts": [
+              {
+                "label": "Day",
+                "value": "about 24 hours"
+              },
+              {
+                "label": "Year",
+                "value": "about 365.25 days"
+              },
+              {
+                "label": "Air",
+                "value": "about 78% nitrogen, 21% oxygen"
+              },
+              {
+                "label": "Surface water",
+                "value": "about 71% of the surface"
+              }
+            ]
+          },
+          {
+            "id": "life",
+            "icon": "🌱",
+            "title": "Why life is possible here",
+            "paragraphs": [
+              "Earth sits at a distance from the Sun where water can stay liquid. It has a thick, breathable atmosphere, a magnetic field and a stable climate over billions of years. Life appeared at least 3.5 billion years ago and has lived here ever since.",
+              "This is why Cosmic lets an identity be created here. Earth is the only world in this app's map where life is possible for now."
+            ]
+          },
+          {
+            "id": "people",
+            "icon": "👥",
+            "title": "People",
+            "paragraphs": [
+              "Modern humans, Homo sapiens, appeared about 300,000 years ago. Today about 8.2 billion people live on Earth, in cities, villages and everywhere in between, speaking thousands of languages.",
+              "Everything humans have ever made, including this app, lives on this one planet."
+            ]
+          }
+        ]
+      },
+      "health": {
+        "status": {
+          "label": "Under strain, but treatable",
+          "note": "The biggest risks come from us, and so can the fixes"
+        },
+        "sections": [
+          {
+            "id": "vitals",
+            "icon": "🩺",
+            "title": "Vital signs"
+          },
+          {
+            "id": "forecast",
+            "icon": "⏳",
+            "title": "The long forecast"
+          },
+          {
+            "id": "endings",
+            "icon": "🔚",
+            "title": "Possible fates"
+          },
+          {
+            "id": "closing",
+            "icon": "🌍",
+            "title": "So, should we worry?"
+          }
+        ],
+        "vitals": [
+          {
+            "icon": "🌡️",
+            "label": "Temperature",
+            "value": "about 1.2 to 1.5 °C above pre-industrial",
+            "state": "Rising; the last years were the warmest on record"
+          },
+          {
+            "icon": "💨",
+            "label": "Carbon dioxide in the air",
+            "value": "over 420 ppm",
+            "state": "About 50% above pre-industrial levels, and still rising"
+          },
+          {
+            "icon": "🌊",
+            "label": "Sea level",
+            "value": "rising about 4 mm a year",
+            "state": "Speeding up as ice melts and water warms"
+          },
+          {
+            "icon": "🌳",
+            "label": "Forests",
+            "value": "about 31% of land",
+            "state": "Still large, but under pressure in many regions"
+          },
+          {
+            "icon": "🦋",
+            "label": "Wildlife",
+            "value": "up to 1 million species at risk",
+            "state": "Habitat loss and climate change are the main causes"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Ozone layer",
+            "value": "recovering",
+            "state": "A success story: a world agreement to stop the harmful gases is working"
+          }
+        ],
+        "diagnosis": "Under strain, mainly from human activity, but not beyond repair. The ozone layer shows that world action can work.",
+        "forecastTitle": "The long forecast",
+        "forecast": [
+          {
+            "when": "This century",
+            "what": "How much warmer and how much higher the seas rise depends mostly on the choices people make now."
+          },
+          {
+            "when": "In the next 1,000 years",
+            "what": "Humans can keep Earth comfortable if they look after it. This is the stretch of time our care really affects."
+          },
+          {
+            "when": "In about 1 billion years",
+            "what": "The brighter Sun makes the oceans evaporate and Earth stops being comfortable for life."
+          },
+          {
+            "when": "In about 5 billion years",
+            "what": "The Sun becomes a red giant and the Earth is scorched or swallowed."
+          }
+        ],
+        "endings": [
+          {
+            "name": "Managed recovery",
+            "text": "People cut pollution, protect nature and keep Earth comfortable for a very long time.",
+            "likelihood": "Possible, our choice"
+          },
+          {
+            "name": "Slow decline",
+            "text": "Warming and damage to nature continue and cities, farms and wildlife suffer.",
+            "likelihood": "Possible, our choice"
+          },
+          {
+            "name": "The Sun's heating",
+            "text": "The Sun's slow brightening ends the oceans in about a billion years.",
+            "likelihood": "Certain, far away"
+          }
+        ],
+        "closingTitle": "So, should we worry?",
+        "closing": [
+          "Not about the universe. It has far more time than anyone needs, and the Sun gives Earth about a billion comfortable years.",
+          "The real risk is closer to home: humans can be selfish, and we can wear out our own planet long before the Sun does.",
+          "The good news is that our effort works. Caring for Earth well can keep it safe for another thousand years or more. We do not need to save the whole cosmos, only to keep one small planet going for a target we can live for: 500 years.",
+          "Look after Earth for the next 500 years, and the universe will take care of the rest."
+        ],
+        "short": "Earth Health",
+        "menu": "Earth Health",
+        "icon": "💓",
+        "title": "Earth Health"
+      }
     }
   }
 }

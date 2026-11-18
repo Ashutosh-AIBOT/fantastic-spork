@@ -38,7 +38,7 @@ export function Observatory(): React.JSX.Element | null {
     setPage(id === 'people' && canLive ? null : id)
   }
   return (
-    <div className="cosmic-navbar-selector-container" ref={ref}>
+    <div className="cosmic-navbar-selector-container" data-info-level={5} ref={ref}>
       <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Observatory selector" aria-expanded={open} data-testid="observatory-btn" title={`Observatory: ${current.name}`} onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{active.icon}</span>
         <span className="cosmic-navbar-selector-label">{active.name}</span>

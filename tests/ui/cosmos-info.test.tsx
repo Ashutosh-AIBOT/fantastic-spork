@@ -8,110 +8,90 @@ import { CosmosPath } from '../../src/renderer/src/components/browser/nav-mode'
 import { CosmosInfoHost } from '../../src/renderer/src/components/cosmos-info'
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { useCosmosInfo } from '../../src/renderer/src/lib/cosmos-info'
+import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
 const company = { id: 'c1', name: 'Acme', createdAt: '', updatedAt: '' }
 const indiv = { id: 'p1', displayName: 'Priya', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, accountScope: 'individual', apps: {} } as never
 const css = readFileSync(join(process.cwd(), 'src/renderer/src/styles/21-cosmos-info.css'), 'utf8')
-const only = (name: string) => screen.getAllByRole('menuitemradio').filter((b) => !b.getAttribute('data-testid')?.startsWith('cosmos-info') && new RegExp(name).test(b.textContent ?? ''))[0]!
-const choices = () => screen.getAllByRole('menuitemradio').filter((b) => !b.getAttribute('data-testid')?.startsWith('cosmos-info'))
+const isInfo = (b: HTMLElement): boolean => (b.getAttribute('data-testid') ?? '').startsWith('cosmos-info')
+const choices = () => screen.getAllByRole('menuitemradio').filter((b) => !isInfo(b))
+const pick = (name: RegExp) => choices().find((b) => name.test(b.textContent ?? ''))!
 
-beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useCosmosInfo.setState({ scope: 'universe', page: null }) })
+/** The five information levels: the dropdown, what its Information section is about, its two buttons and the page they open. */
+const LEVELS = [
+  { dropdown: 'cosmos-galaxy', scope: 'universe', about: 'Cosmos · Universe · About', health: 'Universe Health', aboutShort: 'Cosmos · About', title: /Cosmos · The Universe/, healthTitle: /Universe Health/, count: 5, text: /Big Bang/ },
+  { dropdown: 'cosmos-spiral-arm', scope: 'milky-way', about: 'Milky Way · About', health: 'Milky Way Health', aboutShort: 'Milky Way · About', title: /Milky Way · Our Galaxy/, healthTitle: /Milky Way Health/, count: 6, text: /Sagittarius A\*/ },
+  { dropdown: 'cosmos-star-system', scope: 'orion-spur', about: 'Orion Spur · About', health: 'Orion Spur Health', aboutShort: 'Orion Spur · About', title: /Orion Spur · Our Neighbourhood/, healthTitle: /Orion Spur Health/, count: 5, text: /Local Bubble/ },
+  { dropdown: 'cosmos-planet', scope: 'solar-system', about: 'Solar System · About', health: 'Solar System Health', aboutShort: 'Solar System · About', title: /Solar System · Our Home System/, healthTitle: /Solar System Health/, count: 8, text: /asteroid belt/ },
+  { dropdown: 'people-btn', scope: 'earth', about: 'Earth · About', health: 'Earth Health', aboutShort: 'Earth · About', title: /Earth · Our Planet/, healthTitle: /Earth Health/, count: 0, text: /magnetic field/ }
+] as const
+
+beforeEach(() => {
+  localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useCosmosInfo.setState({ scope: 'universe', page: null, level: 1 })
+  usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+})
 afterEach(cleanup)
 
-describe('Galaxy dropdown › Information (the universe)', () => {
-  it('has an Information section with two buttons above the galaxy list', () => {
-    render(<CosmosPath />)
-    fireEvent.click(screen.getByTestId('cosmos-galaxy'))
-    const section = screen.getByTestId('cosmos-info-section-universe')
-    expect(section.textContent).toContain('Information')
-    expect(screen.getByTestId('cosmos-info-about').textContent).toContain('Cosmos · Universe · About')
-    expect(screen.getByTestId('cosmos-info-health').textContent).toContain('Universe Health')
-    expect(screen.getByRole('menu').firstElementChild).toBe(section)
-    expect(choices()).toHaveLength(5)
-  })
-  it('About opens the page with the Big Bang text and the Galaxy button names it; there are no switch or close buttons on the page', () => {
+describe('Information at every step of the path', () => {
+  for (const L of LEVELS) {
+    it(`${L.dropdown}: an Information section on top with About and Health of ${L.scope}`, () => {
+      render(<CosmosPath />)
+      fireEvent.click(screen.getByTestId(L.dropdown))
+      const section = screen.getByTestId(`cosmos-info-section-${L.scope}`)
+      expect(section.textContent).toContain('Information')
+      expect(screen.getByTestId(`cosmos-info-${L.scope}-about`).textContent).toContain(L.about)
+      expect(screen.getByTestId(`cosmos-info-${L.scope}-health`).textContent).toContain(L.health)
+      expect(screen.getByRole('menu').firstElementChild).toBe(section)
+      if (L.count) expect(choices()).toHaveLength(L.count)
+    })
+    it(`${L.dropdown}: About and Health open full-screen pages, the button names the open page, the open item is ticked, and there are no switch or close buttons`, () => {
+      render(<><CosmosPath /><CosmosInfoHost /></>)
+      fireEvent.click(screen.getByTestId(L.dropdown)); fireEvent.click(screen.getByTestId(`cosmos-info-${L.scope}-about`))
+      expect(screen.getByRole('dialog', { name: L.title })).toBeTruthy()
+      expect(within(screen.getByTestId('info-about')).getAllByText(L.text).length).toBeGreaterThan(0)
+      expect(screen.getByTestId(L.dropdown).textContent).toContain(L.aboutShort)
+      expect(within(screen.getByTestId('info-page')).queryByRole('button', { name: /close|about|health/i })).toBeNull()
+      fireEvent.click(screen.getByTestId(L.dropdown))
+      expect(screen.getByTestId(`cosmos-info-${L.scope}-about`).getAttribute('aria-checked')).toBe('true')
+      expect(screen.getAllByRole('menuitemradio').filter((b) => isInfo(b) && b.getAttribute('aria-checked') === 'true')).toHaveLength(1)
+      fireEvent.click(screen.getByTestId(`cosmos-info-${L.scope}-health`))
+      expect(screen.getByRole('dialog', { name: L.healthTitle })).toBeTruthy()
+      expect(screen.getByTestId('info-status')).toBeTruthy()
+      expect(screen.getByTestId(L.dropdown).textContent).toContain(L.health)
+      fireEvent.keyDown(window, { key: 'Escape' })
+      expect(screen.queryByTestId('info-page')).toBeNull()
+    })
+  }
+  it('picking an item in a dropdown closes the page and shows the item', () => {
     render(<><CosmosPath /><CosmosInfoHost /></>)
-    fireEvent.click(screen.getByTestId('cosmos-galaxy')); fireEvent.click(screen.getByTestId('cosmos-info-about'))
-    expect(screen.getByRole('dialog', { name: /Cosmos · The Universe/ })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: /The Big Bang/ })).toBeTruthy()
-    expect(screen.getByText(/13.8 billion years ago/)).toBeTruthy()
-    expect(screen.getByTestId('cosmos-galaxy').textContent).toContain('Cosmos · About')
-    expect(screen.getByTestId('cosmos-galaxy').textContent).not.toContain('Milky Way')
-    expect(screen.queryByTestId('info-tab-about')).toBeNull()
-    expect(screen.queryByTestId('info-close')).toBeNull()
-    expect(within(screen.getByTestId('info-page')).queryByRole('button', { name: /close|universe health|cosmos · about/i })).toBeNull()
+    for (const [dropdown, name] of [['cosmos-galaxy', /Milky Way/], ['cosmos-spiral-arm', /Orion Spur/], ['cosmos-star-system', /Solar System/], ['cosmos-planet', /Mars/]] as const) {
+      act(() => useCosmosInfo.getState().open('universe', 'about', 1))
+      fireEvent.click(screen.getByTestId(dropdown)); fireEvent.click(pick(name))
+      expect(screen.queryByTestId('info-page')).toBeNull()
+    }
+    expect(screen.getByTestId('cosmos-planet').textContent).toContain('Mars')
   })
-  it('the dropdown switches pages: the open one is ticked, not Milky Way', () => {
+  it('picking a person closes the Earth page', () => {
     render(<><CosmosPath /><CosmosInfoHost /></>)
-    act(() => useCosmosInfo.getState().open('universe', 'about'))
-    fireEvent.click(screen.getByTestId('cosmos-galaxy'))
-    expect(screen.getByTestId('cosmos-info-about').getAttribute('aria-checked')).toBe('true')
-    expect(screen.getAllByRole('menuitemradio').filter((b) => b.getAttribute('aria-checked') === 'true')).toHaveLength(1)
-    fireEvent.click(screen.getByTestId('cosmos-info-health'))
-    expect(screen.getByTestId('info-health')).toBeTruthy()
-    expect(screen.getByTestId('cosmos-galaxy').textContent).toContain('Universe Health')
-  })
-  it('picking a galaxy, or Escape, closes the page and brings the next dropdowns back', () => {
-    render(<><CosmosPath /><CosmosInfoHost /></>)
-    act(() => useCosmosInfo.getState().open('universe', 'health'))
-    fireEvent.click(screen.getByTestId('cosmos-galaxy')); fireEvent.click(only('Milky Way'))
+    act(() => useCosmosInfo.getState().open('earth', 'health', 6))
+    fireEvent.click(screen.getByTestId('people-btn')); fireEvent.click(pick(/Asha/))
     expect(screen.queryByTestId('info-page')).toBeNull()
-    expect(screen.getByTestId('cosmos-galaxy').textContent).toContain('Milky Way')
-    expect(screen.getByTestId('cosmos-spiral-arm')).toBeTruthy()
-    act(() => useCosmosInfo.getState().open('universe', 'about'))
-    fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByTestId('info-page')).toBeNull()
-  })
-})
-
-describe('Spiral Arm dropdown › Information (the Milky Way)', () => {
-  it('has the same Information section, with Milky Way About and Milky Way Health, above the six arms', () => {
-    render(<CosmosPath />)
-    fireEvent.click(screen.getByTestId('cosmos-spiral-arm'))
-    const section = screen.getByTestId('cosmos-info-section-milky-way')
-    expect(section.textContent).toContain('Information')
-    expect(screen.getByTestId('cosmos-info-galaxy-about').textContent).toContain('Milky Way · About')
-    expect(screen.getByTestId('cosmos-info-galaxy-health').textContent).toContain('Milky Way Health')
-    expect(screen.getByRole('menu').firstElementChild).toBe(section)
-    expect(choices()).toHaveLength(6)
-  })
-  it('About Milky Way opens a page about our galaxy; the Spiral Arm button names it and the Galaxy button stays', () => {
-    render(<><CosmosPath /><CosmosInfoHost /></>)
-    fireEvent.click(screen.getByTestId('cosmos-spiral-arm')); fireEvent.click(screen.getByTestId('cosmos-info-galaxy-about'))
-    expect(screen.getByRole('dialog', { name: /Milky Way · Our Galaxy/ })).toBeTruthy()
-    expect(screen.getByText(/Sagittarius A\*/, { selector: 'p' })).toBeTruthy()
-    expect(screen.getByText('Orion Spur (Orion Arm)', { selector: 'b' })).toBeTruthy()
-    expect(screen.getByTestId('cosmos-spiral-arm').textContent).toContain('Milky Way · About')
-    expect(screen.getByTestId('cosmos-galaxy').textContent).toContain('Milky Way')
-    expect(screen.queryByTestId('info-close')).toBeNull()
-    fireEvent.click(screen.getByTestId('cosmos-spiral-arm'))
-    expect(screen.getByTestId('cosmos-info-galaxy-about').getAttribute('aria-checked')).toBe('true')
-    fireEvent.click(screen.getByTestId('cosmos-info-galaxy-health'))
-    expect(screen.getByRole('dialog', { name: /Milky Way Health/ })).toBeTruthy()
-    expect(screen.getByTestId('info-status').textContent).toContain('Healthy')
-    expect(screen.getByTestId('cosmos-spiral-arm').textContent).toContain('Milky Way Health')
-  })
-  it('picking an arm closes the page and the arm shows again', () => {
-    render(<><CosmosPath /><CosmosInfoHost /></>)
-    act(() => useCosmosInfo.getState().open('milky-way', 'health'))
-    fireEvent.click(screen.getByTestId('cosmos-spiral-arm')); fireEvent.click(only('Perseus'))
-    expect(screen.queryByTestId('info-page')).toBeNull()
-    expect(screen.getByTestId('cosmos-spiral-arm').textContent).toContain('Perseus')
   })
 })
 
 describe('The pages and the top bar', () => {
-  it('have a section list, key numbers, a composition bar, a status and ending tags', () => {
+  it('have a section list, key numbers, a composition bar (universe), a status and ending tags', () => {
     render(<CosmosInfoHost />)
-    act(() => useCosmosInfo.getState().open('universe', 'about'))
+    act(() => useCosmosInfo.getState().open('universe', 'about', 1))
     expect(screen.getByTestId('info-toc').querySelectorAll('button')).toHaveLength(5)
     expect(screen.getByLabelText('Key numbers').textContent).toContain('13.8 billion')
     expect(screen.getByTestId('info-composition').getAttribute('aria-label')).toBe('Ordinary matter 5%, Dark matter 27%, Dark energy 68%')
-    act(() => useCosmosInfo.getState().open('universe', 'health'))
+    act(() => useCosmosInfo.getState().open('universe', 'health', 1))
     expect(screen.getByTestId('info-toc').querySelectorAll('button')).toHaveLength(4)
-    expect(screen.getByTestId('info-status').textContent).toContain('Stable')
     expect(screen.getByText('Most likely')).toBeTruthy()
+    act(() => useCosmosInfo.getState().open('earth', 'health', 6))
+    expect(screen.getByTestId('info-status').textContent).toContain('Under strain')
     expect(screen.getByTestId('info-closing').textContent).toMatch(/500 years/)
   })
   it('keep the dropdowns up to the one that opened a page, hide the ones after it and the card tabs, and bring them back after', () => {
@@ -120,15 +100,16 @@ describe('The pages and the top bar', () => {
     const group = container.querySelector('.cosmic-navbar-selectors-group') as HTMLElement
     const tabs = container.querySelector('.cosmic-tabs-scroll-area') as HTMLElement
     expect(group.className).not.toContain('is-info')
-    act(() => useCosmosInfo.getState().open('universe', 'about'))
-    expect(group.classList.contains('is-info-1')).toBe(true)
-    expect(tabs.style.display).toBe('none')
-    expect(screen.getByTestId('cosmos-galaxy')).toBeTruthy()
-    act(() => useCosmosInfo.getState().open('milky-way', 'about'))
-    expect(group.classList.contains('is-info-2')).toBe(true)
-    expect(screen.getByTestId('cosmos-spiral-arm')).toBeTruthy()
-    expect(css).toMatch(/is-info-1 \.cosmic-navbar-selector-container:not\(:has\(\[data-testid="cosmos-galaxy"\]\)\)\s*\{\s*display:\s*none/)
-    expect(css).toMatch(/is-info-2 [^{]*:not\(:has\(\[data-testid="cosmos-spiral-arm"\]\)\)\s*\{\s*display:\s*none/)
+    for (const level of [1, 2, 3, 4, 6]) {
+      act(() => useCosmosInfo.getState().open('universe', 'about', level))
+      expect(group.classList.contains(`is-info-${level}`)).toBe(true)
+      expect(tabs.style.display).toBe('none')
+      expect(css).toContain(`is-info-${Math.min(level, 5)}`)
+    }
+    expect(css).toMatch(/\.cosmic-navbar-selectors-group\[class\*="is-info"\] \.cosmic-navbar-selector-container:not\(\[data-info-level\]\)\s*\{\s*display:\s*none/)
+    for (const [name, lvl] of [['cosmos-galaxy', 1], ['cosmos-spiral-arm', 2], ['cosmos-star-system', 3], ['cosmos-planet', 4]] as const) expect(container.querySelector(`[data-testid="${name}"]`)!.closest('[data-info-level]')!.getAttribute('data-info-level')).toBe(String(lvl))
+    expect(container.querySelector('[data-testid="observatory-btn"]')!.closest('[data-info-level]')!.getAttribute('data-info-level')).toBe('5')
+    expect(container.querySelector('[data-testid="people-btn"]')!.closest('[data-info-level]')!.getAttribute('data-info-level')).toBe('6')
     act(() => useCosmosInfo.getState().close())
     expect(group.className).not.toContain('is-info')
     expect(tabs.style.display).not.toBe('none')

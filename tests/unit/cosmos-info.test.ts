@@ -60,4 +60,32 @@ describe('Universe pages text', () => {
     for (const e of h.endings) expect(e.likelihood, e.name).toBeTruthy()
     expect(h.closing.join(' ')).toMatch(/500 years/)
   })
+  it('has pages for every step of the path with the labels the dropdowns use', () => {
+    for (const [scope, about, health] of [['orion-spur', 'Orion Spur · About', 'Orion Spur Health'], ['solar-system', 'Solar System · About', 'Solar System Health'], ['earth', 'Earth · About', 'Earth Health']] as const) {
+      expect(hasInfo(scope), scope).toBe(true)
+      expect(labelsOf(scope, 'about').menu).toBe(about)
+      expect(labelsOf(scope, 'health').menu).toBe(health)
+      expect(aboutPage(scope).highlights).toHaveLength(4)
+      expect(aboutPage(scope).sections.length).toBeGreaterThanOrEqual(3)
+      expect(healthPage(scope).vitals.length).toBeGreaterThanOrEqual(4)
+      expect(healthPage(scope).forecast.length).toBeGreaterThanOrEqual(3)
+      for (const e of healthPage(scope).endings) expect(e.likelihood, e.name).toBeTruthy()
+      expect(tocOf(scope, 'health').map((t) => t.id)).toEqual(['vitals', 'forecast', 'endings', 'closing'])
+    }
+  })
+  it('Earth: what it is, why life is possible here, and its vital signs; the closing word keeps the 500 year target', () => {
+    const about = JSON.stringify(aboutPage('earth'))
+    for (const w of ['4.54 billion', 'Moon', 'nitrogen', 'magnetic field', 'liquid', 'Homo sapiens']) expect(about, w).toContain(w)
+    const labels = healthPage('earth').vitals.map((v) => v.label)
+    for (const w of ['Temperature', 'Carbon dioxide in the air', 'Sea level', 'Forests', 'Wildlife', 'Ozone layer']) expect(labels, w).toContain(w)
+    const closing = healthPage('earth').closing.join(' ')
+    expect(closing).toMatch(/selfish/); expect(closing).toMatch(/thousand years/); expect(closing).toMatch(/500 years/)
+  })
+  it('the Solar System and Orion Spur pages cover the planets, the Sun\'s future and the neighbourhood', () => {
+    const solar = JSON.stringify(aboutPage('solar-system'))
+    for (const w of ['Mercury', 'Neptune', 'asteroid belt', 'Kuiper belt', 'Oort cloud', 'Voyager 1']) expect(solar, w).toContain(w)
+    expect(JSON.stringify(healthPage('solar-system').forecast)).toContain('red giant')
+    const spur = JSON.stringify(aboutPage('orion-spur'))
+    for (const w of ['Perseus Arm', 'Sagittarius Arm', 'Orion Nebula', 'Local Bubble', 'Alpha Centauri', 'Epsilon Eridani']) expect(spur, w).toContain(w)
+  })
 })
