@@ -88,4 +88,11 @@ describe('Universe pages text', () => {
     const spur = JSON.stringify(aboutPage('orion-spur'))
     for (const w of ['Perseus Arm', 'Sagittarius Arm', 'Orion Nebula', 'Local Bubble', 'Alpha Centauri', 'Epsilon Eridani']) expect(spur, w).toContain(w)
   })
+  it('every page has a three-line summary, its sources and a plain-words verdict', () => {
+    for (const scope of ['universe', 'milky-way', 'orion-spur', 'solar-system', 'earth']) {
+      expect(aboutPage(scope).summary, scope).toHaveLength(3)
+      expect(aboutPage(scope).sources.length, scope).toBeGreaterThan(5)
+      expect(healthPage(scope).plain.length, scope).toBeGreaterThan(30)
+    }
+  })
 })

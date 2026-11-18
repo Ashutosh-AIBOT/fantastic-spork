@@ -1,6 +1,6 @@
 {
   "about": "Text for the Universe pages opened from the Galaxy dropdown (Information section). Plain, rounded, current scientific estimates. Edit here; the pages read it.",
-  "footnote": "Figures are rounded scientific estimates (Planck satellite, Hubble and James Webb telescopes). They change a little as measurements improve.",
+  "footnote": "Figures are rounded scientific estimates and change a little as measurements improve.",
   "pages": {
     "universe": {
       "about": {
@@ -156,7 +156,13 @@
         ],
         "short": "Cosmos · About",
         "menu": "Cosmos · Universe · About",
-        "icon": "🌌"
+        "icon": "🌌",
+        "summary": [
+          "The universe is everything: all space, time, matter and energy. We can see about 93 billion light-years of it.",
+          "It began about 13.8 billion years ago and has been expanding ever since, now faster and faster.",
+          "Only about 5% of it is ordinary matter. The rest is dark matter and dark energy that we can measure but not yet explain."
+        ],
+        "sources": "Planck satellite, Hubble and James Webb telescopes"
       },
       "health": {
         "title": "Universe Health",
@@ -284,7 +290,8 @@
         ],
         "short": "Universe Health",
         "menu": "Universe Health",
-        "icon": "💓"
+        "icon": "💓",
+        "plain": "Stable, quietly cooling and expanding. Its long forecast is measured in billions to unimaginably many years."
       }
     },
     "milky-way": {
@@ -393,7 +400,13 @@
               "The Milky Way belongs to the Local Group, a family of about 80 galaxies. Its biggest neighbours are Andromeda and Triangulum, and it has dozens of small satellite galaxies, the brightest being the Large and Small Magellanic Clouds."
             ]
           }
-        ]
+        ],
+        "summary": [
+          "Our galaxy is a barred spiral of 100 to 400 billion stars, about 100,000 light-years across.",
+          "The Sun is about 26,000 light-years from the centre, in a small spur between two arms.",
+          "Most of its mass is invisible dark matter, and a quiet black hole sits at its centre."
+        ],
+        "sources": "Gaia satellite, Event Horizon Telescope, Hubble"
       },
       "health": {
         "short": "Milky Way Health",
@@ -511,7 +524,8 @@
           "No. Our galaxy is healthy, and its big changes take billions of years.",
           "The Earth sits in a quiet, safe part of it, in the Orion Spur, far from the dangerous centre.",
           "What can be damaged is much closer: one small planet. Looking after it well, for the next 500 years, is the target we can really work toward."
-        ]
+        ],
+        "plain": "A healthy, middle-aged galaxy. Its big changes, such as the Andromeda collision, are billions of years away."
       }
     },
     "orion-spur": {
@@ -614,7 +628,13 @@
               "The Sun circles the galaxy faster than the spiral pattern turns, so it drifts in and out of the arms. Over many hundreds of millions of years, the Solar System passes through the big arms and spurs in turn."
             ]
           }
-        ]
+        ],
+        "summary": [
+          "The Orion Spur is the strand of stars, gas and dust where the Sun and Earth live.",
+          "It lies between the Perseus and Sagittarius arms and is about 3,500 light-years wide and at least 10,000 long.",
+          "Its stars are far apart and the neighbourhood is quiet, with no nearby star about to explode."
+        ],
+        "sources": "Gaia satellite and ground surveys"
       },
       "health": {
         "status": {
@@ -710,7 +730,8 @@
         "short": "Orion Spur Health",
         "menu": "Orion Spur Health",
         "icon": "💓",
-        "title": "Orion Spur Health"
+        "title": "Orion Spur Health",
+        "plain": "A quiet, comfortable neighbourhood with steady star making and nothing dangerous nearby."
       }
     },
     "solar-system": {
@@ -817,7 +838,13 @@
               }
             ]
           }
-        ]
+        ],
+        "summary": [
+          "The Solar System is the Sun, eight planets and everything held by the Sun's gravity.",
+          "It is 4.6 billion years old and the Sun holds 99.86% of all its mass.",
+          "It reaches far past the planets: the Kuiper belt, then the Oort cloud, perhaps a light-year out."
+        ],
+        "sources": "NASA and ESA missions, including Voyager and Gaia"
       },
       "health": {
         "status": {
@@ -913,7 +940,8 @@
         "short": "Solar System Health",
         "menu": "Solar System Health",
         "icon": "💓",
-        "title": "Solar System Health"
+        "title": "Solar System Health",
+        "plain": "A calm, middle-aged system. The Sun has about five billion comfortable years left."
       }
     },
     "earth": {
@@ -996,7 +1024,13 @@
               "Everything humans have ever made, including this app, lives on this one planet."
             ]
           }
-        ]
+        ],
+        "summary": [
+          "Earth is the third planet from the Sun and the only world we know with life.",
+          "Liquid water, a breathable atmosphere and a magnetic field make life possible here.",
+          "About 8.2 billion people live on it, and everything we have built, including this app, is on this one planet."
+        ],
+        "sources": "NASA, NOAA, WMO, IPCC and IPBES"
       },
       "health": {
         "status": {
@@ -1110,7 +1144,8 @@
         "short": "Earth Health",
         "menu": "Earth Health",
         "icon": "💓",
-        "title": "Earth Health"
+        "title": "Earth Health",
+        "plain": "Under strain, mainly from human activity, but not beyond repair. People can still change the outcome."
       }
     }
   }

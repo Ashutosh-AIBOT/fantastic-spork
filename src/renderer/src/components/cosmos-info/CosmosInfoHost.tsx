@@ -38,7 +38,7 @@ export function CosmosInfoHost(): React.JSX.Element | null {
         <div className="info-layout">
           <nav className="info-toc" aria-label="On this page" data-testid="info-toc">
             <small>On this page</small>
-            {tocOf(scope, page).map((t) => <button key={t.id} type="button" onClick={() => document.getElementById(`info-${t.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}><span aria-hidden="true">{t.icon}</span> {t.title}</button>)}
+            {tocOf(scope, page).map((t) => <button key={t.id} type="button" onClick={() => document.getElementById(`info-${t.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t.title}</button>)}
           </nav>
           <div className="info-wrap">
             {page === 'about' ? <AboutPage scope={scope} /> : <HealthPage scope={scope} />}

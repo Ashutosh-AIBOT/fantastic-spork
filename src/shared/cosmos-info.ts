@@ -7,13 +7,13 @@ export interface InfoSection { id: string; icon: string; title: string; paragrap
 export interface Highlight { value: string; label: string }
 /** Labels shared by both pages of a scope: the button text in the dropdown, the shorter text on the dropdown button while the page is open, and its icon. */
 export interface PageLabels { short: string; menu: string; icon: string; title: string; subtitle: string }
-export interface AboutPageData extends PageLabels { highlights: Highlight[]; sections: InfoSection[] }
+export interface AboutPageData extends PageLabels { summary: string[]; sources: string; highlights: Highlight[]; sections: InfoSection[] }
 export interface Vital { icon: string; label: string; value: string; state: string }
 export interface ForecastStep { when: string; what: string }
 export interface Ending { name: string; text: string; likelihood: string }
 export interface TocItem { id: string; icon: string; title: string }
 export interface HealthPageData extends PageLabels {
-  status: { label: string; note: string }; sections: TocItem[]; vitals: Vital[]; diagnosis: string
+  plain: string; status: { label: string; note: string }; sections: TocItem[]; vitals: Vital[]; diagnosis: string
   forecastTitle: string; forecast: ForecastStep[]; endings: Ending[]; closingTitle: string; closing: string[]
 }
 export type InfoPage = 'about' | 'health'
