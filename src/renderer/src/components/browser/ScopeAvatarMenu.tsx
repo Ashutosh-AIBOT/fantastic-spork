@@ -4,6 +4,7 @@ import type { Profile } from '../../../../shared/types'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { AvatarMenuBody } from './avatar-menu/AvatarMenuBody'
 import { useHomeView } from '../../lib/cosmos'
+import { NewWorkspaceWindow } from './nav-mode/NewWorkspaceWindow'
 
 interface ScopeAvatarMenuProps {
   activeCompany: Company | null
@@ -55,9 +56,6 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [showAddCompanyModal, setShowAddCompanyModal] = useState(false)
-  const [newCompanyName, setNewCompanyName] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   // Close dropdown on outside click
@@ -74,23 +72,6 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
       document.removeEventListener('mousedown', handleOutsideClick)
     }
   }, [isOpen])
-
-  const handleCreateCompanySubmit = async (e: React.FormEvent): Promise<void> => {
-    e.preventDefault()
-    if (!newCompanyName.trim()) return
-    setIsSubmitting(true)
-    setError(null)
-    try {
-      await onCreateCompany(newCompanyName.trim())
-      setNewCompanyName('')
-      setShowAddCompanyModal(false)
-      setIsOpen(false)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create working space')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   const profileName = activeProfile?.customName || activeProfile?.displayName || 'Work'
   const profileInitial = (profileName.trim().charAt(0) || '?').toUpperCase()
@@ -145,61 +126,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
         </div>
       )}
 
-      {/* 1-Field "Add Working Space" Modal (Settled in Grilling Round) */}
-      {showAddCompanyModal && (
-        <div className="cosmic-modal-overlay">
-          <div className="cosmic-modal-card">
-            <h3 style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px', color: '#FFFFFF' }}>
-              Create New Working Space
-            </h3>
-            <p style={{ fontSize: '12px', color: '#8C94A6', marginBottom: '16px' }}>
-              Enter the working space name. All profiles, project cards, and observability will be isolated to this working space.
-            </p>
-
-            <form onSubmit={handleCreateCompanySubmit}>
-              <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: '#A0A8BA', marginBottom: '6px' }}>
-                  COMPANY NAME
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Acme Corporation"
-                  value={newCompanyName}
-                  onChange={(e) => setNewCompanyName(e.target.value)}
-                  className="cosmic-input"
-                  autoFocus
-                  required
-                />
-              </div>
-
-              {error && (
-                <div style={{ color: '#EF4444', fontSize: '12px', marginBottom: '12px' }}>
-                  {error}
-                </div>
-              )}
-
-              <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  onClick={() => setShowAddCompanyModal(false)}
-                  className="cosmic-btn-secondary"
-                  style={{ width: 'auto', padding: '8px 16px' }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting || !newCompanyName.trim()}
-                  className="cosmic-btn-primary"
-                  style={{ width: 'auto', padding: '8px 18px', opacity: isSubmitting || !newCompanyName.trim() ? 0.6 : 1 }}
-                >
-                  {isSubmitting ? 'Creating...' : 'Create Working Space'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {showAddCompanyModal && <NewWorkspaceWindow onCreate={async (name) => { await onCreateCompany(name); setIsOpen(false) }} onClose={() => setShowAddCompanyModal(false)} />}
     </div>
   )
 }

@@ -1,20 +1,39 @@
 import React from 'react'
-import { CreateCardModal } from '../components/cards/CreateCardModal'
+import type { Profile } from '../../../shared/types'
+import { NewCardWindow } from '../components/cards/NewCardWindow'
 import { useDashboardStore } from '../hooks/useDashboard'
+import { useProfileStore } from '../hooks/useProfiles'
 import { useCreateCardUi } from '../lib/create-card-ui'
 
-/** The create-card window opened from the avatar menu, with the chosen card type preselected. Mount once in the app. */
-export function CreateCardHost({ profileId }: { profileId: string }): React.JSX.Element | null {
+export interface CreateCardHostProps {
+  /** The profiles of the current working space. */
+  profiles: readonly Profile[]
+  activeProfileId: string | null
+  companyName?: string
+  isBasicActive: boolean
+  setToast: (msg: string | null) => void
+  onAddProfile: () => void
+}
+
+/** The one create-card window, opened by every add-card button through `useCreateCardUi`. After creating, it opens the new card. Mount once in the app. */
+export function CreateCardHost({ profiles, activeProfileId, companyName, isBasicActive, setToast, onAddProfile }: CreateCardHostProps): React.JSX.Element | null {
   const { type, close } = useCreateCardUi()
   if (!type) return null
   return (
-    <CreateCardModal
-      key={type}
-      isOpen
-      initialType={type}
-      profileId={profileId}
+    <NewCardWindow
+      profiles={profiles}
+      activeProfileId={activeProfileId}
+      companyName={companyName}
+      onAddProfile={onAddProfile}
       onClose={close}
-      onCardCreated={async () => { close(); await useDashboardStore.getState().loadSnapshot() }}
+      onCreated={(projectId) => {
+        close()
+        const dash = useDashboardStore.getState()
+        if (isBasicActive) dash.setBasicNavigation(projectId, 'dashboard')
+        else dash.setCosmicNavigation(dash.snapshot?.projects.find((p) => p.project.id === projectId)?.project.profileId || 'all', projectId)
+        useProfileStore.getState().clearActiveApp()
+        setToast('New Project Card created.')
+      }}
     />
   )
 }

@@ -1,3 +1,4 @@
+import { useCreateCardUi } from '../../../renderer/src/lib/create-card-ui'
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import type {
@@ -8,7 +9,6 @@ import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import ProjectCard from './ProjectCard'
 import { buildCardSummary } from './card-view'
 import DashboardWizard from './DashboardWizard'
-import { NewProjectModal } from './NewProjectModal'
 import GlobalSettingsPanel from './GlobalSettingsPanel'
 import ErrorBoundary from './ErrorBoundary'
 import RecentStrip from './RecentStrip'
@@ -92,7 +92,6 @@ export default function DashboardView(): React.ReactElement | null {
     nonce: number
   } | null>(null)
   const [globalSettingsOpen, setGlobalSettingsOpen] = useState(false)
-  const [newProjectModalOpen, setNewProjectModalOpen] = useState(false)
 
   useEffect(() => {
     void window.api?.profiles?.setEmbedVisible?.(false)
@@ -631,7 +630,7 @@ export default function DashboardView(): React.ReactElement | null {
               type="button"
               className="btn btn-primary"
               data-testid="btn-add-project"
-              onClick={() => setNewProjectModalOpen(true)}
+              onClick={() => useCreateCardUi.getState().open('freelance')}
               style={{ fontSize: '13px', padding: '6px 12px' }}
             >
               + Add Project
@@ -804,10 +803,6 @@ export default function DashboardView(): React.ReactElement | null {
         </section>
 
         {wizardOpenFor ? <DashboardWizard /> : null}
-        <NewProjectModal
-          open={newProjectModalOpen}
-          onClose={() => setNewProjectModalOpen(false)}
-        />
         <NewProfileModal
           open={newProfileModalOpen}
           onClose={() => setNewProfileModalOpen(false)}

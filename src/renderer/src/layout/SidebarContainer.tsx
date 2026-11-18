@@ -1,3 +1,4 @@
+import { useCreateCardUi } from '../lib/create-card-ui'
 import React from 'react'
 import type { AppId, Profile } from '../../../shared/types'
 import type { AppSettings } from '../../../shared/ipc-contract'
@@ -46,7 +47,6 @@ export interface SidebarContainerProps {
   setShowObserverView: (show: boolean) => void
   activeCustomLinkId: string | null
   handleSelectCustomLink: (pId: string, link: any) => void
-  setNewProjectModalOpen: (open: boolean) => void
   setAccountsModalOpen: (open: boolean) => void
   setToast: (msg: string | null) => void
   activeCardProject: DashboardProject | null
@@ -91,7 +91,6 @@ export function SidebarContainer({
   setShowObserverView,
   activeCustomLinkId,
   handleSelectCustomLink,
-  setNewProjectModalOpen,
   setAccountsModalOpen,
   setToast,
   activeCardProject,
@@ -215,7 +214,7 @@ export function SidebarContainer({
                 }}
                 onNewProject={() => {
                   useDashboardStore.getState().openDashboard()
-                  setNewProjectModalOpen(true)
+                  useCreateCardUi.getState().open('freelance')
                 }}
                 onNewProfile={() => setNewProfileModalOpen(true)}
                 onObserver={() => {

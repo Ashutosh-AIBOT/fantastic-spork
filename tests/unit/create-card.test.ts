@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import { buildCardProject, pickCardProfile } from '../../src/shared/create-card'
+import type { Profile } from '../../src/shared/types'
+
+const p = (id: string, accountScope: string, apps: unknown = {}): Profile => ({ id, displayName: id, customName: id, accountScope, apps } as unknown as Profile)
+
+describe('pickCardProfile', () => {
+  it('uses the active profile when it is Individual or Both', () => {
+    expect(pickCardProfile([p('a', 'individual'), p('b', 'individual')], 'b')?.id).toBe('b')
+    expect(pickCardProfile([p('a', 'individual'), p('b', 'both')], 'b')?.id).toBe('b')
+  })
+  it('falls back to the first Individual profile when the active one is Global, Observer or missing', () => {
+    const list = [p('g', 'global'), p('o', 'observer'), p('i', 'individual')]
+    expect(pickCardProfile(list, 'g')?.id).toBe('i')
+    expect(pickCardProfile(list, 'o')?.id).toBe('i')
+    expect(pickCardProfile(list, null)?.id).toBe('i')
+  })
+  it('is null when there is no Individual profile', () => {
+    expect(pickCardProfile([p('g', 'global'), p('o', 'observer')], 'g')).toBeNull()
+    expect(pickCardProfile([], null)).toBeNull()
+  })
+})
+
+describe('buildCardProject', () => {
+  const fixed = { now: () => Date.parse('2026-11-18T00:00:00Z'), random: () => 0.5 }
+  it('names the card, uses the name as the client name and puts it in the profile', () => {
+    const c = buildCardProject({ name: '  Acme Redesign ', profile: p('i', 'individual'), ...fixed })
+    expect(c).toMatchObject({ name: 'Acme Redesign', clientName: 'Acme Redesign', profileId: 'i', cardType: 'freelance', appId: 'slack', createdAt: '2026-11-18T00:00:00.000Z' })
+    expect(c.id).toMatch(/^proj-/)
+  })
+  it('uses a pending team id when the profile has no real Slack workspace, and the real one when it has', () => {
+    const pendingCard = buildCardProject({ name: 'X', profile: p('i', 'individual'), ...fixed })
+    expect(pendingCard.teamId).toBe(`pending-${pendingCard.id}`)
+    const slack = { slack: { availableWorkspaces: [{ teamId: 'team-1', teamName: 'fake' }, { teamId: 'T123', teamName: 'Acme' }] } }
+    const real = buildCardProject({ name: 'X', profile: p('i', 'individual', slack), ...fixed })
+    expect(real).toMatchObject({ teamId: 'T123', teamName: 'Acme' })
+  })
+})

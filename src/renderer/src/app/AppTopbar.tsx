@@ -1,3 +1,4 @@
+import { useCreateCardUi } from '../lib/create-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { OmniboxBar } from '../components/browser/OmniboxBar'
 import { viewportBounds } from '../layout/AppGeometry'
@@ -6,7 +7,7 @@ import { pickControlProject, splitAvailableFor } from '../layout/platform-contro
 import type { AppCtx } from './use-app'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
+  const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
   return (
     <>
       <OmniboxBar
@@ -103,7 +104,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         sidebarButtons={settings.sidebarButtons}
         onNewProject={() => {
           useDashboardStore.getState().openDashboard()
-          setNewProjectModalOpen(true)
+          useCreateCardUi.getState().open('freelance')
         }}
         onObserver={() => setShowObserverView(true)}
         onOpenProfilesHub={() => setAccountsModalOpen(true)}

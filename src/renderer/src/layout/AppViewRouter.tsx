@@ -1,3 +1,4 @@
+import { useCreateCardUi } from '../lib/create-card-ui'
 import React from 'react'
 import type { Company } from '../../../shared/company-contract'
 import type { DashboardProject, ProfileHub } from '../../../shared/dashboard-contract'
@@ -33,7 +34,6 @@ export interface AppViewRouterProps {
   topbarMode: 'card' | 'browser'
   isNewTab: boolean
   handleOmniboxNavigate: (url: string) => void
-  setCreateCardModalOpen: (open: boolean) => void
   handleBoundsChange: () => void
   showObserverView: boolean
   setShowObserverView: (show: boolean) => void
@@ -67,7 +67,6 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   topbarMode,
   isNewTab,
   handleOmniboxNavigate,
-  setCreateCardModalOpen,
   handleBoundsChange,
   showObserverView,
   setShowObserverView,
@@ -129,7 +128,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         ) : isNewTab ? (
           <StartPage
             onNavigate={handleOmniboxNavigate}
-            onOpenCreateCard={() => setCreateCardModalOpen(true)}
+            onOpenCreateCard={() => useCreateCardUi.getState().open('freelance')}
           />
         ) : (
           <div className={`main-embed${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative`}>
@@ -159,7 +158,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
       ) : (
         <StartPage
           onNavigate={handleOmniboxNavigate}
-          onOpenCreateCard={() => setCreateCardModalOpen(true)}
+          onOpenCreateCard={() => useCreateCardUi.getState().open('freelance')}
         />
       )}
     </main>

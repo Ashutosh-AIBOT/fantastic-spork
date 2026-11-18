@@ -14,7 +14,7 @@ import { AppViewRouter } from '../layout/AppViewRouter'
 import type { AppCtx } from './use-app'
 
 export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setNewProfileModalOpen, setNewProjectModalOpen, setAccountsModalOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setCreateCardModalOpen, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange, activeTabId } = c
+  const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange, activeTabId } = c
   // A full-control suite is shown only when this card has added its power (Add Power).
   const powerProject = activeCardProject ?? resolvedActiveCardProject
   const suiteId = activePlatformControl?.platform
@@ -66,7 +66,6 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           setShowObserverView={setShowObserverView}
           activeCustomLinkId={activeCustomLinkId}
           handleSelectCustomLink={handleSelectCustomLink}
-          setNewProjectModalOpen={setNewProjectModalOpen}
           setAccountsModalOpen={setAccountsModalOpen}
           setToast={setToast}
           activeCardProject={activeCardProject}
@@ -100,7 +99,6 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           topbarMode={topbarMode}
           isNewTab={isNewTab}
           handleOmniboxNavigate={handleOmniboxNavigate}
-          setCreateCardModalOpen={setCreateCardModalOpen}
           handleBoundsChange={handleBoundsChange}
           showObserverView={showObserverView}
           setShowObserverView={setShowObserverView}

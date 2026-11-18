@@ -7,11 +7,13 @@ import { useCardOmnibox } from '../layout/useCardOmnibox'
 import { pickControlProject } from '../layout/platform-control'
 import { useActivePlatformControl } from '../layout/suite-controls'
 import { useTopbarMenuStore } from '../lib/topbar-menu-store'
+import { useCreateCardUi } from '../lib/create-card-ui'
 
 import type { AppStateA } from './use-app-state'
 
 export function useAppLayout(a: AppStateA) {
-  const { profiles, activeProfileId, activeAppId, email, setEmail, localAuthPhase, setLocalAuthPhase, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, setUnifiedSettingsTab, platformSettings, newProfileModalOpen, setNewProfileModalOpen, setInitialNewProfileEmail, newProjectModalOpen, accountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, settings, setSettings, locked, adminAuthenticated, showOnboarding, splitSecondary, companies, setCompanies, activeCompany, setActiveCompany, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, showAgentPromptHub, showAgentWorkingHub, tabObservabilityOpen, activeHub, setActiveHub, createCardModalOpen, apiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, showToast, setToast, browserAuthBusy, snapshot, basicActiveTab, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject } = a
+  const createCardOpen = useCreateCardUi((s) => s.type !== null)
+  const { profiles, activeProfileId, activeAppId, email, setEmail, localAuthPhase, setLocalAuthPhase, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, setUnifiedSettingsTab, platformSettings, newProfileModalOpen, setNewProfileModalOpen, setInitialNewProfileEmail, accountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, settings, setSettings, locked, adminAuthenticated, showOnboarding, splitSecondary, companies, setCompanies, activeCompany, setActiveCompany, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, showAgentPromptHub, showAgentWorkingHub, tabObservabilityOpen, activeHub, setActiveHub, apiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, showToast, setToast, browserAuthBusy, snapshot, basicActiveTab, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject } = a
   const {
     setSidebarCollapsed,
     handleAddGoogle,
@@ -149,10 +151,9 @@ export function useAppLayout(a: AppStateA) {
     !platformSettings &&
     !accountsModalOpen &&
     !showOnboarding &&
-    !newProjectModalOpen &&
     !newProfileModalOpen &&
     !sidebarDeleteTarget &&
-    !createCardModalOpen
+    !createCardOpen
   )
 
   const topbarMenuOpen = useTopbarMenuStore((s) => s.open || s.overlayOpen) // dropdown or any modal/drawer is open
@@ -168,10 +169,9 @@ export function useAppLayout(a: AppStateA) {
     showAgentPromptHub ||
     showAgentWorkingHub ||
     tabObservabilityOpen ||
-    newProjectModalOpen ||
     newProfileModalOpen ||
     sidebarDeleteTarget ||
-    createCardModalOpen ||
+    createCardOpen ||
     topbarMenuOpen
   )
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import type { Company } from '../../../../shared/company-contract'
+import { WorkspaceInfo } from '../browser/nav-mode/WorkspaceInfo'
 
 /** Step 3: the first working space, by name only. No email or account is asked yet. */
 export function WorkspaceStep({ onCreated }: { onCreated: (company: Company) => void }): React.JSX.Element {
@@ -17,6 +18,7 @@ export function WorkspaceStep({ onCreated }: { onCreated: (company: Company) => 
     <div className="welcome-card" data-testid="welcome-workspace">
       <h2>Create your first working space</h2>
       <p className="welcome-lead">A working space holds your profiles and project cards. You can create more later from the account menu.</p>
+      <WorkspaceInfo />
       <form onSubmit={(e) => void submit(e)} className="welcome-form">
         <label>Working space name
           <input autoFocus value={name} maxLength={80} aria-label="Working space name" onChange={(e) => { setName(e.target.value); setError(null) }} />

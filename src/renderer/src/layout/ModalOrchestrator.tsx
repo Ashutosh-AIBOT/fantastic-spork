@@ -8,10 +8,8 @@ import { AccountsManagementModal } from '../../../cards-collection/freelancer/re
 import { DeleteConfirmNoticeModal, type ProfileDeleteTarget } from '../../../cards-collection/freelancer/renderer'
 import { UnifiedSettingsModal, type SettingsTabKey } from '../../../cards-collection/freelancer/renderer'
 import { NewProfileModal } from '../../../cards-collection/freelancer/renderer'
-import { NewProjectModal } from '../../../cards-collection/freelancer/renderer'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
 import type { Company } from '../../../shared/company-contract'
-import { CreateCardModal } from '../components/cards/CreateCardModal'
 import { UniversalApiMonitorDrawer } from '../components/network/UniversalApiMonitorDrawer'
 import { DashboardSettingsHubView } from '../components/hubs/DashboardSettingsHubView'
 import { AgentPromptHubModal } from '../components/hubs/AgentPromptHubModal'
@@ -21,6 +19,7 @@ import { ProjectSettingsModal } from './ProjectSettingsModal'
 import type { AgentPromptConfig } from '../../../shared/agent-audit-types'
 import { ControlModalHost } from './ControlModalHost'
 import { WelcomePage } from '../components/welcome'
+import { useCreateCardUi } from '../lib/create-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
 import { pickControlProject } from './platform-control'
@@ -38,9 +37,6 @@ export interface ModalOrchestratorProps {
   apiDrawerState: { isOpen: boolean; tab: 'apis' | 'logs' | 'auth'; partitionKey?: string }
   setApiDrawerState: React.Dispatch<React.SetStateAction<{ isOpen: boolean; tab: 'apis' | 'logs' | 'auth'; partitionKey?: string }>>
   activePartitionKey: string
-  createCardModalOpen: boolean
-  setCreateCardModalOpen: (open: boolean) => void
-  activeProfileId: string | null
   profiles: Profile[]
   showDashboardSettingsHub: boolean
   setShowDashboardSettingsHub: (show: boolean) => void
@@ -98,9 +94,6 @@ export interface ModalOrchestratorProps {
   ) => Promise<void>
   platformSettings: { profileId: string; appId: AppId } | null
   setPlatformSettings: (s: { profileId: string; appId: AppId } | null) => void
-  newProjectModalOpen: boolean
-  setNewProjectModalOpen: (open: boolean) => void
-  isBasicActive: boolean
   accountsModalOpen: boolean
   setAccountsModalOpen: (open: boolean) => void
   sidebarDeleteTarget: ProfileDeleteTarget | null
@@ -120,9 +113,6 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
   apiDrawerState,
   setApiDrawerState,
   activePartitionKey,
-  createCardModalOpen,
-  setCreateCardModalOpen,
-  activeProfileId,
   profiles,
   showDashboardSettingsHub,
   setShowDashboardSettingsHub,
@@ -175,9 +165,6 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
   handleCreateAndAuthProfile,
   platformSettings,
   setPlatformSettings,
-  newProjectModalOpen,
-  setNewProjectModalOpen,
-  isBasicActive,
   accountsModalOpen,
   setAccountsModalOpen,
   sidebarDeleteTarget,
@@ -204,18 +191,6 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         partitionKey={apiDrawerState.partitionKey || activePartitionKey}
         initialTab={apiDrawerState.tab}
         onClose={() => setApiDrawerState((prev) => ({ ...prev, isOpen: false }))}
-      />
-
-      {/* 2-Field Instant Card Creation Modal (Ticket 02) */}
-      <CreateCardModal
-        isOpen={createCardModalOpen}
-        profileId={activeProfileId || profiles[0]?.id || 'default'}
-        onClose={() => setCreateCardModalOpen(false)}
-        onCardCreated={async () => {
-          setCreateCardModalOpen(false)
-          await useDashboardStore.getState().loadSnapshot()
-          setToast('New Project Card created.')
-        }}
       />
 
       {/* Centered Dashboard Settings & Card Visibility Hub Modal */}
@@ -468,24 +443,6 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         />
       ) : null}
 
-      {newProjectModalOpen ? (
-        <NewProjectModal
-          open={true}
-          onClose={() => setNewProjectModalOpen(false)}
-          onSuccess={(projectId) => {
-            setNewProjectModalOpen(false)
-            if (isBasicActive) {
-              useDashboardStore.getState().setBasicNavigation(projectId, 'dashboard')
-            } else {
-              const p = useDashboardStore.getState().snapshot?.projects.find((proj) => proj.project.id === projectId)
-              const pProfileId = p?.project.profileId || 'all'
-              useDashboardStore.getState().setCosmicNavigation(pProfileId, projectId)
-            }
-            useProfileStore.getState().clearActiveApp()
-          }}
-        />
-      ) : null}
-
       {accountsModalOpen ? (
         <AccountsManagementModal
           open={true}
@@ -493,7 +450,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
           onNewProject={() => {
             setAccountsModalOpen(false)
             useDashboardStore.getState().openDashboard()
-            setNewProjectModalOpen(true)
+            useCreateCardUi.getState().open('freelance')
           }}
           onNewProfile={() => {
             setAccountsModalOpen(false)
