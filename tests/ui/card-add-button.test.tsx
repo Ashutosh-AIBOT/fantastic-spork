@@ -85,4 +85,21 @@ describe('Create card window: only built card types can be created', () => {
     expect(screen.getByTestId('create-card-window').style.width).toContain('1360px')
     expect(screen.getByText('Create Card')).toBeTruthy()
   })
+  it('the card name sits above the scrolling list, Create Card is disabled with a hint until a name is typed, then it creates the card', async () => {
+    const upsert = vi.fn().mockResolvedValue({ projects: [] })
+    ;(window as unknown as { api: unknown }).api = { dashboard: { upsertProject: upsert } }
+    const onClose = vi.fn()
+    render(<CreateCardModal isOpen profileId="p1" onClose={onClose} />)
+    const name = screen.getByLabelText('CARD NAME') as HTMLInputElement
+    expect(screen.getByTestId('create-card-body').contains(name)).toBe(false)
+    const create = screen.getByText('Create Card') as HTMLButtonElement
+    expect(create.disabled).toBe(true)
+    expect(screen.getByTestId('create-card-hint').textContent).toMatch(/Type a card name/)
+    fireEvent.change(name, { target: { value: 'Acme Redesign' } })
+    expect(create.disabled).toBe(false)
+    expect(screen.queryByTestId('create-card-hint')).toBeNull()
+    await act(async () => { fireEvent.click(create) })
+    expect(upsert).toHaveBeenCalledWith({ project: expect.objectContaining({ name: 'Acme Redesign', cardType: 'freelance', profileId: 'p1' }) })
+    expect(onClose).toHaveBeenCalled()
+  })
 })

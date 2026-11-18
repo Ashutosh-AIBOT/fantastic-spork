@@ -88,8 +88,6 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
         </p>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-          {/* The name and the types scroll on their own; the buttons below never move. */}
-          <div data-testid="create-card-body" style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '10px', scrollbarWidth: 'thin' }}>
           {/* Card Name */}
           <div style={{ marginBottom: '16px' }}>
             <label
@@ -109,7 +107,8 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               className="cosmic-input"
             />
           </div>
-
+          {/* The types scroll on their own; the name above and the buttons below never move. */}
+          <div data-testid="create-card-body" style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '10px', scrollbarWidth: 'thin' }}>
           {/* Card Type Selection (3 Options) */}
           <div style={{ marginBottom: '20px' }}>
             <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: '#A0A8BA', marginBottom: '8px' }}>
@@ -146,7 +145,8 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
           </div>
 
           {/* Form Action Buttons */}
-          <div data-testid="create-card-actions" style={{ display: 'flex', flex: 'none', gap: '8px', justifyContent: 'flex-end', paddingTop: '14px', marginTop: '10px', borderTop: '1px solid #2B3040' }}>
+          <div data-testid="create-card-actions" style={{ display: 'flex', flex: 'none', alignItems: 'center', gap: '8px', justifyContent: 'flex-end', paddingTop: '14px', marginTop: '10px', borderTop: '1px solid #2B3040' }}>
+            {!cardName.trim() ? <span data-testid="create-card-hint" style={{ marginRight: 'auto', fontSize: '12px', color: '#F59E0B' }}>Type a card name above to enable Create Card.</span> : null}
             <button
               type="button"
               onClick={onClose}
