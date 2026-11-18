@@ -64,7 +64,7 @@
   "src/renderer/src/components/hubs/tab-observability/TabSecurityRadarSection.tsx": 714,
   "src/renderer/src/components/hubs/tab-observability/TabStorageSection.tsx": 490,
   "src/renderer/src/components/hubs/TabObservabilityHubModal.tsx": 554,
-  "src/renderer/src/components/layout/DualSidebarLayout.tsx": 547,
+  "src/renderer/src/components/layout/DualSidebarLayout.tsx": 526,
   "src/renderer/src/components/network/UniversalApiMonitorDrawer.tsx": 429,
   "src/renderer/src/demo/fixtures.ts": 356,
   "src/renderer/src/hooks/useProfiles.ts": 476,

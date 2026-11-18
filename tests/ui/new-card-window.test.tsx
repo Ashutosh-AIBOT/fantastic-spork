@@ -37,7 +37,7 @@ describe('The create-card window', () => {
     expect(select.value).toBe('freelance')
     const options = [...select.options]
     expect(options).toHaveLength(CARD_TYPES.length)
-    expect(options.filter((o) => !o.disabled).map((o) => o.value)).toEqual(['freelance'])
+    expect(options.filter((o) => !o.disabled).map((o) => o.value)).toEqual(['freelance', 'auto_job_apply'])
     expect(options.filter((o) => o.disabled).every((o) => /Coming soon/.test(o.textContent ?? ''))).toBe(true)
     expect(screen.getByTestId('card-type-description').textContent).toMatch(/Client communication/)
     expect(screen.getByLabelText('Card name')).toBeTruthy()

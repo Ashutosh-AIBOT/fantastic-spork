@@ -1,3 +1,4 @@
+import { SidebarCardGroup } from './SidebarCardGroup'
 import React, { useState, useEffect } from 'react'
 import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
@@ -103,6 +104,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
   // Categorize cards by type
   const freelanceCards = displayProjects.filter((p) => !p.cardType || p.cardType === 'freelance')
   const contentCards = displayProjects.filter((p) => p.cardType === 'content_creation')
+  const jobCards = displayProjects.filter((p) => p.cardType === 'auto_job_apply')
   const scraperCards = displayProjects.filter((p) => p.cardType === 'knowledge_scraper')
 
   const handleAddCompanySubmit = async (e: React.FormEvent): Promise<void> => {
@@ -329,31 +331,8 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                 </div>
               )}
 
-              {/* 1. Freelancing Project Cards */}
-              {freelanceCards.length > 0 && (
-                <div>
-                  <div className="cosmic-card-group-header">
-                    <span>💼 Freelancing</span>
-                    <span>{freelanceCards.length}</span>
-                  </div>
-                  {freelanceCards.map((card) => {
-                    const isActive = card.id === activeProjectId
-                    return (
-                      <button
-                        key={card.id}
-                        type="button"
-                        onClick={() => onSelectProject(card.id)}
-                        className={`cosmic-card-item ${isActive ? 'is-active' : ''}`}
-                      >
-                        <span style={{ fontSize: '12px' }}>📁</span>
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {card.name}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
+              <SidebarCardGroup title="💼 Freelancing" icon="📁" cards={freelanceCards} activeId={activeProjectId} onSelect={onSelectProject} />
+              <SidebarCardGroup title="📨 Auto Job Apply" icon="💼" cards={jobCards} activeId={activeProjectId} onSelect={onSelectProject} />
 
               {/* 2. Content Creation Project Cards */}
               <div>
