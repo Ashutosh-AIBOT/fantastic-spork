@@ -1,6 +1,6 @@
-/* Welcome page: a calm, professional dark theme (slate surfaces, one indigo accent). */
+/* Welcome page: a calm, professional dark theme (slate surfaces, one indigo accent). It sits below the top bar (z-index 50) so the top bar dropdowns open over it, never cut off by it. */
 .welcome-page { --w-bg: #0a0e17; --w-side: #0d1220; --w-card: #121929; --w-line: rgba(148, 163, 184, .16); --w-text: #e6eaf2; --w-muted: #94a3b8; --w-accent: #6366f1; --w-accent-soft: rgba(99, 102, 241, .14); --w-ok: #34d399;
-  position: fixed; inset: 76px 0 0 0; z-index: 80; display: flex; background: radial-gradient(1400px 700px at 70% -20%, rgba(99, 102, 241, .10), transparent 60%), var(--w-bg); color: var(--w-text); overflow: auto; font-feature-settings: "cv11", "ss01"; }
+  position: fixed; inset: 76px 0 0 0; z-index: 40; display: flex; background: radial-gradient(1400px 700px at 70% -20%, rgba(99, 102, 241, .10), transparent 60%), var(--w-bg); color: var(--w-text); overflow: auto; font-feature-settings: "cv11", "ss01"; }
 .welcome-side { width: 260px; flex: none; padding: 28px 18px; border-right: 1px solid var(--w-line); background: var(--w-side); }
 .welcome-brand { font-size: 13px; font-weight: 800; letter-spacing: .32em; text-transform: uppercase; color: var(--w-muted); margin: 4px 10px 26px; }
 .welcome-rail { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
