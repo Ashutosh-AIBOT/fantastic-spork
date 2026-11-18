@@ -7,14 +7,18 @@
       "subtitle": "What it is, where it came from and what is in it",
       "sections": [
         {
-          "id": "what", "icon": "🌌", "title": "What is the universe?",
+          "id": "what",
+          "icon": "🌌",
+          "title": "What is the universe?",
           "paragraphs": [
             "The universe is everything there is: all of space and time, every star, planet, atom, light ray and law of physics. Nothing exists outside it, because \"outside\" would also be space.",
             "We can only see part of it. Light needs time to travel, so we see a bubble called the observable universe, about 93 billion light-years across, with us at the centre of our view. It holds an estimated two trillion galaxies. The whole universe is larger, perhaps much larger, perhaps infinite."
           ]
         },
         {
-          "id": "bigbang", "icon": "💥", "title": "The Big Bang: from a hot, dense start to everything",
+          "id": "bigbang",
+          "icon": "💥",
+          "title": "The Big Bang: from a hot, dense start to everything",
           "paragraphs": [
             "About 13.8 billion years ago the universe was extremely hot, extremely dense and tiny: all of its energy squeezed into almost nothing. It was not an explosion inside empty space. Space itself began to expand, and it has been expanding ever since.",
             "In the first tiny fraction of a second the universe may have grown enormously fast (inflation). It cooled, and energy turned into matter: quarks, then protons and neutrons, then the first hydrogen and helium.",
@@ -22,51 +26,131 @@
             "Roughly 100 to 200 million years after the Big Bang the first stars lit up, and gravity gathered gas and dark matter into the first galaxies."
           ],
           "facts": [
-            { "label": "Age of the universe", "value": "about 13.8 billion years" },
-            { "label": "First atoms and the first light", "value": "about 380,000 years after the Big Bang" },
-            { "label": "First stars", "value": "about 100 to 200 million years after" },
-            { "label": "Afterglow today (cosmic microwave background)", "value": "2.725 K, about −270.4 °C" }
+            {
+              "label": "Age of the universe",
+              "value": "about 13.8 billion years"
+            },
+            {
+              "label": "First atoms and the first light",
+              "value": "about 380,000 years after the Big Bang"
+            },
+            {
+              "label": "First stars",
+              "value": "about 100 to 200 million years after"
+            },
+            {
+              "label": "Afterglow today (cosmic microwave background)",
+              "value": "2.725 K, about −270.4 °C"
+            }
           ]
         },
         {
-          "id": "expanding", "icon": "📈", "title": "Why everything is moving apart",
+          "id": "expanding",
+          "icon": "📈",
+          "title": "Why everything is moving apart",
           "paragraphs": [
             "In 1929 Edwin Hubble showed that distant galaxies move away from us, and the farther they are, the faster they go. Space between galaxies stretches, like dots on a balloon being blown up. Nothing is at the centre; every place sees the others moving away.",
             "For about the first nine billion years gravity slowed the expansion. Since then it has been speeding up, pushed by a mysterious dark energy.",
             "What we understand is a small part: about 5% of the universe is ordinary matter (stars, planets, us), about 27% is dark matter that we only detect through its gravity, and about 68% is dark energy."
           ],
-          "facts": [
-            { "label": "Ordinary matter", "value": "about 5%" },
-            { "label": "Dark matter", "value": "about 27%" },
-            { "label": "Dark energy", "value": "about 68%" },
-            { "label": "Expansion speeds up since", "value": "about 5 billion years ago" }
+          "composition": [
+            {
+              "label": "Ordinary matter",
+              "percent": 5
+            },
+            {
+              "label": "Dark matter",
+              "percent": 27
+            },
+            {
+              "label": "Dark energy",
+              "percent": 68
+            }
           ]
         },
         {
-          "id": "galaxies", "icon": "🌀", "title": "Galaxies we know",
+          "id": "galaxies",
+          "icon": "🌀",
+          "title": "Galaxies we know",
           "paragraphs": [
             "A galaxy is a huge family of stars, gas, dust and dark matter held together by gravity. Ours holds a few hundred billion stars. These are some we have found and named:"
           ],
           "table": [
-            { "name": "Milky Way (Akashganga)", "note": "Our home, a barred spiral. The Solar System sits in the Orion Spur, about 26,000 light-years from the centre." },
-            { "name": "Large Magellanic Cloud", "note": "A small companion of the Milky Way, about 160,000 light-years away." },
-            { "name": "Small Magellanic Cloud", "note": "Another companion, about 200,000 light-years away." },
-            { "name": "Andromeda (M31)", "note": "The nearest big spiral, about 2.5 million light-years away. It is heading toward us." },
-            { "name": "Triangulum (M33)", "note": "The third big galaxy of our Local Group, about 2.7 million light-years away." },
-            { "name": "Centaurus A", "note": "A galaxy with a giant jet from its black hole, about 13 million light-years away." },
-            { "name": "Pinwheel (M101)", "note": "A face-on spiral, about 21 million light-years away." },
-            { "name": "Whirlpool (M51)", "note": "A spiral pulled by a smaller galaxy, about 23 million light-years away." },
-            { "name": "Sombrero (M104)", "note": "A bright bulge in a dusty ring, about 29 million light-years away." },
-            { "name": "Messier 87", "note": "A giant galaxy whose black hole gave the first picture of a black hole, about 54 million light-years away." },
-            { "name": "Cartwheel", "note": "A ring galaxy made by a collision, about 500 million light-years away." },
-            { "name": "JADES-GS-z14-0", "note": "One of the most distant galaxies seen so far (James Webb), as it was about 290 million years after the Big Bang." }
+            {
+              "name": "Milky Way (Akashganga)",
+              "note": "Our home, a barred spiral. The Solar System sits in the Orion Spur, about 26,000 light-years from the centre."
+            },
+            {
+              "name": "Large Magellanic Cloud",
+              "note": "A small companion of the Milky Way, about 160,000 light-years away."
+            },
+            {
+              "name": "Small Magellanic Cloud",
+              "note": "Another companion, about 200,000 light-years away."
+            },
+            {
+              "name": "Andromeda (M31)",
+              "note": "The nearest big spiral, about 2.5 million light-years away. It is heading toward us."
+            },
+            {
+              "name": "Triangulum (M33)",
+              "note": "The third big galaxy of our Local Group, about 2.7 million light-years away."
+            },
+            {
+              "name": "Centaurus A",
+              "note": "A galaxy with a giant jet from its black hole, about 13 million light-years away."
+            },
+            {
+              "name": "Pinwheel (M101)",
+              "note": "A face-on spiral, about 21 million light-years away."
+            },
+            {
+              "name": "Whirlpool (M51)",
+              "note": "A spiral pulled by a smaller galaxy, about 23 million light-years away."
+            },
+            {
+              "name": "Sombrero (M104)",
+              "note": "A bright bulge in a dusty ring, about 29 million light-years away."
+            },
+            {
+              "name": "Messier 87",
+              "note": "A giant galaxy whose black hole gave the first picture of a black hole, about 54 million light-years away."
+            },
+            {
+              "name": "Cartwheel",
+              "note": "A ring galaxy made by a collision, about 500 million light-years away."
+            },
+            {
+              "name": "JADES-GS-z14-0",
+              "note": "One of the most distant galaxies seen so far (James Webb), as it was about 290 million years after the Big Bang."
+            }
           ]
         },
         {
-          "id": "address", "icon": "📍", "title": "Our cosmic address",
+          "id": "address",
+          "icon": "📍",
+          "title": "Our cosmic address",
           "paragraphs": [
             "Earth › Solar System › Orion Spur › Milky Way › Local Group › Virgo Supercluster › Laniakea Supercluster › the observable universe. This is the same path the Galaxy, Spiral Arm, Star System and Planet dropdowns follow, from the Milky Way down to your planet."
           ]
+        }
+      ],
+      "highlights": [
+        {
+          "value": "13.8 billion",
+          "label": "years old"
+        },
+        {
+          "value": "93 billion",
+          "label": "light-years across (observable)"
+        },
+        {
+          "value": "≈ 2 trillion",
+          "label": "galaxies"
+        },
+        {
+          "value": "2.725 K",
+          "label": "afterglow temperature"
         }
       ]
     },
@@ -74,28 +158,92 @@
       "title": "Universe Health",
       "subtitle": "Vital signs, the long forecast and what it means for us",
       "vitals": [
-        { "icon": "🎂", "label": "Age", "value": "13.8 billion years", "state": "Middle-aged for a star-forming universe, still young for a universe that can live far longer" },
-        { "icon": "🌡️", "label": "Temperature", "value": "2.725 K (about −270 °C)", "state": "Cooling slowly as space expands" },
-        { "icon": "📏", "label": "Shape", "value": "Flat, within about 0.4%", "state": "Healthy: no sign of curving back on itself" },
-        { "icon": "🚀", "label": "Expansion rate", "value": "about 67 to 73 km/s per megaparsec", "state": "Speeding up. Two ways of measuring it disagree a little (the Hubble tension), which scientists are still studying" },
-        { "icon": "⭐", "label": "Star making", "value": "far below its peak", "state": "Peaked about 10 billion years ago; slowly fading as gas runs out" },
-        { "icon": "⚫", "label": "Dark energy", "value": "about 68% of everything", "state": "Steady, pushing galaxies apart faster over time" }
+        {
+          "icon": "🎂",
+          "label": "Age",
+          "value": "13.8 billion years",
+          "state": "Middle-aged for a star-forming universe, still young for a universe that can live far longer"
+        },
+        {
+          "icon": "🌡️",
+          "label": "Temperature",
+          "value": "2.725 K (about −270 °C)",
+          "state": "Cooling slowly as space expands"
+        },
+        {
+          "icon": "📏",
+          "label": "Shape",
+          "value": "Flat, within about 0.4%",
+          "state": "Healthy: no sign of curving back on itself"
+        },
+        {
+          "icon": "🚀",
+          "label": "Expansion rate",
+          "value": "about 67 to 73 km/s per megaparsec",
+          "state": "Speeding up. Two ways of measuring it disagree a little (the Hubble tension), which scientists are still studying"
+        },
+        {
+          "icon": "⭐",
+          "label": "Star making",
+          "value": "far below its peak",
+          "state": "Peaked about 10 billion years ago; slowly fading as gas runs out"
+        },
+        {
+          "icon": "⚫",
+          "label": "Dark energy",
+          "value": "about 68% of everything",
+          "state": "Steady, pushing galaxies apart faster over time"
+        }
       ],
       "diagnosis": "Stable, quietly cooling and expanding. Nothing sudden is expected. The long forecast below is a matter of billions to unimaginably many years.",
       "forecastTitle": "The long forecast: how the universe ends",
       "forecast": [
-        { "when": "In about 1 billion years", "what": "The Sun keeps getting brighter. Earth's oceans are expected to evaporate and Earth stops being comfortable for life." },
-        { "when": "In about 4.5 billion years", "what": "Andromeda and the Milky Way merge into one larger galaxy. The stars are so far apart that few will actually collide." },
-        { "when": "In about 5 billion years", "what": "The Sun swells into a red giant, then shrinks to a white dwarf." },
-        { "when": "In about 100 billion years", "what": "Expansion carries every other galaxy beyond our view. Only our merged galaxy is left in the sky." },
-        { "when": "In about 100 trillion years", "what": "The last stars burn out. New stars are no longer born, and the universe goes dim." },
-        { "when": "In about 10^100 years", "what": "Even the biggest black holes have slowly evaporated. What remains is a cold, dark, nearly empty universe." }
+        {
+          "when": "In about 1 billion years",
+          "what": "The Sun keeps getting brighter. Earth's oceans are expected to evaporate and Earth stops being comfortable for life."
+        },
+        {
+          "when": "In about 4.5 billion years",
+          "what": "Andromeda and the Milky Way merge into one larger galaxy. The stars are so far apart that few will actually collide."
+        },
+        {
+          "when": "In about 5 billion years",
+          "what": "The Sun swells into a red giant, then shrinks to a white dwarf."
+        },
+        {
+          "when": "In about 100 billion years",
+          "what": "Expansion carries every other galaxy beyond our view. Only our merged galaxy is left in the sky."
+        },
+        {
+          "when": "In about 100 trillion years",
+          "what": "The last stars burn out. New stars are no longer born, and the universe goes dim."
+        },
+        {
+          "when": "In about 10^100 years",
+          "what": "Even the biggest black holes have slowly evaporated. What remains is a cold, dark, nearly empty universe."
+        }
       ],
       "endings": [
-        { "name": "Heat death (Big Freeze)", "text": "The most likely ending by current evidence: expansion goes on forever, everything cools and spreads thin, and nothing more happens. It takes about 10^100 years." },
-        { "name": "Big Rip", "text": "If dark energy grew stronger, it could tear apart galaxies, stars and atoms, no sooner than tens of billions of years from now. Current data does not support it." },
-        { "name": "Big Crunch", "text": "If the expansion reversed, everything would fall back together. The universe is expanding faster, so this is not expected." },
-        { "name": "Vacuum decay", "text": "A speculative idea that space could suddenly change to a lower-energy state. It cannot be predicted and there is no sign of it." }
+        {
+          "name": "Heat death (Big Freeze)",
+          "text": "The most likely ending by current evidence: expansion goes on forever, everything cools and spreads thin, and nothing more happens. It takes about 10^100 years.",
+          "likelihood": "Most likely"
+        },
+        {
+          "name": "Big Rip",
+          "text": "If dark energy grew stronger, it could tear apart galaxies, stars and atoms, no sooner than tens of billions of years from now. Current data does not support it.",
+          "likelihood": "Not supported by data"
+        },
+        {
+          "name": "Big Crunch",
+          "text": "If the expansion reversed, everything would fall back together. The universe is expanding faster, so this is not expected.",
+          "likelihood": "Not expected"
+        },
+        {
+          "name": "Vacuum decay",
+          "text": "A speculative idea that space could suddenly change to a lower-energy state. It cannot be predicted and there is no sign of it.",
+          "likelihood": "Speculative"
+        }
       ],
       "closingTitle": "So, should we worry?",
       "closing": [
@@ -103,6 +251,32 @@
         "Humans, on the other hand, are quite selfish, and we are likely to wear out our own planet long before the Sun or the universe ever gets the chance. So the real health check is closer to home.",
         "The good news: our efforts matter. Caring for Earth well can keep it safe for another thousand years or more. We do not have to save the whole cosmos, and we do not have to worry about the end of it. We just need a target we can actually live for: 500 years.",
         "Look after one planet for the next 500 years, and the universe will take care of the rest."
+      ],
+      "status": {
+        "label": "Stable",
+        "note": "No sign of anything sudden"
+      },
+      "sections": [
+        {
+          "id": "vitals",
+          "icon": "🩺",
+          "title": "Vital signs"
+        },
+        {
+          "id": "forecast",
+          "icon": "⏳",
+          "title": "The long forecast"
+        },
+        {
+          "id": "endings",
+          "icon": "🔚",
+          "title": "Possible endings"
+        },
+        {
+          "id": "closing",
+          "icon": "🌍",
+          "title": "So, should we worry?"
+        }
       ]
     }
   }

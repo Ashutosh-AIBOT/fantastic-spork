@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { INFO_FOOTNOTE, aboutPage, healthPage } from '../../src/shared/cosmos-info'
+import { INFO_FOOTNOTE, aboutPage, healthPage, tocOf } from '../../src/shared/cosmos-info'
 
 describe('Universe pages text', () => {
   it('About explains the universe, the Big Bang and the expansion, with real numbers', () => {
@@ -28,4 +28,15 @@ describe('Universe pages text', () => {
     expect(closing).toMatch(/500 years/)
   })
   it('says the figures are rounded estimates', () => { expect(INFO_FOOTNOTE).toMatch(/estimates/) })
+  it('has key numbers, a composition that adds up to 100%, a status and a likelihood for every ending', () => {
+    expect(aboutPage().highlights).toHaveLength(4)
+    const comp = aboutPage().sections.find((x) => x.id === 'expanding')!.composition!
+    expect(comp.reduce((n, c) => n + c.percent, 0)).toBe(100)
+    expect(healthPage().status.label).toBe('Stable')
+    for (const e of healthPage().endings) expect(e.likelihood, e.name).toBeTruthy()
+  })
+  it('every section list entry points at a section that exists', () => {
+    expect(tocOf('about').map((t) => t.id)).toEqual(aboutPage().sections.map((x) => x.id))
+    expect(tocOf('health').map((t) => t.id)).toEqual(['vitals', 'forecast', 'endings', 'closing'])
+  })
 })

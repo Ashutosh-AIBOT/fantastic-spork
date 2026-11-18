@@ -75,7 +75,7 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   }
   return (
     <>
-      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} header={universeInfo} />
+      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => { useCosmosInfo.getState().close(); pick('galaxy', id) }} header={universeInfo} />
       <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => pick('arm', id)} />
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />

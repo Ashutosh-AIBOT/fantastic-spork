@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
-import { INFO_FOOTNOTE, aboutPage, healthPage, type InfoPage } from '../../../../shared/cosmos-info'
+import { INFO_FOOTNOTE, aboutPage, healthPage, tocOf, type InfoPage } from '../../../../shared/cosmos-info'
 import { useCosmosInfo } from '../../lib/cosmos-info'
 import { AboutPage } from './AboutPage'
 import { HealthPage } from './HealthPage'
@@ -38,9 +38,15 @@ export function CosmosInfoHost(): React.JSX.Element | null {
         <button type="button" className="info-close" data-testid="info-close" onClick={close}>Close ✕</button>
       </header>
       <main className="info-scroll">
-        <div className="info-wrap">
-          {page === 'about' ? <AboutPage /> : <HealthPage />}
-          <p className="info-footnote">{INFO_FOOTNOTE}</p>
+        <div className="info-layout">
+          <nav className="info-toc" aria-label="On this page" data-testid="info-toc">
+            <small>On this page</small>
+            {tocOf(page).map((t) => <button key={t.id} type="button" onClick={() => document.getElementById(`info-${t.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}><span aria-hidden="true">{t.icon}</span> {t.title}</button>)}
+          </nav>
+          <div className="info-wrap">
+            {page === 'about' ? <AboutPage /> : <HealthPage />}
+            <p className="info-footnote">{INFO_FOOTNOTE}</p>
+          </div>
         </div>
       </main>
     </div>
