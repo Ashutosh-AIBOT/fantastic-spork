@@ -15,4 +15,12 @@ describe('the three sizes of the top bar dropdowns', () => {
     expect(css).toMatch(/is-nav-full:not\(\.is-compact\) \.cosmic-navbar-selector-btn\s*\{[^}]*font-size:\s*12\.5px/)
     expect(css).toMatch(/is-nav-fit:not\(\.is-compact\) \.cosmic-navbar-selector-label\s*\{\s*max-width:\s*100px/)
   })
+  it('never lets a dropdown be narrower than its button, so neighbours do not overlap', () => {
+    expect(css).toMatch(/:not\(\.is-compact\) \.cosmos-level\s*\{\s*min-width:\s*44px/)
+    expect(css).toMatch(/\.cosmic-navbar-selector-container:not\(\.cosmos-level\)\s*\{\s*min-width:\s*64px/)
+    expect(css).toMatch(/is-nav-full:not\(\.is-compact\) \.cosmic-navbar-selector-container:not\(\.cosmos-level\)\s*\{\s*min-width:\s*96px/)
+  })
+  it('in full size the tabs give way first but keep room for a couple of tabs', () => {
+    expect(css).toMatch(/cosmic-tabs-scroll-area\s*\{\s*flex-shrink:\s*6;\s*min-width:\s*200px/)
+  })
 })

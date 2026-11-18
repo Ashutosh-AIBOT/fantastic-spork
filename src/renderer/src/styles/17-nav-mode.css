@@ -72,3 +72,11 @@
 .cosmic-navbar-selectors-group.is-nav-full:not(.is-compact) .cosmos-level .cosmic-navbar-selector-btn { min-width: 44px; }
 .cosmic-navbar-selectors-group.is-nav-full:not(.is-compact) .cosmic-navbar-selector-container:not(.cosmos-level) .cosmic-navbar-selector-btn { min-width: 96px; }
 .cosmic-navbar-selectors-group.is-nav-full:not(.is-compact) { gap: 6px; }
+/* No overlaps: a dropdown never gets narrower than its own button's smallest size, so neighbours never draw over each other (the bar shrinks the labels, then stops). */
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmos-level { min-width: 44px; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-container:not(.cosmos-level) { min-width: 64px; }
+.cosmic-navbar-selectors-group.is-nav-full:not(.is-compact) .cosmic-navbar-selector-container:not(.cosmos-level) { min-width: 96px; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-btn { box-sizing: border-box; width: 100%; }
+/* Full size gives the room to the dropdowns: the tabs next to them give way first but always keep enough width to show a couple of tabs. */
+.cosmic-tab-strip:has(.cosmic-navbar-selectors-group.is-nav-full:not(.is-compact)) .cosmic-navbar-selectors-group { flex-shrink: .3; }
+.cosmic-tab-strip:has(.cosmic-navbar-selectors-group.is-nav-full:not(.is-compact)) .cosmic-tabs-scroll-area { flex-shrink: 6; min-width: 200px; }
