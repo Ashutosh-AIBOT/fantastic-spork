@@ -1,3 +1,4 @@
+import { websiteTabPopupHandler } from './popup-policy'
 import { BrowserWindow, Rectangle, WebContentsView } from 'electron'
 import { log } from '../logging'
 import { applyChromeSessionTweaks } from './session-partition'
@@ -62,10 +63,7 @@ export class CustomLinkManager {
         view.webContents.on('destroyed', () => unwatch())
       }
 
-      view.webContents.setWindowOpenHandler(({ url: openUrl }) => {
-        void view?.webContents.loadURL(openUrl)
-        return { action: 'deny' }
-      })
+      view.webContents.setWindowOpenHandler(websiteTabPopupHandler(view.webContents))
       void view.webContents.loadURL(url)
       this.ctx.setView(key, view)
     } else {

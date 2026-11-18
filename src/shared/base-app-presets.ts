@@ -80,6 +80,11 @@ export function layoutItemsFor(layout: BaseAppLayoutKey | undefined, cardType?: 
   return cardType === 'auto_job_apply' ? JOB_PORTAL_ITEMS : getBaseLayoutItems(layout)
 }
 
+/** Any built-in tab by id: found in every layout and in the job portals. */
+export function findPresetItem(id: string): BaseAppPresetItem | undefined {
+  return [...Object.values(BASE_APP_PRESETS).flat(), ...JOB_PORTAL_ITEMS].find((p) => p.id === id)
+}
+
 export function getBaseLayoutItems(layout: BaseAppLayoutKey = DEFAULT_BASE_APP_LAYOUT): BaseAppPresetItem[] {
   return BASE_APP_PRESETS[layout] ?? BASE_APP_PRESETS[DEFAULT_BASE_APP_LAYOUT]
 }

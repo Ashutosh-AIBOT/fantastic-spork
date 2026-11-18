@@ -1,3 +1,4 @@
+import { websiteTabPopupHandler } from './popup-policy'
 import { WebContentsView } from 'electron'
 import type { AppId } from '../../shared/types'
 import { log } from '../logging'
@@ -98,10 +99,7 @@ export function createCardWebEmbedView(
     view.webContents.on('destroyed', () => unwatch())
   }
 
-  view.webContents.setWindowOpenHandler(({ url: openUrl }) => {
-    void view.webContents.loadURL(openUrl)
-    return { action: 'deny' }
-  })
+  view.webContents.setWindowOpenHandler(websiteTabPopupHandler(view.webContents))
   void view.webContents.loadURL(url)
   return view
 }

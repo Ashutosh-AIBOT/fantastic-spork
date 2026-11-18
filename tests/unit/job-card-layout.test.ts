@@ -11,3 +11,12 @@ describe('Auto Job Apply card tabs', () => {
     expect(layoutItemsFor('standard', 'freelance').map((i) => i.id)).toEqual(['slack', 'teams', 'whatsapp'])
   })
 })
+
+describe('findPresetItem', () => {
+  it('finds job portals and chat tabs by id', async () => {
+    const { findPresetItem } = await import('../../src/shared/base-app-presets')
+    expect(findPresetItem('naukri')?.url).toBe('https://www.naukri.com')
+    expect(findPresetItem('claude')?.url).toBe('https://claude.ai')
+    expect(findPresetItem('nope')).toBeUndefined()
+  })
+})

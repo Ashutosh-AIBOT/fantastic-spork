@@ -1,6 +1,6 @@
 import React from 'react'
 import CardLiveWebEmbed from '../CardLiveWebEmbed'
-import { BASE_APP_PRESETS } from '../../../../shared/base-app-presets'
+import { findPresetItem } from '../../../../shared/base-app-presets'
 
 import type { ContentData } from './use-workspace-content'
 
@@ -19,7 +19,7 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
     if (sel.startsWith('c:preset:')) {
       const presetId = sel.replace('c:preset:', '')
       linkKey = presetId
-      const presetItem = BASE_APP_PRESETS.full.find((p) => p.id === presetId)
+      const presetItem = findPresetItem(presetId)
       url = presetItem?.url || 'https://google.com'
       name = presetItem?.name || presetId
       icon = presetItem?.icon || '🌐'
