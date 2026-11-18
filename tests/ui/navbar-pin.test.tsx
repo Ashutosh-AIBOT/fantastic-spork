@@ -16,20 +16,23 @@ const bar = (
   />
 )
 
-afterEach(() => { cleanup(); useNavPin.setState({ pinned: false }) })
+afterEach(() => { cleanup(); useNavPin.setState({ size: 'compact' }) })
 
 describe('navbar pin', () => {
-  it('the six buttons are compact until pinned, and the pin button stays first', () => {
+  it('each click of the pin changes the size: small icons, fitted to the bar, full size, then back to icons; the pin stays first and changes colour', () => {
     const { container } = render(bar)
     const group = container.querySelector('.cosmic-navbar-selectors-group') as HTMLElement
-    expect(group.classList.contains('is-compact')).toBe(true)
-    expect(group.firstElementChild?.getAttribute('data-testid')).toBe('navbar-pin')
-    expect(screen.getByTestId('navbar-pin').getAttribute('aria-label')).toBe('Pin navbar buttons open')
-    fireEvent.click(screen.getByTestId('navbar-pin'))
-    expect(group.classList.contains('is-compact')).toBe(false)
-    expect(group.firstElementChild?.getAttribute('data-testid')).toBe('navbar-pin')
-    expect(screen.getByTestId('navbar-pin').getAttribute('aria-label')).toBe('Unpin navbar buttons')
-    fireEvent.click(screen.getByTestId('navbar-pin'))
+    const pin = (): HTMLElement => screen.getByTestId('navbar-pin')
+    const steps: Array<[string, boolean, RegExp]> = [['compact', true, /Small icons.*Fit all dropdowns/], ['fit', false, /Fitted to the bar.*full size/], ['full', false, /Full size.*small icons/]]
+    for (const [mode, compact, label] of steps) {
+      expect(pin().getAttribute('data-mode')).toBe(mode)
+      expect(group.classList.contains(`is-nav-${mode}`)).toBe(true)
+      expect(group.classList.contains('is-compact')).toBe(compact)
+      expect(pin().getAttribute('aria-label')).toMatch(label)
+      expect(group.firstElementChild?.getAttribute('data-testid')).toBe('navbar-pin')
+      fireEvent.click(pin())
+    }
+    expect(pin().getAttribute('data-mode')).toBe('compact')
     expect(group.classList.contains('is-compact')).toBe(true)
   })
   it('all buttons keep their names in the page (shown on hover or when pinned) and their order', () => {
@@ -37,10 +40,12 @@ describe('navbar pin', () => {
     const labels = [...container.querySelectorAll('.cosmic-navbar-selectors-group .cosmic-navbar-selector-label')].map((e) => e.textContent)
     expect(labels).toEqual(['Milky Way', 'Orion Spur (Orion Arm)', 'Solar System', 'Earth', 'Planet People', 'Test Person', 'Working Space', 'Orbit', 'Individual Profile Cards', 'All Profiles', 'All Domains', 'Select Card'])
   })
-  it('the choice is remembered', () => {
-    useNavPin.getState().toggle()
-    expect(localStorage.getItem('cosmic:nav-pinned')).toBe('1')
-    useNavPin.getState().toggle()
-    expect(localStorage.getItem('cosmic:nav-pinned')).toBe('0')
+  it('the size is remembered and an old pinned choice becomes the fitted size', () => {
+    useNavPin.getState().cycle()
+    expect(localStorage.getItem('cosmic:nav-size')).toBe('fit')
+    useNavPin.getState().cycle()
+    expect(localStorage.getItem('cosmic:nav-size')).toBe('full')
+    useNavPin.getState().cycle()
+    expect(localStorage.getItem('cosmic:nav-size')).toBe('compact')
   })
 })
