@@ -5,7 +5,8 @@ import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useCardsMode } from '../../../lib/cards-mode'
-import { CardsModeButton, CompanyButton, DomainsButton, NavModeButton } from '../nav-mode'
+import { CardsModeButton, CompanyButton, DomainsButton, NavModeButton, PinNavButton } from '../nav-mode'
+import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
@@ -13,6 +14,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, activeProjectName, activeProjectId, onSelectProject, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, cardDropdownOpen, setCardDropdownOpen, profileDropdownRef, cardDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
   const domains = useDomainPick()
+  const pinned = useNavPin((st) => st.pinned)
   const specialKind = activeProfile ? profileKind(activeProfile) : null
   /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
   const special = specialKind === 'observer' || specialKind === 'global'
@@ -22,7 +24,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
     <>
         <div className="cosmic-tab-strip" role="tablist">
           {/* Top Navbar Selectors: 1. Profile Dropdown, 2. Respective Project Card Dropdown */}
-          <div className="cosmic-navbar-selectors-group">
+          <div className={`cosmic-navbar-selectors-group${pinned ? '' : ' is-compact'}`}>
+            <PinNavButton />
             <NavModeButton />
             {!home && (
               <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} />
@@ -42,13 +45,12 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                 aria-label="Profile selector"
                 aria-expanded={profileDropdownOpen}
               >
-                <span className="cosmic-navbar-selector-icon">👤</span>
+                <span className="cosmic-navbar-selector-icon">🙂</span>
                 <span className="cosmic-navbar-selector-label">
                   {activeProfile ? (activeProfile.customName || activeProfile.displayName) : 'All Profiles'}
                 </span>
                 <span className="cosmic-navbar-selector-arrow">▾</span>
               </button>
-    
               {profileDropdownOpen && (
                 <div className="cosmic-navbar-dropdown-menu" role="menu">
                   {activeCompany && (
@@ -113,7 +115,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                 aria-label="Project card selector"
                 aria-expanded={cardDropdownOpen}
               >
-                <span className="cosmic-navbar-selector-icon">📁</span>
+                <span className="cosmic-navbar-selector-icon">🎴</span>
                 <span className="cosmic-navbar-selector-label">
                   {special ? specialName : activeProjectName || 'Select Card'}
                 </span>

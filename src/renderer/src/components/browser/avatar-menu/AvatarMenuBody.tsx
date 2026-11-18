@@ -100,7 +100,7 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
         {switchDomain && !domainLocked ? (
           <div className="avatar-card-list" data-testid="menu-domain-list">
             <MenuItem icon="🧭" label="All Domains" active={!currentDomain} onClick={() => { domains.setFilter(null); setSwitchDomain(false) }} testId="menu-domain-none" />
-            {KNOWLEDGE_DOMAINS.map((d) => <MenuItem key={d.n} icon="" label={d.name} active={currentDomain?.n === d.n} onClick={() => { domains.setFilter(d.n); setSwitchDomain(false) }} testId={`menu-domain-${d.n}`} />)}
+            {KNOWLEDGE_DOMAINS.map((d) => <MenuItem key={d.n} icon="" label={`${d.n}. ${d.name}`} active={currentDomain?.n === d.n} onClick={() => { domains.setFilter(d.n); setSwitchDomain(false) }} testId={`menu-domain-${d.n}`} />)}
           </div>
         ) : null}
       </MenuSection>

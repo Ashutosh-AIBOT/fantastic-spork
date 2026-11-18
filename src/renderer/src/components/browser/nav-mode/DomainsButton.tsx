@@ -17,19 +17,19 @@ export function DomainsButton({ locked = false }: { locked?: boolean }): React.J
     return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc) }
   }, [open])
   const want = q.trim().toLowerCase()
-  const shown = locked ? [] : KNOWLEDGE_DOMAINS.filter((d) => !want || d.name.toLowerCase().includes(want) || d.group.toLowerCase().includes(want))
+  const shown = locked ? [] : KNOWLEDGE_DOMAINS.filter((d) => !want || d.name.toLowerCase().includes(want) || d.group.toLowerCase().includes(want) || String(d.n) === want)
   const groups = [...new Set(shown.map((d) => d.group))]
   const choose = (n: number | null): void => { if (!locked) saved.setFilter(n); setOpen(false); setQ('') }
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Domain selector" aria-expanded={open} title="Show the cards of one knowledge domain" data-testid="domains-btn" onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">🧭</span>
+        <span className="cosmic-navbar-selector-icon">🌍</span>
         <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : 'All Domains'}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu domains-menu" role="menu">
-          <input className="domains-search" autoFocus placeholder={`Search ${KNOWLEDGE_DOMAINS.length} domains`} disabled={locked} value={q} onChange={(e) => setQ(e.target.value)} data-testid="domains-search" />
+          <input className="domains-search" autoFocus placeholder={`Search ${KNOWLEDGE_DOMAINS.length} domains or type a number`} disabled={locked} value={q} onChange={(e) => setQ(e.target.value)} data-testid="domains-search" />
           <div className="domains-list">
             <button type="button" className={`cosmic-navbar-dropdown-item${!chosen ? ' is-selected' : ''}`} onClick={() => choose(null)} data-testid="domain-none"><span>All Domains</span>{!chosen ? <span className="cosmic-navbar-check">✓</span> : null}</button>
             {groups.map((g) => (
@@ -37,7 +37,7 @@ export function DomainsButton({ locked = false }: { locked?: boolean }): React.J
                 <div className="cosmic-navbar-section-header">{g}</div>
                 {shown.filter((d) => d.group === g).map((d) => (
                   <button key={d.n} type="button" className={`cosmic-navbar-dropdown-item${chosen?.n === d.n ? ' is-selected' : ''}`} onClick={() => choose(d.n)} data-testid={`domain-${d.n}`}>
-                    <span>{d.name} <small className="nav-mode-hint">{d.sources}</small></span>
+                    <span><small className="nav-mode-hint domain-no">{d.n}</small> {d.name}</span>
                     {chosen?.n === d.n ? <span className="cosmic-navbar-check">✓</span> : null}
                   </button>
                 ))}
