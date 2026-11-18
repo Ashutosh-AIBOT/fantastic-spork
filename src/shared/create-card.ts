@@ -25,6 +25,8 @@ export function buildCardProject(input: { name: string; profile: Profile; cardTy
     id, name, clientName: name, profileId: input.profile.id,
     teamId: real?.teamId ?? `pending-${id}`, teamName: real?.teamName ?? name,
     appId: 'slack', tokenSource: 'oauth', sourcePreference: 'browser_only', sources: [], monitors: [],
+    // A new card starts with no powers switched on: Slack, Teams, WhatsApp and the rest are integrated only after Add Power. (Cards without this record are old cards that keep working unchanged.)
+    powers: {},
     cardType, createdAt: new Date(now()).toISOString()
   }
 }

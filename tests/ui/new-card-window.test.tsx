@@ -56,7 +56,7 @@ describe('The create-card window', () => {
     fireEvent.change(screen.getByTestId('new-card-domain'), { target: { value: '31' } })
     expect(submit.disabled).toBe(false)
     await act(async () => { fireEvent.click(submit) })
-    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ name: 'Acme Redesign', clientName: 'Acme Redesign', profileId: 'p1', cardType: 'freelance' }))
+    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ name: 'Acme Redesign', clientName: 'Acme Redesign', profileId: 'p1', cardType: 'freelance', powers: {} }))
     const id = (upsert.mock.calls[0] as unknown as [{ id: string }])[0].id
     expect(useDomainPick.getState().byCard[id]).toBe(31)
     expect(syncNow).toHaveBeenCalledWith(id)

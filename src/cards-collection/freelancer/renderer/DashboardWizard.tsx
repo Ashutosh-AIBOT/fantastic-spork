@@ -438,7 +438,7 @@ export default function DashboardWizard({
         tokenSource: sourceType === 'browser' ? 'oauth' : (target?.project.tokenSource ?? 'manual'),
         manualTokenKey: sourceType === 'browser' ? undefined : (savedKey || target?.project.manualTokenKey),
         sourcePreference: sourceType === 'browser' ? 'browser_only' : 'token_first',
-        sources: browserSources,
+        sources: browserSources, powers: target ? target.project.powers : {},
         monitors:
           sourceType === 'browser'
             ? monitors

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildCardProject, pickCardProfile } from '../../src/shared/create-card'
+import { anyPowerOn, isGated, isPowerOn, setPower } from '../../src/shared/powers'
 import type { Profile } from '../../src/shared/types'
 
 const p = (id: string, accountScope: string, apps: unknown = {}): Profile => ({ id, displayName: id, customName: id, accountScope, apps } as unknown as Profile)
@@ -38,5 +39,14 @@ describe('buildCardProject', () => {
   it('builds only card types that are built; a Coming soon type is refused', () => {
     expect(buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'freelance', ...fixed }).cardType).toBe('freelance')
     expect(() => buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'blog_writing', ...fixed })).toThrow(/coming soon/i)
+  })
+  it('starts every new card with no powers on, so no site is integrated until Add Power', () => {
+    const c = buildCardProject({ name: 'X', profile: p('i', 'individual'), ...fixed })
+    expect(c.powers).toEqual({})
+    expect(isGated(c.powers)).toBe(true)
+    expect(isPowerOn(c.powers, 'slack')).toBe(false)
+    expect(isPowerOn(c.powers, 'teams')).toBe(false)
+    expect(anyPowerOn(c.powers)).toBe(false)
+    expect(isPowerOn(setPower(c.powers, 'slack', true, new Date()), 'slack')).toBe(true)
   })
 })
