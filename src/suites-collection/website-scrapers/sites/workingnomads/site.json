@@ -1,0 +1,12 @@
+{
+  "id": "workingnomads",
+  "name": "Working Nomads",
+  "host": "workingnomads.com",
+  "method": "api",
+  "robots": "allowed",
+  "tos": "unknown",
+  "needsAccount": false,
+  "status": "custom",
+  "verifiedAt": "2026-11-18",
+  "quirks": ["Public feed, no login. Credit the source and link back to the job page."]
+}

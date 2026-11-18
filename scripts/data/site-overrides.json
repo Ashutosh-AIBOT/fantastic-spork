@@ -5,6 +5,9 @@
   "arxiv-org": {
     "status": "custom"
   },
+  "himalayas": {
+    "status": "custom"
+  },
   "hn-hiring": {
     "status": "custom"
   },
@@ -15,6 +18,9 @@
     "status": "custom"
   },
   "weworkremotely": {
+    "status": "custom"
+  },
+  "workingnomads": {
     "status": "custom"
   }
 }

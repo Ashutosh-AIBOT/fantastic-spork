@@ -209383,6 +209383,22 @@
         "error": null
       }
     ],
+    "workingnomads": [
+      {
+        "id": "workingnomads",
+        "name": "Working Nomads jobs",
+        "url": "https://www.workingnomads.com/api/exposed_jobs/",
+        "use": "Remote jobs",
+        "section": "Job portal",
+        "sectionKind": "job",
+        "sourceType": null,
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
     "workingnomads-com": [
       {
         "id": "workingnomads-com-43-122",

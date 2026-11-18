@@ -29275,7 +29275,7 @@
       "url": "https://himalayas.app",
       "kind": "job",
       "domain": null,
-      "status": "blocked"
+      "status": "custom"
     },
     {
       "id": "himalayas-app",
@@ -73871,6 +73871,15 @@
       "kind": "source",
       "domain": 33,
       "status": "pending"
+    },
+    {
+      "id": "workingnomads",
+      "name": "Working Nomads",
+      "host": "workingnomads.com",
+      "url": "https://workingnomads.com",
+      "kind": "job",
+      "domain": null,
+      "status": "custom"
     },
     {
       "id": "workingnomads-com",
