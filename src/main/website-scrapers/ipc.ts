@@ -14,7 +14,8 @@ import { traceHub } from '../trace'
 
 const loaders: Record<string, () => Promise<unknown>> = { ...sourceSites, ...jobSites }
 const FEEDS = new Set(['weworkremotely', 'arxiv-org', 'himalayas'])
-const RUNG = (feed: boolean): 'api' | 'feed' => (feed ? 'feed' : 'api')
+/** How a site is read: a feed, a public API, or its server-rendered listing page. */
+const RUNG = (id: string): 'api' | 'feed' | 'listing' => (FEEDS.has(id) ? 'feed' : id === 'internshala' ? 'listing' : 'api')
 
 const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
@@ -37,7 +38,7 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
       http: createFetcher({ limiter, robots }), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites,
-      load: async (id) => adaptSite(id, await loaders[id]!(), RUNG(FEEDS.has(id))),
+      load: async (id) => adaptSite(id, await loaders[id]!(), RUNG(id)),
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)

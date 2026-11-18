@@ -1,0 +1,12 @@
+{
+  "id": "internshala",
+  "name": "Internshala",
+  "host": "internshala.com",
+  "method": "listing",
+  "robots": "allowed",
+  "tos": "unknown",
+  "needsAccount": false,
+  "status": "custom",
+  "india": true,
+  "quirks": ["Server-rendered listing pages; job and internship cards. Applying needs the person's own Internshala login, done in their own tab."]
+}
