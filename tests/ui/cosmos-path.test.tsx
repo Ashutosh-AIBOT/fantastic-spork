@@ -8,7 +8,7 @@ import { HOME_PATH } from '../../src/shared/cosmos'
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }) })
 afterEach(cleanup)
 
-const open = (testId: string): string[] => { fireEvent.click(screen.getByTestId(testId)); return screen.getAllByRole('menuitemradio').map((b) => b.textContent ?? '') }
+const open = (testId: string): string[] => { fireEvent.click(screen.getByTestId(testId)); return screen.getAllByRole('menuitemradio').filter((b) => !b.getAttribute('data-testid')?.startsWith('cosmos-info')).map((b) => b.textContent ?? '') }
 const choose = (testId: string, name: RegExp): void => { fireEvent.click(screen.getByTestId(testId)); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
 describe('Cosmic path dropdowns', () => {
