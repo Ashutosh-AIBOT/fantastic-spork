@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import { CosmosPath } from '../../src/renderer/src/components/browser/nav-mode'
@@ -49,14 +51,22 @@ describe('Galaxy dropdown › Information', () => {
     fireEvent.click(screen.getByTestId('info-close'))
     expect(screen.queryByTestId('info-page')).toBeNull()
   })
-  it('hides the top bar dropdowns while a Universe page is open and shows them again after', () => {
+  it('keeps the Galaxy dropdown and the pin while a Universe page is open, hides only the dropdowns after it and the card tabs, and brings them back after', () => {
     const { container } = render(<><OmniboxBar currentUrl="cosmic://newtab" activeCompany={company as never} companies={[company] as never} activeProfile={indiv} profiles={[indiv]} activeProjectId="" activeProjectName="" allProjects={[]}
       onNavigate={vi.fn()} onGoBack={vi.fn()} onGoForward={vi.fn()} onReload={vi.fn()} onSelectCompany={vi.fn()} onCreateCompany={vi.fn()} onSelectProfile={vi.fn()} onSelectProject={vi.fn()} onToggleFullScreen={vi.fn()} onOpenObservability={vi.fn()} /><CosmosInfoHost /></>)
     const group = container.querySelector('.cosmic-navbar-selectors-group') as HTMLElement
+    const tabs = container.querySelector('.cosmic-tabs-scroll-area') as HTMLElement
     expect(group.classList.contains('is-info')).toBe(false)
+    expect(tabs.style.display).not.toBe('none')
     act(() => useCosmosInfo.getState().open('about'))
     expect(group.classList.contains('is-info')).toBe(true)
+    expect(tabs.style.display).toBe('none')
+    expect(screen.getByTestId('cosmos-galaxy')).toBeTruthy()
+    // the css keeps only the container that holds the Galaxy dropdown
+    const css = readFileSync(join(process.cwd(), 'src/renderer/src/styles/21-cosmos-info.css'), 'utf8')
+    expect(css).toMatch(/is-info \.cosmic-navbar-selector-container:not\(:has\(\[data-testid="cosmos-galaxy"\]\)\)\s*\{\s*display:\s*none/)
     act(() => useCosmosInfo.getState().close())
     expect(group.classList.contains('is-info')).toBe(false)
+    expect(tabs.style.display).not.toBe('none')
   })
 })

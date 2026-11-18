@@ -119,7 +119,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
           </div>
     
           {/* Scrollable Tabs Container with Chrome/Brave-style flex shrinking & wheel scroll */}
-          <div className="cosmic-tabs-scroll-area" ref={tabsScrollRef} onWheel={handleTabsWheel} style={setup ? { display: 'none' } : undefined}>
+          <div className="cosmic-tabs-scroll-area" ref={tabsScrollRef} onWheel={handleTabsWheel} style={setup || info ? { display: 'none' } : undefined}>
     
             {/* If an active project is selected, project its inner workspace sections as tabs */}
             {!home && !hubMode && cardTabs && cardTabs.length > 0 && (

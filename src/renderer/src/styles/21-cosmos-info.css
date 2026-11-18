@@ -1,5 +1,6 @@
 /* The Universe pages (About and Health): a full-screen reading page under the top bar. */
-.cosmic-navbar-selectors-group.is-info .cosmic-navbar-selector-container { display: none; }
+/* Only the dropdowns after the one that opened the page are hidden: the Galaxy dropdown stays, so the person can change it while reading. The card tabs hide too (they belong to a profile and a card). */
+.cosmic-navbar-selectors-group.is-info .cosmic-navbar-selector-container:not(:has([data-testid="cosmos-galaxy"])) { display: none; }
 .cosmos-info-section { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .info-page { position: fixed; inset: 112px 0 0 0; z-index: 45; display: flex; flex-direction: column; background: radial-gradient(1200px 600px at 75% -10%, rgba(99, 102, 241, .13), transparent 60%), #090d17; color: #e6eaf2; }
 .info-head { flex: none; display: flex; align-items: center; gap: 24px; padding: 16px 32px; border-bottom: 1px solid rgba(148, 163, 184, .16); background: rgba(13, 18, 32, .85); backdrop-filter: blur(6px); }
