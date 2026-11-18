@@ -51,6 +51,14 @@ Between two people, the one who loves most feels most, and that person is the lu
 Here is the simple truth: pour the same effort into anyone else in the world, and two minutes of talking will never make you feel what that one person does. No amount of time, no amount of words, will ever replicate that feeling. It does not scale. It does not transfer.
 
 So if you have that person, the one for whom you feel it, you are the lucky one. Try your best. Not because love requires it, but because it is the only thing that feels right.`
+  },
+  {
+    id: 'quote-8',
+    text: `Time will erase the names people praise and turn great achievements to forgotten days. Kingdoms will crumble and legends will fade, while yesterday's heroes become shadows and shade.
+
+So tell me: what remains when the applause disappears? What survives the passing of decades and years? Not the promises spoken, not the admiration we gain, but the wisdom we gather and the lessons that remain.
+
+One day everything I possess may return to nothing, and everything I achieve may be forgotten by the world. But while I still have the freedom to choose my next step, I will not surrender that choice to regret, fear, or the expectations.`
   }
 ]
 
