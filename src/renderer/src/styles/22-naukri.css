@@ -48,3 +48,19 @@
 .nk-perms small { grid-column: 1 / -1; color: var(--text-muted); }
 .nk-on { color: #4ade80; font-weight: 700; }
 .nk-off { color: #f87171; font-weight: 700; }
+
+/* Full-size pages: the page fills the modal, the cards scroll under a fixed header. */
+.nk-full { height: 100%; box-sizing: border-box; overflow: hidden; }
+.nk-scroll { flex: 1; min-height: 0; overflow: auto; padding-right: 4px; }
+.nk-stats { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.nk-stats > div:not(.nk-live) { padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; }
+.nk-stats b { font-size: 18px; }
+.nk-stats span { color: var(--text-muted); font-size: 11px; }
+.nk-live { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: rgba(37, 99, 235, 0.14); color: #93c5fd; font-size: 12px; overflow: hidden; }
+.nk-live i { position: absolute; left: 0; bottom: 0; height: 3px; background: #3b82f6; transition: width 0.4s; }
+.nk-dot { width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; animation: nk-pulse 1.2s infinite; }
+@keyframes nk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.nk-card.is-fresh { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35); animation: nk-in 0.6s ease-out; }
+@keyframes nk-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.nk-new { margin-right: 6px; padding: 1px 6px; border-radius: 6px; background: #16a34a; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; vertical-align: 1px; }
+.nk-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }

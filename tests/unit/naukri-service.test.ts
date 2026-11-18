@@ -44,16 +44,29 @@ describe('naukri service', () => {
   it('scheduler runs only when on and due', async () => {
     const { io } = mem(); let t = Date.parse('2026-11-18T10:00:00Z'); const calls: string[] = []
     const svc = createNaukriService({ http: okHttp(calls), io, parse: parseSearch, now: () => t })
+    await svc.saveSettings({ enabled: false, searches: ['python'], pagesPerSearch: 1 })
     expect(await svc.tick()).toBe(false)
-    await svc.saveSettings({ enabled: true, everyMinutes: 60, searches: ['python'], pagesPerSearch: 1 })
+    await svc.saveSettings({ enabled: true, everyMinutes: 60 })
     expect(await svc.tick()).toBe(true)
     await new Promise((r) => setTimeout(r, 10))
     t += 30 * 60_000; expect(await svc.tick()).toBe(false)
     t += 31 * 60_000; expect(await svc.tick()).toBe(true)
   })
-  it('cleans settings: ranges, safe search words, apply off by default', () => {
-    expect(DEFAULT_SETTINGS.applyEnabled).toBe(false)
+  it('cleans settings: ranges, safe search words, schedule on and apply off by default', () => {
+    expect(DEFAULT_SETTINGS).toMatchObject({ enabled: true, applyEnabled: false })
     const c = cleanSettings({ everyMinutes: 5, pagesPerSearch: 99, searches: ['Python Dev!', '../x', ''], dailyApplyCap: 500 }, DEFAULT_SETTINGS)
     expect(c).toMatchObject({ everyMinutes: 30, pagesPerSearch: 4, searches: ['python-dev', 'x'], dailyApplyCap: 50 })
+  })
+  it('tells the screens on every step and shows progress while running', async () => {
+    const { io } = mem(); let changes = 0; const seen: Array<string | undefined> = []
+    let svc: ReturnType<typeof createNaukriService>
+    const http = { get: async (u: string) => { seen.push((await svc.state()).progress?.label); return { status: 200, body: html, finalUrl: u, contentType: '' } } }
+    svc = createNaukriService({ http, io, parse: parseSearch, onChange: () => { changes += 1 } })
+    await svc.saveSettings({ searches: ['python', 'data-analyst'], pagesPerSearch: 1 })
+    const before = changes
+    await svc.run('manual')
+    expect(seen).toEqual(['Reading "python" page 1', 'Reading "data-analyst" page 1'])
+    expect(changes - before).toBeGreaterThanOrEqual(4)
+    expect((await svc.state()).progress).toBeNull()
   })
 })

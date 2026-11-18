@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-
+import { useTabUrl } from '../../../renderer/src/lib/tab-url'
 interface CardLiveWebEmbedProps {
   projectId?: string
   profileId?: string
@@ -12,10 +12,10 @@ export default function CardLiveWebEmbed({
   projectId,
   profileId,
   linkId,
-  url,
+  url: tabUrl,
   hidden = false
 }: CardLiveWebEmbedProps): React.JSX.Element {
-  const containerRef = useRef<HTMLDivElement>(null)
+  const url = useTabUrl((s) => s.urls[`${projectId}:${linkId}`]) ?? tabUrl; const containerRef = useRef<HTMLDivElement>(null)
   const embedRef = useRef<HTMLDivElement>(null)
   const [useIframeFallback, setUseIframeFallback] = useState(false)
 

@@ -51,6 +51,8 @@ export interface SiteSuiteManifest {
   description?: string
   capabilities?: SuiteCapability[]
   commands?: SuiteCommand[]
+  /** The control panel and its pages open nearly full-window. */
+  wide?: boolean
   /** Extra pages shown in the right rail before the control button. */
   views?: SuiteView[]
   /** Existing backend platform adapter this suite uses, when it has one (slack | teams | whatsapp). */

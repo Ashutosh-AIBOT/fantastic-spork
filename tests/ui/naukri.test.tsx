@@ -8,7 +8,7 @@ const NOW = new Date().toISOString()
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/job-1', postedText: 'Just now', salaryText: null, snippet: '', firstSeen: NOW, lastSeen: NOW, score: 70, reasons: ['Title has python'], ...o })
 const jobs = [job({ title: 'Python Developer', score: 90 }), job({ title: 'Data Analyst', postedText: '1 day ago', score: 40, company: 'Zed', remote: true }), job({ title: 'AI Engineer', postedText: 'Few hours ago', score: 80 })]
 const state = (o: Partial<NaukriState> = {}): NaukriState => ({
-  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, applyEnabled: false, dailyApplyCap: 15 }, jobs, running: false, nextRunAt: null, profileReady: true,
+  settings: { enabled: false, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, applyEnabled: false, dailyApplyCap: 15 }, jobs, running: false, progress: null, nextRunAt: null, profileReady: true,
   runs: [{ at: NOW, trigger: 'manual', durationMs: 12000, searches: ['python'], scanned: 40, fresh: 3, blocked: null, newTitles: ['Python Developer · Acme'] }], ...o
 })
 const saveSettings = vi.fn(async () => ({ ok: true as const, value: state().settings }))
@@ -43,7 +43,7 @@ describe('Naukri jobs page', () => {
   it('Open sends the job address to the opener', async () => {
     const open = vi.fn(); render(<NaukriJobsPage onOpenUrl={open} />)
     await waitFor(() => screen.getAllByTestId('naukri-job-card'))
-    fireEvent.click(screen.getAllByText('Open')[0]); expect(open).toHaveBeenCalledWith('https://www.naukri.com/job-1')
+    fireEvent.click(screen.getAllByText('Open in Naukri')[0]); expect(open).toHaveBeenCalledWith('https://www.naukri.com/job-1')
   })
   it('Run now calls the service; empty and blocked states say what is wrong', async () => {
     render(<NaukriJobsPage />)

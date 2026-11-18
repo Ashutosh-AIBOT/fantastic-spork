@@ -5,11 +5,11 @@ import { ago } from './format'
 const tone = (s: number): string => (s >= 70 ? 'nk-score is-high' : s >= 40 ? 'nk-score is-mid' : 'nk-score')
 
 /** One saved job: title, company, facts, skills, why it fits, when Naukri posted it and when the app found it. */
-export function JobCard({ job, now, onOpen }: { job: NaukriJobView; now: number; onOpen: (url: string) => void }): React.JSX.Element {
+export function JobCard({ job, now, fresh = false, onOpen }: { job: NaukriJobView; now: number; fresh?: boolean; onOpen: (url: string) => void }): React.JSX.Element {
   return (
-    <article className="nk-card" data-testid="naukri-job-card">
+    <article className={fresh ? 'nk-card is-fresh' : 'nk-card'} data-testid="naukri-job-card">
       <header className="nk-card-head">
-        <h4 title={job.title}>{job.title}</h4>
+        <h4 title={job.title}>{fresh ? <em className="nk-new">NEW</em> : null}{job.title}</h4>
         <span className={tone(job.score)} title={job.reasons.join(' · ') || 'No match reasons'}>{job.score}</span>
       </header>
       <p className="nk-company">{job.company || 'Company not shown'}</p>
@@ -21,7 +21,7 @@ export function JobCard({ job, now, onOpen }: { job: NaukriJobView; now: number;
       <footer className="nk-card-foot">
         <span className={job.postedText?.toLowerCase() === 'just now' ? 'nk-posted is-new' : 'nk-posted'}>Posted: {job.postedText ?? 'unknown'}</span>
         <span className="nk-found">Found {ago(job.firstSeen, now)}</span>
-        <button type="button" onClick={() => onOpen(job.url)}>Open</button>
+        <button type="button" onClick={() => onOpen(job.url)} title="Open this job in your Naukri tab">Open in Naukri</button>
       </footer>
     </article>
   )

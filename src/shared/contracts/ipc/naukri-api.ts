@@ -30,9 +30,12 @@ export interface NaukriRunLog {
   newTitles: string[]
 }
 
+/** How far a run in progress has got: the page being read out of all pages. */
+export interface NaukriProgress { done: number; total: number; label: string }
+
 export interface NaukriState {
   settings: NaukriSettings; jobs: NaukriJobView[]; runs: NaukriRunLog[]
-  running: boolean; nextRunAt: string | null; profileReady: boolean
+  running: boolean; progress: NaukriProgress | null; nextRunAt: string | null; profileReady: boolean
 }
 
 /** window.api.naukri: the Naukri suite's data and actions. Validation happens in main. */
@@ -40,4 +43,6 @@ export interface NaukriApi {
   state: () => Promise<NaukriResult<NaukriState>>
   run: () => Promise<NaukriResult<NaukriRunLog | null>>
   saveSettings: (patch: Partial<NaukriSettings>) => Promise<NaukriResult<NaukriSettings>>
+  /** Called whenever the service changes (a run starts, moves on or ends; settings saved). Returns the unsubscribe. */
+  onChanged: (cb: () => void) => () => void
 }

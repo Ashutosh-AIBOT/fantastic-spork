@@ -1,5 +1,5 @@
 import { mergeJobs, scoreJob, type IndexedJob, type JobItem, type MatchProfile } from '../../suites-collection/jobportals-scrapper/shared-jobportal'
-import type { NaukriJobView, NaukriRunLog, NaukriSettings, NaukriState } from '../../shared/ipc-contract'
+import type { NaukriJobView, NaukriProgress, NaukriRunLog, NaukriSettings, NaukriState } from '../../shared/ipc-contract'
 import type { PoliteHttp } from '../../suites-collection/website-scrapers/shared-website-scraper'
 
 export interface NaukriDeps {
@@ -10,6 +10,8 @@ export interface NaukriDeps {
   parse: (html: string, siteId: string, sourceId: string, now: () => number) => JobItem[]
   now?: () => number
   log?: (message: string, meta?: Record<string, unknown>) => void
+  /** Tells the screens something changed (run started, moved on, ended; settings saved). */
+  onChange?: () => void
 }
 
 interface Stored { settings: NaukriSettings; jobs: IndexedJob[]; runs: NaukriRunLog[] }
@@ -20,7 +22,7 @@ const PROFILE = 'job-profile.json'
 const MAX_RUNS = 100
 export const DEFAULT_SEARCHES = ['python-developer', 'data-scientist', 'machine-learning-engineer', 'generative-ai-engineer', 'ai-engineer', 'data-analyst']
 
-export const DEFAULT_SETTINGS: NaukriSettings = { enabled: false, everyMinutes: 60, searches: DEFAULT_SEARCHES, pagesPerSearch: 2, keep: 200, applyEnabled: false, dailyApplyCap: 15 }
+export const DEFAULT_SETTINGS: NaukriSettings = { enabled: true, everyMinutes: 60, searches: DEFAULT_SEARCHES, pagesPerSearch: 2, keep: 200, applyEnabled: false, dailyApplyCap: 15 }
 
 const pageUrl = (slug: string, page: number): string => `https://www.naukri.com/${slug}-jobs${page > 1 ? `-${page}` : ''}?jobAge=1&sort=f&experience=1`
 
@@ -43,6 +45,8 @@ export function cleanSettings(patch: Partial<NaukriSettings>, base: NaukriSettin
 export function createNaukriService(d: NaukriDeps) {
   const now = d.now ?? Date.now
   let running = false
+  let progress: NaukriProgress | null = null
+  const changed = (): void => d.onChange?.()
   let stored: Stored | null = null
   const load = async (): Promise<Stored> => {
     if (stored) return stored
@@ -64,24 +68,28 @@ export function createNaukriService(d: NaukriDeps) {
   return {
     async state(): Promise<NaukriState> {
       const s = await load(); const p = await profile()
-      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null)), runs: s.runs, running, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
+      return { settings: s.settings, jobs: s.jobs.filter((j) => !j.closed).map((j) => view(j, p?.match ?? null)), runs: s.runs, running, progress, nextRunAt: nextRunAt(s), profileReady: Boolean(p?.match) }
     },
     async saveSettings(patch: Partial<NaukriSettings>): Promise<NaukriSettings> {
       const s = await load(); const settings = cleanSettings(patch, s.settings)
-      await save({ ...s, settings }); return settings
+      await save({ ...s, settings }); changed(); return settings
     },
     /** One run over every search word, slowly, one page at a time. Stops at a bot check and says so in the log. */
     async run(trigger: 'manual' | 'schedule' = 'manual'): Promise<NaukriRunLog | null> {
       if (running) return null
       running = true
       const started = now()
+      changed()
       try {
         const s = await load(); const p = await profile()
         const searches = s.settings.searches.length ? s.settings.searches : p?.searches ?? DEFAULT_SEARCHES
         const found = new Map<string, JobItem>()
+        const total = searches.length * s.settings.pagesPerSearch
         let blocked: string | null = null
         for (const slug of searches) {
           for (let page = 1; page <= s.settings.pagesPerSearch && !blocked; page += 1) {
+            progress = { done: searches.indexOf(slug) * s.settings.pagesPerSearch + page - 1, total, label: `Reading "${slug}" page ${page}` }
+            changed()
             const res = await d.http.get(pageUrl(slug, page), { timeoutMs: 45000 })
             if (res.status === 403 || res.status === 429) { blocked = `Naukri showed a check on "${slug}" page ${page}; the run stopped`; break }
             d.parse(res.body, 'naukri', 'naukri', now).forEach((j) => found.set(j.hash, j))
@@ -96,7 +104,7 @@ export function createNaukriService(d: NaukriDeps) {
         const log: NaukriRunLog = { at, trigger, durationMs: now() - started, searches, scanned: found.size, fresh: fresh.length, blocked, newTitles: fresh.slice(0, 30).map((j) => `${j.title} · ${j.company}`) }
         await save({ ...s, jobs, runs: [log, ...s.runs].slice(0, MAX_RUNS) })
         return log
-      } finally { running = false }
+      } finally { running = false; progress = null; changed() }
     },
     /** Called every minute: runs when the schedule is on and the interval has passed since the last run. */
     async tick(): Promise<boolean> {

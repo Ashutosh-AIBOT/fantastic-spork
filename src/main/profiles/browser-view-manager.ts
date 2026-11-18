@@ -46,7 +46,7 @@ import {
 } from './card-session-verifier'
 import { cardViewKey, resolveViewForApp, viewKey } from './view-resolver'
 import { readPageTitleFromView, readSlackContextFromView } from './view-page-reader'
-import { createCardWebEmbedView, navigateCardEmbedApp } from './card-embed-runner'
+import { createCardWebEmbedView, loadIfRequested, navigateCardEmbedApp } from './card-embed-runner'
 
 export { viewKey, cardViewKey, customLinkKey }
 
@@ -86,6 +86,7 @@ export function applyAppTweaks(appId: AppId, wc: WebContents): void {
  */
 export class BrowserViewManager {
   private readonly views = new Map<string, WebContentsView>()
+  private readonly requestedUrls = new Map<string, string>()
   private activeKey: string | null = null
   private secondaryKey: string | null = null
   private cardEmbedKey: string | null = null
@@ -647,12 +648,8 @@ export class BrowserViewManager {
     if (!view || view.webContents.isDestroyed()) {
       view = createCardWebEmbedView(profileId, linkId, url)
       this.views.set(key, view)
-    } else {
-      const currentUrl = view.webContents.getURL()
-      if (!currentUrl || currentUrl === 'about:blank') {
-        void view.webContents.loadURL(url)
-      }
-    }
+      this.requestedUrls.set(key, url)
+    } else loadIfRequested(this.requestedUrls, key, view, url)
 
     if (this.activeKey) {
       const activeView = this.views.get(this.activeKey)

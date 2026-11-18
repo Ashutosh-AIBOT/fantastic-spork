@@ -103,3 +103,11 @@ export function createCardWebEmbedView(
   void view.webContents.loadURL(url)
   return view
 }
+
+/** A website tab asked for an address: load it when the view is blank, or when the address changed since the last request (for example a job opened from the Jobs page). */
+export function loadIfRequested(seen: Map<string, string>, key: string, view: WebContentsView, url: string): void {
+  const changed = seen.has(key) && seen.get(key) !== url
+  seen.set(key, url)
+  const current = view.webContents.getURL()
+  if (!current || current === 'about:blank' || changed) void view.webContents.loadURL(url)
+}

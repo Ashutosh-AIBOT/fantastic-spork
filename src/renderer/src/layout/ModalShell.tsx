@@ -10,6 +10,7 @@ export function ModalShell({
   icon,
   subtitle,
   label,
+  wide,
   onClose,
   children
 }: {
@@ -17,6 +18,8 @@ export function ModalShell({
   icon?: string
   subtitle?: string
   label?: string
+  /** Nearly the whole window, for pages with lists or cards. */
+  wide?: boolean
   onClose: () => void
   children: React.ReactNode
 }): React.JSX.Element {
@@ -35,7 +38,7 @@ export function ModalShell({
 
   return (
     <div className="suite-modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && dismiss()}>
-      <div className="suite-modal" role="dialog" aria-modal="true" aria-label={label ?? title}>
+      <div className={`suite-modal${wide ? ' is-wide' : ''}`} role="dialog" aria-modal="true" aria-label={label ?? title}>
         <header className="suite-modal-head">
           {icon && <span className="suite-modal-icon" aria-hidden="true">{icon}</span>}
           <h2>{title}</h2>

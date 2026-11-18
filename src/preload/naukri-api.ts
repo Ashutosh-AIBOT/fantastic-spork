@@ -5,5 +5,10 @@ import { IpcChannels, type NaukriApi } from '../shared/ipc-contract'
 export const naukriApi: NaukriApi = {
   state: () => ipcRenderer.invoke(IpcChannels.NaukriState),
   run: () => ipcRenderer.invoke(IpcChannels.NaukriRun),
-  saveSettings: (patch) => ipcRenderer.invoke(IpcChannels.NaukriSaveSettings, patch)
+  saveSettings: (patch) => ipcRenderer.invoke(IpcChannels.NaukriSaveSettings, patch),
+  onChanged: (cb) => {
+    const h = (): void => cb()
+    ipcRenderer.on(IpcChannels.NaukriChanged, h)
+    return () => { ipcRenderer.removeListener(IpcChannels.NaukriChanged, h) }
+  }
 }

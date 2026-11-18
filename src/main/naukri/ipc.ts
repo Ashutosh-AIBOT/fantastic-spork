@@ -1,4 +1,5 @@
 import { mkdir, readFile } from 'node:fs/promises'
+import { BrowserWindow } from 'electron'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type NaukriResult } from '../../shared/ipc-contract'
 import { parseSearch } from '../../suites-collection/jobportals-scrapper/job-engine'
@@ -20,7 +21,7 @@ export function registerNaukriIpc(userData: string): () => void {
     write: async (k: string, t: string): Promise<void> => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) }
   }
   const http = createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri'))
-  const service: NaukriService = createNaukriService({ http, io, parse: parseSearch, log: (m, meta) => log.info(m, meta) })
+  const service: NaukriService = createNaukriService({ http, io, parse: parseSearch, log: (m, meta) => log.info(m, meta), onChange: () => BrowserWindow.getAllWindows().forEach((w) => { if (!w.isDestroyed()) w.webContents.send(IpcChannels.NaukriChanged) }) })
   const timer = setInterval(() => { void service.tick().catch((e) => log.warn('naukri tick failed', { error: String(e) })) }, 60_000)
   handleInvoke(IpcChannels.NaukriState, () => reply(() => service.state()))
   handleInvoke(IpcChannels.NaukriRun, () => reply(() => service.run('manual')))
