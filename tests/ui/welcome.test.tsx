@@ -13,6 +13,7 @@ const company = (name: string): Company => ({ id: 'c1', name, createdAt: '', upd
 const profile = (accountScope: string): Profile => ({ id: 'p1', displayName: 'x', accountScope } as unknown as Profile)
 const person = { id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }
 const none = { placeConfirmed: false, profileDone: false, tail: null } as const
+const goTo = (...ids: string[]): void => { for (const id of ids) fireEvent.click(screen.getByTestId(`welcome-pick-${id}`)) }
 
 const api = {
   people: { list: vi.fn(), create: vi.fn(), setActive: vi.fn() },
@@ -32,7 +33,7 @@ function Harness({ initial = [] as Company[] }: { initial?: Company[] }): React.
 beforeEach(() => {
   localStorage.clear(); profiles = []
   useCosmos.setState({ path: HOME_PATH })
-  useWelcomeUi.setState({ ...none })
+  useWelcomeUi.setState({ ...none, place: {} })
   usePeople.setState({ people: [], activeId: null, loaded: true })
   api.people.create.mockReset().mockResolvedValue({ ok: true, value: { people: [person], activeId: 'u1' } })
   api.company.create.mockReset().mockImplementation(async (name: string) => company(name))
@@ -62,30 +63,54 @@ describe('Welcome page', () => {
     render(<Harness initial={[company('Acme')]} />)
     expect(screen.queryByTestId('welcome-page')).toBeNull()
   })
-  it('place step lists the real galaxies, then each level below the choice', () => {
+  it('starts with only the five galaxies and nothing chosen or hinted', () => {
     render(<Harness />)
-    expect(screen.getByTestId('welcome-place')).toBeTruthy()
     for (const id of ['milky-way', 'andromeda', 'triangulum', 'whirlpool', 'pinwheel']) expect(screen.getByTestId(`welcome-pick-${id}`)).toBeTruthy()
-    expect(screen.getByTestId('welcome-pick-orion-spur')).toBeTruthy()
-    expect(screen.getByTestId('welcome-pick-solar-system')).toBeTruthy()
-    expect(screen.getByTestId('welcome-pick-earth')).toBeTruthy()
-    expect(screen.getAllByRole('img', { name: 'You are here' }).length).toBe(4)
-    fireEvent.click(screen.getByTestId('welcome-pick-andromeda'))
-    expect(screen.queryByTestId('welcome-pick-orion-spur')).toBeNull()
-    expect(screen.getByText(/Nothing real is listed below/)).toBeTruthy()
+    expect(screen.queryByTestId('welcome-level-arm')).toBeNull()
+    expect(screen.queryByTestId('welcome-level-system')).toBeNull()
+    expect(screen.queryByTestId('welcome-level-planet')).toBeNull()
+    expect(screen.queryAllByRole('radio', { checked: true })).toHaveLength(0)
+    expect(screen.queryByRole('img', { name: 'You are here' })).toBeNull()
+    expect(screen.getByTestId('welcome-journey').textContent).toBe('Your journey starts here.')
     expect((screen.getByTestId('welcome-place-next') as HTMLButtonElement).disabled).toBe(true)
   })
-  it('a planet without life explains why and Go to Earth brings the person home', () => {
+  it('each choice opens the next map with only what is charted, and changing a level clears the ones below', () => {
     render(<Harness />)
-    fireEvent.click(screen.getByTestId('welcome-pick-mars'))
+    goTo('milky-way')
+    expect(screen.getByTestId('welcome-level-arm').textContent).toContain('6 charted')
+    goTo('orion-spur')
+    expect(screen.getByTestId('welcome-level-system').textContent).toContain('5 charted')
+    goTo('solar-system')
+    expect(screen.getByTestId('welcome-level-planet').textContent).toContain('8 charted')
+    expect(screen.getByTestId('welcome-journey').textContent).toBe('Milky Way  ›  Orion Spur (Orion Arm)  ›  Solar System')
+    goTo('perseus')
+    expect(screen.queryByTestId('welcome-level-system')?.textContent).toContain('No star systems are charted in Perseus Arm yet.')
+    expect(screen.queryByTestId('welcome-level-planet')).toBeNull()
+  })
+  it('says honestly when nothing is charted: a galaxy without arms and a system without planets', () => {
+    render(<Harness />)
+    goTo('andromeda')
+    expect(screen.getByTestId('welcome-level-arm').textContent).toContain('No spiral arms are charted for Andromeda Galaxy (M31) yet.')
+    goTo('milky-way', 'orion-spur', 'sirius')
+    expect(screen.getByTestId('welcome-level-planet').textContent).toContain('No planets are confirmed in Sirius System yet.')
+    expect((screen.getByTestId('welcome-place-next') as HTMLButtonElement).disabled).toBe(true)
+  })
+  it('a planet without life explains why; Go to Earth selects Earth; Continue sets the path and opens the identity step', () => {
+    render(<Harness />)
+    goTo('milky-way', 'orion-spur', 'solar-system', 'mars')
     expect(screen.getByTestId('welcome-no-life').textContent).toMatch(/Life is not possible on Mars yet.*no liquid water.*create your identity on Earth/s)
     expect((screen.getByTestId('welcome-place-next') as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByTestId('welcome-go-earth'))
+    expect(screen.getByTestId('welcome-pick-earth').getAttribute('aria-checked')).toBe('true')
+    const next = screen.getByTestId('welcome-place-next') as HTMLButtonElement
+    expect(next.disabled).toBe(false)
+    fireEvent.click(next)
     expect(useCosmos.getState().path).toEqual(HOME_PATH)
-    expect((screen.getByTestId('welcome-place-next') as HTMLButtonElement).disabled).toBe(false)
+    expect(screen.getByTestId('welcome-identity')).toBeTruthy()
   })
   it('walks the whole flow: identity, working space, profile, AI key, ready', async () => {
     render(<Harness />)
+    goTo('milky-way', 'orion-spur', 'solar-system', 'earth')
     fireEvent.click(screen.getByTestId('welcome-place-next'))
     const name = screen.getByLabelText('Your name') as HTMLInputElement
     expect(name.value).toBe('')
@@ -131,6 +156,7 @@ describe('Welcome page', () => {
   it('an error from main is shown and nothing moves on', async () => {
     api.people.create.mockResolvedValue({ ok: false, error: 'This name already has an account on this planet.' })
     render(<Harness />)
+    goTo('milky-way', 'orion-spur', 'solar-system', 'earth')
     fireEvent.click(screen.getByTestId('welcome-place-next'))
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Asha' } })
     await act(async () => { fireEvent.click(screen.getByTestId('welcome-identity-submit')) })

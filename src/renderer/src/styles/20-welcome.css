@@ -18,8 +18,13 @@
 .welcome-card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
 .welcome-card h4 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--w-muted); }
 .welcome-lead { margin: 0 0 22px; color: var(--w-muted); font-size: 14.5px; line-height: 1.55; }
-.welcome-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; }
-.welcome-level { min-width: 0; }
+.welcome-levels { display: grid; gap: 24px; }
+.welcome-level { min-width: 0; animation: welcome-rise .35s ease both; }
+.welcome-level h4 span { font-weight: 600; letter-spacing: .06em; text-transform: none; opacity: .8; }
+.welcome-empty { margin: 0; padding: 14px 16px; border-radius: 10px; border: 1px dashed rgba(148, 163, 184, .3); color: var(--w-muted); font-size: 13.5px; }
+.welcome-journey { margin: 0 0 22px; padding: 9px 14px; border-radius: 9px; background: rgba(148, 163, 184, .07); border: 1px solid var(--w-line); font-size: 13px; color: #cbd5e1; letter-spacing: .01em; }
+@keyframes welcome-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .welcome-level { animation: none; } }
 .welcome-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
 .welcome-choice { position: relative; display: flex; align-items: center; gap: 11px; text-align: left; padding: 10px 12px; min-height: 52px; border-radius: 10px; border: 1px solid var(--w-line); background: rgba(148, 163, 184, .05); color: inherit; cursor: pointer; transition: border-color .12s, background .12s; font: inherit; }
 .welcome-choice:hover { border-color: rgba(99, 102, 241, .55); background: rgba(99, 102, 241, .08); }
@@ -52,5 +57,5 @@
 .welcome-done { text-align: center; }
 .welcome-done .welcome-gets { text-align: left; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .welcome-done-icon { font-size: 44px; }
-@media (max-width: 1100px) { .welcome-levels { grid-template-columns: 1fr; } .welcome-gets, .welcome-done .welcome-gets { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .welcome-gets, .welcome-done .welcome-gets { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .welcome-page { flex-direction: column; } .welcome-side { width: auto; border-right: 0; border-bottom: 1px solid var(--w-line); } .welcome-rail { grid-auto-flow: column; overflow-x: auto; } .welcome-main { padding: 20px 16px 48px; } }

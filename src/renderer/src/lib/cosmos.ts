@@ -8,7 +8,7 @@ function read(): CosmosPath {
   try { return normalizePath(JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<CosmosPath> | null) } catch { return HOME_PATH }
 }
 
-interface CosmosState { path: CosmosPath; pick: (level: keyof CosmosPath, id: string) => void; goHome: () => void }
+interface CosmosState { path: CosmosPath; pick: (level: keyof CosmosPath, id: string) => void; goHome: () => void; setPath: (path: CosmosPath) => void }
 const ORDER: Array<keyof CosmosPath> = ['galaxy', 'arm', 'system', 'planet']
 
 /** Which galaxy, arm, star system and planet is chosen. Picking a level resets the levels below it to their home or first choice. Remembered between starts. */
@@ -18,6 +18,11 @@ export const useCosmos = create<CosmosState>((set, get) => ({
     const keep = ORDER.slice(0, ORDER.indexOf(level)).reduce<Partial<CosmosPath>>((p, k) => ({ ...p, [k]: get().path[k] }), {})
     const next = normalizePath({ ...keep, [level]: id })
     try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* storage may be blocked; the choice then lasts for this run only */ }
+    set({ path: next })
+  },
+  setPath: (p) => {
+    const next = normalizePath(p)
+    try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* lasts for this run only */ }
     set({ path: next })
   },
   goHome: () => { try { localStorage.setItem(KEY, JSON.stringify(HOME_PATH)) } catch { /* lasts for this run only */ } set({ path: HOME_PATH }) }

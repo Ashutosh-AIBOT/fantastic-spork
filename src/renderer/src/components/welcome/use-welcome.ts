@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
 import { profileKind } from '../../../../shared/contracts/profiles'
+import type { CosmosPath } from '../../../../shared/cosmos'
 import { usePeople } from '../../lib/people'
 
 export type WelcomeStep = 'place' | 'identity' | 'workspace' | 'profile' | 'ai' | 'done' | 'finished'
@@ -11,13 +12,15 @@ export const STEP_ORDER: readonly Exclude<WelcomeStep, 'finished'>[] = ['place',
 interface WelcomeUi {
   /** The place was confirmed on the first page (the next page asks for the identity). */
   placeConfirmed: boolean
+  /** What the person has picked so far on the first page. Empty at the start: nothing is chosen for them. */
+  place: Partial<CosmosPath>
   /** The first profile step is over: created, or skipped for now. */
   profileDone: boolean
   /** What follows the profile step this run: the optional AI key page, then the done page. */
   tail: 'ai' | 'done' | null
   set: (patch: Partial<Omit<WelcomeUi, 'set'>>) => void
 }
-export const useWelcomeUi = create<WelcomeUi>((set) => ({ placeConfirmed: false, profileDone: false, tail: null, set: (patch) => set(patch) }))
+export const useWelcomeUi = create<WelcomeUi>((set) => ({ placeConfirmed: false, place: {}, profileDone: false, tail: null, set: (patch) => set(patch) }))
 
 /** The step a new member is on, worked out from what really exists (a person, a working space, a profile). Never from a saved flag, so it resumes where it stopped. */
 export function stepOf(s: { hasPerson: boolean; companies: readonly Company[]; profiles: readonly Profile[]; ui: Pick<WelcomeUi, 'placeConfirmed' | 'profileDone' | 'tail'> }): WelcomeStep {
