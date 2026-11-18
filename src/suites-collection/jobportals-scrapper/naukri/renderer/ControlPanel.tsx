@@ -4,6 +4,7 @@ import { ControlNav, type Tab } from './ControlNav'
 import { LogsTab } from './LogsTab'
 import { OverviewTab } from './OverviewTab'
 import { PermissionsTab } from './PermissionsTab'
+import { ProfileTab } from './ProfileTab'
 import { ScheduleTab } from './ScheduleTab'
 import { SearchesTab } from './SearchesTab'
 import { useNaukri } from './use-naukri'
@@ -20,6 +21,7 @@ export function NaukriControlPanel({ projectName = '', onClose }: { projectName?
         <main className="nk-ctl-main">
           {error ? <p role="alert" className="nk-error">{error}</p> : null}
           {!state ? <p className="nk-empty">Loading…</p> : tab === 'overview' ? <OverviewTab st={state} />
+            : tab === 'profile' ? <ProfileTab />
             : tab === 'schedule' ? <ScheduleTab st={state} busy={busy} onSave={save} onRun={runNow} />
             : tab === 'searches' ? <SearchesTab s={state.settings} onSave={save} />
             : tab === 'logs' ? <LogsTab runs={state.runs} /> : <PermissionsTab s={state.settings} onSave={save} />}

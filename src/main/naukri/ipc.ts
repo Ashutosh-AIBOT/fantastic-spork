@@ -6,8 +6,9 @@ import { parseSearch } from '../../suites-collection/jobportals-scrapper/job-eng
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
+import { readResumes } from './resume-files'
 import { createBrowserHttp, partitionForTab } from '../website-scrapers'
-import { createNaukriAgent, createNaukriService, type ChatMessage, type NaukriService } from '../../suites-collection/jobportals-scrapper/naukri'
+import { createNaukriAgent, createNaukriService, createPersonStore, type ChatMessage, type NaukriService } from '../../suites-collection/jobportals-scrapper/naukri'
 
 const reply = async <T>(fn: () => Promise<T>): Promise<NaukriResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
@@ -23,12 +24,17 @@ export function registerNaukriIpc(userData: string, ai?: { chat: (messages: Chat
   const http = createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri'))
   const service: NaukriService = createNaukriService({ http, io, parse: parseSearch, log: (m, meta) => log.info(m, meta), onChange: () => BrowserWindow.getAllWindows().forEach((w) => { if (!w.isDestroyed()) w.webContents.send(IpcChannels.NaukriChanged) }) })
   const years = async (): Promise<number> => { try { return Number((JSON.parse((await io.read('job-profile.json')) ?? '') as { match?: { experienceYears?: number } }).match?.experienceYears ?? 0) } catch { return 0 } }
-  const agent = createNaukriAgent({ state: () => service.state(), run: () => service.run('manual'), saveSettings: (p) => service.saveSettings(p), ask: ai?.chat, years })
+  const person = createPersonStore({ io, resumes: () => readResumes(userData), years })
+  const resumeText = async (): Promise<string> => (await readResumes(userData))[0]?.text ?? ''
+  const agent = createNaukriAgent({ state: () => service.state(), run: () => service.run('manual'), saveSettings: (p) => service.saveSettings(p), ask: ai?.chat, years, person: () => person.get(), setAnswer: (k, v) => person.setAnswer(k, v), resumeText })
   const timer = setInterval(() => { void service.tick().catch((e) => log.warn('naukri tick failed', { error: String(e) })) }, 60_000)
   handleInvoke(IpcChannels.NaukriState, () => reply(() => service.state()))
   handleInvoke(IpcChannels.NaukriRun, () => reply(() => service.run('manual')))
   handleInvoke(IpcChannels.NaukriMarkApplied, (p: { key?: string; applied?: boolean }) => reply(async () => { await service.markApplied(String(p?.key ?? ''), p?.applied !== false); return null }))
   handleInvoke(IpcChannels.NaukriAgent, (p: { message?: string; history?: Array<{ role: 'user' | 'agent'; text: string }> }) => reply(() => agent(String(p?.message ?? ''), Array.isArray(p?.history) ? p.history : [])))
+  handleInvoke(IpcChannels.NaukriPerson, () => reply(() => person.get()))
+  handleInvoke(IpcChannels.NaukriRefreshPerson, () => reply(() => person.refresh()))
+  handleInvoke(IpcChannels.NaukriSetAnswer, (p: { label?: string; value?: string | null }) => reply(() => person.setAnswer(String(p?.label ?? ''), p?.value ?? null)))
   handleInvoke(IpcChannels.NaukriSaveSettings, (patch: Record<string, unknown>) => reply(() => service.saveSettings(patch ?? {})))
   if (process.env.COSMIC_JOB_RUN === 'naukri') void service.run('manual').catch((e) => log.warn('naukri run failed', { error: String(e) }))
   return () => clearInterval(timer)

@@ -14,8 +14,12 @@ const state = (o: Partial<NaukriState> = {}): NaukriState => ({
 const saveSettings = vi.fn(async () => ({ ok: true as const, value: state().settings }))
 const run = vi.fn(async () => ({ ok: true as const, value: null }))
 const agent = vi.fn(async (m: string, _history: unknown[] = []) => ({ ok: true as const, value: { reply: `You asked: ${m}`, usedAi: false } }))
+const me = { name: 'Asha Rao', headline: 'Data Scientist', email: 'a@b.co', phone: '', summary: 'Python analyst.', skills: ['Python', 'SQL'], education: ['B.Tech'], experienceYears: 0, resumes: [{ file: 'a.pdf', role: 'Data Scientist' }], answers: { 'notice period': 'Immediate' }, updatedAt: null }
+const person = vi.fn(async () => ({ ok: true as const, value: me }))
+const refreshPerson = vi.fn(async () => ({ ok: true as const, value: me }))
+const setAnswer = vi.fn(async () => ({ ok: true as const, value: me }))
 const markApplied = vi.fn(async () => ({ ok: true as const, value: null }))
-const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, onChanged: vi.fn(() => () => undefined) } } }
+const mock = (s: NaukriState) => { (window as unknown as { api: unknown }).api = { naukri: { state: vi.fn(async () => ({ ok: true as const, value: s })), run, saveSettings, agent, markApplied, person, refreshPerson, setAnswer, onChanged: vi.fn(() => () => undefined) } } }
 
 beforeEach(() => { saveSettings.mockClear(); run.mockClear(); agent.mockClear(); markApplied.mockClear(); localStorage.clear(); mock(state()) })
 afterEach(cleanup)
@@ -97,5 +101,16 @@ describe('Naukri agent, rail numbers, split and applied', () => {
     fireEvent.click(screen.getAllByText('Mark applied')[0]); expect(markApplied).toHaveBeenCalledWith('Python Developer', true)
     cleanup(); mock(state({ jobs: [job({ title: 'Done Job', appliedAt: NOW })] }))
     render(<NaukriJobsPage />); await waitFor(() => screen.getByText('✓ Applied'))
+  })
+  it('the Profile tab shows who you are, the resumes and saved answers, and saves or removes an answer', async () => {
+    render(<NaukriControlPanel />)
+    await waitFor(() => screen.getByTestId('naukri-overview-tab'))
+    fireEvent.click(screen.getByRole('tab', { name: /Profile/ }))
+    await waitFor(() => screen.getByTestId('naukri-profile-tab'))
+    expect(screen.getByText('👤 Asha Rao')).toBeTruthy(); expect(screen.getByText('Python')).toBeTruthy(); expect(screen.getByText('a.pdf')).toBeTruthy(); expect(screen.getByText('Immediate')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Question'), { target: { value: 'expected ctc' } }); fireEvent.change(screen.getByLabelText('Answer'), { target: { value: '4 LPA' } })
+    await act(async () => { fireEvent.click(screen.getByText('Save answer')) }); expect(setAnswer).toHaveBeenCalledWith('expected ctc', '4 LPA')
+    await act(async () => { fireEvent.click(screen.getByLabelText('Remove notice period')) }); expect(setAnswer).toHaveBeenCalledWith('notice period', null)
+    await act(async () => { fireEvent.click(screen.getByText('Read my resumes')) }); expect(refreshPerson).toHaveBeenCalled()
   })
 })

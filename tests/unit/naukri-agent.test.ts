@@ -1,14 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createNaukriAgent, applyCandidates } from '../../src/suites-collection/jobportals-scrapper/naukri'
-import type { NaukriJobView, NaukriSettings, NaukriState } from '../../src/shared/ipc-contract'
+import type { NaukriJobView, NaukriPerson, NaukriSettings, NaukriState } from '../../src/shared/ipc-contract'
 
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/j', postedText: 'Just now', salaryText: null, snippet: 'About', firstSeen: '', lastSeen: '', score: 80, reasons: ['Title has python'], appliedAt: null, ...o })
 const settings: NaukriSettings = { enabled: true, everyMinutes: 60, searches: ['python'], pagesPerSearch: 2, keep: 200, minFit: 30, applyEnabled: false, dailyApplyCap: 3 }
 const state = (jobs: NaukriJobView[], o: Partial<NaukriState> = {}): NaukriState => ({ settings, jobs, runs: [{ at: '', trigger: 'manual', durationMs: 1, searches: [], scanned: 9, fresh: 4, blocked: null, newTitles: [] }], stats: { scrapedToday: 4, scrapedTotal: 50, appliedToday: 1, appliedTotal: 6 }, running: false, progress: null, nextRunAt: null, profileReady: true, ...o })
 const jobs = [job({ title: 'Python Intern', score: 95, experience: '0-1 Yrs' }), job({ title: 'AI Engineer', score: 85 }), job({ title: 'Senior ML Lead', score: 90, experience: '5-9 Yrs' }), job({ title: 'Data Analyst', score: 50 }), job({ title: 'Applied Already', score: 99, appliedAt: 'x' })]
+const me: NaukriPerson = { name: 'Asha Rao', headline: 'Data Scientist', email: 'a@b.co', phone: '', summary: 'Python analyst.', skills: ['Python', 'SQL'], education: ['B.Tech, 2026'], experienceYears: 0, resumes: [{ file: 'a.pdf', role: 'Data Scientist' }], answers: { 'notice period': 'Immediate' }, updatedAt: null }
 const make = (o: Partial<Parameters<typeof createNaukriAgent>[0]> = {}) => {
-  const run = vi.fn(async () => undefined); const saveSettings = vi.fn(async (p: Partial<NaukriSettings>) => ({ ...settings, ...p }))
-  return { run, saveSettings, agent: createNaukriAgent({ state: async () => state(jobs), run, saveSettings, years: async () => 0, ...o }) }
+  const setAnswer = vi.fn(async () => me); const run = vi.fn(async () => undefined); const saveSettings = vi.fn(async (p: Partial<NaukriSettings>) => ({ ...settings, ...p }))
+  return { run, saveSettings, setAnswer, agent: createNaukriAgent({ state: async () => state(jobs), run, saveSettings, years: async () => 0, person: async () => me, setAnswer: setAnswer as never, ...o }) }
 }
 
 describe('who to apply to', () => {
@@ -49,5 +50,19 @@ describe('naukri agent', () => {
     expect(sys).toMatch(/0 years/); expect(sys).toMatch(/Python Intern/); expect(sys).toMatch(/never invent/)
     expect((await make().agent('tell me a joke')).reply).toMatch(/I can tell you today/)
     expect((await make({ ask: async () => { throw new Error('x') } }).agent('tell me a joke')).reply).toMatch(/I can tell you today/)
+  })
+  it('tells about the person from the resumes and the saved answers', async () => {
+    const r = (await make().agent('tell me about myself')).reply
+    expect(r).toMatch(/Asha Rao — Data Scientist/); expect(r).toMatch(/Skills: Python, SQL/); expect(r).toMatch(/notice period = Immediate/); expect(r).toMatch(/0 years/)
+  })
+  it('remembers an answer the person tells it', async () => {
+    const m = make(); expect((await m.agent('my notice period is 30 days')).reply).toMatch(/Saved: notice period = 30 days/)
+    expect(m.setAnswer).toHaveBeenCalledWith('notice period', '30 days')
+    await m.agent('remember expected ctc is 4 LPA'); expect(m.setAnswer).toHaveBeenCalledWith('expected ctc', '4 LPA')
+  })
+  it('gives the AI the person and the resume text', async () => {
+    const ask = vi.fn(async () => 'ok'); await make({ ask, resumeText: async () => 'RESUME TEXT HERE' }).agent('what should I say about my projects?')
+    const sys = (ask.mock.calls[0] as unknown as [Array<{ content: string }>])[0][0].content
+    expect(sys).toMatch(/Asha Rao/); expect(sys).toMatch(/RESUME TEXT HERE/); expect(sys).toMatch(/never invent/)
   })
 })

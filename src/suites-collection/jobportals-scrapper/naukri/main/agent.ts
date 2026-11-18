@@ -1,5 +1,5 @@
-import type { NaukriAgentTurn, NaukriSettings, NaukriState } from '../../../../shared/ipc-contract'
-import { HELP, applyAnswer, detailAnswer, statsAnswer } from './agent-answers'
+import type { NaukriAgentTurn, NaukriPerson, NaukriSettings, NaukriState } from '../../../../shared/ipc-contract'
+import { HELP, aboutAnswer, applyAnswer, detailAnswer, statsAnswer } from './agent-answers'
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
 export interface NaukriAgentDeps {
@@ -10,6 +10,10 @@ export interface NaukriAgentDeps {
   ask?: (messages: ChatMessage[]) => Promise<string | null>
   /** Years of experience from the profile (0 = fresher). */
   years: () => Promise<number>
+  /** Who the person is (from the resumes), the answers they saved, and the text of their main resume for the AI. */
+  person: () => Promise<NaukriPerson>
+  setAnswer: (label: string, value: string | null) => Promise<NaukriPerson>
+  resumeText?: () => Promise<string>
 }
 
 const num = (t: string, d: number): number => { const m = /\b(\d{1,3})\b/.exec(t); return m ? Number(m[1]) : d }
@@ -30,17 +34,20 @@ export function createNaukriAgent(d: NaukriAgentDeps) {
       await d.run(); const st = await d.state(); const l = st.runs[0]
       return ok(l?.blocked ? `Naukri showed a check: ${l.blocked}. Open it in the tab, solve it, then ask again.` : `Done. Read ${l?.scanned ?? 0} jobs that fit you, ${l?.fresh ?? 0} new. ${statsAnswer(st)}`)
     }
+    const remember = /^(?:remember|save|set)\s+(?:that\s+)?(?:my\s+)?(.{2,40}?)\s+(?:is|=|:|to)\s+(.+)$/.exec(t) ?? /^my\s+(.{2,40}?)\s+is\s+(.+)$/.exec(t)
+    if (remember && !/\b(name|skills?|resume)\b/.test(remember[1])) { await d.setAnswer(remember[1], message.trim().slice(message.toLowerCase().indexOf(remember[2]))); return ok(`Saved: ${remember[1]} = ${remember[2]}. I will use it when Naukri asks.`) }
+    if (/\b(about me|about myself|myself|who am i|my (resume|profile|skills|background|answers))\b/.test(t) || /what do you know/.test(t)) return ok(aboutAnswer(await d.person()))
     const st = await d.state(); const years = await d.years()
     if (/\b(detail|details|read|about|open)\b/.test(t) && /\d/.test(t)) return ok(detailAnswer(st, num(t, 1)))
     if (/(how many|today|total|stats|numbers|scraped|applied)/.test(t) && !/\b(apply|should)\b/.test(t)) return ok(statsAnswer(st))
-    if (/\b(apply|best|top|recommend|should i|which)\b/.test(t)) return ok(applyAnswer(st, years, Math.min(15, num(t, 5))))
-    const ai = d.ask ? await d.ask(prompt(st, years, history, message)).catch(() => null) : null
+    if (/\b(apply|best|top|recommend|which jobs?)\b/.test(t)) return ok(applyAnswer(st, years, Math.min(15, num(t, 5))))
+    const ai = d.ask ? await d.ask(prompt(st, years, history, message, await d.person(), (await d.resumeText?.()) ?? '')).catch(() => null) : null
     return ai ? { reply: ai, usedAi: true } : ok(HELP)
   }
 }
 
-function prompt(st: NaukriState, years: number, history: NaukriAgentTurn[], message: string): ChatMessage[] {
+function prompt(st: NaukriState, years: number, history: NaukriAgentTurn[], message: string, me: NaukriPerson, resume: string): ChatMessage[] {
   const jobs = [...st.jobs].sort((a, b) => b.score - a.score).slice(0, 25).map((j, i) => `${i + 1}. ${j.title} | ${j.company} | ${j.experience ?? '?'} | ${j.location} | fit ${j.score} | ${j.postedText ?? '?'}${j.appliedAt ? ' | APPLIED' : ''}`).join('\n')
-  const system = `You are the Naukri job agent inside the person's app. They have ${years} years of experience. Answer only from the data below; never invent jobs, numbers or links. You cannot apply for them; they apply themselves. Be short and concrete.\nStats: ${JSON.stringify(st.stats)}\nDaily apply cap: ${st.settings.dailyApplyCap}\nBest saved jobs:\n${jobs || '(none yet)'}`
+  const system = `You are the Naukri job agent inside the person's app. They have ${years} years of experience. Answer only from the data below; never invent jobs, numbers, links or facts about the person. You cannot apply for them; they apply themselves. Be short and concrete.\nThe person: ${me.name || 'unknown'}; ${me.headline}; skills: ${me.skills.slice(0, 40).join(', ')}; saved answers: ${JSON.stringify(me.answers)}\nTheir resume:\n${resume.slice(0, 5000)}\nStats: ${JSON.stringify(st.stats)}\nDaily apply cap: ${st.settings.dailyApplyCap}\nBest saved jobs:\n${jobs || '(none yet)'}`
   return [{ role: 'system', content: system }, ...history.slice(-8).map((h): ChatMessage => ({ role: h.role === 'agent' ? 'assistant' : 'user', content: h.text })), { role: 'user', content: message }]
 }

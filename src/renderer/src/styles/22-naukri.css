@@ -129,3 +129,6 @@
 .nk-rail-grid div { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
 .nk-rail-grid b { font-size: 18px; color: #f8fafc; }
 .nk-rail-grid span { font-size: 10px; color: #94a3b8; }
+.nk-ctl-main .nk-tab form.nk-row input { flex: 1 1 180px; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 10px; font: inherit; }
+.nk-ctl-main .nk-tab .nk-row button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.nk-ctl-main .nk-tab .nk-row .nk-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }

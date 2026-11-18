@@ -1,4 +1,4 @@
-import type { NaukriJobView, NaukriState } from '../../../../shared/ipc-contract'
+import type { NaukriJobView, NaukriPerson, NaukriState } from '../../../../shared/ipc-contract'
 import { experienceRange } from '../../shared-jobportal'
 
 /** A job the person could apply to now: not applied, fits well, and does not ask for clearly more years than they have. */
@@ -29,3 +29,11 @@ export function detailAnswer(st: NaukriState, n: number): string {
 }
 
 export const HELP = 'I can tell you today\'s numbers ("how many jobs today"), what to apply to ("best jobs to apply", "top 10"), read a job ("details 2"), search now ("run now"), and change the schedule ("run every 2 hours", "turn schedule off"). Applying is always done by you; tell me when you did and I will count it.'
+
+/** Who the person is, as the agent knows it from the resumes, and which answers are saved. */
+export function aboutAnswer(p: NaukriPerson): string {
+  if (!p.name && p.skills.length === 0) return 'I have not read your resumes yet. Open Naukri Control → Profile and press "Read my resumes".'
+  const roles = [...new Set(p.resumes.map((r) => r.role))]
+  const answers = Object.entries(p.answers)
+  return `${p.name || 'You'}${p.headline ? ` — ${p.headline}` : ''}\nExperience: ${p.experienceYears} year${p.experienceYears === 1 ? '' : 's'}${p.education[0] ? `\nEducation: ${p.education.slice(0, 2).join('; ')}` : ''}\n${p.summary ? `Summary: ${p.summary}\n` : ''}Skills: ${p.skills.slice(0, 25).join(', ') || 'none found'}\nResumes (${p.resumes.length}) for: ${roles.join(', ') || 'none'}\nSaved answers: ${answers.length ? answers.map(([k, v]) => `${k} = ${v}`).join('; ') : 'none yet. Tell me, for example "my notice period is immediate".'}`
+}

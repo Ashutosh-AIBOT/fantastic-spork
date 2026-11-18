@@ -3,3 +3,6 @@ export { createNaukriService, type NaukriService, type NaukriDeps } from './main
 export { cleanSettings, DEFAULT_SETTINGS, DEFAULT_SEARCHES } from './main/settings'
 export { createNaukriAgent, type NaukriAgentDeps, type ChatMessage } from './main/agent'
 export { applyCandidates } from './main/agent-answers'
+export { resumeFromFile } from '../shared-jobportal'
+export { createPersonStore, answerLabel, type PersonStore, type PersonDeps } from './main/person/store'
+export { buildPerson, type ResumeText } from './main/person/extract'

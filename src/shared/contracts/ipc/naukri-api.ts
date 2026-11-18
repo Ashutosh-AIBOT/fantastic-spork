@@ -40,6 +40,16 @@ export interface NaukriProgress { done: number; total: number; label: string }
 /** The numbers of the dashboard: what the scraper found and what the person applied to. */
 export interface NaukriStats { scrapedToday: number; scrapedTotal: number; appliedToday: number; appliedTotal: number }
 
+/** Who the person is, read from their resumes, plus the answers they saved for questions portals ask. Stays on this computer. */
+export interface NaukriPerson {
+  name: string; email: string; phone: string; headline: string; summary: string
+  skills: string[]; education: string[]; experienceYears: number
+  resumes: Array<{ file: string; role: string }>
+  /** Saved answers by plain label, for example "notice period": "Immediate". */
+  answers: Record<string, string>
+  updatedAt: string | null
+}
+
 export interface NaukriAgentTurn { role: 'user' | 'agent'; text: string }
 
 export interface NaukriState {
@@ -52,6 +62,12 @@ export interface NaukriApi {
   state: () => Promise<NaukriResult<NaukriState>>
   run: () => Promise<NaukriResult<NaukriRunLog | null>>
   saveSettings: (patch: Partial<NaukriSettings>) => Promise<NaukriResult<NaukriSettings>>
+  /** The person profile built from the resumes, with the saved answers. */
+  person: () => Promise<NaukriResult<NaukriPerson>>
+  /** Read the resumes again and rebuild the profile (saved answers are kept). */
+  refreshPerson: () => Promise<NaukriResult<NaukriPerson>>
+  /** Save (or with null, remove) one answer. */
+  setAnswer: (label: string, value: string | null) => Promise<NaukriResult<NaukriPerson>>
   /** The person applied to a job (or undoes it). */
   markApplied: (key: string, applied: boolean) => Promise<NaukriResult<null>>
   /** Ask the Naukri agent; it reads the saved jobs and answers, and can run a search or change the schedule. */
