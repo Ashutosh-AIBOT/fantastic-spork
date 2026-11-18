@@ -23,7 +23,7 @@ function Level({ label, items, value, onPick, locked }: { label: Label; items: r
   const cur = items.find((i) => i.id === value) ?? items[0]!
   const you = (i: CosmosItem): React.JSX.Element | null => i.ours ? <span role="img" aria-label="You are here" title="You are here" className="cosmos-you" data-testid="cosmos-you" style={{ color: '#3ecf8e', marginLeft: 6 }}>●</span> : null
   return (
-    <div className="cosmic-navbar-selector-container" ref={ref}>
+    <div className="cosmic-navbar-selector-container cosmos-level" ref={ref}>
       <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label={`${label} selector`} aria-expanded={open} data-testid={`cosmos-${label.toLowerCase().replace(' ', '-')}`} title={`Choose ${label.toLowerCase()}`} onClick={() => { if (!locked) setOpen((o) => !o) }}>
         <span className="cosmic-navbar-selector-icon">{cur.icon ?? ICON[label]}</span>
         <span className="cosmic-navbar-selector-label">{cur.name}</span>{you(cur)}

@@ -27,7 +27,7 @@ export function AiKeyStep(): React.JSX.Element {
         </label>
         {error ? <p role="alert" className="welcome-error">{error}</p> : null}
         <div className="welcome-actions">
-          <button type="button" className="welcome-secondary" data-testid="welcome-ai-skip" onClick={next}>{hasKey ? 'Continue' : 'Skip for now'}</button>
+          <button type="button" className="welcome-secondary" data-testid="welcome-ai-next" onClick={next}>Continue</button>
           <button type="submit" className="welcome-primary" disabled={busy || key.trim().length === 0}>{busy ? 'Saving…' : 'Save key'}</button>
         </div>
       </form>

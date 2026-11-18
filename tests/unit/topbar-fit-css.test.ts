@@ -15,4 +15,9 @@ describe('the top bar fits on one line without a scroller', () => {
     expect(group).not.toMatch(/overflow-x:\s*(auto|scroll)/)
     expect(css).toMatch(/\.cosmic-tabs-locked-controls\s*\{[^}]*flex:\s*none/)
   })
+  it('shrinks the four place dropdowns (galaxy to planet) before the ones people switch often', () => {
+    expect(css).toMatch(/\.cosmos-level\s*\{\s*flex-shrink:\s*10/)
+    expect(css).toMatch(/:not\(\.cosmos-level\)\s*\{\s*flex-shrink:\s*1/)
+    expect(css).toMatch(/:not\(\.cosmos-level\) \.cosmic-navbar-selector-btn\s*\{\s*min-width:\s*64px/)
+  })
 })

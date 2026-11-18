@@ -54,3 +54,8 @@
 .cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-arrow,
 .cosmic-navbar-selectors-group:not(.is-compact) .cosmos-you { flex: none; }
 .cosmic-tabs-locked-controls { flex: none; position: relative; z-index: 1100; }
+/* When the bar is tight, the four place dropdowns (galaxy to planet) shrink first and furthest; the dropdowns people switch often (working space, profile, card…) keep more room. */
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmos-level { flex-shrink: 10; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmos-level .cosmic-navbar-selector-btn { min-width: 30px; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-container:not(.cosmos-level) { flex-shrink: 1; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-container:not(.cosmos-level) .cosmic-navbar-selector-btn { min-width: 64px; }
