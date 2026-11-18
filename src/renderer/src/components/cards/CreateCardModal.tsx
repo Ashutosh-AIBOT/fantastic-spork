@@ -79,7 +79,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
 
   return (
     <div className="cosmic-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="create-card-title">
-      <div className="cosmic-modal-card" style={{ maxHeight: 'calc(100vh - 48px)', overflowY: 'auto', width: 'min(980px, calc(100vw - 48px))', maxWidth: 'none' }}>
+      <div className="cosmic-modal-card" data-testid="create-card-window" style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', height: 'min(94vh, 960px)', width: 'min(1360px, 96vw)', maxWidth: 'none', padding: '24px 28px 20px' }}>
         <h3 id="create-card-title" style={{ fontSize: '18px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
           Create Project Card
         </h3>
@@ -87,7 +87,9 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
           Choose a card type. Each card receives its own isolated session partition and data store.
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+          {/* The name and the types scroll on their own; the buttons below never move. */}
+          <div data-testid="create-card-body" style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '10px', scrollbarWidth: 'thin' }}>
           {/* Card Name */}
           <div style={{ marginBottom: '16px' }}>
             <label
@@ -113,7 +115,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
             <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: '#A0A8BA', marginBottom: '8px' }}>
               CARD TYPE (ISOLATED WORKFLOW)
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '8px' }}>
               {CARD_TYPES.map((opt) => (
                 <label
                   key={opt.id}
@@ -128,7 +130,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
                 >
                   <input type="radio" name="cardType" value={opt.id} checked={cardType === opt.id} disabled={!opt.ready} onChange={() => setCardType(opt.id)} style={{ marginTop: '3px' }} />
                   <div>
-                    <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>{opt.label}{opt.ready ? null : <span style={{ marginLeft: '8px', fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '999px', background: 'rgba(148,163,184,0.2)', color: '#CBD5E1' }}>Coming soon</span>}</div>
+                    <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>{opt.label}{opt.ready ? null : <span style={{ whiteSpace: 'nowrap', fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '999px', background: 'rgba(148,163,184,0.2)', color: '#CBD5E1' }}>Coming soon</span>}</div>
                     <div title={opt.description} style={{ fontSize: '11.5px', lineHeight: 1.4, color: '#8C94A6', marginTop: '3px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{opt.description}</div>
                   </div>
                 </label>
@@ -137,13 +139,14 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
           </div>
 
           {error && (
-            <div style={{ color: '#EF4444', fontSize: '12px', marginBottom: '14px' }}>
+            <div role="alert" style={{ color: '#EF4444', fontSize: '12px', marginBottom: '14px' }}>
               {error}
             </div>
           )}
+          </div>
 
           {/* Form Action Buttons */}
-          <div data-testid="create-card-actions" style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', position: 'sticky', bottom: '-1px', padding: '12px 0 2px', background: '#161822', borderTop: '1px solid #2B3040' }}>
+          <div data-testid="create-card-actions" style={{ display: 'flex', flex: 'none', gap: '8px', justifyContent: 'flex-end', paddingTop: '14px', marginTop: '10px', borderTop: '1px solid #2B3040' }}>
             <button
               type="button"
               onClick={onClose}

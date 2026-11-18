@@ -76,10 +76,13 @@ describe('Create card window: only built card types can be created', () => {
     expect(screen.getAllByText('Coming soon')).toHaveLength(CARD_TYPES.length - 1)
     expect((screen.getByTestId('card-type-freelance').querySelector('input') as HTMLInputElement).checked).toBe(true)
   })
-  it('a type that is not built can not be the starting choice, and the buttons stay in a sticky footer', () => {
+  it('a type that is not built can not be the starting choice, and the buttons sit in a fixed footer outside the scrolling list', () => {
     render(<CreateCardModal isOpen profileId="p1" onClose={vi.fn()} initialType="blog_writing" />)
     expect((screen.getByTestId('card-type-freelance').querySelector('input') as HTMLInputElement).checked).toBe(true)
-    expect(screen.getByTestId('create-card-actions').style.position).toBe('sticky')
+    const body = screen.getByTestId('create-card-body')
+    expect(body.style.overflowY).toBe('auto')
+    expect(body.contains(screen.getByTestId('create-card-actions'))).toBe(false)
+    expect(screen.getByTestId('create-card-window').style.width).toContain('1360px')
     expect(screen.getByText('Create Card')).toBeTruthy()
   })
 })
