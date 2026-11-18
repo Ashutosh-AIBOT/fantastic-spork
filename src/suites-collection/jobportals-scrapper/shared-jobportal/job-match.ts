@@ -15,7 +15,7 @@ export function experienceRange(text: string | undefined): [number, number] | nu
 }
 
 /**
- * Score a job 0-100 with the reasons, from what the job says. Title words 40, skills 30, experience 15, place 10, freshness 5.
+ * Score a job 0-100 with the reasons, from what the job says. Title words 40, skills 30, experience 15 (minus 30 when it wants clearly more years), place 10, freshness 5.
  * Nothing is guessed: a part the job does not say scores 0 and is not listed as a reason.
  */
 export function scoreJob(job: JobItem, p: MatchProfile): MatchResult {
@@ -27,10 +27,11 @@ export function scoreJob(job: JobItem, p: MatchProfile): MatchResult {
   if (skills.length) { score += Math.min(30, 10 * skills.length); reasons.push(`${skills.length} of your skills: ${skills.slice(0, 4).join(', ')}`) }
   const range = experienceRange(job.experience)
   if (range && p.experienceYears >= range[0] - 1 && p.experienceYears <= range[1]) { score += 15; reasons.push(`Experience ${job.experience} fits`) }
+  else if (range && range[0] > p.experienceYears + 1) { score -= 30; reasons.push(`Wants ${range[0]}+ years`) }
   const place = (job.remote && p.remoteOk) || has(job.location.toLowerCase(), p.locations).length > 0
   if (place) { score += 10; reasons.push(job.remote ? 'Remote' : `In ${job.location}`) }
   if (job.postedText?.toLowerCase() === 'just now') { score += 5; reasons.push('Posted just now') }
-  return { score: Math.min(100, score), reasons }
+  return { score: Math.max(0, Math.min(100, score)), reasons }
 }
 
 /** Jobs best first, dropping those below the lowest score. */
