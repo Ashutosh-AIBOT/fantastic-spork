@@ -1,0 +1,15 @@
+{
+  "id": "arxiv-org",
+  "name": "arXiv",
+  "host": "arxiv.org",
+  "method": "api",
+  "endpoint": "https://export.arxiv.org/api/query",
+  "params": { "search_query": "cat:cs.AI", "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 25 },
+  "latestN": 25,
+  "rateLimitMs": 3000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": ["arXiv asks for no more than one request every three seconds"],
+  "status": "custom"
+}

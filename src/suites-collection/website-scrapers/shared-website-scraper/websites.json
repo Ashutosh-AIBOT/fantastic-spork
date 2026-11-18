@@ -4876,7 +4876,7 @@
       "url": "https://arxiv.org/list/cs.AI/recent",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "asana-com",
@@ -57166,7 +57166,7 @@
       "url": "https://remoteok.com",
       "kind": "job",
       "domain": null,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "remoteok-com",

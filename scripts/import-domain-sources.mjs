@@ -79,11 +79,13 @@ export function buildRegistry(parsed, jobPortals) {
     taken.add(id)
     return { ...p, id, kind: 'job', sources: (p.sources ?? []).map((s) => ({ ...s, id: s.id.replace(base, id) })) }
   })
+  const overridesFile = join(ROOT, 'scripts/data/site-overrides.json')
+  const overrides = existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')) : {}
   return {
     version: 1, generatedFrom: 'Domain_Sources_v2',
     generatedAt: '2026-11-17T00:00:00.000Z',
     stats: { domainFiles: 101, sourceRows: merged.sourceRows, uniqueUrls: merged.uniqueUrls, hosts: merged.hosts },
-    sites: [...merged.sites, ...jobs].sort((a, b) => a.id.localeCompare(b.id))
+    sites: [...merged.sites, ...jobs].map((s) => ({ ...s, ...(overrides[s.id] ?? {}) })).sort((a, b) => a.id.localeCompare(b.id))
   }
 }
 

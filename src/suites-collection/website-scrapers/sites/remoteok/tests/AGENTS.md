@@ -1,0 +1,7 @@
+# remoteok / tests
+
+**Purpose:** Support folder for the remoteok demo scraper.
+
+**Rules:** read-only; no network in tests; files <=120 lines, one job per file.
+
+**Test:** `npx vitest run tests/unit/website-scrapers/sites/remoteok.test.ts`

@@ -1,21 +1,16 @@
 {
   "id": "remoteok",
-  "kind": "job",
   "name": "Remote OK",
-  "url": "https://remoteok.com",
+  "host": "remoteok.com",
   "method": "api",
-  "endpointToVerify": "https://remoteok.com/api",
-  "schedule": {
-    "timesPerDay": 3,
-    "windowStartHour": 6,
-    "windowEndHour": 22
-  },
-  "latestN": 50,
-  "robots": "unknown",
-  "tos": "unknown",
+  "endpoint": "https://remoteok.com/api",
+  "latestN": 100,
+  "robots": "allowed",
+  "tos": "allowed",
   "needsAccount": false,
+  "status": "custom",
   "quirks": [
-    "JSON array; the first element is a legal notice, jobs follow. Terms ask for attribution and a link back to Remote OK: the UI must credit it."
-  ],
-  "status": "scaffold: nothing verified yet"
+    "API terms require a credit and a non-nofollow link back to Remote OK — the UI must display 'Source: Remote OK' with a link",
+    "robots.txt content signal: search=yes, ai-train=no, use=reference"
+  ]
 }
