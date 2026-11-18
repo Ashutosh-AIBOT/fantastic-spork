@@ -75,6 +75,7 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
         sidebarDeleteTarget={sidebarDeleteTarget}
         setSidebarDeleteTarget={setSidebarDeleteTarget}
         companies={companies}
+        activeProfileId={activeProfileId}
         setCompanies={setCompanies}
         handleSelectCustomLink={handleSelectCustomLink}
         unlocking={unlocking}

@@ -7,6 +7,7 @@ const LABEL: Record<Exclude<WelcomeStep, 'finished'>, { icon: string; name: stri
   workspace: { icon: '🏢', name: 'Working space', hint: 'Your first one' },
   profile: { icon: '🙂', name: 'Profile', hint: 'Global or individual' },
   ai: { icon: '✨', name: 'AI key', hint: 'Optional' },
+  card: { icon: '🗂️', name: 'First card', hint: 'Your first project' },
   done: { icon: '🚀', name: 'Ready', hint: 'Start' }
 }
 

@@ -99,6 +99,7 @@ export interface ModalOrchestratorProps {
   sidebarDeleteTarget: ProfileDeleteTarget | null
   setSidebarDeleteTarget: (t: ProfileDeleteTarget | null) => void
   companies: Company[]
+  activeProfileId: string | null
   setCompanies: React.Dispatch<React.SetStateAction<Company[]>>
   handleSelectCustomLink: (profileId: string, link: any) => Promise<void>
   unlocking: boolean
@@ -170,6 +171,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
   sidebarDeleteTarget,
   setSidebarDeleteTarget,
   companies,
+  activeProfileId,
   setCompanies,
   handleSelectCustomLink,
   unlocking,
@@ -479,6 +481,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         companies={companies}
         profiles={profiles}
         activeCompany={activeCompany}
+        activeProfileId={activeProfileId}
         setActiveCompany={setActiveCompany ?? (() => {})}
         setCompanies={setCompanies}
         handleCreateAndAuthProfile={handleCreateAndAuthProfile}

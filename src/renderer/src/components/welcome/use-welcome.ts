@@ -6,8 +6,8 @@ import { profileKind } from '../../../../shared/contracts/profiles'
 import type { CosmosPath } from '../../../../shared/cosmos'
 import { usePeople } from '../../lib/people'
 
-export type WelcomeStep = 'place' | 'identity' | 'workspace' | 'profile' | 'ai' | 'done' | 'finished'
-export const STEP_ORDER: readonly Exclude<WelcomeStep, 'finished'>[] = ['place', 'identity', 'workspace', 'profile', 'ai', 'done']
+export type WelcomeStep = 'place' | 'identity' | 'workspace' | 'profile' | 'ai' | 'card' | 'done' | 'finished'
+export const STEP_ORDER: readonly Exclude<WelcomeStep, 'finished'>[] = ['place', 'identity', 'workspace', 'profile', 'ai', 'card', 'done']
 
 interface WelcomeUi {
   /** The place was confirmed on the first page (the next page asks for the identity). */
@@ -16,8 +16,8 @@ interface WelcomeUi {
   place: Partial<CosmosPath>
   /** The first profile step is over: created, or skipped for now. */
   profileDone: boolean
-  /** What follows the profile step this run: the optional AI key page, then the done page. */
-  tail: 'ai' | 'done' | null
+  /** What follows the profile step this run: the optional AI key page, the first card page, then the done page. */
+  tail: 'ai' | 'card' | 'done' | null
   set: (patch: Partial<Omit<WelcomeUi, 'set'>>) => void
 }
 export const useWelcomeUi = create<WelcomeUi>((set) => ({ placeConfirmed: false, place: {}, profileDone: false, tail: null, set: (patch) => set(patch) }))

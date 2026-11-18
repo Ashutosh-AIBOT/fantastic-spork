@@ -3,6 +3,7 @@ import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
 import { usePeople } from '../../lib/people'
 import { AiKeyStep } from './AiKeyStep'
+import { CardStep } from './CardStep'
 import { DoneStep } from './DoneStep'
 import { IdentityStep } from './IdentityStep'
 import { PlaceStep } from './PlaceStep'
@@ -15,6 +16,7 @@ export interface WelcomePageProps {
   companies: readonly Company[]
   profiles: readonly Profile[]
   activeCompany: Company | null
+  activeProfileId?: string | null
   setActiveCompany: (c: Company) => void
   setCompanies: React.Dispatch<React.SetStateAction<Company[]>>
   handleCreateAndAuthProfile: (displayName: string, email: string, mode?: ProfileMode, forceReauth?: boolean) => Promise<void>
@@ -61,6 +63,7 @@ export function WelcomePage(p: WelcomePageProps): React.JSX.Element | null {
         {step === 'workspace' && !waiting ? <WorkspaceStep onCreated={(c) => { p.setCompanies((cs) => (cs.some((x) => x.id === c.id) ? cs : [...cs, c])); p.setActiveCompany(c); p.setToast?.(`Working Space "${c.name}" created!`) }} /> : null}
         {step === 'profile' && !waiting ? <ProfileStep workspace={workspace} create={async (d, e, m) => { await p.handleCreateAndAuthProfile(d, e, m); await p.loadProfiles() }} /> : null}
         {step === 'ai' ? <AiKeyStep /> : null}
+        {step === 'card' ? <CardStep profiles={p.profiles} activeProfileId={p.activeProfileId ?? null} workspace={workspace} /> : null}
         {step === 'done' ? <DoneStep workspace={workspace} person={person} /> : null}
         </div>
       </main>

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { CARD_TYPES } from '../../../../shared/card-types'
-import { buildCardProject, pickCardProfile } from '../../../../shared/create-card'
+import { pickCardProfile } from '../../../../shared/create-card'
 import type { Profile } from '../../../../shared/types'
-import { useDashboardStore } from '../../hooks/useDashboard'
+import { createCard } from '../../lib/create-card'
 import { useDomainPick } from '../../lib/domain-pick'
 import { KNOWLEDGE_DOMAINS } from '../../../../shared/knowledge-domains'
 
@@ -20,8 +20,6 @@ const field: React.CSSProperties = { width: '100%', padding: '11px 14px', border
 
 /** The one window that creates a card, from every "add card" button. Freelancing Project is chosen; only a name and an optional domain are asked: the card goes into the profile you are in. */
 export function NewCardWindow({ profiles, activeProfileId, companyName, onClose, onCreated, onAddProfile }: NewCardWindowProps): React.JSX.Element {
-  const upsert = useDashboardStore((s) => s.upsertProject)
-  const syncNow = useDashboardStore((s) => s.syncNow)
   const [name, setName] = useState('')
   const [domain, setDomain] = useState<number | null>(() => useDomainPick.getState().filter)
   const [busy, setBusy] = useState(false)
@@ -39,10 +37,7 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, onClose,
     if (!profile || !name.trim()) return
     setBusy(true); setError(null)
     try {
-      const card = buildCardProject({ name, profile })
-      await upsert(card)
-      if (domain !== null) useDomainPick.getState().pick(card.id, domain)
-      void syncNow(card.id)
+      const card = await createCard({ name, profile, domain })
       onCreated(card.id)
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not create the card.') } finally { setBusy(false) }
   }

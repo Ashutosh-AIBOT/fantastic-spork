@@ -9,7 +9,7 @@ export function AiKeyStep(): React.JSX.Element {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   useEffect(() => { void window.api.dashboard.getAiSettings().then((v) => setHasKey(v.global.hasKey)).catch(() => setHasKey(false)) }, [])
-  const next = (): void => set({ tail: 'done' })
+  const next = (): void => set({ tail: 'card' })
   const save = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     if (!key.trim()) { next(); return }

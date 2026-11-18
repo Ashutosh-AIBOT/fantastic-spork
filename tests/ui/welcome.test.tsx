@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { WelcomePage, stepOf, useWelcomeUi } from '../../src/renderer/src/components/welcome'
+import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
@@ -23,6 +24,8 @@ const api = {
 const handle = vi.fn(async () => undefined)
 const loadProfiles = vi.fn(async () => undefined)
 let profiles: Profile[] = []
+const upsert = vi.fn(async () => undefined)
+const syncNow = vi.fn(async () => undefined)
 
 function Harness({ initial = [] as Company[] }: { initial?: Company[] }): React.JSX.Element {
   const [companies, setCompanies] = useState<Company[]>(initial)
@@ -40,7 +43,8 @@ beforeEach(() => {
   api.company.list.mockReset().mockResolvedValue([])
   api.dashboard.getAiSettings.mockReset().mockResolvedValue({ global: { hasKey: false } })
   api.dashboard.saveAiSettings.mockReset().mockResolvedValue(undefined)
-  handle.mockClear(); loadProfiles.mockClear()
+  handle.mockClear(); loadProfiles.mockClear(); upsert.mockClear(); syncNow.mockClear()
+  useDashboardStore.setState({ upsertProject: upsert, syncNow } as never)
   ;(window as unknown as { api: unknown }).api = api
 })
 afterEach(cleanup)
@@ -54,6 +58,7 @@ describe('stepOf (worked out from what exists)', () => {
     expect(stepOf({ hasPerson: true, companies: [company('A')], profiles: [profile('observer')], ui: { ...none, profileDone: true } })).toBe('finished')
     expect(stepOf({ hasPerson: true, companies: [company('A')], profiles: [profile('observer'), profile('individual')], ui: none })).toBe('finished')
     expect(stepOf({ hasPerson: true, companies: [company('A')], profiles: [profile('individual')], ui: { ...none, tail: 'ai' } })).toBe('ai')
+    expect(stepOf({ hasPerson: true, companies: [company('A')], profiles: [profile('individual')], ui: { ...none, tail: 'card' } })).toBe('card')
   })
 })
 
@@ -63,7 +68,7 @@ describe('Welcome page', () => {
     bar.getBoundingClientRect = () => ({ bottom: 118 }) as DOMRect
     document.body.appendChild(bar)
     render(<Harness />)
-    expect(screen.getByTestId('welcome-stepline').textContent).toBe('Step 1 of 6')
+    expect(screen.getByTestId('welcome-stepline').textContent).toBe('Step 1 of 7')
     expect(screen.getByTestId('welcome-page').style.top).toBe('118px')
     bar.remove()
   })
@@ -142,6 +147,11 @@ describe('Welcome page', () => {
 
     await screen.findByTestId('welcome-ai')
     fireEvent.click(screen.getByTestId('welcome-ai-next'))
+    expect(screen.getByTestId('welcome-stepline').textContent).toBe('Step 6 of 7')
+    expect(screen.getByTestId('welcome-card-step')).toBeTruthy()
+    expect(screen.getByTestId('welcome-card-skip')).toBeTruthy()
+    fireEvent.click(screen.getByTestId('welcome-card-skip'))
+    expect(screen.getByTestId('welcome-stepline').textContent).toBe('Step 7 of 7')
     expect(screen.getByTestId('welcome-current-workspace').textContent).toBe('Orbit Studio is your current working space.')
     fireEvent.click(screen.getByTestId('welcome-finish'))
     await waitFor(() => expect(screen.queryByTestId('welcome-page')).toBeNull())
@@ -182,5 +192,32 @@ describe('Welcome page', () => {
     await act(async () => { fireEvent.click(screen.getByTestId('welcome-identity-submit')) })
     expect((await screen.findByRole('alert')).textContent).toMatch(/already has an account/)
     expect(screen.getByTestId('welcome-identity')).toBeTruthy()
+  })
+  it('step 6 adds the first card in the current profile (name and optional domain), then step 7 is Ready', async () => {
+    usePeople.setState({ people: [person], activeId: 'u1', loaded: true })
+    useWelcomeUi.setState({ profileDone: true, tail: 'card' })
+    profiles = [profile('observer'), { ...profile('individual'), id: 'p9', customName: 'Studio Lead' } as Profile]
+    render(<Harness initial={[company('Acme')]} />)
+    expect(screen.getByTestId('welcome-card-step').textContent).toContain('Studio Lead')
+    const submit = screen.getByTestId('welcome-card-submit') as HTMLButtonElement
+    expect(submit.disabled).toBe(true)
+    fireEvent.change(screen.getByLabelText('Card name'), { target: { value: 'Acme Redesign' } })
+    fireEvent.change(screen.getByLabelText('Domain'), { target: { value: '31' } })
+    await act(async () => { fireEvent.click(submit) })
+    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ name: 'Acme Redesign', clientName: 'Acme Redesign', profileId: 'p9', cardType: 'freelance' }))
+    expect(syncNow).toHaveBeenCalled()
+    expect(screen.getByTestId('welcome-stepline').textContent).toBe('Step 7 of 7')
+    expect(screen.getByTestId('welcome-done')).toBeTruthy()
+  })
+  it('an error while creating the card is shown and the page stays on step 6', async () => {
+    upsert.mockRejectedValueOnce(new Error('Disk full'))
+    usePeople.setState({ people: [person], activeId: 'u1', loaded: true })
+    useWelcomeUi.setState({ profileDone: true, tail: 'card' })
+    profiles = [{ ...profile('individual'), id: 'p9' } as Profile]
+    render(<Harness initial={[company('Acme')]} />)
+    fireEvent.change(screen.getByLabelText('Card name'), { target: { value: 'X' } })
+    await act(async () => { fireEvent.click(screen.getByTestId('welcome-card-submit')) })
+    expect((await screen.findByRole('alert')).textContent).toBe('Disk full')
+    expect(screen.getByTestId('welcome-card-step')).toBeTruthy()
   })
 })
