@@ -8,6 +8,7 @@ import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton
 import { homeTabTitle, useHomeView } from '../../../lib/cosmos'
 import { CardDropdown } from './CardDropdown'
 import { useSetupNav } from '../../welcome'
+import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
@@ -18,6 +19,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const [domains, pinned] = [useDomainPick(), useNavPin((st) => st.pinned)]
   /** While a new member is being set up only what they have created so far shows, and the tabs and + are hidden. */
   const setup = useSetupNav(companies, profiles)
+  const info = useCosmosInfo((st) => st.page !== null)
   const specialKind = activeProfile ? profileKind(activeProfile) : null
   /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
   const special = specialKind === 'observer' || specialKind === 'global'
@@ -27,7 +29,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
     <>
         <div className="cosmic-tab-strip" role="tablist">
           {/* Top Navbar Selectors: 1. Profile Dropdown, 2. Respective Project Card Dropdown */}
-          <div className={`cosmic-navbar-selectors-group${pinned ? '' : ' is-compact'}`}>
+          <div className={`cosmic-navbar-selectors-group${pinned ? '' : ' is-compact'}${info ? ' is-info' : ''}`}>
             <PinNavButton />
             <CosmosPath setup={setup} />
             {(setup ? setup.hasCompany : !home) && (

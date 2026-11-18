@@ -1,6 +1,7 @@
 import { AddPowerHost } from '../layout/AddPowerHost'
 import { SuiteSlotHost } from '../layout/SuiteSlotHost'
 import { CreateCardHost } from '../layout/CreateCardHost'
+import { CosmosInfoHost } from '../components/cosmos-info'
 import { HubsHost } from '../../../hubs/ui'
 import { ModalOrchestrator } from '../layout/ModalOrchestrator'
 
@@ -82,6 +83,7 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
         setUnlocking={setUnlocking}
       />
       <AddPowerHost />
+      <CosmosInfoHost />
       <SuiteSlotHost />
       <CreateCardHost profiles={companyProfiles} activeProfileId={activeProfileId} companyName={activeCompany?.name} isBasicActive={isBasicActive} setToast={setToast} onAddProfile={() => setNewProfileModalOpen(true)} />
       <HubsHost companyId={activeCompany?.id ?? companies[0]?.id ?? ''} readOnly={activeProfile?.accountScope === 'observer'} />

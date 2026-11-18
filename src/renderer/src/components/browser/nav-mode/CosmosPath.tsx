@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
 import { useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
+import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { NavModeButton } from './NavModeButton'
 import { Observatory } from './Observatory'
 import type { SetupNav } from '../../welcome'
@@ -9,7 +10,7 @@ import { PeopleButton } from './PeopleButton'
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
 
-function Level({ label, items, value, onPick, locked }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean }): React.JSX.Element | null {
+function Level({ label, items, value, onPick, locked, header }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean; header?: (close: () => void) => React.ReactNode }): React.JSX.Element | null {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -31,6 +32,7 @@ function Level({ label, items, value, onPick, locked }: { label: Label; items: r
       </button>
       {open && !locked ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
+          {header?.(() => setOpen(false))}
           <div className="cosmic-navbar-dropdown-header">{label}</div>
           {items.map((i) => (
             <button key={i.id} type="button" role="menuitemradio" aria-checked={i.id === cur.id} className={`cosmic-navbar-dropdown-item${i.id === cur.id ? ' is-selected' : ''}`} onClick={() => { onPick(i.id); setOpen(false) }}>
@@ -45,6 +47,15 @@ function Level({ label, items, value, onPick, locked }: { label: Label; items: r
 }
 
 /** The cosmic buttons before the working space: Galaxy → Spiral Arm → Star System → Planet. Each list depends on the choice before it, and a level with nothing real below it is not shown. Home / Working Space appears only on Earth. */
+/** The Information section at the top of the Galaxy dropdown: two buttons that open the full-screen Universe pages. */
+const universeInfo = (close: () => void): React.ReactNode => (
+  <div className="cosmos-info-section" data-testid="cosmos-info-section">
+    <div className="cosmic-navbar-dropdown-header">Information</div>
+    <button type="button" role="menuitem" className="cosmic-navbar-dropdown-item" data-testid="cosmos-info-about" onClick={() => { close(); useCosmosInfo.getState().open('about') }}><span>🌌 Cosmos · Universe · About</span></button>
+    <button type="button" role="menuitem" className="cosmic-navbar-dropdown-item" data-testid="cosmos-info-health" onClick={() => { close(); useCosmosInfo.getState().open('health') }}><span>💓 Universe Health</span></button>
+  </div>
+)
+
 export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.Element {
   const { path, pick } = useCosmos()
   const shows = useShowsPeople()
@@ -64,7 +75,7 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   }
   return (
     <>
-      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} />
+      <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} header={universeInfo} />
       <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => pick('arm', id)} />
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />
