@@ -148,7 +148,7 @@ describe('NewProfileModal authentication and existing account detection', () => 
       />
     )
 
-    const nameInput = screen.getByPlaceholderText(/Ashutosh/i)
+    const nameInput = screen.getByPlaceholderText(/Alex/i)
     const emailInput = screen.getByPlaceholderText(/name@company.com/i)
 
     fireEvent.change(nameInput, { target: { value: 'Work Account' } })

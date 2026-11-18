@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { SAMPLE_CHAT_LOGS } from './fixtures/agent-logs'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { RightTabActionSidebar } from '../../src/renderer/src/platforms/components/RightTabActionSidebar'
@@ -123,6 +124,7 @@ describe('Agent Hubs and Sidebar Action Buttons', () => {
           projectName={mockProject.name}
           projectClient={mockProject.clientName}
           platform="slack"
+          logs={SAMPLE_CHAT_LOGS}
         />
       )
 

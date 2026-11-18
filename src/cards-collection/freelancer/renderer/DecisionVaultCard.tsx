@@ -21,34 +21,12 @@ function shortTime(iso?: string): string {
 
 export function DecisionVaultCard({
   decisions = [],
-  situationLine,
-  recentLine,
   onJump
 }: DecisionVaultCardProps): React.ReactElement {
   const [collapsed, setCollapsed] = useState(false)
 
-  // Seed default executive milestones if few explicit decisions have been logged
+  // Only decisions that were really logged are shown.
   const entries: Array<{ id: string; title: string; date: string; verified: boolean; who?: string }> = []
-
-  if (situationLine && situationLine.toLowerCase().includes('complete')) {
-    entries.push({
-      id: 'completion-signoff',
-      title: 'Previous project complete (Client confirmed 100% completion)',
-      date: 'Nov 6',
-      verified: true,
-      who: 'Ashutosh'
-    })
-  }
-
-  if (recentLine && recentLine.toLowerCase().includes('new project')) {
-    entries.push({
-      id: 'new-scope-ask',
-      title: 'New project initiative proposed — Requirements gathering',
-      date: 'Nov 6',
-      verified: true,
-      who: 'Ashutosh'
-    })
-  }
 
   for (let i = 0; i < decisions.length; i++) {
     const d = decisions[i]

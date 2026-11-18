@@ -139,9 +139,7 @@ export async function fetchProjectActivity(deps: ActivityFetchDeps): Promise<Das
         const isMine = Boolean(
           selfUserId && (rawUser === selfUserId || rawUser === 'You' || rawUser === 'me')
         )
-        const fallbackName = project.name?.includes('Ashutosh')
-          ? 'Ashutosh'
-          : rawUser || (platform === 'whatsapp' ? 'WhatsApp Contact' : 'Unknown')
+        const fallbackName = rawUser || (platform === 'whatsapp' ? 'WhatsApp Contact' : 'Unknown')
         rows.push({
           source: workspace.source,
           platform,

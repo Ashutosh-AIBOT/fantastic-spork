@@ -94,12 +94,10 @@ describe('shouldAutoReplyToMessage (current behaviour)', () => {
     expect(shouldAutoReplyToMessage(p, incoming('ping'), 'C1').shouldReply).toBe(true)
   })
 
-  it("BUG-T5: default selfNames is hard-coded to 'Ashutosh' / 'You' / 'me'", () => {
+  it("BUG-T5 (fixed): default selfNames holds no personal name, only 'You' / 'me'", () => {
     const p = projectWith({ autoReplyPolicy: 'mention_dm' })
-    expect(shouldAutoReplyToMessage(p, incoming('hey Ashutosh, quick one'), 'C1')).toMatchObject({
-      shouldReply: true,
-      reason: 'mention'
-    })
+    expect(shouldAutoReplyToMessage(p, incoming('hey Ashutosh, quick one'), 'C1').shouldReply).toBe(false)
+    expect(shouldAutoReplyToMessage(p, incoming('hey Ashutosh, quick one'), 'C1', ['Ashutosh']).shouldReply).toBe(true)
     // an unrelated name is not a mention unless the caller passes selfNames explicitly
     expect(shouldAutoReplyToMessage(p, incoming('hey Priya, quick one'), 'C1').shouldReply).toBe(false)
     expect(shouldAutoReplyToMessage(p, incoming('hey Priya, quick one'), 'C1', ['Priya']).shouldReply).toBe(true)

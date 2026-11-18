@@ -31,7 +31,7 @@ export function toChatMessage(
     context?.names.get(rawUser) ||
     slackUserCache.get(rawUser) ||
     (!isSlackId && rawUser && rawUser !== 'me' ? rawUser : undefined)
-  const fallbackName = project.name?.includes('Ashutosh') ? 'Ashutosh' : (rawUser && rawUser !== 'me' ? rawUser : 'Contact') // R44
+  const fallbackName = (rawUser && rawUser !== 'me' ? rawUser : 'Contact') // R44
   const userName = isMine ? (hasAutoReplyText ? 'Cosmic AI' : 'Me') : (resolved || fallbackName)
   return {
     ts: msg.ts, channelId: row.channelId, channelName: row.channelName,

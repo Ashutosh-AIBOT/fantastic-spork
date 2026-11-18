@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { SAMPLE_DASHBOARD_LOGS } from './fixtures/agent-logs'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { AgentPromptHubModal } from '../../src/renderer/src/components/hubs/AgentPromptHubModal'
@@ -176,6 +177,7 @@ describe('Isolated Per-Project, Per-Platform Agent System & Dashboard Card Contr
           onClose={vi.fn()}
           platform="dashboard"
           projectName="Alpha Project"
+          dashboardLogs={SAMPLE_DASHBOARD_LOGS}
         />
       )
 

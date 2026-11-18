@@ -234,7 +234,7 @@ export function NewProfileModal({
             </label>
             <input
               type="text"
-              placeholder="e.g. Ashutosh, Agency Global, Client Team"
+              placeholder="e.g. Alex, Agency Global, Client Team"
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoFocus

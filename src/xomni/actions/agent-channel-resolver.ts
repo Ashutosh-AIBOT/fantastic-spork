@@ -150,7 +150,7 @@ export function shouldAutoReplyToMessage(
   project: DashboardProject,
   msg: { text: string; userId?: string; userName?: string; isMine?: boolean },
   channelId: string,
-  selfNames: string[] = ['Ashutosh', 'You', 'me']
+  selfNames: string[] = ['You', 'me']
 ): {
   shouldReply: boolean
   reason?: 'dm' | 'mention' | 'all' | 'needs_reply' | 'task_only' | 'draft_only'

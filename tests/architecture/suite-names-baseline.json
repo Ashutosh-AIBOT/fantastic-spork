@@ -87,7 +87,6 @@
   "renderer/src/components/cards/CreateCardModal.tsx": 1,
   "renderer/src/components/hubs/TabObservabilityHubModal.tsx": 10,
   "renderer/src/components/hubs/agent-prompt-hub-modal/useAgentPromptHubModal.tsx": 2,
-  "renderer/src/components/hubs/agent-working-hub-modal/parts.tsx": 3,
   "renderer/src/components/hubs/agent-working-hub-modal/useAgentWorkingHubModal.tsx": 1,
   "renderer/src/components/hubs/dashboard-settings-hub-view/DashboardSettingsHubViewAddPlatformPanel1.tsx": 3,
   "renderer/src/components/hubs/project-settings-hub-modal/ProjectSettingsHubModalAddPlatformPanel1.tsx": 3,
