@@ -28,7 +28,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             <PinNavButton />
             <CosmosPath />
             {!home && (
-              <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} />
+              <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} onCreateCompany={c.onCreateCompany} />
             )}
             {!home && <CardsModeButton />}
             {!home && !hubMode && (<>
@@ -95,6 +95,13 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       })}
                     </div>
                   ))}
+                  {c.onOpenAddProfile ? (
+                    <div className="cosmic-navbar-dropdown-footer">
+                      <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="profile-add-btn" role="menuitem" onClick={() => { setProfileDropdownOpen(false); c.onOpenAddProfile?.() }}>
+                        <span>➕ New Profile</span>
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               )}
             </div>

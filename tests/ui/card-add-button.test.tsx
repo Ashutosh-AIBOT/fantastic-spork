@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import { useCreateCardUi } from '../../src/renderer/src/lib/create-card-ui'
 import { useNavMode } from '../../src/renderer/src/lib/nav-mode'
+import { CreateCardModal } from '../../src/renderer/src/components/cards/CreateCardModal'
+import { CARD_TYPES } from '../../src/shared/card-types'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 const company = { id: 'c1', name: 'Orbit Tech', createdAt: '', updatedAt: '' }
@@ -36,5 +38,48 @@ describe('Card dropdown: the Add card button', () => {
     const footer = menu.lastElementChild as HTMLElement
     expect(footer.className).toContain('cosmic-navbar-dropdown-footer')
     expect(footer.querySelector('[data-testid="card-add-btn"]')).toBeTruthy()
+  })
+})
+
+describe('Working space and profile dropdowns: the New buttons', () => {
+  it('New Working Space is the last row of the working space dropdown and creates by name', async () => {
+    const onCreateCompany = vi.fn().mockResolvedValue(undefined)
+    render(<OmniboxBar {...props([])} onCreateCompany={onCreateCompany} />)
+    fireEvent.click(screen.getByTestId('company-btn'))
+    expect((screen.getByRole('menu').lastElementChild as HTMLElement).className).toContain('cosmic-navbar-dropdown-footer')
+    fireEvent.click(screen.getByTestId('company-add-btn'))
+    fireEvent.change(screen.getByLabelText('Working space name'), { target: { value: 'Beta Co' } })
+    await act(async () => { fireEvent.click(screen.getByTestId('new-workspace-submit')) })
+    expect(onCreateCompany).toHaveBeenCalledWith('Beta Co')
+    expect(screen.queryByTestId('new-workspace-form')).toBeNull()
+  })
+  it('New Profile is the last row of the profile dropdown and opens the add-profile window', () => {
+    const onOpenAddProfile = vi.fn()
+    render(<OmniboxBar {...props([])} onOpenAddProfile={onOpenAddProfile} />)
+    fireEvent.click(screen.getByRole('button', { name: /profile selector/i }))
+    expect((screen.getByRole('menu').lastElementChild as HTMLElement).className).toContain('cosmic-navbar-dropdown-footer')
+    fireEvent.click(screen.getByTestId('profile-add-btn'))
+    expect(onOpenAddProfile).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+})
+
+describe('Create card window: only built card types can be created', () => {
+  it('Freelancing Project is selectable; every other type says Coming soon and is disabled', () => {
+    render(<CreateCardModal isOpen profileId="p1" onClose={vi.fn()} />)
+    const ready = CARD_TYPES.filter((t) => t.ready).map((t) => t.id)
+    expect(ready).toEqual(['freelance'])
+    for (const t of CARD_TYPES) {
+      const radio = screen.getByTestId(`card-type-${t.id}`).querySelector('input') as HTMLInputElement
+      expect(radio.disabled, t.id).toBe(!t.ready)
+    }
+    expect(screen.getAllByText('Coming soon')).toHaveLength(CARD_TYPES.length - 1)
+    expect((screen.getByTestId('card-type-freelance').querySelector('input') as HTMLInputElement).checked).toBe(true)
+  })
+  it('a type that is not built can not be the starting choice, and the buttons stay in a sticky footer', () => {
+    render(<CreateCardModal isOpen profileId="p1" onClose={vi.fn()} initialType="blog_writing" />)
+    expect((screen.getByTestId('card-type-freelance').querySelector('input') as HTMLInputElement).checked).toBe(true)
+    expect(screen.getByTestId('create-card-actions').style.position).toBe('sticky')
+    expect(screen.getByText('Create Card')).toBeTruthy()
   })
 })

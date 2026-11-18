@@ -21,7 +21,8 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
   initialType
 }) => {
   const [cardName, setCardName] = useState('')
-  const [cardType, setCardType] = useState<ProjectCardType>(initialType ?? 'freelance')
+  const isReady = (t: ProjectCardType): boolean => CARD_TYPES.some((o) => o.id === t && o.ready)
+  const [cardType, setCardType] = useState<ProjectCardType>(initialType && isReady(initialType) ? initialType : 'freelance')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -30,7 +31,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
   const handleSubmit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     const name = cardName.trim()
-    if (!name) return
+    if (!name || !isReady(cardType)) return
 
     setIsSubmitting(true)
     setError(null)
@@ -116,15 +117,18 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               {CARD_TYPES.map((opt) => (
                 <label
                   key={opt.id}
+                  data-testid={`card-type-${opt.id}`}
+                  aria-disabled={!opt.ready}
+                  title={opt.ready ? undefined : 'Coming soon'}
                   style={{
-                    display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '9px 12px', borderRadius: '10px', cursor: 'pointer',
+                    display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '9px 12px', borderRadius: '10px', cursor: opt.ready ? 'pointer' : 'not-allowed', opacity: opt.ready ? 1 : 0.5,
                     border: cardType === opt.id ? `1px solid rgb(${opt.accent})` : '1px solid #2B3040',
                     background: cardType === opt.id ? `rgba(${opt.accent}, 0.12)` : '#0E1017'
                   }}
                 >
-                  <input type="radio" name="cardType" value={opt.id} checked={cardType === opt.id} onChange={() => setCardType(opt.id)} style={{ marginTop: '3px' }} />
+                  <input type="radio" name="cardType" value={opt.id} checked={cardType === opt.id} disabled={!opt.ready} onChange={() => setCardType(opt.id)} style={{ marginTop: '3px' }} />
                   <div>
-                    <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>{opt.label}</div>
+                    <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF' }}>{opt.label}{opt.ready ? null : <span style={{ marginLeft: '8px', fontSize: '10px', fontWeight: 700, padding: '2px 7px', borderRadius: '999px', background: 'rgba(148,163,184,0.2)', color: '#CBD5E1' }}>Coming soon</span>}</div>
                     <div title={opt.description} style={{ fontSize: '11.5px', lineHeight: 1.4, color: '#8C94A6', marginTop: '3px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{opt.description}</div>
                   </div>
                 </label>
@@ -139,7 +143,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
           )}
 
           {/* Form Action Buttons */}
-          <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
+          <div data-testid="create-card-actions" style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', position: 'sticky', bottom: '-1px', padding: '12px 0 2px', background: '#161822', borderTop: '1px solid #2B3040' }}>
             <button
               type="button"
               onClick={onClose}

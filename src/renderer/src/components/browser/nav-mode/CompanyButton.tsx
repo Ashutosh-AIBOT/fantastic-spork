@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import type { Company } from '../../../../../shared/company-contract'
+import { NewWorkspaceWindow } from './NewWorkspaceWindow'
 
 /** Second navbar button (Company mode): choose the company. The profile and card buttons then show that company's profiles and cards. */
-export function CompanyButton({ companies, activeCompany, onSelectCompany }: { companies: Company[]; activeCompany: Company | null; onSelectCompany: (company: Company) => void }): React.JSX.Element {
+export function CompanyButton({ companies, activeCompany, onSelectCompany, onCreateCompany }: { companies: Company[]; activeCompany: Company | null; onSelectCompany: (company: Company) => void; onCreateCompany?: (name: string) => Promise<void> }): React.JSX.Element {
   const [open, setOpen] = useState(false)
+  const [creating, setCreating] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -29,8 +31,14 @@ export function CompanyButton({ companies, activeCompany, onSelectCompany }: { c
               <span>🏢 {c.name}</span>{c.id === current?.id ? <span className="cosmic-navbar-check">✓</span> : null}
             </button>
           ))}
+          {onCreateCompany ? (
+            <div className="cosmic-navbar-dropdown-footer">
+              <button type="button" role="menuitem" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="company-add-btn" onClick={() => { setOpen(false); setCreating(true) }}><span>➕ New Working Space</span></button>
+            </div>
+          ) : null}
         </div>
       ) : null}
+      {creating && onCreateCompany ? <NewWorkspaceWindow onCreate={onCreateCompany} onClose={() => setCreating(false)} /> : null}
     </div>
   )
 }
