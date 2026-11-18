@@ -498,67 +498,24 @@ describe('Project Settings Hub & Per-Project Telemetry Isolation Suite', () => {
   })
 
   describe('Right Rail Symmetrical Actions on Dashboard & Platform Tabs', () => {
-    it('on Dashboard: expanded mode displays Dashboard Edit, Observability, and Project Settings', () => {
+    it('on Dashboard: the open panel shows Dashboard Edit only; project-level logs, observability and settings stay in the collapsed rail', () => {
       const onOpenDashboardEdit = vi.fn()
-      const onOpenTabObservability = vi.fn()
-      const onOpenProjectSettings = vi.fn()
-
       render(
-        <RightTabActionSidebar
-          open={true}
-          onClose={vi.fn()}
-          isDashboard={true}
-          platform="dashboard"
-          onOpenDashboardEdit={onOpenDashboardEdit}
-          onOpenTabObservability={onOpenTabObservability}
-          onOpenProjectSettings={onOpenProjectSettings}
-        />
+        <RightTabActionSidebar open={true} onClose={vi.fn()} isDashboard={true} platform="dashboard" onOpenDashboardEdit={onOpenDashboardEdit}
+          onOpenTabObservability={vi.fn()} onOpenProjectSettings={vi.fn()} onOpenProjectCardLogs={vi.fn()} onOpenProjectObservability={vi.fn()} />
       )
-
-      const editActionBtn = screen.getByTestId('right-sidebar-dashboard-edit-btn')
-      const obsActionBtn = screen.getByTestId('right-sidebar-project-observability-btn')
-      const settingsActionBtn = screen.getByTestId('right-sidebar-project-settings-action-btn')
-
-      expect(editActionBtn).toBeTruthy()
-      expect(obsActionBtn).toBeTruthy()
-      expect(settingsActionBtn).toBeTruthy()
-
-      fireEvent.click(editActionBtn)
+      fireEvent.click(screen.getByTestId('right-sidebar-dashboard-edit-btn'))
       expect(onOpenDashboardEdit).toHaveBeenCalledTimes(1)
-
-      fireEvent.click(obsActionBtn)
-      expect(onOpenTabObservability).toHaveBeenCalledWith('security')
-
-      fireEvent.click(settingsActionBtn)
-      expect(onOpenProjectSettings).toHaveBeenCalledTimes(1)
-
-      // Confirm sticky footer button is NOT rendered on Dashboard (avoids duplicate buttons)
-      expect(screen.queryByTestId('right-sidebar-sticky-project-settings-btn')).toBeNull()
+      for (const id of ['right-sidebar-project-logs-action-btn', 'right-sidebar-project-observability-btn', 'right-sidebar-project-settings-action-btn', 'right-sidebar-sticky-project-settings-btn', 'right-sidebar-header-project-logs-btn', 'right-sidebar-observability-btn', 'right-sidebar-header-project-settings-btn']) {
+        expect(screen.queryByTestId(id), id).toBeNull()
+      }
     })
 
-    it('on Platform Tab: sticky footer contains Project Card Settings and Workspace Re-auth', () => {
-      const onOpenProjectSettings = vi.fn()
+    it('on Platform Tab: the sticky footer has only Workspace Re-auth (Project Card Settings is card-level, in the rail)', () => {
       const onReauth = vi.fn()
-
-      render(
-        <RightTabActionSidebar
-          open={true}
-          onClose={vi.fn()}
-          isDashboard={false}
-          platform="slack"
-          onOpenProjectSettings={onOpenProjectSettings}
-          onReauthenticate={onReauth}
-        />
-      )
-
-      const stickySettingsBtn = screen.getByTestId('right-sidebar-sticky-project-settings-btn')
+      render(<RightTabActionSidebar open={true} onClose={vi.fn()} isDashboard={false} platform="slack" onOpenProjectSettings={vi.fn()} onReauthenticate={onReauth} />)
       const stickyReauthBtn = screen.getByTestId('right-sidebar-reauth-btn')
-
-      expect(stickySettingsBtn).toBeTruthy()
-      expect(stickyReauthBtn).toBeTruthy()
-
-      fireEvent.click(stickySettingsBtn)
-      expect(onOpenProjectSettings).toHaveBeenCalledTimes(1)
+      expect(screen.queryByTestId('right-sidebar-sticky-project-settings-btn')).toBeNull()
 
       fireEvent.click(stickyReauthBtn)
       expect(onReauth).toHaveBeenCalledTimes(1)

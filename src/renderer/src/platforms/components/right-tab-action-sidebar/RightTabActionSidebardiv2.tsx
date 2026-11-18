@@ -5,7 +5,7 @@ import { DomainInfo } from '../../../components/browser/nav-mode'
 import { SuiteLocked } from '../../../components/SuiteLocked'
 
 export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { locked, suitePower, onOpenAddPower, currentUrl, activeTabTitle, platformControl, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, agentModel, agentWriteEnabled, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, activeView, triggerTabObservability, domain, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, infoBoxStyle } = c
+  const { locked, suitePower, onOpenAddPower, currentUrl, activeTabTitle, platformControl, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, agentModel, agentWriteEnabled, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, activeView, triggerTabObservability, domain, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, infoBoxStyle } = c
   return (
     <>
         <div
@@ -300,69 +300,6 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     </div>
                   </button>
     
-                  {/* 1C. Project Card Logs */}
-                  {onOpenProjectCardLogs && (
-                    <button
-                      type="button"
-                      data-testid="right-sidebar-project-logs-action-btn"
-                      onClick={onOpenProjectCardLogs}
-                      style={actionBtnStyle('rgba(168, 85, 247, 0.08)', 'rgba(168, 85, 247, 0.25)')}
-                    >
-                      <span style={{ fontSize: 20 }}>📜</span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 650, fontSize: 13, color: '#c084fc' }}>
-                          Project Card Logs
-                        </div>
-                        <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
-                          15-minute live stream of schedules, scrape cycles, AI actions, and rate limits
-                        </div>
-                      </div>
-                    </button>
-                  )}
-    
-                  {/* 2. Project Observability & Security */}
-                  <button
-                    type="button"
-                    data-testid="right-sidebar-project-observability-btn"
-                    onClick={() => {
-                      if (onOpenProjectObservability) {
-                        onOpenProjectObservability()
-                      } else {
-                        onOpenTabObservability?.('security')
-                      }
-                    }}
-                    style={actionBtnStyle('rgba(34, 197, 94, 0.08)', 'rgba(34, 197, 94, 0.25)')}
-                  >
-                    <span style={{ fontSize: 20 }}>🛡️</span>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: 13, color: '#4ade80' }}>
-                        Project Observability & Security
-                      </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
-                        4-factor ban detection radar, pacing jitter, and live network telemetry
-                      </div>
-                    </div>
-                  </button>
-    
-                  {/* 3. Project Card Settings */}
-                  {(onOpenProjectSettings || onOpenDashboardSettings) && (
-                    <button
-                      type="button"
-                      data-testid="right-sidebar-project-settings-action-btn"
-                      onClick={onOpenProjectSettings || onOpenDashboardSettings}
-                      style={actionBtnStyle('rgba(59, 130, 246, 0.08)', 'rgba(59, 130, 246, 0.25)')}
-                    >
-                      <span style={{ fontSize: 20 }}>⚙️</span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 650, fontSize: 13, color: '#60a5fa' }}>
-                          Project Card Settings
-                        </div>
-                        <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
-                          Configure scrape intervals (20s, 30s, 1m, 5m), engine mode & channels
-                        </div>
-                      </div>
-                    </button>
-                  )}
                 </div>
               ) : locked ? (
                 <SuiteLocked suiteName={suitePower?.suiteName ?? 'This'} onAddPower={onOpenAddPower} />

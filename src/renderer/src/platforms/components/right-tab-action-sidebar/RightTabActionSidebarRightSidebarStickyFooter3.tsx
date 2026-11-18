@@ -2,7 +2,7 @@ import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
 export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { locked, onReauthenticate, isDashboard, onOpenDashboardSettings, onOpenProjectSettings, activeView, footerBtnStyle } = c
+  const { locked, onReauthenticate, isDashboard, activeView, footerBtnStyle } = c
   return (
     <>
         {activeView === 'tab' && !isDashboard && !locked && (
@@ -19,26 +19,6 @@ export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: Right
               flexShrink: 0
             }}
           >
-            {(onOpenProjectSettings || onOpenDashboardSettings) && (
-              <button
-                type="button"
-                onClick={onOpenProjectSettings || onOpenDashboardSettings}
-                className="right-sidebar-project-settings-btn"
-                data-testid="right-sidebar-sticky-project-settings-btn"
-                style={footerBtnStyle('rgba(59, 130, 246, 0.1)', 'rgba(59, 130, 246, 0.3)')}
-              >
-                <span style={{ fontSize: 18 }}>⚙️</span>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 650, fontSize: 12.5, color: '#93c5fd' }}>
-                    Project Card Settings
-                  </div>
-                  <div style={{ fontSize: 10.5, color: '#94a3b8' }}>
-                    Scrape intervals, engine mode & channel matrix
-                  </div>
-                </div>
-              </button>
-            )}
-    
             {onReauthenticate && (
               <button
                 type="button"

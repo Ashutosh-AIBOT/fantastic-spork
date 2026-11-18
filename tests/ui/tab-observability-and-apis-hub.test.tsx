@@ -457,26 +457,9 @@ describe('Tab Observability, APIs & Security Hub Suite', () => {
       expect(onOpenTabObs).toHaveBeenCalledWith('security', 'tab')
     })
 
-    it('on Dashboard (isDashboard=true), expanded drawer header 🛡️ button calls onOpenProjectObservability', () => {
-      const onOpenProjObs = vi.fn()
-      const onOpenTabObs = vi.fn()
-
-      render(
-        <RightTabActionSidebar
-          open={true}
-          onClose={vi.fn()}
-          isDashboard={true}
-          projectName="Ashutosh-testing"
-          onOpenProjectObservability={onOpenProjObs}
-          onOpenTabObservability={onOpenTabObs}
-        />
-      )
-
-      const headerObsBtn = screen.getByTestId('right-sidebar-observability-btn')
-      fireEvent.click(headerObsBtn)
-
-      expect(onOpenProjObs).toHaveBeenCalledTimes(1)
-      expect(onOpenTabObs).not.toHaveBeenCalled()
+    it('on Dashboard (isDashboard=true), the open drawer has no project shield (project level stays in the collapsed rail)', () => {
+      render(<RightTabActionSidebar open={true} onClose={vi.fn()} isDashboard={true} projectName="Ashutosh-testing" onOpenProjectObservability={vi.fn()} onOpenTabObservability={vi.fn()} />)
+      expect(screen.queryByTestId('right-sidebar-observability-btn')).toBeNull()
     })
 
     it('in project scope, switching source pill to WhatsApp re-selects the first WhatsApp endpoint cleanly', () => {

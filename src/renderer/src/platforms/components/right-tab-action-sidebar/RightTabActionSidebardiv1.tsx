@@ -2,7 +2,7 @@ import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
 export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { locked, onOpenAddPower, onClose, activeTabTitle, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, activeView, triggerTabObservability, platformIcon, resolvedAgentTitle, headerBtnStyle } = c
+  const { locked, onOpenAddPower, onClose, activeTabTitle, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectObservability, onOpenTabObservability, activeView, triggerTabObservability, platformIcon, resolvedAgentTitle, headerBtnStyle } = c
   return (
     <>
         <div
@@ -50,21 +50,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               </button>
             )}
     
-            {onOpenProjectCardLogs && (
-              <button
-                type="button"
-                onClick={onOpenProjectCardLogs}
-                className="right-sidebar-logs-btn right-sidebar-project-logs-btn"
-                data-testid="right-sidebar-header-project-logs-btn"
-                title="Project Card Logs (15m)"
-                aria-label="Open Project Card Logs"
-                style={headerBtnStyle}
-              >
-                📜
-              </button>
-            )}
-    
-            {(onOpenTabObservability || onOpenProjectObservability) && (
+            {!isDashboard && (onOpenTabObservability || onOpenProjectObservability) && (
               <button
                 type="button"
                 onClick={() => {
@@ -92,20 +78,6 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               </button>
             )}
 
-            {(onOpenProjectSettings || onOpenDashboardSettings) && (
-              <button
-                type="button"
-                onClick={onOpenProjectSettings || onOpenDashboardSettings}
-                className="right-sidebar-settings-btn right-sidebar-project-settings-btn"
-                data-testid="right-sidebar-header-project-settings-btn"
-                title="Project Card Settings"
-                aria-label="Open Project Card Settings"
-                style={headerBtnStyle}
-              >
-                ⚙️
-              </button>
-            )}
-    
             <button
               type="button"
               onClick={onClose}

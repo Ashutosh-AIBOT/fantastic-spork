@@ -53,10 +53,12 @@ describe('Right sidebar: a suite shows only when its power is on', () => {
     expect(screen.getByTestId('right-sidebar-agent-prompt-btn')).toBeTruthy()
     expect(screen.getByTestId('right-sidebar-agent-working-btn')).toBeTruthy()
   })
-  it('the sidebar header carries only the four project-level logos (no split button, no tab logo reuse)', () => {
+  it('the sidebar header keeps the tab shield and Add Power; card-level logs and settings are only in the rail (no split button)', () => {
     render(<RightTabActionSidebar {...base} suitePower={on} onToggleSplitView={() => undefined} onOpenAddPower={() => undefined} />)
     expect(screen.queryByTestId('right-sidebar-split-btn')).toBeNull()
-    for (const id of ['right-sidebar-header-project-settings-btn', 'right-sidebar-add-power-btn', 'right-sidebar-observability-btn']) expect(screen.getByTestId(id)).toBeTruthy()
+    for (const id of ['right-sidebar-add-power-btn', 'right-sidebar-observability-btn']) expect(screen.getByTestId(id)).toBeTruthy()
+    // card-level logs and settings are only in the collapsed rail
+    for (const id of ['right-sidebar-header-project-settings-btn', 'right-sidebar-header-project-logs-btn']) expect(screen.queryByTestId(id)).toBeNull()
     // the tab's own buttons use other icons than the project-level ⚙️ 🛡️ ⚡ 📜
     const tabButtons = [screen.getByTestId('right-sidebar-platform-control-btn')]
     for (const b of tabButtons) expect(b.textContent).not.toMatch(/[⚙🛡⚡📜]/u)
