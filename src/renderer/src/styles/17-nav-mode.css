@@ -45,3 +45,12 @@
 /* The Add card row sticks to the bottom of the card dropdown: the cards scroll, this button never does. */
 .cosmic-navbar-dropdown-menu .cosmic-navbar-dropdown-footer { position: sticky; bottom: -6px; margin: 6px -6px -6px; padding: 6px; background: #181920; border-top: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0 0 8px 8px; }
 .cosmic-navbar-add-card { font-weight: 650; color: #a5b4fc; }
+/* Many dropdowns, one line, no scroller: the pinned bar shrinks its dropdowns (labels get "…", then only the icon stays) so the window controls always fit on screen. */
+.cosmic-navbar-selectors-group:not(.is-compact) { flex: 0 1 auto; min-width: 0; gap: clamp(2px, .3vw, 4px); margin-right: clamp(2px, .4vw, 6px); }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-container { flex: 0 1 auto; min-width: 0; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-btn { min-width: 30px; max-width: 100%; padding: 0 clamp(4px, .55vw, 9px); gap: clamp(2px, .3vw, 5px); font-size: clamp(10px, .6vw + 3px, 11px); overflow: hidden; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-label { flex: 0 1 auto; min-width: 0; max-width: 130px; }
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-icon,
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmic-navbar-selector-arrow,
+.cosmic-navbar-selectors-group:not(.is-compact) .cosmos-you { flex: none; }
+.cosmic-tabs-locked-controls { flex: none; position: relative; z-index: 1100; }
