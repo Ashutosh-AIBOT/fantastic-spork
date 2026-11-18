@@ -10,6 +10,7 @@ import type { SettingsTabKey } from '../../../cards-collection/freelancer/render
 import type { DashboardProject, ProfileHub, ProjectSource } from '../../../shared/dashboard-contract'
 import type { Company } from '../../../shared/company-contract'
 import { useProfileStore } from '../hooks/useProfiles'
+import { useWelcomeStep } from '../components/welcome'
 import { applyAppBrandTheme, applyDocumentTheme, applySidebarDensity, applySidebarWidth, resetWorkspaceTheme } from '../lib/workspace-theme'
 import { useAppBootstrap } from '../layout/useAppBootstrap'
 
@@ -47,9 +48,6 @@ export function useAppState() {
   )
   const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({})
   const [toast, setToastState] = useState<string | null>(null)
-  const [showOnboarding, setShowOnboarding] = useState(
-    () => localStorage.getItem('onboardingDone') !== '1'
-  )
   const [splitSecondary, setSplitSecondary] = useState<{
     profileId: string
     appId: AppId
@@ -179,6 +177,8 @@ export function useAppState() {
     applyAppBrandTheme(activeAppId)
   }, [activeAppId])
 
+  /** The welcome page is open while a step is still open for a new member (worked out from what exists). */
+  const showOnboarding = useWelcomeStep(companies, profiles) !== 'finished'
   const activeProfile = profiles.find((p) => p.id === activeProfileId) ?? null
   const googleSigningIn = activeProfile?.googleAuthStatus === 'signing-in'
   const slackSigningIn = activeProfile?.apps.slack.sessionStatus === 'signing-in-slack'
@@ -243,7 +243,7 @@ export function useAppState() {
     return null
   }, [activeCardProject, snapshot?.projects])
 
-  return { profiles, activeProfileId, activeAppId, loadProfiles, deleteProfile, clearStuckAuth, activateProfile, selectApp, openWorkspace, pinFromAvailable, unpinWorkspace, applyProfileUpdate, applySessionStatus, email, setEmail, localAuthPhase, setLocalAuthPhase, statusLine, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, setSidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, unifiedSettingsTab, setUnifiedSettingsTab, platformSettings, setPlatformSettings, newProfileModalOpen, setNewProfileModalOpen, initialNewProfileEmail, setInitialNewProfileEmail, newProjectModalOpen, setNewProjectModalOpen, accountsModalOpen, setAccountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, showProjectCardLogsModal, setShowProjectCardLogsModal, settings, setSettings, locked, setLocked, unlocking, setUnlocking, adminReady, setAdminReady, adminAuthenticated, setAdminAuthenticated, adminConfigured, setAdminConfigured, adminEnvPathHint, setAdminEnvPathHint, unreadCounts, setUnreadCounts, toast, setToastState, showOnboarding, setShowOnboarding, splitSecondary, setSplitSecondary, companies, setCompanies, activeCompany, setActiveCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, setShowDashboardSettingsHub, showProjectSettingsModal, setShowProjectSettingsModal, showAgentPromptHub, setShowAgentPromptHub, showAgentWorkingHub, setShowAgentWorkingHub, tabObservabilityOpen, setTabObservabilityOpen, tabObservabilityTab, setTabObservabilityTab, observabilityScope, setObservabilityScope, activeHub, setActiveHub, createCardModalOpen, setCreateCardModalOpen, apiDrawerState, setApiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, refreshSettings, showToast, setToast, activeProfile, googleSigningIn, slackSigningIn, whatsappSigningIn, authPhase, browserAuthBusy, cosmicLevel1, cosmicSelectedCardId, snapshot, basicActiveTab, splitMode, dashboardOpen, rightControlSidebarOpen, setRightControlSidebarOpen, isCosmicActive, isMinimalActive, isBasicActive, isCosmicOrMinimal, showCosmicCard, isCosmicProfileActive, showDashboard, activeCardProject, resolvedActiveCardProject }
+  return { profiles, activeProfileId, activeAppId, loadProfiles, deleteProfile, clearStuckAuth, activateProfile, selectApp, openWorkspace, pinFromAvailable, unpinWorkspace, applyProfileUpdate, applySessionStatus, email, setEmail, localAuthPhase, setLocalAuthPhase, statusLine, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, setSidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, unifiedSettingsTab, setUnifiedSettingsTab, platformSettings, setPlatformSettings, newProfileModalOpen, setNewProfileModalOpen, initialNewProfileEmail, setInitialNewProfileEmail, newProjectModalOpen, setNewProjectModalOpen, accountsModalOpen, setAccountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, showProjectCardLogsModal, setShowProjectCardLogsModal, settings, setSettings, locked, setLocked, unlocking, setUnlocking, adminReady, setAdminReady, adminAuthenticated, setAdminAuthenticated, adminConfigured, setAdminConfigured, adminEnvPathHint, setAdminEnvPathHint, unreadCounts, setUnreadCounts, toast, setToastState, showOnboarding, splitSecondary, setSplitSecondary, companies, setCompanies, activeCompany, setActiveCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, setShowDashboardSettingsHub, showProjectSettingsModal, setShowProjectSettingsModal, showAgentPromptHub, setShowAgentPromptHub, showAgentWorkingHub, setShowAgentWorkingHub, tabObservabilityOpen, setTabObservabilityOpen, tabObservabilityTab, setTabObservabilityTab, observabilityScope, setObservabilityScope, activeHub, setActiveHub, createCardModalOpen, setCreateCardModalOpen, apiDrawerState, setApiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, refreshSettings, showToast, setToast, activeProfile, googleSigningIn, slackSigningIn, whatsappSigningIn, authPhase, browserAuthBusy, cosmicLevel1, cosmicSelectedCardId, snapshot, basicActiveTab, splitMode, dashboardOpen, rightControlSidebarOpen, setRightControlSidebarOpen, isCosmicActive, isMinimalActive, isBasicActive, isCosmicOrMinimal, showCosmicCard, isCosmicProfileActive, showDashboard, activeCardProject, resolvedActiveCardProject }
 }
 
 export type AppStateA = ReturnType<typeof useAppState>

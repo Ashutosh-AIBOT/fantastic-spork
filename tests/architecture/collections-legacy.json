@@ -45,7 +45,6 @@
   "src/cards-collection/freelancer/renderer/DashboardWizard.tsx": 820,
   "src/cards-collection/freelancer/renderer/DeleteConfirmNoticeModal.tsx": 407,
   "src/cards-collection/freelancer/renderer/ExpandedWorkspace.tsx": 253,
-  "src/cards-collection/freelancer/renderer/FreshStartOnboardingModal.tsx": 432,
   "src/cards-collection/freelancer/renderer/GlobalSettingsPanel.tsx": 145,
   "src/cards-collection/freelancer/renderer/guide-content.tsx": 376,
   "src/cards-collection/freelancer/renderer/guide-model.ts": 236,

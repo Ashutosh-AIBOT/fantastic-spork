@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useWelcomeUi } from '../../src/renderer/src/components/welcome'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../src/renderer/src/App'
@@ -60,6 +61,7 @@ function installApi(
   const setEmbedVisible = vi.fn(async () => undefined)
 
   const api = {
+    company: { list: vi.fn(async () => [{ id: 'c1', name: 'Acme', createdAt: '', updatedAt: '' }]) },
     app: {
       adminStatus: vi.fn(async () => ({
         authenticated: true,
@@ -176,6 +178,7 @@ function clickRecentWorkspace(): void {
 }
 
 beforeEach(() => {
+  useWelcomeUi.setState({ placeConfirmed: true, profileDone: true, tail: null })
   localStorage.clear()
   localStorage.setItem('onboardingDone', '1')
   if (!window.matchMedia) {

@@ -7,7 +7,7 @@ import { ModalOrchestrator } from '../layout/ModalOrchestrator'
 import type { AppCtx } from './use-app'
 
 export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { companies, activeProfile, profiles, activeProfileId, loadProfiles, deleteProfile, cmdkOpen, setCmdkOpen, setShowObserverView, sidebarDeleteTarget, setSidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, unifiedSettingsTab, setUnifiedSettingsTab, platformSettings, setPlatformSettings, newProfileModalOpen, setNewProfileModalOpen, initialNewProfileEmail, setInitialNewProfileEmail, newProjectModalOpen, setNewProjectModalOpen, accountsModalOpen, setAccountsModalOpen, controlModalSource, setControlModalSource, settings, setSettings, locked, unlocking, setUnlocking, setAdminAuthenticated, showOnboarding, setShowOnboarding, setSplitSecondary, activeCompany, setActiveCompany, showDashboardSettingsHub, setShowDashboardSettingsHub, showProjectSettingsModal, setShowProjectSettingsModal, showAgentPromptHub, setShowAgentPromptHub, showAgentWorkingHub, setShowAgentWorkingHub, tabObservabilityOpen, setTabObservabilityOpen, tabObservabilityTab, observabilityScope, createCardModalOpen, setCreateCardModalOpen, apiDrawerState, setApiDrawerState, setToast, snapshot, isBasicActive, activeCardProject, resolvedActiveCardProject, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCreateAndAuthProfile, handleOpenWorkspace, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activePartitionKey, activeAgentName, activeViewUrl, resolvedActiveTabTitle, activeProjectAgentSettings, handleSaveAgentPrompt, handleResetAgentPrompt, allProjectsList, commandPaletteProjects } = c
+  const { companies, activeProfile, profiles, activeProfileId, loadProfiles, deleteProfile, cmdkOpen, setCmdkOpen, setShowObserverView, sidebarDeleteTarget, setSidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, unifiedSettingsTab, setUnifiedSettingsTab, platformSettings, setPlatformSettings, newProfileModalOpen, setNewProfileModalOpen, initialNewProfileEmail, setInitialNewProfileEmail, newProjectModalOpen, setNewProjectModalOpen, accountsModalOpen, setAccountsModalOpen, controlModalSource, setControlModalSource, settings, setSettings, locked, unlocking, setUnlocking, setAdminAuthenticated, setCompanies, setSplitSecondary, activeCompany, setActiveCompany, showDashboardSettingsHub, setShowDashboardSettingsHub, showProjectSettingsModal, setShowProjectSettingsModal, showAgentPromptHub, setShowAgentPromptHub, showAgentWorkingHub, setShowAgentWorkingHub, tabObservabilityOpen, setTabObservabilityOpen, tabObservabilityTab, observabilityScope, createCardModalOpen, setCreateCardModalOpen, apiDrawerState, setApiDrawerState, setToast, snapshot, isBasicActive, activeCardProject, resolvedActiveCardProject, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCreateAndAuthProfile, handleOpenWorkspace, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activePartitionKey, activeAgentName, activeViewUrl, resolvedActiveTabTitle, activeProjectAgentSettings, handleSaveAgentPrompt, handleResetAgentPrompt, allProjectsList, commandPaletteProjects } = c
   return (
     <>
       <ModalOrchestrator
@@ -80,8 +80,8 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
         setAccountsModalOpen={setAccountsModalOpen}
         sidebarDeleteTarget={sidebarDeleteTarget}
         setSidebarDeleteTarget={setSidebarDeleteTarget}
-        showOnboarding={showOnboarding}
-        setShowOnboarding={setShowOnboarding}
+        companies={companies}
+        setCompanies={setCompanies}
         handleSelectCustomLink={handleSelectCustomLink}
         unlocking={unlocking}
         setUnlocking={setUnlocking}

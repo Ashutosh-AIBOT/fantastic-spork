@@ -1,0 +1,39 @@
+import { useEffect } from 'react'
+import { create } from 'zustand'
+import type { Company } from '../../../../shared/company-contract'
+import type { Profile } from '../../../../shared/types'
+import { profileKind } from '../../../../shared/contracts/profiles'
+import { usePeople } from '../../lib/people'
+
+export type WelcomeStep = 'place' | 'identity' | 'workspace' | 'profile' | 'ai' | 'done' | 'finished'
+export const STEP_ORDER: readonly Exclude<WelcomeStep, 'finished'>[] = ['place', 'identity', 'workspace', 'profile', 'ai', 'done']
+
+interface WelcomeUi {
+  /** The place was confirmed on the first page (the next page asks for the identity). */
+  placeConfirmed: boolean
+  /** The first profile step is over: created, or skipped for now. */
+  profileDone: boolean
+  /** What follows the profile step this run: the optional AI key page, then the done page. */
+  tail: 'ai' | 'done' | null
+  set: (patch: Partial<Omit<WelcomeUi, 'set'>>) => void
+}
+export const useWelcomeUi = create<WelcomeUi>((set) => ({ placeConfirmed: false, profileDone: false, tail: null, set: (patch) => set(patch) }))
+
+/** The step a new member is on, worked out from what really exists (a person, a working space, a profile). Never from a saved flag, so it resumes where it stopped. */
+export function stepOf(s: { hasPerson: boolean; companies: readonly Company[]; profiles: readonly Profile[]; ui: Pick<WelcomeUi, 'placeConfirmed' | 'profileDone' | 'tail'> }): WelcomeStep {
+  if (!s.hasPerson) return s.ui.placeConfirmed ? 'identity' : 'place'
+  if (s.companies.length === 0) return 'workspace'
+  const hasProfile = s.profiles.some((p) => profileKind(p) !== 'observer')
+  if (!hasProfile && !s.ui.profileDone) return 'profile'
+  return s.ui.tail ?? 'finished'
+}
+
+export function useWelcomeStep(companies: readonly Company[], profiles: readonly Profile[]): WelcomeStep {
+  const hasPerson = usePeople((s) => s.people.some((p) => p.id === s.activeId))
+  const loaded = usePeople((s) => s.loaded)
+  const ui = useWelcomeUi()
+  useEffect(() => { void usePeople.getState().load() }, [])
+  // Until the accounts are read, do not flash the welcome page at someone who already has one.
+  if (!loaded) return 'finished'
+  return stepOf({ hasPerson, companies, profiles, ui })
+}

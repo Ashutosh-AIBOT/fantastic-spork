@@ -20,7 +20,7 @@ import { TabObservabilityHubModal } from '../components/hubs/TabObservabilityHub
 import { ProjectSettingsModal } from './ProjectSettingsModal'
 import type { AgentPromptConfig } from '../../../shared/agent-audit-types'
 import { ControlModalHost } from './ControlModalHost'
-import { FreshStartOnboardingModal } from '../../../cards-collection/freelancer/renderer'
+import { WelcomePage } from '../components/welcome'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
 import { pickControlProject } from './platform-control'
@@ -105,8 +105,8 @@ export interface ModalOrchestratorProps {
   setAccountsModalOpen: (open: boolean) => void
   sidebarDeleteTarget: ProfileDeleteTarget | null
   setSidebarDeleteTarget: (t: ProfileDeleteTarget | null) => void
-  showOnboarding: boolean
-  setShowOnboarding: (show: boolean) => void
+  companies: Company[]
+  setCompanies: React.Dispatch<React.SetStateAction<Company[]>>
   handleSelectCustomLink: (profileId: string, link: any) => Promise<void>
   unlocking: boolean
   setUnlocking: (u: boolean) => void
@@ -182,8 +182,8 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
   setAccountsModalOpen,
   sidebarDeleteTarget,
   setSidebarDeleteTarget,
-  showOnboarding,
-  setShowOnboarding,
+  companies,
+  setCompanies,
   handleSelectCustomLink,
   unlocking,
   setUnlocking
@@ -518,29 +518,16 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
         }}
       />
 
-      <FreshStartOnboardingModal
-        open={showOnboarding && !locked}
-        onComplete={async () => {
-          localStorage.setItem('onboardingDone', '1')
-          setShowOnboarding(false)
-          const updated = {
-            ...settings,
-            sidebarLook: 'basic' as const,
-            sidebarCollapsed: false
-          }
-          setSettings(updated)
-          try {
-            await window.api.app.setSettings(updated)
-          } catch {
-            // ignore
-          }
-        }}
+      {!locked ? <WelcomePage
+        companies={companies}
+        profiles={profiles}
         activeCompany={activeCompany}
-        setActiveCompany={setActiveCompany}
+        setActiveCompany={setActiveCompany ?? (() => {})}
+        setCompanies={setCompanies}
         handleCreateAndAuthProfile={handleCreateAndAuthProfile}
         loadProfiles={loadProfiles || (async () => {})}
         setToast={setToast}
-      />
+      /> : null}
 
       {locked ? (
         <LockOverlay

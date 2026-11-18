@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useWelcomeUi } from '../../src/renderer/src/components/welcome'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../src/renderer/src/App'
@@ -10,6 +11,7 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
   let toastCallback: ((msg: string) => void) | null = null
 
   beforeEach(() => {
+    useWelcomeUi.setState({ placeConfirmed: true, profileDone: true, tail: null })
     vi.useFakeTimers()
     toastCallback = null
 
@@ -38,6 +40,7 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
 
     const off = (): void => undefined
     ;(window as any).api = {
+    company: { list: vi.fn(async () => [{ id: 'c1', name: 'Acme', createdAt: '', updatedAt: '' }]) },
       app: {
         adminStatus: vi.fn(async () => ({
           authenticated: true,
