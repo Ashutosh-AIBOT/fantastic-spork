@@ -1,0 +1,11 @@
+import { ipcRenderer } from 'electron'
+import { IpcChannels, type WebsiteScrapersApi } from '../shared/ipc-contract'
+
+/** window.api.websiteScrapers bridge: thin wrappers, all validation happens in main. */
+export const websiteScrapersApi: WebsiteScrapersApi = {
+  list: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersList),
+  run: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersRun, siteId),
+  runs: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersRuns, siteId),
+  items: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersItems, siteId),
+  setEnabled: (siteId, enabled) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetEnabled, { siteId, enabled })
+}

@@ -1,0 +1,1 @@
+export { registerWebsiteScrapersIpc } from './ipc'

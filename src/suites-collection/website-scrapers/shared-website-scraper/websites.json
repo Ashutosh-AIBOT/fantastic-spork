@@ -4165,7 +4165,7 @@
       "url": "https://arbeitnow.com",
       "kind": "job",
       "domain": null,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "arbeitsagentur-de",
@@ -29536,7 +29536,7 @@
       "url": "https://hn.algolia.com",
       "kind": "job",
       "domain": null,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "hoards-com",
@@ -36385,7 +36385,7 @@
       "url": "https://jobicy.com",
       "kind": "job",
       "domain": null,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "jobscan-co",
@@ -73141,7 +73141,7 @@
       "url": "https://weworkremotely.com",
       "kind": "job",
       "domain": null,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "weworkremotely-com",

@@ -9,6 +9,7 @@ import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { traceHub } from '../trace'
 import { registerHubsIpc } from '../hubs/ipc'
+import { registerWebsiteScrapersIpc } from '../website-scrapers'
 import { createCollectionsHandlers } from './handlers'
 import { electronVault } from './vault'
 
@@ -46,5 +47,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
+  if (deps.userData) registerWebsiteScrapersIpc(deps.userData)
   return { agents }
 }

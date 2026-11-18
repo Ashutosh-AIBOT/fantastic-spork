@@ -4,6 +4,7 @@ import type { NetworkApi } from './network-api'
 import type { AgentWorkApi } from './agentwork-api'
 import type { CollectionsApi } from './collections-api'
 import type { HubsApi } from '../hubs'
+import type { WebsiteScrapersApi } from './website-scrapers-api'
 import type { ProfilesApi } from './profiles-api'
 import type { AppApi } from './app-api'
 import type { SlackApi } from './slack-api'
@@ -18,6 +19,7 @@ export interface IpcApi {
   agentwork: AgentWorkApi
   collections: CollectionsApi
   hubs: HubsApi
+  websiteScrapers: WebsiteScrapersApi
   profiles: ProfilesApi
   app: AppApi
   slack: SlackApi

@@ -18,7 +18,7 @@ export const STATE_TONE: Record<PowerState, StateTone> = {
 
 export const POWER_GROUPS = [
   { key: 'full-control', title: 'Full Website Automatic Controller', hint: 'Slack, WhatsApp, Teams and AgentWork: read, send and control, with logs and permissions.', ready: true },
-  { key: 'website-scrapers', title: 'Website Data Scrapers', hint: 'Pull data from a website into this card.', ready: false },
+  { key: 'website-scrapers', title: 'Website Data Scrapers', hint: 'Read public data from job portals and data sites. Each site has its own scraper; open the control page to run one now and see the logs.', ready: true },
   { key: 'automation-flows', title: 'Content Flow Automation', hint: 'Run a flow of steps across your powers.', ready: false },
   { key: 'domain-scrapers', title: 'Domain Website Scrapers', hint: 'Collect data from large domains.', ready: false }
 ] as const

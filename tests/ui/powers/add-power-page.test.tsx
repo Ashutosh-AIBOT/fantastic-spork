@@ -81,10 +81,12 @@ describe('Add Power page', () => {
     await waitFor(() => expect(screen.getByTestId('power-slack')).toBeTruthy())
     expect(powersList).toHaveBeenCalledTimes(2)
   })
-  it('the other power types are listed and honestly empty', async () => {
+  it('the scrapers open their page and the other power types are honestly empty', async () => {
     render(<AddPowerPage project={project} />)
     await screen.findByTestId('power-slack')
-    for (const title of ['Website Data Scrapers', 'Content Flow Automation', 'Domain Website Scrapers']) {
+    fireEvent.click(screen.getByText('Website Data Scrapers'))
+    expect(screen.getByTestId('open-scrapers')).toBeTruthy()
+    for (const title of ['Content Flow Automation', 'Domain Website Scrapers']) {
       fireEvent.click(screen.getByText(title))
       expect(screen.getByText(/Nothing here yet/)).toBeTruthy()
       expect(screen.queryAllByRole('switch')).toHaveLength(0)

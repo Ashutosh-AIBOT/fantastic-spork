@@ -3,6 +3,7 @@ import type { PowerRow } from '../../../../shared/contracts/collections'
 import { POWER_GROUPS, STATE_LABEL, STATE_TONE, type PowerGroupKey } from './powers-view'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { usePowers } from './use-powers'
+import { useSuiteSlotUi } from '../../../../renderer/src/lib/suite-slots'
 
 function Row({ row, saving, onToggle }: { row: PowerRow; saving: boolean; onToggle: (on: boolean) => void }): React.JSX.Element {
   const on = row.state !== 'not-added'
@@ -47,6 +48,8 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
           ) : null}
           {!current.ready ? (
             <p className="powers-empty">Nothing here yet. Add a folder for it under <code>suites-collection</code> and list it in <code>registry.json</code>; it will appear on this page.</p>
+          ) : group === 'website-scrapers' ? (
+            <button type="button" data-testid="open-scrapers" onClick={() => useSuiteSlotUi.getState().show({ suiteId: 'jobEngine', slot: 'controlPage', projectId: project.id })}>Open scraper control page</button>
           ) : loading && !view ? (
             <p className="powers-empty" role="status">Loading powers…</p>
           ) : view ? (
