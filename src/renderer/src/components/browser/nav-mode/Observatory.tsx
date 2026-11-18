@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { factsOf } from '../../../../../shared/planet-facts'
 import { planetsOf } from '../../../../../shared/cosmos'
-import { useCosmos, useObservatory, useOnEarth, type ObservatoryView } from '../../../lib/cosmos'
+import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
 import { ModalShell } from '../../../layout/ModalShell'
 import { ComingSoon, PlanetStats } from './PlanetPages'
 
@@ -12,13 +12,13 @@ const PAGES: ReadonlyArray<{ id: ObservatoryView; icon: string; name: string }> 
 ]
 
 /**
- * The Observatory dropdown after the planet. Planet People shows Home, working spaces, profiles and cards (on Earth); Planet Stats tells
+ * The Observatory dropdown after the planet. Planet People shows the People dropdown and, once you have an account, Home, working spaces, profiles and cards (where life is possible); Planet Stats tells
  * about the planet; Planet Growth is coming soon. Anything not written yet, and People anywhere but Earth, says "Coming soon".
  */
 export function Observatory(): React.JSX.Element | null {
   const { system, planet } = useCosmos((s) => s.path)
   const { view, setView } = useObservatory()
-  const onEarth = useOnEarth()
+  const canLive = useCanLive()
   const [open, setOpen] = useState(false)
   const [page, setPage] = useState<ObservatoryView | null>(null)
   const ref = useRef<HTMLDivElement>(null)
@@ -35,7 +35,7 @@ export function Observatory(): React.JSX.Element | null {
   const shown = PAGES.find((p) => p.id === page)
   const choose = (id: ObservatoryView): void => {
     setView(id); setOpen(false)
-    setPage(id === 'people' && onEarth ? null : id)
+    setPage(id === 'people' && canLive ? null : id)
   }
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>

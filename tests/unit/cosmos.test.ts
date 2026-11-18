@@ -44,3 +44,21 @@ describe('cosmos directory', () => {
     expect(normalizePath({ galaxy: 'milky-way', arm: 'orion-spur', system: 'barnards-star' }).planet).toBe('barnard-b')
   })
 })
+
+describe('cosmos life and icons', () => {
+  it('only Earth is a place where life is possible, and every Solar System planet says why', async () => {
+    const { lifeOf, planetsOf: planets } = await import('../../src/shared/cosmos')
+    expect(planets('solar-system').filter((p) => lifeOf(p.id).possible).map((p) => p.id)).toEqual(['earth'])
+    for (const p of planets('solar-system')) expect(lifeOf(p.id).reason.length, p.id).toBeGreaterThan(10)
+  })
+  it('a planet that says nothing counts as no life', async () => {
+    const { lifeOf } = await import('../../src/shared/cosmos')
+    expect(lifeOf('proxima-b').possible).toBe(false)
+    expect(lifeOf('no-such-planet').possible).toBe(false)
+  })
+  it('every galaxy, arm and system has its own icon', async () => {
+    const { galaxies, armsOf, systemsOf } = await import('../../src/shared/cosmos')
+    const items = galaxies().flatMap((g) => [g, ...armsOf(g.id).flatMap((a) => [a, ...systemsOf(a.id)])])
+    for (const i of items) expect(i.icon, i.id).toBeTruthy()
+  })
+})

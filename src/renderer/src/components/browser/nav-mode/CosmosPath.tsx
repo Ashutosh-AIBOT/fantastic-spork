@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
-import { useCosmos, useShowsPeople } from '../../../lib/cosmos'
+import { useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
 import { NavModeButton } from './NavModeButton'
 import { Observatory } from './Observatory'
+import { PeopleButton } from './PeopleButton'
 
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
@@ -19,11 +20,11 @@ function Level({ label, items, value, onPick }: { label: Label; items: readonly 
   }, [open])
   if (items.length === 0) return null
   const cur = items.find((i) => i.id === value) ?? items[0]!
-  const you = (i: CosmosItem): React.JSX.Element | null => i.ours ? <span role="img" aria-label="You are here" title="You are here" data-testid="cosmos-you" style={{ color: '#3ecf8e', marginLeft: 6 }}>●</span> : null
+  const you = (i: CosmosItem): React.JSX.Element | null => i.ours ? <span role="img" aria-label="You are here" title="You are here" className="cosmos-you" data-testid="cosmos-you" style={{ color: '#3ecf8e', marginLeft: 6 }}>●</span> : null
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
       <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label={`${label} selector`} aria-expanded={open} data-testid={`cosmos-${label.toLowerCase().replace(' ', '-')}`} title={`Choose ${label.toLowerCase()}`} onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">{ICON[label]}</span>
+        <span className="cosmic-navbar-selector-icon">{cur.icon ?? ICON[label]}</span>
         <span className="cosmic-navbar-selector-label">{cur.name}</span>{you(cur)}
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
@@ -32,7 +33,7 @@ function Level({ label, items, value, onPick }: { label: Label; items: readonly 
           <div className="cosmic-navbar-dropdown-header">{label}</div>
           {items.map((i) => (
             <button key={i.id} type="button" role="menuitemradio" aria-checked={i.id === cur.id} className={`cosmic-navbar-dropdown-item${i.id === cur.id ? ' is-selected' : ''}`} onClick={() => { onPick(i.id); setOpen(false) }}>
-              <span>{ICON[label]} {i.name}{you(i)}{i.stars?.length ? <small style={{ display: 'block', opacity: 0.6 }}>{i.stars.join(', ')}</small> : null}</span>
+              <span>{i.icon ?? ICON[label]} {i.name}{you(i)}{i.stars?.length ? <small style={{ display: 'block', opacity: 0.6 }}>{i.stars.join(', ')}</small> : null}</span>
               {i.id === cur.id ? <span className="cosmic-navbar-check">✓</span> : null}
             </button>
           ))}
@@ -46,6 +47,7 @@ function Level({ label, items, value, onPick }: { label: Label; items: readonly 
 export function CosmosPath(): React.JSX.Element {
   const { path, pick } = useCosmos()
   const shows = useShowsPeople()
+  const peopleView = useObservatory((s) => s.view) === 'people'
   return (
     <>
       <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => pick('galaxy', id)} />
@@ -53,6 +55,7 @@ export function CosmosPath(): React.JSX.Element {
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => pick('system', id)} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => pick('planet', id)} />
       <Observatory />
+      {peopleView && path.planet ? <PeopleButton /> : null}
       {shows ? <NavModeButton /> : null}
     </>
   )

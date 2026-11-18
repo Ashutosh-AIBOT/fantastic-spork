@@ -16,37 +16,41 @@
       "alsoCalled": "Akashganga",
       "type": "Barred spiral galaxy",
       "ours": true,
-      "marker": "🌍",
       "arms": [
         {
           "id": "scutum-centaurus",
           "name": "Scutum–Centaurus Arm",
           "systems": [],
-          "note": "No planet-host star systems are assigned to this arm in a list we can trust."
+          "note": "No planet-host star systems are assigned to this arm in a list we can trust.",
+          "icon": "🛡️"
         },
         {
           "id": "perseus",
           "name": "Perseus Arm",
           "systems": [],
-          "note": "No planet-host star systems are assigned to this arm in a list we can trust."
+          "note": "No planet-host star systems are assigned to this arm in a list we can trust.",
+          "icon": "⚔️"
         },
         {
           "id": "sagittarius",
           "name": "Sagittarius Arm",
           "systems": [],
-          "note": "No planet-host star systems are assigned to this arm in a list we can trust."
+          "note": "No planet-host star systems are assigned to this arm in a list we can trust.",
+          "icon": "🏹"
         },
         {
           "id": "norma",
           "name": "Norma Arm",
           "systems": [],
-          "note": "No planet-host star systems are assigned to this arm in a list we can trust."
+          "note": "No planet-host star systems are assigned to this arm in a list we can trust.",
+          "icon": "📐"
         },
         {
           "id": "outer",
           "name": "Outer Arm",
           "systems": [],
-          "note": "No planet-host star systems are assigned to this arm in a list we can trust."
+          "note": "No planet-host star systems are assigned to this arm in a list we can trust.",
+          "icon": "⭕"
         },
         {
           "id": "orion-spur",
@@ -65,12 +69,22 @@
                 {
                   "id": "mercury",
                   "name": "Mercury",
-                  "kind": "planet"
+                  "kind": "planet",
+                  "icon": "🌑",
+                  "life": {
+                    "possible": false,
+                    "reason": "It has almost no air, and its surface swings from about −180 °C at night to 430 °C by day."
+                  }
                 },
                 {
                   "id": "venus",
                   "name": "Venus",
-                  "kind": "planet"
+                  "kind": "planet",
+                  "icon": "🌕",
+                  "life": {
+                    "possible": false,
+                    "reason": "Its surface is about 464 °C, under crushing air pressure and clouds of sulphuric acid."
+                  }
                 },
                 {
                   "id": "earth",
@@ -80,7 +94,12 @@
                   "marker": "🌍",
                   "moons": [
                     "Moon"
-                  ]
+                  ],
+                  "icon": "🌍",
+                  "life": {
+                    "possible": true,
+                    "reason": "Liquid water, a breathable atmosphere and a protective magnetic field make life possible."
+                  }
                 },
                 {
                   "id": "mars",
@@ -89,7 +108,12 @@
                   "moons": [
                     "Phobos",
                     "Deimos"
-                  ]
+                  ],
+                  "icon": "🔴",
+                  "life": {
+                    "possible": false,
+                    "reason": "The air is thin, it is bitterly cold, and there is no liquid water on the surface."
+                  }
                 },
                 {
                   "id": "jupiter",
@@ -100,7 +124,12 @@
                     "Europa",
                     "Ganymede",
                     "Callisto"
-                  ]
+                  ],
+                  "icon": "🟠",
+                  "life": {
+                    "possible": false,
+                    "reason": "It is a gas giant with no solid surface and extreme radiation."
+                  }
                 },
                 {
                   "id": "saturn",
@@ -109,7 +138,12 @@
                   "moons": [
                     "Titan",
                     "Enceladus"
-                  ]
+                  ],
+                  "icon": "🪐",
+                  "life": {
+                    "possible": false,
+                    "reason": "It is a gas giant with no solid surface to live on."
+                  }
                 },
                 {
                   "id": "uranus",
@@ -118,7 +152,12 @@
                   "moons": [
                     "Titania",
                     "Oberon"
-                  ]
+                  ],
+                  "icon": "🔵",
+                  "life": {
+                    "possible": false,
+                    "reason": "It is an icy giant with no solid surface and temperatures near −195 °C."
+                  }
                 },
                 {
                   "id": "neptune",
@@ -126,9 +165,15 @@
                   "kind": "planet",
                   "moons": [
                     "Triton"
-                  ]
+                  ],
+                  "icon": "🔷",
+                  "life": {
+                    "possible": false,
+                    "reason": "It is an icy giant with no solid surface and winds faster than 2,000 km/h."
+                  }
                 }
-              ]
+              ],
+              "icon": "☀️"
             },
             {
               "id": "alpha-centauri",
@@ -157,7 +202,8 @@
                   "kind": "planet",
                   "status": "candidate, disputed"
                 }
-              ]
+              ],
+              "icon": "✨"
             },
             {
               "id": "barnards-star",
@@ -190,7 +236,8 @@
                   "kind": "planet",
                   "status": "confirmed"
                 }
-              ]
+              ],
+              "icon": "🔴"
             },
             {
               "id": "sirius",
@@ -200,7 +247,8 @@
                 "Sirius B"
               ],
               "planets": [],
-              "note": "No confirmed planets. Only its two stars are listed."
+              "note": "No confirmed planets. Only its two stars are listed.",
+              "icon": "💫"
             },
             {
               "id": "epsilon-eridani",
@@ -215,39 +263,46 @@
                   "kind": "planet",
                   "status": "confirmed"
                 }
-              ]
+              ],
+              "icon": "🟠"
             }
-          ]
+          ],
+          "icon": "🌠"
         }
-      ]
+      ],
+      "icon": "🌌"
     },
     {
       "id": "andromeda",
       "name": "Andromeda Galaxy (M31)",
       "type": "Spiral galaxy",
       "arms": [],
-      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it."
+      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it.",
+      "icon": "🌀"
     },
     {
       "id": "triangulum",
       "name": "Triangulum Galaxy (M33)",
       "type": "Spiral galaxy",
       "arms": [],
-      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it."
+      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it.",
+      "icon": "🔺"
     },
     {
       "id": "whirlpool",
       "name": "Whirlpool Galaxy (M51)",
       "type": "Spiral galaxy",
       "arms": [],
-      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it."
+      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it.",
+      "icon": "🌪️"
     },
     {
       "id": "pinwheel",
       "name": "Pinwheel Galaxy (M101)",
       "type": "Spiral galaxy",
       "arms": [],
-      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it."
+      "note": "Astronomers have no agreed list of named arms, so nothing is shown below it.",
+      "icon": "🎡"
     }
   ]
 }

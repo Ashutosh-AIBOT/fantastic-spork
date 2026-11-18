@@ -1,0 +1,46 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { PeopleStore } from '../../../src/main/people/people-store'
+
+let dir: string
+let n = 0
+const make = (): PeopleStore => new PeopleStore(join(dir, 'people.json'), () => `id${++n}`, () => Date.parse('2026-11-18T00:00:00Z'))
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'people-')); n = 0 })
+afterEach(() => rmSync(dir, { recursive: true, force: true }))
+
+describe('PeopleStore', () => {
+  it('starts with nobody, and nothing is filled in', async () => {
+    expect(await make().list()).toEqual({ people: [], activeId: null })
+  })
+  it('creates an account on Earth with the typed name, trimmed, and makes it active', async () => {
+    const s = await make().create('  Asha   Rao ', 'earth')
+    expect(s.people).toEqual([{ id: 'id1', name: 'Asha Rao', planetId: 'earth', createdAt: '2026-11-18T00:00:00.000Z' }])
+    expect(s.activeId).toBe('id1')
+  })
+  it('refuses a planet where life is not possible, with the reason', async () => {
+    await expect(make().create('Asha', 'mars')).rejects.toThrow(/Life is not possible here yet.*no liquid water/)
+    await expect(make().create('Asha', 'proxima-b')).rejects.toThrow(/Life is not possible/)
+    expect((await make().list()).people).toEqual([])
+  })
+  it('refuses an empty name, a name over 60 characters and a duplicate on the same planet', async () => {
+    const s = make()
+    await expect(s.create('   ', 'earth')).rejects.toThrow(/add your name/i)
+    await expect(s.create('x'.repeat(61), 'earth')).rejects.toThrow(/at most 60/)
+    await s.create('Asha', 'earth')
+    await expect(s.create('asha', 'earth')).rejects.toThrow(/already has an account/)
+  })
+  it('keeps people between runs and switches the active person', async () => {
+    const a = make(); await a.create('Asha', 'earth'); await a.create('Ravi', 'earth')
+    const b = make()
+    expect((await b.list()).people.map((p) => p.name)).toEqual(['Asha', 'Ravi'])
+    expect((await b.setActive('id1')).activeId).toBe('id1')
+    expect((await make().list()).activeId).toBe('id1')
+    await expect(b.setActive('nope')).rejects.toThrow(/No such account/)
+  })
+  it('a damaged file means nobody, not a crash', async () => {
+    writeFileSync(join(dir, 'people.json'), '{not json')
+    expect(await make().list()).toEqual({ people: [], activeId: null })
+  })
+})

@@ -1,13 +1,14 @@
 import { create } from 'zustand'
 import { useNavMode } from './nav-mode'
-import { HOME_PATH, isEarth, normalizePath, type CosmosPath } from '../../../shared/cosmos'
+import { HOME_PATH, lifeOf, normalizePath, type CosmosPath } from '../../../shared/cosmos'
+import { usePeople, usePersonOn } from './people'
 
 const KEY = 'cosmic:cosmos-path'
 function read(): CosmosPath {
   try { return normalizePath(JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<CosmosPath> | null) } catch { return HOME_PATH }
 }
 
-interface CosmosState { path: CosmosPath; pick: (level: keyof CosmosPath, id: string) => void }
+interface CosmosState { path: CosmosPath; pick: (level: keyof CosmosPath, id: string) => void; goHome: () => void }
 const ORDER: Array<keyof CosmosPath> = ['galaxy', 'arm', 'system', 'planet']
 
 /** Which galaxy, arm, star system and planet is chosen. Picking a level resets the levels below it to their home or first choice. Remembered between starts. */
@@ -18,11 +19,9 @@ export const useCosmos = create<CosmosState>((set, get) => ({
     const next = normalizePath({ ...keep, [level]: id })
     try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* storage may be blocked; the choice then lasts for this run only */ }
     set({ path: next })
-  }
+  },
+  goHome: () => { try { localStorage.setItem(KEY, JSON.stringify(HOME_PATH)) } catch { /* lasts for this run only */ } set({ path: HOME_PATH }) }
 }))
-
-/** True when the chosen planet is Earth, where Home and the working spaces live. */
-export const useOnEarth = (): boolean => isEarth(useCosmos((s) => s.path))
 
 export type ObservatoryView = 'stats' | 'people' | 'growth'
 const VIEW_KEY = 'cosmic:observatory-view'
@@ -34,11 +33,15 @@ export const useObservatory = create<{ view: ObservatoryView; setView: (v: Obser
   setView: (view) => { try { localStorage.setItem(VIEW_KEY, view) } catch { /* the choice then lasts for this run only */ } set({ view }) }
 }))
 
-/** True when Home, working spaces, profiles and cards are shown: on Earth, with Planet People chosen. */
+/** True when a person can live on the chosen planet (the data says so). */
+export const useCanLive = (): boolean => lifeOf(useCosmos((s) => s.path.planet)).possible
+
+/** True when Home, working spaces, profiles and cards are shown: Planet People is chosen, life is possible on the planet and a person lives there. */
 export function useShowsPeople(): boolean {
-  const onEarth = useOnEarth()
+  const canLive = useCanLive()
   const view = useObservatory((s) => s.view)
-  return onEarth && view === 'people'
+  const person = usePersonOn(useCosmos((s) => s.path.planet))
+  return canLive && view === 'people' && Boolean(person)
 }
 
 /** The Home view (a plain browser): chosen on Earth, or when the working-space buttons are not shown at all. */
@@ -48,5 +51,10 @@ export function useHomeView(): boolean {
   return !shows || mode === 'home'
 }
 
-/** The title of the start tab in the Home view: Home on Earth, Coming soon anywhere else. */
-export const homeTabTitle = (): string => (isEarth(useCosmos.getState().path) ? 'Home' : 'Coming soon')
+/** The title of the start tab in the Home view: Create account when a new person is expected, Home where people live, Coming soon anywhere else. */
+export function homeTabTitle(): string {
+  const { planet } = useCosmos.getState().path
+  if (!lifeOf(planet).possible) return 'Coming soon'
+  const { people, activeId } = usePeople.getState()
+  return people.some((p) => p.id === activeId && p.planetId === planet) || useObservatory.getState().view !== 'people' ? 'Home' : 'Create account'
+}

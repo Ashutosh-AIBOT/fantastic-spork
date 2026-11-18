@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts', 'tests/ui/**/*.test.tsx', 'tests/audit/**/*.test.ts', 'tests/architecture/**/*.test.ts'],
     environment: 'node',
+    setupFiles: ['tests/setup/person.ts'],
     testTimeout: 15000
   }
 })

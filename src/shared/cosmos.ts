@@ -1,7 +1,8 @@
 import data from './cosmos.json'
 
 /** One place on the cosmic path: a galaxy, a spiral arm, a star system or a planet. `ours` marks the user's own path (🌍). */
-export interface CosmosItem { id: string; name: string; ours?: boolean; marker?: string; removed?: boolean; note?: string; stars?: string[]; status?: string; moons?: string[] }
+export interface CosmosLife { possible: boolean; reason: string }
+export interface CosmosItem { id: string; name: string; icon?: string; life?: CosmosLife; ours?: boolean; marker?: string; removed?: boolean; note?: string; stars?: string[]; status?: string; moons?: string[] }
 export interface CosmosSystem extends CosmosItem { planets: CosmosItem[] }
 export interface CosmosArm extends CosmosItem { systems: CosmosSystem[] }
 export interface CosmosGalaxy extends CosmosItem { arms: CosmosArm[]; alsoCalled?: string; type?: string }
@@ -16,6 +17,10 @@ export const galaxies = (): CosmosGalaxy[] => live(GALAXIES)
 export const armsOf = (galaxyId: string): CosmosArm[] => live(galaxies().find((g) => g.id === galaxyId)?.arms ?? [])
 export const systemsOf = (armId: string): CosmosSystem[] => live(GALAXIES.flatMap((g) => g.arms).find((a) => a.id === armId)?.systems ?? [])
 export const planetsOf = (systemId: string): CosmosItem[] => live(GALAXIES.flatMap((g) => g.arms).flatMap((a) => a.systems).find((s) => s.id === systemId)?.planets ?? [])
+
+const NO_LIFE: CosmosLife = { possible: false, reason: 'No life, and no settlement, has been found here yet.' }
+/** Whether a person can live on a planet. A planet that says nothing counts as not possible. */
+export const lifeOf = (planetId: string): CosmosLife => GALAXIES.flatMap((g) => g.arms).flatMap((a) => a.systems).flatMap((s) => s.planets).find((p) => p.id === planetId)?.life ?? NO_LIFE
 
 /** The name of the deepest place chosen (a planet, or the galaxy when nothing real lies below it). */
 export function placeName(p: CosmosPath): string {
