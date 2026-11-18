@@ -199,6 +199,10 @@ describe('Welcome page', () => {
     profiles = [profile('observer'), { ...profile('individual'), id: 'p9', customName: 'Studio Lead' } as Profile]
     render(<Harness initial={[company('Acme')]} />)
     expect(screen.getByTestId('welcome-card-step').textContent).toContain('Studio Lead')
+    const select = screen.getByTestId('card-type-select') as HTMLSelectElement
+    expect(select.value).toBe('freelance')
+    expect(select.options.length).toBeGreaterThan(20)
+    expect([...select.options].filter((o) => !o.disabled).map((o) => o.value)).toEqual(['freelance'])
     const submit = screen.getByTestId('welcome-card-submit') as HTMLButtonElement
     expect(submit.disabled).toBe(true)
     fireEvent.change(screen.getByLabelText('Card name'), { target: { value: 'Acme Redesign' } })

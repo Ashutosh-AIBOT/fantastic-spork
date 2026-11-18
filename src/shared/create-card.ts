@@ -1,4 +1,5 @@
-import type { DashboardProject } from './dashboard-contract'
+import { CARD_TYPES } from './card-types'
+import type { DashboardProject, ProjectCardType } from './dashboard-contract'
 import { isIndividualProfile } from './contracts/profiles'
 import type { Profile } from './types'
 
@@ -10,8 +11,10 @@ export function pickCardProfile(profiles: readonly Profile[], activeProfileId: s
 
 const pending = (teamId: string | undefined): boolean => !teamId || teamId.startsWith('team-') || teamId === 'team' || teamId === 'T-PENDING'
 
-/** A new Freelancing card: named by the person, in the given profile. The Slack workspace is the profile's real one when it has one, otherwise a pending id. */
-export function buildCardProject(input: { name: string; profile: Profile; now?: () => number; random?: () => number }): DashboardProject {
+/** A new card of a built type (Freelancing unless told otherwise): named by the person, in the given profile. The Slack workspace is the profile's real one when it has one, otherwise a pending id. */
+export function buildCardProject(input: { name: string; profile: Profile; cardType?: ProjectCardType; now?: () => number; random?: () => number }): DashboardProject {
+  const cardType = input.cardType ?? 'freelance'
+  if (!CARD_TYPES.some((t) => t.id === cardType && t.ready)) throw new Error('This card type is coming soon and can not be created yet.')
   const now = input.now ?? Date.now
   const random = input.random ?? Math.random
   const name = input.name.trim()
@@ -22,6 +25,6 @@ export function buildCardProject(input: { name: string; profile: Profile; now?: 
     id, name, clientName: name, profileId: input.profile.id,
     teamId: real?.teamId ?? `pending-${id}`, teamName: real?.teamName ?? name,
     appId: 'slack', tokenSource: 'oauth', sourcePreference: 'browser_only', sources: [], monitors: [],
-    cardType: 'freelance', createdAt: new Date(now()).toISOString()
+    cardType, createdAt: new Date(now()).toISOString()
   }
 }

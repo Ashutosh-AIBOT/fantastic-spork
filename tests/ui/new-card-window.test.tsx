@@ -5,6 +5,7 @@ import { CreateCardHost } from '../../src/renderer/src/layout/CreateCardHost'
 import { useCreateCardUi } from '../../src/renderer/src/lib/create-card-ui'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useDomainPick } from '../../src/renderer/src/lib/domain-pick'
+import { CARD_TYPES } from '../../src/shared/card-types'
 import type { Profile } from '../../src/shared/types'
 
 const prof = (id: string, accountScope: string): Profile => ({ id, displayName: id, customName: id === 'p1' ? 'Priya' : id, accountScope, apps: {} } as unknown as Profile)
@@ -32,8 +33,13 @@ describe('The create-card window', () => {
   it('has Freelancing chosen and asks only for a name and an optional domain, in the profile you are in', () => {
     useCreateCardUi.setState({ type: 'freelance' })
     render(host([prof('p1', 'individual')], 'p1'))
-    expect(screen.getByTestId('card-type-freelance')).toBeTruthy()
-    expect(screen.getByText(/more card types are coming soon/)).toBeTruthy()
+    const select = screen.getByTestId('card-type-select') as HTMLSelectElement
+    expect(select.value).toBe('freelance')
+    const options = [...select.options]
+    expect(options).toHaveLength(CARD_TYPES.length)
+    expect(options.filter((o) => !o.disabled).map((o) => o.value)).toEqual(['freelance'])
+    expect(options.filter((o) => o.disabled).every((o) => /Coming soon/.test(o.textContent ?? ''))).toBe(true)
+    expect(screen.getByTestId('card-type-description').textContent).toMatch(/Client communication/)
     expect(screen.getByLabelText('Card name')).toBeTruthy()
     expect(screen.getByTestId('new-card-domain')).toBeTruthy()
     expect(screen.queryByText(/client name/i)).toBeNull()

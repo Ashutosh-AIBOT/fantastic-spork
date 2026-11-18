@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { CARD_TYPES } from '../../../../shared/card-types'
+import { CardTypeSelect } from './CardTypeSelect'
+import type { ProjectCardType } from '../../../../shared/dashboard-contract'
 import { pickCardProfile } from '../../../../shared/create-card'
 import type { Profile } from '../../../../shared/types'
 import { createCard } from '../../lib/create-card'
@@ -20,6 +21,7 @@ const field: React.CSSProperties = { width: '100%', padding: '11px 14px', border
 
 /** The one window that creates a card, from every "add card" button. Freelancing Project is chosen; only a name and an optional domain are asked: the card goes into the profile you are in. */
 export function NewCardWindow({ profiles, activeProfileId, companyName, onClose, onCreated, onAddProfile }: NewCardWindowProps): React.JSX.Element {
+  const [cardType, setCardType] = useState<ProjectCardType>('freelance')
   const [name, setName] = useState('')
   const [domain, setDomain] = useState<number | null>(() => useDomainPick.getState().filter)
   const [busy, setBusy] = useState(false)
@@ -37,7 +39,7 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, onClose,
     if (!profile || !name.trim()) return
     setBusy(true); setError(null)
     try {
-      const card = await createCard({ name, profile, domain })
+      const card = await createCard({ name, profile, domain, cardType })
       onCreated(card.id)
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not create the card.') } finally { setBusy(false) }
   }
@@ -60,17 +62,7 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, onClose,
           </div>
         ) : (
           <form onSubmit={(e) => void submit(e)} style={{ padding: '20px 24px', display: 'grid', gap: 16 }}>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94a3b8', marginBottom: 8 }}>CARD TYPE</div>
-              <div role="radiogroup" aria-label="Card type" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {CARD_TYPES.filter((t) => t.ready).map((t) => (
-                  <div key={t.id} role="radio" aria-checked data-testid={`card-type-${t.id}`} style={{ flex: '1 1 260px', padding: '10px 14px', borderRadius: 12, border: `1px solid rgb(${t.accent})`, background: `rgba(${t.accent}, 0.14)` }}>
-                    <b>{t.label}</b><div style={{ fontSize: 12, color: '#cbd5e1', marginTop: 3 }}>{t.description}</div>
-                  </div>
-                ))}
-              </div>
-              <p style={{ margin: '8px 0 0', fontSize: 11.5, color: '#94a3b8' }}>{CARD_TYPES.filter((t) => !t.ready).length} more card types are coming soon.</p>
-            </div>
+            <CardTypeSelect value={cardType} onChange={setCardType} />
             <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 600 }}>Card name
               <input autoFocus value={name} maxLength={80} aria-label="Card name" placeholder="e.g. Acme Redesign" onChange={(e) => { setName(e.target.value); setError(null) }} style={field} />
             </label>

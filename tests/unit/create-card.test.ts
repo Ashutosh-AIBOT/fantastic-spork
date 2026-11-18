@@ -35,4 +35,8 @@ describe('buildCardProject', () => {
     const real = buildCardProject({ name: 'X', profile: p('i', 'individual', slack), ...fixed })
     expect(real).toMatchObject({ teamId: 'T123', teamName: 'Acme' })
   })
+  it('builds only card types that are built; a Coming soon type is refused', () => {
+    expect(buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'freelance', ...fixed }).cardType).toBe('freelance')
+    expect(() => buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'blog_writing', ...fixed })).toThrow(/coming soon/i)
+  })
 })
