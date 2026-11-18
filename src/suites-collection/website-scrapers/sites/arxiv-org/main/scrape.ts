@@ -4,8 +4,8 @@ export interface ScrapedItem extends RawItem {
   sourceId: string; siteId: string; hash: string; fetchedAt: string
 }
 
-const QUERY = 'https://export.arxiv.org/api/query?search_query=cat:cs.AI' +
-  '&start=0&max_results=25&sortBy=submittedDate&sortOrder=descending'
+// export.arxiv.org/api is disallowed for all robots (Disallow: /); the official RSS feed is the allowed route.
+const QUERY = 'https://rss.arxiv.org/rss/cs.AI'
 
 /** The only site-specific logic: the arXiv endpoint and the item mapping.
  * Fetching, robots, rate limits, hashing and feed parsing come from the shared kit. */

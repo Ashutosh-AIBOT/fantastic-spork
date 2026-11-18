@@ -4,6 +4,8 @@ import type { RateLimiter } from './rate-limit'
 
 const MAX_RETRY_AFTER_MS = 60_000
 const MAX_BODY = 2_000_000
+/** A site may ask for more than the default, never more than this. */
+const HARD_MAX_BODY = 5_000_000
 
 /** Retry-After delta-seconds, or an HTTP-date; clamped to [0, 60s]. */
 export function retryDelayMs(header: string, now: () => number = Date.now): number {
@@ -72,7 +74,7 @@ export function createRawFetcher(deps: {
               headers: { 'User-Agent': userAgent, Accept: '*/*' },
               signal: controller.signal, redirect: 'follow'
             })
-            const body = await readLimited(res)
+            const body = await readLimited(res, Math.min(opts.maxBytes ?? MAX_BODY, HARD_MAX_BODY))
             const retryAfter = res.headers.get('retry-after')
             const blocked = { status: res.status, body: '', finalUrl: res.url, contentType: '' }
             if (res.status === 403 || (res.status === 429 && !retryAfter)) return blocked

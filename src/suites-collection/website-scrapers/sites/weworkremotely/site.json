@@ -11,11 +11,12 @@
     "windowEndHour": 22
   },
   "latestN": 50,
-  "robots": "unknown",
+  "robots": "allowed",
   "tos": "unknown",
   "needsAccount": false,
   "quirks": [
     "RSS feed of remote jobs. Check robots.txt and the terms; company and title are packed into the item title."
   ],
-  "status": "scaffold: nothing verified yet"
+  "status": "custom",
+  "verifiedAt": "2026-11-18"
 }

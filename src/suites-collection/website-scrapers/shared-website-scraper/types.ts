@@ -44,7 +44,7 @@ export interface SiteConfig {
   quirks?: string[]; robots?: string; tos?: string; needsAccount?: boolean
 }
 export interface PoliteHttp {
-  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal }): Promise<{
+  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal; maxBytes?: number }): Promise<{
     status: number; body: string; finalUrl: string; contentType: string
   }>
 }
