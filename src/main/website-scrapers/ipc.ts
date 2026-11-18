@@ -8,6 +8,7 @@ import {
 import { CUSTOM_SITES as jobSites } from '../../suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../suites-collection/domains-scrapper/domain-engine'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
+import { probePageFromEnv } from './page-probe'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
@@ -30,6 +31,7 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
     read: async (k: string): Promise<string | null> => { try { return await readFile(file(k), 'utf8') } catch { return null } },
     write: async (k: string, t: string): Promise<void> => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) }
   }
+  void probePageFromEnv(userData)
   const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
   let service: ScraperService | null = null
   let timer: ReturnType<typeof setInterval> | null = null
