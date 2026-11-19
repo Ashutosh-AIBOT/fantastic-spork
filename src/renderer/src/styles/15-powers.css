@@ -1,19 +1,26 @@
 /* Add Power page (project settings). Uses the same tokens as the suite modal. */
-.powers-layout { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 16px; align-items: start; }
+.powers-page { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100%; padding: 24px 32px 32px; }
+.powers-page .ws-settings-head h4 { font-size: 20px; }
+.powers-page .ws-settings-head p { font-size: 13px; }
+.powers-layout { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; align-items: start; flex: 1; margin-top: 14px; }
 @media (max-width: 720px) { .powers-layout { grid-template-columns: 1fr; } }
-.powers-groups { display: flex; flex-direction: column; gap: 6px; }
-.powers-group { text-align: left; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; cursor: pointer; }
+.powers-groups { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.powers-group { display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text); font-size: 13px; cursor: pointer; }
+.powers-group-title { flex: 1; min-width: 0; }
+.powers-count { flex: none; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--text-muted); font-size: 11px; font-weight: 600; }
+.powers-group.is-active .powers-count { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; }
 .powers-group:hover { background: var(--hover); }
 .powers-group.is-active { border-color: var(--accent, #6366f1); background: var(--surface-2); font-weight: 600; }
 .powers-group:focus-visible, .powers-switch:focus-visible { outline: 2px solid var(--accent, #6366f1); outline-offset: 2px; }
-.powers-body h5 { margin: 0 0 4px; font-size: 14px; font-weight: 650; }
+.powers-body { padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-height: 360px; }
+.powers-body h5 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
 .powers-hint, .powers-empty, .powers-note { margin: 0 0 12px; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
 .powers-note { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
 .powers-error { margin-bottom: 12px; padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 8px; color: #fca5a5; font-size: 12.5px; }
 .powers-error button { margin-left: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
 .powers-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.powers-row { display: grid; grid-template-columns: 28px 1fr auto auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.powers-icon { font-size: 18px; text-align: center; }
+.powers-row { display: grid; grid-template-columns: 32px 1fr auto auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.powers-icon { font-size: 22px; text-align: center; }
 .powers-name { display: flex; flex-direction: column; min-width: 0; font-size: 13px; }
 .powers-reason { color: var(--text-muted); font-size: 11.5px; }
 .powers-pill { padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; }

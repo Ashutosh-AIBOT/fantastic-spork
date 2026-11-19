@@ -94,4 +94,28 @@ describe('Add Power page', () => {
     fireEvent.click(screen.getByText('Full Website Automatic Controller'))
     expect(screen.getAllByRole('switch')).toHaveLength(4)
   })
+
+  describe('sections follow the suite folders', () => {
+    const mixed = (states: Record<string, string> = {}) => ({ ok: true, value: { projectId: 'p1', gated: true, powers: [...rows(states), { id: 'naukri', name: 'Naukri', icon: '💼', group: 'jobportals-scrapper', state: states.naukri ?? 'not-added' }] } })
+    it('lists one section per folder group, with a count on each and "soon" on the empty ones', async () => {
+      powersList.mockResolvedValue(mixed({ slack: 'connected', teams: 'added', naukri: 'added' }))
+      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
+      const names = [...document.querySelectorAll('.powers-group-title')].map((n) => n.textContent)
+      expect(names).toEqual(['Full Website Automatic Controller', 'Job Portals', 'Website Data Scrapers', 'Domain Website Scrapers', 'Leads Scrapers', 'Content Flow Automation'])
+      const counts = [...document.querySelectorAll('.powers-count')].map((n) => n.textContent)
+      expect(counts).toEqual(['2/4', '1/1', '', 'soon', 'soon', 'soon'])
+    })
+    it('Naukri is only in Job Portals, never under the full controllers', async () => {
+      powersList.mockResolvedValue(mixed())
+      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
+      expect(screen.queryByTestId('power-naukri')).toBeNull(); expect(screen.getAllByRole('switch')).toHaveLength(4)
+      fireEvent.click(screen.getByText('Job Portals'))
+      expect(screen.getByTestId('power-naukri')).toBeTruthy(); expect(screen.queryByTestId('power-slack')).toBeNull(); expect(screen.getAllByRole('switch')).toHaveLength(1)
+      fireEvent.click(screen.getByLabelText('Naukri power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'naukri', enabled: true })
+    })
+    it('a section with no power says so', async () => {
+      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
+      fireEvent.click(screen.getByText('Job Portals')); expect(screen.getByText('No power in this section yet.')).toBeTruthy()
+    })
+  })
 })

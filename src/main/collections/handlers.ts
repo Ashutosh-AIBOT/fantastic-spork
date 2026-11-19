@@ -24,7 +24,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 function viewOf(project: DashboardProject): PowersView {
   const powers: PowerRow[] = suiteRegistry.list().map((s) => {
     const entry = project.powers?.[s.id]
-    const base = { id: s.id, name: s.name, icon: s.icon, group: 'full-control' as const }
+    const base = { id: s.id, name: s.name, icon: s.icon, group: s.group ?? ('full-control' as const) }
     if (!entry?.enabled) return { ...base, state: 'not-added' as const, ...(entry ? { addedAt: entry.addedAt } : {}) }
     const health = powerHealth(project.sources, s.id)
     return { ...base, state: health.status, ...(health.reason ? { reason: health.reason } : {}), addedAt: entry.addedAt }

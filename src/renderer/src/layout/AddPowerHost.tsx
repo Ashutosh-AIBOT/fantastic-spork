@@ -10,7 +10,7 @@ export function AddPowerHost(): React.JSX.Element | null {
   const project = useDashboardStore((s) => s.snapshot?.projects.find((p) => p.project.id === projectId)?.project)
   if (!projectId || !project) return null
   return (
-    <ModalShell title="Add Power" icon="⚡" subtitle={project.name} label="Add Power" onClose={hide}>
+    <ModalShell title="Add Power" icon="⚡" subtitle={project.name} label="Add Power" wide onClose={hide}>
       <AddPowerPage project={project} />
     </ModalShell>
   )

@@ -29,6 +29,7 @@ describe('powers', () => {
     if (!r.ok) throw new Error()
     expect(r.value.powers.map((p) => p.id).sort()).toEqual(['agentwork', 'naukri', 'slack', 'teams', 'whatsapp'])
     expect(new Set(r.value.powers.map((p) => p.state))).toEqual(new Set(['not-added']))
+    expect(Object.fromEntries(r.value.powers.map((p) => [p.id, p.group]))).toEqual({ slack: 'full-control', teams: 'full-control', whatsapp: 'full-control', agentwork: 'full-control', naukri: 'jobportals-scrapper' })
   })
   it('switching a power on gates the card, shows the state, and tells the agents to follow', async () => {
     const { h, changed } = setup()

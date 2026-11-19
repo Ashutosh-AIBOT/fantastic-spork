@@ -2,6 +2,7 @@ import type { SiteSuiteManifest } from '../types'
 
 export const naukriSuite: SiteSuiteManifest = {
   id: 'naukri',
+  group: 'jobportals-scrapper',
   name: 'Naukri',
   icon: '💼',
   accent: '#2563eb',

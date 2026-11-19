@@ -40,6 +40,8 @@ export interface SuiteView { id: string; label: string; icon: string; hint?: str
 export interface SiteSuiteManifest {
   /** Unique, lower-case, e.g. `slack`. */
   id: string
+  /** The suite folder group it belongs to (the Add Power page lists it there). Default `full-control`. */
+  group?: import('../collections').SuiteGroup
   name: string
   /** Short form of the name for tight places (`Teams` for `Microsoft Teams`). Default: name. */
   shortName?: string

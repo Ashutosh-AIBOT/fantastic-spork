@@ -26,6 +26,7 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
   const { view, loading, error, saving, reload, toggle } = usePowers(project.id)
   const [group, setGroup] = useState<PowerGroupKey>('full-control')
   const current = POWER_GROUPS.find((g) => g.key === group) ?? POWER_GROUPS[0]
+  const inGroup = (key: string): PowerRow[] => (view?.powers ?? []).filter((p) => p.group === key)
   return (
     <section className="ws-settings-section powers-page" aria-label="Add Power">
       <header className="ws-settings-head">
@@ -36,7 +37,8 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
         <nav className="powers-groups" aria-label="Power types">
           {POWER_GROUPS.map((g) => (
             <button key={g.key} type="button" className={`powers-group${g.key === group ? ' is-active' : ''}`} aria-current={g.key === group} onClick={() => setGroup(g.key)}>
-              {g.title}
+              <span aria-hidden>{g.icon}</span><span className="powers-group-title">{g.title}</span>
+              <span className="powers-count">{!g.ready ? 'soon' : view && inGroup(g.key).length > 0 ? `${inGroup(g.key).filter((p) => p.state !== 'not-added').length}/${inGroup(g.key).length}` : ''}</span>
             </button>
           ))}
         </nav>
@@ -59,8 +61,9 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
               ) : view.powers.every((p) => p.state === 'not-added') ? (
                 <p className="powers-note">No powers are on. Xomni will not act on any website until you add one.</p>
               ) : null}
+              {inGroup(group).length === 0 ? <p className="powers-empty">No power in this section yet.</p> : null}
               <ul className="powers-list">
-                {view.powers.map((p) => <Row key={p.id} row={p} saving={saving === p.id} onToggle={(on) => void toggle(p.id, on)} />)}
+                {inGroup(group).map((p) => <Row key={p.id} row={p} saving={saving === p.id} onToggle={(on) => void toggle(p.id, on)} />)}
               </ul>
             </>
           ) : null}

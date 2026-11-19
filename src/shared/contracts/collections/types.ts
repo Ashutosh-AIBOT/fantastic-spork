@@ -1,3 +1,4 @@
+import type { SuiteGroup } from '../../collections'
 import type { PowerState } from '../../powers'
 import type { TraceEvent, TraceOutcome } from '../../trace'
 
@@ -8,7 +9,7 @@ export interface PowerRow {
   id: string
   name: string
   icon: string
-  group: 'full-control'
+  group: SuiteGroup
   state: PowerState
   /** Why a power is degraded or in error, in plain words. */
   reason?: string
