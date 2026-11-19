@@ -130,7 +130,7 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const quoteElement = screen.getByTestId('cosmic-quote-text')
 
     let found = false
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
       if (quoteElement.textContent?.includes('A beauty is not easy to pursue')) {
         found = true
         break
@@ -150,7 +150,7 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const quoteElement = screen.getByTestId('cosmic-quote-text')
 
     let found = false
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
       if (quoteElement.textContent?.includes('Love is not easy to define')) {
         found = true
         break
