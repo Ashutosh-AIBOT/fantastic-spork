@@ -1,9 +1,9 @@
-import type { CollectionsResult, ScrapingSite, ScrapingToggleRequest, ScrapingView } from '../../shared/contracts/collections'
+import type { CollectionsResult, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView } from '../../shared/contracts/collections'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import { buildIndex, siteOn, summarize, toggle, type Overrides, type ScopeIndex } from '../../shared/scraping'
 import { setPower } from '../../shared/powers'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
-import { registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
+import { loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
 
 type Store = Pick<MonitorStore, 'listProjects' | 'upsertProject'>
@@ -11,6 +11,11 @@ type Store = Pick<MonitorStore, 'listProjects' | 'upsertProject'>
 let cached: ScopeIndex | undefined
 /** The registry's groups, domains and sites, built once. */
 export const scopeIndex = (): ScopeIndex => (cached ??= buildIndex(DOMAINS, registry.sites))
+
+/** How many links a website has in the sources, and whether any is an India source. Empty when the sources file is not there. */
+export function siteFacts(id: string): { links: number; india: boolean } {
+  try { const s = loadSources(id); return { links: s.length, india: s.some((x) => x.india) } } catch { return { links: 0, india: false } }
+}
 
 const ok = <T>(value: T): CollectionsResult<T> => ({ ok: true, value })
 const fail = (err: unknown): CollectionsResult<never> => ({ ok: false, error: err instanceof Error ? err.message : String(err) })
@@ -37,8 +42,11 @@ export function createScrapingHandlers(store: Store, onChanged: (p: DashboardPro
         const o = (await find(projectId)).scraping?.overrides ?? {}
         const index = scopeIndex()
         return ok(registry.sites.filter((s) => s.domain === domain && index.domainOfSite.has(s.id))
-          .map((s) => ({ id: s.id, name: s.name, host: s.host, status: s.status, on: siteOn(o, index, s.id) })))
+          .map((s) => ({ id: s.id, name: s.name, host: s.host, status: s.status, on: siteOn(o, index, s.id), ...siteFacts(s.id) })))
       } catch (e) { return fail(e) }
+    },
+    async links(siteId: string): Promise<CollectionsResult<ScrapingLink[]>> {
+      try { return ok(loadSources(String(siteId)).map((x) => ({ name: x.name, url: x.url, use: x.use, section: x.section, india: x.india }))) } catch (e) { return fail(e) }
     },
     async toggle(req: ScrapingToggleRequest): Promise<CollectionsResult<ScrapingView>> {
       try {

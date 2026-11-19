@@ -65,6 +65,8 @@ export type { TraceEvent }
 /** One website in a domain, with whether this card follows it. */
 export interface ScrapingSite {
   id: string; name: string; host: string; status: string; on: boolean
+  /** How many links the website has in the sources, and whether one of them is an India source. */
+  links?: number; india?: boolean
   /** Only on the global page: how the last read went, when the next is due, how many items are kept. */
   run?: { at: number | null; outcome: string | null; items: number; health: string; reason?: string; nextRunAt: number; running: boolean }
 }
@@ -87,3 +89,6 @@ export interface FeedItem { title: string; url: string; site: string; siteId: st
 export interface ScrapingFeed { items: FeedItem[]; total: number; newToday: number; followed: number }
 export interface ScrapingFeedRequest { projectId: string; domain?: number; q?: string; newOnly?: boolean; limit?: number }
 export interface ScrapingAskRequest { projectId: string; message: string }
+
+/** One link of a website, as listed in the sources. */
+export interface ScrapingLink { name: string; url: string; use: string; section: string; india: boolean }

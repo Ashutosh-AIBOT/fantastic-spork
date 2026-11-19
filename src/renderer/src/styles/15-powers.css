@@ -104,3 +104,4 @@
 .powers-switch.is-some::after { transform: translateX(9px); background: #fde68a; }
 .powers-site { grid-template-columns: 28px 1fr auto auto; padding: 10px 14px; }
 .powers-toolbar select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-btn); background: var(--surface-2); color: inherit; }
+.powers-links { margin: 6px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; font-size: 12px; max-height: 220px; overflow: auto; }

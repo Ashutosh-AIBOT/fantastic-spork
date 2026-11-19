@@ -102,3 +102,17 @@ describe('the folder tree the Add Power page shows', () => {
     for (const p of dirs(join(ALL, 'world-leaders/famous-richest-people'))) expect(readFileSync(join(ALL, 'world-leaders/famous-richest-people', p, 'person.json'), 'utf8')).not.toMatch(/\$\s?\d|billion|million|net worth/i)
   })
 })
+
+describe('every website of every domain is on the disk', () => {
+  it('each domain folder has a websites.json with all its websites and their links', async () => {
+    const { readFileSync, existsSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const files = currentFiles(); const rels = Object.keys(files).filter((f) => f.endsWith('/websites.json'))
+    expect(rels).toHaveLength(100)
+    const sites = rels.flatMap((r) => JSON.parse(files[r]) as Array<{ id: string; links: unknown[] }>)
+    expect(sites.length).toBeGreaterThan(8000)
+    expect(new Set(sites.map((s) => s.id)).size).toBe(sites.length)
+    expect(sites.reduce((n, s) => n + s.links.length, 0)).toBeGreaterThan(12000)
+    expect(existsSync(join(process.cwd(), rels[0]))).toBe(true); expect(readFileSync(join(process.cwd(), rels[0]), 'utf8')).toBe(files[rels[0]])
+  })
+})

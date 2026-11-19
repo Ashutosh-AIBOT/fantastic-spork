@@ -174,6 +174,7 @@ export const IpcChannels = {
   CollectionsPowersSet: 'collections:powers-set',
   CollectionsScrapingView: 'collections:scraping-view',
   CollectionsScrapingSites: 'collections:scraping-sites',
+  CollectionsScrapingLinks: 'collections:scraping-links',
   CollectionsScrapingFeed: 'collections:scraping-feed',
   CollectionsScrapingAsk: 'collections:scraping-ask',
   CollectionsScrapingToggle: 'collections:scraping-toggle',

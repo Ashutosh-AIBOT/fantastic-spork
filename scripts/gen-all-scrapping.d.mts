@@ -1,8 +1,9 @@
 export function slug(text: string, max?: number): string
-export function render(domains: Array<{ n: number; name: string; group: string; sources: number }>, categories: Array<{ key: string; title: string; about: string; people: Array<{ name: string; role: string; country: string }> }>): Record<string, string>
+export function render(domains: Array<{ n: number; name: string; group: string; sources: number }>, categories: Array<{ key: string; title: string; about: string; people: Array<{ name: string; role: string; country: string }> }>, websites?: Map<number, unknown[]>): Record<string, string>
 export function currentFiles(): Record<string, string>
 export interface TreeNode { n: string; p?: string; pw?: string; f?: string[]; c?: TreeNode[] }
 export function scanTree(dir?: string, rel?: string): TreeNode
 export const TREE_FILE: string
 export function treeText(): string
 export function isDomainGroup(p: string[]): boolean
+export function websitesByDomain(): Map<number, unknown[]>

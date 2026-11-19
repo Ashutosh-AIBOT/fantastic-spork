@@ -11,4 +11,6 @@
 
 - Websites: a group page lists its domains and a domain page lists its websites, each with a switch (three-state on groups and domains). The rules are `shared/scraping`; `scope-api.ts` points the same screens at a card (Add Power) or at the whole app (Settings → Domain scrapers).
 
+- Each website row shows the India flag and how many links it has in the sources; the count opens the list of its links. The same data is on disk in each domain folder's `websites.json` (generated, one website per line, never edited by hand).
+
 **Test:** `npx vitest run tests/ui/powers tests/unit/all-scrapping.test.ts`.

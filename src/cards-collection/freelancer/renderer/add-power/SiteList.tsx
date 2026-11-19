@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { tri } from '../../../../shared/scraping'
 import type { ScrapingSite, ScrapingView } from '../../../../shared/contracts/collections'
+import { LinkList } from './LinkList'
 import { TriSwitch } from './TriSwitch'
 import type { ScopeApi } from './scope-api'
 import { useSites } from './use-scraping'
@@ -8,11 +9,12 @@ import { useSites } from './use-scraping'
 type Show = 'all' | 'on' | 'off'
 const STATUS: Record<string, string> = { pending: 'Not read yet', custom: 'Own reader', blocked: 'Blocked' }
 
-function Row({ site, busy, extra, onToggle }: { site: ScrapingSite; busy: boolean; extra?: (s: ScrapingSite) => React.ReactNode; onToggle: (on: boolean) => void }): React.JSX.Element {
+function Row({ api, site, busy, extra, onToggle }: { api: ScopeApi; site: ScrapingSite; busy: boolean; extra?: (s: ScrapingSite) => React.ReactNode; onToggle: (on: boolean) => void }): React.JSX.Element {
+  const [open, setOpen] = useState(false)
   return (
     <li className="powers-row powers-site" data-testid={`site-${site.id}`}>
       <span className="powers-icon" aria-hidden>🌐</span>
-      <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.host}</small>{extra?.(site)}</span>
+      <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.india ? '🇮🇳 ' : ''}{site.host}{site.links ? <> · <button type="button" className="powers-open" aria-expanded={open} onClick={() => setOpen(!open)}>{site.links} link{site.links === 1 ? '' : 's'}</button></> : null}</small>{extra?.(site)}{open ? <LinkList api={api} siteId={site.id} /> : null}</span>
       <span className={`powers-pill${site.status === 'blocked' ? ' powers-pill--bad' : ''}`}>{STATUS[site.status] ?? site.status}</span>
       <TriSwitch state={site.on ? 'all' : 'none'} label={`${site.name} follow`} disabled={busy || site.status === 'blocked'} onChange={onToggle} />
     </li>
@@ -42,7 +44,7 @@ export function SiteList({ api, domain, view, busy, extra, refreshKey, onToggle 
       {error ? <p className="powers-error" role="alert">{error}</p> : null}
       {!sites && !error ? <p className="powers-empty" role="status">Loading websites…</p> : null}
       {sites && shown.length === 0 ? <p className="powers-empty">Nothing matches.</p> : null}
-      <ul className="powers-list">{shown.map((s) => <Row key={s.id} site={s} busy={busy} extra={extra} onToggle={(on) => onToggle(`s:${s.id}`, on)} />)}</ul>
+      <ul className="powers-list">{shown.map((s) => <Row key={s.id} api={api} site={s} busy={busy} extra={extra} onToggle={(on) => onToggle(`s:${s.id}`, on)} />)}</ul>
     </div>
   )
 }

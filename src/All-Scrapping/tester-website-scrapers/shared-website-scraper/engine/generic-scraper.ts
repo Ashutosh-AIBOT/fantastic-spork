@@ -1,6 +1,6 @@
 import { parseFeed } from '../parse/feed'
 import { contentHash } from '../store/hash'
-import type { Rung, ScrapeItem, SiteScraper, SiteSummaryRecord } from '../types'
+import type { Rung, ScrapeContext, ScrapeItem, SiteScraper, SiteSummaryRecord } from '../types'
 
 const FEED_PATHS = ['/feed', '/feed.xml', '/rss', '/rss.xml', '/atom.xml', '/index.xml']
 const MAX_ITEMS = 50
@@ -48,35 +48,53 @@ export function wall(finalUrl: string, html: string): string | null {
   return null
 }
 
+const MAX_URLS = 6
+type Part = { items: ScrapeItem[]; rung: Rung; health: 'healthy' | 'degraded' | 'blocked'; reason?: string }
+type Make = (title: string, url: string, publishedAt: string | null, snippet: string) => ScrapeItem
+
+/** Read one address: it is a feed itself, or announces one, or the usual feed addresses have one, or its headline links are the last resort. */
+async function readOne(ctx: ScrapeContext, target: string, make: Make): Promise<Part> {
+  const get = (url: string, maxBytes: number) => ctx.http.get(url, { timeoutMs: 15_000, signal: ctx.signal, maxBytes })
+  const page = await get(target, 800_000)
+  if (page.status === 403 || page.status === 429) return { items: [], rung: 'listing', health: 'blocked', reason: `The site answered ${page.status}.` }
+  if (page.status >= 400) return { items: [], rung: 'listing', health: 'degraded', reason: `The site answered ${page.status}.` }
+  const asFeed = (body: string): ScrapeItem[] => (/<(rss|feed|rdf)\b/i.test(body.slice(0, 2000)) ? parseFeed(body).slice(0, MAX_ITEMS).map((i) => make(i.title, i.url, i.publishedAt, i.snippet)) : [])
+  const own = asFeed(page.body)
+  if (own.length) return { items: own, rung: 'feed', health: 'healthy' }
+  const closed = wall(page.finalUrl, page.body)
+  if (closed) return { items: [], rung: 'listing', health: 'blocked', reason: closed }
+  for (const url of [...new Set([...feedLinks(page.body, page.finalUrl), ...FEED_PATHS.map((p) => new URL(p, page.finalUrl).toString())])].slice(0, 4)) {
+    try {
+      const r = await get(url, 800_000)
+      const items = r.status < 400 ? asFeed(r.body) : []
+      if (items.length) return { items, rung: 'feed', health: 'healthy' }
+    } catch { /* try the next address */ }
+  }
+  const items = headlineLinks(page.body, page.finalUrl).map((h) => make(h.title, h.url, null, ''))
+  return { items, rung: 'listing', health: 'degraded', reason: items.length ? 'No feed found; read the headline links of the page.' : 'No feed and no headlines found.' }
+}
+
 /**
- * Reads any site with no code of its own: the feed the page announces, then the usual feed addresses, then the headline links of the page.
- * Politeness (robots, rate limit) is in `http`; a refused page is reported as blocked, an empty one as nothing found. The method that worked is the run's rung.
+ * Reads any site with no code of its own, from every link the site has in the sources (a few per run, a different few each day when there are many).
+ * Politeness (robots, rate limit) is in `http`; a refused page is reported as blocked, an empty one as nothing found. A login or human check page is not read.
  */
-export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>): SiteScraper {
+export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>, links: readonly string[] = []): SiteScraper {
+  const all = [...new Set([site.url, ...links])]
   return {
     id: site.id,
     async scrape(ctx) {
       const stamp = new Date(ctx.now()).toISOString()
-      const make = (title: string, url: string, publishedAt: string | null, snippet: string): ScrapeItem => ({ title, url, publishedAt, snippet, sourceId: site.id, siteId: site.id, hash: contentHash([site.id, url]), fetchedAt: stamp })
-      const home = await ctx.http.get(site.url, { timeoutMs: 15_000, signal: ctx.signal, maxBytes: 600_000 })
-      if (home.status === 403 || home.status === 429) return { items: [], rung: 'listing', health: 'blocked', reason: `The site answered ${home.status}.` }
-      if (home.status >= 400) return { items: [], rung: 'listing', health: 'degraded', reason: `The site answered ${home.status}.` }
-      const closed = wall(home.finalUrl, home.body)
-      if (closed) return { items: [], rung: 'listing', health: 'blocked', reason: closed }
-      const tried = new Set<string>()
-      const candidates = [...feedLinks(home.body, home.finalUrl), ...FEED_PATHS.map((p) => new URL(p, home.finalUrl).toString())]
-      for (const url of candidates.slice(0, 4)) {
-        if (tried.has(url)) continue
-        tried.add(url)
-        try {
-          const r = await ctx.http.get(url, { timeoutMs: 15_000, signal: ctx.signal, maxBytes: 800_000 })
-          if (r.status >= 400 || !/<(rss|feed|rdf)\b/i.test(r.body.slice(0, 2000))) continue
-          const items = parseFeed(r.body).slice(0, MAX_ITEMS).map((i) => make(i.title, i.url, i.publishedAt, i.snippet))
-          if (items.length) return { items, rung: 'feed' as Rung, health: 'healthy' }
-        } catch { /* try the next address */ }
-      }
-      const items = headlineLinks(home.body, home.finalUrl).map((h) => make(h.title, h.url, null, ''))
-      return { items, rung: 'listing', health: 'degraded', reason: items.length ? 'No feed found; read the headline links of the page.' : 'No feed and no headlines found.' }
+      const make: Make = (title, url, publishedAt, snippet) => ({ title, url, publishedAt, snippet, sourceId: site.id, siteId: site.id, hash: contentHash([site.id, url]), fetchedAt: stamp })
+      const start = all.length > MAX_URLS ? (Math.floor(ctx.now() / 86_400_000) * MAX_URLS) % all.length : 0
+      const targets = all.length > MAX_URLS ? Array.from({ length: MAX_URLS }, (_, i) => all[(start + i) % all.length]) : all
+      const parts: Part[] = []
+      for (const t of targets) { try { parts.push(await readOne(ctx, t, make)) } catch (e) { parts.push({ items: [], rung: 'listing', health: 'degraded', reason: e instanceof Error ? e.message : String(e) }) } }
+      const seen = new Set<string>()
+      const items = parts.flatMap((p) => p.items).filter((i) => !seen.has(i.hash) && seen.add(i.hash))
+      const anyFeed = parts.some((p) => p.rung === 'feed' && p.items.length)
+      if (!items.length && parts.every((p) => p.health === 'blocked')) return { items, rung: 'listing', health: 'blocked', reason: parts[0].reason }
+      const note = parts.find((p) => p.reason)?.reason
+      return { items, rung: anyFeed ? 'feed' : 'listing', health: anyFeed ? 'healthy' : 'degraded', ...(anyFeed ? {} : { reason: note }) }
     }
   }
 }

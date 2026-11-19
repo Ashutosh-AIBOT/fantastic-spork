@@ -8,6 +8,7 @@ export const collectionsApi: CollectionsApi = {
   scrapingView: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingView, projectId),
   scrapingSites: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingSites, req),
   scrapingToggle: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingToggle, req),
+  scrapingLinks: (siteId) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingLinks, siteId),
   scrapingFeed: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingFeed, req),
   scrapingAsk: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingAsk, req),
   traceRead: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTraceRead, req),

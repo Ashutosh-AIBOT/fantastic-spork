@@ -63,3 +63,26 @@ describe('scraper service with a pool of websites', () => {
     expect(await svc.tick()).toBe(1)
   })
 })
+
+describe('generic scraper reads every link of a site', () => {
+  const FEED = (n: string) => `<rss><channel><item><title>Story ${n}</title><link>https://ex.org/${n}</link></item></channel></rss>`
+  const h = (pages: Record<string, string>): PoliteHttp => ({ get: async (u) => ({ status: pages[u] ? 200 : 404, body: pages[u] ?? '', finalUrl: u, contentType: 'x' }) })
+  const ctx = (http: PoliteHttp, now = Date.parse('2026-11-20T10:00:00Z')) => ({ http, now: () => now, signal: new AbortController().signal, site: {} as never, source: {} as never, config: {} as never })
+  it('reads a source link that is itself a feed, and merges the items of all links', async () => {
+    const r = await createGenericScraper({ id: 'ex', url: 'https://ex.org/' }, ['https://ex.org/a.xml', 'https://ex.org/b.xml']).scrape(ctx(h({ 'https://ex.org/': '<html></html>', 'https://ex.org/a.xml': FEED('a'), 'https://ex.org/b.xml': FEED('b') })))
+    expect(r.rung).toBe('feed'); expect(r.items.map((i) => i.title).sort()).toEqual(['Story a', 'Story b'])
+  })
+  it('reads at most 6 links a run and moves on to the next ones the next day', async () => {
+    const links = Array.from({ length: 20 }, (_, i) => `https://ex.org/f${i}.xml`)
+    const pages = Object.fromEntries(links.map((u, i) => [u, FEED(String(i))]))
+    const day1 = await createGenericScraper({ id: 'ex', url: 'https://ex.org/' }, links).scrape(ctx(h(pages)))
+    const day2 = await createGenericScraper({ id: 'ex', url: 'https://ex.org/' }, links).scrape(ctx(h(pages), Date.parse('2026-11-21T10:00:00Z')))
+    expect(day1.items.length).toBeLessThanOrEqual(6); expect(day2.items.length).toBeLessThanOrEqual(6)
+    expect(day1.items.map((i) => i.url)).not.toEqual(day2.items.map((i) => i.url))
+  })
+  it('one failing link does not stop the others', async () => {
+    const bad: PoliteHttp = { get: async (u) => { if (u.endsWith('bad')) throw new Error('boom'); return { status: 200, body: u.endsWith('a.xml') ? FEED('a') : '<html></html>', finalUrl: u, contentType: 'x' } } }
+    const r = await createGenericScraper({ id: 'ex', url: 'https://ex.org/' }, ['https://ex.org/bad', 'https://ex.org/a.xml']).scrape(ctx(bad))
+    expect(r.items.map((i) => i.title)).toEqual(['Story a'])
+  })
+})

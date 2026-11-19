@@ -27,7 +27,7 @@ const json = (v) => JSON.stringify(v, null, 2) + '\n'
 const lines = (rows) => '[\n' + rows.map((r) => '  ' + JSON.stringify(r)).join(',\n') + '\n]'
 
 /** Pure: every file this script owns, as { relativePath: content }. */
-export function render(domains, categories) {
+export function render(domains, categories, websites = new Map()) {
   const files = {}
   const dRoot = 'src/All-Scrapping/domains-scrapper'
   const list = []
@@ -42,6 +42,8 @@ export function render(domains, categories) {
       list.push({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources, folder: `${gdir}/${dir}` })
       files[`${dRoot}/${gdir}/${dir}/AGENTS.md`] = agents(`${id} ${d.name}`, `Knowledge domain ${d.n}: ${d.name} (${d.group}). ${d.sources} public sources belong to it.`, ['Public sources only; polite, slow, robots.txt respected.', 'Nothing here is hand-edited: it is generated from the domain list.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
       files[`${dRoot}/${gdir}/${dir}/domain.json`] = json({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources })
+      // Every website of the domain with all its links, one website per line (the record the app reads from; regenerate, never edit).
+      if (websites.has(d.n)) files[`${dRoot}/${gdir}/${dir}/websites.json`] = '[\n' + websites.get(d.n).map((s) => JSON.stringify(s)).join(',\n') + '\n]\n'
     }
   })
   list.sort((x, y) => x.n - y.n)
@@ -113,7 +115,22 @@ const owned = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true
 
 export function currentFiles() {
   const domains = JSON.parse(readFileSync(join(ROOT, 'src/shared/domains.json'), 'utf8'))
-  return render(domains, CATEGORIES)
+  return render(domains, CATEGORIES, websitesByDomain())
+}
+
+/** The registry joined with the sources file: per domain number, each website with its links. Empty when the sources file is missing. */
+export function websitesByDomain() {
+  const out = new Map(); const sp = join(ROOT, 'resources/website-scraper-sources.json')
+  if (!existsSync(sp)) return out
+  const reg = JSON.parse(readFileSync(join(ROOT, 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
+  const src = JSON.parse(readFileSync(sp, 'utf8')).sites
+  for (const s of reg.sites) {
+    if (s.kind !== 'source' || s.domain === null || s.domain < 1) continue
+    const links = (src[s.id] ?? []).map((l) => ({ name: l.name, url: l.url, use: l.use, section: l.section, kind: l.sectionKind, india: l.india, method: l.methodHint }))
+    if (!out.has(s.domain)) out.set(s.domain, [])
+    out.get(s.domain).push({ id: s.id, name: s.name, host: s.host, url: s.url, status: s.status, india: links.some((l) => l.india), links })
+  }
+  return out
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

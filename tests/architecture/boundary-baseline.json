@@ -1,6 +1,7 @@
 [
   "no-deep-import: main/collections/ipc.ts -> ../hubs/ipc",
   "no-deep-import: main/profiles/observer-rules.ts -> ../../shared/contracts/profiles/kind",
+  "no-deep-import: main/website-scrapers/ipc.ts -> ../collections/scraping-handlers",
   "no-deep-import: main/website-scrapers/scope.ts -> ../collections/scraping-handlers",
   "no-deep-import: renderer/src/App.tsx -> ./app/AppBody",
   "no-deep-import: renderer/src/App.tsx -> ./app/AppModals",
