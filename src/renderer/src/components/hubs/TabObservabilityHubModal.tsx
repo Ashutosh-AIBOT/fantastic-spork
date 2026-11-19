@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { SuiteFactsPanel } from './tab-observability/SuiteFactsPanel'
 import { TabApisSection } from './tab-observability/TabApisSection'
 import { TabStorageSection } from './tab-observability/TabStorageSection'
 import { TabSecurityRadarSection } from './tab-observability/TabSecurityRadarSection'
@@ -41,11 +42,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 }) => {
   const [activeCategory, setActiveCategory] = useState<'apis' | 'storage' | 'security'>(initialTab)
   const [selectedSourcePlatform, setSelectedSourcePlatform] = useState<string>('all')
-
   useEffect(() => {
     setActiveCategory(initialTab)
   }, [initialTab])
-
   const availableSources = useMemo(() => {
     if (!projectSources || projectSources.length === 0) {
       if (platform) {
@@ -515,6 +514,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               background: '#0d0f17'
             }}
           >
+            <SuiteFactsPanel suiteId={scope === 'project' ? null : platform} slot={activeCategory} projectId={projectCardId} />
             {activeCategory === 'apis' && (
               <TabApisSection
                 platform={activeSectionPlatform}

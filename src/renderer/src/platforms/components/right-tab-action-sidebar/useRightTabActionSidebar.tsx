@@ -50,9 +50,8 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const [activeView, setActiveView] = useState<'tab' | 'agent'>(defaultView)
 
   const suite = suitePower
-  const triggerTabObservability = (tab: 'apis' | 'storage' | 'security') => {
-    wrapSlot(suite, tab, () => onOpenTabObservability?.(tab, 'tab'))?.()
-  }
+  // One Observability page for every tab; the suite's own facts are shown inside it (SuiteFactsPanel), not in a separate page.
+  const triggerTabObservability = (tab: 'apis' | 'storage' | 'security'): void => onOpenTabObservability?.(tab, 'tab')
   const slotControl = platformControl ? { ...platformControl, onClick: wrapSlot(suite, 'controlPage', platformControl.onClick) ?? platformControl.onClick } : platformControl
 
   useEffect(() => {
