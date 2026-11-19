@@ -1,6 +1,6 @@
 # tech-founders
 
-**Purpose:** Tech Founders: Founders who built the biggest technology companies. 36 public people, one folder each.
+**Purpose:** Tech Founders: Founders who built the biggest technology companies. 50 public people, one folder each.
 
 **Rules:**
 - Only public, well-known people and public facts (name, role, country); no private data, no wealth figures.

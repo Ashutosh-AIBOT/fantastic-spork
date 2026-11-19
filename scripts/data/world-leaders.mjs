@@ -5,6 +5,107 @@ const L = (rows) => rows.trim().split('\n').map((r) => { const [name, role, coun
 
 // Roles are as of 2025 and can change; check a current source before relying on one.
 export const CATEGORIES = [
+  { key: 'trending-leaders', title: 'Trending Leaders', about: 'The most famous and most talked-about people in the world right now.', people: L(`
+Elon Musk | CEO of Tesla and SpaceX, owner of X | USA
+Jensen Huang | CEO of NVIDIA | USA
+Sam Altman | CEO of OpenAI | USA
+Mark Zuckerberg | Co-founder and CEO of Meta | USA
+Jeff Bezos | Founder of Amazon and Blue Origin | USA
+Sundar Pichai | CEO of Google and Alphabet | India
+Satya Nadella | CEO of Microsoft | India
+Tim Cook | CEO of Apple | USA
+Bill Gates | Co-founder of Microsoft, philanthropist | USA
+Warren Buffett | Chairman of Berkshire Hathaway | USA
+Larry Ellison | Co-founder of Oracle | USA
+Lisa Su | CEO of AMD | Taiwan
+Demis Hassabis | CEO of Google DeepMind, Nobel laureate | UK
+Dario Amodei | CEO of Anthropic | USA
+Aravind Srinivas | CEO of Perplexity | India
+Masayoshi Son | Founder of SoftBank | Japan
+Narendra Modi | Prime Minister of India | India
+Donald Trump | President of the United States | USA
+Xi Jinping | President of China | China
+Vladimir Putin | President of Russia | Russia
+Volodymyr Zelensky | President of Ukraine | Ukraine
+Mukesh Ambani | Chair of Reliance Industries | India
+Gautam Adani | Chair of Adani Group | India
+Ratan Tata | Former chair of Tata Group | India
+Shah Rukh Khan | Actor | India
+Virat Kohli | Cricketer | India
+Lionel Messi | Footballer | Argentina
+Cristiano Ronaldo | Footballer | Portugal
+Taylor Swift | Singer and songwriter | USA
+MrBeast | YouTube creator | USA
+`) },
+  { key: 'famous-richest-people', title: 'Famous Richest People', about: 'People widely known as among the richest in the world (public Forbes and Bloomberg lists). No wealth figures are stored here.', people: L(`
+Elon Musk | Founder and CEO of Tesla and SpaceX; among the world's richest | USA
+Jeff Bezos | Founder of Amazon; among the world's richest | USA
+Bernard Arnault | Chair of LVMH; among the world's richest | France
+Mark Zuckerberg | Co-founder and CEO of Meta; among the world's richest | USA
+Larry Ellison | Co-founder of Oracle; among the world's richest | USA
+Warren Buffett | Chairman of Berkshire Hathaway; among the world's richest | USA
+Bill Gates | Co-founder of Microsoft; among the world's richest | USA
+Larry Page | Co-founder of Google; among the world's richest | USA
+Sergey Brin | Co-founder of Google; among the world's richest | USA
+Steve Ballmer | Former CEO of Microsoft; among the world's richest | USA
+Michael Dell | Founder of Dell Technologies; among the world's richest | USA
+Jensen Huang | Co-founder and CEO of NVIDIA; among the world's richest | USA
+Amancio Ortega | Founder of Inditex (Zara); among the world's richest | Spain
+Carlos Slim | Businessman, telecom and finance; among the world's richest | Mexico
+Mukesh Ambani | Chair of Reliance Industries; one of Asia's best-known tycoons | India
+Gautam Adani | Chair of Adani Group; among the world's richest | India
+Changpeng Zhao | Founder of Binance; among the world's richest | China
+Zhang Yiming | Founder of ByteDance (TikTok); among the world's richest | China
+Zhong Shanshan | Founder of Nongfu Spring; among China's richest | China
+Ma Huateng | Founder of Tencent; among China's richest | China
+Jack Ma | Founder of Alibaba; among China's richest | China
+Li Ka-shing | Businessman and investor; Hong Kong's best-known tycoon | Hong Kong
+Jim Walton | Walmart heir; among the world's richest | USA
+Rob Walton | Walmart heir, former chairman; among the world's richest | USA
+Alice Walton | Walmart heir and art collector; among the world's richest | USA
+Michael Bloomberg | Founder of Bloomberg LP; among the world's richest | USA
+Françoise Bettencourt Meyers | L'Oréal heiress; among the world's richest women | France
+Julia Koch | Koch Industries heir; among the world's richest women | USA
+Ken Griffin | Founder of Citadel; among the world's richest | USA
+Phil Knight | Co-founder of Nike; among the world's richest | USA
+Lakshmi Mittal | Chair of ArcelorMittal; among India's richest | India
+Savitri Jindal | Chair of Jindal Group; among India's richest women | India
+Gina Rinehart | Mining businesswoman; Australia's richest | Australia
+`) },
+  { key: 'indian-top-founders', title: 'Indian Top Founders', about: 'The best-known founders of Indian companies and start-ups.', people: L(`
+Nandan Nilekani | Co-founder of Infosys, architect of Aadhaar | India
+N. R. Narayana Murthy | Co-founder of Infosys | India
+Shiv Nadar | Founder of HCL | India
+Kiran Mazumdar-Shaw | Founder of Biocon | India
+Dhirubhai Ambani | Founder of Reliance Industries | India
+Sunil Bharti Mittal | Founder of Bharti Enterprises and Airtel | India
+Uday Kotak | Founder of Kotak Mahindra Bank | India
+Sanjeev Bikhchandani | Founder of Info Edge (Naukri.com) | India
+Bhavish Aggarwal | Co-founder of Ola | India
+Vijay Shekhar Sharma | Founder of Paytm | India
+Kunal Shah | Founder of CRED | India
+Nithin Kamath | Co-founder of Zerodha | India
+Nikhil Kamath | Co-founder of Zerodha | India
+Deepinder Goyal | Founder of Zomato | India
+Sachin Bansal | Co-founder of Flipkart | India
+Binny Bansal | Co-founder of Flipkart | India
+Byju Raveendran | Founder of BYJU'S | India
+Divya Gokulnath | Co-founder of BYJU'S | India
+Ritesh Agarwal | Founder of OYO | India
+Falguni Nayar | Founder of Nykaa | India
+Aman Gupta | Co-founder of boAt | India
+Sridhar Vembu | Co-founder of Zoho | India
+Girish Mathrubootham | Founder of Freshworks | India
+Harshil Mathur | Co-founder of Razorpay | India
+Peyush Bansal | Founder of Lenskart | India
+Vidit Aatrey | Co-founder of Meesho | India
+Alakh Pandey | Founder of Physics Wallah | India
+Gaurav Munjal | Co-founder of Unacademy | India
+Roman Saini | Co-founder of Unacademy | India
+Phanindra Sama | Founder of redBus | India
+Naveen Tewari | Founder of InMobi | India
+Aravind Srinivas | Co-founder and CEO of Perplexity | India
+`) },
   { key: 'ai-leaders', title: 'AI Leaders', about: 'People who lead or shaped modern artificial intelligence.', people: L(`
 Sam Altman | CEO of OpenAI | USA
 Demis Hassabis | CEO of Google DeepMind | UK
@@ -74,6 +175,20 @@ Bhavish Aggarwal | Co-founder of Ola | India
 Nandan Nilekani | Co-founder of Infosys | India
 Vijay Shekhar Sharma | Founder of Paytm | India
 Kunal Shah | Founder of CRED | India
+Sam Altman | Co-founder and CEO of OpenAI | USA
+Dario Amodei | Co-founder and CEO of Anthropic | USA
+Demis Hassabis | Co-founder of DeepMind | UK
+Mustafa Suleyman | Co-founder of DeepMind and Inflection AI | UK
+Ilya Sutskever | Co-founder of OpenAI and Safe Superintelligence | Canada
+Alexandr Wang | Founder of Scale AI | USA
+Palmer Luckey | Founder of Oculus and Anduril | USA
+Pavel Durov | Founder of Telegram | Russia
+Zhang Yiming | Founder of ByteDance (TikTok) | China
+Reed Hastings | Co-founder of Netflix | USA
+Marc Andreessen | Co-founder of Netscape | USA
+Paul Allen | Co-founder of Microsoft | USA
+Jerry Yang | Co-founder of Yahoo | Taiwan
+Steve Chen | Co-founder of YouTube | Taiwan
 `) },
   { key: 'biology-researchers', title: 'Biology Researchers', about: 'Leading researchers in biology, genetics and the life sciences.', people: L(`
 Jennifer Doudna | Co-inventor of CRISPR gene editing, Nobel laureate | USA

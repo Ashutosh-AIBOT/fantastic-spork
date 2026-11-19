@@ -53,10 +53,10 @@ describe('the 100 domains, in their groups', () => {
 
 describe('world leaders', () => {
   const root = join(ALL, 'world-leaders'); const fields = dirs(root)
-  it('has 20 fields, each with 20 to 50 people folders', () => {
-    expect(fields).toHaveLength(20)
+  it('has 23 fields, each with 20 to 50 people folders', () => {
+    expect(fields).toHaveLength(23)
     for (const f of fields) { const n = dirs(join(root, f)).length; expect(n, f).toBeGreaterThanOrEqual(20); expect(n, f).toBeLessThanOrEqual(50) }
-    expect(fields).toEqual(expect.arrayContaining(['ai-leaders', 'biology-researchers', 'top-doctors', 'top-scientists', 'tech-founders']))
+    expect(fields).toEqual(expect.arrayContaining(['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'ai-leaders', 'biology-researchers', 'top-doctors', 'top-scientists', 'tech-founders']))
   })
   it('every person folder has a doc and a public card with only name, role, country and field (no money, nothing private)', () => {
     for (const f of fields) for (const p of dirs(join(root, f))) {
@@ -68,7 +68,7 @@ describe('world leaders', () => {
   })
   it('known people are where they should be, and the catalog matches the folders', () => {
     expect(existsSync(join(root, 'tech-founders/elon-musk/person.json'))).toBe(true); expect(existsSync(join(root, 'ai-leaders/geoffrey-hinton/person.json'))).toBe(true)
-    expect(WORLD_LEADERS).toHaveLength(20)
+    expect(WORLD_LEADERS).toHaveLength(23)
     for (const f of WORLD_LEADERS) expect(f.people.length, f.key).toBe(dirs(join(root, f.key)).length)
   })
 })
@@ -81,14 +81,24 @@ describe('the folder tree the Add Power page shows', () => {
     expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders'])
     expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control', 'jobportals-scrapper', 'leads-scrapper'])
   })
-  it('every folder says what it is for; every power it carries is a real suite, domain or field (125: 5 suites, 100 domains, 20 fields)', () => {
+  it('every folder says what it is for; every power it carries is a real suite, domain or field (128: 5 suites, 100 domains, 23 fields)', () => {
     const missing: string[] = []; const walkNode = (n: typeof ROOT, path: string): void => { if (!n.p && n.n !== 'All-Scrapping') missing.push(path); (n.c ?? []).forEach((c) => walkNode(c, `${path}/${c.n}`)) }
     walkNode(ROOT, ''); expect(missing.slice(0, 5)).toEqual([])
-    const ids = powersIn(ROOT); expect(ids).toHaveLength(125)
+    const ids = powersIn(ROOT); expect(ids).toHaveLength(128)
     for (const id of ids) expect(Boolean(suiteRegistry.get(id)) || isCatalogPower(id), id).toBe(true)
   })
   it('the suites folders are listed with their own folders and files (slack has main, renderer, shared and suite.json)', () => {
     const slack = ROOT.c![0].c!.find((c) => c.n === 'full-control')!.c!.find((c) => c.n === 'slack')!
     expect(slack.pw).toBe('slack'); expect(slack.c!.map((c) => c.n)).toEqual(expect.arrayContaining(['main', 'renderer', 'shared'])); expect(slack.f).toContain('suite.json')
+  })
+
+  it('the most famous fields come first in world-leaders, and the well-known names are where they should be', () => {
+    const wl = ROOT.c!.find((c) => c.n === 'world-leaders')!
+    expect(wl.c!.slice(0, 4).map((c) => c.n)).toEqual(['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders'])
+    const root = join(ALL, 'world-leaders')
+    for (const [field, person] of [['trending-leaders', 'elon-musk'], ['trending-leaders', 'jensen-huang'], ['famous-richest-people', 'bernard-arnault'], ['indian-top-founders', 'nandan-nilekani'], ['indian-top-founders', 'sanjeev-bikhchandani'], ['tech-founders', 'sam-altman'], ['tech-founders', 'elon-musk']]) expect(existsSync(join(root, field, person, 'person.json')), `${field}/${person}`).toBe(true)
+  })
+  it('the richest-people field stores no wealth figures', () => {
+    for (const p of dirs(join(ALL, 'world-leaders/famous-richest-people'))) expect(readFileSync(join(ALL, 'world-leaders/famous-richest-people', p, 'person.json'), 'utf8')).not.toMatch(/\$\s?\d|billion|million|net worth/i)
   })
 })

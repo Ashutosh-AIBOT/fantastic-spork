@@ -140,9 +140,9 @@ describe('Add Power page', () => {
       const group = within(tree()).getByText('01-universe-and-the-physical-world').closest('.powers-node') as HTMLElement
       expect(group.textContent).toMatch(/1\/2/)
     })
-    it('world-leaders lists the 20 fields with switches, and a field lists its people', async () => {
+    it('world-leaders lists the 23 fields with switches, and a field lists its people', async () => {
       await open(); select('world-leaders')
-      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*20/)
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*23/)
       fireEvent.click(screen.getByLabelText('AI Leaders power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'leaders-ai-leaders', enabled: true })
       fireEvent.click(screen.getByText('AI Leaders', { selector: '.powers-open b' }))
       const view = screen.getByTestId('folder-view'); expect(view.textContent).toMatch(/Inside this folder\s*30/); expect(view.textContent).toMatch(/sam-altman/)

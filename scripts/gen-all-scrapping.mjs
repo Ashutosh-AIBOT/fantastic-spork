@@ -98,7 +98,10 @@ export function scanTree(dir = ALL, rel = '') {
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
   if (files.length && !leafData) node.f = files
   const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders']
-  const dirNames = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort((x, y) => (rel === '' ? ORDER.indexOf(x) - ORDER.indexOf(y) : 0) || x.localeCompare(y))
+  // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
+  const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
+  const rank = (x) => (rel === '' ? ORDER.indexOf(x) : rel === 'world-leaders' ? (PIN.includes(x) ? PIN.indexOf(x) : PIN.length) : 0)
+  const dirNames = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort((x, y) => rank(x) - rank(y) || x.localeCompare(y))
   const kids = dirNames.map((name) => scanTree(join(dir, name), rel ? `${rel}/${name}` : name))
   if (kids.length) node.c = kids
   return node
