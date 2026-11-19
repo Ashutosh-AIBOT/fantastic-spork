@@ -63,7 +63,11 @@ export interface TabKeySetRequest {
 export type { TraceEvent }
 
 /** One website in a domain, with whether this card follows it. */
-export interface ScrapingSite { id: string; name: string; host: string; status: string; on: boolean }
+export interface ScrapingSite {
+  id: string; name: string; host: string; status: string; on: boolean
+  /** Only on the global page: how the last read went, when the next is due, how many items are kept. */
+  run?: { at: number | null; outcome: string | null; items: number; health: string; reason?: string; nextRunAt: number; running: boolean }
+}
 
 /** The on/off picture of a card's websites: the choices, and on/total for every domain (key = domain number) and group (key = group number). */
 export interface ScrapingView {

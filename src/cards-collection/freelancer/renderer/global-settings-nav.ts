@@ -10,6 +10,7 @@ export type SettingsTabKey =
   | 'maintenance'
   | 'advance'
   | 'card-defaults'
+  | 'domain-scrapers'
 
 /** The sections of Global Settings, in the order they are listed. */
 export const GLOBAL_NAV_ITEMS: Array<{ key: SettingsTabKey; label: string; icon: string }> = [
@@ -17,6 +18,7 @@ export const GLOBAL_NAV_ITEMS: Array<{ key: SettingsTabKey; label: string; icon:
   { key: 'dashboard', label: 'Dashboard', icon: '📊' },
   { key: 'advance', label: 'Advance Control', icon: '🎛️' },
   { key: 'card-defaults', label: 'Card Defaults', icon: '🃏' },
+  { key: 'domain-scrapers', label: 'Domain scrapers', icon: '🕸️' },
   { key: 'sidebar', label: 'Sidebar & Navigation', icon: '📑' },
   { key: 'ai', label: 'Global AI & NVIDIA NIM', icon: '🤖' },
   { key: 'accounts', label: 'Accounts & Workspaces', icon: '👥' },

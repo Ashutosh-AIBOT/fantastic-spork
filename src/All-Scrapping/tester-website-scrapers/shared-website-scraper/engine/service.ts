@@ -6,6 +6,7 @@ import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord
 import { createRunQueue } from './queue'
 import { runSite } from './run-site'
 
+const BOOT_PER_TICK = 25
 export const DEFAULT_SCHEDULE: Schedule = { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }
 export interface SiteRow extends SiteSummaryRecord {
   enabled: boolean; running: boolean; health: HealthResult; lastRun: RunRecord | null; nextRunAt: number; itemCount: number
@@ -13,6 +14,9 @@ export interface SiteRow extends SiteSummaryRecord {
 export interface ServiceDeps {
   http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; suiteId: string; now?: () => number
   sites: readonly SiteSummaryRecord[]
+  /** Sites with no scraper of their own (read by the generic reader): run only while `scopeOn` says so. */
+  pool?: readonly SiteSummaryRecord[]
+  scopeOn?: (siteId: string) => boolean
   /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
   load(siteId: string): Promise<SiteScraper>
   /** Small saved settings (which sites are switched off). */
@@ -24,7 +28,12 @@ export function createScraperService(deps: ServiceDeps) {
   const now = deps.now ?? Date.now
   const startedAt = now()
   const running = new Set<string>()
-  const byId = new Map(deps.sites.map((s) => [s.id, s]))
+  const byId = new Map([...deps.sites, ...(deps.pool ?? [])].map((s) => [s.id, s]))
+  const rowOf = async (s: SiteSummaryRecord, enabled: boolean): Promise<SiteRow> => {
+    const runs = await deps.store.runs(s.id)
+    return { ...s, enabled, running: running.has(s.id), health: deriveHealth(runs), lastRun: runs[0] ?? null,
+      nextRunAt: nextRunAfter(s.id, DEFAULT_SCHEDULE, runs[0]?.at ?? startedAt), itemCount: (await deps.store.items(s.id)).length }
+  }
   let off: Set<string> | null = null
   const loadOff = async (): Promise<Set<string>> => {
     if (off) return off
@@ -48,11 +57,11 @@ export function createScraperService(deps: ServiceDeps) {
   return {
     async list(): Promise<SiteRow[]> {
       const disabled = await loadOff()
-      return Promise.all(deps.sites.map(async (s): Promise<SiteRow> => {
-        const runs = await deps.store.runs(s.id)
-        return { ...s, enabled: !disabled.has(s.id), running: running.has(s.id), health: deriveHealth(runs), lastRun: runs[0] ?? null,
-          nextRunAt: nextRunAfter(s.id, DEFAULT_SCHEDULE, runs[0]?.at ?? startedAt), itemCount: (await deps.store.items(s.id)).length }
-      }))
+      return Promise.all(deps.sites.map((s) => rowOf(s, !disabled.has(s.id))))
+    },
+    /** The rows of one domain's websites (for the control page); `enabled` is the global scope. */
+    async listDomain(domain: number): Promise<SiteRow[]> {
+      return Promise.all([...byId.values()].filter((s) => s.domain === domain && s.kind === 'source').map((s) => rowOf(s, deps.scopeOn?.(s.id) ?? false)))
     },
     /** Manual run: goes ahead of scheduled ones; resolves when that site has finished. */
     async runNow(siteId: string): Promise<RunRecord | null> {
@@ -68,10 +77,19 @@ export function createScraperService(deps: ServiceDeps) {
     },
     /** One scheduler step: queue every enabled site whose planned slot has passed since its last run (a never-run site waits for its next slot). */
     async tick(): Promise<number> {
-      const disabled = await loadOff(); let queued = 0
+      const disabled = await loadOff(); let queued = 0; let fresh = 0
       for (const s of deps.sites) {
         if (disabled.has(s.id) || running.has(s.id)) continue
         const last = (await deps.store.runs(s.id))[0]?.at ?? startedAt
+        if (nextRunAfter(s.id, DEFAULT_SCHEDULE, last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
+      }
+      for (const s of deps.pool ?? []) {
+        if (!deps.scopeOn?.(s.id) || running.has(s.id)) continue
+        const runs = await deps.store.runs(s.id)
+        const last = runs[0]?.at
+        // A site switched on runs soon (a few a minute, so thousands do not start at once); a failing one rests a day after five bad runs in a row.
+        if (last === undefined) { if (fresh < BOOT_PER_TICK) { fresh++; queue.enqueue(s.id, 'scheduled'); queued++ } continue }
+        if (runs.length >= 5 && runs.slice(0, 5).every((r) => r.outcome !== 'ok') && now() - last < 86_400_000) continue
         if (nextRunAfter(s.id, DEFAULT_SCHEDULE, last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
       }
       return queued

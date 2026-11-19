@@ -1,3 +1,4 @@
+import type { ScrapingSite, ScrapingView } from '../collections'
 export type ScraperResult<T> = { ok: true; value: T } | { ok: false; error: string }
 export type ScraperHealth = 'healthy' | 'degraded' | 'broken' | 'blocked'
 
@@ -18,5 +19,9 @@ export interface WebsiteScrapersApi {
   run: (siteId: string) => Promise<ScraperResult<ScraperRun | null>>
   runs: (siteId: string) => Promise<ScraperResult<ScraperRun[]>>
   items: (siteId: string) => Promise<ScraperResult<ScraperItem[]>>
+  /** The global on/off of websites (what the app fetches): same groups, domains and websites as a card's Add Power. */
+  scopeView: () => Promise<ScraperResult<ScrapingView>>
+  scopeSites: (domain: number) => Promise<ScraperResult<ScrapingSite[]>>
+  scopeToggle: (key: string, on: boolean) => Promise<ScraperResult<ScrapingView>>
   setEnabled: (siteId: string, enabled: boolean) => Promise<ScraperResult<null>>
 }

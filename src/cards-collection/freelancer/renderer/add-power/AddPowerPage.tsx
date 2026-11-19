@@ -5,6 +5,7 @@ import { FolderView } from './FolderView'
 import { PowerTree } from './PowerTree'
 import { nodeAt, onCount, ROOT } from './tree-model'
 import { usePowers } from './use-powers'
+import { cardScope } from './scope-api'
 import { useScraping } from './use-scraping'
 
 const START = ['suites-collection', 'full-control']
@@ -15,7 +16,8 @@ const START = ['suites-collection', 'full-control']
  */
 export function AddPowerPage({ project }: { project: DashboardProject }): React.JSX.Element {
   const { view, loading, error, saving, reload, toggle } = usePowers(project.id)
-  const scraping = useScraping(project.id, reload)
+  const api = useMemo(() => cardScope(project.id), [project.id])
+  const scraping = useScraping(api, reload)
   const [path, setPath] = useState<string[]>(START)
   const [open, setOpen] = useState<Set<string>>(new Set(['', 'suites-collection', 'suites-collection/full-control']))
   const rows = useMemo(() => new Map((view?.powers ?? []).map((p): [string, Row] => [p.id, p])), [view])

@@ -145,7 +145,7 @@ export function useSettingsState(props: UnifiedSettingsModalProps) {
   const visibleNavItems = isAdvanceMode
     ? allNavItems
     : allNavItems.filter(
-        (item) => item.key === 'general' || item.key === 'dashboard' || item.key === 'advance' || item.key === 'card-defaults'
+        (item) => item.key === 'general' || item.key === 'dashboard' || item.key === 'advance' || item.key === 'card-defaults' || item.key === 'domain-scrapers'
       )
 
   return { open, settings, onClose, onChangeSettings, onClearAllProfiles, onExportProfiles, onImportProfiles, onAdminLogout, onAddGoogleAccount, onDeleteProfile, activeTab, setActiveTab, globalConfig, setGlobalConfig, isAdvanceMode, setIsAdvanceMode, profiles, snapshot, deleteProfileTarget, setDeleteProfileTarget, addingLinkForProfileId, setAddingLinkForProfileId, customName, setCustomName, customUrl, setCustomUrl, errorMsg, setErrorMsg, handleToggleSidebarVisibility, handleToggleLinkVisibility, handleRemoveCustomLink, handleAddCustomLink, nvidiaStatus, allNavItems, visibleNavItems }

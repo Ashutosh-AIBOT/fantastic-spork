@@ -2,11 +2,12 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult } from '../../shared/ipc-contract'
 import {
-  RateLimiter, adaptSite, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, registry,
+  RateLimiter, adaptSite, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, registry,
   type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
+import { createGlobalScope, type GlobalScope } from './scope'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
 import { probePageFromEnv } from './page-probe'
 import { atomicWriteFile } from '../storage/atomic-write'
@@ -33,6 +34,8 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
   }
   void probePageFromEnv(userData)
   const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
+  const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 1 && s.status !== 'custom' && s.status !== 'blocked') as SiteSummaryRecord[]
+  let scope: GlobalScope | null = null
   let service: ScraperService | null = null
   let timer: ReturnType<typeof setInterval> | null = null
   const get = (): ScraperService => {
@@ -40,13 +43,22 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
     const limiter = new RateLimiter(2000, 4)
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
-      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites,
-      load: async (id) => adaptSite(id, await loaders[id]!(), RUNG(id)),
+      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false,
+      load: async (id) => loaders[id] ? adaptSite(id, await loaders[id]!(), RUNG(id)) : createGenericScraper(registry.sites.find((s) => s.id === id)!),
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
     return service
   }
+  // The scope is read at start; with websites switched on the scheduler runs without anyone opening the page.
+  const ready = createGlobalScope(io).then((s) => { scope = s; if (s.anyOn()) get(); return s })
+  handleInvoke(IpcChannels.WebsiteScrapersScopeView, () => reply(async () => (await ready).view()))
+  handleInvoke(IpcChannels.WebsiteScrapersScopeSites, (domain: number) => reply(async () => {
+    await ready
+    return (await get().listDomain(Number(domain))).map((r) => ({ id: r.id, name: r.name, host: r.host, status: r.status, on: r.enabled,
+      run: { at: r.lastRun?.at ?? null, outcome: r.lastRun?.outcome ?? null, items: r.itemCount, health: r.health.health, reason: r.health.reason ?? r.lastRun?.reason, nextRunAt: r.nextRunAt, running: r.running } }))
+  }))
+  handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
   handleInvoke(IpcChannels.WebsiteScrapersList, () => reply(() => get().list()))
   handleInvoke(IpcChannels.WebsiteScrapersRun, (id: string) => reply(() => get().runNow(String(id))))
   handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(String(id))))

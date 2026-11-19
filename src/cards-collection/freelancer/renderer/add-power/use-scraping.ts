@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ScrapingSite, ScrapingView } from '../../../../shared/contracts/collections'
+import type { ScopeApi } from './scope-api'
 
 export interface ScrapingState {
+  api: ScopeApi
   view: ScrapingView | null
   error: string | null
   busy: boolean
@@ -10,31 +12,31 @@ export interface ScrapingState {
 }
 
 /** The on/off picture of a card's websites. Nothing shows as changed until the app confirms it. */
-export function useScraping(projectId: string, onSaved?: () => void): ScrapingState {
+export function useScraping(api: ScopeApi, onSaved?: () => void): ScrapingState {
   const [view, setView] = useState<ScrapingView | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   useEffect(() => {
-    window.api.collections.scrapingView(projectId).then((r) => { if (r.ok) setView(r.value); else setError(r.error) }).catch((e) => setError(String(e)))
-  }, [projectId])
+    api.view().then((r) => { if (r.ok) setView(r.value); else setError(r.error) }).catch((e) => setError(String(e)))
+  }, [api])
   const toggle = useCallback(async (key: string, on: boolean) => {
     setBusy(true); setError(null)
     try {
-      const r = await window.api.collections.scrapingToggle({ projectId, key, on })
+      const r = await api.toggle(key, on)
       if (r.ok) { setView(r.value); onSaved?.() } else setError(r.error)
     } catch (e) { setError(e instanceof Error ? e.message : String(e)) } finally { setBusy(false) }
-  }, [projectId, onSaved])
-  return { view, error, busy, toggle }
+  }, [api, onSaved])
+  return { api, view, error, busy, toggle }
 }
 
 /** The websites of one domain, with whether the card follows each. Loads again after every change. */
-export function useSites(projectId: string, domain: number, version: unknown): { sites: ScrapingSite[] | null; error: string | null } {
+export function useSites(api: ScopeApi, domain: number, version: unknown): { sites: ScrapingSite[] | null; error: string | null } {
   const [sites, setSites] = useState<ScrapingSite[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
     let live = true
-    window.api.collections.scrapingSites({ projectId, domain }).then((r) => { if (!live) return; if (r.ok) setSites(r.value); else setError(r.error) }).catch((e) => live && setError(String(e)))
+    api.sites(domain).then((r) => { if (!live) return; if (r.ok) setSites(r.value); else setError(r.error) }).catch((e) => live && setError(String(e)))
     return () => { live = false }
-  }, [projectId, domain, version])
+  }, [api, domain, version])
   return { sites, error }
 }

@@ -1,3 +1,4 @@
+import { DomainScrapersTab } from './settings/global/DomainScrapersTab'
 import { CardDefaultsTab } from './settings/global/CardDefaultsTab'
 import React from 'react'
 import { DeleteConfirmNoticeModal } from './DeleteConfirmNoticeModal'
@@ -220,11 +221,10 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
 
             {activeTab === 'advance' && <AdvanceTab c={c} />}
             {activeTab === 'card-defaults' && <CardDefaultsTab c={c} />}
+            {activeTab === 'domain-scrapers' && <DomainScrapersTab />}
 
-            {/* TAB: SIDEBAR & NAVIGATION */}
             {activeTab === 'sidebar' && <SidebarTab c={c} />}
 
-            {/* TAB: GLOBAL AI & NVIDIA */}
             {activeTab === 'ai' && <AiTab c={c} />}
 
 

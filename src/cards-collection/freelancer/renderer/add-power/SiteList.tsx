@@ -2,16 +2,17 @@ import React, { useMemo, useState } from 'react'
 import { tri } from '../../../../shared/scraping'
 import type { ScrapingSite, ScrapingView } from '../../../../shared/contracts/collections'
 import { TriSwitch } from './TriSwitch'
+import type { ScopeApi } from './scope-api'
 import { useSites } from './use-scraping'
 
 type Show = 'all' | 'on' | 'off'
 const STATUS: Record<string, string> = { pending: 'Not read yet', custom: 'Own reader', blocked: 'Blocked' }
 
-function Row({ site, busy, onToggle }: { site: ScrapingSite; busy: boolean; onToggle: (on: boolean) => void }): React.JSX.Element {
+function Row({ site, busy, extra, onToggle }: { site: ScrapingSite; busy: boolean; extra?: (s: ScrapingSite) => React.ReactNode; onToggle: (on: boolean) => void }): React.JSX.Element {
   return (
     <li className="powers-row powers-site" data-testid={`site-${site.id}`}>
       <span className="powers-icon" aria-hidden>🌐</span>
-      <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.host}</small></span>
+      <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.host}</small>{extra?.(site)}</span>
       <span className={`powers-pill${site.status === 'blocked' ? ' powers-pill--bad' : ''}`}>{STATUS[site.status] ?? site.status}</span>
       <TriSwitch state={site.on ? 'all' : 'none'} label={`${site.name} follow`} disabled={busy || site.status === 'blocked'} onChange={onToggle} />
     </li>
@@ -19,8 +20,8 @@ function Row({ site, busy, onToggle }: { site: ScrapingSite; busy: boolean; onTo
 }
 
 /** Every website of one domain, each with its own switch; the switch on top does all of them. Search and an on/off filter for the long lists. */
-export function SiteList({ projectId, domain, view, busy, onToggle }: { projectId: string; domain: number; view: ScrapingView | null; busy: boolean; onToggle: (key: string, on: boolean) => void }): React.JSX.Element {
-  const { sites, error } = useSites(projectId, domain, view?.overrides)
+export function SiteList({ api, domain, view, busy, extra, refreshKey, onToggle }: { api: ScopeApi; domain: number; view: ScrapingView | null; busy: boolean; extra?: (s: ScrapingSite) => React.ReactNode; refreshKey?: number; onToggle: (key: string, on: boolean) => void }): React.JSX.Element {
+  const { sites, error } = useSites(api, domain, `${refreshKey ?? 0}${JSON.stringify(view?.overrides)}`)
   const [q, setQ] = useState('')
   const [show, setShow] = useState<Show>('all')
   const count = view?.domains[domain]
@@ -41,7 +42,7 @@ export function SiteList({ projectId, domain, view, busy, onToggle }: { projectI
       {error ? <p className="powers-error" role="alert">{error}</p> : null}
       {!sites && !error ? <p className="powers-empty" role="status">Loading websites…</p> : null}
       {sites && shown.length === 0 ? <p className="powers-empty">Nothing matches.</p> : null}
-      <ul className="powers-list">{shown.map((s) => <Row key={s.id} site={s} busy={busy} onToggle={(on) => onToggle(`s:${s.id}`, on)} />)}</ul>
+      <ul className="powers-list">{shown.map((s) => <Row key={s.id} site={s} busy={busy} extra={extra} onToggle={(on) => onToggle(`s:${s.id}`, on)} />)}</ul>
     </div>
   )
 }
