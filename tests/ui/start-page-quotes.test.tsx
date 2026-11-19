@@ -196,6 +196,6 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     expect(quoteElement.textContent).toContain('Kingdoms will crumble and legends will fade, while yesterday\'s heroes become shadows and shade.')
     expect(quoteElement.textContent).toContain('what remains when the applause disappears? What survives the passing of decades and years?')
     expect(quoteElement.textContent).toContain('Not the promises spoken, not the admiration we gain, but the wisdom we gather and the lessons that remain.')
-    expect(quoteElement.textContent).toContain('I will not surrender that choice to regret, fear, or the expectations.')
+    expect(quoteElement.textContent).toContain('I will not surrender that choice to regret, fear, or the expectations of others.')
   })
 })
