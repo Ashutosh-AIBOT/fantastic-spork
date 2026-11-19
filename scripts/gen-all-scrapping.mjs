@@ -2,7 +2,7 @@
 //   node scripts/gen-all-scrapping.mjs          write
 //   node scripts/gen-all-scrapping.mjs --check  fail if something is out of date (also run by a test)
 //
-//  - domains-scrapper/domains/<nnn>-<name>/   the 100 knowledge domains of src/shared/domains.json (1..100)
+//  - domains-scrapper/<nn>-<group>/<nnn>-<name>/   the 100 knowledge domains of src/shared/domains.json (1..100), each inside its group folder
 //  - world-leaders/<field>/<person>/           the 20 fields and their public people in scripts/data/world-leaders.mjs
 //  - catalog.generated.ts                      the lists for the Add Power page (never hand-typed)
 //  - tree.generated.json                       every folder of src/All-Scrapping with what it is for, read from the disk, for the Add Power page
@@ -29,16 +29,22 @@ const lines = (rows) => '[\n' + rows.map((r) => '  ' + JSON.stringify(r)).join('
 /** Pure: every file this script owns, as { relativePath: content }. */
 export function render(domains, categories) {
   const files = {}
-  const dRoot = 'src/All-Scrapping/domains-scrapper/domains'
-  files[`${dRoot}/AGENTS.md`] = agents('domains', 'The 100 knowledge domains the domain scrapper collects from, one folder each (number and name). The sites of a domain are the ones in the scraper kit list marked with that domain number.',
-    ['One folder per domain, generated from `src/shared/domains.json`; edit that list, not these folders.', 'A domain folder holds only its card (`domain.json`); the reading code stays in `domain-engine`.', 'Read-only, polite and public information only.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
+  const dRoot = 'src/All-Scrapping/domains-scrapper'
   const list = []
-  for (const d of domains.filter((x) => x.n >= 1 && x.n <= 100)) {
-    const id = String(d.n).padStart(3, '0'); const dir = `${id}-${slug(d.name)}`
-    list.push({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources, folder: dir })
-    files[`${dRoot}/${dir}/AGENTS.md`] = agents(`${id} ${d.name}`, `Knowledge domain ${d.n}: ${d.name} (${d.group}). ${d.sources} public sources belong to it.`, ['Public sources only; polite, slow, robots.txt respected.', 'Nothing here is hand-edited: it is generated from the domain list.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
-    files[`${dRoot}/${dir}/domain.json`] = json({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources })
-  }
+  const inDomains = domains.filter((x) => x.n >= 1 && x.n <= 100)
+  const groupNames = [...new Set(inDomains.map((d) => d.group))]
+  groupNames.forEach((g, gi) => {
+    const gdir = `${String(gi + 1).padStart(2, '0')}-${slug(g, 60)}`; const mine = inDomains.filter((d) => d.group === g)
+    files[`${dRoot}/${gdir}/AGENTS.md`] = agents(g, `Group ${gi + 1} of the knowledge domains: ${g}. ${mine.length} domains, one folder each.`, ['Only the domains of this group live here; each folder holds its card.', 'Generated from the domain list: edit `src/shared/domains.json`, not these folders.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
+    files[`${dRoot}/${gdir}/group.json`] = json({ group: g, order: gi + 1, domains: mine.length })
+    for (const d of mine) {
+      const id = String(d.n).padStart(3, '0'); const dir = `${id}-${slug(d.name)}`
+      list.push({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources, folder: `${gdir}/${dir}` })
+      files[`${dRoot}/${gdir}/${dir}/AGENTS.md`] = agents(`${id} ${d.name}`, `Knowledge domain ${d.n}: ${d.name} (${d.group}). ${d.sources} public sources belong to it.`, ['Public sources only; polite, slow, robots.txt respected.', 'Nothing here is hand-edited: it is generated from the domain list.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
+      files[`${dRoot}/${gdir}/${dir}/domain.json`] = json({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources })
+    }
+  })
+  list.sort((x, y) => x.n - y.n)
   const lRoot = 'src/All-Scrapping/world-leaders'
   const cats = []
   for (const c of categories) {
@@ -63,11 +69,13 @@ function purposeOf(dir) {
   const m = readFileSync(f, 'utf8').match(/\*\*Purpose:\*\*\s*(.+)/)
   return m ? m[1].replace(/`/g, '').trim().slice(0, 200) : ''
 }
+/** A group folder of the 100 domains, directly inside domains-scrapper: `01-universe-and-the-physical-world`, `02-life-on-earth`, ... */
+export const isDomainGroup = (p) => p[0] === 'domains-scrapper' && /^\d{2}-/.test(p[1] ?? '')
 /** The power a folder switches on, if any: a suite folder (its id is the folder name), a domain (`domain-NNN`) or a field of leaders (`leaders-<field>`). */
 function powerOf(rel) {
   const p = rel.split('/')
   if (p[0] === 'suites-collection' && p.length === 3 && (p[1] === 'full-control' || (p[1] === 'jobportals-scrapper' && p[2] === 'naukri'))) return p[2]
-  if (p[0] === 'domains-scrapper' && p[1] === 'domains' && p.length === 3) return `domain-${p[2].slice(0, 3)}`
+  if (isDomainGroup(p) && p.length === 3) return `domain-${p[2].slice(0, 3)}`
   if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`
   return undefined
 }
@@ -82,11 +90,11 @@ export function scanTree(dir = ALL, rel = '') {
   const p = rel.split('/')
   let purpose = purposeOf(dir)
   if (p[0] === 'world-leaders' && p.length === 3 && existsSync(join(dir, 'person.json'))) { const c = JSON.parse(readFileSync(join(dir, 'person.json'), 'utf8')); purpose = `${c.role}${c.country ? ` · ${c.country}` : ''}` }
-  if (p[0] === 'domains-scrapper' && p[1] === 'domains' && p.length === 3 && existsSync(join(dir, 'domain.json'))) { const c = JSON.parse(readFileSync(join(dir, 'domain.json'), 'utf8')); purpose = `${c.group} · ${c.sources} sources` }
+  if (isDomainGroup(p) && p.length === 3 && existsSync(join(dir, 'domain.json'))) { const c = JSON.parse(readFileSync(join(dir, 'domain.json'), 'utf8')); purpose = `${c.group} · ${c.sources} sources` }
   if (purpose) node.p = purpose
   const pw = powerOf(rel); if (pw) node.pw = pw
   const entries = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => !e.name.startsWith('.') && e.name !== 'node_modules') : []
-  const leafData = (p[0] === 'world-leaders' && p.length >= 3) || (p[0] === 'domains-scrapper' && p[1] === 'domains' && p.length >= 3)
+  const leafData = (p[0] === 'world-leaders' && p.length >= 3) || (isDomainGroup(p) && p.length >= 3)
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
   if (files.length && !leafData) node.f = files
   const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders']
@@ -114,17 +122,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     stale++
     if (!check) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, content) }
   }
-  const treeOut = join(ROOT, TREE_FILE)
-  if (!existsSync(treeOut) || readFileSync(treeOut, 'utf8') !== treeText()) { stale++; if (!check) writeFileSync(treeOut, treeText()) }
   // folders this script owns that are no longer wanted (a renamed domain, a removed person)
   const wanted = new Set(Object.keys(files).map((f) => dirname(join(ROOT, f))))
-  for (const base of ['src/All-Scrapping/domains-scrapper/domains', 'src/All-Scrapping/world-leaders']) {
-    const walk = (dir) => owned(dir).filter((d) => d.isDirectory()).forEach((d) => {
+  // Folders this script owns: the domain groups (`NN-...` inside domains-scrapper, and the old `domains` folder) and everything inside world-leaders.
+  const clean = (base, mine) => {
+    const walk = (dir, top) => owned(dir).filter((d) => d.isDirectory() && (!top || mine(d.name))).forEach((d) => {
       const p = join(dir, d.name)
-      if (!wanted.has(p) && ![...wanted].some((w) => w.startsWith(p + '/'))) { stale++; if (!check) rmSync(p, { recursive: true }) } else walk(p)
+      if (!wanted.has(p) && ![...wanted].some((w) => w.startsWith(p + '/'))) { stale++; if (!check) rmSync(p, { recursive: true }) } else walk(p, false)
     })
-    walk(join(ROOT, base))
+    walk(join(ROOT, base), true)
   }
+  clean('src/All-Scrapping/domains-scrapper', (name) => /^\d{2}-/.test(name) || name === 'domains')
+  clean('src/All-Scrapping/world-leaders', () => true)
+  // the tree is read last, after stale folders were removed, so it matches the disk
+  const treeOut = join(ROOT, TREE_FILE)
+  if (!existsSync(treeOut) || readFileSync(treeOut, 'utf8') !== treeText()) { stale++; if (!check) writeFileSync(treeOut, treeText()) }
   if (check && stale) { console.error(`out of date: ${stale} item(s). Run: node scripts/gen-all-scrapping.mjs`); process.exit(1) }
   console.log(check ? 'in step' : `wrote ${Object.keys(files).length} files`)
 }

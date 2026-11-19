@@ -123,15 +123,22 @@ describe('Add Power page', () => {
     it('tester-website-scrapers opens the scraper control page', async () => {
       await open(); select('tester-website-scrapers'); expect(screen.getByTestId('open-scrapers')).toBeTruthy(); expect(screen.getByTestId('folder-view').textContent).toMatch(/shared-website-scraper/)
     })
-    it('domains-scrapper lists its folders and the 100 domains, searchable, each with a switch', async () => {
+    it('domains-scrapper lists its 12 group folders and its engine; the domains are inside their groups, each with a switch', async () => {
       await open(); select('domains-scrapper')
       const inside = [...screen.getByTestId('folder-view').querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
-      expect(inside).toEqual(['domain-engine', 'domains', 'sites'])
-      fireEvent.click(screen.getByText('domains', { selector: '.powers-open b' }))
-      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*100/)
-      fireEvent.change(screen.getByLabelText('Search this folder'), { target: { value: 'astronomy' } })
-      expect(screen.getByTestId('power-domain-001')).toBeTruthy(); expect(screen.queryByTestId('power-domain-002')).toBeNull()
+      expect(inside).toHaveLength(14); expect(inside.slice(0, 3)).toEqual(['01-universe-and-the-physical-world', '02-life-on-earth', '03-health-and-the-human-body']); expect(inside.slice(-2)).toEqual(['domain-engine', 'sites']); expect(inside).toContain('06-technology')
+      expect(inside).not.toContain('domains')
+      fireEvent.click(screen.getByText('01-universe-and-the-physical-world', { selector: '.powers-open b' }))
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*7/)
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/All-Scrapping › domains-scrapper › 01-universe-and-the-physical-world/)
+      expect(screen.getByTestId('power-domain-001')).toBeTruthy(); expect(screen.getByText('Astronomy and cosmos')).toBeTruthy()
       fireEvent.click(screen.getByLabelText('Astronomy and cosmos power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'domain-001', enabled: true })
+    })
+    it('a group folder in the tree shows how many of its domains are on', async () => {
+      powersList.mockResolvedValue(all()); render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
+      select('domains-scrapper')
+      const group = within(tree()).getByText('01-universe-and-the-physical-world').closest('.powers-node') as HTMLElement
+      expect(group.textContent).toMatch(/1\/2/)
     })
     it('world-leaders lists the 20 fields with switches, and a field lists its people', async () => {
       await open(); select('world-leaders')

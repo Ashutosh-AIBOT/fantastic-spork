@@ -10,7 +10,7 @@ function Item({ node, path, depth, selected, open, rows, onSelect, onToggle }: I
     <li role="treeitem" aria-expanded={node.c ? isOpen : undefined} aria-selected={key === selected}>
       <div className={`powers-node${key === selected ? ' is-active' : ''}`} style={{ paddingLeft: 8 + depth * 14 }}>
         <button type="button" className="powers-chevron" aria-label={isOpen ? `Fold ${node.n}` : `Unfold ${node.n}`} disabled={!node.c} onClick={() => onToggle(key)}>{node.c ? (isOpen ? '▾' : '▸') : ''}</button>
-        <button type="button" className="powers-node-name" onClick={() => { onSelect(path); if (node.c && !isOpen) onToggle(key) }}>
+        <button type="button" className="powers-node-name" onClick={() => onSelect(path)}>
           <span aria-hidden>{node.pw ? '⚡' : '📁'}</span><span className="powers-group-title">{node.n}</span>
           {count ? <span className="powers-count">{count.on}/{count.total}</span> : null}
         </button>

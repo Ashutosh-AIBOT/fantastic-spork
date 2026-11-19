@@ -26,15 +26,24 @@ describe('generated folders are in step with their sources', () => {
   })
 })
 
-describe('the 100 domains', () => {
-  const root = join(ALL, 'domains-scrapper/domains'); const folders = dirs(root)
-  it('has 100 folders numbered 001 to 100, each with its card and a doc', () => {
-    expect(folders).toHaveLength(100)
-    folders.forEach((f, i) => {
-      expect(f.startsWith(String(i + 1).padStart(3, '0') + '-'), f).toBe(true)
-      expect(existsSync(join(root, f, 'AGENTS.md')), f).toBe(true)
-      expect(json<{ n: number }>(join(root, f, 'domain.json')).n).toBe(i + 1)
-    })
+describe('the 100 domains, in their groups', () => {
+  const root = join(ALL, 'domains-scrapper'); const groups = dirs(root).filter((d) => /^\d{2}-/.test(d))
+  it('has the 12 group folders directly inside domains-scrapper (beside domain-engine and sites), numbered 01 to 12, each with a doc and its card', () => {
+    expect(dirs(root)).toEqual(expect.arrayContaining(['domain-engine', 'sites'])); expect(existsSync(join(root, 'domains'))).toBe(false)
+    expect(groups).toHaveLength(12)
+    groups.forEach((g, i) => { expect(g.startsWith(String(i + 1).padStart(2, '0') + '-'), g).toBe(true); expect(existsSync(join(root, g, 'AGENTS.md')), g).toBe(true); expect(json<{ domains: number }>(join(root, g, 'group.json')).domains, g).toBe(dirs(join(root, g)).length) })
+    expect(groups).toEqual(expect.arrayContaining(['01-universe-and-the-physical-world', '06-technology', '02-life-on-earth']))
+  })
+  it('holds 100 domain folders numbered 001 to 100 between the groups, each in the group its card names', () => {
+    const numbers: number[] = []
+    for (const g of groups) {
+      const name = json<{ group: string }>(join(root, g, 'group.json')).group
+      for (const d of dirs(join(root, g))) {
+        expect(existsSync(join(root, g, d, 'AGENTS.md')), `${g}/${d}`).toBe(true)
+        const card = json<{ n: number; group: string }>(join(root, g, d, 'domain.json')); expect(card.group, `${g}/${d}`).toBe(name); expect(d.startsWith(String(card.n).padStart(3, '0') + '-')).toBe(true); numbers.push(card.n)
+      }
+    }
+    expect(numbers.sort((a, b) => a - b)).toEqual(Array.from({ length: 100 }, (_, i) => i + 1))
   })
   it('the catalog and the powers list the same 100', () => {
     expect(DOMAINS).toHaveLength(100); expect(CATALOG_POWERS.filter((p) => p.group === 'domains')).toHaveLength(100)

@@ -5,3 +5,4 @@ export interface TreeNode { n: string; p?: string; pw?: string; f?: string[]; c?
 export function scanTree(dir?: string, rel?: string): TreeNode
 export const TREE_FILE: string
 export function treeText(): string
+export function isDomainGroup(p: string[]): boolean
