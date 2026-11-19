@@ -59,6 +59,10 @@ So if you have that person, the one for whom you feel it, you are the lucky one.
 So tell me: what remains when the applause disappears? What survives the passing of decades and years? Not the promises spoken, not the admiration we gain, but the wisdom we gather and the lessons that remain.
 
 One day everything I possess may return to nothing, and everything I achieve may be forgotten by the world. But while I still have the freedom to choose my next step, I will not surrender that choice to regret, fear, or the expectations of others.`
+  },
+  {
+    id: 'quote-9',
+    text: `Half Demon, Half Buddha — yes, that's exactly it. We can be both. And in Zen teaching, there's a saying: ‘When you encounter the Buddha, kill the Buddha.’ There is no Buddha outside of you, and there is no Demon outside of you.`
   }
 ]
 
