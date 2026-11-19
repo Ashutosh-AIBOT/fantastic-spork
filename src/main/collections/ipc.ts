@@ -1,3 +1,4 @@
+import { createScrapingHandlers } from './scraping-handlers'
 import { logSessionAudit, runSessionAudit } from '../profiles/card-session-audit'
 import { startCardSessionSync } from '../profiles/card-web-sync'
 import { IpcChannels } from '../../shared/ipc-contract'
@@ -54,6 +55,10 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const h = createCollectionsHandlers({ monitorStore: deps.monitorStore, tabKeys: tabKeyStoreFor(deps.dashboardRoot), trace: traceHub.buffer, onPowersChanged: sync })
   handleInvoke(IpcChannels.CollectionsPowersList, h.powersList)
   handleInvoke(IpcChannels.CollectionsPowersSet, h.powersSet)
+  const sc = createScrapingHandlers(deps.monitorStore, sync)
+  handleInvoke(IpcChannels.CollectionsScrapingView, sc.view)
+  handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
+  handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)

@@ -61,3 +61,17 @@ export interface TabKeySetRequest {
 }
 
 export type { TraceEvent }
+
+/** One website in a domain, with whether this card follows it. */
+export interface ScrapingSite { id: string; name: string; host: string; status: string; on: boolean }
+
+/** The on/off picture of a card's websites: the choices, and on/total for every domain (key = domain number) and group (key = group number). */
+export interface ScrapingView {
+  projectId: string
+  overrides: Record<string, 'on' | 'off'>
+  groups: Record<number, { on: number; total: number }>
+  domains: Record<number, { on: number; total: number }>
+}
+
+/** Switch a group (`g:03`), a domain (`d:031`) or a website (`s:<id>`) on or off for one card. */
+export interface ScrapingToggleRequest { projectId: string; key: string; on: boolean }

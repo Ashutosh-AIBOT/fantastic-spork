@@ -14,7 +14,7 @@ let powersList: ReturnType<typeof vi.fn>, powersSet: ReturnType<typeof vi.fn>
 beforeEach(() => {
   powersList = vi.fn().mockResolvedValue(view(false))
   powersSet = vi.fn().mockResolvedValue(view(true, { slack: 'added' }))
-  ;(window as any).api = { collections: { powersList, powersSet } }
+  ;(window as any).api = { collections: { powersList, powersSet, scrapingView: vi.fn().mockResolvedValue({ ok: true, value: { projectId: 'p1', overrides: {}, groups: {}, domains: {} } }), scrapingSites: vi.fn().mockResolvedValue({ ok: true, value: [] }), scrapingToggle: vi.fn() } }
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
@@ -129,10 +129,9 @@ describe('Add Power page', () => {
       expect(inside).toHaveLength(14); expect(inside.slice(0, 3)).toEqual(['01-universe-and-the-physical-world', '02-life-on-earth', '03-health-and-the-human-body']); expect(inside.slice(-2)).toEqual(['domain-engine', 'sites']); expect(inside).toContain('06-technology')
       expect(inside).not.toContain('domains')
       fireEvent.click(screen.getByText('01-universe-and-the-physical-world', { selector: '.powers-open b' }))
-      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*7/)
+      expect(screen.getByTestId('group-domains')).toBeTruthy()
       expect(screen.getByTestId('folder-view').textContent).toMatch(/All-Scrapping › domains-scrapper › 01-universe-and-the-physical-world/)
-      expect(screen.getByTestId('power-domain-001')).toBeTruthy(); expect(screen.getByText('Astronomy and cosmos')).toBeTruthy()
-      fireEvent.click(screen.getByLabelText('Astronomy and cosmos power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'domain-001', enabled: true })
+      expect(screen.getByTestId('domain-1')).toBeTruthy(); expect(within(screen.getByTestId('group-domains')).getAllByRole('switch').length).toBeGreaterThan(5)
     })
     it('a group folder in the tree shows how many of its domains are on', async () => {
       powersList.mockResolvedValue(all()); render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')

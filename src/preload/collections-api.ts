@@ -5,6 +5,9 @@ import { IpcChannels, type CollectionsApi } from '../shared/ipc-contract'
 export const collectionsApi: CollectionsApi = {
   powersList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsPowersList, projectId),
   powersSet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsPowersSet, req),
+  scrapingView: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingView, projectId),
+  scrapingSites: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingSites, req),
+  scrapingToggle: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingToggle, req),
   traceRead: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTraceRead, req),
   tabKeysList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeysList, projectId),
   tabKeySet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeySet, req),

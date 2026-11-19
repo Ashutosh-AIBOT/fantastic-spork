@@ -1,5 +1,5 @@
 import type {
-  CollectionsResult, PowerSetRequest, PowersView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
+  CollectionsResult, PowerSetRequest, PowersView, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
 
 /** One line of the Google session check: what was checked, whether it passed, and the plain detail (counts only, never cookie values or accounts). */
@@ -9,6 +9,11 @@ export interface SessionCheck { name: string; ok: boolean; detail: string }
 export interface CollectionsApi {
   powersList: (projectId: string) => Promise<CollectionsResult<PowersView>>
   powersSet: (req: PowerSetRequest) => Promise<CollectionsResult<PowersView>>
+  /** The websites, domains and groups a card follows: the choices and on/total counts. */
+  scrapingView: (projectId: string) => Promise<CollectionsResult<ScrapingView>>
+  /** The websites of one domain with whether the card follows each. */
+  scrapingSites: (req: { projectId: string; domain: number }) => Promise<CollectionsResult<ScrapingSite[]>>
+  scrapingToggle: (req: ScrapingToggleRequest) => Promise<CollectionsResult<ScrapingView>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>

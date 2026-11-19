@@ -141,6 +141,8 @@ export interface DashboardProject {
   sources?: ProjectSource[]
   /** Suites switched on for this card. Absent on older cards, which keep working unchanged (see shared/powers). */
   powers?: CardPowers
+  /** Which websites, domains and groups of All-Scrapping this card follows (see shared/scraping). Only the choices made are stored. */
+  scraping?: { overrides: Record<string, 'on' | 'off'> }
   sourcePreference?: 'token_first' | 'browser_only'
   /** Automation mode: per_approval = confirm dialog before scrape, autonomous = direct, scheduled = cron */
   scrapeMode?: 'per_approval' | 'autonomous' | 'scheduled'

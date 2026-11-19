@@ -2,14 +2,19 @@ import React, { useState } from 'react'
 import type { PowerRow as Row } from '../../../../shared/contracts/collections'
 import { useSuiteSlotUi } from '../../../../renderer/src/lib/suite-slots'
 import { PowerRow } from './PowerRow'
+import { GroupDomains } from './GroupDomains'
+import { SiteList } from './SiteList'
 import type { TreeNode } from './tree-model'
+import type { ScrapingState } from './use-scraping'
 
 const SEARCH_FROM = 25
 
 /** The inside of one folder: what it is for, its files, and its folders. A folder that is a power has a switch; a folder with its own folders opens on click. */
-export function FolderView({ node, path, rows, saving, projectId, onOpen, onToggle }: { node: TreeNode; path: string[]; rows: ReadonlyMap<string, Row>; saving: string | null; projectId: string; onOpen: (path: string[]) => void; onToggle: (id: string, on: boolean) => void }): React.JSX.Element {
+export function FolderView({ node, path, rows, saving, projectId, scraping, onOpen, onToggle }: { node: TreeNode; path: string[]; rows: ReadonlyMap<string, Row>; saving: string | null; projectId: string; scraping: ScrapingState; onOpen: (path: string[]) => void; onToggle: (id: string, on: boolean) => void }): React.JSX.Element {
   const [q, setQ] = useState('')
-  const own = node.pw ? rows.get(node.pw) : undefined
+  const domain = node.pw?.startsWith('domain-') ? Number(node.pw.slice(7)) : null
+  const group = path[0] === 'domains-scrapper' && path.length === 2 && /^\d\d-/.test(node.n) ? Number(node.n.slice(0, 2)) : null
+  const own = node.pw && domain === null ? rows.get(node.pw) : undefined
   const words = q.toLowerCase().split(/\s+/).filter(Boolean)
   const kids = (node.c ?? []).filter((c) => words.every((w) => `${c.n} ${c.p ?? ''}`.toLowerCase().includes(w)))
   return (
@@ -22,7 +27,9 @@ export function FolderView({ node, path, rows, saving, projectId, onOpen, onTogg
       {own ? <ul className="powers-list"><PowerRow row={own} saving={saving === own.id} meta={node.p} onToggle={(on) => onToggle(own.id, on)} /></ul> : null}
       {node.n === 'tester-website-scrapers' ? <button type="button" data-testid="open-scrapers" onClick={() => useSuiteSlotUi.getState().show({ suiteId: 'jobEngine', slot: 'controlPage', projectId })}>Open scraper control page</button> : null}
       {node.f?.length ? <div className="powers-files" aria-label="Files in this folder">{node.f.map((f) => <span key={f}>📄 {f}</span>)}</div> : null}
-      {node.c?.length ? (
+      {domain !== null ? <SiteList projectId={projectId} domain={domain} view={scraping.view} busy={scraping.busy} onToggle={(k, on) => void scraping.toggle(k, on)} /> : null}
+      {group !== null ? <GroupDomains node={node} group={group} view={scraping.view} busy={scraping.busy} onOpen={(name) => onOpen([...path, name])} onToggle={(k, on) => void scraping.toggle(k, on)} /> : null}
+      {node.c?.length && group === null ? (
         <>
           <h6 className="powers-inside">Inside this folder <span className="powers-count">{node.c.length}</span></h6>
           {node.c.length >= SEARCH_FROM ? <div className="powers-toolbar"><input aria-label="Search this folder" placeholder={`Search the ${node.c.length} folders`} value={q} onChange={(e) => setQ(e.target.value)} /></div> : null}

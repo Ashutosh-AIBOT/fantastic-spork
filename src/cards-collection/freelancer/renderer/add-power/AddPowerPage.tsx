@@ -5,6 +5,7 @@ import { FolderView } from './FolderView'
 import { PowerTree } from './PowerTree'
 import { nodeAt, onCount, ROOT } from './tree-model'
 import { usePowers } from './use-powers'
+import { useScraping } from './use-scraping'
 
 const START = ['suites-collection', 'full-control']
 
@@ -14,6 +15,7 @@ const START = ['suites-collection', 'full-control']
  */
 export function AddPowerPage({ project }: { project: DashboardProject }): React.JSX.Element {
   const { view, loading, error, saving, reload, toggle } = usePowers(project.id)
+  const scraping = useScraping(project.id, reload)
   const [path, setPath] = useState<string[]>(START)
   const [open, setOpen] = useState<Set<string>>(new Set(['', 'suites-collection', 'suites-collection/full-control']))
   const rows = useMemo(() => new Map((view?.powers ?? []).map((p): [string, Row] => [p.id, p])), [view])
@@ -31,7 +33,7 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
         <span aria-hidden>📁</span><b>All-Scrapping</b><span className="powers-hint">everything that collects information, as it is on the disk</span>
         {total ? <span className="powers-count">{total.on} of {total.total} powers on</span> : null}
       </div>
-      {error ? <div className="powers-error" role="alert">{error} <button type="button" onClick={reload}>Try again</button></div> : null}
+      {error || scraping.error ? <div className="powers-error" role="alert">{error ?? scraping.error} <button type="button" onClick={reload}>Try again</button></div> : null}
       <div className="powers-layout">
         <PowerTree selected={path.join('/')} open={open} rows={rows} onSelect={select} onToggle={fold} />
         <div className="powers-body">
@@ -39,7 +41,7 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
             <>
               {!view.gated ? <p className="powers-note">Powers mode is off for this card, so every site works as before. Your first change here turns it on and keeps the sites you already use switched on.</p>
                 : [...rows.values()].filter((p) => p.group !== 'domains' && p.group !== 'world-leaders').every((p) => p.state === 'not-added') ? <p className="powers-note">No powers are on. Xomni will not act on any website until you add one.</p> : null}
-              <FolderView node={node} path={path} rows={rows} saving={saving} projectId={project.id} onOpen={select} onToggle={(id, on) => void toggle(id, on)} />
+              <FolderView node={node} path={path} rows={rows} saving={saving} projectId={project.id} scraping={scraping} onOpen={select} onToggle={(id, on) => void toggle(id, on)} />
             </>
           ) : null}
         </div>
