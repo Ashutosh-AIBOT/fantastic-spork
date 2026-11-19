@@ -1,4 +1,4 @@
-import { setPower, setPowerStatus, type CardPowers, type PowerStatus } from '../../shared/powers'
+import { isCatalogPower, setPower, setPowerStatus, type CardPowers, type PowerStatus } from '../../shared/powers'
 import { suiteRegistry } from '../../shared/suites'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import type { MonitorStore } from './monitor-store'
@@ -27,7 +27,7 @@ export function legacyPowers(project: DashboardProject, now: Date): CardPowers {
 
 /** Switch a suite on or off for one card. Only known suites can be added. */
 export async function setCardPower(store: Store, projectId: string, suiteId: string, enabled: boolean, now = new Date()): Promise<DashboardProject> {
-  if (!suiteRegistry.get(suiteId)) throw new Error(`Unknown power "${suiteId}".`)
+  if (!suiteRegistry.get(suiteId) && !isCatalogPower(suiteId)) throw new Error(`Unknown power "${suiteId}".`)
   return update(store, projectId, (p) => setPower(p.powers ?? legacyPowers(p, now), suiteId, enabled, now))
 }
 

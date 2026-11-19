@@ -65,3 +65,17 @@
 @media (max-width: 720px) { .activity-head { grid-template-columns: 70px 1fr auto; } .activity-ms { display: none; } .activity-reason { padding-left: 10px; } }
 .activity-company { font-size: 12.5px; }
 .activity-company select { margin-left: 6px; padding: 4px 8px; border: 1px solid var(--border-btn); border-radius: 6px; background: var(--surface-2); color: var(--text); }
+
+/* Three major sections in the sidebar, the domains list and the leaders list. */
+.powers-section { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; }
+.powers-section + .powers-section { padding-top: 10px; border-top: 1px solid var(--border); }
+.powers-section-title { padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+.powers-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.powers-toolbar input { flex: 1; padding: 8px 12px; border: 1px solid var(--border-btn); border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; }
+.powers-subsection { margin-bottom: 18px; }
+.powers-subsection h6 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #93c5fd; }
+.powers-leader { list-style: none; }
+.powers-people { margin: 6px 0 12px 46px; font-size: 12.5px; color: var(--text-muted); }
+.powers-people summary { cursor: pointer; color: #a5b4fc; }
+.powers-people ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 18px; }
+.powers-people b { color: var(--text); font-weight: 600; }

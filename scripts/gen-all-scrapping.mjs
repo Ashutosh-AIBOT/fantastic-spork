@@ -22,6 +22,8 @@ export function slug(text, max = 40) {
 
 const agents = (name, purpose, rules, test) => `# ${name}\n\n**Purpose:** ${purpose}\n\n**Rules:**\n${rules.map((r) => `- ${r}`).join('\n')}\n\n**Test:** \`${test}\`\n`
 const json = (v) => JSON.stringify(v, null, 2) + '\n'
+/** One entry per line, so the catalog stays short to read and review. */
+const lines = (rows) => '[\n' + rows.map((r) => '  ' + JSON.stringify(r)).join(',\n') + '\n]'
 
 /** Pure: every file this script owns, as { relativePath: content }. */
 export function render(domains, categories) {
@@ -49,7 +51,7 @@ export function render(domains, categories) {
       files[`${lRoot}/${c.key}/${p.folder}/person.json`] = json({ name: p.name, role: p.role, country: p.country, field: c.key })
     }
   }
-  files['src/All-Scrapping/catalog.generated.ts'] = HEADER + `export interface CatalogDomain { id: string; n: number; name: string; group: string; sources: number }\nexport interface CatalogPerson { name: string; role: string; country: string }\nexport interface CatalogField { key: string; title: string; about: string; people: CatalogPerson[] }\nexport const DOMAINS: CatalogDomain[] = ${JSON.stringify(list.map(({ id, n, name, group, sources }) => ({ id, n, name, group, sources })), null, 2)}\nexport const WORLD_LEADERS: CatalogField[] = ${JSON.stringify(cats.map((c) => ({ key: c.key, title: c.title, about: c.about, people: c.people.map(({ name, role, country }) => ({ name, role, country })) })), null, 2)}\n`
+  files['src/All-Scrapping/catalog.generated.ts'] = HEADER + `export interface CatalogDomain { id: string; n: number; name: string; group: string; sources: number }\nexport interface CatalogPerson { name: string; role: string; country: string }\nexport interface CatalogField { key: string; title: string; about: string; people: CatalogPerson[] }\nexport const DOMAINS: CatalogDomain[] = ${lines(list.map(({ id, n, name, group, sources }) => ({ id, n, name, group, sources })))}\nexport const WORLD_LEADERS: CatalogField[] = ${lines(cats.map((c) => ({ key: c.key, title: c.title, about: c.about, people: c.people.map(({ name, role, country }) => ({ name, role, country })) })))}\n`
   return files
 }
 

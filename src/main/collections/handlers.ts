@@ -2,7 +2,7 @@ import type {
   CollectionsResult, PowerRow, PowerSetRequest, PowersView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../../shared/contracts/collections'
 import type { DashboardProject } from '../../shared/dashboard-contract'
-import { isGated, powerHealth } from '../../shared/powers'
+import { CATALOG_POWERS, isGated, powerHealth } from '../../shared/powers'
 import { suiteRegistry } from '../../shared/suites'
 import { TraceBuffer } from '../../shared/trace'
 import { setCardPower } from '../dashboard/card-powers'
@@ -29,7 +29,13 @@ function viewOf(project: DashboardProject): PowersView {
     const health = powerHealth(project.sources, s.id)
     return { ...base, state: health.status, ...(health.reason ? { reason: health.reason } : {}), addedAt: entry.addedAt }
   })
-  return { projectId: project.id, gated: isGated(project.powers), powers }
+  // Domains and fields of world leaders: on or off only (they have no account to connect).
+  const catalog: PowerRow[] = CATALOG_POWERS.map((c) => {
+    const entry = project.powers?.[c.id]
+    const base = { id: c.id, name: c.name, icon: c.icon, group: c.group, count: c.count, ...(c.section ? { section: c.section } : {}) }
+    return entry?.enabled ? { ...base, state: 'added' as const, addedAt: entry.addedAt } : { ...base, state: 'not-added' as const, ...(entry ? { addedAt: entry.addedAt } : {}) }
+  })
+  return { projectId: project.id, gated: isGated(project.powers), powers: [...powers, ...catalog] }
 }
 
 export function createCollectionsHandlers(deps: CollectionsDeps) {

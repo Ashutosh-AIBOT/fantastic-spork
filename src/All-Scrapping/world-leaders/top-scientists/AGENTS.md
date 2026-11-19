@@ -1,0 +1,10 @@
+# top-scientists
+
+**Purpose:** Top Scientists: Scientists whose work changed how we understand the world. 30 public people, one folder each.
+
+**Rules:**
+- Only public, well-known people and public facts (name, role, country); no private data, no wealth figures.
+- Roles are as of 2025 and can change; check a current source.
+- Generated from `scripts/data/world-leaders.mjs`.
+
+**Test:** `npx vitest run tests/unit/all-scrapping.test.ts`
