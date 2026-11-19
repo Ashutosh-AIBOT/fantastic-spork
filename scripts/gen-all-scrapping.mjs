@@ -5,6 +5,7 @@
 //  - domains-scrapper/domains/<nnn>-<name>/   the 100 knowledge domains of src/shared/domains.json (1..100)
 //  - world-leaders/<field>/<person>/           the 20 fields and their public people in scripts/data/world-leaders.mjs
 //  - catalog.generated.ts                      the lists for the Add Power page (never hand-typed)
+//  - tree.generated.json                       every folder of src/All-Scrapping with what it is for, read from the disk, for the Add Power page
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -55,6 +56,48 @@ export function render(domains, categories) {
   return files
 }
 
+/** One line of what a folder is for: the Purpose of its AGENTS.md, cut to a short sentence. */
+function purposeOf(dir) {
+  const f = join(dir, 'AGENTS.md')
+  if (!existsSync(f)) return ''
+  const m = readFileSync(f, 'utf8').match(/\*\*Purpose:\*\*\s*(.+)/)
+  return m ? m[1].replace(/`/g, '').trim().slice(0, 200) : ''
+}
+/** The power a folder switches on, if any: a suite folder (its id is the folder name), a domain (`domain-NNN`) or a field of leaders (`leaders-<field>`). */
+function powerOf(rel) {
+  const p = rel.split('/')
+  if (p[0] === 'suites-collection' && p.length === 3 && (p[1] === 'full-control' || (p[1] === 'jobportals-scrapper' && p[2] === 'naukri'))) return p[2]
+  if (p[0] === 'domains-scrapper' && p[1] === 'domains' && p.length === 3) return `domain-${p[2].slice(0, 3)}`
+  if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`
+  return undefined
+}
+const GENERATED = new Set(['tree.generated.json', 'catalog.generated.ts', 'sites.generated.ts', 'surfaces.ts'])
+
+/**
+ * The folders of src/All-Scrapping as the Add Power page shows them: every folder with what it is for (its AGENTS.md), the files directly inside it, and the power it
+ * switches on. Read from the disk, so a new folder appears on the page after running this script. Person and domain folders are shown by their card (role, group).
+ */
+export function scanTree(dir = ALL, rel = '') {
+  const node = { n: rel === '' ? 'All-Scrapping' : rel.split('/').pop() }
+  const p = rel.split('/')
+  let purpose = purposeOf(dir)
+  if (p[0] === 'world-leaders' && p.length === 3 && existsSync(join(dir, 'person.json'))) { const c = JSON.parse(readFileSync(join(dir, 'person.json'), 'utf8')); purpose = `${c.role}${c.country ? ` · ${c.country}` : ''}` }
+  if (p[0] === 'domains-scrapper' && p[1] === 'domains' && p.length === 3 && existsSync(join(dir, 'domain.json'))) { const c = JSON.parse(readFileSync(join(dir, 'domain.json'), 'utf8')); purpose = `${c.group} · ${c.sources} sources` }
+  if (purpose) node.p = purpose
+  const pw = powerOf(rel); if (pw) node.pw = pw
+  const entries = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => !e.name.startsWith('.') && e.name !== 'node_modules') : []
+  const leafData = (p[0] === 'world-leaders' && p.length >= 3) || (p[0] === 'domains-scrapper' && p[1] === 'domains' && p.length >= 3)
+  const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
+  if (files.length && !leafData) node.f = files
+  const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders']
+  const dirNames = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort((x, y) => (rel === '' ? ORDER.indexOf(x) - ORDER.indexOf(y) : 0) || x.localeCompare(y))
+  const kids = dirNames.map((name) => scanTree(join(dir, name), rel ? `${rel}/${name}` : name))
+  if (kids.length) node.c = kids
+  return node
+}
+export const TREE_FILE = 'src/All-Scrapping/tree.generated.json'
+export const treeText = () => JSON.stringify(scanTree()) + '\n'
+
 const owned = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }) : [])
 
 export function currentFiles() {
@@ -71,6 +114,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     stale++
     if (!check) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, content) }
   }
+  const treeOut = join(ROOT, TREE_FILE)
+  if (!existsSync(treeOut) || readFileSync(treeOut, 'utf8') !== treeText()) { stale++; if (!check) writeFileSync(treeOut, treeText()) }
   // folders this script owns that are no longer wanted (a renamed domain, a removed person)
   const wanted = new Set(Object.keys(files).map((f) => dirname(join(ROOT, f))))
   for (const base of ['src/All-Scrapping/domains-scrapper/domains', 'src/All-Scrapping/world-leaders']) {

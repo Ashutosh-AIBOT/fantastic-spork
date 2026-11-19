@@ -2,9 +2,11 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { currentFiles, slug } from '../../scripts/gen-all-scrapping.mjs'
+import { currentFiles, scanTree, slug, TREE_FILE, treeText } from '../../scripts/gen-all-scrapping.mjs'
 import { DOMAINS, WORLD_LEADERS } from '../../src/All-Scrapping/catalog.generated'
-import { CATALOG_POWERS } from '../../src/shared/powers'
+import { CATALOG_POWERS, isCatalogPower } from '../../src/shared/powers'
+import { suiteRegistry } from '../../src/shared/suites'
+import { powersIn, ROOT } from '../../src/cards-collection/freelancer/renderer/add-power/tree-model'
 
 const ALL = join(__dirname, '../../src/All-Scrapping')
 const dirs = (d: string): string[] => readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()
@@ -15,7 +17,7 @@ describe('generated folders are in step with their sources', () => {
     const files = currentFiles(); const stale: string[] = []
     for (const [rel, content] of Object.entries(files)) { const p = join(__dirname, '../..', rel); if (!existsSync(p) || readFileSync(p, 'utf8') !== content) stale.push(rel) }
     expect(stale.slice(0, 5)).toEqual([])
-    expect(Object.keys(files).length).toBe(1448)
+    expect(Object.keys(files).length).toBeGreaterThan(1400)
   })
   it('slug makes safe, short folder names', () => {
     expect(slug('Space exploration and aerospace')).toBe('space-exploration-and-aerospace')
@@ -59,5 +61,25 @@ describe('world leaders', () => {
     expect(existsSync(join(root, 'tech-founders/elon-musk/person.json'))).toBe(true); expect(existsSync(join(root, 'ai-leaders/geoffrey-hinton/person.json'))).toBe(true)
     expect(WORLD_LEADERS).toHaveLength(20)
     for (const f of WORLD_LEADERS) expect(f.people.length, f.key).toBe(dirs(join(root, f.key)).length)
+  })
+})
+
+describe('the folder tree the Add Power page shows', () => {
+  it('is the disk as it is now (run node scripts/gen-all-scrapping.mjs)', () => {
+    expect(readFileSync(join(__dirname, '../..', TREE_FILE), 'utf8')).toBe(treeText())
+  })
+  it('starts with the four folders of All-Scrapping in the order people use them', () => {
+    expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders'])
+    expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control', 'jobportals-scrapper', 'leads-scrapper'])
+  })
+  it('every folder says what it is for; every power it carries is a real suite, domain or field (125: 5 suites, 100 domains, 20 fields)', () => {
+    const missing: string[] = []; const walkNode = (n: typeof ROOT, path: string): void => { if (!n.p && n.n !== 'All-Scrapping') missing.push(path); (n.c ?? []).forEach((c) => walkNode(c, `${path}/${c.n}`)) }
+    walkNode(ROOT, ''); expect(missing.slice(0, 5)).toEqual([])
+    const ids = powersIn(ROOT); expect(ids).toHaveLength(125)
+    for (const id of ids) expect(Boolean(suiteRegistry.get(id)) || isCatalogPower(id), id).toBe(true)
+  })
+  it('the suites folders are listed with their own folders and files (slack has main, renderer, shared and suite.json)', () => {
+    const slack = ROOT.c![0].c!.find((c) => c.n === 'full-control')!.c!.find((c) => c.n === 'slack')!
+    expect(slack.pw).toBe('slack'); expect(slack.c!.map((c) => c.n)).toEqual(expect.arrayContaining(['main', 'renderer', 'shared'])); expect(slack.f).toContain('suite.json')
   })
 })

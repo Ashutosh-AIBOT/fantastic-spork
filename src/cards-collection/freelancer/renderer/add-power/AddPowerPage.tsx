@@ -1,50 +1,45 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { PowerRow as Row } from '../../../../shared/contracts/collections'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
-import { useSuiteSlotUi } from '../../../../renderer/src/lib/suite-slots'
-import { DomainsBody } from './DomainsBody'
-import { LeadersBody } from './LeadersBody'
-import { PowerRow } from './PowerRow'
-import { PowerSidebar } from './PowerSidebar'
-import { POWER_GROUPS } from './powers-view'
+import { FolderView } from './FolderView'
+import { PowerTree } from './PowerTree'
+import { nodeAt, onCount, ROOT } from './tree-model'
 import { usePowers } from './use-powers'
 
-/** Add Power: switch on what this card may use, in three major sections (suites collection, domains scrapper, world leaders). A power that is off means Xomni cannot act on that site. */
+const START = ['suites-collection', 'full-control']
+
+/**
+ * Add Power: the folders of src/All-Scrapping (suites-collection, domains-scrapper, tester-website-scrapers, world-leaders) as a tree, the way they are on the disk,
+ * with what is inside the folder you pick. A suite, a domain or a field of leaders has a switch; with it off Xomni tells you it is not added and does nothing there.
+ */
 export function AddPowerPage({ project }: { project: DashboardProject }): React.JSX.Element {
   const { view, loading, error, saving, reload, toggle } = usePowers(project.id)
-  const [group, setGroup] = useState('full-control')
-  const current = POWER_GROUPS.find((g) => g.key === group) ?? POWER_GROUPS[0]
-  const inGroup = (key: string): Row[] => (view?.powers ?? []).filter((p) => p.group === key)
-  const suites = (view?.powers ?? []).filter((p) => p.group !== 'domains' && p.group !== 'world-leaders')
-  const onToggle = (id: string, on: boolean): void => void toggle(id, on)
+  const [path, setPath] = useState<string[]>(START)
+  const [open, setOpen] = useState<Set<string>>(new Set(['', 'suites-collection', 'suites-collection/full-control']))
+  const rows = useMemo(() => new Map((view?.powers ?? []).map((p): [string, Row] => [p.id, p])), [view])
+  const node = nodeAt(path) ?? ROOT
+  const total = onCount(ROOT, rows)
+  const select = (next: string[]): void => { setPath(next); setOpen((o) => new Set([...o, '', ...next.map((_, i) => next.slice(0, i + 1).join('/'))])) }
+  const fold = (key: string): void => setOpen((o) => { const n = new Set(o); if (n.has(key)) n.delete(key); else n.add(key); return n })
   return (
     <section className="ws-settings-section powers-page" aria-label="Add Power">
       <header className="ws-settings-head">
         <h4>Add Power</h4>
         <p>Switch on what this card may use. With a power off, Xomni tells you it is not added and does nothing on that site.</p>
       </header>
+      <div className="powers-root" data-testid="all-scrapping-banner">
+        <span aria-hidden>📁</span><b>All-Scrapping</b><span className="powers-hint">everything that collects information, as it is on the disk</span>
+        {total ? <span className="powers-count">{total.on} of {total.total} powers on</span> : null}
+      </div>
+      {error ? <div className="powers-error" role="alert">{error} <button type="button" onClick={reload}>Try again</button></div> : null}
       <div className="powers-layout">
-        <PowerSidebar rows={view?.powers ?? null} group={group} onGroup={setGroup} />
+        <PowerTree selected={path.join('/')} open={open} rows={rows} onSelect={select} onToggle={fold} />
         <div className="powers-body">
-          <h5>{current.title}</h5>
-          <p className="powers-hint">{current.hint}</p>
-          {error ? <div className="powers-error" role="alert">{error} <button type="button" onClick={reload}>Try again</button></div> : null}
-          {!current.ready ? (
-            <p className="powers-empty">Nothing here yet. Add a folder for it under <code>All-Scrapping/suites-collection</code> and list it in <code>registry.json</code>; it will appear on this page.</p>
-          ) : group === 'website-scrapers' ? (
-            <button type="button" data-testid="open-scrapers" onClick={() => useSuiteSlotUi.getState().show({ suiteId: 'jobEngine', slot: 'controlPage', projectId: project.id })}>Open scraper control page</button>
-          ) : loading && !view ? (
-            <p className="powers-empty" role="status">Loading powers…</p>
-          ) : view ? (
+          {loading && !view ? <p className="powers-empty" role="status">Loading powers…</p> : view ? (
             <>
               {!view.gated ? <p className="powers-note">Powers mode is off for this card, so every site works as before. Your first change here turns it on and keeps the sites you already use switched on.</p>
-                : suites.every((p) => p.state === 'not-added') ? <p className="powers-note">No powers are on. Xomni will not act on any website until you add one.</p> : null}
-              {group === 'domains' ? <DomainsBody rows={inGroup('domains')} saving={saving} onToggle={onToggle} />
-                : group === 'world-leaders' ? <LeadersBody rows={inGroup('world-leaders')} saving={saving} onToggle={onToggle} />
-                : (<>
-                  {inGroup(group).length === 0 ? <p className="powers-empty">No power in this section yet.</p> : null}
-                  <ul className="powers-list">{inGroup(group).map((p) => <PowerRow key={p.id} row={p} saving={saving === p.id} onToggle={(on) => onToggle(p.id, on)} />)}</ul>
-                </>)}
+                : [...rows.values()].filter((p) => p.group !== 'domains' && p.group !== 'world-leaders').every((p) => p.state === 'not-added') ? <p className="powers-note">No powers are on. Xomni will not act on any website until you add one.</p> : null}
+              <FolderView node={node} path={path} rows={rows} saving={saving} projectId={project.id} onOpen={select} onToggle={(id, on) => void toggle(id, on)} />
             </>
           ) : null}
         </div>

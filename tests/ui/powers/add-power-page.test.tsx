@@ -81,81 +81,77 @@ describe('Add Power page', () => {
     await waitFor(() => expect(screen.getByTestId('power-slack')).toBeTruthy())
     expect(powersList).toHaveBeenCalledTimes(2)
   })
-  it('the scrapers open their page and the other power types are honestly empty', async () => {
-    render(<AddPowerPage project={project} />)
-    await screen.findByTestId('power-slack')
-    fireEvent.click(screen.getByText('Website Data Scrapers'))
-    expect(screen.getByTestId('open-scrapers')).toBeTruthy()
-    for (const title of ['Content Flow Automation', 'Leads Scrapers']) {
-      fireEvent.click(screen.getByText(title))
-      expect(screen.getByText(/Nothing here yet/)).toBeTruthy()
-      expect(screen.queryAllByRole('switch')).toHaveLength(0)
-    }
-    fireEvent.click(screen.getByText('Full Website Automatic Controller'))
-    expect(screen.getAllByRole('switch')).toHaveLength(4)
-  })
 
-  describe('sections follow the suite folders', () => {
-    const mixed = (states: Record<string, string> = {}) => ({ ok: true, value: { projectId: 'p1', gated: true, powers: [...rows(states), { id: 'naukri', name: 'Naukri', icon: '💼', group: 'jobportals-scrapper', state: states.naukri ?? 'not-added' }] } })
-    it('lists one section per folder group, with a count on each and "soon" on the empty ones', async () => {
-      powersList.mockResolvedValue(mixed({ slack: 'connected', teams: 'added', naukri: 'added' }))
-      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
-      const names = [...document.querySelectorAll('.powers-group-title')].map((n) => n.textContent)
-      expect(names).toEqual(['Full Website Automatic Controller', 'Job Portals', 'Website Data Scrapers', 'Leads Scrapers', 'Content Flow Automation', 'All 100 domains', 'Fields of world leaders'])
-      const counts = [...document.querySelectorAll('.powers-count')].map((n) => n.textContent)
-      expect(counts).toEqual(['2/4', '1/1', '', 'soon', 'soon', '', ''])
-    })
-    it('Naukri is only in Job Portals, never under the full controllers', async () => {
-      powersList.mockResolvedValue(mixed())
-      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
-      expect(screen.queryByTestId('power-naukri')).toBeNull(); expect(screen.getAllByRole('switch')).toHaveLength(4)
-      fireEvent.click(screen.getByText('Job Portals'))
-      expect(screen.getByTestId('power-naukri')).toBeTruthy(); expect(screen.queryByTestId('power-slack')).toBeNull(); expect(screen.getAllByRole('switch')).toHaveLength(1)
-      fireEvent.click(screen.getByLabelText('Naukri power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'naukri', enabled: true })
-    })
-    it('a section with no power says so', async () => {
-      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
-      fireEvent.click(screen.getByText('Job Portals')); expect(screen.getByText('No power in this section yet.')).toBeTruthy()
-    })
-  })
-
-  describe('three major sections', () => {
+  describe('the folders of All-Scrapping, as on the disk', () => {
     const catalog = [
       { id: 'domain-001', name: 'Astronomy and cosmos', icon: '🌐', group: 'domains', state: 'not-added', count: 155, section: 'Universe and the Physical World' },
-      { id: 'domain-002', name: 'Physics', icon: '🌐', group: 'domains', state: 'added', count: 120, section: 'Universe and the Physical World' },
-      { id: 'domain-009', name: 'Plants and botany', icon: '🌐', group: 'domains', state: 'not-added', count: 90, section: 'Life on Earth' },
-      { id: 'leaders-ai-leaders', name: 'AI Leaders', icon: '🌍', group: 'world-leaders', state: 'not-added', count: 30 },
-      { id: 'leaders-top-doctors', name: 'Top Doctors', icon: '🌍', group: 'world-leaders', state: 'not-added', count: 30 }
+      { id: 'domain-002', name: 'Space exploration and aerospace', icon: '🌐', group: 'domains', state: 'added', count: 120, section: 'Universe and the Physical World' },
+      { id: 'leaders-ai-leaders', name: 'AI Leaders', icon: '🌍', group: 'world-leaders', state: 'not-added', count: 30 }
     ]
-    const all = (states: Record<string, string> = {}) => ({ ok: true, value: { projectId: 'p1', gated: true, powers: [...rows(states), ...catalog] } })
-    it('the sidebar has the three major sections in order, suites collection first', async () => {
-      powersList.mockResolvedValue(all())
-      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
-      expect([...document.querySelectorAll('.powers-section-title')].map((n) => n.textContent?.replace(/^\S+\s/, ''))).toEqual(['Suites collection', 'Domains scrapper', 'World leaders'])
-      expect(within(screen.getByTestId('section-suites-collection')).getAllByRole('button')).toHaveLength(5)
-      expect(screen.getByTestId('section-domains-scrapper').textContent).toMatch(/1\/3/); expect(screen.getByTestId('section-world-leaders').textContent).toMatch(/0\/2/)
+    const naukri = { id: 'naukri', name: 'Naukri', icon: '💼', group: 'jobportals-scrapper', state: 'not-added' }
+    const all = (states: Record<string, string> = {}) => ({ ok: true, value: { projectId: 'p1', gated: true, powers: [...rows(states), naukri, ...catalog] } })
+    const open = async () => { powersList.mockResolvedValue(all()); render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack') }
+    const tree = () => screen.getByRole('tree')
+    const select = (name: string) => fireEvent.click(within(tree()).getByText(name))
+
+    it('shows All-Scrapping at the top, then its four folders in the sidebar, in order', async () => {
+      await open()
+      expect(screen.getByTestId('all-scrapping-banner').textContent).toMatch(/All-Scrapping/); expect(screen.getByTestId('all-scrapping-banner').textContent).toMatch(/\d+ of \d+ powers on/)
+      const top = [...tree().querySelectorAll(':scope > li > ul > li > .powers-node .powers-group-title')].map((n) => n.textContent)
+      expect(top).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders'])
     })
-    it('domains: arranged by their group, searchable, and a switch saves a domain power', async () => {
-      powersList.mockResolvedValue(all())
-      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
-      expect(screen.queryByTestId('power-domain-001')).toBeNull()
-      fireEvent.click(screen.getByText('All 100 domains'))
-      expect(screen.getByText('Astronomy and cosmos')).toBeTruthy(); expect(screen.getByText('Plants and botany')).toBeTruthy()
-      expect([...document.querySelectorAll('.powers-subsection h6')].map((n) => n.textContent?.replace(/\d+$/, '').trim())).toEqual(['Universe and the Physical World', 'Life on Earth'])
-      expect(screen.getByText('1 of 3 on')).toBeTruthy(); expect(screen.getByText('155 public sources')).toBeTruthy()
-      fireEvent.change(screen.getByLabelText('Search domains'), { target: { value: 'botany' } })
-      expect(screen.queryByText('Physics')).toBeNull(); expect(screen.getByText('Plants and botany')).toBeTruthy()
-      fireEvent.click(screen.getByLabelText('Plants and botany power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'domain-009', enabled: true })
-      fireEvent.change(screen.getByLabelText('Search domains'), { target: { value: 'zzzz' } }); expect(screen.getByText('No domain matches.')).toBeTruthy()
+    it('opens on suites-collection / full-control and lists the four suites with switches, the folders inside the suite are not powers', async () => {
+      await open()
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/All-Scrapping › suites-collection › full-control/)
+      expect(screen.getAllByRole('switch')).toHaveLength(4)
+      expect(within(tree()).getByText('slack')).toBeTruthy()
     })
-    it('world leaders: each field has a switch and a folded list of its public people', async () => {
-      powersList.mockResolvedValue(all())
-      render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
-      fireEvent.click(screen.getByText('Fields of world leaders'))
-      expect(screen.getByText('AI Leaders')).toBeTruthy(); expect(screen.getByText('Top Doctors')).toBeTruthy()
-      expect(screen.getAllByText(/Show the \d+ people/).length).toBe(2); expect(document.body.textContent).toMatch(/Sam Altman — CEO of OpenAI/)
+    it('shows the real folders of suites-collection and Naukri only under jobportals-scrapper', async () => {
+      await open(); select('suites-collection')
+      const inside = [...screen.getByTestId('folder-view').querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
+      expect(inside).toEqual(['_template', 'automation-flows', 'full-control', 'jobportals-scrapper', 'leads-scrapper'])
+      select('jobportals-scrapper'); expect(screen.getByTestId('power-naukri')).toBeTruthy(); expect(screen.queryByTestId('power-slack')).toBeNull()
+      fireEvent.click(screen.getByLabelText('Naukri power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'naukri', enabled: true })
+    })
+    it('a suite shows what is inside it: its files and its folders (main, renderer, ...)', async () => {
+      await open(); select('slack')
+      const view = screen.getByTestId('folder-view')
+      expect(view.textContent).toMatch(/suite\.json/); expect(view.textContent).toMatch(/index\.ts/)
+      const inside = [...view.querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
+      expect(inside).toEqual(expect.arrayContaining(['main', 'renderer', 'shared']))
+    })
+    it('tester-website-scrapers opens the scraper control page', async () => {
+      await open(); select('tester-website-scrapers'); expect(screen.getByTestId('open-scrapers')).toBeTruthy(); expect(screen.getByTestId('folder-view').textContent).toMatch(/shared-website-scraper/)
+    })
+    it('domains-scrapper lists its folders and the 100 domains, searchable, each with a switch', async () => {
+      await open(); select('domains-scrapper')
+      const inside = [...screen.getByTestId('folder-view').querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
+      expect(inside).toEqual(['domain-engine', 'domains', 'sites'])
+      fireEvent.click(screen.getByText('domains', { selector: '.powers-open b' }))
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*100/)
+      fireEvent.change(screen.getByLabelText('Search this folder'), { target: { value: 'astronomy' } })
+      expect(screen.getByTestId('power-domain-001')).toBeTruthy(); expect(screen.queryByTestId('power-domain-002')).toBeNull()
+      fireEvent.click(screen.getByLabelText('Astronomy and cosmos power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'domain-001', enabled: true })
+    })
+    it('world-leaders lists the 20 fields with switches, and a field lists its people', async () => {
+      await open(); select('world-leaders')
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/Inside this folder\s*20/)
       fireEvent.click(screen.getByLabelText('AI Leaders power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'leaders-ai-leaders', enabled: true })
-      expect(screen.queryByTestId('power-slack')).toBeNull()
+      fireEvent.click(screen.getByText('AI Leaders', { selector: '.powers-open b' }))
+      const view = screen.getByTestId('folder-view'); expect(view.textContent).toMatch(/Inside this folder\s*30/); expect(view.textContent).toMatch(/sam-altman/)
+      expect(view.textContent).toMatch(/CEO of OpenAI/)
+    })
+    it('folders can be folded, and a folder with powers shows how many are on', async () => {
+      powersList.mockResolvedValue(all({ slack: 'connected', teams: 'added' })); render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack')
+      const fc = within(tree()).getByText('full-control').closest('.powers-node') as HTMLElement
+      expect(fc.textContent).toMatch(/2\/4/)
+      fireEvent.click(within(tree()).getByLabelText('Fold full-control')); expect(within(tree()).queryByText('slack')).toBeNull()
+      fireEvent.click(within(tree()).getByLabelText('Unfold full-control')); expect(within(tree()).getByText('slack')).toBeTruthy()
+    })
+    it('the crumbs go back up the path', async () => {
+      await open(); select('slack')
+      fireEvent.click(within(screen.getByLabelText('Folder path')).getByText('full-control'))
+      expect(screen.getByTestId('folder-view').textContent).toMatch(/All-Scrapping › suites-collection › full-control/); expect(screen.getAllByRole('switch')).toHaveLength(4)
     })
   })
 })
