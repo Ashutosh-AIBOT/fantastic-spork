@@ -40,6 +40,14 @@ export function headlineLinks(html: string, base: string): Array<{ title: string
   return out
 }
 
+/** A page that asks for a login or a human check instead of its content. Such a site is not read and nothing is done to get past it. */
+export function wall(finalUrl: string, html: string): string | null {
+  if (/[/?](log-?in|sign-?in|signin|sso|auth)\b/i.test(new URL(finalUrl).pathname + new URL(finalUrl).search)) return 'The site asks for a login first; it is not read.'
+  if (/captcha|cf-challenge|cf-browser-verification|<title>\s*just a moment|are you a human|unusual traffic/i.test(html.slice(0, 20000))) return 'The site shows a human check; it is not read.'
+  if (/type=["']?password/i.test(html) && (html.match(/<a\b/gi)?.length ?? 0) < 15) return 'The page is a login form; it is not read.'
+  return null
+}
+
 /**
  * Reads any site with no code of its own: the feed the page announces, then the usual feed addresses, then the headline links of the page.
  * Politeness (robots, rate limit) is in `http`; a refused page is reported as blocked, an empty one as nothing found. The method that worked is the run's rung.
@@ -53,6 +61,8 @@ export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>
       const home = await ctx.http.get(site.url, { timeoutMs: 15_000, signal: ctx.signal, maxBytes: 600_000 })
       if (home.status === 403 || home.status === 429) return { items: [], rung: 'listing', health: 'blocked', reason: `The site answered ${home.status}.` }
       if (home.status >= 400) return { items: [], rung: 'listing', health: 'degraded', reason: `The site answered ${home.status}.` }
+      const closed = wall(home.finalUrl, home.body)
+      if (closed) return { items: [], rung: 'listing', health: 'blocked', reason: closed }
       const tried = new Set<string>()
       const candidates = [...feedLinks(home.body, home.finalUrl), ...FEED_PATHS.map((p) => new URL(p, home.finalUrl).toString())]
       for (const url of candidates.slice(0, 4)) {

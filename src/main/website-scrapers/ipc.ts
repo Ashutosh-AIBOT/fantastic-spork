@@ -1,4 +1,4 @@
-import { mkdir, readFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult } from '../../shared/ipc-contract'
 import {
@@ -30,7 +30,9 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   const file = (key: string): string => join(root, key)
   const io = {
     read: async (k: string): Promise<string | null> => { try { return await readFile(file(k), 'utf8') } catch { return null } },
-    write: async (k: string, t: string): Promise<void> => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) }
+    write: async (k: string, t: string): Promise<void> => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) },
+    list: async (prefix: string): Promise<string[]> => { try { return (await readdir(file(prefix))).map((n) => `${prefix}${n}`) } catch { return [] } },
+    remove: async (k: string): Promise<void> => { await rm(file(k), { force: true }) }
   }
   void probePageFromEnv(userData)
   const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
@@ -47,6 +49,9 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
       load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
+    // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
+    const prune = async (): Promise<void> => { if (!scope) return; const mine = (await opts.followed?.()) ?? new Set<string>(); const n = await service?.prune(new Set(pool.filter((p) => !scope?.chosen(p.id) && !mine.has(p.id)).map((p) => p.id))); if (n) log.info('removed stored items of websites that are off', { sites: n }) }
+    setTimeout(() => void prune().catch(() => undefined), 120_000); setInterval(() => void prune().catch(() => undefined), 86_400_000).unref?.()
     timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
     return service
   }
@@ -58,6 +63,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     return (await get().listDomain(Number(domain))).map((r) => ({ id: r.id, name: r.name, host: r.host, status: r.status, on: r.enabled,
       run: { at: r.lastRun?.at ?? null, outcome: r.lastRun?.outcome ?? null, items: r.itemCount, health: r.health.health, reason: r.health.reason ?? r.lastRun?.reason, nextRunAt: r.nextRunAt, running: r.running } }))
   }))
+  handleInvoke(IpcChannels.WebsiteScrapersPause, (paused: boolean) => reply(async () => (await ready).pause(paused)))
   handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
   handleInvoke(IpcChannels.WebsiteScrapersCandidates, () => reply(async () => { await ready; return get().candidates() }))
   handleInvoke(IpcChannels.WebsiteScrapersList, () => reply(() => get().list()))

@@ -9,6 +9,7 @@ export const websiteScrapersApi: WebsiteScrapersApi = {
   items: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersItems, siteId),
   scopeView: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeView),
   scopeSites: (domain) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeSites, domain),
+  pauseAll: (paused) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersPause, paused),
   scopeToggle: (key, on) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeToggle, { key, on }),
   candidates: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersCandidates),
   setEnabled: (siteId, enabled) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetEnabled, { siteId, enabled })

@@ -73,6 +73,8 @@ export interface ScrapingSite {
 export interface ScrapingView {
   projectId: string
   overrides: Record<string, 'on' | 'off'>
+  /** Global page only: every website is paused (nothing is read) until this is switched off. */
+  paused?: boolean
   groups: Record<number, { on: number; total: number }>
   domains: Record<number, { on: number; total: number }>
 }

@@ -32,6 +32,7 @@ export function createScraperService(deps: ServiceDeps) {
   const startedAt = now()
   const running = new Set<string>()
   const byId = new Map([...deps.sites, ...(deps.pool ?? [])].map((s) => [s.id, s]))
+  const poolIds = new Set((deps.pool ?? []).map((s) => s.id))
   const rowOf = async (s: SiteSummaryRecord, enabled: boolean): Promise<SiteRow> => {
     const runs = await deps.store.runs(s.id)
     return { ...s, enabled, running: running.has(s.id), health: deriveHealth(runs), lastRun: runs[0] ?? null,
@@ -49,7 +50,7 @@ export function createScraperService(deps: ServiceDeps) {
     running.add(siteId)
     try {
       const scraper = await deps.load(siteId)
-      const site = { ...s, schedule: DEFAULT_SCHEDULE, latestN: 100, killSwitch: false, sources: [] } as unknown as SiteRecord
+      const site = { ...s, schedule: DEFAULT_SCHEDULE, latestN: poolIds.has(s.id) ? 50 : 100, killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
       await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
     } catch (e) {
@@ -80,6 +81,8 @@ export function createScraperService(deps: ServiceDeps) {
       for (const s of deps.pool ?? []) { if (!deps.scopeOn?.(s.id)) continue; const n = readerNeed(await deps.store.runs(s.id)); if (n) out.push({ id: s.id, name: s.name, host: s.host, url: s.url, domain: s.domain, ...n }) }
       return out
     },
+    /** Delete the stored items of websites that are off for everyone. */
+    prune: (drop: ReadonlySet<string>): Promise<number> => deps.store.prune(drop),
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
     items: (siteId: string): Promise<ScrapeItem[]> => deps.store.items(siteId),
     async setEnabled(siteId: string, on: boolean): Promise<void> {
@@ -102,6 +105,8 @@ export function createScraperService(deps: ServiceDeps) {
         const last = runs[0]?.at
         // A site switched on runs soon (a few a minute, so thousands do not start at once); a failing one rests a day after five bad runs in a row.
         if (last === undefined) { if (fresh < BOOT_PER_TICK) { fresh++; queue.enqueue(s.id, 'scheduled'); queued++ } continue }
+        // A site that refused (login, check, 403/429) is left alone for a week; one that keeps failing rests a day after five bad runs.
+        if (runs[0].outcome === 'blocked' && now() - last < 7 * 86_400_000) continue
         if (runs.length >= 5 && runs.slice(0, 5).every((r) => r.outcome !== 'ok') && now() - last < 86_400_000) continue
         if (nextRunAfter(s.id, DEFAULT_SCHEDULE, last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
       }

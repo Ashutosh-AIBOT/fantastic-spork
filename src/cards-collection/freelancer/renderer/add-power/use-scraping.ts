@@ -9,6 +9,8 @@ export interface ScrapingState {
   busy: boolean
   /** Switch a group (`g:03`), a domain (`d:031`) or a website (`s:<id>`) on or off. */
   toggle: (key: string, on: boolean) => Promise<void>
+  /** Load the picture again (after something else changed it). */
+  reload: () => void
 }
 
 /** The on/off picture of a card's websites. Nothing shows as changed until the app confirms it. */
@@ -16,9 +18,11 @@ export function useScraping(api: ScopeApi, onSaved?: () => void): ScrapingState 
   const [view, setView] = useState<ScrapingView | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [n, setN] = useState(0)
+  const reload = useCallback(() => setN((v) => v + 1), [])
   useEffect(() => {
     api.view().then((r) => { if (r.ok) setView(r.value); else setError(r.error) }).catch((e) => setError(String(e)))
-  }, [api])
+  }, [api, n])
   const toggle = useCallback(async (key: string, on: boolean) => {
     setBusy(true); setError(null)
     try {
@@ -26,7 +30,7 @@ export function useScraping(api: ScopeApi, onSaved?: () => void): ScrapingState 
       if (r.ok) { setView(r.value); onSaved?.() } else setError(r.error)
     } catch (e) { setError(e instanceof Error ? e.message : String(e)) } finally { setBusy(false) }
   }, [api, onSaved])
-  return { api, view, error, busy, toggle }
+  return { api, view, error, busy, toggle, reload }
 }
 
 /** The websites of one domain, with whether the card follows each. Loads again after every change. */

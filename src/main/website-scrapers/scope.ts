@@ -8,16 +8,22 @@ const KEY = /^(g:\d{2}|d:\d{3}|s:[a-z0-9-]+)$/
 /** The global on/off of websites: which ones the app fetches at all. Same rules as a card's (shared/scraping), kept in one small file. */
 export async function createGlobalScope(io: { read(k: string): Promise<string | null>; write(k: string, t: string): Promise<void> }) {
   let overrides: Overrides = {}
-  try { overrides = (JSON.parse((await io.read(FILE)) ?? '{}') as { overrides?: Overrides }).overrides ?? {} } catch { overrides = {} }
-  const view = (): ScrapingView => ({ projectId: 'global', overrides, ...summarize(overrides, scopeIndex()) })
+  let paused = false
+  try { const f = JSON.parse((await io.read(FILE)) ?? '{}') as { overrides?: Overrides; paused?: boolean }; overrides = f.overrides ?? {}; paused = f.paused === true } catch { overrides = {} }
+  const save = (): Promise<void> => io.write(FILE, JSON.stringify({ overrides, paused }))
+  const view = (): ScrapingView => ({ projectId: 'global', overrides, paused, ...summarize(overrides, scopeIndex()) })
   return {
-    on: (siteId: string): boolean => siteOn(overrides, scopeIndex(), siteId),
+    /** Is this website read? Never while everything is paused. */
+    on: (siteId: string): boolean => !paused && siteOn(overrides, scopeIndex(), siteId),
+    /** Is it switched on, paused or not (for what to keep on disk)? */
+    chosen: (siteId: string): boolean => siteOn(overrides, scopeIndex(), siteId),
     anyOn: (): boolean => Object.values(overrides).includes('on'),
+    async pause(value: unknown): Promise<ScrapingView> { paused = value === true; await save(); return view() },
     view,
     async toggle(key: unknown, on: unknown): Promise<ScrapingView> {
       if (typeof key !== 'string' || !KEY.test(key)) throw new Error('That is not a website, domain or group.')
       overrides = toggle(overrides, scopeIndex(), key, on === true)
-      await io.write(FILE, JSON.stringify({ overrides }))
+      await save()
       return view()
     }
   }
