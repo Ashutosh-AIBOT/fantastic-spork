@@ -31,14 +31,15 @@ export function render(domains, categories, websites = new Map()) {
   const files = {}
   const dRoot = 'src/All-Scrapping/domains-scrapper'
   const list = []
-  const inDomains = domains.filter((x) => x.n >= 1 && x.n <= 100)
-  const groupNames = [...new Set(inDomains.map((d) => d.group))]
+  const inDomains = domains.filter((x) => x.n >= 0 && x.n <= 100)
+  // The 12 groups of the 100 domains, then Trending (domain 0) as the 13th.
+  const groupNames = [...new Set(inDomains.map((d) => d.group))].sort((a, b) => Number(a === 'Trending') - Number(b === 'Trending'))
   groupNames.forEach((g, gi) => {
     const gdir = `${String(gi + 1).padStart(2, '0')}-${slug(g, 60)}`; const mine = inDomains.filter((d) => d.group === g)
     files[`${dRoot}/${gdir}/AGENTS.md`] = agents(g, `Group ${gi + 1} of the knowledge domains: ${g}. ${mine.length} domains, one folder each.`, ['Only the domains of this group live here; each folder holds its card.', 'Generated from the domain list: edit `src/shared/domains.json`, not these folders.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
     files[`${dRoot}/${gdir}/group.json`] = json({ group: g, order: gi + 1, domains: mine.length })
     for (const d of mine) {
-      const id = String(d.n).padStart(3, '0'); const dir = `${id}-${slug(d.name)}`
+      const id = String(d.n).padStart(3, '0'); const dir = d.n === 0 ? '000-whats-trending' : `${id}-${slug(d.name)}`
       list.push({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources, folder: `${gdir}/${dir}` })
       files[`${dRoot}/${gdir}/${dir}/AGENTS.md`] = agents(`${id} ${d.name}`, `Knowledge domain ${d.n}: ${d.name} (${d.group}). ${d.sources} public sources belong to it.`, ['Public sources only; polite, slow, robots.txt respected.', 'Nothing here is hand-edited: it is generated from the domain list.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
       files[`${dRoot}/${gdir}/${dir}/domain.json`] = json({ id: `domain-${id}`, n: d.n, name: d.name, group: d.group, sources: d.sources })
@@ -46,7 +47,7 @@ export function render(domains, categories, websites = new Map()) {
       if (websites.has(d.n)) files[`${dRoot}/${gdir}/${dir}/websites.json`] = '[\n' + websites.get(d.n).map((s) => JSON.stringify(s)).join(',\n') + '\n]\n'
     }
   })
-  list.sort((x, y) => x.n - y.n)
+  list.sort((x, y) => (x.n || 1000) - (y.n || 1000))
   const lRoot = 'src/All-Scrapping/world-leaders'
   const cats = []
   for (const c of categories) {
@@ -118,17 +119,30 @@ export function currentFiles() {
   return render(domains, CATEGORIES, websitesByDomain())
 }
 
-/** The registry joined with the sources file: per domain number, each website with its links. Empty when the sources file is missing. */
+/**
+ * The registry joined with the sources file: per domain number, each website that has rows in that domain, with exactly those rows as its links.
+ * A website lives once in the registry (under the first domain it appears in) but its rows keep their own domain (the number inside each source id),
+ * so a host listed in several domains is written in each of them (`home: false` where it is not its first). Empty when the sources file is missing.
+ */
 export function websitesByDomain() {
   const out = new Map(); const sp = join(ROOT, 'resources/website-scraper-sources.json')
   if (!existsSync(sp)) return out
   const reg = JSON.parse(readFileSync(join(ROOT, 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
   const src = JSON.parse(readFileSync(sp, 'utf8')).sites
   for (const s of reg.sites) {
-    if (s.kind !== 'source' || s.domain === null || s.domain < 1) continue
-    const links = (src[s.id] ?? []).map((l) => ({ name: l.name, url: l.url, use: l.use, section: l.section, kind: l.sectionKind, india: l.india, method: l.methodHint }))
-    if (!out.has(s.domain)) out.set(s.domain, [])
-    out.get(s.domain).push({ id: s.id, name: s.name, host: s.host, url: s.url, status: s.status, india: links.some((l) => l.india), links })
+    if (s.kind !== 'source') continue
+    const byDomain = new Map()
+    for (const l of src[s.id] ?? []) {
+      const n = Number(/-(\d+)-\d+$/.exec(l.id)?.[1] ?? s.domain)
+      if (!byDomain.has(n)) byDomain.set(n, [])
+      byDomain.get(n).push({ name: l.name, url: l.url, use: l.use, section: l.section, kind: l.sectionKind, india: l.india, method: l.methodHint })
+    }
+    if (byDomain.size === 0 && s.domain !== null) byDomain.set(s.domain, [])
+    for (const [n, links] of byDomain) {
+      if (n < 0) continue
+      if (!out.has(n)) out.set(n, [])
+      out.get(n).push({ id: s.id, name: s.name, host: s.host, url: s.url, status: s.status, india: links.some((l) => l.india), home: s.domain === n, links })
+    }
   }
   return out
 }

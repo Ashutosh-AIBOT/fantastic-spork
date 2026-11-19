@@ -123,10 +123,10 @@ describe('Add Power page', () => {
     it('tester-website-scrapers opens the scraper control page', async () => {
       await open(); select('tester-website-scrapers'); expect(screen.getByTestId('open-scrapers')).toBeTruthy(); expect(screen.getByTestId('folder-view').textContent).toMatch(/shared-website-scraper/)
     })
-    it('domains-scrapper lists its 12 group folders and its engine; the domains are inside their groups, each with a switch', async () => {
+    it('domains-scrapper lists its 13 group folders and its engine; the domains are inside their groups, each with a switch', async () => {
       await open(); select('domains-scrapper')
       const inside = [...screen.getByTestId('folder-view').querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
-      expect(inside).toHaveLength(14); expect(inside.slice(0, 3)).toEqual(['01-universe-and-the-physical-world', '02-life-on-earth', '03-health-and-the-human-body']); expect(inside.slice(-2)).toEqual(['domain-engine', 'sites']); expect(inside).toContain('06-technology')
+      expect(inside).toHaveLength(15); expect(inside.slice(0, 3)).toEqual(['01-universe-and-the-physical-world', '02-life-on-earth', '03-health-and-the-human-body']); expect(inside.slice(-2)).toEqual(['domain-engine', 'sites']); expect(inside).toContain('06-technology')
       expect(inside).not.toContain('domains')
       fireEvent.click(screen.getByText('01-universe-and-the-physical-world', { selector: '.powers-open b' }))
       expect(screen.getByTestId('group-domains')).toBeTruthy()

@@ -40,7 +40,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }
   void probePageFromEnv(userData)
   const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
-  const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 1 && s.status !== 'custom' && s.status !== 'blocked') as SiteSummaryRecord[]
+  const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 0 && s.status !== 'custom' && s.status !== 'blocked') as SiteSummaryRecord[]
   let scope: GlobalScope | null = null
   let service: ScraperService | null = null
   let timer: ReturnType<typeof setInterval> | null = null

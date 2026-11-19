@@ -4,7 +4,9 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DATA = join(ROOT, '..', 'Domain_Sources_v2')
+// The folder of .md files: `--from <folder>` (it is no longer kept next to the app; the data now lives in the domain folders' websites.json).
+const fromArg = process.argv.indexOf('--from')
+const DATA = fromArg > 0 ? process.argv[fromArg + 1] : join(ROOT, '..', 'Domain_Sources_v2')
 export const OUT = join(ROOT, 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json')
 export const SOURCES_OUT = join(ROOT, 'resources/website-scraper-sources.json')
 

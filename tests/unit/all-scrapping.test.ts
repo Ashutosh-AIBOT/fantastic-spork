@@ -26,15 +26,15 @@ describe('generated folders are in step with their sources', () => {
   })
 })
 
-describe('the 100 domains, in their groups', () => {
+describe('the 100 domains and Trending, in their 13 groups', () => {
   const root = join(ALL, 'domains-scrapper'); const groups = dirs(root).filter((d) => /^\d{2}-/.test(d))
-  it('has the 12 group folders directly inside domains-scrapper (beside domain-engine and sites), numbered 01 to 12, each with a doc and its card', () => {
+  it('has the 13 group folders (12 groups and Trending) directly inside domains-scrapper (beside domain-engine and sites), numbered 01 to 13, each with a doc and its card', () => {
     expect(dirs(root)).toEqual(expect.arrayContaining(['domain-engine', 'sites'])); expect(existsSync(join(root, 'domains'))).toBe(false)
-    expect(groups).toHaveLength(12)
+    expect(groups).toHaveLength(13); expect(groups[12]).toBe('13-trending')
     groups.forEach((g, i) => { expect(g.startsWith(String(i + 1).padStart(2, '0') + '-'), g).toBe(true); expect(existsSync(join(root, g, 'AGENTS.md')), g).toBe(true); expect(json<{ domains: number }>(join(root, g, 'group.json')).domains, g).toBe(dirs(join(root, g)).length) })
     expect(groups).toEqual(expect.arrayContaining(['01-universe-and-the-physical-world', '06-technology', '02-life-on-earth']))
   })
-  it('holds 100 domain folders numbered 001 to 100 between the groups, each in the group its card names', () => {
+  it('holds 101 domain folders (Trending is 000, the others 001 to 100) between the groups, each in the group its card names', () => {
     const numbers: number[] = []
     for (const g of groups) {
       const name = json<{ group: string }>(join(root, g, 'group.json')).group
@@ -43,11 +43,11 @@ describe('the 100 domains, in their groups', () => {
         const card = json<{ n: number; group: string }>(join(root, g, d, 'domain.json')); expect(card.group, `${g}/${d}`).toBe(name); expect(d.startsWith(String(card.n).padStart(3, '0') + '-')).toBe(true); numbers.push(card.n)
       }
     }
-    expect(numbers.sort((a, b) => a - b)).toEqual(Array.from({ length: 100 }, (_, i) => i + 1))
+    expect(numbers.sort((a, b) => a - b)).toEqual(Array.from({ length: 101 }, (_, i) => i))
   })
-  it('the catalog and the powers list the same 100', () => {
-    expect(DOMAINS).toHaveLength(100); expect(CATALOG_POWERS.filter((p) => p.group === 'domains')).toHaveLength(100)
-    expect(new Set(DOMAINS.map((d) => d.id)).size).toBe(100)
+  it('the catalog and the powers list the same 101', () => {
+    expect(DOMAINS).toHaveLength(101); expect(CATALOG_POWERS.filter((p) => p.group === 'domains')).toHaveLength(101)
+    expect(new Set(DOMAINS.map((d) => d.id)).size).toBe(101)
   })
 })
 
@@ -81,10 +81,10 @@ describe('the folder tree the Add Power page shows', () => {
     expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders'])
     expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control', 'jobportals-scrapper', 'leads-scrapper'])
   })
-  it('every folder says what it is for; every power it carries is a real suite, domain or field (128: 5 suites, 100 domains, 23 fields)', () => {
+  it('every folder says what it is for; every power it carries is a real suite, domain or field (129: 5 suites, 101 domains, 23 fields)', () => {
     const missing: string[] = []; const walkNode = (n: typeof ROOT, path: string): void => { if (!n.p && n.n !== 'All-Scrapping') missing.push(path); (n.c ?? []).forEach((c) => walkNode(c, `${path}/${c.n}`)) }
     walkNode(ROOT, ''); expect(missing.slice(0, 5)).toEqual([])
-    const ids = powersIn(ROOT); expect(ids).toHaveLength(128)
+    const ids = powersIn(ROOT); expect(ids).toHaveLength(129)
     for (const id of ids) expect(Boolean(suiteRegistry.get(id)) || isCatalogPower(id), id).toBe(true)
   })
   it('the suites folders are listed with their own folders and files (slack has main, renderer, shared and suite.json)', () => {
@@ -108,11 +108,11 @@ describe('every website of every domain is on the disk', () => {
     const { readFileSync, existsSync } = await import('node:fs')
     const { join } = await import('node:path')
     const files = currentFiles(); const rels = Object.keys(files).filter((f) => f.endsWith('/websites.json'))
-    expect(rels).toHaveLength(100)
+    expect(rels).toHaveLength(101)
     const sites = rels.flatMap((r) => JSON.parse(files[r]) as Array<{ id: string; links: unknown[] }>)
-    expect(sites.length).toBeGreaterThan(8000)
-    expect(new Set(sites.map((s) => s.id)).size).toBe(sites.length)
-    expect(sites.reduce((n, s) => n + s.links.length, 0)).toBeGreaterThan(12000)
+    expect(new Set(sites.map((s) => s.id)).size).toBe(8369)
+    for (const r of rels) { const ids = (JSON.parse(files[r]) as Array<{ id: string }>).map((s) => s.id); expect(new Set(ids).size, r).toBe(ids.length) }
+    expect(sites.reduce((n, s) => n + s.links.length, 0)).toBe(15252)
     expect(existsSync(join(process.cwd(), rels[0]))).toBe(true); expect(readFileSync(join(process.cwd(), rels[0]), 'utf8')).toBe(files[rels[0]])
   })
 })

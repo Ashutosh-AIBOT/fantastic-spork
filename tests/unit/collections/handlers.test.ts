@@ -28,7 +28,7 @@ describe('powers', () => {
     expect(r).toMatchObject({ ok: true, value: { projectId: 'card1', gated: false } })
     if (!r.ok) throw new Error()
     expect(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders').map((p) => p.id).sort()).toEqual(['agentwork', 'naukri', 'slack', 'teams', 'whatsapp'])
-    expect(r.value.powers.filter((p) => p.group === 'domains')).toHaveLength(100)
+    expect(r.value.powers.filter((p) => p.group === 'domains')).toHaveLength(101)
     expect(r.value.powers.filter((p) => p.group === 'world-leaders')).toHaveLength(23)
     expect(new Set(r.value.powers.map((p) => p.state))).toEqual(new Set(['not-added']))
     expect(r.value.powers.find((p) => p.id === 'domain-001')).toMatchObject({ name: 'Astronomy and cosmos', group: 'domains', count: 155 })

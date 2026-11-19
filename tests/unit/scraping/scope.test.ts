@@ -10,9 +10,9 @@ const group = index.groupOfDomain.get(physics.n)!
 const allOn = (o: Record<string, 'on' | 'off'>): number => [...index.domainOfSite.keys()].filter((id) => siteOn(o, index, id)).length
 
 describe('scraping scope', () => {
-  it('counts the registry: 100 domains, 12 groups, every site in one domain', () => {
-    expect(index.totals.size).toBe(100)
-    expect(new Set(index.groupOfDomain.values()).size).toBe(12)
+  it('counts the registry: 101 domains, 13 groups, every site in one domain', () => {
+    expect(index.totals.size).toBe(101)
+    expect(new Set(index.groupOfDomain.values()).size).toBe(13)
     expect([...index.totals.values()].reduce((a, b) => a + b, 0)).toBe(index.domainOfSite.size)
   })
   it('starts with everything off', () => { expect(allOn({})).toBe(0); expect(summarize({}, index).groups[group].on).toBe(0) })

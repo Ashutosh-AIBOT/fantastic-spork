@@ -17,10 +17,10 @@ afterEach(() => cleanup())
 
 describe('Domain scrapers (Global Settings)', () => {
   it('is a section of Global Settings', () => { expect(GLOBAL_NAV_ITEMS.map((i) => i.key)).toContain('domain-scrapers') })
-  it('lists the 12 groups with counts and a switch each; the group switch turns all its websites on', async () => {
+  it('lists the 13 groups with counts and a switch each; the group switch turns all its websites on', async () => {
     render(<DomainScrapersTab />)
     const list = await screen.findByTestId('scraper-groups')
-    expect(within(list).getAllByRole('switch')).toHaveLength(12)
+    expect(within(list).getAllByRole('switch')).toHaveLength(13)
     await screen.findByText('0 of 900')
     fireEvent.click(screen.getByLabelText('01-universe-and-the-physical-world websites'))
     await waitFor(() => expect(toggle).toHaveBeenCalledWith('g:01', true))
