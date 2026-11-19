@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { canApply, classifyAfterClick, classifyJobPage, createNaukriService, type PageSnapshot } from '../../src/suites-collection/jobportals-scrapper/naukri'
-import { parseSearch } from '../../src/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
+import { canApply, classifyAfterClick, classifyJobPage, createNaukriService, type PageSnapshot } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/naukri'
+import { parseSearch } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
 import { readFileSync } from 'node:fs'
 
 const snap = (o: Partial<PageSnapshot> = {}): PageSnapshot => ({ url: 'https://www.naukri.com/job-listings-x', title: 'AI Engineer - Naukri.com', text: 'AI Engineer Acme 0-2 years Posted: Just now', buttons: [{ id: 'apply-button', text: 'Apply', disabled: false }, { id: '', text: 'Save', disabled: false }], overlays: [], ...o })
@@ -43,7 +43,7 @@ describe('the guard says no in plain words', () => {
 })
 
 describe('apply log in the service', () => {
-  const html = readFileSync('src/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
+  const html = readFileSync('src/All-Scrapping/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
   it('counts only real sends, per day and per hour, and a sent one counts as applied', async () => {
     const m: Record<string, string> = {}; let t = Date.parse('2026-11-18T10:00:00Z')
     const svc = createNaukriService({ http: { get: async (u) => ({ status: 200, body: html, finalUrl: u, contentType: '' }) }, io: { read: async (k) => m[k] ?? null, write: async (k, x) => { m[k] = x } }, parse: parseSearch, now: () => t })

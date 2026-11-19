@@ -11,8 +11,8 @@ import type {
 import type { AppSettings } from '../../shared/ipc-contract'
 import type { DashboardDeltaStore } from './delta-store'
 import type { MonitorStore } from './monitor-store'
-import { SlackPoller } from '../../suites-collection/full-control/slack'
-import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE } from '../../suites-collection/full-control/slack'
+import { SlackPoller } from '../../All-Scrapping/suites-collection/full-control/slack'
+import { MISSING_SCOPE_MESSAGE, NOT_CONNECTED_MESSAGE } from '../../All-Scrapping/suites-collection/full-control/slack'
 import {
   ACTIVITY_CACHE_TTL_MS,
   emptyActivity,

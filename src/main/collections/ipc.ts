@@ -2,7 +2,7 @@ import { logSessionAudit, runSessionAudit } from '../profiles/card-session-audit
 import { startCardSessionSync } from '../profiles/card-web-sync'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { ChildAgents } from '../../xomni'
-import { slack } from '../../suites-collection'
+import { slack } from '../../All-Scrapping/suites-collection'
 import { syncCardAgents } from '../dashboard/card-agents'
 import type { DashboardChatService } from '../dashboard/chat-service'
 import type { MonitorStore } from '../dashboard/monitor-store'

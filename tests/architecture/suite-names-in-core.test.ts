@@ -11,7 +11,7 @@ import { SRC_ROOT, UPDATE_BASELINES, posixRel, readText, walk, writeJson } from 
  */
 const BASELINE_FILE = join(__dirname, 'suite-names-baseline.json')
 const NAME = /['"`](slack|teams|whatsapp|agentwork)['"`]/g
-const ALLOWED = [/^suites-collection\//, /^shared\/suites\//, /^shared\/collections\//, /^registry\.json$/]
+const ALLOWED = [/^All-Scrapping\//, /^shared\/suites\//, /^shared\/collections\//, /^registry\.json$/]
 /** Whole files that ARE a registry of platforms and so legitimately name them. One reason each. Add nothing else. */
 const ALLOWED_FILES: Record<string, string> = {
   'shared/contracts/profiles/model.ts': 'AppId / APP_IDS and the per-app session status types are the list of platforms',
@@ -27,7 +27,7 @@ const MAX_PERSISTED_MARKERS = 15
  */
 const IMPORTS_BASELINE_FILE = join(__dirname, 'suite-imports-baseline.json')
 const SUITE_IMPORT = /['"`][^'"`\n]*suites-collection\/full-control\/[\w-]+[^'"`\n]*['"`]/g
-const IMPORT_ALLOWED = [/^suites-collection\//, /^shared\/collections\//]
+const IMPORT_ALLOWED = [/^All-Scrapping\//, /^shared\/collections\//]
 
 const SOURCES = walk(SRC_ROOT, (n) => /\.(ts|tsx)$/.test(n)).map((abs) => ({ rel: posixRel(abs).replace(/^src\//, ''), abs }))
 

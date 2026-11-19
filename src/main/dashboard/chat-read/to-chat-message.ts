@@ -1,7 +1,7 @@
 import type { DashboardChatMessage, DashboardProject, DashboardSource } from '../../../shared/dashboard-contract'
 import type { ChatWorkspaceContext } from '../chat-types'
 import type { DashboardStoredMessage } from '../delta-store'
-import { slackUserCache } from '../../../suites-collection/full-control/slack'
+import { slackUserCache } from '../../../All-Scrapping/suites-collection/full-control/slack'
 
 export function isoFromTs(ts: string): string {
   const seconds = Number(ts)

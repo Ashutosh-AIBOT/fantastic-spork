@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = join(ROOT, '..', 'Domain_Sources_v2')
-export const OUT = join(ROOT, 'src/suites-collection/website-scrapers/shared-website-scraper/websites.json')
+export const OUT = join(ROOT, 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json')
 export const SOURCES_OUT = join(ROOT, 'resources/website-scraper-sources.json')
 
 const SECTION_KIND = [

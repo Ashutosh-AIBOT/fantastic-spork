@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { parseAgentWorkCommand, runAgentWorkCommand } from '../../../src/suites-collection/full-control/agentwork/renderer'
-import { createAgentWorkStore } from '../../../src/suites-collection/full-control/agentwork/renderer/agentwork-store'
+import { parseAgentWorkCommand, runAgentWorkCommand } from '../../../src/All-Scrapping/suites-collection/full-control/agentwork/renderer'
+import { createAgentWorkStore } from '../../../src/All-Scrapping/suites-collection/full-control/agentwork/renderer/agentwork-store'
 import { handleParentCommand, isParentCommand } from '../../../src/cards-collection/freelancer/renderer/chat/parent-commands'
 import type { AgentWorkApi } from '../../../src/shared/contracts/ipc'
 

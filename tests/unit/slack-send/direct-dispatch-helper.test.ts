@@ -16,14 +16,14 @@ const mocks = vi.hoisted(() => ({
   clientCtor: vi.fn()
 }))
 
-vi.mock('../../../src/suites-collection/full-control/slack/main/reader/session-token-extractor', () => ({
+vi.mock('../../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/session-token-extractor', () => ({
   sessionTokenExtractor: { extractSlackSessionTokens: mocks.extract, refreshSlackSessionTokens: mocks.refresh }
 }))
 vi.mock('../../../src/main/profiles/session-partition', () => ({
   partitionForCard: (id: string, app: string) => `persist:card-${id}-${app}`,
   partitionForProfile: (id: string, app: string) => `persist:profile-${id}-${app}`
 }))
-vi.mock('../../../src/suites-collection/full-control/slack/main/direct/slack-api-client', () => ({
+vi.mock('../../../src/All-Scrapping/suites-collection/full-control/slack/main/direct/slack-api-client', () => ({
   SlackApiClient: class {
     constructor(creds: unknown) {
       mocks.clientCtor(creds)
@@ -32,7 +32,7 @@ vi.mock('../../../src/suites-collection/full-control/slack/main/direct/slack-api
     listWorkspaceChannels = mocks.list
   }
 }))
-vi.mock('../../../src/suites-collection/full-control/slack/main/reader/slack-reader-view', () => ({
+vi.mock('../../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-reader-view', () => ({
   SlackReaderView: class {
     postChannelMessage = mocks.readerPost
     destroy(): void {}

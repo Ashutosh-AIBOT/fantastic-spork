@@ -51,20 +51,20 @@ describe('Domain_Sources parser', () => {
 })
 
 it('committed registry has the verified counts', () => {
-  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/suites-collection/website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
+  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
   expect(r.stats).toEqual({ domainFiles: 101, sourceRows: 15252, uniqueUrls: 13017, hosts: 8369 })
   expect(r.sites.length).toBe(8369 + 15)
 })
 
 it('registry timestamps are deterministic', () => {
-  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/suites-collection/website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
+  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
   expect(r.generatedAt).toBe('2026-11-17T00:00:00.000Z')
   const parsed = parseDomainFile(standard, '031_Artificial_intelligence.md')
   expect(buildRegistry(parsed, []).generatedAt).toBe(buildRegistry(parsed, []).generatedAt)
 })
 
 it('keeps the app registry slim and moves source rows to resources/', () => {
-  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/suites-collection/website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
+  const r = JSON.parse(readFileSync(join(process.cwd(), 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
   expect(Object.keys(r.sites[0]).sort()).toEqual(['domain', 'host', 'id', 'kind', 'name', 'status', 'url'])
   expect(r.sites[0].sources).toBeUndefined()
   const s = JSON.parse(readFileSync(join(process.cwd(), 'resources/website-scraper-sources.json'), 'utf8'))

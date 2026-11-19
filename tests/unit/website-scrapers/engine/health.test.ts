@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deriveHealth, type RunRecord } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { deriveHealth, type RunRecord } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 const r = (over: Partial<RunRecord> = {}): RunRecord => ({ at: 1, outcome: 'ok', rung: 'feed', items: 5, newItems: 1, durationMs: 9, ...over })
 

@@ -1,6 +1,6 @@
 import { formatAddress } from '../../shared/a2a'
 import { isPowerOn } from '../../shared/powers'
-import { slack } from '../../suites-collection'
+import { slack } from '../../All-Scrapping/suites-collection'
 import type { ChildAgents } from '../../xomni'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 

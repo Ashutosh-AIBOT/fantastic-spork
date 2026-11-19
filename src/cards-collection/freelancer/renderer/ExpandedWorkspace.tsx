@@ -8,7 +8,7 @@ import type {
 import type { CardSummary, CardView } from './card-view'
 import CardHead, { type CardHeadFlag } from './CardHead'
 import { useWorkspaceNav } from '../../../renderer/src/hooks/useWorkspaceNav'
-import { useSlackChannels } from '../../../suites-collection/full-control/slack/renderer'
+import { useSlackChannels } from '../../../All-Scrapping/suites-collection/full-control/slack/renderer'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import WorkspaceSidebar from './WorkspaceSidebar'
 import WorkspaceContent from './WorkspaceContent'

@@ -62,9 +62,9 @@ Cosmic implements a pluggable architecture via `PlatformBackendRegistry` (`src/m
 
 | Suite | Implementation Path | Ingestion Engines Supported | Extraction Method |
 |---|---|---|---|
-| **Slack** | `src/suites-collection/full-control/slack/main/platform/slack-platform-suite.ts` | `direct_api`, `browser` | Cookie xoxc token + Web API / DOM |
-| **Microsoft Teams** | `src/suites-collection/full-control/teams/main/platform/teams-platform-suite.ts` | `direct_api`, `browser` | Zero-DOM IndexedDB `replychain` / DOM |
-| **WhatsApp Web** | `src/suites-collection/full-control/whatsapp/main/platform/whatsapp-platform-suite.ts` | `direct_api`, `browser` | Internal `Store.Msg` collection / DOM |
+| **Slack** | `src/All-Scrapping/suites-collection/full-control/slack/main/platform/slack-platform-suite.ts` | `direct_api`, `browser` | Cookie xoxc token + Web API / DOM |
+| **Microsoft Teams** | `src/All-Scrapping/suites-collection/full-control/teams/main/platform/teams-platform-suite.ts` | `direct_api`, `browser` | Zero-DOM IndexedDB `replychain` / DOM |
+| **WhatsApp Web** | `src/All-Scrapping/suites-collection/full-control/whatsapp/main/platform/whatsapp-platform-suite.ts` | `direct_api`, `browser` | Internal `Store.Msg` collection / DOM |
 
 ---
 

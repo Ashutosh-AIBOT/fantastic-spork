@@ -50,7 +50,7 @@ function makeMockView(overrides: Partial<{
 
 // ─── LAYER 1: Selectors Integrity ────────────────────────────────────────────
 
-import { SLACK_SELECTORS } from '../../src/suites-collection/full-control/slack/main/reader/slack-selectors'
+import { SLACK_SELECTORS } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-selectors'
 
 describe('[L1] Selectors — all critical selectors are non-empty strings', () => {
   const requiredKeys: (keyof typeof SLACK_SELECTORS)[] = [
@@ -101,7 +101,7 @@ import {
   DETECT_STATE_SCRIPT,
   LIST_CHANNELS_SCRIPT,
   READ_VISIBLE_MESSAGES_SCRIPT
-} from '../../src/suites-collection/full-control/slack/main/reader/slack-adapter'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-adapter'
 
 describe('[L2] DOM scripts — syntactically valid, no obvious injection vectors', () => {
   it('DETECT_STATE_SCRIPT is parseable JavaScript', () => {
@@ -141,7 +141,7 @@ import {
   normalizeScrapedMessage,
   deduplicateMessages,
   type RawScrapedMessage
-} from '../../src/suites-collection/full-control/slack/main/reader/normalizer'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/normalizer'
 
 describe('[L3] Normalizer', () => {
   describe('normalizeSlackTimestamp', () => {
@@ -279,7 +279,7 @@ describe('[L3] Normalizer', () => {
 
 // ─── LAYER 4: SlackAdapter (mocked WebContentsView) ──────────────────────────
 
-import { SlackAdapter } from '../../src/suites-collection/full-control/slack/main/reader/slack-adapter'
+import { SlackAdapter } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-adapter'
 
 describe('[L4] SlackAdapter — mocked executeJavaScript', () => {
   let adapter: SlackAdapter
@@ -382,7 +382,7 @@ describe('[L4] SlackAdapter — mocked executeJavaScript', () => {
 
 // ─── LAYER 5: SlackReaderView — borrow vs create, state-gate ─────────────────
 
-import { SlackReaderView } from '../../src/suites-collection/full-control/slack/main/reader/slack-reader-view'
+import { SlackReaderView } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-reader-view'
 
 vi.mock('electron', () => ({
   WebContentsView: vi.fn().mockImplementation(() => makeMockView({ jsResult: 'logged_in' }))
@@ -597,7 +597,7 @@ describe('[L5] SlackReaderView', () => {
 
 // ─── LAYER 6: SlackReaderToolkit ─────────────────────────────────────────────
 
-import { SlackReaderToolkit } from '../../src/suites-collection/full-control/slack/main/reader/toolkit'
+import { SlackReaderToolkit } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/toolkit'
 
 describe('[L6] SlackReaderToolkit', () => {
   let toolkit: SlackReaderToolkit
@@ -666,11 +666,11 @@ describe('[L6] SlackReaderToolkit', () => {
 
 // ─── LAYER 7: SlackPoller API layer ─────────────────────────────────────────
 
-import { SlackPoller } from '../../src/suites-collection/full-control/slack/main/poller/slack-poller'
+import { SlackPoller } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/poller/slack-poller'
 import {
   isSlackAuthFailure,
   slackPermalink
-} from '../../src/suites-collection/full-control/slack/main/poller/helpers'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack/main/poller/helpers'
 
 describe('[L7] SlackPoller', () => {
   it('isSlackAuthFailure: true for token_revoked', () => {
@@ -925,7 +925,7 @@ describe('[L9+L10] DashboardSyncEngine.syncProjectSource — E2E scrape pipeline
     ]
 
     // Stub SlackReaderView so we can control what readChannelMessages returns
-    const { SlackReaderView: SRV } = await import('../../src/suites-collection/full-control/slack/main/reader/slack-reader-view')
+    const { SlackReaderView: SRV } = await import('../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-reader-view')
     const readChannelMessagesMock = vi.fn().mockImplementation(async (_channelId: string) => {
       return rawMsgs.map((m) => ({
         ts: m.rawTs,
@@ -959,7 +959,7 @@ describe('[L9+L10] DashboardSyncEngine.syncProjectSource — E2E scrape pipeline
   })
 
   it('[L10] error path: scrape throws → run_finished STILL emitted → log entry written with adapter-broken status', async () => {
-    const { SlackReaderView: SRV } = await import('../../src/suites-collection/full-control/slack/main/reader/slack-reader-view')
+    const { SlackReaderView: SRV } = await import('../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-reader-view')
     vi.spyOn(SRV.prototype, 'readChannelMessages').mockRejectedValue(new Error('renderer crashed'))
     vi.spyOn(SRV.prototype, 'destroy').mockImplementation(() => undefined)
 
@@ -1000,7 +1000,7 @@ describe('[L9+L10] DashboardSyncEngine.syncProjectSource — E2E scrape pipeline
   })
 
   it('[L9] run_finished event carries channel count and new message count', async () => {
-    const { SlackReaderView: SRV } = await import('../../src/suites-collection/full-control/slack/main/reader/slack-reader-view')
+    const { SlackReaderView: SRV } = await import('../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-reader-view')
     vi.spyOn(SRV.prototype, 'readChannelMessages').mockResolvedValue([
       { ts: '1730000000.000001', user: 'Sam', text: 'Deployment done.', source: 'client' }
     ])

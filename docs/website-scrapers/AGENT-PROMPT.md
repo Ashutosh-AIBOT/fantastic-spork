@@ -23,7 +23,7 @@ The system must:
 - give **every website that needs its own logic a dedicated folder** with its own scraper, while
   **everything shared lives once** in `shared-website-scraper/` and is reused through one `index.ts`
   door — never copied into a site folder;
-- learn from the **Slack full-control suite** (`src/suites-collection/full-control/slack/`): direct
+- learn from the **Slack full-control suite** (`src/All-Scrapping/suites-collection/full-control/slack/`): direct
   endpoint/API first, then structured data, then DOM/selectors, hidden browser only as a last
   resort. Unlike Slack, scrapers are **read-only**, run **2–5 times per day**, and have **no send
   path**;
@@ -93,7 +93,7 @@ The unit test `tests/unit/collections/collections.test.ts:30` requires a scraper
 address, so the two engine suites use the non-routable sentinel host `scrapers.cosmic.local`.
 
 ```
-src/suites-collection/website-scrapers/
+src/All-Scrapping/tester-website-scrapers/
 ├── AGENTS.md                         # group rules (already exists)
 ├── domain-engine/                    # REAL SUITE 1 — power "domain-scrapers"
 │   ├── suite.json                    # id "domain-scrapers", group "website-scrapers", sentinel host
@@ -123,7 +123,7 @@ src/suites-collection/website-scrapers/
   hosts are covered without folders.
 - `status: pending` → generic ladder, no folder. `custom` → folder required. `done` → verified by a
   real run (may be generic). `blocked` → no folder, `statusReason` explains robots/ToS/geo/auth.
-- Remove the empty `src/suites-collection/platform-scrapper/` folder (it has no `AGENTS.md` and
+- Remove the empty `src/All-Scrapping/suites-collection/platform-scrapper/` folder (it has no `AGENTS.md` and
   fails `collections-shape`); job portals are `kind: "job"` entries in the same registry/group.
 
 ### Why two suites, not one
@@ -135,7 +135,7 @@ scraping. Both are ordinary suite powers in the already-existing `website-scrape
 
 ## 3. The single JSON registry
 
-Path: `src/suites-collection/website-scrapers/shared-website-scraper/websites.json`.
+Path: `src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json`.
 The parser writes it; the owner edits it; the generator validates it. Shape:
 
 ```jsonc

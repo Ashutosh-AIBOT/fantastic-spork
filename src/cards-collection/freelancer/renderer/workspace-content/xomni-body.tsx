@@ -1,5 +1,5 @@
 import React from 'react'
-import { CardLiveSlackEmbed } from '../../../../suites-collection/full-control/slack/renderer'
+import { CardLiveSlackEmbed } from '../../../../All-Scrapping/suites-collection/full-control/slack/renderer'
 import AgentChatPanel from '../AgentChatPanel'
 import PlatformSplitContainer from '../PlatformSplitContainer'
 import { requestMessageJump } from '../jump-to-message'

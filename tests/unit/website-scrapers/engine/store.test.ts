@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createLatestStore, type RunRecord, type ScrapeItem } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { createLatestStore, type RunRecord, type ScrapeItem } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 const mem = () => { const m = new Map<string, string>(); return { m, io: { read: async (k: string) => m.get(k) ?? null, write: async (k: string, t: string) => { m.set(k, t) } } } }
 const item = (n: number, at: string): ScrapeItem => ({ title: `t${n}`, url: `https://x/${n}`, publishedAt: at, snippet: '', sourceId: 's', siteId: 'x', hash: `h${n}`, fetchedAt: '2026-11-18T00:00:00Z' })

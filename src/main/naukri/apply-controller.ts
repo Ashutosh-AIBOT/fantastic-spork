@@ -1,5 +1,5 @@
 import { BrowserWindow, session } from 'electron'
-import { SNAPSHOT_SCRIPT, SUBMIT_SCRIPT, canApply, classifyAfterClick, classifyJobPage, draftAnswers, fillScript, type Draft, type JobPageReport, type NaukriService, type PageSnapshot, type Question } from '../../suites-collection/jobportals-scrapper/naukri'
+import { SNAPSHOT_SCRIPT, SUBMIT_SCRIPT, canApply, classifyAfterClick, classifyJobPage, draftAnswers, fillScript, type Draft, type JobPageReport, type NaukriService, type PageSnapshot, type Question } from '../../All-Scrapping/suites-collection/jobportals-scrapper/naukri'
 import type { NaukriApplyOpened, NaukriApplyPressed, NaukriPerson } from '../../shared/ipc-contract'
 import { CHROME_USER_AGENT } from '../profiles/session-partition'
 import { log } from '../logging'

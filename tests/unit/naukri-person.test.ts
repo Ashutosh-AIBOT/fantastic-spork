@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildPerson, createPersonStore } from '../../src/suites-collection/jobportals-scrapper/naukri'
+import { buildPerson, createPersonStore } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/naukri'
 
 const text = `Asha Rao
 Data Scientist · Predictive Analytics

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { slackSlots } from '../../../src/suites-collection/full-control/slack/renderer'
+import { slackSlots } from '../../../src/All-Scrapping/suites-collection/full-control/slack/renderer'
 
 const props = { suiteId: 'slack', projectId: 'p1', onClose: () => {} }
 const traceRead = vi.fn()

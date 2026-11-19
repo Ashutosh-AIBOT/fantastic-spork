@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
-import { createAgentWorkStore } from '../../../src/suites-collection/full-control/agentwork/renderer/agentwork-store'
-import { deriveRunStatus } from '../../../src/suites-collection/full-control/agentwork/renderer/run-status'
+import { createAgentWorkStore } from '../../../src/All-Scrapping/suites-collection/full-control/agentwork/renderer/agentwork-store'
+import { deriveRunStatus } from '../../../src/All-Scrapping/suites-collection/full-control/agentwork/renderer/run-status'
 import type { AgentWorkApi } from '../../../src/shared/contracts/ipc'
 
 const ok = <T,>(v: T) => Promise.resolve({ ok: true as const, ...v })

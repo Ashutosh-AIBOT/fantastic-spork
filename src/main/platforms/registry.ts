@@ -10,7 +10,7 @@ import type {
   PlatformMetadata,
   IPlatformBackendAdapter
 } from '../../shared/platforms/platform-contract'
-import * as suites from '../../suites-collection'
+import * as suites from '../../All-Scrapping/suites-collection'
 import { log } from '../logging'
 
 const DEFAULT_FALLBACK_ID = 'slack'

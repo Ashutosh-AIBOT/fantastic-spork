@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { scraperContact, scraperUserAgent } from '../../../src/shared/scraper-contact'
-import { createFetcher, createRawFetcher, retryDelayMs, RobotsDenied } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/fetcher'
-import { createRobots } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/robots'
-import { RateLimiter } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/rate-limit'
+import { createFetcher, createRawFetcher, retryDelayMs, RobotsDenied } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/http/fetcher'
+import { createRobots } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/http/robots'
+import { RateLimiter } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/http/rate-limit'
 
 describe('RateLimiter', () => {
   it('spaces two requests to the same host', async () => {

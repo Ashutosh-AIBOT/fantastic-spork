@@ -2,7 +2,7 @@
 import { act, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('../../../src/suites-collection/surfaces', () => ({
+vi.mock('../../../src/All-Scrapping/suites-collection/surfaces', () => ({
   slack: { suiteSurface: { slots: { apis: ({ suiteId }: { suiteId: string }) => <div data-testid="fake-page">page of {suiteId}</div> } } }
 }))
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import TeamSlackSettings from '../../../src/suites-collection/full-control/slack/renderer/team-settings/TeamSlackSettings'
+import TeamSlackSettings from '../../../src/All-Scrapping/suites-collection/full-control/slack/renderer/team-settings/TeamSlackSettings'
 
 const connectedWs: any = {
   connected: true, source: 'manual', teamId: 'T1', teamName: 'Acme', teamDomain: 'acme',

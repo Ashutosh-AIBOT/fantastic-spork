@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isOverdue, nextRunAfter, runTimes } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { isOverdue, nextRunAfter, runTimes } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 const sched = { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }
 const day = new Date(2026, 10, 18)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adaptSite, createLatestStore, createScraperService, type PoliteHttp, type SiteSummaryRecord } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { adaptSite, createLatestStore, createScraperService, type PoliteHttp, type SiteSummaryRecord } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 const mem = () => { const m = new Map<string, string>(); return { read: async (k: string) => m.get(k) ?? null, write: async (k: string, t: string) => { m.set(k, t) } } }
 const sites = [{ id: 'a', name: 'A', host: 'a.com', url: 'https://a.com', kind: 'job', domain: null, status: 'custom' }] as SiteSummaryRecord[]

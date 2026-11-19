@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { IpcChannels } from '../../../src/shared/ipc-contract'
 
 const api = vi.hoisted(() => ({ listChannels: vi.fn(async () => [{ id: 'C1' }]), listMessages: vi.fn(async () => [{ ts: '1' }]) }))
-vi.mock('../../../src/suites-collection/full-control/slack/main/api/slack-api-client', () => api)
+vi.mock('../../../src/All-Scrapping/suites-collection/full-control/slack/main/api/slack-api-client', () => api)
 
-import { registerSlackDataIpc } from '../../../src/suites-collection/full-control/slack'
+import { registerSlackDataIpc } from '../../../src/All-Scrapping/suites-collection/full-control/slack'
 
 function setup(token: string | null) {
   const handlers = new Map<string, (p: any) => Promise<unknown>>()

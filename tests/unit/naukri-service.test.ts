@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { createNaukriService, cleanSettings, DEFAULT_SETTINGS } from '../../src/suites-collection/jobportals-scrapper/naukri'
-import { parseSearch } from '../../src/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
+import { createNaukriService, cleanSettings, DEFAULT_SETTINGS } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/naukri'
+import { parseSearch } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
 
-const html = readFileSync('src/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
+const html = readFileSync('src/All-Scrapping/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
 const mem = (seed: Record<string, string> = {}) => { const m = { ...seed }; return { m, io: { read: async (k: string) => m[k] ?? null, write: async (k: string, t: string) => { m[k] = t } } } }
 const profile = JSON.stringify({ match: { wanted: ['python', 'ai'], skills: ['Python', 'SQL'], experienceYears: 2, locations: [], remoteOk: true } })
 const okHttp = (calls: string[]) => ({ get: async (u: string) => { calls.push(u); return { status: 200, body: html, finalUrl: u, contentType: 'text/html' } } })

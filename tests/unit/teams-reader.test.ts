@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { normalizeTeamsMessage } from '../../src/suites-collection/full-control/teams/main/reader/teams-normalizer'
-import { TeamsReaderView, buildTeamsDirectReadScript } from '../../src/suites-collection/full-control/teams/main/reader/teams-reader-view'
+import { normalizeTeamsMessage } from '../../src/All-Scrapping/suites-collection/full-control/teams/main/reader/teams-normalizer'
+import { TeamsReaderView, buildTeamsDirectReadScript } from '../../src/All-Scrapping/suites-collection/full-control/teams/main/reader/teams-reader-view'
 
 describe('Teams Normalizer', () => {
   it('normalizes raw Teams message into standard DashboardStoredMessage', () => {

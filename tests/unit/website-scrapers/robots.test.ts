@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createRobots, parseRobots } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/http/robots'
-import type { PoliteHttp } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/types'
+import { createRobots, parseRobots } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/http/robots'
+import type { PoliteHttp } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/types'
 const http = (body: string, status = 200): PoliteHttp => ({
   get: async () => ({ status, body, finalUrl: '', contentType: 'text/plain' })
 })

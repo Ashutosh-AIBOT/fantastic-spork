@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { AgentSlackTool } from '../../../src/suites-collection/full-control/slack'
+import { AgentSlackTool } from '../../../src/All-Scrapping/suites-collection/full-control/slack'
 
 vi.mock('../../../src/main/logging', () => ({ log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }))
 

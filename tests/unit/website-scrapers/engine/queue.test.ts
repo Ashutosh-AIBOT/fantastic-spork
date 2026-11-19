@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRunQueue } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { createRunQueue } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 const gate = () => { let open!: () => void; const p = new Promise<void>((r) => { open = r }); return { p, open } }
 

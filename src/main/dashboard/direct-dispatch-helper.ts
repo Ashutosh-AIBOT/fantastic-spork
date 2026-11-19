@@ -7,7 +7,7 @@ import type {
   ProjectSource
 } from '../../shared/dashboard-contract'
 import type { DashboardDeltaStore } from './delta-store'
-import { isSlackChannelId } from '../../suites-collection/full-control/slack'
+import { isSlackChannelId } from '../../All-Scrapping/suites-collection/full-control/slack'
 import { traceHub } from '../trace'
 
 export interface DirectDispatchParams {
@@ -86,9 +86,9 @@ async function tryDirectApi(
 ): Promise<DirectApiOutcome> {
   const { project, browserSource, monitor, text, log } = params
   try {
-    const { sessionTokenExtractor } = await import('../../suites-collection/full-control/slack')
+    const { sessionTokenExtractor } = await import('../../All-Scrapping/suites-collection/full-control/slack')
     const { partitionForCard, partitionForProfile } = await import('../profiles/session-partition')
-    const { SlackApiClient } = await import('../../suites-collection/full-control/slack')
+    const { SlackApiClient } = await import('../../All-Scrapping/suites-collection/full-control/slack')
 
     // Same cache key as sync, so both share (and refresh) the same credentials.
     const cacheKey = `slack:${project.id}:${browserSource?.workspaceId || workspaceId}`
@@ -178,7 +178,7 @@ async function sendViaDirectApiOrBrowser(params: DirectDispatchParams): Promise<
   }
 
   try {
-    const { SlackReaderView } = await import('../../suites-collection/full-control/slack')
+    const { SlackReaderView } = await import('../../All-Scrapping/suites-collection/full-control/slack')
     const reader = new SlackReaderView({ profileId, workspaceId, projectId: project.id })
     const ok = await reader.postChannelMessage(monitor.channelId, text)
     reader.destroy()

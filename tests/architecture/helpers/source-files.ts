@@ -41,7 +41,9 @@ export function readText(abs: string): string {
  */
 export function isModuleDir(srcRoot: string, dir: string): boolean {
   const parts = relative(srcRoot, dir).split(sep)
-  const depth: Record<string, number> = { 'suites-collection': 3, 'cards-collection': 2, components: 2 }
+  // All-Scrapping holds three sections: suites-collection (group/suite), the domains and website scrapers (one level), and world-leaders (data folders, never modules).
+  if (parts[0] === 'All-Scrapping') return parts.length === (parts[1] === 'suites-collection' ? 4 : parts[1] === 'world-leaders' ? Infinity : 3)
+  const depth: Record<string, number> = { 'cards-collection': 2, components: 2 }
   const wanted = depth[parts[0]]
   return wanted === undefined ? true : parts.length === wanted
 }

@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const ROOT = join(__dirname, '../../../src/suites-collection/full-control')
+const ROOT = join(__dirname, '../../../src/All-Scrapping/suites-collection/full-control')
 
 /** `suite.json` may list its parts as `modules`: name -> path inside the suite. Every listed path must exist. */
 describe('suite.json modules', () => {

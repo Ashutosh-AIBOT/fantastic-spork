@@ -6,7 +6,7 @@ Read the `AGENTS.md` in a folder before editing it. Every folder under `componen
 |---|---|---|
 | `src/registry.json` | Names of cards and suites. The only file you edit to add one. | - |
 | `src/cards-collection/<card>/` | One card type, fully separate. | `card.json` |
-| `src/suites-collection/<group>/<site>/` | One suite (Slack, a scraper, a flow). | `suite.json` |
+| `src/All-Scrapping/suites-collection/<group>/<site>/` | One suite (Slack, a scraper, a flow). | `suite.json` |
 | `src/xomni/` | The card agent: chat, memory, powers, actions, delegation, ui. | `xomni/AGENTS.md` |
 | `src/components/` | Shared pieces (ui, kit, logging, keys, auth). | `components/AGENTS.md` |
 | `src/shared/collections/` | Types and validators for the manifests. | `index.ts` |
@@ -45,7 +45,7 @@ src/
 - A request between agents never crosses cards.
 
 ## Add a suite
-1. Copy `src/suites-collection/_template` to `src/suites-collection/<group>/<name>`.
+1. Copy `src/All-Scrapping/suites-collection/_template` to `src/All-Scrapping/suites-collection/<group>/<name>`.
 2. Edit `suite.json` (id, name, icon, urlPatterns, provides, permissions).
 3. Add `"<group>/<name>"` to `src/registry.json`.
 4. Give the folder an `index.ts` (the public door), then run `npm run gen:collections`.

@@ -61,9 +61,9 @@ If something is wrong, the error lists every problem in plain words, for example
 
 | Suite | Addresses | Capabilities | Doc |
 |---|---|---|---|
-| Slack | `app.slack.com`, `*.slack.com` | control, agent, split, channels, schedule, commands | `src/suites-collection/full-control/slack/main/platform/` |
-| Microsoft Teams | `teams.microsoft.com`, `teams.live.com`, `teams.cloud.microsoft` | same | `src/suites-collection/full-control/teams/main/platform/` |
-| WhatsApp | `web.whatsapp.com` | same | `src/suites-collection/full-control/whatsapp/main/platform/` |
+| Slack | `app.slack.com`, `*.slack.com` | control, agent, split, channels, schedule, commands | `src/All-Scrapping/suites-collection/full-control/slack/main/platform/` |
+| Microsoft Teams | `teams.microsoft.com`, `teams.live.com`, `teams.cloud.microsoft` | same | `src/All-Scrapping/suites-collection/full-control/teams/main/platform/` |
+| WhatsApp | `web.whatsapp.com` | same | `src/All-Scrapping/suites-collection/full-control/whatsapp/main/platform/` |
 | AgentWork | `agents.excellencetechnologies.in` | control, agent, commands | `src/renderer/src/components/agentwork/` |
 
 ## Where things live
@@ -79,7 +79,7 @@ Checklist for a new full-control suite: provide the seven items in `suite.json`;
 
 ## Full-control suites: tiers, folders and slots
 
-A full-control suite is a folder under `src/suites-collection/full-control/<name>/` with a `suite.json`, an `AGENTS.md`, a main door `index.ts` and a screens door `renderer/index.ts`. Only the first tier is required; add the rest over time.
+A full-control suite is a folder under `src/All-Scrapping/suites-collection/full-control/<name>/` with a `suite.json`, an `AGENTS.md`, a main door `index.ts` and a screens door `renderer/index.ts`. Only the first tier is required; add the rest over time.
 
 | Tier | Adds | Parts |
 |---|---|---|

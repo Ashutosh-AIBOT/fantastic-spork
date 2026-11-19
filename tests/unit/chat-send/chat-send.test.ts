@@ -4,7 +4,7 @@ import { findChannel, findMonitor, findSourceWithChannel, sendChatMessage, type 
 vi.mock('electron', () => ({ app: { getPath: () => '/tmp' } }))
 
 const readers = vi.hoisted(() => ({ wa: [] as any[], teams: [] as any[], waSelect: [true] as boolean[], postOk: true }))
-vi.mock('../../../src/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view', () => ({
+vi.mock('../../../src/All-Scrapping/suites-collection/full-control/whatsapp/main/reader/whatsapp-reader-view', () => ({
   WhatsAppReaderView: class {
     calls: string[] = []
     constructor(public o: any) { readers.wa.push(this) }
@@ -14,7 +14,7 @@ vi.mock('../../../src/suites-collection/full-control/whatsapp/main/reader/whatsa
     dispose() { this.calls.push('dispose') }
   }
 }))
-vi.mock('../../../src/suites-collection/full-control/teams/main/reader/teams-reader-view', () => ({
+vi.mock('../../../src/All-Scrapping/suites-collection/full-control/teams/main/reader/teams-reader-view', () => ({
   TeamsReaderView: class {
     calls: string[] = []
     constructor(public o: any) { readers.teams.push(this) }

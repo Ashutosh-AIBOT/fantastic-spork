@@ -3,8 +3,8 @@ import {
   reportSlackRateLimit,
   slackTokenKey,
   withSlackLimit
-} from '../../src/suites-collection/full-control/slack'
-import { SlackPoller } from '../../src/suites-collection/full-control/slack/main/poller/slack-poller'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack'
+import { SlackPoller } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/poller/slack-poller'
 
 afterEach(() => {
   vi.unstubAllGlobals()

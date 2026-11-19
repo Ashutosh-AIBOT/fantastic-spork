@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { registry, siteById, sitesOf, loadSources, siteRecordById } from '../../../src/suites-collection/website-scrapers/shared-website-scraper/registry'
+import { registry, siteById, sitesOf, loadSources, siteRecordById } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/registry'
 
 const fixture = join(process.cwd(), 'tests/unit/website-scrapers/fixtures/sources-small.json')
 

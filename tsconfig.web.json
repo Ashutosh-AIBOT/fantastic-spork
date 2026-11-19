@@ -9,6 +9,7 @@
     "src/components/**/*",
     "src/hubs/**/*",
     "src/*-collection/**/renderer/**/*",
+    "src/All-Scrapping/**/renderer/**/*",
     "tests/ui/**/*"
   ],
   "compilerOptions": {

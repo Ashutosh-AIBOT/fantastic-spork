@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { whatsappSlots } from '../../../src/suites-collection/full-control/whatsapp/renderer'
-import { teamsSlots } from '../../../src/suites-collection/full-control/teams/renderer'
-import { agentworkSlots } from '../../../src/suites-collection/full-control/agentwork/renderer'
+import { whatsappSlots } from '../../../src/All-Scrapping/suites-collection/full-control/whatsapp/renderer'
+import { teamsSlots } from '../../../src/All-Scrapping/suites-collection/full-control/teams/renderer'
+import { agentworkSlots } from '../../../src/All-Scrapping/suites-collection/full-control/agentwork/renderer'
 
 const traceRead = vi.fn()
 afterEach(cleanup)

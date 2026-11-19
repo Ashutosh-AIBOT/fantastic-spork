@@ -1,8 +1,8 @@
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { BrowserWindow, session } from 'electron'
-import { detectChallenge } from '../../suites-collection/jobportals-scrapper/shared-jobportal'
-import type { PoliteHttp } from '../../suites-collection/website-scrapers/shared-website-scraper'
+import { detectChallenge } from '../../All-Scrapping/suites-collection/jobportals-scrapper/shared-jobportal'
+import type { PoliteHttp } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CHROME_USER_AGENT } from '../profiles/session-partition'
 
 const SETTLE_MS = 6000

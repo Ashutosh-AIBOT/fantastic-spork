@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_GRANTS, applyGuard, detectChallenge, jobKey, mergeJobs, planFill, refusalFor, type ApplicantProfile, type FillRule, type FormField, type IndexedJob, type JobItem } from '../../../src/suites-collection/jobportals-scrapper/shared-jobportal'
+import { DEFAULT_GRANTS, applyGuard, detectChallenge, jobKey, mergeJobs, planFill, refusalFor, type ApplicantProfile, type FillRule, type FormField, type IndexedJob, type JobItem } from '../../../src/All-Scrapping/suites-collection/jobportals-scrapper/shared-jobportal'
 
 const job = (title: string, company: string, location: string, site = 'a'): JobItem => ({ title, url: `https://${site}.com/${title}`, publishedAt: null, snippet: '', sourceId: site, siteId: site, hash: `${site}-${title}`, fetchedAt: '', company, location, remote: false, salaryText: null, postedAt: null, applyUrl: '' })
 

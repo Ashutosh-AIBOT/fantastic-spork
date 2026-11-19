@@ -1,6 +1,6 @@
 import React from 'react'
-import { SlackChatTab } from '../../../../suites-collection/full-control/slack/renderer'
-import { CardLiveSlackEmbed } from '../../../../suites-collection/full-control/slack/renderer'
+import { SlackChatTab } from '../../../../All-Scrapping/suites-collection/full-control/slack/renderer'
+import { CardLiveSlackEmbed } from '../../../../All-Scrapping/suites-collection/full-control/slack/renderer'
 import PlatformSplitContainer from '../PlatformSplitContainer'
 import { resolveControlSource } from '../../../../renderer/src/layout/platform-control'
 import { channelIdOf, connectorOfSelection, isChannelId, slackSourceOf } from '../workspace-nav'

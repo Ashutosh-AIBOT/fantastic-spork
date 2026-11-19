@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { create } from 'zustand'
-import * as surfaces from '../../../suites-collection/surfaces'
+import * as surfaces from '../../../All-Scrapping/suites-collection/surfaces'
 import type { SuiteSlot } from '../../../shared/collections'
 import type { ControlHost } from '../../../components/kit'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'

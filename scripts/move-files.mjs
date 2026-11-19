@@ -1,6 +1,6 @@
 // Move files or folders and rewrite every import, dynamic import and vi.mock path that points at them.
 //   node scripts/move-files.mjs moves.json [--dry]
-// moves.json: [{ "from": "src/main/agentwork", "to": "src/suites-collection/full-control/agentwork/main" }, ...]
+// moves.json: [{ "from": "src/main/agentwork", "to": "src/All-Scrapping/suites-collection/full-control/agentwork/main" }, ...]
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'

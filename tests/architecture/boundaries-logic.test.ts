@@ -88,10 +88,10 @@ describe('suite and collection layout', () => {
   const root = '/r/src'
   it('group folders are containers, suites are modules, and inner folders are internal', async () => {
     const { isModuleDir } = await import('./helpers/source-files')
-    expect(isModuleDir(root, '/r/src/suites-collection')).toBe(false)
-    expect(isModuleDir(root, '/r/src/suites-collection/full-control')).toBe(false)
-    expect(isModuleDir(root, '/r/src/suites-collection/full-control/slack')).toBe(true)
-    expect(isModuleDir(root, '/r/src/suites-collection/full-control/slack/main')).toBe(false)
+    expect(isModuleDir(root, '/r/src/All-Scrapping/suites-collection')).toBe(false)
+    expect(isModuleDir(root, '/r/src/All-Scrapping/suites-collection/full-control')).toBe(false)
+    expect(isModuleDir(root, '/r/src/All-Scrapping/suites-collection/full-control/slack')).toBe(true)
+    expect(isModuleDir(root, '/r/src/All-Scrapping/suites-collection/full-control/slack/main')).toBe(false)
     expect(isModuleDir(root, '/r/src/cards-collection')).toBe(false)
     expect(isModuleDir(root, '/r/src/cards-collection/freelancer')).toBe(true)
     expect(isModuleDir(root, '/r/src/cards-collection/freelancer/renderer')).toBe(false)
@@ -101,13 +101,13 @@ describe('suite and collection layout', () => {
     expect(isModuleDir(root, '/r/src/main/dashboard')).toBe(true)
   })
   it('a suite has two doors: index.ts and renderer/index.ts; anything deeper is a violation', () => {
-    const suite = join(root, 'suites-collection/full-control/slack')
+    const suite = join(root, 'All-Scrapping/suites-collection/full-control/slack')
     const importer = (spec: string, from: string) => findViolations(
       [{ path: join(root, from), text: `import x from '${spec}'` }], root, [suite]
     ).map((v) => v.rule)
-    expect(importer('../suites-collection/full-control/slack', 'main/a.ts')).toEqual([])
-    expect(importer('../../suites-collection/full-control/slack/renderer', 'renderer/src/a.ts')).toEqual([])
-    expect(importer('../suites-collection/full-control/slack/main/reader', 'main/a.ts')).toEqual(['no-deep-import'])
-    expect(importer('./main/reader', 'suites-collection/full-control/slack/index.ts')).toEqual([])
+    expect(importer('../All-Scrapping/suites-collection/full-control/slack', 'main/a.ts')).toEqual([])
+    expect(importer('../../All-Scrapping/suites-collection/full-control/slack/renderer', 'renderer/src/a.ts')).toEqual([])
+    expect(importer('../All-Scrapping/suites-collection/full-control/slack/main/reader', 'main/a.ts')).toEqual(['no-deep-import'])
+    expect(importer('./main/reader', 'All-Scrapping/suites-collection/full-control/slack/index.ts')).toEqual([])
   })
 })

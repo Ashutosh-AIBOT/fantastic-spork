@@ -18,7 +18,7 @@ vi.mock('electron', () => ({
 import {
   SessionTokenExtractor,
   EXTRACT_TOKEN_SCRIPT
-} from '../../src/suites-collection/full-control/slack/main/reader/session-token-extractor'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/session-token-extractor'
 
 describe('SessionTokenExtractor', () => {
   it('extracts valid xoxc and xoxd credentials', async () => {

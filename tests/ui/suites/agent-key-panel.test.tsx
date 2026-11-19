@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentKeyPanel } from '../../../src/suites-collection/full-control/slack/renderer/AgentKeyPanel'
-import { keyOverview } from '../../../src/suites-collection/full-control/slack/renderer/key-view'
+import { AgentKeyPanel } from '../../../src/All-Scrapping/suites-collection/full-control/slack/renderer/AgentKeyPanel'
+import { keyOverview } from '../../../src/All-Scrapping/suites-collection/full-control/slack/renderer/key-view'
 
 const ai = (over: any = {}) => ({ global: { hasKey: true, apiKeyMask: '••••glob' }, project: null, ...over })
 let tabKeysList: ReturnType<typeof vi.fn>, tabKeySet: ReturnType<typeof vi.fn>, getAiSettings: ReturnType<typeof vi.fn>

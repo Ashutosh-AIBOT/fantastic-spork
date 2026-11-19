@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { freshnessOf, newestMatching, parseSearch } from '../../../../src/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
+import { freshnessOf, newestMatching, parseSearch } from '../../../../src/All-Scrapping/suites-collection/jobportals-scrapper/sites/naukri/main/parse'
 
-const html = readFileSync('src/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
+const html = readFileSync('src/All-Scrapping/suites-collection/jobportals-scrapper/sites/naukri/tests/fixtures/search.html', 'utf8')
 const now = () => Date.parse('2026-11-18T12:00:00Z')
 
 describe('naukri parser', () => {

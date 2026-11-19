@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { BUILTIN_SUITES, suiteAccent, suiteIcon, suiteName, suiteShortName, validateManifest } from '../../src/shared/suites'
 
-const FULL_CONTROL = join(__dirname, '../../src/suites-collection/full-control')
+const FULL_CONTROL = join(__dirname, '../../src/All-Scrapping/suites-collection/full-control')
 
 describe('suite display helpers', () => {
   it.each([

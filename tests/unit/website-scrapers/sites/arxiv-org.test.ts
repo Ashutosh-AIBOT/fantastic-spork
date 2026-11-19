@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import scrape from '../../../../src/suites-collection/domains-scrapper/sites/arxiv-org/main/scrape'
-import type { PoliteHttp } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import scrape from '../../../../src/All-Scrapping/domains-scrapper/sites/arxiv-org/main/scrape'
+import type { PoliteHttp } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
-const fixture = readFileSync(join(process.cwd(), 'src/suites-collection/domains-scrapper/sites/arxiv-org/tests/fixtures/cs-ai.xml'), 'utf8')
+const fixture = readFileSync(join(process.cwd(), 'src/All-Scrapping/domains-scrapper/sites/arxiv-org/tests/fixtures/cs-ai.xml'), 'utf8')
 const http: PoliteHttp = { get: async () => ({ status: 200, body: fixture, finalUrl: '', contentType: 'application/atom+xml' }) }
 
 describe('arxiv-org demo', () => {

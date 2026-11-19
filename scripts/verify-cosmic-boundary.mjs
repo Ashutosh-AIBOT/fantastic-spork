@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Where a platform suite's adapter lives: its suite folder, or the old platforms folder for suites not moved yet. */
 const suiteFile = (suite) => {
-  const moved = join(root, `src/suites-collection/full-control/${suite}/main/platform/${suite}-platform-suite.ts`);
+  const moved = join(root, `src/All-Scrapping/suites-collection/full-control/${suite}/main/platform/${suite}-platform-suite.ts`);
   return existsSync(moved) ? moved : join(root, `src/main/platforms/${suite}/${suite}-platform-suite.ts`);
 };
 let errors = 0;

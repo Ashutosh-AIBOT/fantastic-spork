@@ -3,9 +3,9 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { SUITE_SLOTS } from '../../../src/shared/collections'
-import * as surfaces from '../../../src/suites-collection/surfaces'
+import * as surfaces from '../../../src/All-Scrapping/suites-collection/surfaces'
 
-const ROOT = join(__dirname, '../../../src/suites-collection/full-control')
+const ROOT = join(__dirname, '../../../src/All-Scrapping/suites-collection/full-control')
 const folders = readdirSync(ROOT).filter((d) => existsSync(join(ROOT, d, 'suite.json')))
 
 type Surface = { suiteSurface?: { slots?: Record<string, unknown>; controlPage?: unknown } }

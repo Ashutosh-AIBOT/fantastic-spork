@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createRequest, formatAddress } from '../../../src/shared/a2a'
 import { createTraceHub } from '../../../src/main/trace/hub'
-import { createSlackPort } from '../../../src/suites-collection/full-control/slack'
+import { createSlackPort } from '../../../src/All-Scrapping/suites-collection/full-control/slack'
 import { syncCardAgents } from '../../../src/main/dashboard/card-agents'
 import { ChildAgents, delegate } from '../../../src/xomni/delegation'
 

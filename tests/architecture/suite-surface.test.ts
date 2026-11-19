@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-const ROOT = 'src/suites-collection/full-control'
+const ROOT = 'src/All-Scrapping/suites-collection/full-control'
 const REQUIRED = ['session', 'observability', 'control-page', 'logs', 'agent', 'permissions', 'health']
 const KNOWN = [...REQUIRED, 'split']
 const suites = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { RobotsDenied, createLatestStore, runSite, type PoliteHttp, type ScrapeOutcome, type SiteConfig, type SiteRecord, type SiteScraper, type SourceRecord } from '../../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { RobotsDenied, createLatestStore, runSite, type PoliteHttp, type ScrapeOutcome, type SiteConfig, type SiteRecord, type SiteScraper, type SourceRecord } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { TraceEvent } from '../../../../src/shared/trace'
 
 const mem = () => { const m = new Map<string, string>(); return { read: async (k: string) => m.get(k) ?? null, write: async (k: string, t: string) => { m.set(k, t) } } }

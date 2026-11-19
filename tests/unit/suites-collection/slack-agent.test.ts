@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createRequest, formatAddress } from '../../../src/shared/a2a'
 import { createTraceHub } from '../../../src/main/trace/hub'
 import { ChildAgents, delegate } from '../../../src/xomni/delegation'
-import { SLACK_INTENT_PERMISSION, createSlackChildAgent, type SlackPort } from '../../../src/suites-collection/full-control/slack'
+import { SLACK_INTENT_PERMISSION, createSlackChildAgent, type SlackPort } from '../../../src/All-Scrapping/suites-collection/full-control/slack'
 
 const NOW = new Date('2026-11-17T10:00:00Z')
 const xomni = formatAddress('xomni', 'card1'); const slack = formatAddress('slack', 'card1')

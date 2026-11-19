@@ -9,14 +9,14 @@ import {
   normalizeSlackTimestamp,
   normalizeScrapedMessage,
   type RawScrapedMessage
-} from '../../src/suites-collection/full-control/slack/main/reader/normalizer'
-import { SLACK_SELECTORS } from '../../src/suites-collection/full-control/slack/main/reader/slack-selectors'
-import { __test__ as slackApiInternal } from '../../src/suites-collection/full-control/slack/main/api/slack-api-client'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/normalizer'
+import { SLACK_SELECTORS } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-selectors'
+import { __test__ as slackApiInternal } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/api/slack-api-client'
 import {
   LIST_CHANNELS_SCRIPT,
   buildReadVisibleMessagesScript,
   SlackAdapter
-} from '../../src/suites-collection/full-control/slack/main/reader/slack-adapter'
+} from '../../src/All-Scrapping/suites-collection/full-control/slack/main/reader/slack-adapter'
 import { RunLogStore } from '../../src/main/dashboard/run-log-store'
 
 describe('Slack Reader Core (SLK-2)', () => {

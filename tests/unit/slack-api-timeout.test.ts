@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getTeamInfo } from '../../src/suites-collection/full-control/slack/main/api/slack-api-client'
+import { getTeamInfo } from '../../src/All-Scrapping/suites-collection/full-control/slack/main/api/slack-api-client'
 import { FetchTimeoutError } from '../../src/main/network/fetch-with-timeout'
 
 vi.mock('electron', () => ({ app: { getPath: () => '/tmp' } }))

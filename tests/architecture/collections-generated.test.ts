@@ -31,18 +31,18 @@ describe('renderDoor', () => {
 describe('renderDoors', () => {
   const registry = { cards: ['freelancer', 'auto-job-apply'], suites: ['full-control/slack', 'full-control/teams'] }
   it('only folders that have an index.ts are exported', () => {
-    const doors = renderDoors(registry, (p) => p === 'src/suites-collection/full-control/slack')
-    expect(doors['src/suites-collection/index.ts']).toContain('export * as slack')
-    expect(doors['src/suites-collection/index.ts']).not.toContain('teams')
+    const doors = renderDoors(registry, (p) => p === 'src/All-Scrapping/suites-collection/full-control/slack')
+    expect(doors['src/All-Scrapping/suites-collection/index.ts']).toContain('export * as slack')
+    expect(doors['src/All-Scrapping/suites-collection/index.ts']).not.toContain('teams')
     expect(doors['src/cards-collection/index.ts']).toContain('export {}')
   })
   it('adding a suite is one folder with an index.ts plus one line in the registry', () => {
     const doors = renderDoors({ ...registry, suites: [...registry.suites, 'website-scrapers/upwork'] }, () => true)
-    expect(doors['src/suites-collection/index.ts']).toContain("export * as upwork from './website-scrapers/upwork'")
+    expect(doors['src/All-Scrapping/suites-collection/index.ts']).toContain("export * as upwork from './website-scrapers/upwork'")
   })
   it('the screens door lists only suites whose renderer folder has an index.ts', () => {
-    const doors = renderDoors(registry, (p) => p === 'src/suites-collection/full-control/slack/renderer')
-    expect(doors['src/suites-collection/surfaces.ts']).toContain("export * as slack from './full-control/slack/renderer'")
-    expect(doors['src/suites-collection/surfaces.ts']).not.toContain('teams')
+    const doors = renderDoors(registry, (p) => p === 'src/All-Scrapping/suites-collection/full-control/slack/renderer')
+    expect(doors['src/All-Scrapping/suites-collection/surfaces.ts']).toContain("export * as slack from './full-control/slack/renderer'")
+    expect(doors['src/All-Scrapping/suites-collection/surfaces.ts']).not.toContain('teams')
   })
 })

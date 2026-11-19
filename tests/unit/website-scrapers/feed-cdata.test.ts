@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseFeed } from '../../../src/suites-collection/website-scrapers/shared-website-scraper'
+import { parseFeed } from '../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 describe('parseFeed CDATA', () => {
   it('keeps titles and links wrapped in CDATA', () => {
