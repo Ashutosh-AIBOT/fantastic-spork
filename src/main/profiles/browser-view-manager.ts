@@ -46,6 +46,7 @@ import {
 } from './card-session-verifier'
 import { cardViewKey, resolveViewForApp, viewKey } from './view-resolver'
 import { readPageTitleFromView, readSlackContextFromView } from './view-page-reader'
+import { partitionForCardWeb, seedCard } from './card-web-sync'
 import { createCardWebEmbedView, loadIfRequested, navigateCardEmbedApp } from './card-embed-runner'
 
 export { viewKey, cardViewKey, customLinkKey }
@@ -506,9 +507,10 @@ export class BrowserViewManager {
     linkId: string,
     url: string,
     mainWindow: BrowserWindow,
-    bounds: Rectangle
-  ): void {
-    this.customLinkManager.activateCustomLink(profileId, linkId, url, mainWindow, bounds)
+    bounds: Rectangle,
+    projectId?: string
+  ): Promise<void> {
+    return this.customLinkManager.activateCustomLink(profileId, linkId, url, mainWindow, bounds, projectId)
   }
 
   reloadCustomLink(profileId: string, linkId: string): void {
@@ -576,7 +578,7 @@ export class BrowserViewManager {
       : this.getOrCreate(profileId, appId)
 
     if (projectId && profileId) {
-      void syncGoogleSessionFromProfileToCard(profileId, projectId, appId).catch(() => undefined)
+      await syncGoogleSessionFromProfileToCard(profileId, projectId, appId).catch(() => undefined)
     }
 
     if (this.activeKey) {
@@ -629,24 +631,21 @@ export class BrowserViewManager {
     log.info('card live embed activated', { profileId, appId, teamId, bounds, projectId })
   }
 
-  activateCardWebEmbed(
+  async activateCardWebEmbed(
     projectId: string,
     profileId: string,
     linkId: string,
     url: string,
     mainWindow: BrowserWindow,
     bounds: Rectangle
-  ): void {
+  ): Promise<void> {
     const key = `card:link:${projectId || profileId}:${linkId}`
-    const partition = `persist:profile-${profileId || 'default'}-link-${linkId}`
-
-    if (profileId) {
-      void syncGoogleSessionToPartition(profileId, partition).catch(() => undefined)
-    }
-
     let view = this.views.get(key)
     if (!view || view.webContents.isDestroyed()) {
-      view = createCardWebEmbedView(profileId, linkId, url)
+      // A tab of a card uses the card's one web session, already holding the profile's Google login before the page loads.
+      if (projectId && profileId) await seedCard(profileId, projectId, false).catch(() => 0)
+      else if (profileId) await syncGoogleSessionToPartition(profileId, `persist:profile-${profileId}-link-${linkId}`).catch(() => 0)
+      view = createCardWebEmbedView(profileId, linkId, url, projectId ? partitionForCardWeb(projectId) : undefined)
       this.views.set(key, view)
       this.requestedUrls.set(key, url)
     } else loadIfRequested(this.requestedUrls, key, view, url)

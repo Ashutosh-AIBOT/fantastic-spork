@@ -1,3 +1,4 @@
+import { startCardSessionSync } from '../profiles/card-web-sync'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { ChildAgents } from '../../xomni'
 import { slack } from '../../suites-collection'
@@ -43,6 +44,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const sync = (project: Parameters<typeof syncCardAgents>[0]): void => {
     try { syncCardAgents(project, { agents, slackPort }) } catch (err) { log.warn('could not update card agents', { error: String(err) }) }
   }
+  startCardSessionSync(() => deps.monitorStore.listProjects().then((ps) => ps.map((p) => ({ id: p.id, profileId: p.profileId }))))
   void deps.monitorStore.listProjects().then((projects) => projects.forEach(sync)).catch((err) => log.warn('could not start card agents', { error: String(err) }))
   const h = createCollectionsHandlers({ monitorStore: deps.monitorStore, tabKeys: tabKeyStoreFor(deps.dashboardRoot), trace: traceHub.buffer, onPowersChanged: sync })
   handleInvoke(IpcChannels.CollectionsPowersList, h.powersList)

@@ -14,6 +14,7 @@
 
 import { session as electronSession } from 'electron'
 import { log } from '../logging'
+import { cookieIndex, copyCookie } from './google-cookie-copy'
 import { partitionForProfile, partitionForCard } from './session-partition'
 import { APP_IDS, DEFAULT_APP_ID, type AppId } from '../../shared/types'
 
@@ -69,55 +70,11 @@ export async function syncGoogleCookiesBetween(
       return 0
     }
 
+    const have = await cookieIndex(dstSession)
     let synced = 0
-    for (const cookie of googleCookies) {
-      const domain = cookie.domain ?? ''
-      const host = domain.replace(/^\./, '')
-      const scheme = cookie.secure ? 'https' : 'http'
-      const url = `${scheme}://${host}${cookie.path || '/'}`
-
-      const baseDetails = {
-        url,
-        name: cookie.name,
-        value: cookie.value,
-        path: cookie.path || '/',
-        secure: Boolean(cookie.secure),
-        httpOnly: Boolean(cookie.httpOnly),
-        expirationDate:
-          !cookie.session && (cookie.expirationDate ?? 0) > 0 ? cookie.expirationDate : undefined,
-        sameSite:
-          (cookie.sameSite as 'no_restriction' | 'lax' | 'strict' | 'unspecified') ??
-          'no_restriction'
-      }
-
-      try {
-        await dstSession.cookies.set({
-          ...baseDetails,
-          domain: cookie.domain?.startsWith('.') ? cookie.domain : undefined
-        })
-        synced += 1
-      } catch {
-        try {
-          await dstSession.cookies.set(baseDetails)
-          synced += 1
-        } catch (err) {
-          log.warn('google-session-sync: skipped cookie', {
-            name: cookie.name,
-            domain: cookie.domain,
-            err: String(err)
-          })
-        }
-      }
-    }
-
-    await dstSession.cookies.flushStore()
-
-    log.info('google-session-sync: google cookies synced between partitions', {
-      srcPartition,
-      dstPartition,
-      total: googleCookies.length,
-      synced
-    })
+    for (const cookie of googleCookies) if (await copyCookie(dstSession, cookie, have)) synced += 1
+    if (synced > 0) await dstSession.cookies.flushStore()
+    log.info('google-session-sync: google cookies synced between partitions', { srcPartition, dstPartition, total: googleCookies.length, synced })
 
     return synced
   } catch (err) {

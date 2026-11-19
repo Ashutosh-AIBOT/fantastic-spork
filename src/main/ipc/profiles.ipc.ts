@@ -573,7 +573,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
       if (!mainWindow) {
         return
       }
-      deps.browserViewManager.activateCardWebEmbed(
+      await deps.browserViewManager.activateCardWebEmbed(
         payload.projectId ?? '',
         payload.profileId,
         payload.linkId,
@@ -955,17 +955,17 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
 
   handleInvoke(
     IpcChannels.ProfileActivateCustomLink,
-    async (payload: { profileId: string; linkId: string; url: string; bounds: ViewportBounds }) => {
+    async (payload: { profileId: string; linkId: string; url: string; bounds: ViewportBounds; projectId?: string }) => {
       const mainWindow = deps.getMainWindow()
       if (!mainWindow) throw new Error('Main window is not available')
       closeChromeStayEmbed()
       deps.browserViewManager.setEmbedVisible(mainWindow, true)
-      deps.browserViewManager.activateCustomLink(
+      await deps.browserViewManager.activateCustomLink(
         payload.profileId,
         payload.linkId,
         payload.url,
         mainWindow,
-        payload.bounds
+        payload.bounds, payload.projectId
       )
     }
   )

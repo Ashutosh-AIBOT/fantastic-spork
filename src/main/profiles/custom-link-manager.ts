@@ -1,3 +1,4 @@
+import { partitionForCardWeb, seedCard } from './card-web-sync'
 import { websiteTabPopupHandler } from './popup-policy'
 import { BrowserWindow, Rectangle, WebContentsView } from 'electron'
 import { log } from '../logging'
@@ -29,23 +30,26 @@ export interface CustomLinkManagerContext {
 export class CustomLinkManager {
   constructor(private readonly ctx: CustomLinkManagerContext) {}
 
-  activateCustomLink(
+  /** With `projectId` the tab belongs to a card and uses the card's web session (already holding the profile's Google login); without it, the profile-level link keeps its own session. */
+  async activateCustomLink(
     profileId: string,
     linkId: string,
     url: string,
     mainWindow: BrowserWindow,
-    bounds: Rectangle
-  ): void {
+    bounds: Rectangle,
+    projectId?: string
+  ): Promise<void> {
     const key = customLinkKey(profileId, linkId)
-    const partition = `persist:profile-${profileId}-link-${linkId}`
+    const partition = projectId ? partitionForCardWeb(projectId) : `persist:profile-${profileId}-link-${linkId}`
     applyChromeSessionTweaks(partition)
 
-    if (profileId) {
+    if (profileId && !projectId) {
       void removeSeededGoogleCookies(profileId, partition)
     }
 
     let view = this.ctx.getView(key)
     if (!view || view.webContents.isDestroyed()) {
+      if (profileId && projectId) await seedCard(profileId, projectId, false).catch(() => 0)
       view = new WebContentsView({
         webPreferences: {
           partition,
@@ -56,7 +60,7 @@ export class CustomLinkManager {
       })
       view.setBackgroundColor('#0C0D11')
 
-      if (profileId) {
+      if (profileId && !projectId) {
         const unwatch = watchPartitionForGoogleAuthUpdates(partition, () => {
           void syncGoogleSessionFromPartitionToProfile(partition, profileId).catch(() => undefined)
         })

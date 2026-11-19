@@ -242,12 +242,12 @@ export function useCardOmnibox({
         const linkId = tab.id
         const bounds = viewportBounds()
         void window.api?.profiles?.setEmbedVisible?.(true)
-        void window.api.profiles.activateCustomLink(targetProfileId, linkId, tab.url, bounds)
+        void window.api.profiles.activateCustomLink(targetProfileId, linkId, tab.url, bounds, activeCardProject?.id)
         setActiveCustomLinkId(linkId)
         useProfileStore.setState({ activeProfileId: targetProfileId, activeAppId: null })
       }
     }
-  }, [tabs, activeProfileId, profiles, setShowCompanyObservability, setActiveHub, setActiveCustomLinkId])
+  }, [tabs, activeProfileId, activeCardProject, profiles, setShowCompanyObservability, setActiveHub, setActiveCustomLinkId])
 
   const handleCloseTab = useCallback((id: string) => {
     setTabs((prev) => {
@@ -361,7 +361,7 @@ export function useCardOmnibox({
       const targetProfileId = activeProfileId || profiles[0]?.id || 'default'
       const bounds = viewportBounds()
       void window.api?.profiles?.setEmbedVisible?.(true)
-      void window.api.profiles.activateCustomLink(targetProfileId, activeTabId, targetUrl, bounds)
+      void window.api.profiles.activateCustomLink(targetProfileId, activeTabId, targetUrl, bounds, activeCardProject?.id)
       setActiveCustomLinkId(activeTabId)
       useProfileStore.setState({ activeProfileId: targetProfileId, activeAppId: null })
     },

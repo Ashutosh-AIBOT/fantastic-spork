@@ -38,7 +38,9 @@ export interface ProfilesApi {
     profileId: string,
     linkId: string,
     url: string,
-    bounds: ViewportBounds
+    bounds: ViewportBounds,
+    /** The card the tab belongs to: it then uses that card's web session. */
+    projectId?: string
   ) => Promise<void>
   reloadCustomLink: (profileId: string, linkId: string) => Promise<void>
   destroyCustomLink: (profileId: string, linkId: string) => Promise<void>

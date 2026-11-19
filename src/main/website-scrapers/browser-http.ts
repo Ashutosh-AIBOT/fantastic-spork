@@ -8,10 +8,20 @@ import { CHROME_USER_AGENT } from '../profiles/session-partition'
 const SETTLE_MS = 6000
 const GAP_MS = 4000
 
-/** The person's own signed-in session for a website tab (`persist:profile-<id>-link-<tab>`), when one exists; otherwise a plain anonymous session. */
+/** The cookie that shows a website's login, for the sites whose signed-in session the app reads with. */
+const LOGIN_COOKIE: Record<string, string> = { naukri: 'nauk_at' }
+/** The session of a card's website tabs: `persist:card-<id>-web`, or the company-scoped name `persist:co.<company>.card.<id>.tab.web`. */
+const isCardWeb = (n: string): boolean => /^card-.+-web$/.test(n) || /^co\..+\.card\..+\.tab\.web$/.test(n)
+
+/**
+ * The person's own signed-in session for a website: the web session of the card whose tab is signed in to it (checked by the site's login cookie), then an older
+ * per-tab link session (`persist:profile-<id>-link-<tab>`), otherwise the given plain session.
+ */
 export async function partitionForTab(userData: string, tab: string, fallback: string): Promise<string> {
   try {
     const names = await readdir(join(userData, 'Partitions'))
+    const cookie = LOGIN_COOKIE[tab]
+    for (const n of names.filter(isCardWeb)) if (cookie && (await session.fromPartition(`persist:${n}`).cookies.get({ name: cookie })).length > 0) return `persist:${n}`
     const hit = names.find((n) => n.startsWith('profile-') && n.endsWith(`-link-${tab}`))
     return hit ? `persist:${hit}` : fallback
   } catch { return fallback }

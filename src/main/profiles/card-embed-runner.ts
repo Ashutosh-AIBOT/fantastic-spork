@@ -73,12 +73,14 @@ export async function navigateCardEmbedApp(
 export function createCardWebEmbedView(
   profileId: string,
   linkId: string,
-  url: string
+  url: string,
+  /** The card's shared web session. Without it the tab keeps the old per-profile link session. */
+  cardPartition?: string
 ): WebContentsView {
-  const partition = `persist:profile-${profileId || 'default'}-link-${linkId}`
+  const partition = cardPartition ?? `persist:profile-${profileId || 'default'}-link-${linkId}`
   applyChromeSessionTweaks(partition)
 
-  if (profileId) {
+  if (profileId && !cardPartition) {
     void removeSeededGoogleCookies(profileId, partition)
   }
 
@@ -92,7 +94,7 @@ export function createCardWebEmbedView(
   })
   view.setBackgroundColor('#0C0D11')
 
-  if (profileId) {
+  if (profileId && !cardPartition) {
     const unwatch = watchPartitionForGoogleAuthUpdates(partition, () => {
       void syncGoogleSessionFromPartitionToProfile(partition, profileId).catch(() => undefined)
     })

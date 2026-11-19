@@ -95,8 +95,8 @@ const api: IpcApi = {
       ipcRenderer.invoke(IpcChannels.ProfileSetAccountScope, { profileId, scope }),
     setLinkHiddenInSidebar: (profileId, linkId, hidden) =>
       ipcRenderer.invoke(IpcChannels.ProfileSetLinkHiddenInSidebar, { profileId, linkId, hidden }),
-    activateCustomLink: (profileId, linkId, url, bounds) =>
-      ipcRenderer.invoke(IpcChannels.ProfileActivateCustomLink, { profileId, linkId, url, bounds }),
+    activateCustomLink: (profileId, linkId, url, bounds, projectId) =>
+      ipcRenderer.invoke(IpcChannels.ProfileActivateCustomLink, { profileId, linkId, url, bounds, projectId }),
     reloadCustomLink: (profileId, linkId) =>
       ipcRenderer.invoke(IpcChannels.ProfileReloadCustomLink, { profileId, linkId }),
     destroyCustomLink: (profileId, linkId) =>
