@@ -48,7 +48,6 @@ describe('System page', () => {
 describe('System button', () => {
   it('lists the system users, with no way to create one; Domains-Lord opens the page', () => {
     render(<SystemButton />)
-    fireEvent.click(screen.getByTestId('system-btn'))
     expect(screen.queryByText(/Create account/)).toBeNull()
     expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByTestId('system-user-domains-lord'))

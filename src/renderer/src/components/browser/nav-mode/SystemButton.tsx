@@ -4,7 +4,7 @@ import { useSystemUi } from '../../../lib/system-ui'
 
 /** The System dropdown (where People is for your own accounts): the users the system made itself. Nobody can add, rename or remove them; there is no Create account here. */
 export function SystemButton(): React.JSX.Element {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return

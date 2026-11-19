@@ -20,12 +20,15 @@ describe('Observatory dropdown', () => {
     fireEvent.click(screen.getByTestId('observatory-btn'))
     expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '👥 Planet People✓', '🛰️ System', '📈 Planet Growth'])
   })
-  it('System on Earth opens the System page and shows the System button (Domains-Lord) instead of People, with no Create account', () => {
+  it('System on Earth shows the System button with its list already open (Domains-Lord, World Leaders) instead of People, with no Create account; choosing Domains-Lord opens the page', () => {
     render(<CosmosPath />)
     choose('system')
-    expect(useSystemUi.getState().open).toBe(true)
+    expect(useSystemUi.getState().open).toBe(false)
     expect(screen.getByTestId('system-btn').textContent).toContain('Domains-Lord')
+    expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy()
     expect(screen.queryByTestId('people-btn')).toBeNull(); expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
+    fireEvent.click(screen.getByTestId('system-user-domains-lord'))
+    expect(useSystemUi.getState().open).toBe(true)
     useSystemUi.getState().hide()
   })
   it('Planet People on Earth shows Home / Working Space and opens no window', () => {

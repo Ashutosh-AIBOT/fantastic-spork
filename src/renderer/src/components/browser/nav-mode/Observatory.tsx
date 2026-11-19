@@ -3,7 +3,6 @@ import { factsOf } from '../../../../../shared/planet-facts'
 import { planetsOf } from '../../../../../shared/cosmos'
 import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
 import { ModalShell } from '../../../layout/ModalShell'
-import { useSystemUi } from '../../../lib/system-ui'
 import { ComingSoon, PlanetStats } from './PlanetPages'
 
 const PAGES: ReadonlyArray<{ id: ObservatoryView; icon: string; name: string }> = [
@@ -37,7 +36,7 @@ export function Observatory(): React.JSX.Element | null {
   const shown = PAGES.find((p) => p.id === page)
   const choose = (id: ObservatoryView): void => {
     setView(id); setOpen(false)
-    if (id === 'system' && canLive) { setPage(null); useSystemUi.getState().show(); return }
+    if (id === 'system' && canLive) { setPage(null); return }
     setPage(id === 'people' && canLive ? null : id)
   }
   return (
