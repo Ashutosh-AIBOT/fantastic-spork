@@ -10,6 +10,10 @@ files:
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  # Only the built app ships: no tests, docs, notes, scratch files, agent skills or scripts.
+  - '!{tests,docs,scripts,.agents,.scratch,.superpowers,.claude,.github,dist}/**'
+  - '!{run.sh,launch-cosmic.sh,skills-lock.json,vitest.config.ts,STRUCTURE.md,GLOSSARY.md,AGENTS.md,CLAUDE.md}'
+  - '!**/*.tsbuildinfo'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
 asarUnpack:
   - resources/**
