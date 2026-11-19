@@ -63,6 +63,16 @@ One day everything I possess may return to nothing, and everything I achieve may
   {
     id: 'quote-9',
     text: `Half Demon, Half Buddha — yes, that's exactly it. We can be both. And in Zen teaching, there's a saying: ‘When you encounter the Buddha, kill the Buddha.’ There is no Buddha outside of you, and there is no Demon outside of you.`
+  },
+  {
+    id: 'quote-10',
+    text: `Foolish — the entire world is foolish. Everyone believes in their own goodness until life forces them to choose it.
+
+It is easy to speak the truth when a lie brings you no advantage. It is simple to be loyal when no greater benefit tempts you. It requires no effort to be kind when you are treated kindly in return. You see, the morality of most people is not built on strength of will, but on the absence of true opposition — on circumstances.
+
+The ego is a clever thing. It dresses up comfort and convenience as righteousness. The true morality of a person is not proven in calm waters; it is proven when the storm hits — when upholding your so-called principles comes with a price.
+
+So do not boast of your integrity. Wait until you are in a situation where doing the right thing truly hurts you. That is the only moment of clarity, when you see the fragile illusion of yourself for what it really is!`
   }
 ]
 

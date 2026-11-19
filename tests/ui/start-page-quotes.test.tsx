@@ -105,9 +105,9 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const refreshBtn = screen.getByTestId('cosmic-quote-refresh-btn')
     const quoteElement = screen.getByTestId('cosmic-quote-text')
 
-    // Cycle through quotes until "An Old Story" appears (there are 9 quotes)
+    // Cycle through quotes until "An Old Story" appears (there are 10 quotes)
     let found = false
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
       if (quoteElement.textContent?.includes('In the rabbit and the turtle story')) {
         found = true
         break
@@ -130,7 +130,7 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const quoteElement = screen.getByTestId('cosmic-quote-text')
 
     let found = false
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
       if (quoteElement.textContent?.includes('A beauty is not easy to pursue')) {
         found = true
         break
@@ -150,7 +150,7 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const quoteElement = screen.getByTestId('cosmic-quote-text')
 
     let found = false
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
       if (quoteElement.textContent?.includes('Love is not easy to define')) {
         found = true
         break
@@ -167,23 +167,23 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     expect(quoteElement.textContent).toContain('So if you have that person, the one for whom you feel it, you are the lucky one. Try your best. Not because love requires it, but because it is the only thing that feels right.')
   })
 
-  it('cycles through all 9 quotes in sequence and updates counter badge', () => {
+  it('cycles through all 10 quotes in sequence and updates counter badge', () => {
     render(<StartPage onNavigate={vi.fn()} />)
 
     const refreshBtn = screen.getByTestId('cosmic-quote-refresh-btn')
     const quoteElement = screen.getByTestId('cosmic-quote-text')
     const counterElement = screen.getByTestId('cosmic-quote-counter')
 
-    expect(counterElement.textContent).toMatch(/\([1-9]\/9\)/)
+    expect(counterElement.textContent).toMatch(/\(([1-9]|10)\/10\)/)
 
     const seenQuotes = new Set<string>()
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
       seenQuotes.add(quoteElement.textContent || '')
       fireEvent.click(refreshBtn)
     }
 
-    // All 9 distinct quotes must be reached in a 9-step cycle
-    expect(seenQuotes.size).toBe(9)
+    // All 10 distinct quotes must be reached in a 10-step cycle
+    expect(seenQuotes.size).toBe(10)
   })
 
   it('shows quote 8 about time, applause and choosing the next step', () => {
@@ -191,7 +191,7 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const refreshBtn = screen.getByTestId('cosmic-quote-refresh-btn')
     const quoteElement = screen.getByTestId('cosmic-quote-text')
     let found = false
-    for (let i = 0; i < 9 && !found; i++) { if (quoteElement.textContent?.includes('Time will erase the names people praise')) found = true; else fireEvent.click(refreshBtn) }
+    for (let i = 0; i < 10 && !found; i++) { if (quoteElement.textContent?.includes('Time will erase the names people praise')) found = true; else fireEvent.click(refreshBtn) }
     expect(found).toBe(true)
     expect(quoteElement.textContent).toContain('Kingdoms will crumble and legends will fade, while yesterday\'s heroes become shadows and shade.')
     expect(quoteElement.textContent).toContain('what remains when the applause disappears? What survives the passing of decades and years?')
@@ -204,10 +204,23 @@ describe('StartPage Minimal Quotes & Logo Experience', () => {
     const refreshBtn = screen.getByTestId('cosmic-quote-refresh-btn')
     const quoteElement = screen.getByTestId('cosmic-quote-text')
     let found = false
-    for (let i = 0; i < 9 && !found; i++) { if (quoteElement.textContent?.includes('Half Demon, Half Buddha')) found = true; else fireEvent.click(refreshBtn) }
+    for (let i = 0; i < 10 && !found; i++) { if (quoteElement.textContent?.includes('Half Demon, Half Buddha')) found = true; else fireEvent.click(refreshBtn) }
     expect(found).toBe(true)
     expect(quoteElement.textContent).toContain("Half Demon, Half Buddha — yes, that's exactly it. We can be both.")
     expect(quoteElement.textContent).toContain('‘When you encounter the Buddha, kill the Buddha.’')
     expect(quoteElement.textContent).toContain('There is no Buddha outside of you, and there is no Demon outside of you.')
+  })
+
+  it('shows quote 10 about morality that is only proven in the storm', () => {
+    render(<StartPage onNavigate={vi.fn()} />)
+    const refreshBtn = screen.getByTestId('cosmic-quote-refresh-btn')
+    const quoteElement = screen.getByTestId('cosmic-quote-text')
+    let found = false
+    for (let i = 0; i < 10 && !found; i++) { if (quoteElement.textContent?.includes('Foolish — the entire world is foolish.')) found = true; else fireEvent.click(refreshBtn) }
+    expect(found).toBe(true)
+    expect(quoteElement.textContent).toContain('Everyone believes in their own goodness until life forces them to choose it.')
+    expect(quoteElement.textContent).toContain('It requires no effort to be kind when you are treated kindly in return.')
+    expect(quoteElement.textContent).toContain('The ego is a clever thing. It dresses up comfort and convenience as righteousness.')
+    expect(quoteElement.textContent).toContain('you see the fragile illusion of yourself for what it really is!')
   })
 })
