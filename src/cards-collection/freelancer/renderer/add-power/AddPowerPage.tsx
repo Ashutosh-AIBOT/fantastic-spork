@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import type { PowerRow as Row } from '../../../../shared/contracts/collections'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
+import { FollowingFeed } from './FollowingFeed'
 import { FolderView } from './FolderView'
 import { PowerTree } from './PowerTree'
 import { nodeAt, onCount, ROOT } from './tree-model'
@@ -18,6 +19,7 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
   const { view, loading, error, saving, reload, toggle } = usePowers(project.id)
   const api = useMemo(() => cardScope(project.id), [project.id])
   const scraping = useScraping(api, reload)
+  const [tab, setTab] = useState<'powers' | 'news'>('powers')
   const [path, setPath] = useState<string[]>(START)
   const [open, setOpen] = useState<Set<string>>(new Set(['', 'suites-collection', 'suites-collection/full-control']))
   const rows = useMemo(() => new Map((view?.powers ?? []).map((p): [string, Row] => [p.id, p])), [view])
@@ -31,6 +33,11 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
         <h4>Add Power</h4>
         <p>Switch on what this card may use. With a power off, Xomni tells you it is not added and does nothing on that site.</p>
       </header>
+      <nav className="powers-crumbs" aria-label="Add Power views">
+        <button type="button" aria-pressed={tab === 'powers'} onClick={() => setTab('powers')}>Powers</button>
+        <button type="button" aria-pressed={tab === 'news'} onClick={() => setTab('news')}>What's new</button>
+      </nav>
+      {tab === 'news' ? <FollowingFeed projectId={project.id} refreshKey={scraping.view?.overrides} /> : <>
       <div className="powers-root" data-testid="all-scrapping-banner">
         <span aria-hidden>📁</span><b>All-Scrapping</b><span className="powers-hint">everything that collects information, as it is on the disk</span>
         {total ? <span className="powers-count">{total.on} of {total.total} powers on</span> : null}
@@ -48,6 +55,7 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
           ) : null}
         </div>
       </div>
+      </>}
     </section>
   )
 }

@@ -25,7 +25,7 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
 }
 
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
-export function registerWebsiteScrapersIpc(userData: string): () => void {
+export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>> } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {
   const root = join(userData, 'website-scrapers')
   const file = (key: string): string => join(root, key)
   const io = {
@@ -43,7 +43,7 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
     const limiter = new RateLimiter(2000, 4)
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
-      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false,
+      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, followed: opts.followed,
       load: async (id) => loaders[id] ? adaptSite(id, await loaders[id]!(), RUNG(id)) : createGenericScraper(registry.sites.find((s) => s.id === id)!),
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
@@ -64,5 +64,5 @@ export function registerWebsiteScrapersIpc(userData: string): () => void {
   handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(String(id))))
   handleInvoke(IpcChannels.WebsiteScrapersItems, (id: string) => reply(() => get().items(String(id))))
   handleInvoke(IpcChannels.WebsiteScrapersSetEnabled, (p: { siteId: string; enabled: boolean }) => reply(async () => { await get().setEnabled(String(p?.siteId), p?.enabled === true); return null }))
-  return () => { if (timer) clearInterval(timer); service?.stop() }
+  return { stop: () => { if (timer) clearInterval(timer); service?.stop() }, service: () => service, scopeOn: () => (id) => scope?.on(id) ?? false }
 }

@@ -79,3 +79,9 @@ export interface ScrapingView {
 
 /** Switch a group (`g:03`), a domain (`d:031`) or a website (`s:<id>`) on or off for one card. */
 export interface ScrapingToggleRequest { projectId: string; key: string; on: boolean }
+
+/** One stored item from a website a card follows. */
+export interface FeedItem { title: string; url: string; site: string; siteId: string; domain: number; at: string; isNew: boolean }
+export interface ScrapingFeed { items: FeedItem[]; total: number; newToday: number; followed: number }
+export interface ScrapingFeedRequest { projectId: string; domain?: number; q?: string; newOnly?: boolean; limit?: number }
+export interface ScrapingAskRequest { projectId: string; message: string }

@@ -1,0 +1,15 @@
+import { IpcChannels } from '../../shared/ipc-contract'
+import { handleInvoke } from '../ipc/handle'
+import type { MonitorStore } from '../dashboard/monitor-store'
+import { registerWebsiteScrapersIpc } from '../website-scrapers'
+import { createFollowing, followedByAny } from './following'
+import type { createScrapingHandlers } from './scraping-handlers'
+
+/** Starts the website scrapers (read first what cards follow) and answers a card's feed and questions about it. Returns the stop function. */
+export function wireScraping(userData: string, store: Pick<MonitorStore, 'listProjects'>, sc: ReturnType<typeof createScrapingHandlers>): () => void {
+  const scrapers = registerWebsiteScrapersIpc(userData, { followed: async () => followedByAny(await store.listProjects()) })
+  const f = createFollowing({ store, service: scrapers.service, scopeOn: scrapers.scopeOn, toggle: (projectId, key, on) => sc.toggle({ projectId, key, on }) })
+  handleInvoke(IpcChannels.CollectionsScrapingFeed, f.feed)
+  handleInvoke(IpcChannels.CollectionsScrapingAsk, f.ask)
+  return scrapers.stop
+}

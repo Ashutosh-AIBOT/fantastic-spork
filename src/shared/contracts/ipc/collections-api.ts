@@ -1,5 +1,5 @@
 import type {
-  CollectionsResult, PowerSetRequest, PowersView, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
+  CollectionsResult, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
 
 /** One line of the Google session check: what was checked, whether it passed, and the plain detail (counts only, never cookie values or accounts). */
@@ -14,6 +14,10 @@ export interface CollectionsApi {
   /** The websites of one domain with whether the card follows each. */
   scrapingSites: (req: { projectId: string; domain: number }) => Promise<CollectionsResult<ScrapingSite[]>>
   scrapingToggle: (req: ScrapingToggleRequest) => Promise<CollectionsResult<ScrapingView>>
+  /** Stored items from the websites a card follows, newest first. */
+  scrapingFeed: (req: ScrapingFeedRequest) => Promise<CollectionsResult<ScrapingFeed>>
+  /** Ask the card's agent about what it follows. */
+  scrapingAsk: (req: ScrapingAskRequest) => Promise<CollectionsResult<string>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>

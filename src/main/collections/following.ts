@@ -1,0 +1,84 @@
+import type { CollectionsResult, FeedItem, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest } from '../../shared/contracts/collections'
+import type { DashboardProject } from '../../shared/dashboard-contract'
+import { ask, siteOn, summarize } from '../../shared/scraping'
+import { DOMAINS } from '../../All-Scrapping/catalog.generated'
+import { registry, type ScraperService } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
+import type { MonitorStore } from '../dashboard/monitor-store'
+import { scopeIndex } from './scraping-handlers'
+
+export interface FollowingDeps {
+  store: Pick<MonitorStore, 'listProjects'>
+  service: () => ScraperService | null
+  /** Is this website switched on for reading (Settings → Domain scrapers)? */
+  scopeOn: () => (siteId: string) => boolean
+  toggle: (projectId: string, key: string, on: boolean) => Promise<unknown>
+  now?: () => number
+}
+
+const DAY = 86_400_000
+const ok = <T>(value: T): CollectionsResult<T> => ({ ok: true, value })
+const fail = (e: unknown): CollectionsResult<never> => ({ ok: false, error: e instanceof Error ? e.message : String(e) })
+const nameOf = new Map(registry.sites.map((s) => [s.id, s.name]))
+
+/** What a card follows: the stored items of its websites (newest first) and the card's agent that answers questions about them. */
+export function createFollowing(deps: FollowingDeps) {
+  const now = deps.now ?? Date.now
+  const find = async (id: unknown): Promise<DashboardProject> => {
+    const p = (await deps.store.listProjects()).find((x) => x.id === id)
+    if (!p) throw new Error('This project no longer exists.')
+    return p
+  }
+  const followed = (p: DashboardProject): string[] => { const o = p.scraping?.overrides ?? {}; return [...scopeIndex().domainOfSite.keys()].filter((id) => siteOn(o, scopeIndex(), id)) }
+
+  async function feed(p: DashboardProject, req: Omit<ScrapingFeedRequest, 'projectId'>): Promise<ScrapingFeed> {
+    const svc = deps.service(); const index = scopeIndex()
+    const ids = followed(p).filter((id) => req.domain === undefined || index.domainOfSite.get(id) === req.domain)
+    const all: FeedItem[] = []
+    if (svc) for (let i = 0; i < ids.length; i += 40) {
+      await Promise.all(ids.slice(i, i + 40).map(async (id) => {
+        for (const it of await svc.items(id)) all.push({ title: it.title, url: it.url, site: nameOf.get(id) ?? id, siteId: id, domain: index.domainOfSite.get(id) ?? 0, at: it.publishedAt ?? it.fetchedAt, isNew: now() - Date.parse(it.fetchedAt) < DAY })
+      }))
+    }
+    const words = (req.q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+    const hit = all.filter((i) => words.every((w) => `${i.title} ${i.site}`.toLowerCase().includes(w)))
+    const shown = hit.filter((i) => !req.newOnly || i.isNew).sort((a, b) => b.at.localeCompare(a.at))
+    return { items: shown.slice(0, Math.min(200, req.limit ?? 50)), total: hit.length, newToday: hit.filter((i) => i.isNew).length, followed: ids.length }
+  }
+
+  return {
+    async feed(req: ScrapingFeedRequest): Promise<CollectionsResult<ScrapingFeed>> {
+      try { return ok(await feed(await find(req?.projectId), req ?? ({} as ScrapingFeedRequest))) } catch (e) { return fail(e) }
+    },
+    async ask(req: ScrapingAskRequest): Promise<CollectionsResult<string>> {
+      try {
+        const p = await find(req?.projectId); const index = scopeIndex()
+        const sum = summarize(p.scraping?.overrides ?? {}, index)
+        const doms = Object.values(sum.domains)
+        return ok(await ask(String(req.message ?? ''), {
+          domains: DOMAINS, sites: registry.sites.filter((s) => index.domainOfSite.has(s.id)),
+          overview: () => ({ on: doms.reduce((a, c) => a + c.on, 0), total: doms.reduce((a, c) => a + c.total, 0), domains: doms.filter((c) => c.on > 0).length }),
+          latest: async (o) => { const f = await feed(p, o); return { total: f.total, newToday: f.newToday, items: f.items.map((i) => ({ title: i.title, url: i.url, site: i.site, fetchedAt: i.at })) } },
+          failing: async () => {
+            const svc = deps.service(); if (!svc) return []
+            const mine = new Set(followed(p)); const out: Array<{ name: string; why: string }> = []
+            for (const n of new Set([...mine].map((id) => index.domainOfSite.get(id)!))) for (const r of await svc.listDomain(n)) if (mine.has(r.id) && (r.health.health === 'broken' || r.health.health === 'blocked')) out.push({ name: r.name, why: r.health.reason ?? r.health.health })
+            return out
+          },
+          refresh: async (domain) => {
+            const svc = deps.service(); const on = deps.scopeOn()
+            const ids = followed(p).filter((id) => (domain === null || index.domainOfSite.get(id) === domain) && on(id))
+            return { queued: svc ? svc.refresh(ids) : 0, notOn: ids.length === 0 && followed(p).length > 0 }
+          },
+          unfollow: async (id) => { await deps.toggle(p.id, `s:${id}`, false) }
+        }))
+      } catch (e) { return fail(e) }
+    }
+  }
+}
+
+/** Every website some card follows (the scheduler reads these first). */
+export function followedByAny(projects: readonly DashboardProject[]): Set<string> {
+  const index = scopeIndex(); const out = new Set<string>()
+  for (const p of projects) { const o = p.scraping?.overrides; if (!o || Object.keys(o).length === 0) continue; for (const id of index.domainOfSite.keys()) if (siteOn(o, index, id)) out.add(id) }
+  return out
+}

@@ -17,6 +17,8 @@ export interface ServiceDeps {
   /** Sites with no scraper of their own (read by the generic reader): run only while `scopeOn` says so. */
   pool?: readonly SiteSummaryRecord[]
   scopeOn?: (siteId: string) => boolean
+  /** Websites some card follows: they are read first. */
+  followed?: () => Promise<ReadonlySet<string>>
   /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
   load(siteId: string): Promise<SiteScraper>
   /** Small saved settings (which sites are switched off). */
@@ -69,6 +71,8 @@ export function createScraperService(deps: ServiceDeps) {
       queue.enqueue(siteId, 'manual'); await queue.idle()
       return (await deps.store.runs(siteId))[0] ?? null
     },
+    /** Read these websites now, ahead of the scheduled ones (only ones the service knows). Returns how many were queued. */
+    refresh(ids: readonly string[]): number { const known = ids.filter((id) => byId.has(id)); known.forEach((id) => queue.enqueue(id, 'manual')); return known.length },
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
     items: (siteId: string): Promise<ScrapeItem[]> => deps.store.items(siteId),
     async setEnabled(siteId: string, on: boolean): Promise<void> {
@@ -83,7 +87,9 @@ export function createScraperService(deps: ServiceDeps) {
         const last = (await deps.store.runs(s.id))[0]?.at ?? startedAt
         if (nextRunAfter(s.id, DEFAULT_SCHEDULE, last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
       }
-      for (const s of deps.pool ?? []) {
+      const mine = (await deps.followed?.()) ?? new Set<string>()
+      const ordered = [...(deps.pool ?? [])].sort((a, b) => Number(mine.has(b.id)) - Number(mine.has(a.id)))
+      for (const s of ordered) {
         if (!deps.scopeOn?.(s.id) || running.has(s.id)) continue
         const runs = await deps.store.runs(s.id)
         const last = runs[0]?.at
