@@ -1,6 +1,7 @@
 import React from 'react'
 import { JOB_LAYOUT_OPTIONS, JOB_LAYOUTS, DEFAULT_JOB_LAYOUT, BASE_APP_PRESETS, type BaseAppLayoutKey } from '../../../../../shared/base-app-presets'
 import { LAYOUT_OPTIONS } from './layout-options'
+import { SessionAuditSection } from './SessionAuditSection'
 import type { SettingsCtx } from './use-settings-state'
 
 interface Section { id: string; icon: string; title: string; note: string; setting: 'baseAppLayout' | 'jobCardLayout'; options: ReadonlyArray<{ value: BaseAppLayoutKey; label: string }>; tabs: (k: BaseAppLayoutKey) => string[] }
@@ -34,6 +35,7 @@ export function CardDefaultsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
           </section>
         )
       })}
+      <SessionAuditSection />
     </div>
   )
 }

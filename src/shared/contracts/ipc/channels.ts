@@ -173,6 +173,7 @@ export const IpcChannels = {
   CollectionsPowersList: 'collections:powers-list',
   CollectionsPowersSet: 'collections:powers-set',
   CollectionsTraceRead: 'collections:trace-read',
+  CollectionsSessionsAudit: 'collections:sessions-audit',
   CollectionsTabKeysList: 'collections:tab-keys-list',
   CollectionsTabKeySet: 'collections:tab-key-set',
   PeopleList: 'people:list',

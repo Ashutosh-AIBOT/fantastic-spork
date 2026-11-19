@@ -2,7 +2,7 @@ import { session as electronSession } from 'electron'
 import { APP_IDS, DEFAULT_APP_ID } from '../../shared/types'
 import { log } from '../logging'
 import { partitionOfCardTab } from './card-session-registry'
-import { syncGoogleCookiesBetween, watchPartitionForGoogleAuthUpdates } from './google-session-sync'
+import { isGoogleCookieDomain, syncGoogleCookiesBetween, watchPartitionForGoogleAuthUpdates } from './google-session-sync'
 import { partitionForCard, partitionForProfile } from './session-partition'
 
 export interface CardRef { id: string; profileId?: string }
@@ -13,10 +13,20 @@ export const partitionForCardWeb = (cardId: string): string => partitionOfCardTa
 /** Every session of a card that must hold the profile's Google login: the web session and the Slack, Teams and WhatsApp sessions. A suite's power plays no part. */
 export const cardSessions = (cardId: string): string[] => [partitionForCardWeb(cardId), ...APP_IDS.map((a) => partitionForCard(cardId, a))]
 
+/** The profile sessions its Google login may live in: Slack first, then Teams and WhatsApp. */
+export const profileSessions = (profileId: string): string[] => [DEFAULT_APP_ID, ...APP_IDS.filter((a) => a !== DEFAULT_APP_ID)].map((a) => partitionForProfile(profileId, a))
+
+/** The profile session that actually holds a Google login (the first that has Google cookies), or the Slack one when none has. */
+export async function googleSourceOf(profileId: string): Promise<string> {
+  const all = profileSessions(profileId)
+  for (const p of all) if ((await electronSession.fromPartition(p).cookies.get({})).some((c) => isGoogleCookieDomain(c.domain ?? ''))) return p
+  return all[0]
+}
+
 /** Copy the profile's Google login into the card's web session (and, with `all`, its platform sessions). Waits, so a page loaded after this already has it. Returns how many cookies changed. */
 export async function seedCard(profileId: string, cardId: string, all = true): Promise<number> {
   if (!profileId || !cardId) return 0
-  const src = partitionForProfile(profileId, DEFAULT_APP_ID)
+  const src = await googleSourceOf(profileId)
   let n = 0
   for (const dst of all ? cardSessions(cardId) : [partitionForCardWeb(cardId)]) n += await syncGoogleCookiesBetween(src, dst)
   return n
@@ -44,12 +54,13 @@ export function startCardSessionSync(listCards: () => Promise<CardRef[]>, everyM
       if (!card.profileId) continue
       if (!watchedCards.has(card.id)) {
         const first = await seedCard(card.profileId, card.id)
-        watchedCards.set(card.id, watchPartitionForGoogleAuthUpdates(partitionForCardWeb(card.id), () => { void syncGoogleCookiesBetween(partitionForCardWeb(card.id), partitionForProfile(card.profileId!, DEFAULT_APP_ID)).catch(() => undefined) }))
+        watchedCards.set(card.id, watchPartitionForGoogleAuthUpdates(partitionForCardWeb(card.id), () => { void googleSourceOf(card.profileId!).then((src) => syncGoogleCookiesBetween(partitionForCardWeb(card.id), src)).catch(() => undefined) }))
         if (first > 0) log.info('card web session ready', { cardId: card.id, seeded: first, googleAccounts: await googleAccountsIn(partitionForCardWeb(card.id)) })
       }
       if (!watchedProfiles.has(card.profileId)) {
         const profileId = card.profileId
-        watchedProfiles.set(profileId, watchPartitionForGoogleAuthUpdates(partitionForProfile(profileId, DEFAULT_APP_ID), () => { void cardsOf(profileId).then((cs) => Promise.all(cs.map((c) => seedCard(profileId, c.id)))).catch(() => undefined) }))
+        const offs = profileSessions(profileId).map((p) => watchPartitionForGoogleAuthUpdates(p, () => { void cardsOf(profileId).then((cs) => Promise.all(cs.map((c) => seedCard(profileId, c.id)))).catch(() => undefined) }))
+        watchedProfiles.set(profileId, () => offs.forEach((off) => off()))
       }
     }
   }

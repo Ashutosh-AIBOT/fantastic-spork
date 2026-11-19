@@ -31,7 +31,7 @@ vi.mock('electron', () => ({
 }))
 vi.mock('../../src/main/logging', () => ({ log: { info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() } }))
 
-import { cardSessions, googleAccountsIn, partitionForCardWeb, seedCard, startCardSessionSync } from '../../src/main/profiles/card-web-sync'
+import { cardSessions, googleAccountsIn, googleSourceOf, partitionForCardWeb, profileSessions, seedCard, startCardSessionSync } from '../../src/main/profiles/card-web-sync'
 
 const PROFILE = 'persist:profile-p1-slack'
 const google = (name: string, value: string): C => ({ name, value, domain: '.google.com', path: '/', secure: true, httpOnly: true, session: false, expirationDate: 2_000_000_000, sameSite: 'no_restriction' })
@@ -98,4 +98,23 @@ describe('keeping cards in step', () => {
 describe('asking Google if the session is signed in', () => {
   it('counts the accounts only', async () => { expect(await googleAccountsIn('persist:card-c1-web')).toBe(1); accountsJson = '["gaia.l.a.r",[]]'; expect(await googleAccountsIn('persist:card-c1-web')).toBe(0) })
   it('null when Google cannot be asked', async () => { accountsJson = '<html>'; expect(await googleAccountsIn('persist:card-c1-web')).toBeNull() })
+})
+
+describe('where the profile keeps its Google login', () => {
+  it('looks at Slack, then Teams, then WhatsApp, and uses the first that has Google cookies', async () => {
+    expect(profileSessions('p1')).toEqual(['persist:profile-p1-slack', 'persist:profile-p1-teams', 'persist:profile-p1-whatsapp'])
+    expect(await googleSourceOf('p1')).toBe('persist:profile-p1-slack')
+    store('persist:profile-p1-whatsapp').push(google('SID', 'w')); expect(await googleSourceOf('p1')).toBe('persist:profile-p1-whatsapp')
+    store('persist:profile-p1-teams').push(google('SID', 't')); expect(await googleSourceOf('p1')).toBe('persist:profile-p1-teams')
+  })
+  it('a card is seeded from that session', async () => {
+    store('persist:profile-p1-teams').push(google('SID', 'from-teams'))
+    await seedCard('p1', 'c1'); for (const p of cardSessions('c1')) expect(store(p).find((c) => c.name === 'SID')?.value).toBe('from-teams')
+  })
+  it('a login made in a card tab goes back to the session that holds the profile login', async () => {
+    vi.useFakeTimers(); store('persist:profile-p1-teams').push(google('SID', 't'))
+    const stop = startCardSessionSync(async () => [{ id: 'c1', profileId: 'p1' }]); await vi.advanceTimersByTimeAsync(10)
+    await (await import('electron')).session.fromPartition('persist:card-c1-web').cookies.set({ url: 'https://accounts.google.com/', name: 'SID', value: 'tab-login', domain: '.google.com', path: '/', secure: true, expirationDate: 2_000_000_000 })
+    await vi.advanceTimersByTimeAsync(2000); expect(store('persist:profile-p1-teams').find((c) => c.name === 'SID')?.value).toBe('tab-login'); stop()
+  })
 })

@@ -1,3 +1,4 @@
+import { logSessionAudit, runSessionAudit } from '../profiles/card-session-audit'
 import { startCardSessionSync } from '../profiles/card-web-sync'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { ChildAgents } from '../../xomni'
@@ -44,7 +45,11 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const sync = (project: Parameters<typeof syncCardAgents>[0]): void => {
     try { syncCardAgents(project, { agents, slackPort }) } catch (err) { log.warn('could not update card agents', { error: String(err) }) }
   }
-  startCardSessionSync(() => deps.monitorStore.listProjects().then((ps) => ps.map((p) => ({ id: p.id, profileId: p.profileId }))))
+  const cards = (): Promise<Array<{ id: string; profileId?: string }>> => deps.monitorStore.listProjects().then((ps) => ps.map((p) => ({ id: p.id, profileId: p.profileId })))
+  startCardSessionSync(cards)
+  // The copy engine tests itself at every start; with COSMIC_SESSION_AUDIT=1 every card and every open tab is checked too, 25 s after start.
+  void logSessionAudit().catch(() => undefined)
+  if (process.env.COSMIC_SESSION_AUDIT === '1') setTimeout(() => { void cards().then((cs) => logSessionAudit(cs)).catch(() => undefined) }, 25_000)
   void deps.monitorStore.listProjects().then((projects) => projects.forEach(sync)).catch((err) => log.warn('could not start card agents', { error: String(err) }))
   const h = createCollectionsHandlers({ monitorStore: deps.monitorStore, tabKeys: tabKeyStoreFor(deps.dashboardRoot), trace: traceHub.buffer, onPowersChanged: sync })
   handleInvoke(IpcChannels.CollectionsPowersList, h.powersList)
@@ -52,6 +57,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
+  handleInvoke(IpcChannels.CollectionsSessionsAudit, async () => { try { return { ok: true as const, value: await runSessionAudit(await cards()) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
   if (deps.userData) { registerWebsiteScrapersIpc(deps.userData); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
   return { agents }

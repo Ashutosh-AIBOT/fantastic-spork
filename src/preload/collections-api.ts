@@ -7,5 +7,6 @@ export const collectionsApi: CollectionsApi = {
   powersSet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsPowersSet, req),
   traceRead: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTraceRead, req),
   tabKeysList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeysList, projectId),
-  tabKeySet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeySet, req)
+  tabKeySet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeySet, req),
+  auditSessions: () => ipcRenderer.invoke(IpcChannels.CollectionsSessionsAudit)
 }
