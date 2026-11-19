@@ -93,9 +93,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
   }, [projectSources, platform, partitionKey, projectCardId])
 
   if (!open) return null
-
   const isProjectScope = scope === 'project'
-
   const resolvedPlatform = (platform || 'web').toLowerCase()
   const platformIcon = suiteIcon(resolvedPlatform, '🌐')
   const platformLabel = suiteName(resolvedPlatform, 'Web Platform')
@@ -191,9 +189,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
         aria-modal="true"
         aria-labelledby="tab-observability-title"
         style={{
-          width: 'min(1180px, 96vw)',
-          height: 'min(86vh, 760px)',
-          maxHeight: 'min(86vh, 760px)',
+          width: 'min(1560px, 98vw)',
+          height: 'min(95vh, 980px)',
+          maxHeight: 'min(95vh, 980px)',
           padding: 0,
           display: 'flex',
           flexDirection: 'column',
@@ -510,11 +508,12 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               minWidth: 0,
               display: 'flex',
               flexDirection: 'column',
-              overflow: 'hidden',
+              overflowY: 'auto',
               background: '#0d0f17'
             }}
           >
             <SuiteFactsPanel suiteId={scope === 'project' ? null : platform} slot={activeCategory} projectId={projectCardId} />
+            <div style={{ flex: '1 0 auto', minHeight: '78vh', display: 'flex', flexDirection: 'column' }}>
             {activeCategory === 'apis' && (
               <TabApisSection
                 platform={activeSectionPlatform}
@@ -546,6 +545,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 scheduleIntervalMinutes={scheduleIntervalMinutes}
               />
             )}
+            </div>
           </main>
         </div>
       </div>
