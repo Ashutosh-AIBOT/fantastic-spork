@@ -204,6 +204,7 @@ export const IpcChannels = {
   WebsiteScrapersScopeView: 'website-scrapers:scope-view',
   WebsiteScrapersScopeSites: 'website-scrapers:scope-sites',
   WebsiteScrapersScopeToggle: 'website-scrapers:scope-toggle',
+  WebsiteScrapersCandidates: 'website-scrapers:candidates',
   WebsiteScrapersRun: 'website-scrapers:run',
   WebsiteScrapersRuns: 'website-scrapers:runs',
   WebsiteScrapersItems: 'website-scrapers:items',

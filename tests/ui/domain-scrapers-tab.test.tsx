@@ -10,7 +10,7 @@ const run1 = { at: Date.now() - 600000, outcome: 'ok', items: 12, health: 'healt
 
 beforeEach(() => {
   toggle = vi.fn(async () => view(3)); run = vi.fn(async () => ({ ok: true, value: null }))
-  ;(window as any).api = { websiteScrapers: { scopeView: vi.fn(async () => view()), toggle, scopeToggle: toggle, run,
+  ;(window as any).api = { websiteScrapers: { candidates: vi.fn(async () => ({ ok: true, value: [] })), scopeView: vi.fn(async () => view()), toggle, scopeToggle: toggle, run,
     scopeSites: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', host: 'a.org', status: 'pending', on: true, run: run1 }, { id: 'b', name: 'Beta', host: 'b.org', status: 'pending', on: false, run: { ...run1, at: null, outcome: null, items: 0, health: 'degraded', reason: 'Not run yet' } }] })) } }
 })
 afterEach(() => cleanup())
@@ -36,5 +36,21 @@ describe('Domain scrapers (Global Settings)', () => {
     await waitFor(() => expect(run).toHaveBeenCalledWith('a'))
     fireEvent.click(screen.getByLabelText('Beta follow'))
     await waitFor(() => expect(toggle).toHaveBeenCalledWith('s:b', true))
+  })
+})
+
+describe('readers of their own', () => {
+  it('lists websites that would do better with a reader of their own, with the command', async () => {
+    ;(window as any).api.websiteScrapers.candidates = vi.fn(async () => ({ ok: true, value: [{ id: 'acme-org', name: 'Acme', host: 'acme.org', url: 'https://acme.org', domain: 3, need: 'no-feed', why: 'No feed found: it reads only the headline links of the home page.' }] }))
+    render(<DomainScrapersTab />)
+    const box = await screen.findByTestId('reader-candidates')
+    expect(box.textContent).toContain('1 website would do better')
+    expect(box.textContent).toContain('node scripts/new-site.mjs acme-org --feed')
+  })
+  it('shows nothing when none needs it', async () => {
+    ;(window as any).api.websiteScrapers.candidates = vi.fn(async () => ({ ok: true, value: [] }))
+    render(<DomainScrapersTab />)
+    await screen.findByTestId('scraper-groups')
+    expect(screen.queryByTestId('reader-candidates')).toBeNull()
   })
 })

@@ -10,5 +10,6 @@ export const websiteScrapersApi: WebsiteScrapersApi = {
   scopeView: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeView),
   scopeSites: (domain) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeSites, domain),
   scopeToggle: (key, on) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeToggle, { key, on }),
+  candidates: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersCandidates),
   setEnabled: (siteId, enabled) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetEnabled, { siteId, enabled })
 }

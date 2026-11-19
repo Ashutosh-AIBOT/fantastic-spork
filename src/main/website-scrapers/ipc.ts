@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult } from '../../shared/ipc-contract'
 import {
   RateLimiter, adaptSite, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, registry,
-  type ScraperService, type SiteSummaryRecord
+  type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
@@ -44,7 +44,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
       http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, followed: opts.followed,
-      load: async (id) => loaders[id] ? adaptSite(id, await loaders[id]!(), RUNG(id)) : createGenericScraper(registry.sites.find((s) => s.id === id)!),
+      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
@@ -59,6 +59,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
       run: { at: r.lastRun?.at ?? null, outcome: r.lastRun?.outcome ?? null, items: r.itemCount, health: r.health.health, reason: r.health.reason ?? r.lastRun?.reason, nextRunAt: r.nextRunAt, running: r.running } }))
   }))
   handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
+  handleInvoke(IpcChannels.WebsiteScrapersCandidates, () => reply(async () => { await ready; return get().candidates() }))
   handleInvoke(IpcChannels.WebsiteScrapersList, () => reply(() => get().list()))
   handleInvoke(IpcChannels.WebsiteScrapersRun, (id: string) => reply(() => get().runNow(String(id))))
   handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(String(id))))

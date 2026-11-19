@@ -3,6 +3,7 @@ import { deriveHealth, type HealthResult, type RunRecord } from '../health'
 import { nextRunAfter, type Schedule } from '../schedule/plan'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
+import { readerNeed, type ReaderNeed } from './candidates'
 import { createRunQueue } from './queue'
 import { runSite } from './run-site'
 
@@ -73,6 +74,12 @@ export function createScraperService(deps: ServiceDeps) {
     },
     /** Read these websites now, ahead of the scheduled ones (only ones the service knows). Returns how many were queued. */
     refresh(ids: readonly string[]): number { const known = ids.filter((id) => byId.has(id)); known.forEach((id) => queue.enqueue(id, 'manual')); return known.length },
+    /** Websites that are on and read by the generic reader but would do better with a folder of their own. */
+    async candidates(): Promise<Array<{ id: string; name: string; host: string; url: string; domain: number | null } & ReaderNeed>> {
+      const out = []
+      for (const s of deps.pool ?? []) { if (!deps.scopeOn?.(s.id)) continue; const n = readerNeed(await deps.store.runs(s.id)); if (n) out.push({ id: s.id, name: s.name, host: s.host, url: s.url, domain: s.domain, ...n }) }
+      return out
+    },
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
     items: (siteId: string): Promise<ScrapeItem[]> => deps.store.items(siteId),
     async setEnabled(siteId: string, on: boolean): Promise<void> {

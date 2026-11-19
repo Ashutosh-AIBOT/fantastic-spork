@@ -13,6 +13,8 @@ export interface ScraperSiteRow {
 }
 export interface ScraperItem { title: string; url: string; publishedAt: string | null; snippet: string; fetchedAt: string; company?: string; location?: string }
 
+export interface ReaderCandidate { id: string; name: string; host: string; url: string; domain: number | null; need: 'no-feed' | 'broken'; why: string }
+
 /** window.api.websiteScrapers: read-only view of the website scrapers, plus run-now and on/off. */
 export interface WebsiteScrapersApi {
   list: () => Promise<ScraperResult<ScraperSiteRow[]>>
@@ -23,5 +25,7 @@ export interface WebsiteScrapersApi {
   scopeView: () => Promise<ScraperResult<ScrapingView>>
   scopeSites: (domain: number) => Promise<ScraperResult<ScrapingSite[]>>
   scopeToggle: (key: string, on: boolean) => Promise<ScraperResult<ScrapingView>>
+  /** Websites that are on but would do better with a reader of their own. */
+  candidates: () => Promise<ScraperResult<ReaderCandidate[]>>
   setEnabled: (siteId: string, enabled: boolean) => Promise<ScraperResult<null>>
 }

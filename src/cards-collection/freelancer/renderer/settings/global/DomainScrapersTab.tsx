@@ -6,6 +6,7 @@ import { SiteList } from '../../add-power/SiteList'
 import { globalScope } from '../../add-power/scope-api'
 import { TriSwitch } from '../../add-power/TriSwitch'
 import { nodeAt } from '../../add-power/tree-model'
+import { ReaderCandidates } from './ReaderCandidates'
 import { useScraping } from '../../add-power/use-scraping'
 
 const ago = (t: number | null): string => { if (!t) return 'never'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago` }
@@ -38,6 +39,7 @@ export function DomainScrapersTab(): React.JSX.Element {
         <p className="powers-hint">Switch on what the app reads in the background: all of it, a group, a domain or single websites. Each website is read about 3 times a day, politely (robots.txt, one request every 2 seconds per site). Nothing is read until you switch it on. Cards then follow what they need in Add Power.</p>
       </header>
       <div className="powers-root"><span aria-hidden>🕸️</span><b>{total.on} of {total.total} websites on</b></div>
+      <ReaderCandidates refreshKey={`${tick}${JSON.stringify(s.view?.overrides)}`} />
       {s.error ? <div className="powers-error" role="alert">{s.error}</div> : null}
       <nav className="powers-crumbs" aria-label="Where you are">
         <button type="button" onClick={() => { setGroup(null); setDomain(null) }}>Groups</button>
