@@ -5,7 +5,7 @@ import type { TreeNode } from './tree-model'
 import { TriSwitch } from './TriSwitch'
 
 /** The domains of one group: a three-state switch each (all, some, none of its websites), the switch on top does the whole group. */
-export function GroupDomains({ node, group, view, busy, onOpen, onToggle }: { node: TreeNode; group: number; view: ScrapingView | null; busy: boolean; onOpen: (name: string) => void; onToggle: (key: string, on: boolean) => void }): React.JSX.Element {
+export function GroupDomains({ node, group, view, busy, extra, onOpen, onToggle }: { node: TreeNode; group: number; view: ScrapingView | null; busy: boolean; extra?: (domain: number) => React.ReactNode; onOpen: (name: string) => void; onToggle: (key: string, on: boolean) => void }): React.JSX.Element {
   const all = view?.groups[group]
   return (
     <div data-testid="group-domains">
@@ -21,7 +21,7 @@ export function GroupDomains({ node, group, view, busy, onOpen, onToggle }: { no
           return (
             <li key={c.n} className="powers-row" data-testid={`domain-${n}`}>
               <span className="powers-icon" aria-hidden>🌐</span>
-              <span className="powers-name"><button type="button" className="powers-open" onClick={() => onOpen(c.n)}><b>{c.n.replace(/^\d+-/, '').replace(/-/g, ' ')}</b> ▸</button>{c.p ? <small className="powers-reason">{c.p}</small> : null}</span>
+              <span className="powers-name"><button type="button" className="powers-open" onClick={() => onOpen(c.n)}><b>{c.n.replace(/^\d+-/, '').replace(/-/g, ' ')}</b> ▸</button>{c.p ? <small className="powers-reason">{c.p}</small> : null}{extra?.(n)}</span>
               <span className="powers-count">{count ? `${count.on} of ${count.total}` : ''}</span>
               <TriSwitch state={tri(count)} label={`${c.n} websites`} disabled={busy} onChange={(on) => onToggle(`d:${String(n).padStart(3, '0')}`, on)} />
             </li>

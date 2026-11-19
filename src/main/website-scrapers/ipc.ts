@@ -49,7 +49,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     const limiter = new RateLimiter(2000, 4)
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
-      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, followed: opts.followed,
+      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 },
       load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
@@ -64,9 +64,11 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   handleInvoke(IpcChannels.WebsiteScrapersScopeView, () => reply(async () => (await ready).view()))
   handleInvoke(IpcChannels.WebsiteScrapersScopeSites, (domain: number) => reply(async () => {
     await ready
-    return (await get().listDomain(Number(domain))).map((r) => ({ id: r.id, name: r.name, host: r.host, status: r.status, on: r.enabled, ...siteFacts(r.id),
+    return (await get().listDomain(Number(domain))).map((r) => ({ id: r.id, name: r.name, host: r.host, status: r.status, on: r.enabled, ...siteFacts(r.id), rule: scope ? { ...scope.ruleOf(r.id).rule, from: scope.ruleOf(r.id).from } : undefined,
       run: { at: r.lastRun?.at ?? null, outcome: r.lastRun?.outcome ?? null, items: r.itemCount, health: r.health.health, reason: r.health.reason ?? r.lastRun?.reason, nextRunAt: r.nextRunAt, running: r.running } }))
   }))
+  handleInvoke(IpcChannels.WebsiteScrapersRule, (p: { key: string; rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number } | null }) => reply(async () => (await ready).setRule(p?.key, p?.rule ?? null)))
+  handleInvoke(IpcChannels.WebsiteScrapersUpcoming, (limit?: number) => reply(async () => { await ready; return get().upcoming(Number(limit) || 20) }))
   handleInvoke(IpcChannels.WebsiteScrapersPause, (paused: boolean) => reply(async () => (await ready).pause(paused)))
   handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
   handleInvoke(IpcChannels.WebsiteScrapersCandidates, () => reply(async () => { await ready; return get().candidates() }))

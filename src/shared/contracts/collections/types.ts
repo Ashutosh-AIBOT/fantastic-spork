@@ -68,6 +68,8 @@ export interface ScrapingSite {
   /** How many links the website has in the sources, and whether one of them is an India source. */
   links?: number; india?: boolean
   /** Only on the global page: how the last read went, when the next is due, how many items are kept. */
+  /** Global page only: the rule this website follows and where it comes from. */
+  rule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }
   run?: { at: number | null; outcome: string | null; items: number; health: string; reason?: string; nextRunAt: number; running: boolean }
 }
 
@@ -77,6 +79,8 @@ export interface ScrapingView {
   overrides: Record<string, 'on' | 'off'>
   /** Global page only: every website is paused (nothing is read) until this is switched off. */
   paused?: boolean
+  /** Global page only: the schedule rules a person set (`g:`, `d:`, `s:` keys); everything else follows the default. */
+  schedules?: Record<string, { timesPerDay: number; windowStartHour: number; windowEndHour: number }>
   groups: Record<number, { on: number; total: number }>
   domains: Record<number, { on: number; total: number }>
 }

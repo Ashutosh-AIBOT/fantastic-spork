@@ -3,7 +3,7 @@ import { deriveHealth, type HealthResult, type RunRecord } from '../health'
 import { nextRunAfter, type Schedule } from '../schedule/plan'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
-import { readerNeed, type ReaderNeed } from './candidates'
+import { poolViews } from './pool-views'
 import { createRunQueue } from './queue'
 import { runSite } from './run-site'
 
@@ -20,6 +20,8 @@ export interface ServiceDeps {
   scopeOn?: (siteId: string) => boolean
   /** Websites some card follows: they are read first. */
   followed?: () => Promise<ReadonlySet<string>>
+  /** How often a website is read (the schedule machine); the default rule when absent. */
+  scheduleOf?: (siteId: string) => Schedule
   /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
   load(siteId: string): Promise<SiteScraper>
   /** Small saved settings (which sites are switched off). */
@@ -32,11 +34,12 @@ export function createScraperService(deps: ServiceDeps) {
   const startedAt = now()
   const running = new Set<string>()
   const byId = new Map([...deps.sites, ...(deps.pool ?? [])].map((s) => [s.id, s]))
+  const plan = (id: string): Schedule => deps.scheduleOf?.(id) ?? DEFAULT_SCHEDULE
   const poolIds = new Set((deps.pool ?? []).map((s) => s.id))
   const rowOf = async (s: SiteSummaryRecord, enabled: boolean): Promise<SiteRow> => {
     const runs = await deps.store.runs(s.id)
     return { ...s, enabled, running: running.has(s.id), health: deriveHealth(runs), lastRun: runs[0] ?? null,
-      nextRunAt: nextRunAfter(s.id, DEFAULT_SCHEDULE, runs[0]?.at ?? startedAt), itemCount: (await deps.store.items(s.id)).length }
+      nextRunAt: nextRunAfter(s.id, plan(s.id), runs[0]?.at ?? startedAt), itemCount: (await deps.store.items(s.id)).length }
   }
   let off: Set<string> | null = null
   const loadOff = async (): Promise<Set<string>> => {
@@ -50,7 +53,7 @@ export function createScraperService(deps: ServiceDeps) {
     running.add(siteId)
     try {
       const scraper = await deps.load(siteId)
-      const site = { ...s, schedule: DEFAULT_SCHEDULE, latestN: poolIds.has(s.id) ? 50 : 100, killSwitch: false, sources: [] } as unknown as SiteRecord
+      const site = { ...s, schedule: plan(s.id), latestN: poolIds.has(s.id) ? 50 : 100, killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
       await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
     } catch (e) {
@@ -75,12 +78,7 @@ export function createScraperService(deps: ServiceDeps) {
     },
     /** Read these websites now, ahead of the scheduled ones (only ones the service knows). Returns how many were queued. */
     refresh(ids: readonly string[]): number { const known = ids.filter((id) => byId.has(id)); known.forEach((id) => queue.enqueue(id, 'manual')); return known.length },
-    /** Websites that are on and read by the generic reader but would do better with a folder of their own. */
-    async candidates(): Promise<Array<{ id: string; name: string; host: string; url: string; domain: number | null } & ReaderNeed>> {
-      const out = []
-      for (const s of deps.pool ?? []) { if (!deps.scopeOn?.(s.id)) continue; const n = readerNeed(await deps.store.runs(s.id)); if (n) out.push({ id: s.id, name: s.name, host: s.host, url: s.url, domain: s.domain, ...n }) }
-      return out
-    },
+    ...poolViews({ pool: deps.pool ?? [], on: (id) => deps.scopeOn?.(id) ?? false, runs: (id) => deps.store.runs(id), plan, now }),
     /** Delete the stored items of websites that are off for everyone. */
     prune: (drop: ReadonlySet<string>): Promise<number> => deps.store.prune(drop),
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
@@ -95,7 +93,7 @@ export function createScraperService(deps: ServiceDeps) {
       for (const s of deps.sites) {
         if (disabled.has(s.id) || running.has(s.id)) continue
         const last = (await deps.store.runs(s.id))[0]?.at ?? startedAt
-        if (nextRunAfter(s.id, DEFAULT_SCHEDULE, last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
+        if (nextRunAfter(s.id, plan(s.id), last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
       }
       const mine = (await deps.followed?.()) ?? new Set<string>()
       const ordered = [...(deps.pool ?? [])].sort((a, b) => Number(mine.has(b.id)) - Number(mine.has(a.id)))
@@ -108,7 +106,7 @@ export function createScraperService(deps: ServiceDeps) {
         // A site that refused (login, check, 403/429) is left alone for a week; one that keeps failing rests a day after five bad runs.
         if (runs[0].outcome === 'blocked' && now() - last < 7 * 86_400_000) continue
         if (runs.length >= 5 && runs.slice(0, 5).every((r) => r.outcome !== 'ok') && now() - last < 86_400_000) continue
-        if (nextRunAfter(s.id, DEFAULT_SCHEDULE, last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
+        if (nextRunAfter(s.id, plan(s.id), last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
       }
       return queued
     },

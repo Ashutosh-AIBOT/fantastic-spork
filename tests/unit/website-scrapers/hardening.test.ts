@@ -57,3 +57,24 @@ describe('pause all reading', () => {
     expect((await b.pause(false)).paused).toBe(false)
   })
 })
+
+describe('the schedule machine', () => {
+  const pool: SiteSummaryRecord[] = ['fast', 'slow'].map((id): SiteSummaryRecord => ({ id, name: id, host: `${id}.org`, url: `https://${id}.org`, kind: 'source', domain: 3, status: 'pending' }))
+  const rules: Record<string, { timesPerDay: number; windowStartHour: number; windowEndHour: number }> = { fast: { timesPerDay: 24, windowStartHour: 0, windowEndHour: 24 }, slow: { timesPerDay: 1, windowStartHour: 9, windowEndHour: 10 } }
+  it('reads each website by its own rule and lists the next reads soonest first', async () => {
+    const t = { v: Date.parse('2026-11-20T10:30:00') }; const store = createLatestStore(mem())
+    for (const id of ['fast', 'slow']) await store.addRun(id, { at: t.v, outcome: 'ok', rung: 'feed', items: 1, newItems: 0, durationMs: 1 })
+    const svc = createScraperService({ http: {} as PoliteHttp, store, sink: () => {}, suiteId: 'x', now: () => t.v, sites: [], pool, scopeOn: () => true, scheduleOf: (id) => rules[id], load: async () => { throw new Error('n/a') }, settings: { read: async () => null, write: async () => undefined } })
+    const next = await svc.upcoming(5)
+    expect(next.map((n) => n.id)).toEqual(['fast', 'slow']); expect(next[0].at).toBeLessThan(t.v + 2 * 3_600_000); expect(next[1].at).toBeGreaterThan(t.v + 12 * 3_600_000)
+    t.v += 90 * 60_000
+    expect(await svc.tick()).toBe(1)
+  })
+  it('the global scope keeps rules across a restart and refuses a bad key', async () => {
+    const io = mem(); const a = await createGlobalScope(io)
+    await a.setRule('d:003', { timesPerDay: 6, windowStartHour: 8, windowEndHour: 20 })
+    const first = registry.sites.find((x) => x.domain === 3)!.id
+    expect((await createGlobalScope(io)).ruleOf(first)).toMatchObject({ from: 'domain', rule: { timesPerDay: 6 } })
+    await expect(a.setRule('nope', null)).rejects.toThrow()
+  })
+})

@@ -16,9 +16,9 @@ describe('run plan', () => {
     expect(runTimes('a', sched, day)).toEqual(runTimes('a', sched, day))
     expect(runTimes('a', sched, day)).not.toEqual(runTimes('b', sched, day))
   })
-  it('clamps the number of runs to 2..5', () => {
-    expect(runTimes('x', { ...sched, timesPerDay: 1 }, day)).toHaveLength(2)
-    expect(runTimes('x', { ...sched, timesPerDay: 50 }, day)).toHaveLength(5)
+  it('clamps the number of runs to 1..24', () => {
+    expect(runTimes('x', { ...sched, timesPerDay: 1 }, day)).toHaveLength(1)
+    expect(runTimes('x', { ...sched, timesPerDay: 50 }, day)).toHaveLength(24)
   })
   it('finds the next run, rolling into tomorrow after the last one', () => {
     const t = runTimes('x', sched, day)

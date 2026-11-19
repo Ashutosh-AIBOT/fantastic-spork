@@ -9,7 +9,7 @@ export function fraction(id: string): number {
   return (h >>> 0) / 4294967296
 }
 
-const runsPerDay = (s: Schedule): number => Math.min(5, Math.max(2, Math.round(s.timesPerDay)))
+const runsPerDay = (s: Schedule): number => Math.min(24, Math.max(1, Math.round(s.timesPerDay)))
 const spanMs = (s: Schedule): number => Math.max(1, s.windowEndHour - s.windowStartHour) * 3_600_000
 
 /** The times (ms since epoch) a site is due on the local day of `day`: evenly spread over the window, shifted by a stable per-site offset. */

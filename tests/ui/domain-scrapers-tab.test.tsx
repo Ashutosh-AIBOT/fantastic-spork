@@ -10,7 +10,7 @@ const run1 = { at: Date.now() - 600000, outcome: 'ok', items: 12, health: 'healt
 
 beforeEach(() => {
   toggle = vi.fn(async () => view(3)); run = vi.fn(async () => ({ ok: true, value: null }))
-  ;(window as any).api = { websiteScrapers: { candidates: vi.fn(async () => ({ ok: true, value: [] })), pauseAll: vi.fn(), scopeView: vi.fn(async () => view()), toggle, scopeToggle: toggle, run,
+  ;(window as any).api = { websiteScrapers: { candidates: vi.fn(async () => ({ ok: true, value: [] })), upcoming: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', at: Date.now() + 3600000 }] })), setRule: vi.fn(async () => ({ ok: true, value: view() })), pauseAll: vi.fn(), scopeView: vi.fn(async () => view()), toggle, scopeToggle: toggle, run,
     scopeSites: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', host: 'a.org', status: 'pending', on: true, run: run1 }, { id: 'b', name: 'Beta', host: 'b.org', status: 'pending', on: false, run: { ...run1, at: null, outcome: null, items: 0, health: 'degraded', reason: 'Not run yet' } }] })) } }
 })
 afterEach(() => cleanup())
@@ -62,5 +62,25 @@ describe('readers of their own', () => {
     render(<DomainScrapersTab />)
     await screen.findByTestId('scraper-groups')
     expect(screen.queryByTestId('reader-candidates')).toBeNull()
+  })
+})
+
+describe('schedule machine', () => {
+  it('shows the one machine with the next reads, and sets the rule of everything', async () => {
+    render(<DomainScrapersTab />)
+    const box = await screen.findByTestId('schedule-machine')
+    expect(await within(box).findByText(/Alpha/)).toBeTruthy()
+    fireEvent.click(within(box).getByRole('button', { name: /3× a day/ }))
+    fireEvent.change(screen.getByLabelText('everything timesPerDay'), { target: { value: '6' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect((window as any).api.websiteScrapers.setRule).toHaveBeenCalledWith('*', { timesPerDay: 6, windowStartHour: 6, windowEndHour: 22 }))
+  })
+  it('sets the rule of a group, and of one website, and can remove it', async () => {
+    const setRule = (window as any).api.websiteScrapers.setRule
+    render(<DomainScrapersTab />)
+    await screen.findByTestId('scraper-groups')
+    fireEvent.click(within(screen.getByTestId('group-1')).getByRole('button', { name: /3× a day/ }))
+    fireEvent.change(screen.getByLabelText('g1 timesPerDay'), { target: { value: '12' } }); fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(setRule).toHaveBeenCalledWith('g:01', expect.objectContaining({ timesPerDay: 12 })))
   })
 })
