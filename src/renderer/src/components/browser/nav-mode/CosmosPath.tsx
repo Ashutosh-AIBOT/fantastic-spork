@@ -2,12 +2,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
 import { UNIVERSE, hasInfo } from '../../../../../shared/cosmos-info'
 import { InfoSection, useInfoShown } from './InfoSection'
-import { useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
+import { useCanLive, useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { NavModeButton } from './NavModeButton'
 import { Observatory } from './Observatory'
 import type { SetupNav } from '../../welcome'
 import { PeopleButton } from './PeopleButton'
+import { SystemButton } from './SystemButton'
 
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
@@ -56,7 +57,9 @@ function Level({ label, items, value, onPick, locked, info }: { label: Label; it
 export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.Element {
   const { path, pick } = useCosmos()
   const shows = useShowsPeople()
-  const peopleView = useObservatory((s) => s.view) === 'people'
+  const view = useObservatory((s) => s.view)
+  const peopleView = view === 'people'
+  const canLive = useCanLive()
   if (setup) {
     // First-time setup: only what the new member has chosen so far shows, read-only; the welcome page is where choices are made.
     const { place } = setup
@@ -78,6 +81,7 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => { useCosmosInfo.getState().close(); pick('planet', id) }} info={path.system} />
       <Observatory />
       {peopleView && path.planet ? <PeopleButton info={path.planet} /> : null}
+      {view === 'system' && canLive && path.planet ? <SystemButton /> : null}
       {shows ? <NavModeButton /> : null}
     </>
   )

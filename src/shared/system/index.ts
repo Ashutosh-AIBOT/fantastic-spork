@@ -1,0 +1,24 @@
+/** The users the system creates itself (nobody can add, rename or remove them). Domains-Lord is built; World Leaders comes later. */
+export interface SystemUser { id: 'domains-lord' | 'world-leaders'; name: string; icon: string; about: string; ready: boolean }
+
+export const SYSTEM_USERS: readonly SystemUser[] = [
+  { id: 'domains-lord', name: 'Domains-Lord', icon: '🌐', ready: true, about: 'Reads the public websites of the 100 knowledge domains and Trending. One workspace for each group, and for each domain one card for every section of its websites.' },
+  { id: 'world-leaders', name: 'World Leaders', icon: '🌍', ready: false, about: 'Follows the world\'s well-known public people. Coming soon.' }
+]
+
+/** One card of the system: a section of the websites of one domain (for example "News and magazines" of Physics). Its Agent and Dashboard are fixed. */
+export interface SystemCardInfo { id: string; name: string; domain: number; domainName: string; section: string; sites: number }
+
+/** One workspace of Domains-Lord: a group of domains (or Trending), with its cards. */
+export interface SystemWorkspace { id: string; name: string; group: number; cards: SystemCardInfo[] }
+
+export interface SystemTree { user: SystemUser; workspaces: SystemWorkspace[]; cards: number }
+
+export const SYSTEM_CARD_PREFIX = 'sys-'
+export const isSystemCardId = (id: unknown): id is string => typeof id === 'string' && id.startsWith(SYSTEM_CARD_PREFIX)
+
+/** "🏛️ Official bodies and primary sources" -> "Official bodies and primary sources"; "3. YouTube and video trends" -> "YouTube and video trends". */
+export const cleanSection = (heading: string): string => heading.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^\d+\.\s*/, '').trim()
+
+export const systemCardId = (domain: number, section: string): string =>
+  `${SYSTEM_CARD_PREFIX}${String(domain).padStart(3, '0')}-${cleanSection(section).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}`

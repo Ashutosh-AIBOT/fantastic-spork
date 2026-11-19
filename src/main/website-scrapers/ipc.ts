@@ -69,6 +69,8 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }))
   handleInvoke(IpcChannels.WebsiteScrapersRule, (p: { key: string; rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number } | null }) => reply(async () => (await ready).setRule(p?.key, p?.rule ?? null)))
   handleInvoke(IpcChannels.WebsiteScrapersUpcoming, (limit?: number) => reply(async () => { await ready; return get().upcoming(Number(limit) || 20) }))
+  handleInvoke(IpcChannels.WebsiteScrapersToggleMany, (p: { ids: string[]; on: boolean }) => reply(async () => { const v = await (await ready).toggleMany(p?.ids, p?.on); get(); return v }))
+  handleInvoke(IpcChannels.WebsiteScrapersScopeStatus, (ids: string[]) => reply(async () => (await ready).status(Array.isArray(ids) ? ids.filter((i) => typeof i === 'string') : [])))
   handleInvoke(IpcChannels.WebsiteScrapersPause, (paused: boolean) => reply(async () => (await ready).pause(paused)))
   handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
   handleInvoke(IpcChannels.WebsiteScrapersCandidates, () => reply(async () => { await ready; return get().candidates() }))

@@ -28,9 +28,9 @@ export const useCosmos = create<CosmosState>((set, get) => ({
   goHome: () => { try { localStorage.setItem(KEY, JSON.stringify(HOME_PATH)) } catch { /* lasts for this run only */ } set({ path: HOME_PATH }) }
 }))
 
-export type ObservatoryView = 'stats' | 'people' | 'growth'
+export type ObservatoryView = 'stats' | 'people' | 'growth' | 'system'
 const VIEW_KEY = 'cosmic:observatory-view'
-const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' ? v : 'people' } catch { return 'people' } }
+const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' || v === 'system' ? v : 'people' } catch { return 'people' } }
 
 /** Which Observatory page is chosen. People is the one that shows Home, working spaces, profiles and cards. Remembered between starts. */
 export const useObservatory = create<{ view: ObservatoryView; setView: (v: ObservatoryView) => void }>((set) => ({

@@ -1,5 +1,7 @@
 [
+  "no-deep-import: main/collections/following.ts -> ../system/system-cards",
   "no-deep-import: main/collections/ipc.ts -> ../hubs/ipc",
+  "no-deep-import: main/collections/scraping-handlers.ts -> ../system/system-cards",
   "no-deep-import: main/profiles/observer-rules.ts -> ../../shared/contracts/profiles/kind",
   "no-deep-import: main/website-scrapers/ipc.ts -> ../collections/scraping-handlers",
   "no-deep-import: main/website-scrapers/scope.ts -> ../collections/scraping-handlers",

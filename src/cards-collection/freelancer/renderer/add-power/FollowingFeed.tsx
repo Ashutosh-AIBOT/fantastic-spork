@@ -4,7 +4,7 @@ import type { ScrapingFeed } from '../../../../shared/contracts/collections'
 const when = (iso: string): string => { const t = Date.parse(iso); return Number.isNaN(t) ? '' : new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric' }) }
 
 /** What is new on the websites this card follows (newest first, searchable), and a box to ask the card's agent about it. */
-export function FollowingFeed({ projectId, refreshKey }: { projectId: string; refreshKey: unknown }): React.JSX.Element {
+export function FollowingFeed({ projectId, refreshKey, show = 'both' }: { projectId: string; refreshKey: unknown; show?: 'both' | 'feed' | 'ask' }): React.JSX.Element {
   const [feed, setFeed] = useState<ScrapingFeed | null>(null)
   const [q, setQ] = useState('')
   const [onlyNew, setOnlyNew] = useState(false)
@@ -23,11 +23,14 @@ export function FollowingFeed({ projectId, refreshKey }: { projectId: string; re
   return (
     <div data-testid="following-feed">
       <div className="powers-root"><span aria-hidden>📰</span><b>{feed ? `${feed.newToday} new today · ${feed.total} stored · ${feed.followed} websites followed` : 'Loading…'}</b></div>
+      {show !== 'feed' ? <>
       <form className="powers-toolbar" onSubmit={(e) => { e.preventDefault(); void send() }}>
         <input aria-label="Ask about what you follow" placeholder='Ask: "what is new in physics", "which sites are failing"' value={question} onChange={(e) => setQuestion(e.target.value)} />
         <button type="submit" disabled={asking || !question.trim()}>{asking ? 'Asking…' : 'Ask'}</button>
       </form>
       {answer ? <pre className="powers-note" data-testid="agent-answer" style={{ whiteSpace: 'pre-wrap' }}>{answer}</pre> : null}
+      </> : null}
+      {show !== 'ask' ? <>
       <div className="powers-toolbar">
         <input aria-label="Search what is new" placeholder="Search titles and websites" value={q} onChange={(e) => setQ(e.target.value)} />
         <label><input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} /> New today</label>
@@ -44,6 +47,7 @@ export function FollowingFeed({ projectId, refreshKey }: { projectId: string; re
           </li>
         ))}
       </ul>
+      </> : null}
     </div>
   )
 }

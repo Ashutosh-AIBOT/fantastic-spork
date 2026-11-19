@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { CosmosPath } from '../../src/renderer/src/components/browser/nav-mode'
 import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { useSystemUi } from '../../src/renderer/src/lib/system-ui'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' }) })
@@ -11,13 +12,21 @@ const choose = (id: string): void => { fireEvent.click(screen.getByTestId('obser
 const pickIn = (button: string, name: RegExp): void => { fireEvent.click(screen.getByTestId(button)); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
 describe('Observatory dropdown', () => {
-  it('sits after Planet and before Home / Working Space, with the three pages, Planet People first chosen', () => {
+  it('sits after Planet and before Home / Working Space, with the pages Planet Stats, Planet People, System and Planet Growth, Planet People first chosen', () => {
     const { container } = render(<CosmosPath />)
     const order = [...container.querySelectorAll('[data-testid="cosmos-planet"],[data-testid="observatory-btn"],[data-testid="nav-mode-btn"]')].map((e) => e.getAttribute('data-testid'))
     expect(order).toEqual(['cosmos-planet', 'observatory-btn', 'nav-mode-btn'])
     expect(screen.getByTestId('observatory-btn').textContent).toContain('Planet People')
     fireEvent.click(screen.getByTestId('observatory-btn'))
-    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '👥 Planet People✓', '📈 Planet Growth'])
+    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '👥 Planet People✓', '🛰️ System', '📈 Planet Growth'])
+  })
+  it('System on Earth opens the System page and shows the System button (Domains-Lord) instead of People, with no Create account', () => {
+    render(<CosmosPath />)
+    choose('system')
+    expect(useSystemUi.getState().open).toBe(true)
+    expect(screen.getByTestId('system-btn').textContent).toContain('Domains-Lord')
+    expect(screen.queryByTestId('people-btn')).toBeNull(); expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
+    useSystemUi.getState().hide()
   })
   it('Planet People on Earth shows Home / Working Space and opens no window', () => {
     render(<CosmosPath />)

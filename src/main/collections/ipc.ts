@@ -13,6 +13,7 @@ import { log } from '../logging'
 import { traceHub } from '../trace'
 import { registerHubsIpc } from '../hubs/ipc'
 import { registerNaukriIpc } from '../naukri'
+import { createSystem } from '../system'
 import { wireScraping } from './scraping-wire'
 import { registerPeopleIpc } from '../people'
 import { createCollectionsHandlers } from './handlers'
@@ -55,7 +56,9 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const h = createCollectionsHandlers({ monitorStore: deps.monitorStore, tabKeys: tabKeyStoreFor(deps.dashboardRoot), trace: traceHub.buffer, onPowersChanged: sync })
   handleInvoke(IpcChannels.CollectionsPowersList, h.powersList)
   handleInvoke(IpcChannels.CollectionsPowersSet, h.powersSet)
-  const sc = createScrapingHandlers(deps.monitorStore, sync)
+  const system = deps.userData ? createSystem(deps.userData) : undefined
+  const sc = createScrapingHandlers(deps.monitorStore, sync, system?.cards)
+  handleInvoke(IpcChannels.CollectionsSystemTree, async () => (system ? { ok: true as const, value: system.tree() } : { ok: false as const, error: 'The system users are not available.' }))
   handleInvoke(IpcChannels.CollectionsScrapingView, sc.view)
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)
@@ -65,6 +68,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
   handleInvoke(IpcChannels.CollectionsSessionsAudit, async () => { try { return { ok: true as const, value: await runSessionAudit(await cards()) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
-  if (deps.userData) { wireScraping(deps.userData, deps.monitorStore, sc); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
+  if (deps.userData) { wireScraping(deps.userData, deps.monitorStore, sc, system?.cards); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
   return { agents }
 }

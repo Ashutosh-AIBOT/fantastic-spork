@@ -4,6 +4,7 @@ import { ask, siteOn, summarize } from '../../shared/scraping'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
 import { registry, type ScraperService } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
+import type { SystemCards } from '../system/system-cards'
 import { scopeIndex } from './scraping-handlers'
 
 export interface FollowingDeps {
@@ -13,6 +14,8 @@ export interface FollowingDeps {
   scopeOn: () => (siteId: string) => boolean
   toggle: (projectId: string, key: string, on: boolean) => Promise<unknown>
   now?: () => number
+  /** The system users' cards (Domains-Lord): found by their id like any card. */
+  system?: SystemCards
 }
 
 const DAY = 86_400_000
@@ -24,6 +27,7 @@ const nameOf = new Map(registry.sites.map((s) => [s.id, s.name]))
 export function createFollowing(deps: FollowingDeps) {
   const now = deps.now ?? Date.now
   const find = async (id: unknown): Promise<DashboardProject> => {
+    if (deps.system?.has(id)) return deps.system.project(id as string)
     const p = (await deps.store.listProjects()).find((x) => x.id === id)
     if (!p) throw new Error('This project no longer exists.')
     return p

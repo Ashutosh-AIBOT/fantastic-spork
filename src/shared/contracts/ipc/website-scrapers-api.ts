@@ -29,6 +29,10 @@ export interface WebsiteScrapersApi {
   setRule: (key: string, rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number } | null) => Promise<ScraperResult<ScrapingView>>
   /** The next reads of the whole schedule machine, soonest first. */
   upcoming: (limit?: number) => Promise<ScraperResult<Array<{ id: string; name: string; at: number }>>>
+  /** Switch many websites on or off for reading at once (the websites of a system card). */
+  toggleMany: (ids: string[], on: boolean) => Promise<ScraperResult<ScrapingView>>
+  /** How many of these websites are switched on for reading. */
+  scopeStatus: (ids: string[]) => Promise<ScraperResult<{ on: number; total: number }>>
   pauseAll: (paused: boolean) => Promise<ScraperResult<ScrapingView>>
   scopeToggle: (key: string, on: boolean) => Promise<ScraperResult<ScrapingView>>
   /** Websites that are on but would do better with a reader of their own. */

@@ -1,3 +1,4 @@
+import type { SystemTree } from '../../system'
 import type {
   CollectionsResult, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
@@ -14,6 +15,8 @@ export interface CollectionsApi {
   /** The websites of one domain with whether the card follows each. */
   scrapingSites: (req: { projectId: string; domain: number }) => Promise<CollectionsResult<ScrapingSite[]>>
   scrapingToggle: (req: ScrapingToggleRequest) => Promise<CollectionsResult<ScrapingView>>
+  /** The system users' workspaces and cards (Domains-Lord). */
+  systemTree: () => Promise<CollectionsResult<SystemTree>>
   /** Every link of one website from the sources. */
   scrapingLinks: (siteId: string) => Promise<CollectionsResult<ScrapingLink[]>>
   /** Stored items from the websites a card follows, newest first. */

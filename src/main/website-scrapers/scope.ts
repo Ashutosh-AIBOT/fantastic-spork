@@ -26,6 +26,14 @@ export async function createGlobalScope(io: { read(k: string): Promise<string | 
       schedules = setRule(schedules, scopeIndex(), key, rule); await save(); return view()
     },
     anyOn: (): boolean => Object.values(overrides).includes('on'),
+    /** Switch many websites on or off in one go (one save): used for the websites of a system card. */
+    async toggleMany(ids: unknown, on: unknown): Promise<ScrapingView> {
+      if (!Array.isArray(ids) || ids.length > 2000 || ids.some((i) => typeof i !== 'string' || !/^[a-z0-9-]+$/.test(i))) throw new Error('That is not a list of websites.')
+      for (const id of ids as string[]) overrides = toggle(overrides, scopeIndex(), `s:${id}`, on === true)
+      await save(); return view()
+    },
+    /** How many of these websites are switched on for reading (pause not counted). */
+    status: (ids: readonly string[]): { on: number; total: number } => ({ on: ids.filter((i) => siteOn(overrides, scopeIndex(), i)).length, total: ids.length }),
     async pause(value: unknown): Promise<ScrapingView> { paused = value === true; await save(); return view() },
     view,
     async toggle(key: unknown, on: unknown): Promise<ScrapingView> {
