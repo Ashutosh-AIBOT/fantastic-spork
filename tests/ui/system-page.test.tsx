@@ -22,7 +22,7 @@ beforeEach(() => {
     websiteScrapers: { scopeStatus: vi.fn(async () => ({ ok: true, value: { on: 0, total: 2 } })), toggleMany }
   }
 })
-afterEach(() => { cleanup(); useSystemUi.setState({ open: false, active: false, ws: 0, card: null }) })
+afterEach(() => { cleanup(); useSystemUi.setState({ open: false, active: false, ws: 0, domain: null, card: null }) })
 
 describe('System page', () => {
   it('shows Domains-Lord with 13 workspaces (here 2) and the cards of the first, grouped by domain; World Leaders is coming', async () => {
@@ -61,6 +61,7 @@ describe('System navbar', () => {
     render(<SystemNav />)
     expect((await screen.findByTestId('system-ws')).textContent).toContain('Universe')
     expect(screen.getByTestId('system-profile').textContent).toContain('Domains-Lord')
+    for (const t of ['system-mode', 'system-domain', 'system-type']) expect(screen.getByTestId(t)).toBeTruthy()
     fireEvent.click(screen.getByTestId('system-ws')); fireEvent.click(screen.getByTestId('system-ws-13'))
     expect(useSystemUi.getState().ws).toBe(1); expect(useSystemUi.getState().open).toBe(false)
     fireEvent.click(screen.getByTestId('system-card')); fireEvent.click(screen.getByTestId('system-card-sys-000-ai'))

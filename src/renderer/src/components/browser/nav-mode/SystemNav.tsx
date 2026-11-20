@@ -21,7 +21,7 @@ function Drop({ testid, icon, label, title, items, fixed }: { testid: string; ic
         <span className="cosmic-navbar-selector-icon">{icon}</span><span className="cosmic-navbar-selector-label">{label}</span>{fixed ? null : <span className="cosmic-navbar-selector-arrow">▾</span>}
       </button>
       {open ? (
-        <div className="cosmic-navbar-dropdown-menu" role="menu">
+        <div className="cosmic-navbar-dropdown-menu" role="menu" style={{ maxHeight: 360, overflowY: "auto" }}>
           {items.map((i) => (
             <button key={i.id} type="button" role="menuitemradio" aria-checked={i.on} data-testid={`${testid}-${i.id}`} className={`cosmic-navbar-dropdown-item${i.on ? ' is-selected' : ''}`} onClick={() => { i.pick(); setOpen(false) }}>
               <span>{i.label}</span>{i.on ? <span className="cosmic-navbar-check">✓</span> : null}
@@ -33,18 +33,24 @@ function Drop({ testid, icon, label, title, items, fixed }: { testid: string; ic
   )
 }
 
-/** After a System user is chosen: its Working Space (the 13 workspaces), Profile (the user itself, fixed) and Card dropdowns, the way a People account has them. Nothing can be created, renamed or deleted here. */
+/** After a System user is chosen: the same dropdowns a People account has (Working Space, Cards mode, Profile, Domain, Card type, Card). They all open and list everything; what the system fixes is only that nothing can be created, renamed or deleted, and the hub mode is not offered. */
 export function SystemNav(): React.JSX.Element | null {
   const { tree } = useSystemTree()
-  const { ws, card, setWs, setCard } = useSystemUi()
+  const { ws, card, domain, setWs, setDomain, setCard } = useSystemUi()
   if (!tree) return null
   const w = tree.workspaces[ws] ?? tree.workspaces[0]
   const user = SYSTEM_USERS[0]
+  const cards = w?.cards ?? []
+  const domains = [...new Map(cards.map((c) => [c.domain, c.domainName])).entries()]
+  const shown = domain === null ? cards : cards.filter((c) => c.domain === domain)
   return (
     <>
       <Drop testid="system-ws" icon="🏢" label={w?.name ?? 'Working Space'} title="System working space" items={tree.workspaces.map((x, i) => ({ id: String(x.group), label: `🏢 ${x.name}`, on: i === ws, pick: () => setWs(i) }))} />
-      <Drop testid="system-profile" icon={user.icon} label={user.name} title="System profile" items={[]} fixed />
-      <Drop testid="system-card" icon="🗂️" label={card ? `${card.domainName} · ${card.section}` : 'Choose a card'} title="System card" items={(w?.cards ?? []).map((c) => ({ id: c.id, label: `🗂️ ${c.domainName} · ${c.section}`, on: card?.id === c.id, pick: () => setCard(c) }))} />
+      <Drop testid="system-mode" icon="🗂️" label="Individual Profile Cards" title="Cards mode" items={[{ id: 'individual', label: '🗂️ Individual Profile Cards · one profile and its cards at a time', on: true, pick: () => undefined }, { id: 'hub', label: '🧩 Profile Card Hub · not used by system users', on: false, pick: () => undefined }]} />
+      <Drop testid="system-profile" icon="🙂" label={user.name} title="Filter by Profile" items={[{ id: 'all', label: '▦ All Profiles', on: false, pick: () => undefined }, { id: 'domains-lord', label: `${user.icon} ${user.name} · system profile`, on: true, pick: () => undefined }]} />
+      <Drop testid="system-domain" icon="🌍" label={domain === null ? 'All Domains' : domains.find(([n]) => n === domain)?.[1] ?? 'All Domains'} title="Show the cards of one knowledge domain" items={[{ id: 'all', label: 'All Domains', on: domain === null, pick: () => setDomain(null) }, ...domains.map(([n, name]) => ({ id: String(n), label: `${n}  ${name}`, on: domain === n, pick: () => setDomain(n) }))]} />
+      <Drop testid="system-type" icon="🌐" label="Domain Scraper" title="Card type" items={[{ id: 'domain', label: '🌐 Domain Scraper · made by the system', on: true, pick: () => undefined }]} />
+      <Drop testid="system-card" icon="🗂️" label={card ? `${card.domainName} · ${card.section}` : 'Choose a card'} title="System card" items={shown.map((c) => ({ id: c.id, label: `🗂️ ${c.domainName} · ${c.section} (${c.sites})`, on: card?.id === c.id, pick: () => setCard(c) }))} />
     </>
   )
 }
