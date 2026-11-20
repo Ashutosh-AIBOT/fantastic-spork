@@ -1,4 +1,5 @@
 import type { BrowserWindow, Rectangle } from 'electron'
+import { IpcChannels } from '../../shared/ipc-contract'
 import { BrowserViewManager } from '../profiles/browser-view-manager'
 import { isSystemId } from './visibility'
 
@@ -9,9 +10,25 @@ const CLOSE_AFTER_MS = 15_000
 /**
  * Website tabs of the system's cards (Domain Scrapper) cost almost no memory: only one such page is alive at a time, it is closed as soon as the tab is left,
  * and no Google sign-in is copied into it (the system made the profile). Every other card behaves exactly as before.
+ * For every page (any card) a picture of it is sent to the screen just before it is hidden, so a dropdown or window opening over it leaves a still page, not an empty area.
  */
 export class LightBrowserViewManager extends BrowserViewManager {
   private closeTimer: ReturnType<typeof setTimeout> | null = null
+  private hideSeq = 0
+
+  override setEmbedVisible(mainWindow: BrowserWindow, visible: boolean): void {
+    const seq = ++this.hideSeq
+    const send = (payload: unknown): void => { try { if (!mainWindow.isDestroyed()) mainWindow.webContents.send(IpcChannels.EmbedSnapshot, payload) } catch { /* the window is closing */ } }
+    if (visible) { send(null); return super.setEmbedVisible(mainWindow, true) }
+    const key = this.cardEmbedKey ?? this.activeKey
+    const view = key ? this.views.get(key) : undefined
+    if (this.embedHidden || !view || view.webContents.isDestroyed() || !mainWindow.contentView.children.includes(view)) return super.setEmbedVisible(mainWindow, false)
+    const bounds = view.getBounds()
+    void view.webContents.capturePage()
+      .then((img) => { if (seq === this.hideSeq && !img.isEmpty()) send({ image: img.resize({ width: bounds.width }).toJPEG(72).toString('base64'), bounds }) })
+      .catch(() => undefined)
+      .finally(() => { if (seq === this.hideSeq) super.setEmbedVisible(mainWindow, false) })
+  }
 
   override async activateCardWebEmbed(projectId: string, profileId: string, linkId: string, url: string, mainWindow: BrowserWindow, bounds: Rectangle): Promise<void> {
     if (!isSystemId(projectId)) return super.activateCardWebEmbed(projectId, profileId, linkId, url, mainWindow, bounds)

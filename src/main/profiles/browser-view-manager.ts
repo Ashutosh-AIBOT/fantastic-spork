@@ -94,7 +94,7 @@ export class BrowserViewManager {
   private cardEmbedBounds: Rectangle | null = null
   private lastBounds: Rectangle | null = null
   private secondaryBounds: Rectangle | null = null
-  private embedHidden = false
+  protected embedHidden = false
   private workspaceSeenHandler: WorkspaceSeenHandler | null = null
   private cardWorkspaceSeenHandler: CardWorkspaceSeenHandler | null = null
   private activityHandler: (() => void) | null = null

@@ -176,6 +176,7 @@ export const IpcChannels = {
   CollectionsScrapingSites: 'collections:scraping-sites',
   CollectionsSystemTree: 'collections:system-tree',
   CollectionsSystemActive: 'collections:system-active',
+  EmbedSnapshot: 'embed:snapshot',
   CollectionsScrapingLinks: 'collections:scraping-links',
   CollectionsScrapingFeed: 'collections:scraping-feed',
   CollectionsScrapingAsk: 'collections:scraping-ask',

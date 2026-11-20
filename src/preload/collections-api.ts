@@ -9,6 +9,7 @@ export const collectionsApi: CollectionsApi = {
   scrapingSites: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingSites, req),
   scrapingToggle: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingToggle, req),
   systemTree: () => ipcRenderer.invoke(IpcChannels.CollectionsSystemTree),
+  onEmbedSnapshot: (callback) => { const l = (_e: Electron.IpcRendererEvent, s: Parameters<typeof callback>[0]): void => callback(s); ipcRenderer.on(IpcChannels.EmbedSnapshot, l); return () => ipcRenderer.removeListener(IpcChannels.EmbedSnapshot, l) },
   systemActive: (on) => ipcRenderer.invoke(IpcChannels.CollectionsSystemActive, on),
   scrapingLinks: (siteId) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingLinks, siteId),
   scrapingFeed: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingFeed, req),
