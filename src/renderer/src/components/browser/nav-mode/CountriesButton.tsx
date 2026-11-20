@@ -22,7 +22,7 @@ export function CountriesButton({ locked = false }: { locked?: boolean }): React
   const continents = (Object.keys(CONTINENTS) as Continent[]).filter((k) => shown.some((c) => c.continent === k))
   const choose = (code: string | null): void => { if (!locked) saved.setFilter(code); useCountryUi.getState().close(); setOpen(false); setQ('') }
   return (
-    <div className="cosmic-navbar-selector-container" data-info-level={7} ref={ref}>
+    <div className="cosmic-navbar-selector-container" data-info-level={8} ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Country selector" aria-expanded={open} title="Show the cards of one country" data-testid="countries-btn" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{chosen ? flagOf(chosen.code) : WORLD.flag}</span>
         <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : WORLD.name}</span>

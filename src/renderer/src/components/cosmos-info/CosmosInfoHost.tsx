@@ -2,6 +2,8 @@ import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { INFO_FOOTNOTE, tocOf } from '../../../../shared/cosmos-info'
 import { aboutPage, healthPage } from '../../../../shared/cosmos-info'
 import { CountryInfoPage } from '../country/CountryInfoPage'
+import { ObserverPage } from '../observer/ObserverPage'
+import { useObserverUi } from '../../lib/observer-ui'
 import { useCosmosInfo } from '../../lib/cosmos-info'
 import { useCountryUi } from '../../lib/country-ui'
 import { AboutPage } from './AboutPage'
@@ -15,8 +17,9 @@ import { HealthPage } from './HealthPage'
 export function CosmosInfoHost(): React.JSX.Element | null {
   const { scope, page: cosmosPage, close: closeCosmos } = useCosmosInfo()
   const countryPage = useCountryUi((s) => s.page)
-  const page = cosmosPage ?? countryPage // a planet page or a country page: both fill the app under the top bar
-  const close = (): void => { closeCosmos(); useCountryUi.getState().close() }
+  const observerOpen = useObserverUi((s) => s.open)
+  const page = cosmosPage ?? countryPage ?? (observerOpen ? 'observer' : null) // a planet, country or Observer page: all fill the app under the top bar
+  const close = (): void => { closeCosmos(); useCountryUi.getState().close(); useObserverUi.getState().hide() }
   const [top, setTop] = useState(112)
   useLayoutEffect(() => {
     if (!page) return undefined
@@ -35,7 +38,7 @@ export function CosmosInfoHost(): React.JSX.Element | null {
     return () => { void window.api?.profiles?.setEmbedVisible?.(true); window.removeEventListener('keydown', esc) }
   }, [page])
   if (!page) return null
-  if (!cosmosPage) return <CountryInfoPage top={top} />
+  if (!cosmosPage) return page === 'observer' ? <ObserverPage top={top} /> : <CountryInfoPage top={top} />
   const head = cosmosPage === 'about' ? aboutPage(scope) : healthPage(scope)
   return (
     <div className="info-page" role="dialog" aria-modal="true" aria-label={head.title} data-testid="info-page" style={{ top }}>

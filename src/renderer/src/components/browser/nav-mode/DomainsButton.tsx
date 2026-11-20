@@ -27,7 +27,7 @@ export function DomainsButton({ locked = false }: { locked?: boolean }): React.J
   const countryPage = useCountryUi((s) => s.page)
   const choose = (n: number | null): void => { if (!locked) saved.setFilter(n); useCountryUi.getState().close(); setOpen(false); setQ('') }
   return (
-    <div className="cosmic-navbar-selector-container" data-info-level={8} ref={ref}>
+    <div className="cosmic-navbar-selector-container" data-info-level={9} ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Domain selector" aria-expanded={open} title="Show the cards of one knowledge domain" data-testid="domains-btn" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{countryPage ? (place ? flagOf(place.code) : WORLD.flag) : '🌍'}</span>
         <span className="cosmic-navbar-selector-label">{countryPage ? `${place?.name ?? WORLD.name} · ${countryPage === 'dashboard' ? 'About' : 'More'}` : chosen ? chosen.name : 'All Domains'}</span>

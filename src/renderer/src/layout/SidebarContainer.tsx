@@ -8,6 +8,7 @@ import { ProfileSidebar } from '../components/ProfileSidebar'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
 import { XomniLogo } from '../components/XomniLogo'
+import { useObserverUi } from '../lib/observer-ui'
 import { XomniSidebarPanel } from '../../../cards-collection/freelancer/renderer'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
@@ -89,7 +90,6 @@ export function SidebarContainer({
   setPlatformSettings,
   setNewProfileModalOpen,
   setSidebarDeleteTarget,
-  setShowObserverView,
   activeCustomLinkId,
   handleSelectCustomLink,
   setAccountsModalOpen,
@@ -212,9 +212,7 @@ export function SidebarContainer({
                   useCreateCardUi.getState().open('freelance')
                 }}
                 onNewProfile={() => setNewProfileModalOpen(true)}
-                onObserver={() => {
-                  setShowObserverView(true)
-                }}
+                onObserver={() => useObserverUi.getState().show()}
                 onOpenAccountsSettings={() => {
                   setUnifiedSettingsTab('general')
                   setUnifiedSettingsOpen(true)

@@ -1,5 +1,6 @@
 import { useCreateCardUi } from '../lib/create-card-ui'
 import { useObservatory } from '../lib/cosmos'
+import { useObserverUi } from '../lib/observer-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { OmniboxBar } from '../components/browser/OmniboxBar'
 import { viewportBounds } from '../layout/AppGeometry'
@@ -8,7 +9,7 @@ import { pickControlProject, splitAvailableFor } from '../layout/platform-contro
 import type { AppCtx } from './use-app'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
+  const { profiles, activeProfileId, activeAppId, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
   const system = useObservatory((s) => s.view) === 'system' // the system's profiles and cards are made by the system: nothing to add, and no Observer or accounts of your own
   return (
     <>
@@ -108,7 +109,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
           useDashboardStore.getState().openDashboard()
           useCreateCardUi.getState().open('freelance')
         }}
-        onObserver={system ? undefined : () => setShowObserverView(true)}
+        onObserver={system ? undefined : () => useObserverUi.getState().show()}
         onOpenProfilesHub={system ? undefined : () => setAccountsModalOpen(true)}
         showProjectCards={(settings as any).showProjectCards ?? true}
         onRenameProject={handleRenameProject}

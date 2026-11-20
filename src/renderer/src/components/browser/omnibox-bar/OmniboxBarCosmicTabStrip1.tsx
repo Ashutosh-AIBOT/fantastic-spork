@@ -6,6 +6,7 @@ import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, CosmosPath, CountriesButton, DomainsButton, PinNavButton } from '../nav-mode'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
+import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useHomeView, useObservatory } from '../../../lib/cosmos'
 import { CardDropdown } from './CardDropdown'
 import { useSetupNav } from '../../welcome'
@@ -89,7 +90,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                             type="button"
                             className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
                             onClick={() => {
-                              onSelectProfile(p)
+                              onSelectProfile(p); if (sec.kind === 'observer') useObserverUi.getState().show(); else useObserverUi.getState().hide() // the Observer opens its page in the app
                               setProfileDropdownOpen(false)
                             }}
                             role="menuitem"
