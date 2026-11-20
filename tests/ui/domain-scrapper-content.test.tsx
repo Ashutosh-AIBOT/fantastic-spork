@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DomainScrapperContent, domainOfCard } from '../../src/cards-collection/freelancer/renderer/system/DomainScrapperContent'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
@@ -29,8 +29,18 @@ describe('Domain Scrapper content', () => {
     screen.getByRole('button', { name: 'Read these websites' }).click()
     await waitFor(() => expect(toggleMany).toHaveBeenCalledWith(['a', 'b'], true))
   })
-  it('Talk to Project AI asks about what the card follows', async () => {
-    render(<DomainScrapperContent project={project} openGroup="xomni" />)
-    expect(await screen.findByLabelText('Ask about what you follow')).toBeTruthy()
+  it('Talk to Project AI is a chat: a welcome, suggestions that ask the agent, answers with clickable items, and the conversation is kept', async () => {
+    const ask = vi.fn(async (_req: { projectId: string; message: string }) => ({ ok: true, value: `1 new today, 5 stored:\n• Dark matter map (Alpha Journal) https://x.org/map` }))
+    ;(window as any).api.collections.scrapingAsk = ask
+    const { unmount } = render(<DomainScrapperContent project={project} openGroup="xomni" />)
+    expect(await screen.findByTestId('agent-welcome')).toBeTruthy(); expect(screen.getAllByTestId('suggestion').length).toBeGreaterThan(3)
+    fireEvent.click(screen.getAllByTestId('suggestion')[0])
+    await waitFor(() => expect(ask).toHaveBeenCalledWith({ projectId: project.id, message: 'what is new today' }))
+    expect(await screen.findByTestId('msg-user')).toBeTruthy()
+    const link = await screen.findByRole('link', { name: 'Dark matter map' }); expect(link.getAttribute('href')).toBe('https://x.org/map')
+    unmount(); render(<DomainScrapperContent project={project} openGroup="xomni" />)
+    expect(screen.getAllByTestId('msg-agent')).toHaveLength(1) // the conversation is still there
+    fireEvent.change(screen.getByLabelText('Ask about what you follow'), { target: { value: 'which sites are failing' } }); fireEvent.submit(screen.getByLabelText('Ask about what you follow').closest('form')!)
+    await waitFor(() => expect(ask).toHaveBeenCalledTimes(2))
   })
 })
