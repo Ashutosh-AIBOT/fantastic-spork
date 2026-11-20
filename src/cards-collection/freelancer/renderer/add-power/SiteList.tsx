@@ -14,7 +14,7 @@ function Row({ api, site, busy, extra, onToggle }: { api: ScopeApi; site: Scrapi
   return (
     <li className="powers-row powers-site" data-testid={`site-${site.id}`}>
       <span className="powers-icon" aria-hidden>🌐</span>
-      <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.india ? '🇮🇳 ' : ''}{site.host}{site.links ? <> · <button type="button" className="powers-open" aria-expanded={open} onClick={() => setOpen(!open)}>{site.links} link{site.links === 1 ? '' : 's'}</button></> : null}</small>{extra?.(site)}{open ? <LinkList api={api} siteId={site.id} /> : null}</span>
+      <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.india ? '🇮🇳 ' : ''}{site.host}{site.section ? <> · {site.section.replace(/^[^\p{L}\p{N}]+/u, '')}</> : null}{site.key?.startsWith('r:') && site.url ? <> · <a href={site.url} target="_blank" rel="noreferrer">{site.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)}</a></> : site.links ? <> · <button type="button" className="powers-open" aria-expanded={open} onClick={() => setOpen(!open)}>{site.links} link{site.links === 1 ? '' : 's'}</button></> : null}</small>{open ? <LinkList api={api} siteId={site.id} /> : null}{extra?.(site)}</span>
       <span className={`powers-pill${site.status === 'blocked' ? ' powers-pill--bad' : ''}`}>{STATUS[site.status] ?? site.status}</span>
       <TriSwitch state={site.on ? 'all' : 'none'} label={`${site.name} follow`} disabled={busy || site.status === 'blocked'} onChange={onToggle} />
     </li>
@@ -26,25 +26,28 @@ export function SiteList({ api, domain, view, busy, extra, refreshKey, onToggle 
   const { sites, error } = useSites(api, domain, `${refreshKey ?? 0}${JSON.stringify(view?.overrides)}`)
   const [q, setQ] = useState('')
   const [show, setShow] = useState<Show>('all')
+  const [section, setSection] = useState('')
+  const sections = useMemo(() => [...new Set((sites ?? []).map((s) => s.section).filter((x): x is string => Boolean(x)))], [sites])
   const count = view?.domains[domain]
   const shown = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)
-    return (sites ?? []).filter((s) => (show === 'all' || (show === 'on') === s.on) && words.every((w) => `${s.name} ${s.host}`.toLowerCase().includes(w)))
-  }, [sites, q, show])
+    return (sites ?? []).filter((s) => (show === 'all' || (show === 'on') === s.on) && (!section || s.section === section) && words.every((w) => `${s.name} ${s.host}`.toLowerCase().includes(w)))
+  }, [sites, q, show, section])
   const key = `d:${String(domain).padStart(3, '0')}`
   return (
     <div data-testid="site-list">
-      <h6 className="powers-inside">Websites <span className="powers-count">{count ? `${count.on} of ${count.total} on` : sites?.length ?? ''}</span>{sites ? <span className="powers-hint" data-testid="site-totals"> · {sites.length} websites · {sites.reduce((n, s) => n + (s.links ?? 0), 0)} links</span> : null}</h6>
+      <h6 className="powers-inside">Websites <span className="powers-count">{count ? `${count.on} of ${count.total} on` : sites?.length ?? ''}</span>{sites ? <span className="powers-hint" data-testid="site-totals"> · {sites.length} {sites.some((s) => s.key?.startsWith('r:')) ? 'sources' : 'websites'} · {sites.reduce((n, s) => n + (s.links ?? 0), 0)} links</span> : null}</h6>
       <div className="powers-toolbar">
         <TriSwitch state={tri(count)} label="All websites of this domain" disabled={busy} onChange={(on) => onToggle(key, on)} />
         <span className="powers-hint">All {count?.total ?? ''} websites</span>
         <input aria-label="Search websites" placeholder="Search websites" value={q} onChange={(e) => setQ(e.target.value)} />
+        {sections.length > 1 ? <select aria-label="Section" value={section} onChange={(e) => setSection(e.target.value)}><option value="">All sections</option>{sections.map((x) => <option key={x} value={x}>{x.replace(/^[^\p{L}\p{N}]+/u, '')}</option>)}</select> : null}
         <select aria-label="Show" value={show} onChange={(e) => setShow(e.target.value as Show)}><option value="all">All</option><option value="on">On</option><option value="off">Off</option></select>
       </div>
       {error ? <p className="powers-error" role="alert">{error}</p> : null}
       {!sites && !error ? <p className="powers-empty" role="status">Loading websites…</p> : null}
       {sites && shown.length === 0 ? <p className="powers-empty">Nothing matches.</p> : null}
-      <ul className="powers-list">{shown.map((s) => <Row key={s.id} api={api} site={s} busy={busy} extra={extra} onToggle={(on) => onToggle(`s:${s.id}`, on)} />)}</ul>
+      <ul className="powers-list">{shown.map((s) => <Row key={s.id} api={api} site={s} busy={busy} extra={extra} onToggle={(on) => onToggle(s.key ?? `s:${s.id}`, on)} />)}</ul>
     </div>
   )
 }

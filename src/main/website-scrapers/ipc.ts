@@ -7,7 +7,7 @@ import {
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
-import { scopeIndex, siteFactsIn } from '../collections/scraping-handlers'
+import { scopeIndex, siteFacts } from '../collections/scraping-handlers'
 import { createGlobalScope, type GlobalScope } from './scope'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
 import { probePageFromEnv } from './page-probe'
@@ -22,7 +22,7 @@ const FEEDS = new Set(['weworkremotely', 'arxiv-org', 'himalayas'])
 const RUNG = (id: string): 'api' | 'feed' | 'listing' | 'browser' => (FEEDS.has(id) ? 'feed' : id === 'naukri' ? 'browser' : id === 'internshala' ? 'listing' : 'api')
 
 /** The addresses of a website in the sources (the generic reader reads from all of them). */
-const siteLinks = (id: string): string[] => { try { return loadSources(id).map((s) => s.url) } catch { return [] } }
+const siteLinks = (id: string, rowOn?: (rowId: string) => boolean): string[] => { try { const all = loadSources(id); const mine = rowOn ? all.filter((r) => rowOn(r.id)) : all; return (mine.length ? mine : all).map((s) => s.url) } catch { return [] } }
 
 const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
@@ -50,7 +50,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     const robots = createRobots(createRawFetcher({ limiter }))
     service = createScraperService({
       http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 },
-      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
+      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
@@ -64,7 +64,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   handleInvoke(IpcChannels.WebsiteScrapersScopeView, () => reply(async () => (await ready).view()))
   handleInvoke(IpcChannels.WebsiteScrapersScopeSites, (domain: number) => reply(async () => {
     await ready
-    return (await get().listDomain(Number(domain))).map((r) => ({ id: r.id, name: r.name, host: r.host, status: r.status, on: r.enabled, ...siteFactsIn(r.id, Number(domain)), rule: scope ? { ...scope.ruleOf(r.id).rule, from: scope.ruleOf(r.id).from } : undefined,
+    return (await get().listDomain(Number(domain))).map((r) => ({ id: r.id, name: r.name, host: r.host, status: r.status, on: r.enabled, ...siteFacts(r.id), rule: scope ? { ...scope.ruleOf(r.id).rule, from: scope.ruleOf(r.id).from } : undefined,
       run: { at: r.lastRun?.at ?? null, outcome: r.lastRun?.outcome ?? null, items: r.itemCount, health: r.health.health, reason: r.health.reason ?? r.lastRun?.reason, nextRunAt: r.nextRunAt, running: r.running } }))
   }))
   handleInvoke(IpcChannels.WebsiteScrapersRule, (p: { key: string; rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number } | null }) => reply(async () => (await ready).setRule(p?.key, p?.rule ?? null)))

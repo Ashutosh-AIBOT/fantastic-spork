@@ -33,7 +33,7 @@ export function createSystemCards(data: SystemData, io: { read(k: string): Promi
     domain: (id) => card(id).domain,
     async project(id) {
       const c = card(id)
-      const overrides = (await load())[id] ?? Object.fromEntries(c.siteIds.map((s) => [`s:${s}`, 'on' as const]))
+      const overrides = (await load())[id] ?? Object.fromEntries(c.siteIds.map((s) => [`r:${s}`, 'on' as const]))
       return { id, name: c.name, clientName: c.name, powers: {}, scraping: { overrides } } as unknown as DashboardProject
     },
     async save(project) {

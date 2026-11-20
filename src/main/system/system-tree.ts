@@ -20,7 +20,7 @@ export function buildSystemData(sourcesOf: (siteId: string) => Array<{ id: strin
       if (Number.isNaN(n)) continue
       const k = `${n}|${r.section}`
       if (!bySection.has(k)) bySection.set(k, new Set())
-      bySection.get(k)!.add(s.id)
+      bySection.get(k)!.add(r.id)
     }
   }
   const groups = [...new Set(DOMAINS.map((d) => d.group))]

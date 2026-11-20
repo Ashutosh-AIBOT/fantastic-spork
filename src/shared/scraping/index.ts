@@ -1,4 +1,4 @@
-export { buildIndex, clearChoice, domainKey, groupKey, siteKey, siteOn, summarize, toggle, tri } from './scope'
+export { buildIndex, clearChoice, domainKey, groupKey, rowKey, rowOn, siteKey, siteOn, summarize, toggle, tri } from './scope'
 export type { Count, Overrides, ScopeIndex, ScopeSummary, Tri } from './scope'
 export { ask, findDomain, HELP, type AskDeps, type LatestItem } from './ask'
 export { ALL_KEY, clampRule, DEFAULT_RULE, describeRule, MAX_TIMES, ruleOf, ruleOfDomain, setRule } from './schedule'

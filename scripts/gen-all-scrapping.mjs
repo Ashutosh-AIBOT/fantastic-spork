@@ -141,7 +141,7 @@ export function websitesByDomain() {
     for (const l of src[s.id] ?? []) {
       const n = Number(/-(\d+)-\d+$/.exec(l.id)?.[1] ?? s.domain)
       if (!byDomain.has(n)) byDomain.set(n, [])
-      byDomain.get(n).push({ name: l.name, url: l.url, use: l.use, section: l.section, kind: l.sectionKind, india: l.india, method: l.methodHint })
+      byDomain.get(n).push({ id: l.id, name: l.name, url: l.url, use: l.use, section: l.section, kind: l.sectionKind, india: l.india, method: l.methodHint })
     }
     if (byDomain.size === 0 && s.domain !== null) byDomain.set(s.domain, [])
     for (const [n, links] of byDomain) {

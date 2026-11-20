@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createFollowing } from '../../../src/main/collections/following'
-import { createScrapingHandlers } from '../../../src/main/collections/scraping-handlers'
+import { createScrapingHandlers, scopeIndex } from '../../../src/main/collections/scraping-handlers'
 import { createSystemCards } from '../../../src/main/system/system-cards'
 import { buildSystemData } from '../../../src/main/system/system-tree'
 
@@ -14,7 +14,7 @@ const setup = () => {
 }
 
 describe('system cards', () => {
-  it('start with every website of their section on, and count only those', async () => {
+  it('start with every row (website or channel) of their section on, and count only those', async () => {
     const { h } = setup()
     const v: any = await h.view(card.id)
     expect(v.value.domains[card.domain]).toEqual({ on: card.siteIds.length, total: card.siteIds.length })
@@ -23,9 +23,9 @@ describe('system cards', () => {
   })
   it('one website can be switched off and is remembered; a domain switch means all of the section', async () => {
     const { h, io } = setup(); const id = card.siteIds[0]
-    let v: any = await h.toggle({ projectId: card.id, key: `s:${id}`, on: false })
+    let v: any = await h.toggle({ projectId: card.id, key: `r:${id}`, on: false })
     expect(v.value.domains[card.domain].on).toBe(card.siteIds.length - 1)
-    expect(JSON.parse(io.m.get('system.json')!).cards[card.id][`s:${id}`]).toBe('off')
+    expect(JSON.parse(io.m.get('system.json')!).cards[card.id][`r:${id}`]).toBe('off')
     v = await h.toggle({ projectId: card.id, key: `d:${String(card.domain).padStart(3, '0')}`, on: false })
     expect(v.value.domains[card.domain].on).toBe(0)
     v = await h.toggle({ projectId: card.id, key: 'g:01', on: true })
@@ -37,11 +37,11 @@ describe('system cards', () => {
     expect(((await h.view('sys-999-nothing')) as any).ok).toBe(false)
   })
   it('feeds the card Dashboard and Agent from its own websites only', async () => {
-    const { system } = setup(); const first = card.siteIds[0]
+    const { system } = setup(); const idx = scopeIndex(); const first = idx.hostOfRow!.get(card.siteIds[0])!; const hosts = new Set(card.siteIds.map((r) => idx.hostOfRow!.get(r)))
     const svc: any = { items: async (id: string) => (id === first ? [{ title: 'Cosmic news', url: 'https://x.org/c', publishedAt: null, snippet: '', fetchedAt: new Date().toISOString() }] : []), refresh: (x: string[]) => x.length, listDomain: async () => [] }
     const f = createFollowing({ store: { listProjects: async () => [] }, service: () => svc, scopeOn: () => () => true, toggle: async () => undefined, system })
     const r: any = await f.feed({ projectId: card.id })
-    expect(r.value.followed).toBe(card.siteIds.length); expect(r.value.items.map((i: any) => i.title)).toEqual(['Cosmic news'])
+    expect(r.value.followed).toBe(hosts.size); expect(r.value.items.map((i: any) => i.title)).toEqual(['Cosmic news'])
     expect(((await f.ask({ projectId: card.id, message: 'how many sites do I follow' })) as any).value).toContain('You follow')
   })
 })

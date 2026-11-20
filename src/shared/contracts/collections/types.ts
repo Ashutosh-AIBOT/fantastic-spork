@@ -69,6 +69,10 @@ export interface ScrapingSite {
   links?: number; india?: boolean
   /** System cards: the address of the website's link inside the card's own section, so a tab opens that page. */
   url?: string
+  /** The key to switch it with (`r:<row id>` for a row of the sources, `s:<id>` for a whole website); default `s:<id>`. */
+  key?: string
+  /** The section of the sources it is under (for example "News and magazines"). */
+  section?: string
   /** Only on the global page: how the last read went, when the next is due, how many items are kept. */
   /** Global page only: the rule this website follows and where it comes from. */
   rule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }
