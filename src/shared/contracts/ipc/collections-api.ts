@@ -17,6 +17,8 @@ export interface CollectionsApi {
   scrapingToggle: (req: ScrapingToggleRequest) => Promise<CollectionsResult<ScrapingView>>
   /** The system users' workspaces and cards (Domains-Lord). */
   systemTree: () => Promise<CollectionsResult<SystemTree>>
+  /** Tell main whether the System user is chosen; the company, profile and card lists then show only the system's items. `changed` means the screen must reload its lists. */
+  systemActive: (on: boolean) => Promise<CollectionsResult<{ changed: boolean }>>
   /** Every link of one website from the sources. */
   scrapingLinks: (siteId: string) => Promise<CollectionsResult<ScrapingLink[]>>
   /** Stored items from the websites a card follows, newest first. */

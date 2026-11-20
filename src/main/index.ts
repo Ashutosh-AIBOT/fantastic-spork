@@ -25,7 +25,7 @@ import { cleanProfileWorkspaces } from './profiles/profile-workspace-cleanup'
 import { registerAgentWorkIpc } from '../All-Scrapping/suites-collection/full-control/agentwork'
 import { registerCollectionsIpc, tabKeyStoreFor } from './collections'
 import { PassiveNetworkMonitor } from './network/passive-network-monitor'
-import { CompanyStore } from './company/company-store'
+import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './system'
 import { registerOauthIpc } from './ipc/oauth.ipc'
 import { registerProfileIpc } from './ipc/profiles.ipc'
 import { registerDashboardIpc } from './ipc/dashboard.ipc'
@@ -34,7 +34,6 @@ import { registerLogsIpc } from './ipc/logs.ipc'
 import { registerStorageIpc } from './ipc/storage.ipc'
 import { StorageCleanerService } from './storage/storage-cleaner'
 import { DashboardDeltaStore } from './dashboard/delta-store'
-import { MonitorStore } from './dashboard/monitor-store'
 import { WorkspaceMappingStore } from './dashboard/workspace-mapping-store'
 import { DashboardInsightSyncEngine } from './dashboard/sync-engine'
 import { initSlackUserStore, normalizeHistoricalDeltaUsers } from '../All-Scrapping/suites-collection/full-control/slack'
@@ -63,7 +62,7 @@ import { log } from './logging'
 import { listChannels } from '../All-Scrapping/suites-collection/full-control/slack'
 import { getChromeStayEmbed, getPendingChromeBrowserAuth } from './profiles/chrome-browser-auth'
 import { BrowserViewManager } from './profiles/browser-view-manager'
-import { defaultProfileStorePath, ProfileStore } from './profiles/profile-store'
+import { defaultProfileStorePath } from './profiles/profile-store'
 import { CHROME_USER_AGENT, partitionForCard } from './profiles/session-partition'
 import { splitUnreadKey, sumUnread } from './profiles/unread-from-title'
 import { createAppTray } from './tray'
@@ -279,8 +278,8 @@ if (!gotSingleInstanceLock) {
     })
 
     const userData = app.getPath('userData')
-    const companyStore = new CompanyStore({ baseDir: userData })
-    const profileStore = new ProfileStore({ filePath: defaultProfileStorePath(userData) })
+    const companyStore = new ScopedCompanyStore({ baseDir: userData })
+    const profileStore = new ScopedProfileStore({ filePath: defaultProfileStorePath(userData) })
     const tokenStore = new TokenStore({ filePath: defaultTokenStorePath(userData) })
     const settingsStore = new AppSettingsStore(defaultAppSettingsPath(userData))
 
@@ -288,7 +287,7 @@ if (!gotSingleInstanceLock) {
     const dashboardRoot = join(userData, 'dashboard')
     initSlackUserStore(dashboardRoot)
     normalizeHistoricalDeltaUsers(dashboardRoot)
-    const dashboardMonitorStore = new MonitorStore({
+    const dashboardMonitorStore = new ScopedMonitorStore({
       rootDir: dashboardRoot,
       encryptionAvailable: (await import('electron')).safeStorage.isEncryptionAvailable(),
       companyOfProfile: async (id) => (await profileStore.get(id))?.companyId, profileOf: (id) => profileStore.get(id)

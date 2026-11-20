@@ -34,7 +34,7 @@ export class CompanyStore {
     }
   }
 
-  private async load(): Promise<Company[]> {
+  protected async load(): Promise<Company[]> {
     if (this.cache) return this.cache
     try {
       const raw = await fs.readFile(this.filePath, 'utf-8')
@@ -47,7 +47,7 @@ export class CompanyStore {
     }
   }
 
-  private async save(companies: Company[]): Promise<void> {
+  protected async save(companies: Company[]): Promise<void> {
     this.cache = companies
     const payload: CompaniesFile = {
       companies,

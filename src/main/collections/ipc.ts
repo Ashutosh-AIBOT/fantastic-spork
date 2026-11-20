@@ -13,7 +13,7 @@ import { log } from '../logging'
 import { traceHub } from '../trace'
 import { registerHubsIpc } from '../hubs/ipc'
 import { registerNaukriIpc } from '../naukri'
-import { createSystem } from '../system'
+import { createSystem, wireSystem } from '../system'
 import { wireScraping } from './scraping-wire'
 import { registerPeopleIpc } from '../people'
 import { createCollectionsHandlers } from './handlers'
@@ -58,7 +58,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsPowersSet, h.powersSet)
   const system = deps.userData ? createSystem(deps.userData) : undefined
   const sc = createScrapingHandlers(deps.monitorStore, sync, system?.cards)
-  handleInvoke(IpcChannels.CollectionsSystemTree, async () => (system ? { ok: true as const, value: system.tree() } : { ok: false as const, error: 'The system users are not available.' }))
+  wireSystem(system, deps)
   handleInvoke(IpcChannels.CollectionsScrapingView, sc.view)
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)

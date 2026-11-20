@@ -1,0 +1,54 @@
+import type { Company } from '../../shared/company-contract'
+import type { DashboardProject } from '../../shared/dashboard-contract'
+import { emptyProfileApps, type Profile } from '../../shared/types'
+import { CompanyStore } from '../company/company-store'
+import { MonitorStore } from '../dashboard/monitor-store'
+import { ProfileStore } from '../profiles/profile-store'
+import { registerCardSession } from '../profiles/card-session-registry'
+import { inSystemView } from './visibility'
+
+/** The three stores, with the system's items kept out of the person's lists (and the person's out of the system's): each list shows one side, chosen by `setSystemActive`. */
+export class ScopedCompanyStore extends CompanyStore {
+  override async listCompanies(): Promise<Company[]> { return inSystemView(await super.listCompanies()) }
+  /** The system's workspaces: created or renamed to match, saved once; nothing else is touched. */
+  async ensureSystem(items: ReadonlyArray<{ id: string; name: string }>): Promise<void> {
+    const list = await this.load(); const now = new Date().toISOString(); const next = [...list]; let changed = false
+    for (const i of items) {
+      const at = next.findIndex((c) => c.id === i.id)
+      if (at < 0) { next.push({ id: i.id, name: i.name, createdAt: now, updatedAt: now }); changed = true } else if (next[at].name !== i.name) { next[at] = { ...next[at], name: i.name, updatedAt: now }; changed = true }
+    }
+    if (changed) await this.save(next)
+  }
+}
+
+export class ScopedProfileStore extends ProfileStore {
+  override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }
+  /** The system's profiles (no Google, no apps): created or renamed to match, saved once; nothing else is touched. */
+  async ensureSystem(items: ReadonlyArray<{ id: string; name: string; companyId: string }>): Promise<void> {
+    const data = await this.read(); let changed = false
+    for (const i of items) {
+      const at = data.profiles.findIndex((p) => p.id === i.id)
+      if (at >= 0) { if (data.profiles[at].displayName !== i.name || data.profiles[at].companyId !== i.companyId) { data.profiles[at] = { ...data.profiles[at], displayName: i.name, companyId: i.companyId }; changed = true }; continue }
+      data.profiles.push({ id: i.id, companyId: i.companyId, displayName: i.name, createdAt: new Date().toISOString(), avatarColor: '#6366f1', googleAuthStatus: 'not-signed-in', accountScope: 'individual', muted: true, hiddenInSidebar: true, apps: emptyProfileApps(), customLinks: [] })
+      changed = true
+    }
+    if (changed) await this.write(data)
+  }
+}
+
+export class ScopedMonitorStore extends MonitorStore {
+  override async listProjects(): Promise<DashboardProject[]> { return inSystemView(await super.listProjects()) }
+  /** The system's cards, in one write: created or updated to match; nothing else is touched. */
+  async ensureSystemProjects(items: readonly DashboardProject[]): Promise<void> {
+    return this.enqueueMutation(async () => {
+      const data = await this.read(); const byId = new Map(data.projects.map((p) => [p.id, p])); let changed = false
+      for (const i of items) {
+        const old = byId.get(i.id)
+        const same = old && (Object.keys(i) as Array<keyof DashboardProject>).every((k) => k === 'createdAt' || JSON.stringify(old[k]) === JSON.stringify(i[k]))
+        if (!same) { byId.set(i.id, old ? { ...old, ...i, createdAt: old.createdAt } : i); changed = true }
+        registerCardSession(i)
+      }
+      if (changed) { data.projects = [...byId.values()]; await this.write(data) }
+    })
+  }
+}

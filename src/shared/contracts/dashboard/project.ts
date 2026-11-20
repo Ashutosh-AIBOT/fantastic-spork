@@ -107,6 +107,8 @@ export interface KnowledgeScraperConfig {
 
 export interface DashboardProject {
   id: string
+  /** A card made by the system (Domains-Lord): shown only while that user is chosen, never created, renamed or deleted by a person. */
+  system?: boolean
   /** Root multi-organization company ID this project card belongs to */
   companyId?: string
   /** Specialized card discriminator: freelance (default), content_creation, or knowledge_scraper */

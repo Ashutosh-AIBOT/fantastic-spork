@@ -58,7 +58,7 @@ export class MonitorStore {
   private readonly companyOfProfile: ((profileId: string) => Promise<string | undefined>) | null
   private readonly profileOf: ProfileCardRuleDeps['profileOf']
   /** Serializes source patches so two settings toggles cannot clobber each other. */
-  private mutationQueue: Promise<unknown> = Promise.resolve()
+  protected mutationQueue: Promise<unknown> = Promise.resolve()
   constructor(options: { rootDir: string; encryptionAvailable: boolean; vault?: EncryptedVault; companyOfProfile?: (profileId: string) => Promise<string | undefined>; profileOf?: ProfileCardRuleDeps['profileOf'] }) {
     this.profileOf = options.profileOf ?? null
     this.companyOfProfile = options.companyOfProfile ?? null
@@ -68,7 +68,7 @@ export class MonitorStore {
     loadCardSessionRegistrySync(this.filePath)
   }
 
-  private enqueueMutation<T>(operation: () => Promise<T>): Promise<T> {
+  protected enqueueMutation<T>(operation: () => Promise<T>): Promise<T> {
     const next = this.mutationQueue.then(operation, operation)
     this.mutationQueue = next.then(
       () => undefined,
@@ -478,7 +478,7 @@ export class MonitorStore {
     await this.write(data)
   }
 
-  private async read(): Promise<MonitorFile> {
+  protected async read(): Promise<MonitorFile> {
     try {
       const raw = await readFile(this.filePath, 'utf8')
       const data = JSON.parse(raw) as MonitorFile
@@ -532,7 +532,7 @@ export class MonitorStore {
     }
   }
 
-  private async write(data: MonitorFile): Promise<void> {
+  protected async write(data: MonitorFile): Promise<void> {
     const record: MonitorFile = {
       ...data,
       updatedAt: new Date().toISOString()

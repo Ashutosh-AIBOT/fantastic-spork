@@ -1440,7 +1440,7 @@ export class ProfileStore {
     return updatedProfile
   }
 
-  private async read(): Promise<{ profiles: Profile[] }> {
+  protected async read(): Promise<{ profiles: Profile[] }> {
     if (this.cache) {
       return { profiles: [...this.cache] }
     }
@@ -1477,7 +1477,7 @@ export class ProfileStore {
     }
   }
 
-  private async write(data: { profiles: Profile[] }): Promise<void> {
+  protected async write(data: { profiles: Profile[] }): Promise<void> {
     this.cache = [...data.profiles]
     const payload = `${JSON.stringify(data, null, 2)}\n`
     const run = async (): Promise<void> => {

@@ -1,6 +1,11 @@
 import { mkdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+import { IpcChannels } from '../../shared/ipc-contract'
 import type { SystemTree } from '../../shared/system'
+import { handleInvoke } from '../ipc/handle'
+import { log } from '../logging'
+import { seedSystem, type SystemStores } from './seed'
+import { setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { createSystemCards, type SystemCards } from './system-cards'
 import { buildSystemData } from './system-tree'
@@ -8,12 +13,23 @@ import { buildSystemData } from './system-tree'
 export type { SystemCards } from './system-cards'
 
 /** The system users (Domains-Lord): their workspaces and cards, built once from the sources, and the saved choices of their cards. */
-export function createSystem(userData: string): { cards: SystemCards; tree: () => SystemTree } {
+export function createSystem(userData: string): { cards: SystemCards; tree: () => SystemTree; data: ReturnType<typeof buildSystemData> } {
   const data = buildSystemData()
   const file = (k: string): string => join(userData, k)
   const cards = createSystemCards(data, {
     read: async (k) => { try { return await readFile(file(k), 'utf8') } catch { return null } },
     write: async (k, t) => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) }
   })
-  return { cards, tree: () => data.tree }
+  return { cards, tree: () => data.tree, data }
 }
+
+/** Answers the System screens and stores Domains-Lord for real (its workspaces, profiles and cards) at every start; the lists show it only while the System user is chosen. */
+export function wireSystem(system: ReturnType<typeof createSystem> | undefined, deps: { companyStore?: unknown; profileStore?: unknown; monitorStore?: unknown }): void {
+  const stores = deps as Partial<SystemStores>
+  handleInvoke(IpcChannels.CollectionsSystemTree, async () => (system ? { ok: true as const, value: system.tree() } : { ok: false as const, error: 'The system users are not available.' }))
+  handleInvoke(IpcChannels.CollectionsSystemActive, async (on: boolean) => ({ ok: true as const, value: { changed: setSystemActive(on === true) } }))
+  if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
+    void seedSystem(system.data, stores as SystemStores).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
+  }
+}
+export { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'
