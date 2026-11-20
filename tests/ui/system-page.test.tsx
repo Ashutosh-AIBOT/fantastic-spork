@@ -62,7 +62,7 @@ describe('System navbar', () => {
     expect((await screen.findByTestId('system-ws')).textContent).toContain('Universe')
     expect(screen.getByTestId('system-profile').textContent).toContain('Domains-Lord')
     fireEvent.click(screen.getByTestId('system-ws')); fireEvent.click(screen.getByTestId('system-ws-13'))
-    expect(useSystemUi.getState().ws).toBe(1)
+    expect(useSystemUi.getState().ws).toBe(1); expect(useSystemUi.getState().open).toBe(false)
     fireEvent.click(screen.getByTestId('system-card')); fireEvent.click(screen.getByTestId('system-card-sys-000-ai'))
     expect(useSystemUi.getState().card?.id).toBe('sys-000-ai'); expect(useSystemUi.getState().open).toBe(true)
   })

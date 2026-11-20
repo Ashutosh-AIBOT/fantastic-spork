@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import data from './websites.json'
 import type {
@@ -15,8 +15,9 @@ export function siteById(id: string): SiteSummaryRecord | undefined {
   return registry.sites.find((s) => s.id === id)
 }
 
-const root = (process as NodeJS.Process & { resourcesPath?: string }).resourcesPath ?? process.cwd()
-const DEFAULT_SOURCES = join(root, 'resources', 'website-scraper-sources.json')
+/** The packaged app has the file beside its resources; in dev Electron's own resources folder has none, so the project folder is used. */
+const candidates = [(process as NodeJS.Process & { resourcesPath?: string }).resourcesPath, process.cwd()].filter((r): r is string => Boolean(r)).map((r) => join(r, 'resources', 'website-scraper-sources.json'))
+const DEFAULT_SOURCES = candidates.find((f) => existsSync(f)) ?? candidates[0]
 let cached: SourcesFile | undefined
 
 /** Main-process only. The big per-source file is loaded once, on first use. */
