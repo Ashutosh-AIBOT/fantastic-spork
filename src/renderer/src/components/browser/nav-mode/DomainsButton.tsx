@@ -9,7 +9,7 @@ import { InfoButtons } from './InfoButtons'
 /** Navbar button between the profile and the card buttons: filter the card list by one of the 101 knowledge domains (or All Domains). */
 export function DomainsButton({ locked = false }: { locked?: boolean }): React.JSX.Element {
   const saved = useDomainPick()
-  const place = countryByCode(useCountryPick((s) => s.filter)) // the country (or the whole world) chosen in the dropdown before this one
+  const countryFilter = useCountryPick((s) => s.filter); const place = locked ? undefined : countryByCode(countryFilter) // the country (or the whole world) chosen in the dropdown before this one
   const chosen = locked ? undefined : domainByNumber(saved.filter)
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
