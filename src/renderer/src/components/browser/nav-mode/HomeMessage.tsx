@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { placeName } from '../../../../../shared/cosmos'
 import { useCanLive, useCosmos, useObservatory } from '../../../lib/cosmos'
 import { usePersonOn } from '../../../lib/people'
+import { PersonHomePage } from '../../person-home'
 import { CreateAccount } from './CreateAccount'
 
 /**
@@ -34,6 +35,7 @@ export function HomeMessage(): React.JSX.Element {
       </div>
     )
   }
+  if (view === 'voidplans' && person) return <PersonHomePage id={person.id} name={person.name} />
   return (
     <div className="home-message" role="status" data-testid="home-message">
       <div className="home-message-icon" aria-hidden>🏠</div>
