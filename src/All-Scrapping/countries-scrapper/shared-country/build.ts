@@ -17,13 +17,13 @@ export interface MoneyView {
 export interface CountryData { definition: CountryDefinition; updatedAt: string | null; money: MoneyView; indicators: IndicatorValue[] }
 
 /** One country's picture from what was fetched: its facts, its money (rates and metals) and the latest value of each indicator. Missing data stays missing, nothing is guessed. */
-export function buildCountry(def: CountryDefinition, bank: ReadonlyMap<string, ReadonlyMap<string, BankValue>>, rates: Rates | null, metals: Metals | null, at: string | null): CountryData {
+export function buildCountry(def: CountryDefinition, bank: ReadonlyMap<string, ReadonlyMap<string, BankValue>>, rates: Rates | null, metals: Metals | null, at: string | null, bankCode: string = def.code): CountryData {
   const per = (code: string): number | null => (rates && typeof rates.perUsd[code] === 'number' ? rates.perUsd[code] : null)
   const usd = def.currency ? per(def.currency) : null
   const by = (code: string): number | null => (usd !== null && per(code) ? usd / per(code)! : null)
   const gram = (oz: number | undefined): number | null => (usd !== null && typeof oz === 'number' ? (oz / GRAMS_PER_TROY_OUNCE) * usd : null)
   const money: MoneyView = { currency: def.currency, perUsd: usd, perEur: by('EUR'), perGbp: by('GBP'), goldUsdPerOz: metals?.goldUsdPerOz ?? null, silverUsdPerOz: metals?.silverUsdPerOz ?? null, goldPerGramLocal: gram(metals?.goldUsdPerOz), silverPerGramLocal: gram(metals?.silverUsdPerOz), ratesAt: rates?.at ?? null, metalsAt: metals?.at ?? null }
   const indicators: IndicatorValue[] = []
-  for (const i of INDICATORS) { const v = bank.get(i.id)?.get(def.code); if (v) indicators.push({ id: i.id, label: i.label, group: i.group, unit: i.unit, date: v.date, value: v.value }) }
+  for (const i of INDICATORS) { const v = bank.get(i.id)?.get(bankCode); if (v) indicators.push({ id: i.id, label: i.label, group: i.group, unit: i.unit, date: v.date, value: v.value }) }
   return { definition: def, updatedAt: at, money, indicators }
 }

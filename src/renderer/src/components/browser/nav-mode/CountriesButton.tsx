@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { CONTINENTS, COUNTRIES, countryByCode, flagOf, type Continent } from '../../../../../shared/countries'
+import { CONTINENTS, COUNTRIES, countryByCode, flagOf, WORLD, type Continent } from '../../../../../shared/countries'
+import { useCountryUi } from '../../../lib/country-ui'
+import { InfoButtons } from './InfoButtons'
 import { useCountryPick } from '../../../lib/country-pick'
 
-/** Navbar button next to the Domains button: filter the card list by one of the 195 countries (or All Countries). Together with a domain it shows that domain's cards of that country. */
+/** Navbar button before the Domains button: an Information section (all about the chosen country, or the whole world, and More), then the 195 countries to filter the card list by. World shows everything. Together with a domain it shows that domain's cards of that country. */
 export function CountriesButton({ locked = false }: { locked?: boolean }): React.JSX.Element {
   const saved = useCountryPick()
   const chosen = locked ? undefined : countryByCode(saved.filter)
@@ -23,15 +25,16 @@ export function CountriesButton({ locked = false }: { locked?: boolean }): React
   return (
     <div className="cosmic-navbar-selector-container" ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Country selector" aria-expanded={open} title="Show the cards of one country" data-testid="countries-btn" onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">{chosen ? flagOf(chosen.code) : '🗺️'}</span>
-        <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : 'All Countries'}</span>
+        <span className="cosmic-navbar-selector-icon">{chosen ? flagOf(chosen.code) : WORLD.flag}</span>
+        <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : WORLD.name}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu domains-menu" role="menu">
-          <input className="domains-search" autoFocus placeholder={`Search ${COUNTRIES.length} countries or type a code`} disabled={locked} value={q} onChange={(e) => setQ(e.target.value)} data-testid="countries-search" />
+          <InfoButtons scope="country" items={[{ id: 'about', icon: chosen ? flagOf(chosen.code) : WORLD.flag, label: `${chosen?.name ?? WORLD.name} · About`, onClick: () => { setOpen(false); useCountryUi.getState().open('dashboard') } }, { id: 'more', icon: '➕', label: `${chosen?.name ?? WORLD.name} · More`, onClick: () => { setOpen(false); useCountryUi.getState().open('more') } }]} />
+          <input className="domains-search" autoFocus placeholder={`Search ${COUNTRIES.length} countries or type a code`} aria-label="Search countries" disabled={locked} value={q} onChange={(e) => setQ(e.target.value)} data-testid="countries-search" />
           <div className="domains-list">
-            <button type="button" className={`cosmic-navbar-dropdown-item${!chosen ? ' is-selected' : ''}`} onClick={() => choose(null)} data-testid="country-none"><span>🗺️ All Countries</span>{!chosen ? <span className="cosmic-navbar-check">✓</span> : null}</button>
+            <button type="button" className={`cosmic-navbar-dropdown-item${!chosen ? ' is-selected' : ''}`} onClick={() => choose(null)} data-testid="country-none"><span>{WORLD.flag} {WORLD.name}</span>{!chosen ? <span className="cosmic-navbar-check">✓</span> : null}</button>
             {continents.map((k) => (
               <div key={k}>
                 <div className="cosmic-navbar-section-header">{CONTINENTS[k]}</div>

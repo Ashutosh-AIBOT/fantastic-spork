@@ -33,6 +33,9 @@ const RAW: ReadonlyArray<readonly [string, string, Continent]> = [
 
 export const COUNTRIES: readonly Country[] = RAW.map(([code, name, continent]) => ({ code, name, continent }))
 
+/** The whole world, chosen when no country is: the first entry of the Countries dropdown. */
+export const WORLD = { code: 'WORLD', name: 'World', flag: '🌐' } as const
+
 export const countryByCode = (code: string | null | undefined): Country | undefined => (code ? COUNTRIES.find((c) => c.code === code) : undefined)
 
 /** The flag of a country as an emoji, from its two letters. */

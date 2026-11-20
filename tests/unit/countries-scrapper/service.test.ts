@@ -3,7 +3,7 @@ import { createCountryService, DEFINITIONS, INDICATORS } from '../../../src/All-
 import { COUNTRIES } from '../../../src/shared/countries'
 
 const mem = () => { const m = new Map<string, string>(); return { m, read: async (k: string) => m.get(k) ?? null, write: async (k: string, t: string) => { m.set(k, t) } } }
-const bankBody = (value: number) => JSON.stringify([{ page: 1 }, [{ country: { id: 'IN' }, date: '2024', value }, { country: { id: 'US' }, date: '2024', value: value + 1 }, { country: { id: 'ZZ' }, date: '2024', value: null }]])
+const bankBody = (value: number) => JSON.stringify([{ page: 1 }, [{ country: { id: 'IN' }, date: '2024', value }, { country: { id: 'US' }, date: '2024', value: value + 1 }, { country: { id: '1W' }, date: '2024', value: value + 2 }, { country: { id: 'ZZ' }, date: '2024', value: null }]])
 const get = async (url: string): Promise<string> => {
   if (url.includes('api.worldbank.org')) return bankBody(70)
   if (url.includes('open.er-api.com')) return JSON.stringify({ result: 'success', time_last_update_utc: 'Fri, 20 Nov 2026 00:02:32 +0000', rates: { USD: 1, INR: 90, EUR: 0.9, GBP: 0.8 } })
@@ -21,11 +21,13 @@ describe('countries scrapper', () => {
   it('fetches everything once, and one file per country holds its money and indicators', async () => {
     const io = mem(); const s = createCountryService({ io, get, now: () => Date.parse('2026-11-20T12:00:00Z'), pause: noWait })
     const r = await s.refresh()
-    expect(r.countries).toBe(195); expect(r.failed).toEqual([]); expect(io.m.size).toBe(196) // 195 countries + status
+    expect(r.countries).toBe(195); expect(r.failed).toEqual([]); expect(io.m.size).toBe(197) // 195 countries + the world + status
     const india = (await s.get('IN'))!
     expect(india.money.currency).toBe('INR'); expect(india.money.perUsd).toBe(90); expect(india.money.perEur).toBeCloseTo(100, 5)
     expect(india.money.goldPerGramLocal).toBeCloseTo((3100 / 31.1034768) * 90, 4); expect(india.money.silverUsdPerOz).toBe(31)
     expect(india.indicators).toHaveLength(INDICATORS.length); expect(india.indicators[0]).toMatchObject({ id: 'population', date: '2024', value: 70 })
+    const world = (await s.get('WORLD'))!
+    expect(world.definition.name).toBe('World'); expect(world.indicators[0]).toMatchObject({ id: 'population', value: 72 }); expect(world.money.goldPerGramLocal).toBeCloseTo(3100 / 31.1034768, 4)
     expect((await s.get('XX'))).toBeNull()
   })
   it('before the first refresh a country shows its facts only, with nothing guessed', async () => {

@@ -15,15 +15,15 @@ function Line({ label, value, note }: { label: string; value: string; note?: str
 
 /** Everything the app knows about one country, as a dashboard: money (rates, gold, silver), economy, health, people, energy; each value with the year or time it is from. */
 export function CountryDashboard({ data, busy, error, onRefresh }: { data: CountryView; busy: boolean; error: string | null; onRefresh: () => void }): React.JSX.Element {
-  const d = data.definition; const m = data.money
+  const d = data.definition; const m = data.money; const world = d.code === 'WORLD'
   const of = (group: string): CountryIndicator[] => data.indicators.filter((i) => i.group === group)
   return (
     <section data-testid="country-dashboard" aria-label={`${d.name} dashboard`} style={{ display: 'grid', gap: 16, padding: 4 }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 40 }} aria-hidden>{flagOf(d.code)}</span>
+        <span style={{ fontSize: 40 }} aria-hidden>{world ? '🌐' : flagOf(d.code)}</span>
         <div style={{ flex: 1, minWidth: 220 }}>
           <h3 style={{ margin: 0 }}>{d.name}</h3>
-          <small style={{ color: '#94a3b8' }}>{[d.capital ? `Capital ${d.capital}` : null, d.region, d.income, d.currency ? `Currency ${d.currency}` : null].filter(Boolean).join(' · ')}</small>
+          <small style={{ color: '#94a3b8' }}>{world ? 'All countries together' : [d.capital ? `Capital ${d.capital}` : null, d.region, d.income, d.currency ? `Currency ${d.currency}` : null].filter(Boolean).join(' · ')}</small>
         </div>
         <button type="button" className="cosmic-btn-secondary" style={{ width: 'auto', padding: '8px 16px' }} disabled={busy} onClick={onRefresh} data-testid="country-refresh">{busy ? 'Reading…' : '↻ Read now'}</button>
       </header>
@@ -32,13 +32,11 @@ export function CountryDashboard({ data, busy, error, onRefresh }: { data: Count
       <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
         <div style={card} data-testid="country-money">
           <h4 style={{ margin: 0 }}>💱 Money, gold and silver</h4>
-          <Line label={`1 US dollar`} value={formatMoney(m.perUsd, m.currency)} note={m.ratesAt ? `exchange rates ${dateOf(m.ratesAt)}` : undefined} />
-          <Line label="1 euro" value={formatMoney(m.perEur, m.currency)} />
-          <Line label="1 British pound" value={formatMoney(m.perGbp, m.currency)} />
+          {world ? null : <><Line label={`1 US dollar`} value={formatMoney(m.perUsd, m.currency)} note={m.ratesAt ? `exchange rates ${dateOf(m.ratesAt)}` : undefined} /><Line label="1 euro" value={formatMoney(m.perEur, m.currency)} /><Line label="1 British pound" value={formatMoney(m.perGbp, m.currency)} /></>}
           <Line label="Gold, world price per ounce" value={m.goldUsdPerOz === null ? 'No price yet' : `$${m.goldUsdPerOz.toLocaleString('en', { maximumFractionDigits: 2 })}`} note={m.metalsAt ? dateOf(m.metalsAt) : undefined} />
-          <Line label="Gold per gram here" value={formatMoney(m.goldPerGramLocal, m.currency)} />
+          <Line label={world ? 'Gold per gram' : 'Gold per gram here'} value={formatMoney(m.goldPerGramLocal, m.currency)} />
           <Line label="Silver, world price per ounce" value={m.silverUsdPerOz === null ? 'No price yet' : `$${m.silverUsdPerOz.toLocaleString('en', { maximumFractionDigits: 2 })}`} />
-          <Line label="Silver per gram here" value={formatMoney(m.silverPerGramLocal, m.currency)} />
+          <Line label={world ? 'Silver per gram' : 'Silver per gram here'} value={formatMoney(m.silverPerGramLocal, m.currency)} />
         </div>
         {SECTIONS.map((s) => (
           <div key={s.group} style={card} data-testid={`country-${s.group}`}>

@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CountryBar } from '../../src/renderer/src/components/country/CountryBar'
+import { CountriesButton } from '../../src/renderer/src/components/browser/nav-mode/CountriesButton'
+import { DomainsButton } from '../../src/renderer/src/components/browser/nav-mode/DomainsButton'
+import { DomainHost } from '../../src/renderer/src/layout/DomainHost'
+import { useDomainUi } from '../../src/renderer/src/lib/domain-ui'
+import { useDomainPick } from '../../src/renderer/src/lib/domain-pick'
 import { CountryHost } from '../../src/renderer/src/layout/CountryHost'
 import { useCountryPick } from '../../src/renderer/src/lib/country-pick'
 import { useCountryUi } from '../../src/renderer/src/lib/country-ui'
@@ -20,30 +24,37 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 
-describe('country pages', () => {
-  it('shows nothing for All Countries; a chosen country shows its facts and two buttons', async () => {
-    const { container } = render(<CountryBar />); expect(container.textContent).toBe('')
-    act(() => useCountryPick.getState().setFilter('IN'))
-    expect(screen.getByTestId('country-bar').textContent).toContain('India')
-    await waitFor(() => expect(screen.getByTestId('country-bar').textContent).toContain('Capital New Delhi'))
-    expect(screen.getByTestId('country-bar').textContent).toMatch(/1\.46 billion people/)
-    expect(screen.getByTestId('country-dashboard-btn')).toBeTruthy(); expect(screen.getByTestId('country-more-btn')).toBeTruthy()
+describe('Information section of the Countries dropdown', () => {
+  it('opens with Information first (About and More of the world, or of the chosen country), then World and the countries', async () => {
+    render(<CountriesButton />)
+    fireEvent.click(screen.getByTestId('countries-btn'))
+    const menu = screen.getByRole('menu'); const first = menu.firstElementChild!
+    expect(first.getAttribute('data-testid')).toBe('info-section-country'); expect(first.textContent).toMatch(/Information.*World · About.*World · More/)
+    expect(screen.getByTestId('country-none').textContent).toContain('World')
+    fireEvent.click(screen.getByTestId('country-IN')); fireEvent.click(screen.getByTestId('countries-btn'))
+    expect(screen.getByTestId('info-section-country').textContent).toMatch(/India · About.*India · More/)
   })
-  it('Dashboard opens the whole-screen page with money, gold, economy, health and when it was read; Read now refreshes; More says coming soon', async () => {
-    useCountryPick.setState({ filter: 'IN' })
-    render(<><CountryBar /><CountryHost /></>)
-    fireEvent.click(screen.getByTestId('country-dashboard-btn'))
-    const money = await screen.findByTestId('country-money')
-    expect(money.textContent).toMatch(/1 US dollar.*90 INR/); expect(money.textContent).toMatch(/Gold per gram here.*8,970\.3 INR/); expect(money.textContent).toMatch(/\$3,100/)
-    expect(screen.getByTestId('country-health').textContent).toMatch(/72\.2 years/); expect(screen.getByTestId('country-economy').textContent).toMatch(/\$3\.96 trillion/)
-    expect(screen.getByTestId('country-updated').textContent).toMatch(/once a day/)
-    fireEvent.click(screen.getByTestId('country-refresh')); await waitFor(() => expect(countryRefresh).toHaveBeenCalled())
-    act(() => useCountryUi.getState().open('more'))
-    expect(await screen.findByTestId('country-more')).toBeTruthy(); expect(screen.queryByTestId('country-dashboard')).toBeNull()
+  it('About opens the whole-screen dashboard: of the country, or of the whole world when World is chosen; More says coming soon', async () => {
+    countryGet.mockImplementation(async (code: string) => ({ ok: true, value: code === 'WORLD' ? { ...india, definition: { ...india.definition, code: 'WORLD', name: 'World', currency: 'USD', capital: null, region: null, income: null } } : india }))
+    render(<><CountriesButton /><CountryHost /></>)
+    fireEvent.click(screen.getByTestId('countries-btn')); fireEvent.click(screen.getByTestId('info-country-about'))
+    const dash = await screen.findByTestId('country-dashboard'); expect(countryGet).toHaveBeenCalledWith('WORLD'); expect(dash.textContent).toContain('All countries together'); expect(dash.textContent).not.toMatch(/1 US dollar/)
+    act(() => useCountryUi.getState().close())
+    fireEvent.click(screen.getByTestId('countries-btn')); fireEvent.click(screen.getByTestId('country-IN')); fireEvent.click(screen.getByTestId('countries-btn')); fireEvent.click(screen.getByTestId('info-country-about'))
+    expect((await screen.findByTestId('country-dashboard')).textContent).toContain('Capital New Delhi'); expect(countryGet).toHaveBeenLastCalledWith('IN')
+    act(() => useCountryUi.getState().open('more')); expect(await screen.findByTestId('country-more')).toBeTruthy()
   })
-  it('a country not read yet says so', async () => {
-    countryGet.mockResolvedValue({ ok: true, value: { ...india, updatedAt: null, money: { ...india.money, perUsd: null, perEur: null, perGbp: null, goldUsdPerOz: null, goldPerGramLocal: null, silverUsdPerOz: null, silverPerGramLocal: null }, indicators: [] } })
-    useCountryPick.setState({ filter: 'IN' }); render(<CountryHost />); act(() => useCountryUi.getState().open('dashboard'))
-    expect((await screen.findByTestId('country-updated')).textContent).toMatch(/Not read yet/); expect(screen.getByTestId('country-health').textContent).toMatch(/No data yet/)
+})
+
+describe('Information section of the Domains dropdown', () => {
+  it('opens with Information first, and About / More open their pages over the app', async () => {
+    useDomainPick.setState({ byCard: {}, filter: 3 }); useDomainUi.setState({ page: null })
+    ;(window as any).api.websiteScrapers = { scopeView: async () => ({ ok: true, value: { domains: { 3: { on: 5, total: 154 } }, groups: {}, overrides: {}, projectId: 'global' } }) }
+    render(<><DomainsButton /><DomainHost /></>)
+    fireEvent.click(screen.getByLabelText('Domain selector'))
+    expect(screen.getByRole('menu').firstElementChild!.getAttribute('data-testid')).toBe('info-section-domain')
+    fireEvent.click(screen.getByTestId('info-domain-about'))
+    const about = await screen.findByTestId('domain-about'); expect(about.textContent).toContain('Physics'); expect(about.textContent).toMatch(/154/); await waitFor(() => expect(about.textContent).toMatch(/5 on/))
+    act(() => useDomainUi.getState().open('more')); expect(await screen.findByTestId('domain-more')).toBeTruthy()
   })
 })

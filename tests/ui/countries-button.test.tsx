@@ -11,7 +11,7 @@ afterEach(cleanup)
 describe('Countries filter', () => {
   it('starts on All Countries, lists the 195 countries by continent, searches, and filters the cards', () => {
     render(<CountriesButton />)
-    expect(screen.getByTestId('countries-btn').textContent).toContain('All Countries')
+    expect(screen.getByTestId('countries-btn').textContent).toContain('World')
     fireEvent.click(screen.getByTestId('countries-btn'))
     expect(document.querySelectorAll('[data-testid^="country-"]:not([data-testid="country-none"])')).toHaveLength(195)
     fireEvent.change(screen.getByTestId('countries-search'), { target: { value: 'ind' } })

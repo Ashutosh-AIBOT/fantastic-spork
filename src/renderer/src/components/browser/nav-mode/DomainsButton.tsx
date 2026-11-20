@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { KNOWLEDGE_DOMAINS, domainByNumber } from '../../../../../shared/knowledge-domains'
 import { useDomainPick } from '../../../lib/domain-pick'
+import { useDomainUi } from '../../../lib/domain-ui'
+import { InfoButtons } from './InfoButtons'
 
 /** Navbar button between the profile and the card buttons: filter the card list by one of the 101 knowledge domains (or All Domains). */
 export function DomainsButton({ locked = false }: { locked?: boolean }): React.JSX.Element {
@@ -29,6 +31,7 @@ export function DomainsButton({ locked = false }: { locked?: boolean }): React.J
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu domains-menu" role="menu">
+          <InfoButtons scope="domain" items={[{ id: 'about', icon: '🌍', label: `${chosen?.name ?? 'All Domains'} · About`, onClick: () => { setOpen(false); useDomainUi.getState().open('about') } }, { id: 'more', icon: '➕', label: `${chosen?.name ?? 'All Domains'} · More`, onClick: () => { setOpen(false); useDomainUi.getState().open('more') } }]} />
           <input className="domains-search" autoFocus placeholder={`Search ${KNOWLEDGE_DOMAINS.length} domains or type a number`} disabled={locked} value={q} onChange={(e) => setQ(e.target.value)} data-testid="domains-search" />
           <div className="domains-list">
             <button type="button" className={`cosmic-navbar-dropdown-item${!chosen ? ' is-selected' : ''}`} onClick={() => choose(null)} data-testid="domain-none"><span>All Domains</span>{!chosen ? <span className="cosmic-navbar-check">✓</span> : null}</button>

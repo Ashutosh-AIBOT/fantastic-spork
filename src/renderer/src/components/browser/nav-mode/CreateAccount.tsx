@@ -33,7 +33,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
           </label>
           <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>Country (optional)
             <select value={country} onChange={(e) => setCountry(e.target.value)} aria-label="Country" data-testid="create-account-country" style={{ padding: '10px 12px', borderRadius: 8 }}>
-              <option value="">All Countries</option>
+              <option value="">World (no country)</option>
               {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
             </select>
           </label>

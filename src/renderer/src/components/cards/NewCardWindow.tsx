@@ -75,7 +75,7 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, onClose,
             </label>
             <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 600 }}>Country (optional)
               <select value={country} aria-label="Country" data-testid="new-card-country" onChange={(e) => setCountry(e.target.value)} style={field}>
-                <option value="">All Countries</option>
+                <option value="">World (no country)</option>
                 {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
               </select>
             </label>

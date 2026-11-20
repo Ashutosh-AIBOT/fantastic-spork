@@ -4,6 +4,8 @@ import { buildCountry, type CountryData } from './build'
 import { fetchBank, fetchMetals, fetchRates, type BankValue, type Get } from './fetch'
 
 const DAY = 24 * 60 * 60 * 1000
+/** The whole world, shown like a country: its code is WORLD and the World Bank calls it 1W. */
+export const WORLD: CountryDefinition = { code: 'WORLD', name: 'World', continent: '', iso3: 'WLD', currency: 'USD', capital: null, region: null, income: null, lat: null, lon: null }
 const STATUS = 'status.json'
 
 export interface CountryIo { read(key: string): Promise<string | null>; write(key: string, text: string): Promise<void> }
@@ -24,7 +26,7 @@ export function createCountryService(deps: { io: CountryIo; get: Get; now?: () =
   const fileOf = (code: string): string => `countries/${code}.json`
   return {
     async get(code) {
-      const def = defs.find((d) => d.code === code); if (!def) return null
+      const def = code === WORLD.code ? WORLD : defs.find((d) => d.code === code); if (!def) return null
       try { const t = await deps.io.read(fileOf(code)); if (t) return JSON.parse(t) as CountryData } catch { /* no file yet */ }
       return buildCountry(def, new Map(), null, null, null)
     },
@@ -36,6 +38,7 @@ export function createCountryService(deps: { io: CountryIo; get: Get; now?: () =
       if (bank.size === 0 && !rates && !metals) throw new Error('Nothing could be fetched. Check the internet connection.')
       const at = new Date(now()).toISOString()
       for (const d of defs) await deps.io.write(fileOf(d.code), JSON.stringify(buildCountry(d, bank, rates, metals, at)))
+      await deps.io.write(fileOf(WORLD.code), JSON.stringify(buildCountry(WORLD, bank, rates, metals, at, '1W')))
       await deps.io.write(STATUS, JSON.stringify({ at, failed }))
       return { countries: defs.length, at, failed }
     },
