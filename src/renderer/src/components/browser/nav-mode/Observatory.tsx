@@ -8,12 +8,13 @@ import { ComingSoon, PlanetStats } from './PlanetPages'
 type Item = { id: ObservatoryView; icon: string; name: string }
 /** The Information section: pages about the planet itself. */
 const INFO: ReadonlyArray<Item> = [{ id: 'stats', icon: '📊', name: 'Planet Stats' }, { id: 'growth', icon: '📈', name: 'Planet Growth' }]
-/** The places of the planet: each one changes the top bar (Earthly Being shows the people, WorldEScrapers the users the system made); the others are coming soon. */
+/** The places of the planet: each one changes the top bar (Earthly Being shows the people, WorldEScrapers the users the system made, Voids Plans a separate world of people, workspaces and cards of its own); the others are coming soon. */
 const PLACES: ReadonlyArray<Item> = [
   { id: 'xomni', icon: '🤖', name: 'XomniSystem' },
   { id: 'people', icon: '👥', name: 'Earthly Being' },
   { id: 'system', icon: '🛰️', name: 'WorldEScrapers' },
-  { id: 'business', icon: '💼', name: 'EarthlyBusiness' }
+  { id: 'business', icon: '💼', name: 'EarthlyBusiness' },
+  { id: 'voidplans', icon: '◉', name: 'Voids Plans' }
 ]
 const PAGES: ReadonlyArray<Item> = [...INFO, ...PLACES]
 
@@ -42,7 +43,7 @@ export function Observatory(): React.JSX.Element | null {
   const choose = (id: ObservatoryView): void => {
     setView(id); setOpen(false)
     if (id === 'system' && canLive) { setPage(null); return }
-    setPage(id === 'people' && canLive ? null : id)
+    setPage((id === 'people' || id === 'voidplans') && canLive ? null : id)
   }
   return (
     <div className="cosmic-navbar-selector-container" data-info-level={5} ref={ref}>

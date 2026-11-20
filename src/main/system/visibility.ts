@@ -1,8 +1,8 @@
-/** Whether the System user (Domains-Lord) is chosen in the navbar. The company, profile and card lists show only the system's items while it is, and only the person's own items while it is not. Everything the system makes has an id that starts with `sys-`. */
-let active = false
+import { inWorld, isSystemId, setWorld, worldNow } from '../world'
 
-export const isSystemId = (id: unknown): boolean => typeof id === 'string' && id.startsWith('sys-')
-export const systemActive = (): boolean => active
+/** Whether the System user (Domains-Lord) is chosen in the navbar: a view of the world flag (see `main/world.ts`). Everything the system makes has an id that starts with `sys-`. */
+export { isSystemId }
+export const systemActive = (): boolean => worldNow() === 'system'
 /** Returns true when the choice changed. */
-export function setSystemActive(on: boolean): boolean { const changed = active !== on; active = on; return changed }
-export const inSystemView = <T extends { id: string }>(items: readonly T[]): T[] => items.filter((i) => isSystemId(i.id) === active)
+export const setSystemActive = (on: boolean): boolean => setWorld(on ? 'system' : 'earth')
+export const inSystemView = inWorld

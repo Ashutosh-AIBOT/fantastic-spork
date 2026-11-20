@@ -1,0 +1,17 @@
+/** Which world is chosen in the Observatory: Earthly Being (`earth`), WorldEScrapers (`system`, items with ids `sys-`) or Voids Plans (`void-plans`, workspaces with ids `vp-`; its profiles and cards belong to such a workspace). Every list shows one world only; the shared catalogs (Add Power, domains, countries) are the same in all. */
+export type World = 'earth' | 'system' | 'void-plans'
+let current: World = 'earth'
+
+export const worldNow = (): World => current
+/** Returns true when the choice changed. */
+export function setWorld(w: World): boolean { const changed = current !== w; current = w; return changed }
+export const asWorld = (v: unknown): World => (v === 'system' || v === 'void-plans' ? v : 'earth')
+
+export const VOID_PLANS_PREFIX = 'vp-'
+export const isSystemId = (id: unknown): boolean => typeof id === 'string' && id.startsWith('sys-')
+/** The world of an item: the system's items by their own id, the others by the workspace they are in (a workspace by its own id). */
+export function worldOf(item: { id: string; companyId?: string | null }): World {
+  if (isSystemId(item.id)) return 'system'
+  return (item.companyId ?? item.id).startsWith(VOID_PLANS_PREFIX) ? 'void-plans' : 'earth'
+}
+export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current)

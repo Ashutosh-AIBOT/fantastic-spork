@@ -28,11 +28,11 @@ export const useCosmos = create<CosmosState>((set, get) => ({
   goHome: () => { try { localStorage.setItem(KEY, JSON.stringify(HOME_PATH)) } catch { /* lasts for this run only */ } set({ path: HOME_PATH }) }
 }))
 
-export type ObservatoryView = 'stats' | 'people' | 'growth' | 'system' | 'xomni' | 'business'
+export type ObservatoryView = 'stats' | 'people' | 'growth' | 'system' | 'xomni' | 'business' | 'voidplans'
 const VIEW_KEY = 'cosmic:observatory-view'
-const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' || v === 'system' || v === 'xomni' || v === 'business' ? v : 'people' } catch { return 'people' } }
+const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' || v === 'system' || v === 'xomni' || v === 'business' || v === 'voidplans' ? v : 'people' } catch { return 'people' } }
 
-/** Which Observatory page is chosen. People is the one that shows Home, working spaces, profiles and cards. Remembered between starts. */
+/** Which Observatory page is chosen. People (and Voids Plans, its own separate copy) is the one that shows Home, working spaces, profiles and cards. Remembered between starts. */
 export const useObservatory = create<{ view: ObservatoryView; setView: (v: ObservatoryView) => void }>((set) => ({
   view: readView(),
   setView: (view) => { try { localStorage.setItem(VIEW_KEY, view) } catch { /* the choice then lasts for this run only */ } set({ view }) }
@@ -46,7 +46,7 @@ export function useShowsPeople(): boolean {
   const canLive = useCanLive()
   const view = useObservatory((s) => s.view)
   const person = usePersonOn(useCosmos((s) => s.path.planet))
-  return canLive && (view === 'system' || (view === 'people' && Boolean(person)))
+  return canLive && (view === 'system' || ((view === 'people' || view === 'voidplans') && Boolean(person)))
 }
 
 /** The Home view (a plain browser): chosen on Earth, or when the working-space buttons are not shown at all. */
@@ -61,5 +61,5 @@ export function homeTabTitle(): string {
   const { planet } = useCosmos.getState().path
   if (!lifeOf(planet).possible) return 'Coming soon'
   const { people, activeId } = usePeople.getState()
-  return people.some((p) => p.id === activeId && p.planetId === planet) || useObservatory.getState().view !== 'people' ? 'Home' : 'Create account'
+  return people.some((p) => p.id === activeId && p.planetId === planet) || !['people', 'voidplans'].includes(useObservatory.getState().view) ? 'Home' : 'Create account'
 }

@@ -7,3 +7,5 @@
 **Rules:** a card's websites are on by default and only a person's change is saved; the system cards are never created, renamed or deleted by a person (there is no handler for it); a domain or group switch on a card means all the websites of its section.
 
 **Test:** `npx vitest run tests/unit/system`.
+
+**Worlds:** `main/world.ts` holds which world is chosen (`earth`, `system`, `void-plans`). The scoped stores list one world only: the system's items by their `sys-` id, Voids Plans' workspaces by a `vp-` id (its profiles and cards by the workspace they are in), everything else is Earthly Being. People are split the same way (`PeopleStore`, `world: 'void-plans'`). The shared catalogs (Add Power, domains, countries) are the same in all worlds. The renderer tells main over `collections.setWorld`.

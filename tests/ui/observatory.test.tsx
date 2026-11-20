@@ -11,13 +11,13 @@ const choose = (id: string): void => { fireEvent.click(screen.getByTestId('obser
 const pickIn = (button: string, name: RegExp): void => { fireEvent.click(screen.getByTestId(button)); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
 describe('Observatory dropdown', () => {
-  it('sits after Planet and before Home / Working Space, with an Information section (Planet Stats, Planet Growth) then XomniSystem, Earthly Being, WorldEScrapers and EarthlyBusiness, Earthly Being first chosen', () => {
+  it('sits after Planet and before Home / Working Space, with an Information section (Planet Stats, Planet Growth) then XomniSystem, Earthly Being, WorldEScrapers, EarthlyBusiness and Voids Plans, Earthly Being first chosen', () => {
     const { container } = render(<CosmosPath />)
     const order = [...container.querySelectorAll('[data-testid="cosmos-planet"],[data-testid="observatory-btn"],[data-testid="nav-mode-btn"]')].map((e) => e.getAttribute('data-testid'))
     expect(order).toEqual(['cosmos-planet', 'observatory-btn', 'nav-mode-btn'])
     expect(screen.getByTestId('observatory-btn').textContent).toContain('Earthly Being')
     fireEvent.click(screen.getByTestId('observatory-btn'))
-    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '🤖 XomniSystem', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '💼 EarthlyBusiness'])
+    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '🤖 XomniSystem', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '💼 EarthlyBusiness', '◉ Voids Plans'])
   })
   it('System on Earth shows the System button (Domains-Lord) instead of People, with Home / Working Space after it and no Create account', () => {
     render(<CosmosPath />)
@@ -27,6 +27,12 @@ describe('Observatory dropdown', () => {
     fireEvent.click(screen.getByTestId('system-btn'))
     expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy(); expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(true)
     expect(screen.queryByText(/Create account/)).toBeNull()
+  })
+  it('Voids Plans on Earth shows Home / Working Space like Earthly Being, opens no window, and shows its own name', () => {
+    render(<CosmosPath />)
+    choose('voidplans')
+    expect(screen.getByTestId('observatory-btn').textContent).toContain('Voids Plans')
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
   it('Earthly Being on Earth shows Home / Working Space and opens no window', () => {
     render(<CosmosPath />)

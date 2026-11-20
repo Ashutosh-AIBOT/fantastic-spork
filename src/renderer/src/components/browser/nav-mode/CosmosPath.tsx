@@ -59,7 +59,7 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   const { path, pick } = useCosmos()
   const shows = useShowsPeople()
   const view = useObservatory((s) => s.view)
-  const peopleView = view === 'people'
+  const peopleView = view === 'people' || view === 'voidplans'
   const canLive = useCanLive()
   if (setup) {
     // First-time setup: only what the new member has chosen so far shows, read-only; the welcome page is where choices are made.

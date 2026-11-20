@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { useCanLive, useObservatory } from '../lib/cosmos'
 
-/** Tells main whether the System user is chosen (Planet → System); main then lists only the system's workspaces, profiles and cards, or only the person's own. When the answer changes the lists are read again by reloading the screen. Mount once in the app. */
+/** Tells main which world is chosen in the Observatory: WorldEScrapers (the users the system made), Voids Plans (its own people, workspaces and cards) or Earthly Being. Main then lists only that world's workspaces, profiles, cards and people. When the answer changes the lists are read again by reloading the screen. Mount once in the app. */
 export function SystemHost(): null {
   const view = useObservatory((s) => s.view); const canLive = useCanLive() // both hooks always run: a hook behind && would change the hook order when the view switches and blank the whole window
-  const on = view === 'system' && canLive
+  const world = canLive && view === 'system' ? 'system' : canLive && view === 'voidplans' ? 'void-plans' : 'earth'
   useEffect(() => {
-    void window.api?.collections?.systemActive?.(on).then((r) => { if (r?.ok && r.value.changed) window.location.reload() }).catch(() => undefined)
-  }, [on])
+    void window.api?.collections?.setWorld?.(world).then((r) => { if (r?.ok && r.value.changed) window.location.reload() }).catch(() => undefined)
+  }, [world])
   return null
 }

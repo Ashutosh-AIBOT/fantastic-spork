@@ -6,7 +6,8 @@ import { MonitorStore } from '../dashboard/monitor-store'
 import { ProfileStore } from '../profiles/profile-store'
 import { newObserver } from '../profiles/observer-rules'
 import { registerCardSession } from '../profiles/card-session-registry'
-import { inSystemView, isSystemId, systemActive } from './visibility'
+import { VOID_PLANS_PREFIX, inWorld, worldNow } from '../world'
+import { isSystemId, systemActive } from './visibility'
 
 /** Nobody changes what the system made (and no workspace is made while the System user is chosen: it would be hidden at once). */
 const refuse = (id?: string): void => { if (isSystemId(id)) throw new Error('The system users are made by the system and cannot be changed here.') }
@@ -18,7 +19,8 @@ const withSystem = <T extends { id: string }>(list: readonly T[], own: readonly 
 export class ScopedCompanyStore extends CompanyStore {
   private own: Company[] | null = null
   protected override async save(companies: Company[]): Promise<void> { return super.save(withSystem(companies, this.own)) }
-  override async listCompanies(): Promise<Company[]> { return inSystemView(await super.listCompanies()) }
+  override async listCompanies(): Promise<Company[]> { return inWorld(await super.listCompanies()) }
+  protected override newCompanyId(): string { return worldNow() === 'void-plans' ? `${VOID_PLANS_PREFIX}${super.newCompanyId()}` : super.newCompanyId() }
   override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
   override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }
   override async deleteCompany(id: string): Promise<boolean> { refuse(id); return super.deleteCompany(id) }
@@ -39,6 +41,7 @@ export class ScopedProfileStore extends ProfileStore {
   /** One Observer for each workspace, one at a time. Observers an older version made without a workspace (a new one at every start) are one and the same: the first is given to the workspace and the extra ones are removed. */
   override ensureObserver(companyId: string): Promise<Profile> {
     const run = this.observerChain.then(async () => {
+      if (companyId.startsWith(VOID_PLANS_PREFIX)) return super.ensureObserver(companyId) // Voids Plans keeps its own Observers; the older ones without a workspace belong to Earthly Being
       const data = await this.read()
       const mine = data.profiles.find((p) => p.companyId === companyId && p.accountScope === 'observer')
       const orphans = data.profiles.filter((p) => p.accountScope === 'observer' && !p.companyId && !isSystemId(p.id))
@@ -54,7 +57,7 @@ export class ScopedProfileStore extends ProfileStore {
   }
   private own: Profile[] | null = null
   protected override async write(data: { profiles: Profile[] }): Promise<void> { return super.write({ ...data, profiles: withSystem(data.profiles, this.own) }) }
-  override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }
+  override async list(): Promise<Profile[]> { return inWorld(await super.list()) }
   /** The stored profile loses its workspace when it is read back, so the system's profiles take theirs from their id (`sys-pr-GG-DDD` and `sys-ob-GG` belong to `sys-co-GG`). */
   protected override async read(): Promise<{ profiles: Profile[] }> {
     const data = await super.read()
@@ -82,7 +85,7 @@ export class ScopedProfileStore extends ProfileStore {
 export class ScopedMonitorStore extends MonitorStore {
   private own: DashboardProject[] | null = null
   protected override async write(data: Parameters<MonitorStore['write']>[0]): Promise<void> { return super.write({ ...data, projects: withSystem(data.projects, this.own) }) }
-  override async listProjects(): Promise<DashboardProject[]> { return inSystemView(await super.listProjects()) }
+  override async listProjects(): Promise<DashboardProject[]> { return inWorld(await super.listProjects()) }
   override async upsertProject(input: Parameters<MonitorStore['upsertProject']>[0]): Promise<DashboardProject> { refuse((input.project as { id?: string }).id); return super.upsertProject(input) }
   override async deleteProject(projectId: string): Promise<void> { refuse(projectId); return super.deleteProject(projectId) }
   /** The system's cards, in one write: created or updated to match; nothing else is touched. */

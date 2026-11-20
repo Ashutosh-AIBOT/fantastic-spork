@@ -65,6 +65,9 @@ export class CompanyStore {
     return list.find((c) => c.id === id) || null
   }
 
+  /** The id of a new workspace (a subclass can mark where it was made). */
+  protected newCompanyId(): string { return randomUUID() }
+
   async createCompany(name: string): Promise<Company> {
     const trimmed = name?.trim()
     if (!trimmed) {
@@ -73,7 +76,7 @@ export class CompanyStore {
 
     const companies = await this.load()
     const now = new Date().toISOString()
-    const companyId = randomUUID()
+    const companyId = this.newCompanyId()
 
     const newCompany: Company = {
       id: companyId,

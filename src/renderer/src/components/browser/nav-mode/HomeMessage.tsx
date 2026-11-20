@@ -23,7 +23,7 @@ export function HomeMessage(): React.JSX.Element {
       </div>
     )
   }
-  if (view === 'people' && !person) {
+  if ((view === 'people' || view === 'voidplans') && !person) {
     return (
       <div className="home-message" role="status" data-testid="home-message">
         <div className="home-message-icon" aria-hidden>👤</div>

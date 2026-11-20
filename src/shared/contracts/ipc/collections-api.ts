@@ -25,6 +25,8 @@ export interface CollectionsApi {
   /** Fetch the countries' data now (it is also fetched once a day). */
   countryRefresh: () => Promise<CollectionsResult<CountryRefreshResult>>
   systemActive: (on: boolean) => Promise<CollectionsResult<{ changed: boolean }>>
+  /** Tell main which world is chosen (Earthly Being, WorldEScrapers or Voids Plans); the lists then show only that world's workspaces, profiles, cards and people. `changed` means the screen must reload its lists. */
+  setWorld: (world: 'earth' | 'system' | 'void-plans') => Promise<CollectionsResult<{ changed: boolean }>>
   /** Every link of one website from the sources. */
   scrapingLinks: (siteId: string) => Promise<CollectionsResult<ScrapingLink[]>>
   /** Stored items from the websites a card follows, newest first. */

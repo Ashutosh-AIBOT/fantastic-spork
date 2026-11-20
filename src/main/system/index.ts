@@ -5,6 +5,7 @@ import type { SystemTree } from '../../shared/system'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { seedSystem, type SystemStores } from './seed'
+import { asWorld, setWorld } from '../world'
 import { setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { createSystemCards, type SystemCards } from './system-cards'
@@ -30,6 +31,7 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
   let stored: Promise<unknown> = Promise.resolve()
   // The screen reads its lists again right after this answer, so the system's items must be stored first.
   handleInvoke(IpcChannels.CollectionsSystemActive, async (on: boolean) => { await stored; return { ok: true as const, value: { changed: setSystemActive(on === true) } } })
+  handleInvoke(IpcChannels.CollectionsWorld, async (world: unknown) => { await stored; return { ok: true as const, value: { changed: setWorld(asWorld(world)) } } })
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
     stored = seedSystem(system.data, stores as SystemStores).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
   }
