@@ -30,6 +30,12 @@ export class ScopedCompanyStore extends CompanyStore {
 
 export class ScopedProfileStore extends ProfileStore {
   override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }
+  /** The stored profile loses its workspace when it is read back, so the system's profiles take theirs from their id (`sys-pr-GG-DDD` and `sys-ob-GG` belong to `sys-co-GG`). */
+  protected override async read(): Promise<{ profiles: Profile[] }> {
+    const data = await super.read()
+    for (const p of data.profiles) { const g = /^sys-(?:pr|ob)-(\d\d)/.exec(p.id)?.[1]; if (g) p.companyId = `sys-co-${g}` }
+    return data
+  }
   override async delete(profileId: string): Promise<void> { refuse(profileId); return super.delete(profileId) }
   /** The system's profiles (no Google, no apps): created or renamed to match, saved once; nothing else is touched. */
   async ensureSystem(items: ReadonlyArray<{ id: string; name: string; companyId: string; observer?: boolean }>): Promise<void> {
@@ -41,6 +47,8 @@ export class ScopedProfileStore extends ProfileStore {
       data.profiles.push({ id: i.id, companyId: i.companyId, displayName: i.name, createdAt: new Date().toISOString(), avatarColor: '#6366f1', googleAuthStatus: 'not-signed-in', accountScope: 'individual', muted: true, hiddenInSidebar: true, apps: emptyProfileApps(), customLinks: [] })
       changed = true
     }
+    const keep = new Set(items.map((i) => i.id)); const before = data.profiles.length
+    data.profiles = data.profiles.filter((p) => !isSystemId(p.id) || keep.has(p.id)); if (data.profiles.length !== before) changed = true
     if (changed) await this.write(data)
   }
 }

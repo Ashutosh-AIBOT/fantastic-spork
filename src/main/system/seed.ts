@@ -5,7 +5,8 @@ import type { SystemData } from './system-tree'
 
 const pad = (n: number, w: number): string => String(n).padStart(w, '0')
 export const systemCompanyId = (group: number): string => `sys-co-${pad(group, 2)}`
-export const systemProfileId = (group: number): string => `sys-pr-${pad(group, 2)}`
+/** A profile for each domain (named after it), inside its group's workspace; its cards are the sections of that domain. */
+export const systemProfileId = (group: number, domain: number): string => `sys-pr-${pad(group, 2)}-${pad(domain, 3)}`
 
 export interface SystemStores {
   companyStore: { ensureSystem: (items: Array<{ id: string; name: string }>) => Promise<void> }
@@ -17,13 +18,17 @@ export interface SystemStores {
 export async function seedSystem(data: SystemData, stores: SystemStores, now: () => string = () => new Date().toISOString()): Promise<{ companies: number; cards: number }> {
   const at = now()
   await stores.companyStore.ensureSystem(data.tree.workspaces.map((w) => ({ id: systemCompanyId(w.group), name: w.name })))
-  await stores.profileStore.ensureSystem(data.tree.workspaces.flatMap((w) => [{ id: systemProfileId(w.group), name: 'Domains-Lord', companyId: systemCompanyId(w.group) }, { id: `sys-ob-${pad(w.group, 2)}`, name: 'Observer', companyId: systemCompanyId(w.group), observer: true }]))
+  const profiles = data.tree.workspaces.flatMap((w) => [
+    { id: `sys-ob-${pad(w.group, 2)}`, name: 'Observer', companyId: systemCompanyId(w.group), observer: true },
+    ...[...new Map(w.cards.map((c) => [c.domain, c.domainName])).entries()].map(([n, name]) => ({ id: systemProfileId(w.group, n), name, companyId: systemCompanyId(w.group) }))
+  ])
+  await stores.profileStore.ensureSystem(profiles)
   const projects: DashboardProject[] = []
   for (const w of data.tree.workspaces) {
     for (const c of w.cards) {
-      const base = buildCardProject({ name: c.name, profile: { id: systemProfileId(w.group), apps: {} } as unknown as Profile, now: () => Date.parse(at), random: () => 0 })
+      const base = buildCardProject({ name: c.name, profile: { id: systemProfileId(w.group, c.domain), apps: {} } as unknown as Profile, now: () => Date.parse(at), random: () => 0 })
       projects.push({
-        ...base, id: c.id, system: true, companyId: systemCompanyId(w.group), cardType: 'domain_scraper', sessionScheme: 'v2', clientName: c.domainName, teamId: `system-${c.id}`, teamName: c.name,
+        ...base, id: c.id, system: true, companyId: systemCompanyId(w.group), profileId: systemProfileId(w.group, c.domain), cardType: 'domain_scraper', sessionScheme: 'v2', clientName: c.domainName, teamId: `system-${c.id}`, teamName: c.name,
         powers: { [`domain-${pad(c.domain, 3)}`]: { enabled: true, addedAt: at, status: 'added' } }, createdAt: at
       })
     }

@@ -50,7 +50,7 @@ export function BasicSidebarProjectTree({
   const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
   const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
   const setBasicNavigation = useDashboardStore((s) => s.setBasicNavigation)
-  const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id)
+  const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id); const profileId = useProfileStore((s) => s.activeProfileId)
 
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({})
   const [cardActionTarget, setCardActionTarget] = useState<DashboardProject | null>(null)
@@ -70,7 +70,7 @@ export function BasicSidebarProjectTree({
       (p) =>
         p.project.workflowStatus !== 'completed' &&
         p.project.workflowStatus !== 'removed' &&
-        !p.project.hiddenInSidebar && (!p.project.system || !companyId || p.project.companyId === companyId)
+        !p.project.hiddenInSidebar && (!p.project.system || ((!companyId || p.project.companyId === companyId) && (!profileId?.startsWith('sys-pr-') || p.project.profileId === profileId)))
     )
 
     return [...uncompleted].sort((a, b) => {
@@ -86,7 +86,7 @@ export function BasicSidebarProjectTree({
       if (bIsPinned) return 1
       return 0
     })
-  }, [snapshot, pinnedOrder, companyId])
+  }, [snapshot, pinnedOrder, companyId, profileId])
 
   // Auto-expand the currently selected project card if any
   useEffect(() => {

@@ -19,7 +19,7 @@ describe('Domains-Lord stored for real', () => {
     const r = await seedSystem(data, s)
     expect(r.companies).toBe(13); expect(r.cards).toBe(data.tree.cards)
     setSystemActive(true)
-    expect(await s.companyStore.listCompanies()).toHaveLength(13); expect(await s.profileStore.list()).toHaveLength(26) // a Domains-Lord profile and an Observer for each workspace
+    expect(await s.companyStore.listCompanies()).toHaveLength(13); expect((await s.profileStore.list()).length).toBeGreaterThan(100) // a profile for each domain and an Observer for each workspace
     const cards = await s.monitorStore.listProjects()
     expect(cards).toHaveLength(data.tree.cards); expect(cards.every((c) => c.cardType === 'domain_scraper' && c.system && (c.sources ?? []).length === 0)).toBe(true)
     await seedSystem(data, stores())
@@ -39,9 +39,22 @@ describe('what the system made cannot be changed', () => {
     const s = stores(); await seedSystem(buildSystemData(), s)
     await expect(s.companyStore.updateCompany('sys-co-01', { name: 'x' })).rejects.toThrow(/cannot be changed/)
     await expect(s.companyStore.deleteCompany('sys-co-01')).rejects.toThrow(/cannot be changed/)
-    await expect(s.profileStore.delete('sys-pr-01')).rejects.toThrow(/cannot be changed/)
+    await expect(s.profileStore.delete('sys-pr-01-001')).rejects.toThrow(/cannot be changed/)
     await expect(s.monitorStore.deleteProject('sys-003-physics')).rejects.toThrow(/cannot be changed/)
     setSystemActive(true)
     await expect(s.companyStore.createCompany('Mine')).rejects.toThrow(/not made while/)
+  })
+})
+
+describe('a profile for each domain', () => {
+  it('names profiles after the domains, keeps each in its workspace after a restart, and gives each card to its domain profile', async () => {
+    const data = buildSystemData(); await seedSystem(data, stores()); await seedSystem(data, stores())
+    setSystemActive(true)
+    const s = stores(); const ws = data.tree.workspaces[0]; const domains = new Set(ws.cards.map((c) => c.domain))
+    const mine = (await s.profileStore.list()).filter((p) => p.companyId === 'sys-co-01')
+    expect(mine).toHaveLength(domains.size + 1) // the domains and an Observer
+    expect(mine.some((p) => p.displayName === 'Astronomy and cosmos')).toBe(true)
+    const card = (await s.monitorStore.listProjects()).find((c) => c.id === ws.cards[0].id)!
+    expect(mine.find((p) => p.id === card.profileId)?.displayName).toBe(ws.cards[0].domainName)
   })
 })
