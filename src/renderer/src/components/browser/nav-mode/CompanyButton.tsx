@@ -17,7 +17,7 @@ export function CompanyButton({ companies, activeCompany, onSelectCompany, onCre
   }, [open])
   const current = activeCompany ?? companies[0] ?? null
   return (
-    <div className="cosmic-navbar-selector-container" ref={ref}>
+    <div className="cosmic-navbar-selector-container" data-info-level={7} ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn cosmic-company-selector-btn${current ? ' is-active' : ''}`} aria-label="Working Space selector" aria-expanded={open} data-testid="company-btn" title="Choose working space" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">🏢</span>
         <span className="cosmic-navbar-selector-label">{current?.name ?? 'No working space'}</span>

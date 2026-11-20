@@ -24,12 +24,13 @@ export function DomainsButton({ locked = false }: { locked?: boolean }): React.J
   const want = q.trim().toLowerCase()
   const shown = locked ? [] : KNOWLEDGE_DOMAINS.filter((d) => !want || d.name.toLowerCase().includes(want) || d.group.toLowerCase().includes(want) || String(d.n) === want)
   const groups = [...new Set(shown.map((d) => d.group))]
-  const choose = (n: number | null): void => { if (!locked) saved.setFilter(n); setOpen(false); setQ('') }
+  const countryPage = useCountryUi((s) => s.page)
+  const choose = (n: number | null): void => { if (!locked) saved.setFilter(n); useCountryUi.getState().close(); setOpen(false); setQ('') }
   return (
-    <div className="cosmic-navbar-selector-container" ref={ref}>
+    <div className="cosmic-navbar-selector-container" data-info-level={8} ref={ref}>
       <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Domain selector" aria-expanded={open} title="Show the cards of one knowledge domain" data-testid="domains-btn" onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">🌍</span>
-        <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : 'All Domains'}</span>
+        <span className="cosmic-navbar-selector-icon">{countryPage ? (place ? flagOf(place.code) : WORLD.flag) : '🌍'}</span>
+        <span className="cosmic-navbar-selector-label">{countryPage ? `${place?.name ?? WORLD.name} · ${countryPage === 'dashboard' ? 'About' : 'More'}` : chosen ? chosen.name : 'All Domains'}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
       {open ? (

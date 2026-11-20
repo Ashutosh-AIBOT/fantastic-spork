@@ -1,4 +1,9 @@
 import { create } from 'zustand'
+import { useCosmosInfo } from './cosmos-info'
 
-/** Which country page is open over the app: the dashboard (all the data of the country) or the second page (coming soon). */
-export const useCountryUi = create<{ page: 'dashboard' | 'more' | null; open: (p: 'dashboard' | 'more') => void; close: () => void }>((set) => ({ page: null, open: (page) => set({ page }), close: () => set({ page: null }) }))
+/** Which country page is open in the app (not over it): the dashboard of the chosen country, or of the whole world, or the second page (coming soon). Opened from the Information section of the Domains dropdown. */
+export const useCountryUi = create<{ page: 'dashboard' | 'more' | null; open: (p: 'dashboard' | 'more') => void; close: () => void }>((set) => ({
+  page: null,
+  open: (page) => { useCosmosInfo.getState().close(); set({ page }) },
+  close: () => set({ page: null })
+}))

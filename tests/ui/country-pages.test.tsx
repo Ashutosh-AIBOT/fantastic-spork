@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CountriesButton } from '../../src/renderer/src/components/browser/nav-mode/CountriesButton'
 import { DomainsButton } from '../../src/renderer/src/components/browser/nav-mode/DomainsButton'
-import { CountryHost } from '../../src/renderer/src/layout/CountryHost'
+import { CosmosInfoHost } from '../../src/renderer/src/components/cosmos-info'
 import { useCountryPick } from '../../src/renderer/src/lib/country-pick'
 import { useCountryUi } from '../../src/renderer/src/lib/country-ui'
 
@@ -30,7 +30,7 @@ describe('Countries dropdown and the Information section of the Domains dropdown
   })
   it('the Domains dropdown opens with Information: About and More of the chosen country, or of the whole world; About opens the dashboard, More says coming soon', async () => {
     countryGet.mockImplementation(async (code: string) => ({ ok: true, value: code === 'WORLD' ? { ...india, definition: { ...india.definition, code: 'WORLD', name: 'World', currency: 'USD', capital: null, region: null, income: null } } : india }))
-    render(<><CountriesButton /><DomainsButton /><CountryHost /></>)
+    render(<><CountriesButton /><DomainsButton /><CosmosInfoHost /></>)
     fireEvent.click(screen.getByLabelText('Domain selector'))
     expect(screen.getByRole('menu').firstElementChild!.getAttribute('data-testid')).toBe('info-section-country'); expect(screen.getByTestId('info-section-country').textContent).toMatch(/World · About.*World · More/)
     fireEvent.click(screen.getByTestId('info-country-about'))
@@ -41,5 +41,19 @@ describe('Countries dropdown and the Information section of the Domains dropdown
     fireEvent.click(screen.getByTestId('info-country-about'))
     expect((await screen.findByTestId('country-dashboard')).textContent).toContain('Capital New Delhi'); expect(countryGet).toHaveBeenLastCalledWith('IN')
     act(() => useCountryUi.getState().open('more')); expect(await screen.findByTestId('country-more')).toBeTruthy()
+  })
+  it('a country page fills the app like the planet pages: the top bar keeps the dropdowns up to Domains (labelled with the page), the Card dropdown goes, and Esc or picking returns', async () => {
+    useCountryPick.setState({ filter: 'IN' })
+    const { renderHook } = await import('@testing-library/react')
+    const { useInfoClass } = await import('../../src/renderer/src/lib/cosmos-info')
+    expect(renderHook(() => useInfoClass()).result.current).toBe('')
+    render(<><CountriesButton /><DomainsButton /><CosmosInfoHost /></>)
+    act(() => useCountryUi.getState().open('dashboard'))
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-8')
+    expect(screen.getByLabelText('Domain selector').textContent).toContain('India · About')
+    expect(await screen.findByTestId('country-page')).toBeTruthy()
+    fireEvent.keyDown(window, { key: 'Escape' }); expect(screen.queryByTestId('country-page')).toBeNull()
+    act(() => useCountryUi.getState().open('more')); expect(screen.getByLabelText('Domain selector').textContent).toContain('India · More')
+    fireEvent.click(screen.getByLabelText('Domain selector')); fireEvent.click(screen.getByTestId('domain-3')); expect(screen.queryByTestId('country-page')).toBeNull()
   })
 })

@@ -1,7 +1,9 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { INFO_FOOTNOTE, tocOf } from '../../../../shared/cosmos-info'
 import { aboutPage, healthPage } from '../../../../shared/cosmos-info'
+import { CountryInfoPage } from '../country/CountryInfoPage'
 import { useCosmosInfo } from '../../lib/cosmos-info'
+import { useCountryUi } from '../../lib/country-ui'
 import { AboutPage } from './AboutPage'
 import { HealthPage } from './HealthPage'
 
@@ -11,7 +13,10 @@ import { HealthPage } from './HealthPage'
  * While it is open the dropdowns after the one that opened it are hidden (see `is-info` in the top bar). Mount once in the app.
  */
 export function CosmosInfoHost(): React.JSX.Element | null {
-  const { scope, page, close } = useCosmosInfo()
+  const { scope, page: cosmosPage, close: closeCosmos } = useCosmosInfo()
+  const countryPage = useCountryUi((s) => s.page)
+  const page = cosmosPage ?? countryPage // a planet page or a country page: both fill the app under the top bar
+  const close = (): void => { closeCosmos(); useCountryUi.getState().close() }
   const [top, setTop] = useState(112)
   useLayoutEffect(() => {
     if (!page) return undefined
@@ -28,9 +33,10 @@ export function CosmosInfoHost(): React.JSX.Element | null {
     const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', esc)
     return () => { void window.api?.profiles?.setEmbedVisible?.(true); window.removeEventListener('keydown', esc) }
-  }, [page, close])
+  }, [page])
   if (!page) return null
-  const head = page === 'about' ? aboutPage(scope) : healthPage(scope)
+  if (!cosmosPage) return <CountryInfoPage top={top} />
+  const head = cosmosPage === 'about' ? aboutPage(scope) : healthPage(scope)
   return (
     <div className="info-page" role="dialog" aria-modal="true" aria-label={head.title} data-testid="info-page" style={{ top }}>
       <header className="info-head"><div><h2>{head.title}</h2><p>{head.subtitle}</p></div></header>
@@ -38,10 +44,10 @@ export function CosmosInfoHost(): React.JSX.Element | null {
         <div className="info-layout">
           <nav className="info-toc" aria-label="On this page" data-testid="info-toc">
             <small>On this page</small>
-            {tocOf(scope, page).map((t) => <button key={t.id} type="button" onClick={() => document.getElementById(`info-${t.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t.title}</button>)}
+            {tocOf(scope, cosmosPage).map((t) => <button key={t.id} type="button" onClick={() => document.getElementById(`info-${t.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t.title}</button>)}
           </nav>
           <div className="info-wrap">
-            {page === 'about' ? <AboutPage scope={scope} /> : <HealthPage scope={scope} />}
+            {cosmosPage === 'about' ? <AboutPage scope={scope} /> : <HealthPage scope={scope} />}
             <p className="info-footnote">{INFO_FOOTNOTE}</p>
           </div>
         </div>

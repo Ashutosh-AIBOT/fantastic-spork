@@ -39,7 +39,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             {!setup && !home && <CardsModeButton />}
             {(setup ? setup.hasProfile : !home && !hubMode) && (<>
             {/* 1. Profile Selector Dropdown */}
-            <div className="cosmic-navbar-selector-container" ref={profileDropdownRef}>
+            <div className="cosmic-navbar-selector-container" data-info-level={7} ref={profileDropdownRef}>
               <button
                 type="button"
                 className={`cosmic-navbar-selector-btn cosmic-profile-selector-btn ${activeProfile ? 'is-active' : ''}`}

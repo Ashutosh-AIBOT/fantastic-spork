@@ -21,7 +21,7 @@ export function CardsModeButton(): React.JSX.Element {
   }, [open])
   const current = OPTIONS.find((o) => o.mode === mode) ?? OPTIONS[0]
   return (
-    <div className="cosmic-navbar-selector-container" ref={ref}>
+    <div className="cosmic-navbar-selector-container" data-info-level={7} ref={ref}>
       <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Cards mode: Individual Profile Cards or Profile Card Hub" aria-expanded={open} data-testid="cards-mode-btn" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{current.icon}</span>
         <span className="cosmic-navbar-selector-label">{current.label}</span>
