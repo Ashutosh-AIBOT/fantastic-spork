@@ -14,16 +14,19 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('Voids Plans does not repeat the first-time steps', () => {
-  it('with the same person and no workspace yet, the welcome steps (workspace, profile, card) do not show, and the top bar is the normal one', () => {
+  it('with an account and no workspace yet, the welcome steps (workspace, profile, card) do not show, and the top bar is the normal one', () => {
     const earth = renderHook(() => useWelcomeStep([], [])).result
     expect(earth.current).toBe('workspace') // Earthly Being, still new: it asks for its first workspace
     act(() => useObservatory.setState({ view: 'voidplans' }))
     const plans = renderHook(() => ({ step: useWelcomeStep([], []), nav: useSetupNav([], []) })).result
     expect(plans.current.step).toBe('finished'); expect(plans.current.nav).toBeNull()
   })
-  it('the person is the same: choosing Voids Plans shows Home / Working Space at once and no account is asked for', () => {
+  it('Voids Plans lists no account of Earthly Being, shows no welcome steps, and only the account made inside it appears', async () => {
     render(<CosmosPath />)
     fireEvent.click(screen.getByTestId('observatory-btn')); fireEvent.click(screen.getByTestId('observatory-voidplans'))
-    expect(screen.getByTestId('nav-mode-btn')).toBeTruthy(); expect(screen.queryByText(/Create account/)).toBeNull()
+    // main answers per world: in Voids Plans the list is empty (the account above belongs to Earthly Being)
+    act(() => usePeople.setState({ people: [], activeId: null }))
+    expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
+    expect(renderHook(() => useWelcomeStep([], [])).result.current).toBe('finished')
   })
 })

@@ -5,32 +5,42 @@ import { dirname } from 'node:path'
 import { lifeOf } from '../../shared/cosmos'
 import type { Person, PeopleState } from '../../shared/ipc-contract'
 import { atomicWriteFile } from '../storage/atomic-write'
+import { worldNow } from '../world'
 
 const MAX_NAME = 60
 
-/** The people (accounts) of this computer, each living on one planet. Saved in one small file. A person is added only where life is possible; the rule is checked here, not only in the screen. */
+type Stored = PeopleState & { activeVoid: string | null }
+
+/** The people (accounts) of this computer, each living on one planet. Saved in one small file. A person is added only where life is possible; the rule is checked here, not only in the screen. Voids Plans has its own accounts (`world: 'void-plans'`) and its own active one; every answer shows the chosen world only. */
 export class PeopleStore {
-  private cache: PeopleState | null = null
+  private cache: Stored | null = null
   constructor(private readonly filePath: string, private readonly newId: () => string = randomUUID, private readonly now: () => number = Date.now) {}
 
-  private async load(): Promise<PeopleState> {
+  private async load(): Promise<Stored> {
     if (this.cache) return this.cache
     try {
-      const raw = JSON.parse(await fs.readFile(this.filePath, 'utf8')) as Partial<PeopleState>
+      const raw = JSON.parse(await fs.readFile(this.filePath, 'utf8')) as Partial<Stored>
       const people = Array.isArray(raw.people) ? raw.people.filter((p): p is Person => Boolean(p && typeof p.id === 'string' && typeof p.name === 'string' && typeof p.planetId === 'string')) : []
-      this.cache = { people, activeId: people.some((p) => p.id === raw.activeId) ? (raw.activeId as string) : null }
-    } catch { this.cache = { people: [], activeId: null } }
+      const active = (id: unknown, voids: boolean): string | null => (typeof id === 'string' && people.some((p) => p.id === id && (p.world === 'void-plans') === voids) ? id : null)
+      this.cache = { people, activeId: active(raw.activeId, false), activeVoid: active(raw.activeVoid, true) }
+    } catch { this.cache = { people: [], activeId: null, activeVoid: null } }
     return this.cache
   }
 
-  private async save(state: PeopleState): Promise<PeopleState> {
+  private async save(state: Stored): Promise<PeopleState> {
     await fs.mkdir(dirname(this.filePath), { recursive: true })
     await atomicWriteFile(this.filePath, JSON.stringify(state, null, 2))
     this.cache = state
-    return state
+    return this.view(state)
   }
 
-  list(): Promise<PeopleState> { return this.load() }
+  /** The accounts of the chosen world only, with that world's active account. */
+  private view(state: Stored): PeopleState {
+    const voids = worldNow() === 'void-plans'
+    return { people: state.people.filter((p) => (p.world === 'void-plans') === voids), activeId: voids ? state.activeVoid : state.activeId }
+  }
+
+  async list(): Promise<PeopleState> { return this.view(await this.load()) }
 
   async create(name: string, planetId: string, country?: string): Promise<PeopleState> {
     const clean = String(name ?? '').replace(/\s+/g, ' ').trim()
@@ -38,16 +48,16 @@ export class PeopleStore {
     if (clean.length > MAX_NAME) throw new Error(`A name can have at most ${MAX_NAME} characters.`)
     const life = lifeOf(String(planetId ?? ''))
     if (!life.possible) throw new Error(`Life is not possible here yet. ${life.reason}`)
-    const state = await this.load()
-    if (state.people.some((p) => p.planetId === planetId && p.name.toLowerCase() === clean.toLowerCase())) throw new Error('This name already has an account on this planet.')
+    const state = await this.load(); const voids = worldNow() === 'void-plans'
+    if (this.view(state).people.some((p) => p.planetId === planetId && p.name.toLowerCase() === clean.toLowerCase())) throw new Error('This name already has an account on this planet.')
     const known = typeof country === 'string' && countryByCode(country) ? country : undefined // only a real country is kept
-    const person: Person = { id: this.newId(), name: clean, planetId, createdAt: new Date(this.now()).toISOString(), ...(known ? { country: known } : {}) }
-    return this.save({ people: [...state.people, person], activeId: person.id })
+    const person: Person = { id: this.newId(), name: clean, planetId, createdAt: new Date(this.now()).toISOString(), ...(known ? { country: known } : {}), ...(voids ? { world: 'void-plans' as const } : {}) }
+    return this.save({ ...state, people: [...state.people, person], ...(voids ? { activeVoid: person.id } : { activeId: person.id }) })
   }
 
   async setActive(id: string): Promise<PeopleState> {
     const state = await this.load()
-    if (!state.people.some((p) => p.id === id)) throw new Error('No such account.')
-    return this.save({ ...state, activeId: id })
+    if (!this.view(state).people.some((p) => p.id === id)) throw new Error('No such account.')
+    return this.save({ ...state, ...(worldNow() === 'void-plans' ? { activeVoid: id } : { activeId: id }) })
   }
 }
