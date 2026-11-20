@@ -67,6 +67,8 @@ export interface ScrapingSite {
   id: string; name: string; host: string; status: string; on: boolean
   /** How many links the website has in the sources, and whether one of them is an India source. */
   links?: number; india?: boolean
+  /** System cards: the address of the website's link inside the card's own section, so a tab opens that page. */
+  url?: string
   /** Only on the global page: how the last read went, when the next is due, how many items are kept. */
   /** Global page only: the rule this website follows and where it comes from. */
   rule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }

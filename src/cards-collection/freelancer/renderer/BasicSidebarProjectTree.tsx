@@ -7,6 +7,7 @@ import { layoutItemsFor, type BaseAppLayoutKey } from '../../../shared/base-app-
 import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
 import { useActiveCompanyId } from '../../../renderer/src/lib/active-company'
+import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
@@ -53,6 +54,7 @@ export function BasicSidebarProjectTree({
   const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id); const profileId = useProfileStore((s) => s.activeProfileId)
 
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({})
+  const siteTabs = useWebsiteTabs([cosmicSelectedCardId ?? '', ...Object.keys(expandedProjects).filter((k) => expandedProjects[k])])
   const [cardActionTarget, setCardActionTarget] = useState<DashboardProject | null>(null)
 
   useEffect(() => {
@@ -63,7 +65,6 @@ export function BasicSidebarProjectTree({
 
   const pinnedOrder = snapshot?.pinnedOrder ?? []
 
-  // Active projects across all profiles, with pinned projects sorted first
   const activeProjects = useMemo(() => {
     if (!snapshot) return []
     const uncompleted = snapshot.projects.filter(
@@ -88,7 +89,6 @@ export function BasicSidebarProjectTree({
     })
   }, [snapshot, pinnedOrder, companyId, profileId])
 
-  // Auto-expand the currently selected project card if any
   useEffect(() => {
     if (cosmicSelectedCardId && expandedProjects[cosmicSelectedCardId] === undefined) {
       setExpandedProjects((prev) => ({ ...prev, [cosmicSelectedCardId]: true }))
@@ -356,7 +356,7 @@ export function BasicSidebarProjectTree({
                   })()}
 
                   {/* 3. Preset Apps/Links (Slack, Teams, WhatsApp, etc.) */}
-                  {layoutItemsFor(baseAppLayout, project.cardType, jobLayout).map((preset) => {
+                  {(project.system ? siteTabs(projectId) : layoutItemsFor(baseAppLayout, project.cardType, jobLayout)).map((preset) => {
                     const tabKey = preset.appId ?? `c:preset:${preset.id}`
                     const isActive = isSelectedProject && basicActiveTab === tabKey
 
@@ -395,7 +395,7 @@ export function BasicSidebarProjectTree({
                   {/* 3. Custom Links added to card/profile */}
                   {(() => {
                     const targetProfile = profiles.find((p) => p.id === project.profileId) ?? profiles[0]
-                    const cardCustomLinks = targetProfile?.customLinks ?? []
+                    const cardCustomLinks = project.system ? [] : targetProfile?.customLinks ?? []
                     return cardCustomLinks.map((link) => {
                       const tabKey = `c:link:${link.id}`
                       const isActive = isSelectedProject && basicActiveTab === tabKey

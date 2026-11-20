@@ -8,6 +8,8 @@ const FILE = 'system.json'
 export interface SystemCards {
   has: (id: unknown) => boolean
   siteIds: (id: string) => string[]
+  /** The section (for example "News and magazines") a card is about. */
+  section: (id: string) => string
   /** The number of the domain a card is about. */
   domain: (id: string) => number
   /** The card as the scraping screens see it: its choices, or by default every one of its websites on. */
@@ -27,6 +29,7 @@ export function createSystemCards(data: SystemData, io: { read(k: string): Promi
   return {
     has: (id) => isSystemCardId(id) && data.cards.has(id),
     siteIds: (id) => card(id).siteIds,
+    section: (id) => card(id).section,
     domain: (id) => card(id).domain,
     async project(id) {
       const c = card(id)

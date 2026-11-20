@@ -4,6 +4,7 @@ import { buildIndex, siteOn, summarize, toggle, type Overrides, type ScopeIndex 
 import { setPower } from '../../shared/powers'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
 import { loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
+import { cleanSection } from '../../shared/system'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { SystemCards } from '../system/system-cards'
 
@@ -17,6 +18,9 @@ export const scopeIndex = (): ScopeIndex => (cached ??= buildIndex(DOMAINS, regi
 export function siteFacts(id: string): { links: number; india: boolean } {
   try { const s = loadSources(id); return { links: s.length, india: s.some((x) => x.india) } } catch { return { links: 0, india: false } }
 }
+
+/** The website's link inside one section of its sources (its homepage when it has none there). */
+const sectionUrl = (id: string, section: string, home: string): string => { try { return loadSources(id).find((x) => cleanSection(x.section) === section)?.url ?? home } catch { return home } }
 
 const ok = <T>(value: T): CollectionsResult<T> => ({ ok: true, value })
 const fail = (err: unknown): CollectionsResult<never> => ({ ok: false, error: err instanceof Error ? err.message : String(err) })
@@ -50,7 +54,7 @@ export function createScrapingHandlers(store: Store, onChanged: (p: DashboardPro
         const index = scopeIndex()
         const mine = system?.has(projectId) ? new Set(system.siteIds(projectId)) : null
         return ok(registry.sites.filter((s) => (mine ? mine.has(s.id) : s.domain === domain && index.domainOfSite.has(s.id)))
-          .map((s) => ({ id: s.id, name: s.name, host: s.host, status: s.status, on: mine ? o[`s:${s.id}`] === 'on' : siteOn(o, index, s.id), ...siteFacts(s.id) })))
+          .map((s) => ({ id: s.id, name: s.name, host: s.host, status: s.status, on: mine ? o[`s:${s.id}`] === 'on' : siteOn(o, index, s.id), ...siteFacts(s.id), ...(mine ? { url: sectionUrl(s.id, system!.section(projectId), s.url) } : {}) })))
       } catch (e) { return fail(e) }
     },
     async links(siteId: string): Promise<CollectionsResult<ScrapingLink[]>> {

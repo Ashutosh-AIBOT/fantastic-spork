@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ScrapingSite, ScrapingView } from '../../../../shared/contracts/collections'
+import { refreshCardWebsites } from '../../../../renderer/src/lib/card-websites'
 import type { ScopeApi } from './scope-api'
 
 export interface ScrapingState {
@@ -27,7 +28,7 @@ export function useScraping(api: ScopeApi, onSaved?: () => void): ScrapingState 
     setBusy(true); setError(null)
     try {
       const r = await api.toggle(key, on)
-      if (r.ok) { setView(r.value); onSaved?.() } else setError(r.error)
+      if (r.ok) { setView(r.value); onSaved?.(); if (r.value.projectId?.startsWith('sys-')) void refreshCardWebsites(r.value.projectId) } else setError(r.error)
     } catch (e) { setError(e instanceof Error ? e.message : String(e)) } finally { setBusy(false) }
   }, [api, onSaved])
   return { api, view, error, busy, toggle, reload }

@@ -2,6 +2,7 @@ import React from 'react'
 import CardLiveWebEmbed from '../CardLiveWebEmbed'
 import { findPresetItem } from '../../../../shared/base-app-presets'
 import { SUITE_AGENT } from '../../../../renderer/src/layout/suite-extras'
+import { cardWebsite } from '../../../../renderer/src/lib/card-websites'
 import { SuiteSplit } from '../../../../renderer/src/layout/SuiteSplit'
 
 import type { ContentData } from './use-workspace-content'
@@ -21,7 +22,8 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
     if (sel.startsWith('c:preset:')) {
       const presetId = sel.replace('c:preset:', '')
       linkKey = presetId
-      const presetItem = findPresetItem(presetId)
+      const site = presetId.startsWith('site:') ? cardWebsite(project.id, presetId.slice(5)) : undefined
+      const presetItem = site ? { url: site.url, name: site.name, icon: '🌐' } : findPresetItem(presetId)
       url = presetItem?.url || 'https://google.com'
       name = presetItem?.name || presetId
       icon = presetItem?.icon || '🌐'

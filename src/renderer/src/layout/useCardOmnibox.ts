@@ -11,6 +11,7 @@ import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
 import { viewportBounds } from './AppGeometry'
 import { platformOfTab } from './platform-control'
+import { useSiteTabs } from '../lib/card-websites'
 import { pinnedProjectsFor, selectProjectFromNavbar, visibleNavbarProjects } from './navbar-project'
 
 export interface UseCardOmniboxProps {
@@ -54,8 +55,8 @@ export function useCardOmnibox({
   activeCustomLinkId: _activeCustomLinkId,
   setActiveCustomLinkId
 }: UseCardOmniboxProps) {
-  const [topbarMode, setTopbarMode] = useState<'card' | 'browser'>('card')
-  const [isNewTab, setIsNewTab] = useState(false)
+  const siteTabs = useSiteTabs(activeCardProject?.system ? activeCardProject.id : undefined)
+  const [topbarMode, setTopbarMode] = useState<'card' | 'browser'>('card'); const [isNewTab, setIsNewTab] = useState(false)
   const [browserUrl, setBrowserUrl] = useState('')
   const [tabs, setTabs] = useState<BrowserTab[]>([
     { id: 'tab_start', title: 'New Tab', url: '' }
@@ -140,15 +141,14 @@ export function useCardOmnibox({
       if (basicActiveTab === 'teams' || basicActiveTab === 'c:teams') return 'https://teams.microsoft.com/v2/'
       if (basicActiveTab === 'whatsapp' || basicActiveTab === 'c:whatsapp') return 'https://web.whatsapp.com'
       if (basicActiveTab?.startsWith('c:link:') || basicActiveTab?.startsWith('c:preset:')) {
-        const item = layoutItemsFor(settings.baseAppLayout, activeCardProject.cardType, settings.jobCardLayout)
-          .find((it) => `c:preset:${it.id}` === basicActiveTab)
+        const item = (activeCardProject.system ? siteTabs : layoutItemsFor(settings.baseAppLayout, activeCardProject.cardType, settings.jobCardLayout)).find((it) => `c:preset:${it.id}` === basicActiveTab)
         return item?.url || `https://${basicActiveTab}`
       }
       if (isDashboardActive) return `cosmic://${activeCardProject.name || 'project'}/dashboard`
       return `cosmic://${activeCardProject.name || 'project'}/${basicActiveTab}`
     }
     return browserUrl
-  }, [topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout, settings.jobCardLayout])
+  }, [topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout, settings.jobCardLayout, siteTabs])
 
   const resolvedActiveTabTitle = useMemo(() => {
     if (topbarMode === 'browser') {
@@ -464,7 +464,7 @@ export function useCardOmnibox({
       })
     }
 
-    const basePresets = layoutItemsFor(appLayout, activeCardProject.cardType, settings.jobCardLayout)
+    const basePresets = activeCardProject.system ? siteTabs : layoutItemsFor(appLayout, activeCardProject.cardType, settings.jobCardLayout)
     const handledAppIds = new Set<string>()
 
     basePresets.forEach((preset) => {
@@ -562,7 +562,7 @@ export function useCardOmnibox({
     })
 
     return tabsList
-  }, [activeCardProject, topbarMode, basicActiveTab, profiles, settings.sidebarLook, settings.baseAppLayout, settings.jobCardLayout, setShowCompanyObservability, setActiveHub, setSidebarPanelMode])
+  }, [activeCardProject, topbarMode, basicActiveTab, profiles, settings.sidebarLook, settings.baseAppLayout, settings.jobCardLayout, siteTabs, setShowCompanyObservability, setActiveHub, setSidebarPanelMode])
 
   return {
     topbarMode,
