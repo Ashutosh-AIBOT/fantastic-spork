@@ -16,7 +16,7 @@ export function VoidButton(): React.JSX.Element {
   }, [open])
   const label = pageOpen ? 'The Void' : (VOIDS.find((v) => v.id === current)?.name ?? 'Void 01')
   return (
-    <div className="cosmic-navbar-selector-container" data-info-level={0} ref={ref}>
+    <div className="cosmic-navbar-selector-container void-slot" data-info-level={0} ref={ref}>
       <button type="button" className="void-orb" aria-label={`Void selector: ${label}`} aria-expanded={open} data-testid="void-btn" title={label} onClick={() => setOpen((o) => !o)}><VoidMark size={30} /></button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
