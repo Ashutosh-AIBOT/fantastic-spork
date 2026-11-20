@@ -38,7 +38,7 @@ describe('navbar pin', () => {
   it('all buttons keep their names in the page (shown on hover or when pinned) and their order', () => {
     const { container } = render(bar)
     const labels = [...container.querySelectorAll('.cosmic-navbar-selectors-group .cosmic-navbar-selector-label')].map((e) => e.textContent)
-    expect(labels).toEqual(['Milky Way', 'Orion Spur (Orion Arm)', 'Solar System', 'Earth', 'Planet People', 'Test Person', 'Working Space', 'Orbit', 'Individual Profile Cards', 'All Profiles', 'All Domains', 'All Countries', 'Select Card'])
+    expect(labels).toEqual(['Milky Way', 'Orion Spur (Orion Arm)', 'Solar System', 'Earth', 'Planet People', 'Test Person', 'Working Space', 'Orbit', 'Individual Profile Cards', 'All Profiles', 'All Countries', 'All Domains', 'Select Card'])
   })
   it('the size is remembered and an old pinned choice becomes the fitted size', () => {
     useNavPin.getState().cycle()

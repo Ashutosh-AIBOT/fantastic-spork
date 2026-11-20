@@ -112,9 +112,9 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               )}
             </div>
     
-            {/* Domains: one of the 101 knowledge domains for the current card */}
-            {!setup && <DomainsButton locked={special} />}
+            {/* Countries, then Domains: filter the cards by country and by one of the 101 knowledge domains */}
             {!setup && <CountriesButton locked={special} />}
+            {!setup && <DomainsButton locked={special} />}
 
             {!setup && <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />}
             </>)}
