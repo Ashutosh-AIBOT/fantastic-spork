@@ -8,4 +8,4 @@
 
 **Test:** `npx vitest run tests/unit/system`.
 
-**Worlds:** `main/world.ts` holds which world is chosen (`earth`, `system`, `void-plans`). The scoped stores list one world only: the system's items by their `sys-` id, Voids Plans' workspaces by a `vp-` id (its profiles and cards by the workspace they are in), everything else is Earthly Being. People are split the same way (`PeopleStore`, `world: 'void-plans'`). The shared catalogs (Add Power, domains, countries) are the same in all worlds. The renderer tells main over `collections.setWorld`.
+**Worlds:** `main/world.ts` holds which world is chosen (`earth`, `system`, `void-plans`). The scoped stores list one world only: the system's items by their `sys-` id, Voids Plans' workspaces by a `vp-` id (its profiles and cards by the workspace they are in), everything else is Earthly Being. The person (identity, planet, country) is the same in every world, made once: Voids Plans never asks for it again, and starts with no workspaces, which are added one by one. The shared catalogs (Add Power, domains, countries) are the same in all worlds. The renderer tells main over `collections.setWorld`.

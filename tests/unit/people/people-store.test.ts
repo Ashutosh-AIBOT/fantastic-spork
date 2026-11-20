@@ -3,12 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { PeopleStore } from '../../../src/main/people/people-store'
-import { setWorld } from '../../../src/main/world'
 
 let dir: string
 let n = 0
 const make = (): PeopleStore => new PeopleStore(join(dir, 'people.json'), () => `id${++n}`, () => Date.parse('2026-11-18T00:00:00Z'))
-beforeEach(() => { setWorld('earth'); dir = mkdtempSync(join(tmpdir(), 'people-')); n = 0 })
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'people-')); n = 0 })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
 describe('PeopleStore', () => {
@@ -49,18 +48,5 @@ describe('PeopleStore', () => {
   it('a damaged file means nobody, not a crash', async () => {
     writeFileSync(join(dir, 'people.json'), '{not json')
     expect(await make().list()).toEqual({ people: [], activeId: null })
-  })
-  it('Voids Plans has its own accounts and its own active one; neither world sees the other, and both are kept in the file', async () => {
-    const store = make()
-    await store.create('Asha', 'earth')
-    setWorld('void-plans')
-    expect(await store.list()).toEqual({ people: [], activeId: null })
-    const v = await store.create('Asha', 'earth')
-    expect(v.people.map((p) => [p.name, p.world])).toEqual([['Asha', 'void-plans']]); expect(v.activeId).toBe('id2')
-    setWorld('earth')
-    const e = await make().list()
-    expect(e.people.map((p) => p.id)).toEqual(['id1']); expect(e.activeId).toBe('id1')
-    await expect(store.setActive('id2')).rejects.toThrow('No such account.')
-    setWorld('void-plans'); expect((await make().list()).activeId).toBe('id2')
   })
 })

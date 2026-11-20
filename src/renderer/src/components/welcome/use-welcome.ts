@@ -4,6 +4,7 @@ import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
 import { profileKind } from '../../../../shared/contracts/profiles'
 import type { CosmosPath } from '../../../../shared/cosmos'
+import { useObservatory } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 
 export type WelcomeStep = 'place' | 'identity' | 'workspace' | 'profile' | 'ai' | 'card' | 'done' | 'finished'
@@ -46,8 +47,9 @@ export function useWelcomeStep(companies: readonly Company[], profiles: readonly
   const hasPerson = usePeople((s) => s.people.some((p) => p.id === s.activeId))
   const loaded = usePeople((s) => s.loaded)
   const ui = useWelcomeUi()
+  const voidPlans = useObservatory((s) => s.view === 'voidplans')
   useEffect(() => { void usePeople.getState().load() }, [])
   // Until the accounts are read, do not flash the welcome page at someone who already has one.
-  if (!loaded) return 'finished'
+  if (!loaded || voidPlans) return 'finished' // Voids Plans never repeats the first-time steps: the identity is the same, and workspaces, profiles and cards are added one by one
   return stepOf({ hasPerson, companies, profiles, ui })
 }
