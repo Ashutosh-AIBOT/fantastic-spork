@@ -82,6 +82,8 @@ function powerOf(rel) {
   if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`
   return undefined
 }
+/** Folders that hold a family's own code, not something to switch on: never shown on the Add Power page. */
+const CODE_FOLDERS = new Set(['main', 'renderer', 'shared', 'tests', 'ui', 'domain-engine'])
 const GENERATED = new Set(['tree.generated.json', 'catalog.generated.ts', 'sites.generated.ts', 'surfaces.ts'])
 
 /**
@@ -96,15 +98,18 @@ export function scanTree(dir = ALL, rel = '') {
   if (isDomainGroup(p) && p.length === 3 && existsSync(join(dir, 'domain.json'))) { const c = JSON.parse(readFileSync(join(dir, 'domain.json'), 'utf8')); purpose = `${c.group} · ${c.sources} sources` }
   if (purpose) node.p = purpose
   const pw = powerOf(rel); if (pw) node.pw = pw
+  if (existsSync(join(dir, 'suite.json'))) { const m = JSON.parse(readFileSync(join(dir, 'suite.json'), 'utf8')); if (Array.isArray(m.provides)) node.i = { provides: m.provides, permissions: Array.isArray(m.permissions) ? m.permissions : [] } }
   const entries = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => !e.name.startsWith('.') && e.name !== 'node_modules') : []
   const leafData = (p[0] === 'world-leaders' && p.length >= 3) || (isDomainGroup(p) && p.length >= 3)
+  // A suite (or a website's scraper, or a card) is one item of the page: its code folders (main, renderer, shared, tests) and files are not listed.
+  const isItem = ['suite.json', 'site.json', 'card.json'].some((f) => existsSync(join(dir, f)))
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
-  if (files.length && !leafData) node.f = files
+  if (files.length && !leafData && !isItem) node.f = files
   const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders']
   // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
   const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
   const rank = (x) => (rel === '' ? ORDER.indexOf(x) : rel === 'world-leaders' ? (PIN.includes(x) ? PIN.indexOf(x) : PIN.length) : 0)
-  const dirNames = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort((x, y) => rank(x) - rank(y) || x.localeCompare(y))
+  const dirNames = entries.filter((e) => e.isDirectory() && !isItem && !CODE_FOLDERS.has(e.name) && !e.name.startsWith('shared-')).map((e) => e.name).sort((x, y) => rank(x) - rank(y) || x.localeCompare(y))
   const kids = dirNames.map((name) => scanTree(join(dir, name), rel ? `${rel}/${name}` : name))
   if (kids.length) node.c = kids
   return node

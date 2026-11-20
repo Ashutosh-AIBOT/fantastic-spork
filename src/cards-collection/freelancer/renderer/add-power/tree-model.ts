@@ -2,7 +2,7 @@ import tree from '../../../../All-Scrapping/tree.generated.json'
 import type { PowerRow } from '../../../../shared/contracts/collections'
 
 /** One folder of src/All-Scrapping: name, what it is for, the files directly in it, the power it switches on, and its folders. Read from the disk by scripts/gen-all-scrapping.mjs. */
-export interface TreeNode { n: string; p?: string; pw?: string; f?: string[]; c?: TreeNode[] }
+export interface TreeNode { n: string; p?: string; pw?: string; f?: string[]; c?: TreeNode[]; /** A suite's own list of what it provides and what it may do (from its suite.json). */ i?: { provides: string[]; permissions: string[] } }
 
 export const ROOT: TreeNode = tree as TreeNode
 

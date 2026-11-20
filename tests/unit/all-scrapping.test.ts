@@ -87,9 +87,12 @@ describe('the folder tree the Add Power page shows', () => {
     const ids = powersIn(ROOT); expect(ids).toHaveLength(129)
     for (const id of ids) expect(Boolean(suiteRegistry.get(id)) || isCatalogPower(id), id).toBe(true)
   })
-  it('the suites folders are listed with their own folders and files (slack has main, renderer, shared and suite.json)', () => {
+  it('a suite is one item of the page: slack has its power and no main, renderer, shared or files listed, and no code folder is shown anywhere', () => {
     const slack = ROOT.c![0].c!.find((c) => c.n === 'full-control')!.c!.find((c) => c.n === 'slack')!
-    expect(slack.pw).toBe('slack'); expect(slack.c!.map((c) => c.n)).toEqual(expect.arrayContaining(['main', 'renderer', 'shared'])); expect(slack.f).toContain('suite.json')
+    expect(slack.pw).toBe('slack'); expect(slack.c).toBeUndefined(); expect(slack.f).toBeUndefined()
+    const code: string[] = []; const walkCode = (n: typeof ROOT, path: string): void => { if (['main', 'renderer', 'shared', 'tests', 'ui', 'domain-engine'].includes(n.n) || n.n.startsWith('shared-')) code.push(path); (n.c ?? []).forEach((c) => walkCode(c, `${path}/${c.n}`)) }
+    walkCode(ROOT, ''); expect(code).toEqual([])
+    expect(ROOT.c![0].c!.find((c) => c.n === 'full-control')!.c!.map((c) => c.n)).toEqual(['agentwork', 'slack', 'teams', 'whatsapp'])
   })
 
   it('the most famous fields come first in world-leaders, and the well-known names are where they should be', () => {

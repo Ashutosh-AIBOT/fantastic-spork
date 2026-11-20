@@ -26,6 +26,7 @@ export function FolderView({ node, path, rows, saving, projectId, scraping, onOp
       {node.p ? <p className="powers-hint">{node.p}</p> : null}
       {own ? <ul className="powers-list"><PowerRow row={own} saving={saving === own.id} meta={node.p} onToggle={(on) => onToggle(own.id, on)} /></ul> : null}
       {node.n === 'tester-website-scrapers' ? <button type="button" data-testid="open-scrapers" onClick={() => useSuiteSlotUi.getState().show({ suiteId: 'jobEngine', slot: 'controlPage', projectId })}>Open scraper control page</button> : null}
+      {node.i ? <div className="powers-files" aria-label="What this suite does" data-testid="suite-info">{node.i.provides.map((x) => <span key={x}>✔ {x}</span>)}{node.i.permissions.map((x) => <span key={x}>🔑 {x}</span>)}</div> : null}
       {node.f?.length ? <div className="powers-files" aria-label="Files in this folder">{node.f.map((f) => <span key={f}>📄 {f}</span>)}</div> : null}
       {domain !== null ? <SiteList api={scraping.api} domain={domain} view={scraping.view} busy={scraping.busy} onToggle={(k, on) => void scraping.toggle(k, on)} /> : null}
       {group !== null ? <GroupDomains node={node} group={group} view={scraping.view} busy={scraping.busy} onOpen={(name) => onOpen([...path, name])} onToggle={(k, on) => void scraping.toggle(k, on)} /> : null}

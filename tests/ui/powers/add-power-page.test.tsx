@@ -113,20 +113,21 @@ describe('Add Power page', () => {
       select('jobportals-scrapper'); expect(screen.getByTestId('power-naukri')).toBeTruthy(); expect(screen.queryByTestId('power-slack')).toBeNull()
       fireEvent.click(screen.getByLabelText('Naukri power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'naukri', enabled: true })
     })
-    it('a suite shows what is inside it: its files and its folders (main, renderer, ...)', async () => {
+    it('a suite is one item: its page has its switch and what it is for, and no files or main, renderer, shared folders', async () => {
       await open(); select('slack')
       const view = screen.getByTestId('folder-view')
-      expect(view.textContent).toMatch(/suite\.json/); expect(view.textContent).toMatch(/index\.ts/)
-      const inside = [...view.querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
-      expect(inside).toEqual(expect.arrayContaining(['main', 'renderer', 'shared']))
+      expect(within(view).getByLabelText('Slack power')).toBeTruthy()
+      expect(view.querySelectorAll('.powers-folder').length).toBe(0); expect(view.textContent).not.toMatch(/suite\.json|Inside this folder/)
+      expect(within(view).getByTestId('suite-info').textContent).toMatch(/session/); expect(within(view).getByTestId('suite-info').textContent).toMatch(/send-messages/)
+      expect(within(tree()).queryByText('renderer')).toBeNull(); expect(within(tree()).queryByText('main')).toBeNull()
     })
     it('tester-website-scrapers opens the scraper control page', async () => {
-      await open(); select('tester-website-scrapers'); expect(screen.getByTestId('open-scrapers')).toBeTruthy(); expect(screen.getByTestId('folder-view').textContent).toMatch(/shared-website-scraper/)
+      await open(); select('tester-website-scrapers'); expect(screen.getByTestId('open-scrapers')).toBeTruthy(); expect(screen.getByTestId('folder-view').textContent).not.toMatch(/shared-website-scraper/)
     })
     it('domains-scrapper lists its 13 group folders and its engine; the domains are inside their groups, each with a switch', async () => {
       await open(); select('domains-scrapper')
       const inside = [...screen.getByTestId('folder-view').querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
-      expect(inside).toHaveLength(15); expect(inside.slice(0, 3)).toEqual(['01-universe-and-the-physical-world', '02-life-on-earth', '03-health-and-the-human-body']); expect(inside.slice(-2)).toEqual(['domain-engine', 'sites']); expect(inside).toContain('06-technology')
+      expect(inside).toHaveLength(14); expect(inside.slice(0, 3)).toEqual(['01-universe-and-the-physical-world', '02-life-on-earth', '03-health-and-the-human-body']); expect(inside.slice(-2)).toEqual(['13-trending', 'sites']); expect(inside).toContain('06-technology')
       expect(inside).not.toContain('domains')
       fireEvent.click(screen.getByText('01-universe-and-the-physical-world', { selector: '.powers-open b' }))
       expect(screen.getByTestId('group-domains')).toBeTruthy()
