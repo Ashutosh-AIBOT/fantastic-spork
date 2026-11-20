@@ -9,6 +9,8 @@ export interface CardTypeOption {
   accent: string
   /** True when the card type is built and can be created. The others are shown as Coming soon. */
   ready: boolean
+  /** Made only by the system (Domains-Lord): listed in the card sections, never offered when a person creates a card. */
+  system?: boolean
 }
 
 /** The card types a user can create. Each maps to one folder in src/cards-collection (new types start as copies of the base card). */
@@ -21,8 +23,8 @@ export const CARD_TYPES: readonly CardTypeOption[] = [
     description: 'Passive C++ Chromium network sniffer, auth token vault, DOM crawling & topic delta ledger.' },
   { id: 'auto_job_apply', folder: 'auto-job-apply', label: '📨 Auto Job Apply', accent: '59, 130, 246', ready: true,
     description: 'Find matching jobs on Naukri, LinkedIn, Internshala and more, fill applications from a saved profile and track each one. Same cockpit as Freelancing, with job portals as powers.' },
-  { id: 'domain_scraper', folder: 'domain-scraper', label: '🕸️ Domain Scraper', accent: '234, 179, 8', ready: false,
-    description: 'Collect public data from chosen domains on a schedule, kept per card.' },
+  { id: 'domain_scraper', folder: 'domain-scraper', label: '🌐 Domain Scrapper', accent: '234, 179, 8', ready: true, system: true,
+    description: 'Reads the public websites of one section of one knowledge domain. Made by the system (Domains-Lord); its websites are on by default.' },
   { id: 'social_media', folder: 'social-media', label: '📣 Social Media', accent: '236, 72, 153', ready: false,
     description: 'Watch and post across social accounts, each account in its own session.' },
   { id: 'website_scraping', folder: 'website-scraping', label: '🌐 Website Scraping', accent: '14, 165, 233', ready: false,

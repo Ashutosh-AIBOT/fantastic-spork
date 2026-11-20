@@ -1,6 +1,6 @@
-# Domain Scraper card
+# Domain Scrapper card
 
-**Purpose:** Collect public data from chosen domains on a schedule and keep the results per card.
+**Purpose:** One section of one knowledge domain (for example Physics · News and magazines), made only by the system for Domains-Lord. It opens in the same cockpit as Freelancer, with its websites on by default. A person cannot create, rename or delete it.
 
 **Public API:** `card.json` (tab presets, allowed powers, agent name) plus `index.ts`.
 

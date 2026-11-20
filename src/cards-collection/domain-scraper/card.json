@@ -1,12 +1,12 @@
 {
   "id": "domain-scraper",
-  "name": "Domain Scraper",
-  "icon": "🕸️",
+  "name": "Domain Scrapper",
+  "icon": "\ud83c\udf10",
   "version": "1.0.0",
   "powers": {
     "allowed": [
-      "website-scrapers/*", "domains-scrapper/*", "jobportals-scrapper/*",
-      "automation-flows/*"
+      "website-scrapers/*",
+      "domains-scrapper/*"
     ]
   },
   "agent": {
@@ -15,42 +15,9 @@
   "presets": [
     {
       "id": "none",
-      "label": "Option 0: Minimal",
+      "label": "Websites are added by the system",
       "tabs": []
-    },
-    {
-      "id": "standard",
-      "label": "Option 1: Standard",
-      "tabs": [
-        {
-          "id": "target",
-          "name": "Target site",
-          "type": "link",
-          "icon": "🌐",
-          "url": "https://example.com"
-        }
-      ]
-    },
-    {
-      "id": "extended",
-      "label": "Option 2: Extended",
-      "tabs": [
-        {
-          "id": "target",
-          "name": "Target site",
-          "type": "link",
-          "icon": "🌐",
-          "url": "https://example.com"
-        },
-        {
-          "id": "claude",
-          "name": "Claude",
-          "type": "link",
-          "icon": "🤖",
-          "url": "https://claude.ai"
-        }
-      ]
     }
   ],
-  "defaultPreset": "extended"
+  "defaultPreset": "none"
 }

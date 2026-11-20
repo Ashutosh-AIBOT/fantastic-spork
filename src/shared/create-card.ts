@@ -14,7 +14,7 @@ const pending = (teamId: string | undefined): boolean => !teamId || teamId.start
 /** A new card of a built type (Freelancing unless told otherwise): named by the person, in the given profile. The Slack workspace is the profile's real one when it has one, otherwise a pending id. */
 export function buildCardProject(input: { name: string; profile: Profile; cardType?: ProjectCardType; now?: () => number; random?: () => number }): DashboardProject {
   const cardType = input.cardType ?? 'freelance'
-  if (!CARD_TYPES.some((t) => t.id === cardType && t.ready)) throw new Error('This card type is coming soon and can not be created yet.')
+  if (!CARD_TYPES.some((t) => t.id === cardType && t.ready && !t.system)) throw new Error('This card type is coming soon and can not be created yet.')
   const now = input.now ?? Date.now
   const random = input.random ?? Math.random
   const name = input.name.trim()

@@ -7,7 +7,7 @@ const field: React.CSSProperties = { width: '100%', padding: '11px 14px', border
 /** The card type dropdown: every card type is listed, one is always chosen. Types that are not built yet are shown as Coming soon and can not be picked. */
 export function CardTypeSelect({ value, onChange }: { value: ProjectCardType; onChange: (type: ProjectCardType) => void }): React.JSX.Element {
   const current = CARD_TYPES.find((t) => t.id === value)
-  const ready = CARD_TYPES.filter((t) => t.ready)
+  const ready = CARD_TYPES.filter((t) => t.ready && !t.system)
   const later = CARD_TYPES.filter((t) => !t.ready)
   return (
     <div style={{ display: 'grid', gap: 6 }}>
