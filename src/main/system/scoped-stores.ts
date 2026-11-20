@@ -4,6 +4,7 @@ import { emptyProfileApps, type Profile } from '../../shared/types'
 import { CompanyStore } from '../company/company-store'
 import { MonitorStore } from '../dashboard/monitor-store'
 import { ProfileStore } from '../profiles/profile-store'
+import { newObserver } from '../profiles/observer-rules'
 import { registerCardSession } from '../profiles/card-session-registry'
 import { inSystemView, isSystemId, systemActive } from './visibility'
 
@@ -31,11 +32,12 @@ export class ScopedProfileStore extends ProfileStore {
   override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }
   override async delete(profileId: string): Promise<void> { refuse(profileId); return super.delete(profileId) }
   /** The system's profiles (no Google, no apps): created or renamed to match, saved once; nothing else is touched. */
-  async ensureSystem(items: ReadonlyArray<{ id: string; name: string; companyId: string }>): Promise<void> {
+  async ensureSystem(items: ReadonlyArray<{ id: string; name: string; companyId: string; observer?: boolean }>): Promise<void> {
     const data = await this.read(); let changed = false
     for (const i of items) {
       const at = data.profiles.findIndex((p) => p.id === i.id)
       if (at >= 0) { if (data.profiles[at].displayName !== i.name || data.profiles[at].companyId !== i.companyId) { data.profiles[at] = { ...data.profiles[at], displayName: i.name, companyId: i.companyId }; changed = true }; continue }
+      if (i.observer) { data.profiles.push({ ...newObserver(i.companyId, 0), id: i.id }); changed = true; continue }
       data.profiles.push({ id: i.id, companyId: i.companyId, displayName: i.name, createdAt: new Date().toISOString(), avatarColor: '#6366f1', googleAuthStatus: 'not-signed-in', accountScope: 'individual', muted: true, hiddenInSidebar: true, apps: emptyProfileApps(), customLinks: [] })
       changed = true
     }

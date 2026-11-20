@@ -10,6 +10,7 @@ import { useDashboardStore } from '../hooks/useDashboard'
 import { RightTabActionSidebar } from '../platforms/components/RightTabActionSidebar'
 import { viewportBounds } from '../layout/AppGeometry'
 import { AppViewRouter } from '../layout/AppViewRouter'
+import { useActiveCompanyId } from '../lib/active-company'
 
 import type { AppCtx } from './use-app'
 
@@ -20,6 +21,8 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const suiteId = activePlatformControl?.platform
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId), projectId: powerProject.id } : null
   const home = useHomeView()
+  const companyId = c.activeCompany?.id ?? null
+  useEffect(() => { useActiveCompanyId.setState({ id: companyId }) }, [companyId])
   const hubMode = useCardsMode((s) => s.mode) === 'hub' && !home
   // Site tabs are native views drawn above the page: hide them while the hub page is shown, bring them back after.
   useEffect(() => {

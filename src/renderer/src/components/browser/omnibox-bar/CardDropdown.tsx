@@ -36,7 +36,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
       </button>
 
       {cardDropdownOpen && (
-        <div className="cosmic-navbar-dropdown-menu" role="menu">
+        <div className="cosmic-navbar-dropdown-menu" role="menu" style={system ? { minWidth: 460, maxHeight: 440 } : undefined}>
           {special ? (
             <button type="button" className="cosmic-navbar-dropdown-item is-selected" data-testid="card-profile-entry" role="menuitem" onClick={() => { setCardDropdownOpen(false); if (specialKind === 'observer') c.onObserver?.() }}>
               <span>{specialKind === 'observer' ? '🔭' : '👤'} {specialName}</span>

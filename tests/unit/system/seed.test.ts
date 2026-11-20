@@ -19,7 +19,7 @@ describe('Domains-Lord stored for real', () => {
     const r = await seedSystem(data, s)
     expect(r.companies).toBe(13); expect(r.cards).toBe(data.tree.cards)
     setSystemActive(true)
-    expect(await s.companyStore.listCompanies()).toHaveLength(13); expect(await s.profileStore.list()).toHaveLength(13)
+    expect(await s.companyStore.listCompanies()).toHaveLength(13); expect(await s.profileStore.list()).toHaveLength(26) // a Domains-Lord profile and an Observer for each workspace
     const cards = await s.monitorStore.listProjects()
     expect(cards).toHaveLength(data.tree.cards); expect(cards.every((c) => c.cardType === 'domain_scraper' && c.system && (c.sources ?? []).length === 0)).toBe(true)
     await seedSystem(data, stores())

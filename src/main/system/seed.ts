@@ -9,7 +9,7 @@ export const systemProfileId = (group: number): string => `sys-pr-${pad(group, 2
 
 export interface SystemStores {
   companyStore: { ensureSystem: (items: Array<{ id: string; name: string }>) => Promise<void> }
-  profileStore: { ensureSystem: (items: Array<{ id: string; name: string; companyId: string }>) => Promise<void> }
+  profileStore: { ensureSystem: (items: Array<{ id: string; name: string; companyId: string; observer?: boolean }>) => Promise<void> }
   monitorStore: { ensureSystemProjects: (items: DashboardProject[]) => Promise<void> }
 }
 
@@ -17,7 +17,7 @@ export interface SystemStores {
 export async function seedSystem(data: SystemData, stores: SystemStores, now: () => string = () => new Date().toISOString()): Promise<{ companies: number; cards: number }> {
   const at = now()
   await stores.companyStore.ensureSystem(data.tree.workspaces.map((w) => ({ id: systemCompanyId(w.group), name: w.name })))
-  await stores.profileStore.ensureSystem(data.tree.workspaces.map((w) => ({ id: systemProfileId(w.group), name: 'Domains-Lord', companyId: systemCompanyId(w.group) })))
+  await stores.profileStore.ensureSystem(data.tree.workspaces.flatMap((w) => [{ id: systemProfileId(w.group), name: 'Domains-Lord', companyId: systemCompanyId(w.group) }, { id: `sys-ob-${pad(w.group, 2)}`, name: 'Observer', companyId: systemCompanyId(w.group), observer: true }]))
   const projects: DashboardProject[] = []
   for (const w of data.tree.workspaces) {
     for (const c of w.cards) {

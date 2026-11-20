@@ -6,6 +6,7 @@ import { AppIcon } from '../../../renderer/src/components/AppIcon'
 import { layoutItemsFor, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
+import { useActiveCompanyId } from '../../../renderer/src/lib/active-company'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
@@ -49,12 +50,11 @@ export function BasicSidebarProjectTree({
   const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
   const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
   const setBasicNavigation = useDashboardStore((s) => s.setBasicNavigation)
-  const profiles = useProfileStore((s) => s.profiles)
+  const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id)
 
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({})
   const [cardActionTarget, setCardActionTarget] = useState<DashboardProject | null>(null)
 
-  // Ensure snapshot is loaded
   useEffect(() => {
     if (!snapshot) {
       void loadSnapshot().catch(() => undefined)
@@ -70,7 +70,7 @@ export function BasicSidebarProjectTree({
       (p) =>
         p.project.workflowStatus !== 'completed' &&
         p.project.workflowStatus !== 'removed' &&
-        !p.project.hiddenInSidebar
+        !p.project.hiddenInSidebar && (!p.project.system || !companyId || p.project.companyId === companyId)
     )
 
     return [...uncompleted].sort((a, b) => {
@@ -86,7 +86,7 @@ export function BasicSidebarProjectTree({
       if (bIsPinned) return 1
       return 0
     })
-  }, [snapshot, pinnedOrder])
+  }, [snapshot, pinnedOrder, companyId])
 
   // Auto-expand the currently selected project card if any
   useEffect(() => {
@@ -245,13 +245,13 @@ export function BasicSidebarProjectTree({
                       flex: 1,
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap'
+                      whiteSpace: project.system ? 'normal' : 'nowrap'
                     }}
                   >
                     {projectName}
                   </span>
 
-                  {profile && (
+                  {profile && !project.system && (
                     <span
                       style={{
                         fontSize: '10px',
