@@ -6,6 +6,7 @@
  *  - an element marked `data-embed-block` (new code can mark itself),
  *  - `role="dialog"` / `aria-modal="true"` / `.modal-overlay` / `.modal-backdrop`, when actually shown and large,
  *  - a fixed-position element covering (almost) the whole window (a backdrop).
+ *  - an open top-bar menu or dropdown (`.cosmic-navbar-dropdown-menu`, `.cosmic-profile-popover`, `.cosmic-colon-popover`): small by design, but it opens down over the page and would be hidden behind it.
  * Anything marked `data-embed-ignore` (or inside such an element) never counts.
  */
 export interface OverlayEnv {
@@ -15,6 +16,8 @@ export interface OverlayEnv {
 
 const EXPLICIT =
   '[data-embed-block],[role="dialog"],[aria-modal="true"],.modal-overlay,.modal-backdrop'
+/** The top bar's dropdowns and menus. */
+const MENU = '.cosmic-navbar-dropdown-menu,.cosmic-profile-popover,.cosmic-colon-popover'
 const FIXED = '[style*="position: fixed"],[style*="position:fixed"]'
 
 /** Minimum share of the window an explicit overlay must cover (drawers ~25%+, toasts well below). */
@@ -31,13 +34,13 @@ export function hasBlockingOverlay(doc: Document, env: OverlayEnv = doc.defaultV
   const view = doc.defaultView
   if (!view || env.innerWidth <= 0 || env.innerHeight <= 0) return false
   const windowArea = env.innerWidth * env.innerHeight
-  const nodes = doc.querySelectorAll(`${EXPLICIT},${FIXED}`)
+  const nodes = doc.querySelectorAll(`${EXPLICIT},${FIXED},${MENU}`)
   for (const el of Array.from(nodes)) {
     if (el.closest('[data-embed-ignore]')) continue
     if (!shown(el, view)) continue
     const r = el.getBoundingClientRect()
     if (r.width <= 0 || r.height <= 0) continue
-    if (el.matches('[data-embed-block]')) return true
+    if (el.matches('[data-embed-block]') || el.matches(MENU)) return true
     if (el.matches(EXPLICIT) && (r.width * r.height) / windowArea >= MIN_EXPLICIT_AREA) return true
     if (r.width / env.innerWidth >= MIN_BACKDROP_SPAN && r.height / env.innerHeight >= MIN_BACKDROP_SPAN) return true
   }

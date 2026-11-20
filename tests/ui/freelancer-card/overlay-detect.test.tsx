@@ -27,6 +27,14 @@ describe('hasBlockingOverlay', () => {
     expect(hasBlockingOverlay(document, ENV)).toBe(false)
   })
 
+  it('sees an open top-bar dropdown or menu even though it is small, so the page is hidden while it is open', () => {
+    for (const cls of ['cosmic-navbar-dropdown-menu', 'cosmic-profile-popover', 'cosmic-colon-popover']) {
+      document.body.innerHTML = ''
+      add('menu', 260, 300, { class: cls })
+      expect(hasBlockingOverlay(document, ENV), cls).toBe(true)
+    }
+  })
+
   it('sees a real modal dialog', () => {
     add('modal', 800, 600, { role: 'dialog' })
     expect(hasBlockingOverlay(document, ENV)).toBe(true)
