@@ -1,5 +1,4 @@
-import { XomniLogo } from '../../../components/XomniLogo'
-import React from 'react'
+import React from 'react'; import { XomniLogo } from '../../../components/XomniLogo'
 import { SuiteViewButtons } from './SuiteViewButtons'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 import { AgentActionButtons } from './AgentActionButtons'

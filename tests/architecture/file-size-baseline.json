@@ -78,7 +78,7 @@
   "src/renderer/src/layout/SidebarContainer.tsx": 374,
   "src/renderer/src/layout/useAppNavigation.ts": 458,
   "src/renderer/src/layout/useCardOmnibox.ts": 603,
-  "src/renderer/src/platforms/components/right-tab-action-sidebar/RightTabActionSidebardiv2.tsx": 393,
+  "src/renderer/src/platforms/components/right-tab-action-sidebar/RightTabActionSidebardiv2.tsx": 392,
   "src/xomni/actions/agent-action-detector.ts": 363,
   "tests/ui/agent-chat-panel.test.tsx": 897,
   "tests/ui/basic-look-navigation.test.tsx": 477,
