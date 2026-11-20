@@ -12,7 +12,12 @@ import { inSystemView, isSystemId, systemActive } from './visibility'
 const refuse = (id?: string): void => { if (isSystemId(id)) throw new Error('The system users are made by the system and cannot be changed here.') }
 
 /** The three stores, with the system's items kept out of the person's lists (and the person's out of the system's): each list shows one side, chosen by `setSystemActive`. */
+/** Another part of the app that read a list a moment before the system's items were stored could save it back without them; every save therefore puts the system's own items back in. */
+const withSystem = <T extends { id: string }>(list: readonly T[], own: readonly T[] | null): T[] => (own ? [...list.filter((i) => !isSystemId(i.id)), ...own] : [...list])
+
 export class ScopedCompanyStore extends CompanyStore {
+  private own: Company[] | null = null
+  protected override async save(companies: Company[]): Promise<void> { return super.save(withSystem(companies, this.own)) }
   override async listCompanies(): Promise<Company[]> { return inSystemView(await super.listCompanies()) }
   override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
   override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }
@@ -24,11 +29,14 @@ export class ScopedCompanyStore extends CompanyStore {
       const at = next.findIndex((c) => c.id === i.id)
       if (at < 0) { next.push({ id: i.id, name: i.name, createdAt: now, updatedAt: now }); changed = true } else if (next[at].name !== i.name) { next[at] = { ...next[at], name: i.name, updatedAt: now }; changed = true }
     }
+    this.own = next.filter((c) => isSystemId(c.id))
     if (changed) await this.save(next)
   }
 }
 
 export class ScopedProfileStore extends ProfileStore {
+  private own: Profile[] | null = null
+  protected override async write(data: { profiles: Profile[] }): Promise<void> { return super.write({ ...data, profiles: withSystem(data.profiles, this.own) }) }
   override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }
   /** The stored profile loses its workspace when it is read back, so the system's profiles take theirs from their id (`sys-pr-GG-DDD` and `sys-ob-GG` belong to `sys-co-GG`). */
   protected override async read(): Promise<{ profiles: Profile[] }> {
@@ -49,11 +57,14 @@ export class ScopedProfileStore extends ProfileStore {
     }
     const keep = new Set(items.map((i) => i.id)); const before = data.profiles.length
     data.profiles = data.profiles.filter((p) => !isSystemId(p.id) || keep.has(p.id)); if (data.profiles.length !== before) changed = true
+    this.own = data.profiles.filter((p) => isSystemId(p.id))
     if (changed) await this.write(data)
   }
 }
 
 export class ScopedMonitorStore extends MonitorStore {
+  private own: DashboardProject[] | null = null
+  protected override async write(data: Parameters<MonitorStore['write']>[0]): Promise<void> { return super.write({ ...data, projects: withSystem(data.projects, this.own) }) }
   override async listProjects(): Promise<DashboardProject[]> { return inSystemView(await super.listProjects()) }
   override async upsertProject(input: Parameters<MonitorStore['upsertProject']>[0]): Promise<DashboardProject> { refuse((input.project as { id?: string }).id); return super.upsertProject(input) }
   override async deleteProject(projectId: string): Promise<void> { refuse(projectId); return super.deleteProject(projectId) }
@@ -67,6 +78,7 @@ export class ScopedMonitorStore extends MonitorStore {
         if (!same) { byId.set(i.id, old ? { ...old, ...i, createdAt: old.createdAt } : i); changed = true }
         registerCardSession(i)
       }
+      this.own = [...byId.values()].filter((p) => isSystemId(p.id))
       if (changed) { data.projects = [...byId.values()]; await this.write(data) }
     })
   }
