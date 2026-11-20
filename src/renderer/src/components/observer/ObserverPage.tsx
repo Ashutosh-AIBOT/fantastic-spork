@@ -1,39 +1,38 @@
 import React from 'react'
 import { useWorkspaceWatch } from './use-workspace-watch'
 
-const card: React.CSSProperties = { background: '#292a2d', border: '1px solid rgba(255,255,255,.1)', borderRadius: 10, padding: '16px 20px' }
-const ago = (iso: string | null): string => { if (!iso) return 'not yet'; const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago` }
+const label: React.CSSProperties = { margin: '0 0 12px', fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: '#8b8fa8' }
+const panel: React.CSSProperties = { background: 'linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02))', border: '1px solid rgba(167,139,250,.16)', borderRadius: 16, padding: '20px 24px' }
 
-/** The Observer page of a workspace, full screen under the top bar like the planet pages. One Observer lives in each workspace and watches everything in it: every profile and every card, and what each is doing now. */
+/** The Observer page of a workspace, full screen under the top bar like the planet pages. One Observer lives in each workspace and watches all of it; the page shows only the totals, never a list of links or sites. */
 export function ObserverPage({ top }: { top: number }): React.JSX.Element {
   const w = useWorkspaceWatch()
+  const cardsOf = (name: string): number => w.cards.filter((c) => c.profile === name).length
   return (
-    <div className="info-page" role="dialog" aria-modal="true" aria-label="The Observer" data-testid="observer-page" style={{ top }}>
+    <div className="info-page" role="dialog" aria-modal="true" aria-label="The Observer" data-testid="observer-page" style={{ top, background: 'radial-gradient(ellipse at 50% -10%, #2a1760 0%, #14122b 38%, #0d0d17 75%)' }}>
       <main className="info-scroll">
-        <div style={{ width: 'min(1100px, 100%)', margin: '0 auto', display: 'grid', gap: 22 }}>
-          <header style={{ textAlign: 'center', padding: '34px 0 14px', display: 'grid', gap: 10, justifyItems: 'center' }}>
-            <span aria-hidden style={{ width: 84, height: 84, borderRadius: '50%', background: 'radial-gradient(circle at 50% 45%, #0b0b14 0 38%, #2b1b5a 39% 52%, #7c3aed 53% 60%, transparent 62%)', boxShadow: '0 0 60px 8px rgba(124,58,237,.55)' }} />
-            <h1 style={{ margin: 0, fontSize: 'clamp(28px, 4.4vw, 46px)', fontWeight: 700, letterSpacing: '-.01em' }} data-testid="observer-heading">The Void is observing you.</h1>
-            <p style={{ margin: 0, fontSize: 18, color: '#c4b5fd', fontStyle: 'italic' }}>Void inside me? Nah, I am the Void itself.</p>
-            <small style={{ color: '#9aa0a6' }}>The Observer of <b style={{ color: '#e8eaed' }} data-testid="observer-workspace">{w.workspace}</b>. One Observer lives in each workspace and sees everything in it.</small>
+        <div style={{ width: 'min(980px, 100%)', margin: '0 auto', display: 'grid', gap: 26 }}>
+          <header style={{ textAlign: 'center', padding: '44px 0 8px', display: 'grid', gap: 14, justifyItems: 'center' }}>
+            <span aria-hidden style={{ width: 96, height: 96, borderRadius: '50%', background: 'radial-gradient(circle at 50% 45%, #05050c 0 36%, #1d1146 37% 50%, #8b5cf6 51% 58%, transparent 61%)', boxShadow: '0 0 90px 14px rgba(139,92,246,.5), inset 0 0 18px rgba(0,0,0,.8)' }} />
+            <small style={{ letterSpacing: '.32em', textTransform: 'uppercase', color: '#a78bfa' }}>The Observer</small>
+            <h1 style={{ margin: 0, fontSize: 'clamp(32px, 5.2vw, 58px)', fontWeight: 800, letterSpacing: '-.02em', lineHeight: 1.08, background: 'linear-gradient(180deg, #ffffff, #c4b5fd)', WebkitBackgroundClip: 'text', color: 'transparent' }} data-testid="observer-heading">The Void is observing you.</h1>
+            <p style={{ margin: 0, fontSize: 20, color: '#c4b5fd', fontStyle: 'italic' }}>Void inside me? Nah, I am the Void itself.</p>
+            <small style={{ color: '#9aa0b8', fontSize: 14, maxWidth: 560 }}>I am the Observer of <b style={{ color: '#f1f1f8' }} data-testid="observer-workspace">{w.workspace}</b>. I live in this workspace alone, and nothing that happens inside it escapes me.</small>
           </header>
-          <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }} data-testid="observer-stats">
-            {[['Profiles watched', w.profiles.length], ['Cards watched', w.cards.length], ['New messages', w.newMessages], ['Reading now', w.syncing]].map(([label, n]) => <div key={String(label)} style={card}><b style={{ fontSize: 30, fontVariantNumeric: 'tabular-nums' }}>{n}</b><div style={{ color: '#9aa0a6', fontSize: 13 }}>{label}</div></div>)}
+          <figure style={{ margin: 0, padding: '30px 34px', textAlign: 'center', borderRadius: 18, border: '1px solid rgba(250,204,21,.28)', background: 'linear-gradient(180deg, rgba(250,204,21,.08), rgba(250,204,21,.02))' }} data-testid="observer-quote">
+            <blockquote style={{ margin: 0, fontSize: 'clamp(19px, 2.6vw, 27px)', lineHeight: 1.45, fontWeight: 600, color: '#fdf3c4' }}>
+              Rule as a king, rise as a god, or lie down as the stepping stone on which others climb higher. <span style={{ color: '#fde68a' }}>The Void watches all three and honours the last.</span>
+            </blockquote>
+            <figcaption style={{ marginTop: 14, fontSize: 12, letterSpacing: '.24em', textTransform: 'uppercase', color: '#b8a24a' }}>— The Void</figcaption>
+          </figure>
+          <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }} data-testid="observer-stats">
+            {[['Profiles watched', w.profiles.length], ['Cards watched', w.cards.length], ['New messages', w.newMessages], ['Reading now', w.syncing]].map(([name, n]) => <div key={String(name)} style={{ ...panel, textAlign: 'center' }}><b style={{ fontSize: 38, fontVariantNumeric: 'tabular-nums', color: '#ede9fe' }}>{n}</b><div style={{ color: '#9aa0b8', fontSize: 13, marginTop: 2 }}>{name}</div></div>)}
           </div>
-          <section style={card} aria-label="Profiles">
-            <h3 style={{ margin: '0 0 10px', fontSize: 14, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9aa0a6' }}>Profiles of this workspace</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{w.profiles.length === 0 ? <small style={{ color: '#9aa0a6' }}>None yet.</small> : w.profiles.map((p) => <span key={p.id} style={{ padding: '5px 12px', borderRadius: 999, background: 'rgba(124,58,237,.18)', fontSize: 13 }}>{p.kind === 'observer' ? '👁️' : '👤'} {p.name}</span>)}</div>
+          <section style={panel} aria-label="Profiles">
+            <h3 style={label}>Watched in this workspace</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }} data-testid="observer-profiles">{w.profiles.length === 0 ? <small style={{ color: '#9aa0b8' }}>None yet.</small> : w.profiles.map((p) => <span key={p.id} style={{ padding: '7px 16px', borderRadius: 999, background: 'rgba(139,92,246,.18)', border: '1px solid rgba(167,139,250,.25)', fontSize: 14 }}>{p.kind === 'observer' ? '👁️' : '👤'} {p.name}{p.kind === 'observer' ? '' : ` · ${cardsOf(p.name)} ${cardsOf(p.name) === 1 ? 'card' : 'cards'}`}</span>)}</div>
           </section>
-          <section style={card} aria-label="Cards">
-            <h3 style={{ margin: '0 0 10px', fontSize: 14, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9aa0a6' }}>Every card in this workspace</h3>
-            {w.cards.length === 0 ? <small style={{ color: '#9aa0a6' }}>No cards here yet. When you add one, the Observer sees it at once.</small> : (
-              <div style={{ overflowX: 'auto' }}><table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }} data-testid="observer-cards">
-                <thead><tr style={{ color: '#9aa0a6', textAlign: 'left' }}>{['Card', 'Type', 'Profile', 'State', 'New', 'Updated'].map((h) => <th key={h} style={{ padding: '6px 10px', fontWeight: 600 }}>{h}</th>)}</tr></thead>
-                <tbody>{w.cards.map((c) => <tr key={c.id} style={{ borderTop: '1px solid rgba(255,255,255,.07)' }}><td style={{ padding: '8px 10px', fontWeight: 600 }}>{c.name}</td><td style={{ padding: '8px 10px' }}>{c.type}</td><td style={{ padding: '8px 10px' }}>{c.profile}</td><td style={{ padding: '8px 10px' }}>{c.state}</td><td style={{ padding: '8px 10px', fontVariantNumeric: 'tabular-nums' }}>{c.newMessages}</td><td style={{ padding: '8px 10px', color: '#9aa0a6' }}>{ago(c.updatedAt)}</td></tr>)}</tbody>
-              </table></div>
-            )}
-          </section>
-          <p style={{ margin: 0, fontSize: 12, color: '#6b7076', textAlign: 'center' }}>The Observer only reads what the app already holds about this workspace. It never sends, changes or deletes anything.</p>
+          <p style={{ margin: '0 0 24px', fontSize: 12, color: '#6b6f85', textAlign: 'center' }}>The Observer only reads what the app already holds about this workspace. It never sends, changes or deletes anything.</p>
         </div>
       </main>
     </div>

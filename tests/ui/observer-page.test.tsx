@@ -29,8 +29,10 @@ describe('Observer page', () => {
     await waitFor(() => expect(screen.getByTestId('observer-workspace').textContent).toBe('WorkingSpace01'))
     const stats = screen.getByTestId('observer-stats').textContent!
     expect(stats).toMatch(/2Profiles watched/); expect(stats).toMatch(/2Cards watched/); expect(stats).toMatch(/3New messages/); expect(stats).toMatch(/1Reading now/)
-    const table = screen.getByTestId('observer-cards').textContent!
-    expect(table).toContain('Acme redesign'); expect(table).toContain('Second card'); expect(table).not.toContain('Other space')
+    expect(screen.getByTestId('observer-profiles').textContent).toContain('Ashutosh · 2 cards')
+    expect(screen.getByTestId('observer-quote').textContent).toContain('stepping stone')
+    const page = screen.getByTestId('observer-page').textContent!
+    expect(page).not.toContain('Acme redesign'); expect(page).not.toContain('Other space'); expect(screen.queryByTestId('observer-cards')).toBeNull()
   })
   it('gives the top bar the dropdowns up to Profile, and Esc returns to the app', async () => {
     expect(renderHook(() => useInfoClass()).result.current).toBe('')
