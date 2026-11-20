@@ -7,11 +7,11 @@ import { XomniLogo } from '../../src/renderer/src/components/XomniLogo'
 afterEach(cleanup)
 
 describe('Xomni logo', () => {
-  it('draws the same face at any size, with its own gradient ids for every copy', () => {
+  it('is the picture of Xomni at any size, and has an alternative text', () => {
     const { container } = render(<><XomniLogo size={48} /><XomniLogo size={20} /></>)
-    const logos = container.querySelectorAll('[data-testid="xomni-logo"]')
+    const logos = container.querySelectorAll<HTMLImageElement>('img[data-testid="xomni-logo"]')
     expect(logos).toHaveLength(2); expect(logos[0].getAttribute('width')).toBe('48'); expect(logos[1].getAttribute('height')).toBe('20')
-    const ids = [...container.querySelectorAll('linearGradient, radialGradient, path[id]')].map((e) => e.id); expect(new Set(ids).size).toBe(ids.length)
+    expect(logos[0].src).toMatch(/^data:image\/jpeg;base64,/); expect(logos[0].alt).toBe('Xomni')
   })
   it('shows next to the messages of the project agent (Cosmic / Xomni) and not next to other agents', () => {
     const base = { id: 'm1', role: 'assistant' as const, content: 'hello', atIso: '2026-11-20T12:00:00.000Z' }
