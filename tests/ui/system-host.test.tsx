@@ -5,7 +5,7 @@ import { SystemHost } from '../../src/renderer/src/layout/SystemHost'
 import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
-const systemActive = vi.fn(async () => ({ ok: true, value: { changed: false } }))
+const systemActive = vi.fn(async (_on: boolean) => ({ ok: true, value: { changed: false } }))
 beforeEach(() => { localStorage.clear(); systemActive.mockClear(); useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' }); (window as any).api = { collections: { systemActive } } })
 afterEach(cleanup)
 
