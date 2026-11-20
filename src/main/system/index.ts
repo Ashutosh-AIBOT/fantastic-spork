@@ -27,9 +27,11 @@ export function createSystem(userData: string): { cards: SystemCards; tree: () =
 export function wireSystem(system: ReturnType<typeof createSystem> | undefined, deps: { companyStore?: unknown; profileStore?: unknown; monitorStore?: unknown }): void {
   const stores = deps as Partial<SystemStores>
   handleInvoke(IpcChannels.CollectionsSystemTree, async () => (system ? { ok: true as const, value: system.tree() } : { ok: false as const, error: 'The system users are not available.' }))
-  handleInvoke(IpcChannels.CollectionsSystemActive, async (on: boolean) => ({ ok: true as const, value: { changed: setSystemActive(on === true) } }))
+  let stored: Promise<unknown> = Promise.resolve()
+  // The screen reads its lists again right after this answer, so the system's items must be stored first.
+  handleInvoke(IpcChannels.CollectionsSystemActive, async (on: boolean) => { await stored; return { ok: true as const, value: { changed: setSystemActive(on === true) } } })
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
-    void seedSystem(system.data, stores as SystemStores).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
+    stored = seedSystem(system.data, stores as SystemStores).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
   }
 }
 export { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'
