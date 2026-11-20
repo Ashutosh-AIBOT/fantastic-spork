@@ -7,8 +7,7 @@ import { ProfileStore } from '../../../src/main/profiles/profile-store'
 /**
  * T02 characterization (BUG-C1): a profile's companyId is attached in memory but
  * normalizeProfile does not copy it when the file is read back, so it is lost after a restart.
- * The failing expectation is wrapped in `it.fails`; when T35 fixes persistence this test will
- * start passing and `it.fails` will flag it, so T35 must flip it to a normal `it`.
+ * Fixed: normalizeProfile now copies companyId, so this is a normal `it`.
  */
 describe('Profile companyId persistence (BUG-C1)', () => {
   let dir: string
@@ -31,7 +30,7 @@ describe('Profile companyId persistence (BUG-C1)', () => {
     expect(listed.find((p) => p.id === created.id)?.companyId).toBe('company-1')
   })
 
-  it.fails('keeps companyId after a restart (fresh store reading the same file)', async () => {
+  it('keeps companyId after a restart (fresh store reading the same file)', async () => {
     const first = new ProfileStore({ filePath: file })
     const created = await first.create('co2@example.com', 'company-2')
     const restarted = new ProfileStore({ filePath: file })
