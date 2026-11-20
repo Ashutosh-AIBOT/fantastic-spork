@@ -21,6 +21,7 @@ describe('Observatory dropdown', () => {
     expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '👥 Planet People✓', '🛰️ System', '📈 Planet Growth'])
   })
   it('System on Earth shows the System button with its list already open (Domains-Lord, World Leaders) instead of People, with no Create account; choosing Domains-Lord opens the page', () => {
+    ;(window as any).api = { collections: { systemTree: async () => ({ ok: true, value: { workspaces: [{ id: 'ws-01', name: 'Universe', group: 1, cards: [] }] } }) } }
     render(<CosmosPath />)
     choose('system')
     expect(useSystemUi.getState().open).toBe(false)
@@ -28,8 +29,8 @@ describe('Observatory dropdown', () => {
     expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy()
     expect(screen.queryByTestId('people-btn')).toBeNull(); expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
     fireEvent.click(screen.getByTestId('system-user-domains-lord'))
-    expect(useSystemUi.getState().open).toBe(true)
-    useSystemUi.getState().hide()
+    expect(useSystemUi.getState().active).toBe(true)
+    useSystemUi.setState({ active: false })
   })
   it('Planet People on Earth shows Home / Working Space and opens no window', () => {
     render(<CosmosPath />)

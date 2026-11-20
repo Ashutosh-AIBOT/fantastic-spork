@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SystemPage } from '../../src/cards-collection/freelancer/renderer/system/SystemPage'
+import { SystemNav } from '../../src/renderer/src/components/browser/nav-mode/SystemNav'
 import { SystemButton } from '../../src/renderer/src/components/browser/nav-mode/SystemButton'
 import { useSystemUi } from '../../src/renderer/src/lib/system-ui'
 
@@ -21,7 +22,7 @@ beforeEach(() => {
     websiteScrapers: { scopeStatus: vi.fn(async () => ({ ok: true, value: { on: 0, total: 2 } })), toggleMany }
   }
 })
-afterEach(() => { cleanup(); useSystemUi.getState().hide() })
+afterEach(() => { cleanup(); useSystemUi.setState({ open: false, active: false, ws: 0, card: null }) })
 
 describe('System page', () => {
   it('shows Domains-Lord with 13 workspaces (here 2) and the cards of the first, grouped by domain; World Leaders is coming', async () => {
@@ -51,6 +52,18 @@ describe('System button', () => {
     expect(screen.queryByText(/Create account/)).toBeNull()
     expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByTestId('system-user-domains-lord'))
-    expect(useSystemUi.getState().open).toBe(true)
+    expect(useSystemUi.getState().active).toBe(true)
+  })
+})
+
+describe('System navbar', () => {
+  it('shows Working Space (13 workspaces), a fixed Profile and Card dropdowns; picking a card opens it', async () => {
+    render(<SystemNav />)
+    expect((await screen.findByTestId('system-ws')).textContent).toContain('Universe')
+    expect(screen.getByTestId('system-profile').textContent).toContain('Domains-Lord')
+    fireEvent.click(screen.getByTestId('system-ws')); fireEvent.click(screen.getByTestId('system-ws-13'))
+    expect(useSystemUi.getState().ws).toBe(1)
+    fireEvent.click(screen.getByTestId('system-card')); fireEvent.click(screen.getByTestId('system-card-sys-000-ai'))
+    expect(useSystemUi.getState().card?.id).toBe('sys-000-ai'); expect(useSystemUi.getState().open).toBe(true)
   })
 })

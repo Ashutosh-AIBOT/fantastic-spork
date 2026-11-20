@@ -7,10 +7,14 @@ import { useSystemTree } from './use-system'
  * System: the users the system made itself (nobody creates or removes them). Domains-Lord has a workspace for each group of domains (and Trending);
  * a workspace shows its cards, one for every section of every domain. World Leaders comes later.
  */
-export function SystemPage(): React.JSX.Element {
+export interface SystemPick { ws: number; card: SystemCardInfo | null; setWs: (i: number) => void; setCard: (c: SystemCardInfo | null) => void }
+
+export function SystemPage({ pick }: { pick?: SystemPick } = {}): React.JSX.Element {
   const { tree, error } = useSystemTree()
-  const [ws, setWs] = useState(0)
-  const [card, setCard] = useState<SystemCardInfo | null>(null)
+  const [ws0, setWs0] = useState(0)
+  const [card0, setCard0] = useState<SystemCardInfo | null>(null)
+  const ws = pick?.ws ?? ws0; const card = pick ? pick.card : card0
+  const setWs = pick?.setWs ?? setWs0; const setCard = pick?.setCard ?? setCard0
   const user = SYSTEM_USERS[0]
   const w = tree?.workspaces[ws]
   const byDomain = new Map<string, SystemCardInfo[]>()
