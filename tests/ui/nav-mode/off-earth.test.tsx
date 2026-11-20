@@ -10,7 +10,7 @@ import { HOME_PATH } from '../../../src/shared/cosmos'
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' }); useNavMode.setState({ mode: 'company' }) })
 afterEach(cleanup)
 
-describe('Away from Earth › Planet People', () => {
+describe('Away from Earth › Earthly Being', () => {
   it('the home view is off on Earth › People and on everywhere else', () => {
     const { result } = renderHook(() => useHomeView())
     expect(result.current).toBe(false)

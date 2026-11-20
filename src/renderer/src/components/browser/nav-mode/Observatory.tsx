@@ -5,15 +5,20 @@ import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../
 import { ModalShell } from '../../../layout/ModalShell'
 import { ComingSoon, PlanetStats } from './PlanetPages'
 
-const PAGES: ReadonlyArray<{ id: ObservatoryView; icon: string; name: string }> = [
-  { id: 'stats', icon: '📊', name: 'Planet Stats' },
-  { id: 'people', icon: '👥', name: 'Planet People' },
-  { id: 'system', icon: '🛰️', name: 'System' },
-  { id: 'growth', icon: '📈', name: 'Planet Growth' }
+type Item = { id: ObservatoryView; icon: string; name: string }
+/** The Information section: pages about the planet itself. */
+const INFO: ReadonlyArray<Item> = [{ id: 'stats', icon: '📊', name: 'Planet Stats' }, { id: 'growth', icon: '📈', name: 'Planet Growth' }]
+/** The places of the planet: each one changes the top bar (Earthly Being shows the people, WorldEScrapers the users the system made); the others are coming soon. */
+const PLACES: ReadonlyArray<Item> = [
+  { id: 'xomni', icon: '🤖', name: 'XomniSystem' },
+  { id: 'people', icon: '👥', name: 'Earthly Being' },
+  { id: 'system', icon: '🛰️', name: 'WorldEScrapers' },
+  { id: 'business', icon: '💼', name: 'EarthlyBusiness' }
 ]
+const PAGES: ReadonlyArray<Item> = [...INFO, ...PLACES]
 
 /**
- * The Observatory dropdown after the planet. Planet People shows the People dropdown and, once you have an account, Home, working spaces, profiles and cards (where life is possible); Planet Stats tells
+ * The Observatory dropdown after the planet: an Information section (Planet Stats, Planet Growth), then XomniSystem, Earthly Being, WorldEScrapers and EarthlyBusiness. Earthly Being shows the People dropdown and, once you have an account, Home, working spaces, profiles and cards (where life is possible); Planet Stats tells
  * about the planet; Planet Growth is coming soon. Anything not written yet, and People anywhere but Earth, says "Coming soon".
  */
 export function Observatory(): React.JSX.Element | null {
@@ -32,7 +37,7 @@ export function Observatory(): React.JSX.Element | null {
   }, [open])
   const current = planetsOf(system).find((p) => p.id === planet)
   if (!current) return null
-  const active = PAGES.find((p) => p.id === view) ?? PAGES[1]!
+  const active = PAGES.find((p) => p.id === view) ?? PLACES[1]!
   const shown = PAGES.find((p) => p.id === page)
   const choose = (id: ObservatoryView): void => {
     setView(id); setOpen(false)
@@ -48,8 +53,16 @@ export function Observatory(): React.JSX.Element | null {
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
-          <div className="cosmic-navbar-dropdown-header">Observatory · {current.name}</div>
-          {PAGES.map((p) => (
+          <div className="cosmos-info-section" data-testid="observatory-information">
+            <div className="cosmic-navbar-dropdown-header">Information</div>
+            {INFO.map((p) => (
+            <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === view} data-testid={`observatory-${p.id}`} className={`cosmic-navbar-dropdown-item${p.id === view ? ' is-selected' : ''}`} onClick={() => choose(p.id)}>
+              <span>{p.icon} {p.name}</span>{p.id === view ? <span className="cosmic-navbar-check">✓</span> : null}
+            </button>
+            ))}
+          </div>
+          <div className="cosmic-navbar-dropdown-header">{current.name}</div>
+          {PLACES.map((p) => (
             <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === view} data-testid={`observatory-${p.id}`} className={`cosmic-navbar-dropdown-item${p.id === view ? ' is-selected' : ''}`} onClick={() => choose(p.id)}>
               <span>{p.icon} {p.name}</span>{p.id === view ? <span className="cosmic-navbar-check">✓</span> : null}
             </button>

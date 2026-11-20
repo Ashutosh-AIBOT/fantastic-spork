@@ -51,7 +51,7 @@ export async function ask(message: string, d: AskDeps): Promise<string> {
     if (r.notOn) return 'None of those sites is switched on for reading yet. Switch them on in Global Settings → Domain scrapers first.'
     return r.queued ? `Reading ${r.queued} site(s)${dom ? ` of ${dom.name}` : ''} now. Ask "what is new" in a few minutes.` : 'Nothing to read: no followed site matches.'
   }
-  if (/\b(how many|summary|overview|what (do|am) i follow)/.test(t)) return o.on ? `You follow ${o.on} of ${o.total} websites, in ${o.domains} domain(s).` : 'You follow no websites yet. Switch some on in Add Power.'
+  if (/\b(how many|summary|overview|what (do|am) i follow)/.test(t)) return o.on ? `You follow ${o.on} of ${o.total} sources, in ${o.domains} domain(s).` : 'You follow no websites yet. Switch some on in Add Power.'
   if (!o.on) return 'You follow no websites yet. Switch some on in Add Power.'
   const dom = findDomain(t, d.domains)
   const rest = norm(t).filter((w) => !STOP.has(w))

@@ -60,7 +60,7 @@ export function createFollowing(deps: FollowingDeps) {
         const doms = Object.values(sum.domains)
         return ok(await ask(String(req.message ?? ''), {
           domains: DOMAINS, sites: registry.sites.filter((s) => index.domainOfSite.has(s.id)),
-          overview: () => ({ on: doms.reduce((a, c) => a + c.on, 0), total: doms.reduce((a, c) => a + c.total, 0), domains: doms.filter((c) => c.on > 0).length }),
+          overview: () => { if (deps.system?.has(p.id)) { const ids = deps.system.siteIds(p.id); const o = p.scraping?.overrides ?? {}; return { on: ids.filter((id) => o[`r:${id}`] === 'on').length, total: ids.length, domains: 1 } } return { on: doms.reduce((a, c) => a + c.on, 0), total: doms.reduce((a, c) => a + c.total, 0), domains: doms.filter((c) => c.on > 0).length } },
           latest: async (o) => { const f = await feed(p, o); return { total: f.total, newToday: f.newToday, items: f.items.map((i) => ({ title: i.title, url: i.url, site: i.site, fetchedAt: i.at })) } },
           failing: async () => {
             const svc = deps.service(); if (!svc) return []

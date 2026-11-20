@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { SYSTEM_USERS } from '../../../../../shared/system'
 
-/** The System dropdown (where People is for your own accounts): the users the system made itself. Nobody can add, rename or remove them; there is no Create account here. */
+/** The WorldEScrapers dropdown (where People is for your own accounts): the users the system made itself. Nobody can add, rename or remove them; there is no Create account here. */
 export function SystemButton(): React.JSX.Element {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -15,14 +15,14 @@ export function SystemButton(): React.JSX.Element {
   const user = SYSTEM_USERS[0]
   return (
     <div className="cosmic-navbar-selector-container" data-info-level={6} ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="System selector" aria-expanded={open} data-testid="system-btn" title="System: the users the system made" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="WorldEScrapers selector" aria-expanded={open} data-testid="system-btn" title="WorldEScrapers: the users the system made" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{user.icon}</span>
         <span className="cosmic-navbar-selector-label">{user.name}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
-          <div className="cosmic-navbar-dropdown-header">System</div>
+          <div className="cosmic-navbar-dropdown-header">WorldEScrapers</div>
           {SYSTEM_USERS.map((u) => (
             <button key={u.id} type="button" role="menuitem" disabled={!u.ready} data-testid={`system-user-${u.id}`} className="cosmic-navbar-dropdown-item" onClick={() => setOpen(false)}>
               <span>{u.icon} {u.name}{u.ready ? '' : ' · coming soon'}</span>

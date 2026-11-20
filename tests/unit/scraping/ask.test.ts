@@ -40,6 +40,6 @@ describe('card agent for followed websites', () => {
   it('stops following a website by name, and counts what is followed', async () => {
     const d = make(); expect(await ask('stop following arxiv', d)).toBe('Stopped following arXiv.'); expect(d.unfollow).toHaveBeenCalledWith('arxiv-org')
     expect(await ask('stop following nothing here', make())).toMatch(/could not find/)
-    expect(await ask('how many sites do I follow', make())).toBe('You follow 12 of 400 websites, in 2 domain(s).')
+    expect(await ask('how many sites do I follow', make())).toBe('You follow 12 of 400 sources, in 2 domain(s).')
   })
 })

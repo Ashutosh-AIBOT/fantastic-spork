@@ -11,13 +11,13 @@ const choose = (id: string): void => { fireEvent.click(screen.getByTestId('obser
 const pickIn = (button: string, name: RegExp): void => { fireEvent.click(screen.getByTestId(button)); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
 describe('Observatory dropdown', () => {
-  it('sits after Planet and before Home / Working Space, with the pages Planet Stats, Planet People, System and Planet Growth, Planet People first chosen', () => {
+  it('sits after Planet and before Home / Working Space, with an Information section (Planet Stats, Planet Growth) then XomniSystem, Earthly Being, WorldEScrapers and EarthlyBusiness, Earthly Being first chosen', () => {
     const { container } = render(<CosmosPath />)
     const order = [...container.querySelectorAll('[data-testid="cosmos-planet"],[data-testid="observatory-btn"],[data-testid="nav-mode-btn"]')].map((e) => e.getAttribute('data-testid'))
     expect(order).toEqual(['cosmos-planet', 'observatory-btn', 'nav-mode-btn'])
-    expect(screen.getByTestId('observatory-btn').textContent).toContain('Planet People')
+    expect(screen.getByTestId('observatory-btn').textContent).toContain('Earthly Being')
     fireEvent.click(screen.getByTestId('observatory-btn'))
-    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '👥 Planet People✓', '🛰️ System', '📈 Planet Growth'])
+    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '🤖 XomniSystem', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '💼 EarthlyBusiness'])
   })
   it('System on Earth shows the System button (Domains-Lord) instead of People, with Home / Working Space after it and no Create account', () => {
     render(<CosmosPath />)
@@ -28,7 +28,7 @@ describe('Observatory dropdown', () => {
     expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy(); expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(true)
     expect(screen.queryByText(/Create account/)).toBeNull()
   })
-  it('Planet People on Earth shows Home / Working Space and opens no window', () => {
+  it('Earthly Being on Earth shows Home / Working Space and opens no window', () => {
     render(<CosmosPath />)
     choose('people')
     expect(screen.getByTestId('nav-mode-btn')).toBeTruthy()
@@ -50,7 +50,7 @@ describe('Observatory dropdown', () => {
     expect(screen.getByRole('dialog', { name: /Planet Growth of Earth/ })).toBeTruthy()
     expect(screen.getByText('Coming soon')).toBeTruthy()
   })
-  it('anywhere but Earth, Planet People says Coming soon and shows no working spaces', () => {
+  it('anywhere but Earth, Earthly Being says Coming soon and shows no working spaces', () => {
     render(<CosmosPath />)
     pickIn('cosmos-planet', /Mars/)
     expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
@@ -65,5 +65,14 @@ describe('Observatory dropdown', () => {
     pickIn('cosmos-star-system', /Alpha Centauri/)
     choose('stats')
     expect(screen.getByText('Coming soon')).toBeTruthy()
+  })
+  it('the dropdown has the Information section first (Planet Stats, Planet Growth) and XomniSystem and EarthlyBusiness open a Coming soon page', () => {
+    render(<CosmosPath />)
+    fireEvent.click(screen.getByTestId('observatory-btn'))
+    expect(screen.getByTestId('observatory-information').textContent).toMatch(/Information.*Planet Stats.*Planet Growth/)
+    fireEvent.click(screen.getByTestId('observatory-xomni'))
+    expect(screen.getByRole('dialog', { name: /XomniSystem of Earth/ })).toBeTruthy(); expect(screen.getByText('Coming soon')).toBeTruthy()
+    fireEvent.keyDown(window, { key: 'Escape' })
+    choose('business'); expect(screen.getByRole('dialog', { name: /EarthlyBusiness of Earth/ })).toBeTruthy()
   })
 })
