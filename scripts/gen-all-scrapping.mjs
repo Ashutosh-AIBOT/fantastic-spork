@@ -100,13 +100,13 @@ export function scanTree(dir = ALL, rel = '') {
   const pw = powerOf(rel); if (pw) node.pw = pw
   if (existsSync(join(dir, 'suite.json'))) { const m = JSON.parse(readFileSync(join(dir, 'suite.json'), 'utf8')); if (Array.isArray(m.provides)) node.i = { provides: m.provides, permissions: Array.isArray(m.permissions) ? m.permissions : [] } }
   const entries = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => !e.name.startsWith('.') && e.name !== 'node_modules') : []
-  const leafData = (p[0] === 'world-leaders' && p.length >= 3) || (isDomainGroup(p) && p.length >= 3)
+  const leafData = (p[0] === 'world-leaders' && p.length >= 3) || (isDomainGroup(p) && p.length >= 3) || (p[0] === 'countries-scrapper' && p[1] === 'countries')
   // A suite (or a website's scraper, or a card) is one item of the page: its code folders (main, renderer, shared, tests) and files are not listed.
   const isItem = ['suite.json', 'site.json', 'card.json'].some((f) => existsSync(join(dir, f)))
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
   if (files.length && !leafData && !isItem) node.f = files
   else if (isDomainGroup(p) && p.length === 3 && files.includes('websites.json')) node.f = ['websites.json'] // the one file of a domain: every website with its links
-  const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders']
+  const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders']
   // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
   const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
   const rank = (x) => (rel === '' ? ORDER.indexOf(x) : rel === 'world-leaders' ? (PIN.includes(x) ? PIN.indexOf(x) : PIN.length) : 0)

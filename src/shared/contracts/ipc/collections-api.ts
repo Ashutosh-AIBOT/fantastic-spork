@@ -1,6 +1,6 @@
 import type { SystemTree } from '../../system'
 import type {
-  CollectionsResult, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
+  CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
 
 /** One line of the Google session check: what was checked, whether it passed, and the plain detail (counts only, never cookie values or accounts). */
@@ -20,6 +20,10 @@ export interface CollectionsApi {
   /** Tell main whether the System user is chosen; the company, profile and card lists then show only the system's items. `changed` means the screen must reload its lists. */
   /** A picture of the website page, sent just before the page is hidden for a dropdown or window (and `null` when it is shown again), so the area is not empty meanwhile. */
   onEmbedSnapshot: (callback: (snapshot: { image: string; bounds: { x: number; y: number; width: number; height: number } } | null) => void) => () => void
+  /** One country: its facts and the data of the last daily refresh. */
+  countryGet: (code: string) => Promise<CollectionsResult<CountryView>>
+  /** Fetch the countries' data now (it is also fetched once a day). */
+  countryRefresh: () => Promise<CollectionsResult<CountryRefreshResult>>
   systemActive: (on: boolean) => Promise<CollectionsResult<{ changed: boolean }>>
   /** Every link of one website from the sources. */
   scrapingLinks: (siteId: string) => Promise<CollectionsResult<ScrapingLink[]>>

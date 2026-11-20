@@ -13,6 +13,7 @@ import { log } from '../logging'
 import { traceHub } from '../trace'
 import { registerHubsIpc } from '../hubs/ipc'
 import { registerNaukriIpc } from '../naukri'
+import { wireCountries } from '../countries'
 import { createSystem, wireSystem } from '../system'
 import { wireScraping } from './scraping-wire'
 import { registerPeopleIpc } from '../people'
@@ -59,6 +60,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const system = deps.userData ? createSystem(deps.userData) : undefined
   const sc = createScrapingHandlers(deps.monitorStore, sync, system?.cards)
   wireSystem(system, deps)
+  if (deps.userData) wireCountries(deps.userData)
   handleInvoke(IpcChannels.CollectionsScrapingView, sc.view)
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)

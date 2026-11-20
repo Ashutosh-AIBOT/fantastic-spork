@@ -1,0 +1,12 @@
+{
+  "code": "CA",
+  "name": "Canada",
+  "continent": "NA",
+  "iso3": "CAN",
+  "currency": "CAD",
+  "capital": "Ottawa",
+  "region": "North America",
+  "income": "High income",
+  "lat": 45.4215,
+  "lon": -75.6919
+}

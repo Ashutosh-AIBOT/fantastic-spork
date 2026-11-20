@@ -2,6 +2,7 @@ import React from 'react'
 import { SidebarPanelIcon } from '../../SidebarPanelIcon'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 import { SplitModeIcon } from './parts'
+import { CountryBar } from '../../country/CountryBar'
 
 export function OmniboxBarCosmicBookmarksBar3({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const { activeProjectId, sidebarCollapsed, onToggleSidebar, onToggleRightSidebar, rightSidebarOpen, sidebarLook, showLookSwitcher, onSelectLook, pinnedProjects, onSelectPinnedProject, isSocialChat, lookDropdownOpen, setLookDropdownOpen, effectiveSplitMode, effectiveCycleSplit, effectiveSplitAvailable, lookDropdownRef } = c
@@ -59,6 +60,7 @@ export function OmniboxBarCosmicBookmarksBar3({ c }: { c: OmniboxBarCtx }): Reac
             </div>
           )}
           <div className="cosmic-bookmarks-divider" />
+          <CountryBar />
           <div className="cosmic-bookmarks-scroll">
             {pinnedProjects && pinnedProjects.length > 0 ? (
               pinnedProjects.map((proj) => {

@@ -1,0 +1,12 @@
+{
+  "code": "US",
+  "name": "United States",
+  "continent": "NA",
+  "iso3": "USA",
+  "currency": "USD",
+  "capital": "Washington D.C.",
+  "region": "North America",
+  "income": "High income",
+  "lat": 38.8895,
+  "lon": -77.032
+}
