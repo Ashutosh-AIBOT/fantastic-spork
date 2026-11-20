@@ -2,7 +2,6 @@ import { AddPowerHost } from '../layout/AddPowerHost'
 import { SystemHost } from '../layout/SystemHost'
 import { EmbedSnapshot } from '../layout/EmbedSnapshot'
 import { CountryHost } from '../layout/CountryHost'
-import { DomainHost } from '../layout/DomainHost'
 import { SuiteSlotHost } from '../layout/SuiteSlotHost'
 import { CreateCardHost } from '../layout/CreateCardHost'
 import { CosmosInfoHost } from '../components/cosmos-info'
@@ -90,7 +89,6 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
       <SystemHost />
       <EmbedSnapshot />
       <CountryHost />
-      <DomainHost />
       <CosmosInfoHost />
       <SuiteSlotHost />
       <CreateCardHost profiles={companyProfiles} activeProfileId={activeProfileId} companyName={activeCompany?.name} isBasicActive={isBasicActive} setToast={setToast} onAddProfile={() => setNewProfileModalOpen(true)} />
