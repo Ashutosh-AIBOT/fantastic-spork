@@ -1,4 +1,5 @@
 import { useCreateCardUi } from '../lib/create-card-ui'
+import { useObservatory } from '../lib/cosmos'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { OmniboxBar } from '../components/browser/OmniboxBar'
 import { viewportBounds } from '../layout/AppGeometry'
@@ -8,6 +9,7 @@ import type { AppCtx } from './use-app'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
   const { profiles, activeProfileId, activeAppId, setShowObserverView, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
+  const system = useObservatory((s) => s.view) === 'system' // the system's profiles and cards are made by the system: nothing to add, and no Observer or accounts of your own
   return (
     <>
       <OmniboxBar
@@ -92,7 +94,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
           setActiveHub(null)
           void window.api?.profiles?.setEmbedVisible?.(false)
         }}
-        onOpenAddProfile={() => setNewProfileModalOpen(true)}
+        onOpenAddProfile={system ? undefined : () => setNewProfileModalOpen(true)}
         onOpenSettings={() => setUnifiedSettingsOpen(true)}
         sidebarLook={settings.sidebarLook ?? 'basic'}
         showLookSwitcher={settings.showLookSwitcher ?? false}
@@ -102,12 +104,12 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         pinnedProjects={pinnedProjects}
         onSelectPinnedProject={handleSelectPinnedProject}
         sidebarButtons={settings.sidebarButtons}
-        onNewProject={() => {
+        onNewProject={system ? undefined : () => {
           useDashboardStore.getState().openDashboard()
           useCreateCardUi.getState().open('freelance')
         }}
-        onObserver={() => setShowObserverView(true)}
-        onOpenProfilesHub={() => setAccountsModalOpen(true)}
+        onObserver={system ? undefined : () => setShowObserverView(true)}
+        onOpenProfilesHub={system ? undefined : () => setAccountsModalOpen(true)}
         showProjectCards={(settings as any).showProjectCards ?? true}
         onRenameProject={handleRenameProject}
         splitMode={splitMode}

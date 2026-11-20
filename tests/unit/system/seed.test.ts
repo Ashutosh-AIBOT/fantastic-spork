@@ -33,3 +33,15 @@ describe('Domains-Lord stored for real', () => {
     expect((await s.companyStore.listCompanies()).some((c) => c.name === 'Mine')).toBe(false)
   })
 })
+
+describe('what the system made cannot be changed', () => {
+  it('refuses to rename or delete a system workspace, profile or card, and to make a workspace while the System user is chosen', async () => {
+    const s = stores(); await seedSystem(buildSystemData(), s)
+    await expect(s.companyStore.updateCompany('sys-co-01', { name: 'x' })).rejects.toThrow(/cannot be changed/)
+    await expect(s.companyStore.deleteCompany('sys-co-01')).rejects.toThrow(/cannot be changed/)
+    await expect(s.profileStore.delete('sys-pr-01')).rejects.toThrow(/cannot be changed/)
+    await expect(s.monitorStore.deleteProject('sys-003-physics')).rejects.toThrow(/cannot be changed/)
+    setSystemActive(true)
+    await expect(s.companyStore.createCompany('Mine')).rejects.toThrow(/not made while/)
+  })
+})

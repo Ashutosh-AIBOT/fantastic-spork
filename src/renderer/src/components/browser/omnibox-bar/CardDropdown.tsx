@@ -3,6 +3,7 @@ import { groupCardsByType } from '../../../../../shared/company-tree'
 import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 import type { ProfileKind } from '../../../../../shared/contracts/profiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
+import { useObservatory } from '../../../lib/cosmos'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export interface CardDropdownProps {
@@ -17,6 +18,7 @@ export interface CardDropdownProps {
 
 /** The project card dropdown. The cards scroll; the Add card button is always the last row and never scrolls away, even when there are no cards. */
 export function CardDropdown({ c, visibleCards, special, specialKind, specialName, domainFiltered }: CardDropdownProps): React.JSX.Element {
+  const system = useObservatory((s) => s.view) === 'system'
   const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef } = c
   return (
     <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
@@ -62,11 +64,11 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
               </div>
             ))
           )}
-          <div className="cosmic-navbar-dropdown-footer">
+          {!system ? <div className="cosmic-navbar-dropdown-footer">
             <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="card-add-btn" role="menuitem" onClick={() => { setCardDropdownOpen(false); useCreateCardUi.getState().open('freelance') }}>
               <span>➕ Add card</span>
             </button>
-          </div>
+          </div> : null}
         </div>
       )}
     </div>

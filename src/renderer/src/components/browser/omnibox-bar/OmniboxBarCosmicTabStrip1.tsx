@@ -5,7 +5,7 @@ import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useCardsMode } from '../../../lib/cards-mode'
 import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton } from '../nav-mode'
-import { homeTabTitle, useHomeView } from '../../../lib/cosmos'
+import { homeTabTitle, useHomeView, useObservatory } from '../../../lib/cosmos'
 import { CardDropdown } from './CardDropdown'
 import { useSetupNav } from '../../welcome'
 import { useInfoClass } from '../../../lib/cosmos-info'
@@ -13,7 +13,7 @@ import { useNavPin } from '../../../lib/nav-pin'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
-  const home = useHomeView()
+  const home = useHomeView(); const system = useObservatory((s) => s.view) === 'system'
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, setCardDropdownOpen, profileDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
   const [domains, navSize] = [useDomainPick(), useNavPin((st) => st.size)]
@@ -33,7 +33,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             <PinNavButton />
             <CosmosPath setup={setup} />
             {(setup ? setup.hasCompany : !home) && (
-              <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} onCreateCompany={c.onCreateCompany} />
+              <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} onCreateCompany={system ? undefined : c.onCreateCompany} />
             )}
             {!setup && !home && <CardsModeButton />}
             {(setup ? setup.hasProfile : !home && !hubMode) && (<>
@@ -100,7 +100,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       })}
                     </div>
                   ))}
-                  {c.onOpenAddProfile ? (
+                  {c.onOpenAddProfile && !system ? (
                     <div className="cosmic-navbar-dropdown-footer">
                       <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="profile-add-btn" role="menuitem" onClick={() => { setProfileDropdownOpen(false); c.onOpenAddProfile?.() }}>
                         <span>➕ New Profile</span>

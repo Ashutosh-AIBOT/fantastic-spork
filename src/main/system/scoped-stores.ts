@@ -5,11 +5,17 @@ import { CompanyStore } from '../company/company-store'
 import { MonitorStore } from '../dashboard/monitor-store'
 import { ProfileStore } from '../profiles/profile-store'
 import { registerCardSession } from '../profiles/card-session-registry'
-import { inSystemView } from './visibility'
+import { inSystemView, isSystemId, systemActive } from './visibility'
+
+/** Nobody changes what the system made (and no workspace is made while the System user is chosen: it would be hidden at once). */
+const refuse = (id?: string): void => { if (isSystemId(id)) throw new Error('The system users are made by the system and cannot be changed here.') }
 
 /** The three stores, with the system's items kept out of the person's lists (and the person's out of the system's): each list shows one side, chosen by `setSystemActive`. */
 export class ScopedCompanyStore extends CompanyStore {
   override async listCompanies(): Promise<Company[]> { return inSystemView(await super.listCompanies()) }
+  override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
+  override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }
+  override async deleteCompany(id: string): Promise<boolean> { refuse(id); return super.deleteCompany(id) }
   /** The system's workspaces: created or renamed to match, saved once; nothing else is touched. */
   async ensureSystem(items: ReadonlyArray<{ id: string; name: string }>): Promise<void> {
     const list = await this.load(); const now = new Date().toISOString(); const next = [...list]; let changed = false
@@ -23,6 +29,7 @@ export class ScopedCompanyStore extends CompanyStore {
 
 export class ScopedProfileStore extends ProfileStore {
   override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }
+  override async delete(profileId: string): Promise<void> { refuse(profileId); return super.delete(profileId) }
   /** The system's profiles (no Google, no apps): created or renamed to match, saved once; nothing else is touched. */
   async ensureSystem(items: ReadonlyArray<{ id: string; name: string; companyId: string }>): Promise<void> {
     const data = await this.read(); let changed = false
@@ -38,6 +45,8 @@ export class ScopedProfileStore extends ProfileStore {
 
 export class ScopedMonitorStore extends MonitorStore {
   override async listProjects(): Promise<DashboardProject[]> { return inSystemView(await super.listProjects()) }
+  override async upsertProject(input: Parameters<MonitorStore['upsertProject']>[0]): Promise<DashboardProject> { refuse((input.project as { id?: string }).id); return super.upsertProject(input) }
+  override async deleteProject(projectId: string): Promise<void> { refuse(projectId); return super.deleteProject(projectId) }
   /** The system's cards, in one write: created or updated to match; nothing else is touched. */
   async ensureSystemProjects(items: readonly DashboardProject[]): Promise<void> {
     return this.enqueueMutation(async () => {
