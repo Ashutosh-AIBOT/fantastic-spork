@@ -8,6 +8,7 @@ import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
 import { useActiveCompanyId } from '../../../renderer/src/lib/active-company'
 import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
+import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
@@ -95,7 +96,6 @@ export function BasicSidebarProjectTree({
     }
   }, [cosmicSelectedCardId, expandedProjects])
 
-  // In Basic look, auto-select the first available project if none is selected
   useEffect(() => {
     if (!cosmicSelectedCardId && activeProjects.length > 0) {
       setBasicNavigation(activeProjects[0].project.id, 'dashboard')
@@ -126,7 +126,7 @@ export function BasicSidebarProjectTree({
     } else {
       void window.api?.profiles?.setEmbedVisible?.(true)
     }
-    setBasicNavigation(projectId, tab)
+    setBasicNavigation(projectId, tab); if (projectId.startsWith('sys-')) announceCardTab()
   }
 
   return (

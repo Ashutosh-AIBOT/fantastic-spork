@@ -12,6 +12,7 @@ import { useProfileStore } from '../hooks/useProfiles'
 import { viewportBounds } from './AppGeometry'
 import { platformOfTab } from './platform-control'
 import { useSiteTabs } from '../lib/card-websites'
+import { useCardTabSelected } from '../lib/card-tab-events'
 import { pinnedProjectsFor, selectProjectFromNavbar, visibleNavbarProjects } from './navbar-project'
 
 export interface UseCardOmniboxProps {
@@ -57,7 +58,7 @@ export function useCardOmnibox({
 }: UseCardOmniboxProps) {
   const siteTabs = useSiteTabs(activeCardProject?.system ? activeCardProject.id : undefined)
   const [topbarMode, setTopbarMode] = useState<'card' | 'browser'>('card'); const [isNewTab, setIsNewTab] = useState(false)
-  const [browserUrl, setBrowserUrl] = useState('')
+  const [browserUrl, setBrowserUrl] = useState(''); useCardTabSelected(useCallback(() => { setTopbarMode('card'); setIsNewTab(false); setShowCompanyObservability(false); setActiveHub(null) }, [setShowCompanyObservability, setActiveHub]))
   const [tabs, setTabs] = useState<BrowserTab[]>([
     { id: 'tab_start', title: 'New Tab', url: '' }
   ])
@@ -348,9 +349,7 @@ export function useCardOmnibox({
       let hostname = targetUrl
       try {
         hostname = new URL(targetUrl).hostname.replace('www.', '')
-      } catch {
-        // ignore
-      }
+      } catch { /* not an address */ }
 
       setTabs((prev) =>
         prev.map((t) =>
