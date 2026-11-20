@@ -6,9 +6,9 @@ import { DomainScrapperContent } from './system/DomainScrapperContent'
 
 export type { WorkspaceContentProps }
 
-/** A Domain Scrapper card has its own middle (its websites and what they published); every other card has the usual one. */
+/** A Domain Scrapper card has its own middle (its websites and what they published) except on a website tab, which is the live page like any link tab; every other card has the usual one. */
 export default function WorkspaceContent(props: WorkspaceContentProps): React.ReactElement {
-  return props.project.cardType === 'domain_scraper' ? <DomainScrapperContent project={props.project} openGroup={props.nav.openGroup} /> : <StandardContent {...props} />
+  return props.project.cardType === 'domain_scraper' && !String(props.nav.selection ?? '').startsWith('c:preset:site:') ? <DomainScrapperContent project={props.project} openGroup={props.nav.openGroup} /> : <StandardContent {...props} />
 }
 
 function StandardContent(props: WorkspaceContentProps): React.ReactElement {
