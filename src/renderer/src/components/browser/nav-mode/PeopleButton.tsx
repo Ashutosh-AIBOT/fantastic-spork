@@ -1,3 +1,4 @@
+import { flagOf } from '../../../../../shared/countries'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useCosmos } from '../../../lib/cosmos'
 import { usePeople, usePersonOn } from '../../../lib/people'
@@ -37,7 +38,7 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
           <div className="cosmic-navbar-dropdown-header">People</div>
           {here.map((p) => (
             <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === active?.id} className={`cosmic-navbar-dropdown-item${p.id === active?.id ? ' is-selected' : ''}`} onClick={() => { useCosmosInfo.getState().close(); void setActive(p.id); setOpen(false) }}>
-              <span>👤 {p.name}</span>{p.id === active?.id ? <span className="cosmic-navbar-check">✓</span> : null}
+              <span>👤 {p.name}{p.country ? ` ${flagOf(p.country)}` : ''}</span>{p.id === active?.id ? <span className="cosmic-navbar-check">✓</span> : null}
             </button>
           ))}
           <button type="button" role="menuitem" data-testid="people-create" className="cosmic-navbar-dropdown-item" onClick={() => { setOpen(false); setCreating(true) }}><span>➕ Create account</span></button>

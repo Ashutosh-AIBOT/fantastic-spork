@@ -4,7 +4,7 @@ import type { ProjectCardType } from '../../../../shared/dashboard-contract'
 import { pickCardProfile } from '../../../../shared/create-card'
 import type { Profile } from '../../../../shared/types'
 import { createCard } from '../../lib/create-card'
-import { useDomainPick } from '../../lib/domain-pick'
+import { COUNTRIES, flagOf } from '../../../../shared/countries'
 import { KNOWLEDGE_DOMAINS } from '../../../../shared/knowledge-domains'
 
 export interface NewCardWindowProps {
@@ -23,7 +23,8 @@ const field: React.CSSProperties = { width: '100%', padding: '11px 14px', border
 export function NewCardWindow({ profiles, activeProfileId, companyName, onClose, onCreated, onAddProfile }: NewCardWindowProps): React.JSX.Element {
   const [cardType, setCardType] = useState<ProjectCardType>('freelance')
   const [name, setName] = useState('')
-  const [domain, setDomain] = useState<number | null>(() => useDomainPick.getState().filter)
+  const [domain, setDomain] = useState<number | null>(null)
+  const [country, setCountry] = useState<string>('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const profile = pickCardProfile(profiles, activeProfileId)
@@ -39,7 +40,7 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, onClose,
     if (!profile || !name.trim()) return
     setBusy(true); setError(null)
     try {
-      const card = await createCard({ name, profile, domain, cardType })
+      const card = await createCard({ name, profile, domain, country: country || null, cardType })
       onCreated(card.id)
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not create the card.') } finally { setBusy(false) }
   }
@@ -70,6 +71,12 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, onClose,
               <select value={domain ?? ''} aria-label="Domain" data-testid="new-card-domain" onChange={(e) => setDomain(e.target.value === '' ? null : Number(e.target.value))} style={field}>
                 <option value="">All Domains</option>
                 {KNOWLEDGE_DOMAINS.map((d) => <option key={d.n} value={d.n}>{d.name}</option>)}
+              </select>
+            </label>
+            <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 600 }}>Country (optional)
+              <select value={country} aria-label="Country" data-testid="new-card-country" onChange={(e) => setCountry(e.target.value)} style={field}>
+                <option value="">All Countries</option>
+                {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
               </select>
             </label>
             <p data-testid="new-card-where" style={{ margin: 0, fontSize: 12.5, color: '#94a3b8' }}>In profile: <b style={{ color: '#e2e8f0' }}>{profile.customName || profile.displayName}</b>{companyName ? <> · {companyName}</> : null}</p>

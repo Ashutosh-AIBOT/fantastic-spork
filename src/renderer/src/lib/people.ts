@@ -6,7 +6,7 @@ interface PeopleUi extends PeopleState {
   loaded: boolean
   load: () => Promise<void>
   /** Returns an error text, or null when the account was created. */
-  create: (name: string, planetId: string) => Promise<string | null>
+  create: (name: string, planetId: string, country?: string) => Promise<string | null>
   setActive: (id: string) => Promise<void>
 }
 
@@ -20,8 +20,8 @@ export const usePeople = create<PeopleUi>((set, get) => ({
     if (get().loaded) return
     try { const r = await api()?.list(); set({ ...(r ? apply(r) : {}), loaded: true }) } catch { set({ loaded: true }) }
   },
-  create: async (name, planetId) => {
-    const r = await api()?.create(name, planetId)
+  create: async (name, planetId, country) => {
+    const r = await api()?.create(name, planetId, country)
     if (!r) return 'The accounts are not available.'
     if (r.ok) { set(apply(r)); return null }
     return r.error

@@ -131,7 +131,7 @@ describe('Welcome page', () => {
     expect((screen.getByTestId('welcome-identity-submit') as HTMLButtonElement).disabled).toBe(true)
     fireEvent.change(name, { target: { value: 'Asha' } })
     await act(async () => { fireEvent.click(screen.getByTestId('welcome-identity-submit')) })
-    expect(api.people.create).toHaveBeenCalledWith('Asha', 'earth')
+    expect(api.people.create).toHaveBeenCalledWith('Asha', 'earth', undefined)
 
     await screen.findByTestId('welcome-workspace')
     fireEvent.change(screen.getByLabelText('Working space name'), { target: { value: 'Orbit Studio' } })

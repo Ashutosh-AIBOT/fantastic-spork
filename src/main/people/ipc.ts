@@ -11,7 +11,7 @@ const reply = async <T>(fn: () => Promise<T>): Promise<PeopleResult<T>> => {
 export function registerPeopleIpc(userData: string): PeopleStore {
   const store = new PeopleStore(join(userData, 'people.json'))
   handleInvoke(IpcChannels.PeopleList, () => reply(() => store.list()))
-  handleInvoke(IpcChannels.PeopleCreate, (p: { name: string; planetId: string }) => reply(() => store.create(p?.name, p?.planetId)))
+  handleInvoke(IpcChannels.PeopleCreate, (p: { name: string; planetId: string; country?: string }) => reply(() => store.create(p?.name, p?.planetId, p?.country)))
   handleInvoke(IpcChannels.PeopleSetActive, (id: string) => reply(() => store.setActive(String(id))))
   return store
 }

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { lifeOf, planetsOf } from '../../../../../shared/cosmos'
 import { useCosmos } from '../../../lib/cosmos'
 import { usePeople } from '../../../lib/people'
+import { COUNTRIES, flagOf } from '../../../../../shared/countries'
 import { ModalShell } from '../../../layout/ModalShell'
 
 /** The create-account window. Where life is not possible it says why and sends the person to the planet where it is; otherwise it asks for a name. */
@@ -10,6 +11,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
   const goHome = useCosmos((s) => s.goHome)
   const create = usePeople((s) => s.create)
   const [name, setName] = useState('')
+  const [country, setCountry] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const place = planetsOf(system).find((p) => p.id === planet)
@@ -17,7 +19,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
   const submit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     setBusy(true)
-    const err = await create(name, planet)
+    const err = await create(name, planet, country || undefined)
     setBusy(false)
     if (err) setError(err); else onClose()
   }
@@ -28,6 +30,12 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
           <p style={{ margin: 0 }}>{life.reason} Add your name to start living on {place?.name}.</p>
           <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>Your name
             <input autoFocus value={name} maxLength={60} onChange={(e) => { setName(e.target.value); setError(null) }} aria-label="Your name" style={{ padding: '10px 12px', borderRadius: 8 }} />
+          </label>
+          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>Country (optional)
+            <select value={country} onChange={(e) => setCountry(e.target.value)} aria-label="Country" data-testid="create-account-country" style={{ padding: '10px 12px', borderRadius: 8 }}>
+              <option value="">All Countries</option>
+              {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
+            </select>
           </label>
           {error ? <p role="alert" style={{ margin: 0, color: '#f87171' }}>{error}</p> : null}
           <button type="submit" disabled={busy || name.trim().length === 0} data-testid="create-account-submit">{busy ? 'Creating…' : 'Create account'}</button>

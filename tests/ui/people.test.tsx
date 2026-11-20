@@ -42,7 +42,7 @@ describe('People and accounts', () => {
     expect((screen.getByTestId('create-account-submit') as HTMLButtonElement).disabled).toBe(true)
     fireEvent.change(input, { target: { value: 'Asha Rao' } })
     await act(async () => { fireEvent.click(screen.getByTestId('create-account-submit')) })
-    expect(create).toHaveBeenCalledWith('Asha Rao', 'earth')
+    expect(create).toHaveBeenCalledWith('Asha Rao', 'earth', undefined)
     await waitFor(() => expect(screen.getByTestId('nav-mode-btn')).toBeTruthy())
     expect(screen.queryByRole('dialog')).toBeNull()
   })

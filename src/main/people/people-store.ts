@@ -1,3 +1,4 @@
+import { countryByCode } from '../../shared/countries'
 import { randomUUID } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import { dirname } from 'node:path'
@@ -31,7 +32,7 @@ export class PeopleStore {
 
   list(): Promise<PeopleState> { return this.load() }
 
-  async create(name: string, planetId: string): Promise<PeopleState> {
+  async create(name: string, planetId: string, country?: string): Promise<PeopleState> {
     const clean = String(name ?? '').replace(/\s+/g, ' ').trim()
     if (clean.length === 0) throw new Error('Please add your name.')
     if (clean.length > MAX_NAME) throw new Error(`A name can have at most ${MAX_NAME} characters.`)
@@ -39,7 +40,8 @@ export class PeopleStore {
     if (!life.possible) throw new Error(`Life is not possible here yet. ${life.reason}`)
     const state = await this.load()
     if (state.people.some((p) => p.planetId === planetId && p.name.toLowerCase() === clean.toLowerCase())) throw new Error('This name already has an account on this planet.')
-    const person: Person = { id: this.newId(), name: clean, planetId, createdAt: new Date(this.now()).toISOString() }
+    const known = typeof country === 'string' && countryByCode(country) ? country : undefined // only a real country is kept
+    const person: Person = { id: this.newId(), name: clean, planetId, createdAt: new Date(this.now()).toISOString(), ...(known ? { country: known } : {}) }
     return this.save({ people: [...state.people, person], activeId: person.id })
   }
 

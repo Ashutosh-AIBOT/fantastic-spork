@@ -19,6 +19,12 @@ describe('PeopleStore', () => {
     expect(s.people).toEqual([{ id: 'id1', name: 'Asha Rao', planetId: 'earth', createdAt: '2026-11-18T00:00:00.000Z' }])
     expect(s.activeId).toBe('id1')
   })
+  it('keeps the optional country of an account only when it is a real country (All = none)', async () => {
+    const s = await make().create('Asha', 'earth', 'IN')
+    expect(s.people[0].country).toBe('IN')
+    expect((await make().create('Bina', 'earth', 'XX')).people[1].country).toBeUndefined()
+    expect((await make().create('Chen', 'earth')).people[2].country).toBeUndefined()
+  })
   it('refuses a planet where life is not possible, with the reason', async () => {
     await expect(make().create('Asha', 'mars')).rejects.toThrow(/Life is not possible here yet.*no liquid water/)
     await expect(make().create('Asha', 'proxima-b')).rejects.toThrow(/Life is not possible/)

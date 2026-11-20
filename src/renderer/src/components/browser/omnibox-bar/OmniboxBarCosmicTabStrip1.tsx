@@ -4,7 +4,8 @@ import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useCardsMode } from '../../../lib/cards-mode'
-import { CardsModeButton, CompanyButton, CosmosPath, DomainsButton, PinNavButton } from '../nav-mode'
+import { CardsModeButton, CompanyButton, CosmosPath, CountriesButton, DomainsButton, PinNavButton } from '../nav-mode'
+import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { homeTabTitle, useHomeView, useObservatory } from '../../../lib/cosmos'
 import { CardDropdown } from './CardDropdown'
 import { useSetupNav } from '../../welcome'
@@ -16,7 +17,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const home = useHomeView(); const system = useObservatory((s) => s.view) === 'system'
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, setCardDropdownOpen, profileDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
-  const [domains, navSize] = [useDomainPick(), useNavPin((st) => st.size)]
+  const [domains, navSize] = [useDomainPick(), useNavPin((st) => st.size)]; const countries = useCountryPick()
   /** While a new member is being set up only what they have created so far shows, and the tabs and + are hidden. */
   const setup = useSetupNav(companies, profiles)
   const infoClass = useInfoClass()
@@ -24,7 +25,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
   const special = specialKind === 'observer' || specialKind === 'global'
   const specialName = activeProfile ? activeProfile.customName || activeProfile.displayName : ''
-  const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id))
+  const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id) && cardInCountry(countries, p.id))
   return (
     <>
         <div className="cosmic-tab-strip" role="tablist">
@@ -113,6 +114,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
     
             {/* Domains: one of the 101 knowledge domains for the current card */}
             {!setup && <DomainsButton locked={special} />}
+            {!setup && <CountriesButton locked={special} />}
 
             {!setup && <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />}
             </>)}
