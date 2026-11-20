@@ -42,3 +42,29 @@ describe('worlds', () => {
     expect(await monitor.listProjects()).toEqual([])
   })
 })
+
+describe('the workspaces Voids Plans starts with', () => {
+  it('one for each way to earn, only in Voids Plans, created once, renamable but not deletable', async () => {
+    const { VOID_PLANS_WORKSPACES } = await import('../../../src/shared/void-plans')
+    const s = new ScopedCompanyStore({ baseDir: dir })
+    await s.ensureVoidPlans(VOID_PLANS_WORKSPACES); await s.ensureVoidPlans(VOID_PLANS_WORKSPACES)
+    expect(await s.listCompanies()).toEqual([]) // Earthly Being sees none
+    setWorld('void-plans')
+    const names = (await s.listCompanies()).map((c) => c.name)
+    expect(names).toEqual(VOID_PLANS_WORKSPACES.map((w) => w.name)); expect(names.slice(0, 3)).toEqual(['ContentCreationWorkspace', 'FreelancerWorkspace', 'TradingWorkspace'])
+    await s.updateCompany('vp-co-trading', { name: 'My Trading' }); await s.ensureVoidPlans(VOID_PLANS_WORKSPACES)
+    expect((await s.listCompanies()).find((c) => c.id === 'vp-co-trading')!.name).toBe('My Trading')
+    await expect(s.deleteCompany('vp-co-content')).rejects.toThrow('cannot be deleted')
+    setWorld('earth'); const mine = await s.createCompany('Mine'); expect((await s.listCompanies()).map((c) => c.id)).toEqual([mine.id])
+  })
+})
+
+describe('the company list at start', () => {
+  it('two readers asking at once get one list, and a save made meanwhile is not lost', async () => {
+    const seed = new ScopedCompanyStore({ baseDir: dir }); await seed.createCompany('First')
+    const s = new ScopedCompanyStore({ baseDir: dir })
+    const { VOID_PLANS_WORKSPACES } = await import('../../../src/shared/void-plans')
+    await Promise.all([s.listCompanies(), s.ensureVoidPlans(VOID_PLANS_WORKSPACES), s.listCompanies()])
+    setWorld('void-plans'); expect((await s.listCompanies()).length).toBe(VOID_PLANS_WORKSPACES.length)
+  })
+})

@@ -6,6 +6,7 @@ import { MonitorStore } from '../dashboard/monitor-store'
 import { ProfileStore } from '../profiles/profile-store'
 import { newObserver } from '../profiles/observer-rules'
 import { registerCardSession } from '../profiles/card-session-registry'
+import { isFixedVoidPlansWorkspace } from '../../shared/void-plans'
 import { VOID_PLANS_PREFIX, inWorld, worldNow } from '../world'
 import { isSystemId, systemActive } from './visibility'
 
@@ -23,7 +24,12 @@ export class ScopedCompanyStore extends CompanyStore {
   protected override newCompanyId(): string { return worldNow() === 'void-plans' ? `${VOID_PLANS_PREFIX}${super.newCompanyId()}` : super.newCompanyId() }
   override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
   override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }
-  override async deleteCompany(id: string): Promise<boolean> { refuse(id); return super.deleteCompany(id) }
+  override async deleteCompany(id: string): Promise<boolean> { refuse(id); if (isFixedVoidPlansWorkspace(id)) throw new Error('This workspace is part of Voids Plans and cannot be deleted.'); return super.deleteCompany(id) }
+  /** The workspaces Voids Plans starts with: created if missing (a person's rename is kept); nothing else is touched. */
+  async ensureVoidPlans(items: ReadonlyArray<{ id: string; name: string }>): Promise<void> {
+    const list = await this.load(); const now = new Date().toISOString(); const missing = items.filter((i) => !list.some((c) => c.id === i.id))
+    if (missing.length > 0) await this.save([...list, ...missing.map((i) => ({ id: i.id, name: i.name, createdAt: now, updatedAt: now }))])
+  }
   /** The system's workspaces: created or renamed to match, saved once; nothing else is touched. */
   async ensureSystem(items: ReadonlyArray<{ id: string; name: string }>): Promise<void> {
     const list = await this.load(); const now = new Date().toISOString(); const next = [...list]; let changed = false

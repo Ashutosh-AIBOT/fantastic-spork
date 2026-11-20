@@ -34,17 +34,22 @@ export class CompanyStore {
     }
   }
 
+  private loading: Promise<Company[]> | null = null
+
+  /** Reads the file once even when several callers ask at the same time at start (two reads could finish after a save and bring back an old list). */
   protected async load(): Promise<Company[]> {
     if (this.cache) return this.cache
-    try {
-      const raw = await fs.readFile(this.filePath, 'utf-8')
-      const data = JSON.parse(raw) as CompaniesFile
-      this.cache = Array.isArray(data.companies) ? data.companies : []
+    this.loading ??= (async () => {
+      try {
+        const raw = await fs.readFile(this.filePath, 'utf-8')
+        const data = JSON.parse(raw) as CompaniesFile
+        this.cache ??= Array.isArray(data.companies) ? data.companies : []
+      } catch {
+        this.cache ??= []
+      }
       return this.cache
-    } catch {
-      this.cache = []
-      return this.cache
-    }
+    })().finally(() => { this.loading = null })
+    return this.loading
   }
 
   protected async save(companies: Company[]): Promise<void> {
