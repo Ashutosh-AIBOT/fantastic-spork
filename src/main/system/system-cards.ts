@@ -33,7 +33,8 @@ export function createSystemCards(data: SystemData, io: { read(k: string): Promi
     domain: (id) => card(id).domain,
     async project(id) {
       const c = card(id)
-      const overrides = (await load())[id] ?? Object.fromEntries(c.siteIds.map((s) => [`r:${s}`, 'on' as const]))
+      const saved = (await load())[id]; // choices saved before cards were controlled row by row (`s:` keys) mean nothing now: start from the default again
+      const overrides = saved && Object.keys(saved).some((k) => k.startsWith('r:')) ? saved : Object.fromEntries(c.siteIds.map((s) => [`r:${s}`, 'on' as const]))
       return { id, name: c.name, clientName: c.name, powers: {}, scraping: { overrides } } as unknown as DashboardProject
     },
     async save(project) {
