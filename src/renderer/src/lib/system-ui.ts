@@ -12,5 +12,5 @@ export const useSystemUi = create<SystemUi>((set) => ({
   show: () => set({ open: true }), hide: () => set({ open: false }),
   choose: () => set({ active: true }),
   setWs: (ws) => set({ ws, card: null }),
-  setCard: (card) => set({ card, open: true })
+  setCard: (card) => set({ card })
 }))
