@@ -3,21 +3,27 @@ import { BrowserViewManager } from '../profiles/browser-view-manager'
 import { isSystemId } from './visibility'
 
 const PREFIX = 'card:link:sys-'
+/** A page that was hidden (the tab was left, or the screen redrew) is closed after this long unless it is shown again. */
+const CLOSE_AFTER_MS = 15_000
 
 /**
  * Website tabs of the system's cards (Domain Scrapper) cost almost no memory: only one such page is alive at a time, it is closed as soon as the tab is left,
  * and no Google sign-in is copied into it (the system made the profile). Every other card behaves exactly as before.
  */
 export class LightBrowserViewManager extends BrowserViewManager {
+  private closeTimer: ReturnType<typeof setTimeout> | null = null
+
   override async activateCardWebEmbed(projectId: string, profileId: string, linkId: string, url: string, mainWindow: BrowserWindow, bounds: Rectangle): Promise<void> {
     if (!isSystemId(projectId)) return super.activateCardWebEmbed(projectId, profileId, linkId, url, mainWindow, bounds)
+    if (this.closeTimer) { clearTimeout(this.closeTimer); this.closeTimer = null }
     await super.activateCardWebEmbed(projectId, '', linkId, url, mainWindow, bounds)
     this.closeSystemPages(mainWindow, `card:link:${projectId}:${linkId}`)
   }
 
   override clearCardSlackEmbed(mainWindow: BrowserWindow, targetKey?: string): void {
     super.clearCardSlackEmbed(mainWindow, targetKey)
-    this.closeSystemPages(mainWindow, null)
+    if (this.closeTimer) clearTimeout(this.closeTimer)
+    this.closeTimer = setTimeout(() => { this.closeTimer = null; this.closeSystemPages(mainWindow, null) }, CLOSE_AFTER_MS)
   }
 
   /** Closes every system-card page except `keep`. */

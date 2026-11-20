@@ -47,7 +47,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const sync = (project: Parameters<typeof syncCardAgents>[0]): void => {
     try { syncCardAgents(project, { agents, slackPort }) } catch (err) { log.warn('could not update card agents', { error: String(err) }) }
   }
-  const cards = (): Promise<Array<{ id: string; profileId?: string }>> => deps.monitorStore.listProjects().then((ps) => ps.map((p) => ({ id: p.id, profileId: p.profileId })))
+  const cards = (): Promise<Array<{ id: string; profileId?: string }>> => deps.monitorStore.listProjects().then((ps) => ps.filter((p) => !p.system).map((p) => ({ id: p.id, profileId: p.profileId })))
   startCardSessionSync(cards)
   // The copy engine tests itself at every start; with COSMIC_SESSION_AUDIT=1 every card and every open tab is checked too, 25 s after start.
   void logSessionAudit().catch(() => undefined)
