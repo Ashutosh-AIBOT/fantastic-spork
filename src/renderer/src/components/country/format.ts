@@ -8,7 +8,7 @@ const compact = (n: number, digits = 2): string => {
 export function formatValue(value: number, unit: string): string {
   switch (unit) {
     case 'people': return `${compact(value)} people`
-    case 'usd': return `$${compact(value)}`
+    case 'usd': return value < 1e6 ? `$${Math.round(value).toLocaleString('en')}` : `$${compact(value)}`
     case 'percent': return `${value.toLocaleString('en', { maximumFractionDigits: 1 })}%`
     case 'years': return `${value.toLocaleString('en', { maximumFractionDigits: 1 })} years`
     case 'per-1000': return value.toLocaleString('en', { maximumFractionDigits: 2 })
