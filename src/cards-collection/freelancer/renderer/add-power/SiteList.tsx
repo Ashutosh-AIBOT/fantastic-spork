@@ -34,7 +34,7 @@ export function SiteList({ api, domain, view, busy, extra, refreshKey, onToggle 
   const key = `d:${String(domain).padStart(3, '0')}`
   return (
     <div data-testid="site-list">
-      <h6 className="powers-inside">Websites <span className="powers-count">{count ? `${count.on} of ${count.total} on` : sites?.length ?? ''}</span></h6>
+      <h6 className="powers-inside">Websites <span className="powers-count">{count ? `${count.on} of ${count.total} on` : sites?.length ?? ''}</span>{sites ? <span className="powers-hint" data-testid="site-totals"> · {sites.length} websites · {sites.reduce((n, s) => n + (s.links ?? 0), 0)} links</span> : null}</h6>
       <div className="powers-toolbar">
         <TriSwitch state={tri(count)} label="All websites of this domain" disabled={busy} onChange={(on) => onToggle(key, on)} />
         <span className="powers-hint">All {count?.total ?? ''} websites</span>

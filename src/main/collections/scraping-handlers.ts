@@ -11,8 +11,25 @@ import type { SystemCards } from '../system/system-cards'
 type Store = Pick<MonitorStore, 'listProjects' | 'upsertProject'>
 
 let cached: ScopeIndex | undefined
-/** The registry's groups, domains and sites, built once. */
-export const scopeIndex = (): ScopeIndex => (cached ??= buildIndex(DOMAINS, registry.sites))
+const domainOfRow = (rowId: string): number => Number(/-(\d+)-\d+$/.exec(rowId)?.[1] ?? NaN)
+
+/** Every domain each website has links in, from the sources (the number inside each row id). Empty when the sources file is not there. */
+function membership(): Map<string, number[]> {
+  const out = new Map<string, number[]>()
+  for (const s of registry.sites) {
+    if (s.kind !== 'source') continue
+    try { const ds = [...new Set(loadSources(s.id).map((r) => domainOfRow(r.id)).filter((n) => !Number.isNaN(n) && n >= 0))]; if (ds.length) out.set(s.id, ds) } catch { /* no sources file: the website stays in its home domain */ }
+  }
+  return out
+}
+
+/** The registry's groups, domains and sites, built once. A website with links in several domains is in each of them. */
+export const scopeIndex = (): ScopeIndex => (cached ??= buildIndex(DOMAINS, registry.sites, membership()))
+
+/** How many links a website has in one domain, and whether one is an India source. */
+export function siteFactsIn(id: string, domain: number): { links: number; india: boolean } {
+  try { const rows = loadSources(id).filter((r) => domainOfRow(r.id) === domain); return { links: rows.length, india: rows.some((r) => r.india) } } catch { return { links: 0, india: false } }
+}
 
 /** How many links a website has in the sources, and whether any is an India source. Empty when the sources file is not there. */
 export function siteFacts(id: string): { links: number; india: boolean } {
@@ -53,8 +70,10 @@ export function createScrapingHandlers(store: Store, onChanged: (p: DashboardPro
         const o = (await find(projectId)).scraping?.overrides ?? {}
         const index = scopeIndex()
         const mine = system?.has(projectId) ? new Set(system.siteIds(projectId)) : null
-        return ok(registry.sites.filter((s) => (mine ? mine.has(s.id) : s.domain === domain && index.domainOfSite.has(s.id)))
-          .map((s) => ({ id: s.id, name: s.name, host: s.host, status: s.status, on: mine ? o[`s:${s.id}`] === 'on' : siteOn(o, index, s.id), ...siteFacts(s.id), ...(mine ? { url: sectionUrl(s.id, system!.section(projectId), s.url) } : {}) })))
+        // A domain lists every website that has links in it, not only the ones registered under it.
+        const inDomain = index.sitesOfDomain ? new Set(index.sitesOfDomain.get(domain) ?? []) : null
+        return ok(registry.sites.filter((s) => (mine ? mine.has(s.id) : inDomain ? inDomain.has(s.id) : s.domain === domain && index.domainOfSite.has(s.id)))
+          .map((s) => ({ id: s.id, name: s.name, host: s.host, status: s.status, on: mine ? o[`s:${s.id}`] === 'on' : siteOn(o, index, s.id), ...(mine || !inDomain ? siteFacts(s.id) : siteFactsIn(s.id, domain)), ...(mine ? { url: sectionUrl(s.id, system!.section(projectId), s.url) } : {}) })))
       } catch (e) { return fail(e) }
     },
     async links(siteId: string): Promise<CollectionsResult<ScrapingLink[]>> {

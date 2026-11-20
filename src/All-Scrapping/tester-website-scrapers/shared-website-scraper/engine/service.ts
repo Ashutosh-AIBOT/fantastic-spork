@@ -18,6 +18,8 @@ export interface ServiceDeps {
   /** Sites with no scraper of their own (read by the generic reader): run only while `scopeOn` says so. */
   pool?: readonly SiteSummaryRecord[]
   scopeOn?: (siteId: string) => boolean
+  /** Is a website listed in this domain? Default: only where it is registered. */
+  inDomain?: (siteId: string, domain: number) => boolean
   /** Websites some card follows: they are read first. */
   followed?: () => Promise<ReadonlySet<string>>
   /** How often a website is read (the schedule machine); the default rule when absent. */
@@ -68,7 +70,7 @@ export function createScraperService(deps: ServiceDeps) {
     },
     /** The rows of one domain's websites (for the control page); `enabled` is the global scope. */
     async listDomain(domain: number): Promise<SiteRow[]> {
-      return Promise.all([...byId.values()].filter((s) => s.domain === domain && s.kind === 'source').map((s) => rowOf(s, deps.scopeOn?.(s.id) ?? false)))
+      return Promise.all([...byId.values()].filter((s) => s.kind === 'source' && (deps.inDomain ? deps.inDomain(s.id, domain) : s.domain === domain)).map((s) => rowOf(s, deps.scopeOn?.(s.id) ?? false)))
     },
     /** Manual run: goes ahead of scheduled ones; resolves when that site has finished. */
     async runNow(siteId: string): Promise<RunRecord | null> {

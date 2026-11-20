@@ -9,6 +9,10 @@ export interface ScopeIndex {
   totals: ReadonlyMap<number, number>
   /** Domain number of each website id. */
   domainOfSite: ReadonlyMap<string, number>
+  /** Every domain a website has links in (its home domain first). Absent: a website is in its home domain only. */
+  domainsOfSite?: ReadonlyMap<string, readonly number[]>
+  /** The websites of each domain, all of them (a website with links in several domains is in each). Absent: only the websites homed there. */
+  sitesOfDomain?: ReadonlyMap<number, readonly string[]>
 }
 
 export interface Count { on: number; total: number }
@@ -18,6 +22,9 @@ const pad = (n: number, w: number): string => String(n).padStart(w, '0')
 export const groupKey = (g: number): string => `g:${pad(g, 2)}`
 export const domainKey = (d: number): string => `d:${pad(d, 3)}`
 export const siteKey = (id: string): string => `s:${id}`
+
+/** The domains a website is in. */
+const domainsOf = (index: ScopeIndex, id: string): readonly number[] => index.domainsOfSite?.get(id) ?? (index.domainOfSite.has(id) ? [index.domainOfSite.get(id)!] : [])
 
 /** The state a domain has from its own choice, or its group's; null when nobody chose. */
 function inherited(o: Overrides, index: ScopeIndex, domain: number, own: boolean): 'on' | 'off' | null {
@@ -31,16 +38,14 @@ function inherited(o: Overrides, index: ScopeIndex, domain: number, own: boolean
 export function siteOn(o: Overrides, index: ScopeIndex, siteId: string): boolean {
   const own = o[siteKey(siteId)]
   if (own) return own === 'on'
-  const domain = index.domainOfSite.get(siteId)
-  return domain !== undefined && inherited(o, index, domain, true) === 'on'
+  return domainsOf(index, siteId).some((d) => inherited(o, index, d, true) === 'on')
 }
 
 /** What the choice above this key says (or off). Used to avoid storing a choice that changes nothing. */
 function above(o: Overrides, index: ScopeIndex, key: string): boolean {
   if (key.startsWith('g:')) return false
   if (key.startsWith('d:')) return inherited(o, index, Number(key.slice(2)), false) === 'on'
-  const domain = index.domainOfSite.get(key.slice(2))
-  return domain !== undefined && inherited(o, index, domain, true) === 'on'
+  return domainsOf(index, key.slice(2)).some((d) => inherited(o, index, d, true) === 'on')
 }
 
 /**
@@ -53,8 +58,8 @@ export function toggle(o: Overrides, index: ScopeIndex, key: string, on: boolean
   for (const k of Object.keys(next)) {
     if (k.startsWith('d:') && inGroup(Number(k.slice(2)))) delete next[k]
     else if (k.startsWith('s:')) {
-      const d = index.domainOfSite.get(k.slice(2))
-      if (d === undefined || (key.startsWith('d:') && d === Number(key.slice(2))) || inGroup(d)) delete next[k]
+      const ds = domainsOf(index, k.slice(2))
+      if (ds.length === 0 || (key.startsWith('d:') && ds.includes(Number(key.slice(2)))) || ds.some(inGroup)) delete next[k]
     }
   }
   delete next[key]
@@ -73,6 +78,12 @@ export function clearChoice(o: Overrides, key: string): Overrides {
 export function summarize(o: Overrides, index: ScopeIndex): ScopeSummary {
   const domains: Record<number, Count> = {}
   const groups: Record<number, Count> = {}
+  if (index.sitesOfDomain) {
+    // Every website counts in each domain it has links in: counted one by one.
+    for (const d of index.groupOfDomain.keys()) { const ids = index.sitesOfDomain.get(d) ?? []; domains[d] = { on: ids.filter((id) => siteOn(o, index, id)).length, total: ids.length } }
+    for (const [d, c] of Object.entries(domains)) { const g = index.groupOfDomain.get(Number(d)); if (g === undefined) continue; groups[g] ??= { on: 0, total: 0 }; groups[g].on += c.on; groups[g].total += c.total }
+    return { groups, domains }
+  }
   for (const [d, total] of index.totals) {
     const base = inherited(o, index, d, true) === 'on'
     domains[d] = { on: base ? total : 0, total }
@@ -98,8 +109,11 @@ export function summarize(o: Overrides, index: ScopeIndex): ScopeSummary {
 export type Tri = 'none' | 'some' | 'all'
 export const tri = (c: Count | undefined): Tri => (!c || c.on <= 0 ? 'none' : c.on >= c.total ? 'all' : 'some')
 
-/** Build the index from the domain list and the sites of the registry. Only sites in a listed domain are counted. */
-export function buildIndex(domains: ReadonlyArray<{ n: number; group: string }>, sites: ReadonlyArray<{ id: string; domain: number | null }>): ScopeIndex {
+/**
+ * Build the index from the domain list and the sites of the registry. Only sites in a listed domain are counted.
+ * With `membership` (website id -> the domains it has links in) a website counts in each of those domains; without it, in its home domain only.
+ */
+export function buildIndex(domains: ReadonlyArray<{ n: number; group: string }>, sites: ReadonlyArray<{ id: string; domain: number | null }>, membership?: ReadonlyMap<string, readonly number[]>): ScopeIndex {
   const groupNo = new Map<string, number>()
   const groupOfDomain = new Map<number, number>()
   for (const d of domains) {
@@ -108,10 +122,15 @@ export function buildIndex(domains: ReadonlyArray<{ n: number; group: string }>,
   }
   const totals = new Map<number, number>([...groupOfDomain.keys()].map((d) => [d, 0]))
   const domainOfSite = new Map<string, number>()
+  const domainsOfSite = new Map<string, readonly number[]>()
+  const sitesOfDomain = new Map<number, string[]>([...groupOfDomain.keys()].map((d) => [d, []]))
   for (const s of sites) {
-    if (s.domain === null || !groupOfDomain.has(s.domain)) continue
-    domainOfSite.set(s.id, s.domain)
-    totals.set(s.domain, (totals.get(s.domain) ?? 0) + 1)
+    const home = s.domain !== null && groupOfDomain.has(s.domain) ? s.domain : null
+    const all = [...new Set([...(home !== null ? [home] : []), ...(membership?.get(s.id) ?? [])])].filter((d) => groupOfDomain.has(d))
+    if (all.length === 0) continue
+    domainOfSite.set(s.id, home ?? all[0])
+    domainsOfSite.set(s.id, all)
+    for (const d of all) { totals.set(d, (totals.get(d) ?? 0) + 1); sitesOfDomain.get(d)!.push(s.id) }
   }
-  return { groupOfDomain, totals, domainOfSite }
+  return membership ? { groupOfDomain, totals, domainOfSite, domainsOfSite, sitesOfDomain } : { groupOfDomain, totals, domainOfSite }
 }

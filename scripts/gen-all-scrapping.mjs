@@ -105,6 +105,7 @@ export function scanTree(dir = ALL, rel = '') {
   const isItem = ['suite.json', 'site.json', 'card.json'].some((f) => existsSync(join(dir, f)))
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
   if (files.length && !leafData && !isItem) node.f = files
+  else if (isDomainGroup(p) && p.length === 3 && files.includes('websites.json')) node.f = ['websites.json'] // the one file of a domain: every website with its links
   const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'world-leaders']
   // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
   const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
