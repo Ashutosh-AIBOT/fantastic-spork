@@ -1,3 +1,4 @@
+import { viewSandbox } from '../chromium-switches'
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { BrowserWindow, session } from 'electron'
@@ -37,7 +38,7 @@ export function createBrowserHttp(partition: () => Promise<string>): PoliteHttp 
   const load = async (url: string): Promise<{ status: number; body: string; finalUrl: string; contentType: string }> => {
     const wait = last + GAP_MS - Date.now()
     if (wait > 0) await new Promise((r) => setTimeout(r, wait))
-    const win = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { session: session.fromPartition(await partition()), sandbox: true } })
+    const win = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { session: session.fromPartition(await partition()), sandbox: viewSandbox() } })
     try {
       win.webContents.setUserAgent(CHROME_USER_AGENT)
       await win.loadURL(url)

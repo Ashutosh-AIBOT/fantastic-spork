@@ -1,3 +1,4 @@
+import { viewSandbox } from '../chromium-switches'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import {
   session as electronSession,
@@ -145,11 +146,10 @@ export function profileSessionWebPreferences(
   appId: AppId = DEFAULT_APP_ID
 ): Pick<WebPreferences, 'partition' | 'sandbox' | 'contextIsolation' | 'nodeIntegration'> {
   const partition = partitionForProfile(profileId, appId)
-  // Apply before any BrowserWindow/WebContentsView is created on this partition.
   applyChromeSessionTweaks(partition)
   return {
     partition,
-    sandbox: true,
+    sandbox: viewSandbox(),
     contextIsolation: true,
     nodeIntegration: false
   }
@@ -163,7 +163,7 @@ export function cardSessionWebPreferences(
   applyChromeSessionTweaks(partition)
   return {
     partition,
-    sandbox: true,
+    sandbox: viewSandbox(),
     contextIsolation: true,
     nodeIntegration: false
   }

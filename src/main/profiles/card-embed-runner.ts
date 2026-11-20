@@ -1,3 +1,4 @@
+import { viewSandbox } from '../chromium-switches'
 import { websiteTabPopupHandler } from './popup-policy'
 import { WebContentsView } from 'electron'
 import type { AppId } from '../../shared/types'
@@ -89,7 +90,7 @@ export function createCardWebEmbedView(
       partition,
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
+      sandbox: viewSandbox()
     }
   })
   view.setBackgroundColor('#0C0D11')

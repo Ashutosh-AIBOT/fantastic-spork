@@ -3,6 +3,7 @@
  * Strips Node integration, spoofs Chrome UA, hides webdriver — Google may still
  * block some accounts; callers can fall back to system Chrome.
  */
+import { viewSandbox } from '../chromium-switches'
 import { join } from 'node:path'
 import { BrowserWindow, type WebContents } from 'electron'
 import { log } from '../logging'
@@ -89,7 +90,7 @@ function createAuthWindow(options: {
     webPreferences: {
       partition: options.partition,
       preload: authHidePreloadPath(),
-      sandbox: true,
+      sandbox: viewSandbox(),
       contextIsolation: true,
       nodeIntegration: false,
       spellcheck: false,
@@ -157,7 +158,6 @@ export async function runGoogleAuthEmbedded(
       const onRedirect = (_e: Electron.Event, url: string): void => {
         void check()
         if (isGoogleSignedInUrl(url)) {
-          // Redirect target is enough
         }
       }
       const onFinishLoad = (): void => {

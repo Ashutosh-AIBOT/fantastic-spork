@@ -1,3 +1,4 @@
+import { viewSandbox } from '../chromium-switches'
 import { BrowserWindow, session } from 'electron'
 import { CHROME_USER_AGENT } from '../profiles/session-partition'
 import { log } from '../logging'
@@ -11,7 +12,7 @@ export async function probePageFromEnv(userData: string): Promise<void> {
   const url = process.env.COSMIC_PROBE_URL
   if (!url) return
   const tab = process.env.COSMIC_PROBE_TAB ?? 'naukri'
-  const win = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { session: session.fromPartition(await partitionForTab(userData, tab, `persist:scraper-${tab}`)), sandbox: true } })
+  const win = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { session: session.fromPartition(await partitionForTab(userData, tab, `persist:scraper-${tab}`)), sandbox: viewSandbox() } })
   try {
     win.webContents.setUserAgent(CHROME_USER_AGENT)
     await win.loadURL(url)

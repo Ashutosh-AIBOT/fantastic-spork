@@ -1,3 +1,4 @@
+import { viewSandbox } from '../chromium-switches'
 import { BrowserWindow, type WebContents } from 'electron'
 import { log } from '../logging'
 import { resolveChromeExecutable, runChromeSystemLogin } from './chrome-system-login'
@@ -22,7 +23,6 @@ import {
   profileSessionWebPreferences,
   SLACK_CLIENT_URL
 } from './session-partition'
-
 export {
   buildGoogleSignInUrl,
   GOOGLE_SIGN_IN_URL,
@@ -159,7 +159,7 @@ async function runChromeAuthWithStrip(options: {
     maximizable: false,
     alwaysOnTop: true,
     webPreferences: {
-      sandbox: true,
+      sandbox: viewSandbox(),
       contextIsolation: true,
       nodeIntegration: false
     }

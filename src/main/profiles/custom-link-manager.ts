@@ -1,3 +1,4 @@
+import { viewSandbox } from '../chromium-switches'
 import { partitionForCardWeb, seedCard } from './card-web-sync'
 import { websiteTabPopupHandler } from './popup-policy'
 import { BrowserWindow, Rectangle, WebContentsView } from 'electron'
@@ -55,7 +56,7 @@ export class CustomLinkManager {
           partition,
           contextIsolation: true,
           nodeIntegration: false,
-          sandbox: true
+          sandbox: viewSandbox()
         }
       })
       view.setBackgroundColor('#0C0D11')

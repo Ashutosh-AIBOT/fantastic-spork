@@ -1,4 +1,4 @@
-import type { App } from 'electron'
+import { app, type App } from 'electron'
 
 /**
  * Command-line switches that must be set before the app is ready.
@@ -14,3 +14,9 @@ export function applyChromiumSwitches(app: App): void {
   for (const flag of flags) app.commandLine.appendSwitch(flag)
   app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion')
 }
+
+/**
+ * Whether embedded site views and login windows ask for Electron's own renderer sandbox. The app already runs Chromium with `--no-sandbox`;
+ * on such machines a view created with `sandbox: true` never starts its renderer (the page loads as ERR_FAILED and stays an empty area), so it is asked for only when the sandbox is on.
+ */
+export const viewSandbox = (): boolean => !app?.commandLine?.hasSwitch?.('no-sandbox')
