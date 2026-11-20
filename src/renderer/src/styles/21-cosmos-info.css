@@ -1,3 +1,5 @@
+/* The Void page (is-info-0): only the Void dropdown stays. */
+.cosmic-navbar-selectors-group.is-info-0 .cosmic-navbar-selector-container:not([data-info-level="0"]) { display: none; }
 /* The Universe pages (About and Health): a full-screen reading page under the top bar, in the same palette as the welcome page. */
 /* While an information page is open, the dropdowns after the one that opened it are hidden (is-info-N keeps dropdowns 1..N: 1 Galaxy, 2 Spiral Arm, 3 Star System, 4 Planet, 5 Observatory, 6 People). Everything that is not a place dropdown hides too. */
 .cosmic-navbar-selectors-group[class*="is-info"] .cosmic-navbar-selector-container:not([data-info-level]) { display: none; }

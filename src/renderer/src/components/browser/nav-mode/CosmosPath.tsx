@@ -9,6 +9,7 @@ import { Observatory } from './Observatory'
 import type { SetupNav } from '../../welcome'
 import { PeopleButton } from './PeopleButton'
 import { SystemButton } from './SystemButton'
+import { VoidButton } from '../../void'
 
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
@@ -75,6 +76,7 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   }
   return (
     <>
+      <VoidButton />
       <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => { useCosmosInfo.getState().close(); pick('galaxy', id) }} info={UNIVERSE} />
       <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => { useCosmosInfo.getState().close(); pick('arm', id) }} info={path.galaxy} />
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => { useCosmosInfo.getState().close(); pick('system', id) }} info={path.arm} />

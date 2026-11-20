@@ -1,4 +1,5 @@
 import React from 'react'
+import { VoidMark } from '../void'
 import { useWorkspaceWatch } from './use-workspace-watch'
 
 const label: React.CSSProperties = { margin: '0 0 12px', fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: '#8b8fa8' }
@@ -13,7 +14,7 @@ export function ObserverPage({ top }: { top: number }): React.JSX.Element {
       <main className="info-scroll">
         <div style={{ width: 'min(980px, 100%)', margin: '0 auto', display: 'grid', gap: 26 }}>
           <header style={{ textAlign: 'center', padding: '44px 0 8px', display: 'grid', gap: 14, justifyItems: 'center' }}>
-            <span aria-hidden style={{ width: 96, height: 96, borderRadius: '50%', background: 'radial-gradient(circle at 50% 45%, #05050c 0 36%, #1d1146 37% 50%, #8b5cf6 51% 58%, transparent 61%)', boxShadow: '0 0 90px 14px rgba(139,92,246,.5), inset 0 0 18px rgba(0,0,0,.8)' }} />
+            <VoidMark size={110} big />
             <small style={{ letterSpacing: '.32em', textTransform: 'uppercase', color: '#a78bfa' }}>The Observer</small>
             <h1 style={{ margin: 0, fontSize: 'clamp(32px, 5.2vw, 58px)', fontWeight: 800, letterSpacing: '-.02em', lineHeight: 1.08, background: 'linear-gradient(180deg, #ffffff, #c4b5fd)', WebkitBackgroundClip: 'text', color: 'transparent' }} data-testid="observer-heading">The Void is observing you.</h1>
             <p style={{ margin: 0, fontSize: 20, color: '#c4b5fd', fontStyle: 'italic' }}>Void inside me? Nah, I am the Void itself.</p>
