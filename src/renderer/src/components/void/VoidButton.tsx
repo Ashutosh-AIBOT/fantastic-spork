@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { VOIDS, useVoidUi } from '../../lib/void-ui'
 import { VoidMark } from './VoidMark'
 
-/** The first dropdown of the top bar. The Absolute entry (The Void) opens the one Void page; below it Void 01 (our universe, the default), Void 02 and Void 03 (coming soon). */
+/** The first dropdown of the top bar, shown as the small round picture of the Void alone: no label, no button box, no outline. The Absolute entry (The Void) opens the one Void page; below it Void 01 (our universe, the default), Void 02 and Void 03 (coming soon). */
 export function VoidButton(): React.JSX.Element {
   const { open: pageOpen, current, show, pick } = useVoidUi()
   const [open, setOpen] = useState(false)
@@ -17,11 +17,7 @@ export function VoidButton(): React.JSX.Element {
   const label = pageOpen ? 'The Void' : (VOIDS.find((v) => v.id === current)?.name ?? 'Void 01')
   return (
     <div className="cosmic-navbar-selector-container" data-info-level={0} ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Void selector" aria-expanded={open} data-testid="void-btn" title="The Void" onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon"><VoidMark size={18} /></span>
-        <span className="cosmic-navbar-selector-label">{label}</span>
-        <span className="cosmic-navbar-selector-arrow">▾</span>
-      </button>
+      <button type="button" className="void-orb" aria-label={`Void selector: ${label}`} aria-expanded={open} data-testid="void-btn" title={label} onClick={() => setOpen((o) => !o)}><VoidMark size={30} /></button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu">
           <button type="button" role="menuitem" data-testid="void-absolute" className={`cosmic-navbar-dropdown-item${pageOpen ? ' is-selected' : ''}`} onClick={() => { show(); setOpen(false) }}>
