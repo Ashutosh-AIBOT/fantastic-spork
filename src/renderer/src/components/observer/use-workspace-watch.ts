@@ -6,6 +6,7 @@ import { profileKind } from '../../../../shared/contracts/profiles'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveCompanyId } from '../../lib/active-company'
+import { useWorld } from '../../lib/world'
 
 export interface WatchedCard { id: string; name: string; type: string; profile: string; state: string; newMessages: number; updatedAt: string | null }
 export interface Watch { workspace: string; profiles: Array<{ id: string; name: string; kind: string }>; cards: WatchedCard[]; newMessages: number; syncing: number }
@@ -16,7 +17,8 @@ export function useWorkspaceWatch(): Watch {
   const profiles = useProfileStore((s) => s.profiles)
   const snapshot = useDashboardStore((s) => s.snapshot)
   const [companies, setCompanies] = useState<Company[]>([])
-  useEffect(() => { window.api?.company?.list?.().then(setCompanies).catch(() => undefined) }, [])
+  const epoch = useWorld((s) => s.epoch)
+  useEffect(() => { window.api?.company?.list?.().then(setCompanies).catch(() => undefined) }, [epoch])
   return useMemo(() => {
     const company = companies.find((c) => c.id === companyId) ?? companies[0] ?? null
     const mine = profilesOfCompany(company, companies, profiles)

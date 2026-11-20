@@ -6,6 +6,7 @@ import { profileKind } from '../../../../shared/contracts/profiles'
 import type { CosmosPath } from '../../../../shared/cosmos'
 import { useObservatory } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
+import { useWorld } from '../../lib/world'
 
 export type WelcomeStep = 'place' | 'identity' | 'workspace' | 'profile' | 'ai' | 'card' | 'done' | 'finished'
 export const STEP_ORDER: readonly Exclude<WelcomeStep, 'finished'>[] = ['place', 'identity', 'workspace', 'profile', 'ai', 'card', 'done']
@@ -47,9 +48,10 @@ export function useWelcomeStep(companies: readonly Company[], profiles: readonly
   const hasPerson = usePeople((s) => s.people.some((p) => p.id === s.activeId))
   const loaded = usePeople((s) => s.loaded)
   const ui = useWelcomeUi()
+  const elsewhere = useWorld((s) => s.world !== 'earth' || s.space !== 'workspace' || s.switching) // the first-time steps belong to Earthly Being's Working Space only
   const voidPlans = useObservatory((s) => s.view === 'voidplans')
   useEffect(() => { void usePeople.getState().load() }, [])
   // Until the accounts are read, do not flash the welcome page at someone who already has one.
-  if (!loaded || voidPlans) return 'finished' // Voids Plans never repeats the first-time steps: the identity is the same, and workspaces, profiles and cards are added one by one
+  if (!loaded || voidPlans || elsewhere) return 'finished' // Voids Plans never repeats the first-time steps: the identity is the same, and workspaces, profiles and cards are added one by one
   return stepOf({ hasPerson, companies, profiles, ui })
 }

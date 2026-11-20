@@ -33,7 +33,8 @@ interface ProfileState {
   startAppLogin: (profileId: string, appId: AppId, bounds?: ViewportBounds) => Promise<void>
   connectWorkspace: (profileId: string) => Promise<void>
   loadWorkspaces: (profileId: string) => Promise<void>
-  loadWorkspacesForAll: () => Promise<void>
+  /** Reads the Slack workspaces of the given profiles (all except the system's and Observers when none are given), a few at a time. */
+  loadWorkspacesForAll: (only?: string[]) => Promise<void>
   loadChannels: (profileId: string, teamId: string) => Promise<void>
   syncWorkspaces: (profileId: string, appId: AppId, bounds: ViewportBounds) => Promise<void>
   pinFromAvailable: (profileId: string, appId: AppId, teamId: string) => Promise<void>
@@ -109,19 +110,18 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
     }
   },
 
-  loadWorkspacesForAll: async () => {
-    const { profiles } = get()
-    const entries = await Promise.all(
-      profiles.map(async (profile) => {
-        try {
-          const list = await window.api.slack.listWorkspaces(profile.id)
-          return [profile.id, list] as const
-        } catch {
-          return [profile.id, [] as SlackWorkspaceLink[]] as const
-        }
-      })
-    )
-    const workspacesByProfileId = Object.fromEntries(entries)
+  loadWorkspacesForAll: async (only) => {
+    const profiles = get().profiles.filter((p) => (only ? only.includes(p.id) : !p.id.startsWith('sys-') && p.accountScope !== 'observer')) // the system's profiles and Observers have no Slack workspaces
+    const found: Record<string, SlackWorkspaceLink[]> = {}
+    let next = 0
+    const worker = async (): Promise<void> => {
+      for (let i = next++; i < profiles.length; i = next++) {
+        const profile = profiles[i]!
+        try { found[profile.id] = await window.api.slack.listWorkspaces(profile.id) } catch { found[profile.id] = [] }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(6, profiles.length) }, worker)) // a few at a time
+    const workspacesByProfileId = { ...Object.fromEntries(get().profiles.map((p) => [p.id, [] as SlackWorkspaceLink[]])), ...found }
     const activeId = get().activeProfileId
     set({
       workspacesByProfileId,

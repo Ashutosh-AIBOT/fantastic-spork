@@ -8,6 +8,8 @@ interface PeopleUi extends PeopleState {
   /** Returns an error text, or null when the account was created. */
   create: (name: string, planetId: string, country?: string) => Promise<string | null>
   setActive: (id: string) => Promise<void>
+  /** Reads the accounts again (after the world changed). */
+  reload: () => Promise<void>
 }
 
 const api = (): Window['api']['people'] | undefined => (typeof window === 'undefined' ? undefined : window.api?.people)
@@ -18,8 +20,11 @@ export const usePeople = create<PeopleUi>((set, get) => ({
   people: [], activeId: null, loaded: false,
   load: async () => {
     if (get().loaded) return
+    const { whenWorldReady } = await import('./world') // the accounts are read for the right world
+    await whenWorldReady()
     try { const r = await api()?.list(); set({ ...(r ? apply(r) : {}), loaded: true }) } catch { set({ loaded: true }) }
   },
+  reload: async () => { try { const r = await api()?.list(); if (r) set({ ...apply(r), loaded: true }) } catch { /* the old list stays */ } },
   create: async (name, planetId, country) => {
     const r = await api()?.create(name, planetId, country)
     if (!r) return 'The accounts are not available.'

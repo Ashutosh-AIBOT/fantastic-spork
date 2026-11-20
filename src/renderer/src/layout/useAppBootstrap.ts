@@ -10,6 +10,7 @@ import {
   applySidebarWidth,
   applyWorkspaceTheme
 } from '../lib/workspace-theme'
+import { useWorld, useWorldReady } from '../lib/world'
 import { viewportBounds } from './AppGeometry'
 
 export function useAppBootstrap({
@@ -61,6 +62,8 @@ export function useAppBootstrap({
   clearStuckAuth: () => Promise<void>
   refreshSettings: () => Promise<void>
 }) {
+  const worldReady = useWorldReady() // the lists are read once main knows the world, so the app starts in the right world at once
+  const epoch = useWorld((s) => s.epoch)
   useEffect(() => {
     void window.api.app
       .adminStatus()
@@ -77,22 +80,22 @@ export function useAppBootstrap({
   }, [setAdminConfigured, setAdminAuthenticated, setAdminEnvPathHint, setAdminReady])
 
   useEffect(() => {
-    if (!adminAuthenticated) return
+    if (!adminAuthenticated || !worldReady) return
     void (async () => {
       await clearStuckAuth()
       await loadProfiles()
       await refreshSettings()
     })()
-  }, [adminAuthenticated, loadProfiles, clearStuckAuth, refreshSettings])
+  }, [adminAuthenticated, worldReady, loadProfiles, clearStuckAuth, refreshSettings])
 
   useEffect(() => {
+    if (!worldReady) return
     void window.api?.company?.list?.().then((list) => {
-      if (list && list.length > 0) {
-        setCompanies(list)
-        setActiveCompany(list[0])
-      }
+      if (!list) return
+      setCompanies(list) // an empty list replaces the old one too (a new world may have no workspace yet)
+      setActiveCompany(list[0] ?? null)
     }).catch(() => {})
-  }, [setCompanies, setActiveCompany])
+  }, [setCompanies, setActiveCompany, worldReady, epoch])
 
   useEffect(() => {
     return window.api?.network?.onOpenDrawer?.(({ partitionKey, tab }) => {

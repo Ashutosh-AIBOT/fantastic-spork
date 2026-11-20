@@ -1,5 +1,6 @@
 import { AddPowerHost } from '../layout/AddPowerHost'
 import { SystemHost } from '../layout/SystemHost'
+import { WorldSwitchBar } from '../layout/WorldSwitchBar'
 import { EmbedSnapshot } from '../layout/EmbedSnapshot'
 import { SuiteSlotHost } from '../layout/SuiteSlotHost'
 import { CreateCardHost } from '../layout/CreateCardHost'
@@ -86,6 +87,7 @@ export function AppModals({ c }: { c: AppCtx }): React.JSX.Element | null {
       />
       <AddPowerHost />
       <SystemHost />
+      <WorldSwitchBar />
       <EmbedSnapshot />
       <CosmosInfoHost />
       <SuiteSlotHost />

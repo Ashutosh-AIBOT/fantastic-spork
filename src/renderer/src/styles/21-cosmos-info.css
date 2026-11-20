@@ -84,3 +84,6 @@
 .void-orb:focus-visible { outline: 0; }
 .void-orb img { display: block; }
 .cosmic-navbar-selector-container.void-slot { min-width: 0 !important; width: 30px !important; flex: none !important; }
+
+/* The thin line shown while the world or space is being switched. */
+@keyframes world-switch-slide { from { background-position: 200% 0; } to { background-position: -200% 0; } }
