@@ -25,7 +25,7 @@ import { cleanProfileWorkspaces } from './profiles/profile-workspace-cleanup'
 import { registerAgentWorkIpc } from '../All-Scrapping/suites-collection/full-control/agentwork'
 import { registerCollectionsIpc, tabKeyStoreFor } from './collections'
 import { PassiveNetworkMonitor } from './network/passive-network-monitor'
-import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './system'
+import { LightBrowserViewManager, ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './system'
 import { registerOauthIpc } from './ipc/oauth.ipc'
 import { registerProfileIpc } from './ipc/profiles.ipc'
 import { registerDashboardIpc } from './ipc/dashboard.ipc'
@@ -61,7 +61,6 @@ import { loadAppEnv } from './load-app-env'
 import { log } from './logging'
 import { listChannels } from '../All-Scrapping/suites-collection/full-control/slack'
 import { getChromeStayEmbed, getPendingChromeBrowserAuth } from './profiles/chrome-browser-auth'
-import { BrowserViewManager } from './profiles/browser-view-manager'
 import { defaultProfileStorePath } from './profiles/profile-store'
 import { CHROME_USER_AGENT, partitionForCard } from './profiles/session-partition'
 import { splitUnreadKey, sumUnread } from './profiles/unread-from-title'
@@ -103,7 +102,7 @@ if (!gotSingleInstanceLock) {
   app.userAgentFallback = CHROME_USER_AGENT
 
   let mainWindow: BrowserWindow | null = null
-  const browserViewManager = new BrowserViewManager()
+  const browserViewManager = new LightBrowserViewManager()
   const networkMonitor = new PassiveNetworkMonitor()
   browserViewManager.setNetworkMonitor(networkMonitor)
   browserViewManager.setMainWindowGetter(() => mainWindow)

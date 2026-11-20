@@ -35,3 +35,4 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
   }
 }
 export { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'
+export { LightBrowserViewManager } from './light-views'

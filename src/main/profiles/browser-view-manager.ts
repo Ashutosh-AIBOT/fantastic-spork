@@ -86,11 +86,11 @@ export function applyAppTweaks(appId: AppId, wc: WebContents): void {
  * One WebContentsView per profile+app. Switching attaches/detaches — never reloads.
  */
 export class BrowserViewManager {
-  private readonly views = new Map<string, WebContentsView>()
+  protected readonly views = new Map<string, WebContentsView>()
   private readonly requestedUrls = new Map<string, string>()
-  private activeKey: string | null = null
-  private secondaryKey: string | null = null
-  private cardEmbedKey: string | null = null
+  protected activeKey: string | null = null
+  protected secondaryKey: string | null = null
+  protected cardEmbedKey: string | null = null
   private cardEmbedBounds: Rectangle | null = null
   private lastBounds: Rectangle | null = null
   private secondaryBounds: Rectangle | null = null
