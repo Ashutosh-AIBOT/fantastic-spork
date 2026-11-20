@@ -3,7 +3,6 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { CosmosPath } from '../../src/renderer/src/components/browser/nav-mode'
 import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
-import { useSystemUi } from '../../src/renderer/src/lib/system-ui'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' }) })
@@ -20,18 +19,14 @@ describe('Observatory dropdown', () => {
     fireEvent.click(screen.getByTestId('observatory-btn'))
     expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '👥 Planet People✓', '🛰️ System', '📈 Planet Growth'])
   })
-  it('System on Earth shows the System button with its list already open (Domains-Lord, World Leaders) instead of People, with no Create account; choosing Domains-Lord adds Home / Working Space, Working Space, Profile and Card, the same count as People', async () => {
-    ;(window as any).api = { collections: { systemTree: async () => ({ ok: true, value: { workspaces: [{ id: 'ws-01', name: 'Universe', group: 1, cards: [] }] } }) } }
+  it('System on Earth shows the System button (Domains-Lord) instead of People, with Home / Working Space after it and no Create account', () => {
     render(<CosmosPath />)
     choose('system')
-    expect(useSystemUi.getState().open).toBe(false)
     expect(screen.getByTestId('system-btn').textContent).toContain('Domains-Lord')
-    expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy()
-    expect(screen.queryByTestId('people-btn')).toBeNull(); expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
-    fireEvent.click(screen.getByTestId('system-user-domains-lord'))
-    expect(useSystemUi.getState().active).toBe(true)
-    expect(await screen.findByTestId('system-ws')).toBeTruthy(); expect(screen.getByTestId('nav-mode-btn')).toBeTruthy(); expect(screen.getByTestId('system-profile')).toBeTruthy(); expect(screen.getByTestId('system-card')).toBeTruthy()
-    useSystemUi.setState({ active: false })
+    expect(screen.queryByTestId('people-btn')).toBeNull(); expect(screen.getByTestId('nav-mode-btn')).toBeTruthy()
+    fireEvent.click(screen.getByTestId('system-btn'))
+    expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy(); expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(true)
+    expect(screen.queryByText(/Create account/)).toBeNull()
   })
   it('Planet People on Earth shows Home / Working Space and opens no window', () => {
     render(<CosmosPath />)

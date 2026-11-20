@@ -46,7 +46,7 @@ export function useShowsPeople(): boolean {
   const canLive = useCanLive()
   const view = useObservatory((s) => s.view)
   const person = usePersonOn(useCosmos((s) => s.path.planet))
-  return canLive && view === 'people' && Boolean(person)
+  return canLive && (view === 'system' || (view === 'people' && Boolean(person)))
 }
 
 /** The Home view (a plain browser): chosen on Earth, or when the working-space buttons are not shown at all. */

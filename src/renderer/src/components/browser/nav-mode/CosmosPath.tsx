@@ -9,9 +9,6 @@ import { Observatory } from './Observatory'
 import type { SetupNav } from '../../welcome'
 import { PeopleButton } from './PeopleButton'
 import { SystemButton } from './SystemButton'
-import { useNavMode } from '../../../lib/nav-mode'
-import { SystemNav } from './SystemNav'
-import { useSystemUi } from '../../../lib/system-ui'
 
 const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Planet: '🪐' } as const
 type Label = keyof typeof ICON
@@ -63,8 +60,6 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   const view = useObservatory((s) => s.view)
   const peopleView = view === 'people'
   const canLive = useCanLive()
-  const systemOn = useSystemUi((s) => s.active)
-  const navMode = useNavMode((s) => s.mode)
   if (setup) {
     // First-time setup: only what the new member has chosen so far shows, read-only; the welcome page is where choices are made.
     const { place } = setup
@@ -87,7 +82,6 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
       <Observatory />
       {peopleView && path.planet ? <PeopleButton info={path.planet} /> : null}
       {view === 'system' && canLive && path.planet ? <SystemButton /> : null}
-      {view === 'system' && canLive && path.planet && systemOn ? <><NavModeButton />{navMode === 'company' ? <SystemNav /> : null}</> : null}
       {shows ? <NavModeButton /> : null}
     </>
   )

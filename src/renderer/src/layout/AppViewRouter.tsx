@@ -13,8 +13,6 @@ import { SlackViewport } from '../../../All-Scrapping/suites-collection/full-con
 import { ObserverView } from '../../../cards-collection/freelancer/renderer'
 import { CosmicWorkspaceView } from '../../../cards-collection/freelancer/renderer'
 import { DashboardView } from '../../../cards-collection/freelancer/renderer'
-import { SystemCardPage } from '../../../cards-collection/freelancer/renderer'
-import type { SystemCardInfo } from '../../../shared/system'
 import { useDashboardStore } from '../hooks/useDashboard'
 
 export interface AppViewRouterProps {
@@ -48,8 +46,6 @@ export interface AppViewRouterProps {
   homeStart?: boolean
   /** Profile Card Hub mode: the hub screens replace the main page. */
   hubsPage?: { companyId: string; readOnly: boolean }
-  /** A card of the system user (Domains-Lord): its fixed Dashboard, Agent and Add Power replace the main page. */
-  systemCard?: { card: SystemCardInfo; onBack: () => void }
 }
 
 export const AppViewRouter: React.FC<AppViewRouterProps> = ({
@@ -80,8 +76,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   showEmbed,
   basicActiveTab,
   homeStart,
-  hubsPage,
-  systemCard
+  hubsPage
 }) => {
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
@@ -99,9 +94,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         </div>
       ) : null}
 
-      {systemCard ? (
-        <div className="flex-1 overflow-auto" data-testid="system-main"><SystemCardPage card={systemCard.card} onBack={systemCard.onBack} /></div>
-      ) : hubsPage ? (
+      {hubsPage ? (
         <HubsPage companyId={hubsPage.companyId} readOnly={hubsPage.readOnly} />
       ) : showCompanyObservability ? (
         <CompanyObservabilityView

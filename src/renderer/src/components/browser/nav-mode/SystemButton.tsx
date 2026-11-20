@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { SYSTEM_USERS } from '../../../../../shared/system'
-import { useSystemUi } from '../../../lib/system-ui'
 
 /** The System dropdown (where People is for your own accounts): the users the system made itself. Nobody can add, rename or remove them; there is no Create account here. */
 export function SystemButton(): React.JSX.Element {
-  const [open, setOpen] = useState(!useSystemUi.getState().active)
+  const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -25,7 +24,7 @@ export function SystemButton(): React.JSX.Element {
         <div className="cosmic-navbar-dropdown-menu" role="menu">
           <div className="cosmic-navbar-dropdown-header">System</div>
           {SYSTEM_USERS.map((u) => (
-            <button key={u.id} type="button" role="menuitem" disabled={!u.ready} data-testid={`system-user-${u.id}`} className="cosmic-navbar-dropdown-item" onClick={() => { setOpen(false); useSystemUi.getState().choose() }}>
+            <button key={u.id} type="button" role="menuitem" disabled={!u.ready} data-testid={`system-user-${u.id}`} className="cosmic-navbar-dropdown-item" onClick={() => setOpen(false)}>
               <span>{u.icon} {u.name}{u.ready ? '' : ' · coming soon'}</span>
             </button>
           ))}

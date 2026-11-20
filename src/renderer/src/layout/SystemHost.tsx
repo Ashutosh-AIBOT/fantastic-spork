@@ -1,15 +1,11 @@
-import React from 'react'
-import { SystemPage } from '../../../cards-collection/freelancer/renderer'
-import { useSystemUi } from '../lib/system-ui'
-import { ModalShell } from './ModalShell'
+import { useEffect } from 'react'
+import { useCanLive, useObservatory } from '../lib/cosmos'
 
-/** The System page. Mount once in the app. */
-export function SystemHost(): React.JSX.Element | null {
-  const { open, hide, ws, card, setCard } = useSystemUi()
-  if (!open) return null
-  return (
-    <ModalShell title="System" icon="🛰️" subtitle="Domains-Lord" label="System" wide onClose={hide}>
-      <SystemPage pick={{ ws, card, setWs: (i) => useSystemUi.setState({ ws: i, card: null }), setCard }} />
-    </ModalShell>
-  )
+/** Tells main whether the System user is chosen (Planet → System); main then lists only the system's workspaces, profiles and cards, or only the person's own. When the answer changes the lists are read again by reloading the screen. Mount once in the app. */
+export function SystemHost(): null {
+  const on = useObservatory((s) => s.view) === 'system' && useCanLive()
+  useEffect(() => {
+    void window.api?.collections?.systemActive?.(on).then((r) => { if (r?.ok && r.value.changed) window.location.reload() }).catch(() => undefined)
+  }, [on])
+  return null
 }

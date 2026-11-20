@@ -10,9 +10,6 @@ import { useDashboardStore } from '../hooks/useDashboard'
 import { RightTabActionSidebar } from '../platforms/components/RightTabActionSidebar'
 import { viewportBounds } from '../layout/AppGeometry'
 import { AppViewRouter } from '../layout/AppViewRouter'
-import { useSystemUi } from '../lib/system-ui'
-import { useObservatory } from '../lib/cosmos'
-import { useNavMode } from '../lib/nav-mode'
 
 import type { AppCtx } from './use-app'
 
@@ -24,26 +21,17 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId), projectId: powerProject.id } : null
   const home = useHomeView()
   const hubMode = useCardsMode((s) => s.mode) === 'hub' && !home
-  const sysCard = useSystemUi((s) => s.card); const sysActive = useSystemUi((s) => s.active)
-  const observed = useObservatory((s) => s.view); const navMode = useNavMode((s) => s.mode)
-  const sysView = observed === 'system' && navMode === 'company'
-  const systemMain = sysActive && sysView && sysCard ? sysCard : null
   // Site tabs are native views drawn above the page: hide them while the hub page is shown, bring them back after.
   useEffect(() => {
     if (!hubMode) return undefined
     void window.api?.profiles?.setEmbedVisible?.(false)
     return () => { void window.api?.profiles?.setEmbedVisible?.(true) }
   }, [hubMode])
-  useEffect(() => {
-    if (!systemMain) return undefined
-    void window.api?.profiles?.setEmbedVisible?.(false)
-    return () => { void window.api?.profiles?.setEmbedVisible?.(true) }
-  }, [systemMain])
   const openAddPower = (): void => { if (powerProject) useAddPowerUi.getState().show(powerProject.id) }
   return (
     <>
       <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">
-        {!home && !hubMode && !systemMain && (
+        {!home && !hubMode && (
         <SidebarContainer
           settings={settings}
           setSettings={setSettings}
@@ -91,7 +79,6 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
         )}
       
         <AppViewRouter
-          systemCard={systemMain ? { card: systemMain, onBack: () => useSystemUi.getState().setCard(null) } : undefined}
           hubsPage={hubMode ? { companyId: activeCompany?.id ?? c.companies?.[0]?.id ?? '', readOnly: activeProfile?.accountScope === 'observer' } : undefined}
           homeStart={home && activeTabId === 'tab_start'}
           splitOn={splitOn}

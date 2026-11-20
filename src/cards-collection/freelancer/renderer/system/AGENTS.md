@@ -1,12 +1,12 @@
-# System page (card screens)
+# Domain Scrapper content (card screens)
 
-**Purpose:** The System page: the users the system made itself (Domains-Lord now, World Leaders later). Domains-Lord shows a workspace for each group of domains (and Trending) and, in each, one card for every section of every domain. A card has a fixed Dashboard and Agent and its websites (on by default, each with its own switch) plus one button to have the app read them.
+**Purpose:** The middle of a Domain Scrapper card (the cards the system made for Domains-Lord: one section of one knowledge domain), shown in the same cockpit as Freelancer. Dashboard = what is new from its websites plus the websites with their own switches; Talk to Project AI = ask about what the card follows; settings = read them now and switch each website. No chat apps, no Google sign-in.
 
-**Interface:** `SystemPage()`, opened from the Observatory's System option and the System button, through the app's System host.
+**Interface:** `DomainScrapperContent({ project, openGroup })`, used by `WorkspaceContent` when `project.cardType === 'domain_scraper'`; `ReadControl`.
 
 **Rules:**
-- The workspaces and cards come from the system (`collections.systemTree`), never typed by hand; nobody creates, renames, moves or deletes them, so this page has no such buttons.
-- The card screens are the ones Add Power uses (`add-power`: websites with switches, what's new, the agent); a system card is found by its id, so nothing about normal cards changes.
+- The card, its workspace and its profile are stored by main (`main/system/seed.ts`); nobody creates, renames, moves or deletes them, so there are no such buttons here.
+- The screens are the ones Add Power uses (`add-power`: websites with switches, what's new, the agent); a system card is found by its id (`sys-NNN-...`).
 - Nothing shows as changed until the app confirms it.
 
-**Test:** `npx vitest run tests/ui/system-page.test.tsx tests/unit/system`.
+**Test:** `npx vitest run tests/ui/domain-scrapper-content.test.tsx tests/unit/system`.

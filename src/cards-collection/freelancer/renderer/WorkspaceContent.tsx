@@ -2,10 +2,16 @@ import type React from 'react'
 import { useWorkspaceContent, type WorkspaceContentProps } from './workspace-content/use-workspace-content'
 import { renderBody } from './workspace-content/render-body'
 import DashboardPage from './DashboardPage'
+import { DomainScrapperContent } from './system/DomainScrapperContent'
 
 export type { WorkspaceContentProps }
 
+/** A Domain Scrapper card has its own middle (its websites and what they published); every other card has the usual one. */
 export default function WorkspaceContent(props: WorkspaceContentProps): React.ReactElement {
+  return props.project.cardType === 'domain_scraper' ? <DomainScrapperContent project={props.project} openGroup={props.nav.openGroup} /> : <StandardContent {...props} />
+}
+
+function StandardContent(props: WorkspaceContentProps): React.ReactElement {
   const d = useWorkspaceContent(props)
   const { view, summary, project, snapshot, nav, syncing, onSync, onOpenSettings, onSelect, identity, title, desc, setControlSource, primarySource, controlModalElement } = d
   if (nav.openGroup === 'dash') {
