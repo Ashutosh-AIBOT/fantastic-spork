@@ -26,7 +26,7 @@ export const PAGES: readonly PageDef[] = [
     { title: 'Right now', fields: [...t('Current role', 'One-line status', 'This month’s focus'), { label: 'Free hours per day', kind: 'number' }] },
     { title: 'Story', fields: long('Turning points (year, what happened, why it mattered)', 'Why I do what I do') },
     { title: 'Skills', fields: long('Strengths', 'Weak points', 'Tools I use') },
-    { title: 'About this page', fields: [...t('Real or fictional', 'Allowed activities')] }
+    { title: 'About this page', fields: [...t('Real or fictional', 'Allowed activities'), ...long('Numbers that are estimates')] }
   ] },
   { id: 'home', group: 'Life', title: 'Home', icon: '🏡', blurb: 'The place I live and work from.', type: 'fields', sections: [{ title: 'Where I live', fields: t('Housing', 'Rent or own', 'Internet quality', 'Power cuts', 'Workspace', 'Equipment') }, { title: 'People and health', fields: long('Family situation', 'Health and energy') }] },
   { id: 'school', group: 'Life', title: 'School', icon: '🏫', blurb: 'My school years.', type: 'fields', sections: [{ title: 'School', fields: [...t('School name', 'City', 'Years', 'Board or stream', 'Marks or grade', 'Best subject'), ...long('What I learned', 'What went wrong')] }] },

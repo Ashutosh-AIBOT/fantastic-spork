@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PersonHomePage } from '../../src/renderer/src/components/person-home'
 import { usePersonStore } from '../../src/renderer/src/components/person-home/use-person-data'
-import { ASHUTOSH_ID } from '../../src/shared/persons'
+import { ASHUTOSH_ID, defaultsOf, seedEntriesOf, THIAGO_ID } from '../../src/shared/persons'
 
 let data: { values: Record<string, string>; entries: Array<{ id: string; kind: string; at: string; way?: string; data: Record<string, unknown> }> }
 const ok = () => ({ ok: true, value: JSON.parse(JSON.stringify(data)) })
@@ -60,5 +60,13 @@ describe('Person Home page', () => {
     expect(screen.getByTestId('stages-editor').textContent).toContain('Stage 5')
     fireEvent.change(screen.getByLabelText('Target'), { target: { value: '100k followers' } }); await act(async () => { fireEvent.submit(screen.getByTestId('target-form')) })
     expect(people.addEntry).toHaveBeenCalledWith(ASHUTOSH_ID, { kind: 'target', data: { text: '100k followers', done: false } })
+  })
+  it('Thiago\u2019s page is full from the start: his income, ways, history and profiles', async () => {
+    data = { values: defaultsOf(THIAGO_ID), entries: seedEntriesOf(THIAGO_ID) as never }
+    render(<PersonHomePage id={THIAGO_ID} name="Thiago Barbosa Lima" />); await act(async () => undefined)
+    expect(screen.getByTestId('dash-stats').textContent).toContain('2,140'); expect(screen.getByTestId('dash-stats').textContent).toContain('1 trying'.replace('1', '5'))
+    expect(screen.getByTestId('dash-today').textContent).toContain('Plan: Start level three')
+    fireEvent.click(screen.getByTestId('nav-content')); expect(screen.getByTestId('answer-content.1.handle').textContent).toContain('@thiagolima.games')
+    fireEvent.click(screen.getByTestId('nav-tries')); expect(screen.getByTestId('tries-log').textContent).toContain('Dropshipping')
   })
 })

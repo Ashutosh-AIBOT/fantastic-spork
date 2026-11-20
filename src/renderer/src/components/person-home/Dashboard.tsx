@@ -15,7 +15,8 @@ export function Dashboard({ values, entries, go }: { values: Record<string, stri
   const of = (k: PersonEntry['kind']): PersonEntry[] => entries.filter((e) => e.kind === k)
   const checks = of('checkin'); const last = checks[checks.length - 1]
   const days = new Set(checks.map((e) => day(e.at))); let streak = 0
-  for (let d = new Date(); days.has(day(d.toISOString())); d.setDate(d.getDate() - 1)) streak++
+  const d = new Date(); if (!days.has(day(d.toISOString()))) d.setDate(d.getDate() - 1) // today not written yet: the streak counts up to yesterday
+  for (; days.has(day(d.toISOString())); d.setDate(d.getDate() - 1)) streak++
   const tries = of('try'); const open = of('target').filter((e) => e.data.done !== true)
   const stages = Array.from({ length: STAGES }, (_, i) => ({ n: i + 1, t: values[keyOf('stage', 'Target', i + 1)], s: values[keyOf('stage', 'Status', i + 1)] || 'Not started' }))
   return (

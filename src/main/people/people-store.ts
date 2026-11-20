@@ -5,7 +5,7 @@ import { dirname } from 'node:path'
 import { lifeOf } from '../../shared/cosmos'
 import type { Person, PeopleState } from '../../shared/ipc-contract'
 import { atomicWriteFile } from '../storage/atomic-write'
-import { ASHUTOSH_ID } from '../../shared/persons'
+import { SEED_PEOPLE } from '../../shared/persons'
 import { worldNow } from '../world'
 
 const MAX_NAME = 60
@@ -25,9 +25,10 @@ export class PeopleStore {
       const active = (id: unknown, voids: boolean): string | null => (typeof id === 'string' && people.some((p) => p.id === id && (p.world === 'void-plans') === voids) ? id : null)
       this.cache = { people, activeId: active(raw.activeId, false), activeVoid: active(raw.activeVoid, true) }
     } catch { this.cache = { people: [], activeId: null, activeVoid: null } }
-    if (!this.cache.people.some((p) => p.id === ASHUTOSH_ID)) { // Ashutosh is written by hand and always lives in Voids Plans
+    const missing = SEED_PEOPLE.filter((s) => !this.cache!.people.some((p) => p.id === s.id)) // the hand-written people always live in Voids Plans
+    if (missing.length > 0) {
       const c = this.cache
-      await this.save({ ...c, people: [...c.people, { id: ASHUTOSH_ID, name: 'Ashutosh', planetId: 'earth', createdAt: '2026-11-21T00:00:00.000Z', world: 'void-plans' }], activeVoid: c.activeVoid ?? ASHUTOSH_ID })
+      await this.save({ ...c, people: [...c.people, ...missing.map((s) => ({ ...s, world: 'void-plans' as const }))], activeVoid: c.activeVoid ?? SEED_PEOPLE[0]!.id })
     }
     return this.cache
   }

@@ -4,7 +4,7 @@ import { buildContext } from '../../../src/shared/person-context'
 import { MAX_PROFILES, STAGES, TOP_ONE } from '../../../src/shared/person-home'
 import { MORE_WAYS, PAGES, WAYS, keyOf, pageOf } from '../../../src/shared/person-pages'
 import { ASHUTOSH_ID } from '../../../src/shared/persons/ashutosh'
-import { defaultsOf } from '../../../src/shared/persons'
+import { SEED_PEOPLE, defaultsOf, seedEntriesOf, THIAGO_ID } from '../../../src/shared/persons'
 
 describe('person pages', () => {
   it('the sidebar has the Dashboard first, then life, every way to earn, money and the journey', () => {
@@ -40,4 +40,22 @@ describe('the brief for an AI agent', () => {
     const many = Array.from({ length: 20 }, (_, i) => ({ id: `c${i}`, kind: 'checkin' as const, at: `2026-11-${String(i + 1).padStart(2, '0')}T08:00:00Z`, data: { hours: i } }))
     expect(buildContext('X', {}, { values: {}, entries: many }, 5)).toContain('last 5')
   })
+})
+
+describe('Thiago, the made-up person', () => {
+  const known = new Set([...PAGES.flatMap((p) => [...p.sections.flatMap((s) => s.fields.map((f) => keyOf(p.id, f.label))), ...(p.slots ? Array.from({ length: p.slots.count }, (_, i) => p.slots!.fields.map((f) => keyOf(p.id, f.label, i + 1))).flat() : [])]), ...MORE_WAYS.flatMap((w) => ['status', 'income', 'note'].map((x) => keyOf('more', `${w} ${x}`))), ...[1, 2, 3, 4, 5].flatMap((n) => ['Target', 'Unit', 'Due', 'Status'].map((x) => keyOf('stage', x, n)))])
+  it('is a 23-year-old man in Brazil, marked fictional, with the same goal stages as everyone', () => {
+    const d = defaultsOf(THIAGO_ID)
+    expect(2026 - Number(d['about.year-of-birth'])).toBe(23); expect(d['about.gender']).toBe('Man'); expect(d['about.country']).toBe('Brazil'); expect(d['about.real-or-fictional']).toMatch(/Fictional/)
+    expect([1, 2, 3, 4, 5].every((n) => d[`stage.${n}.target`])).toBe(true)
+  })
+  it('every answer written for him belongs to a real field (no typos), and he has at most 7 profiles', () => {
+    const keys = Object.keys(defaultsOf(THIAGO_ID)); expect(keys.filter((x) => !known.has(x))).toEqual([])
+    expect(keys.filter((x) => /^content\.\d\.platform$/.test(x)).length).toBeLessThanOrEqual(MAX_PROFILES)
+  })
+  it('starts with targets, wishes, tries and a week of check-ins; they are written by hand and have unique ids', () => {
+    const e = seedEntriesOf(THIAGO_ID); const by = (k: string): number => e.filter((x) => x.kind === k).length
+    expect([by('target'), by('wish'), by('try'), by('checkin')]).toEqual([3, 3, 5, 7]); expect(new Set(e.map((x) => x.id)).size).toBe(e.length)
+  })
+  it('the seeded people are Ashutosh first and Thiago, each with their own id', () => { expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['Ashutosh', 'Thiago Barbosa Lima']) })
 })
