@@ -35,6 +35,23 @@ export class ScopedCompanyStore extends CompanyStore {
 }
 
 export class ScopedProfileStore extends ProfileStore {
+  private observerChain: Promise<unknown> = Promise.resolve()
+  /** One Observer for each workspace, one at a time. Observers an older version made without a workspace (a new one at every start) are one and the same: the first is given to the workspace and the extra ones are removed. */
+  override ensureObserver(companyId: string): Promise<Profile> {
+    const run = this.observerChain.then(async () => {
+      const data = await this.read()
+      const mine = data.profiles.find((p) => p.companyId === companyId && p.accountScope === 'observer')
+      const orphans = data.profiles.filter((p) => p.accountScope === 'observer' && !p.companyId && !isSystemId(p.id))
+      if (!mine && orphans.length > 0) {
+        const adopted: Profile = { ...orphans[0], companyId }; const drop = new Set(orphans.map((p) => p.id))
+        await this.write({ profiles: [...data.profiles.filter((p) => !drop.has(p.id)), adopted] }); return adopted
+      }
+      if (mine && orphans.length > 0) { const drop = new Set(orphans.map((p) => p.id)); await this.write({ profiles: data.profiles.filter((p) => !drop.has(p.id)) }); return mine }
+      return super.ensureObserver(companyId)
+    })
+    this.observerChain = run.catch(() => undefined)
+    return run
+  }
   private own: Profile[] | null = null
   protected override async write(data: { profiles: Profile[] }): Promise<void> { return super.write({ ...data, profiles: withSystem(data.profiles, this.own) }) }
   override async list(): Promise<Profile[]> { return inSystemView(await super.list()) }

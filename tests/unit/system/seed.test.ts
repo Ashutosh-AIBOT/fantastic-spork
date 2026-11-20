@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -56,5 +56,21 @@ describe('a profile for each domain', () => {
     expect(mine.some((p) => p.displayName === 'Astronomy and cosmos')).toBe(true)
     const card = (await s.monitorStore.listProjects()).find((c) => c.id === ws.cards[0].id)!
     expect(mine.find((p) => p.id === card.profileId)?.displayName).toBe(ws.cards[0].domainName)
+  })
+})
+
+describe('one Observer for each workspace', () => {
+  it('keeps the workspace of a profile across restarts, and merges the Observers an older version piled up (one per start) into one', async () => {
+    const dir2 = mkdtempSync(join(tmpdir(), 'obs-')); const file = join(dir2, 'profiles.json')
+    const mk = (id: string) => ({ id, displayName: 'Observer', accountScope: 'observer', createdAt: '2026-01-01T00:00:00Z', avatarColor: '#64748b', googleAuthStatus: 'not-signed-in', apps: {}, customLinks: [] })
+    writeFileSync(file, JSON.stringify({ profiles: [mk('o1'), mk('o2'), mk('o3')] }))
+    const s = new ScopedProfileStore({ filePath: file })
+    await Promise.all([s.ensureObserver('c1'), s.ensureObserver('c2')])
+    const after = await new ScopedProfileStore({ filePath: file }).list()
+    const obs = after.filter((p) => p.accountScope === 'observer')
+    expect(obs.map((p) => p.companyId).sort()).toEqual(['c1', 'c2']) // one for each workspace, workspace kept after reading the file again
+    await new ScopedProfileStore({ filePath: file }).ensureObserver('c1'); await new ScopedProfileStore({ filePath: file }).ensureObserver('c2')
+    expect((await new ScopedProfileStore({ filePath: file }).list()).filter((p) => p.accountScope === 'observer')).toHaveLength(2) // starting again adds none
+    rmSync(dir2, { recursive: true, force: true })
   })
 })

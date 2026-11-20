@@ -55,7 +55,6 @@ export interface ProfileStoreOptions {
 }
 
 const SLACK_TRANSITIONS: Record<SlackSessionStatus, readonly SlackSessionStatus[]> = {
-  // Classic first-login jumps straight to signing-in-slack; two-step flow still uses google first.
   'not-signed-in': ['signing-in-google', 'signing-in-slack'],
   'signing-in-google': ['signing-in-slack', 'not-signed-in'],
   'signing-in-slack': ['signed-in', 'not-signed-in'],
@@ -382,6 +381,7 @@ function normalizeAppSession(raw: unknown, appId: AppId): AppSession {
 }
 
 type RawProfile = {
+  companyId?: unknown
   id: string
   displayName: string
   customName?: unknown
@@ -469,6 +469,7 @@ function normalizeProfile(raw: RawProfile): Profile {
     ...(raw.isGlobalProfile === true || (raw.hiddenInSidebar !== true && raw.accountScope !== 'individual')
       ? { isGlobalProfile: true }
       : {}),
+    ...(typeof raw.companyId === 'string' && raw.companyId ? { companyId: raw.companyId } : {}), // the workspace a profile belongs to survives a restart
     ...(typeof sortOrder === 'number' ? { sortOrder } : {}),
     ...(customName ? { customName } : {}),
     ...(avatarUrl ? { avatarUrl } : {}),
@@ -824,7 +825,6 @@ export class ProfileStore {
     const app = current.apps[appId]
     const from = app.sessionStatus
 
-    // Idempotent: retries / double-clicks must not throw (e.g. signing-in → signing-in).
     if (from === next) {
       return current
     }
