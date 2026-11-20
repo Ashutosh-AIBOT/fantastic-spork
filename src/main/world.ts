@@ -1,6 +1,14 @@
 /** Which world is chosen in the Observatory: Earthly Being (`earth`), WorldEScrapers (`system`, items with ids `sys-`) or Voids Plans (`void-plans`, workspaces with ids `vp-`; its profiles and cards belong to such a workspace). Every list shows one world only; the shared catalogs (Add Power, domains, countries) are the same in all. */
 export type World = 'earth' | 'system' | 'void-plans'
 let current: World = 'earth'
+/** Inside a world there are two separate spaces: the working spaces (Working Space) and the person's own companies (My Companies). A company made in the companies space has an id with `mc-` after the world's prefix; its profiles and cards belong to it, so each space lists only its own. */
+export type Space = 'workspace' | 'companies'
+let currentSpace: Space = 'workspace'
+export const spaceNow = (): Space => currentSpace
+/** Returns true when the choice changed. */
+export function setSpace(s: Space): boolean { const changed = currentSpace !== s; currentSpace = s; return changed }
+export const asSpace = (v: unknown): Space => (v === 'companies' ? 'companies' : 'workspace')
+export const COMPANIES_MARK = 'mc-'
 
 export const worldNow = (): World => current
 /** Returns true when the choice changed. */
@@ -14,4 +22,10 @@ export function worldOf(item: { id: string; companyId?: string | null }): World 
   if (isSystemId(item.id)) return 'system'
   return (item.companyId ?? item.id).startsWith(VOID_PLANS_PREFIX) ? 'void-plans' : 'earth'
 }
-export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current)
+/** The space of an item: by its workspace (a workspace by its own id), after the world's prefix. */
+export function spaceOf(item: { id: string; companyId?: string | null }): Space {
+  const key = item.companyId ?? item.id
+  return (key.startsWith(VOID_PLANS_PREFIX) ? key.slice(VOID_PLANS_PREFIX.length) : key).startsWith(COMPANIES_MARK) ? 'companies' : 'workspace'
+}
+/** The items of the chosen world and, outside the system's world, of the chosen space. */
+export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current && (current === 'system' || spaceOf(i) === currentSpace))

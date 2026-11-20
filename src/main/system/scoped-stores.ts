@@ -7,7 +7,7 @@ import { ProfileStore } from '../profiles/profile-store'
 import { newObserver } from '../profiles/observer-rules'
 import { registerCardSession } from '../profiles/card-session-registry'
 import { isFixedVoidPlansWorkspace } from '../../shared/void-plans'
-import { VOID_PLANS_PREFIX, inWorld, worldNow } from '../world'
+import { COMPANIES_MARK, VOID_PLANS_PREFIX, inWorld, spaceNow, worldNow } from '../world'
 import { isSystemId, systemActive } from './visibility'
 
 /** Nobody changes what the system made (and no workspace is made while the System user is chosen: it would be hidden at once). */
@@ -21,14 +21,17 @@ export class ScopedCompanyStore extends CompanyStore {
   private own: Company[] | null = null
   protected override async save(companies: Company[]): Promise<void> { return super.save(withSystem(companies, this.own)) }
   override async listCompanies(): Promise<Company[]> { return inWorld(await super.listCompanies()) }
-  protected override newCompanyId(): string { return worldNow() === 'void-plans' ? `${VOID_PLANS_PREFIX}${super.newCompanyId()}` : super.newCompanyId() }
+  protected override newCompanyId(): string { return `${worldNow() === 'void-plans' ? VOID_PLANS_PREFIX : ''}${spaceNow() === 'companies' ? COMPANIES_MARK : ''}${super.newCompanyId()}` }
   override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
   override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }
   override async deleteCompany(id: string): Promise<boolean> { refuse(id); if (isFixedVoidPlansWorkspace(id)) throw new Error('This workspace is part of Voids Plans and cannot be deleted.'); return super.deleteCompany(id) }
   /** The workspaces Voids Plans starts with: created if missing (a person's rename is kept); nothing else is touched. */
-  async ensureVoidPlans(items: ReadonlyArray<{ id: string; name: string }>): Promise<void> {
-    const list = await this.load(); const now = new Date().toISOString(); const missing = items.filter((i) => !list.some((c) => c.id === i.id))
-    if (missing.length > 0) await this.save([...list, ...missing.map((i) => ({ id: i.id, name: i.name, createdAt: now, updatedAt: now }))])
+  async ensureVoidPlans(items: ReadonlyArray<{ id: string; name: string; plainName?: string }>): Promise<void> {
+    const list = await this.load(); const now = new Date().toISOString(); let changed = false
+    const next = list.map((c) => { const i = items.find((x) => x.id === c.id); if (i && i.plainName && c.name === i.plainName) { changed = true; return { ...c, name: i.name, updatedAt: now } } return c }) // the first version had no number: it gets one; a name the person chose is kept
+    const missing = items.filter((i) => !next.some((c) => c.id === i.id))
+    if (missing.length > 0) { changed = true; next.push(...missing.map((i) => ({ id: i.id, name: i.name, createdAt: now, updatedAt: now }))) }
+    if (changed) await this.save(next)
   }
   /** The system's workspaces: created or renamed to match, saved once; nothing else is touched. */
   async ensureSystem(items: ReadonlyArray<{ id: string; name: string }>): Promise<void> {
@@ -47,7 +50,7 @@ export class ScopedProfileStore extends ProfileStore {
   /** One Observer for each workspace, one at a time. Observers an older version made without a workspace (a new one at every start) are one and the same: the first is given to the workspace and the extra ones are removed. */
   override ensureObserver(companyId: string): Promise<Profile> {
     const run = this.observerChain.then(async () => {
-      if (companyId.startsWith(VOID_PLANS_PREFIX)) return super.ensureObserver(companyId) // Voids Plans keeps its own Observers; the older ones without a workspace belong to Earthly Being
+      if (companyId.startsWith(VOID_PLANS_PREFIX) || companyId.startsWith(COMPANIES_MARK)) return super.ensureObserver(companyId) // Voids Plans and My Companies keep their own Observers; the older ones without a workspace belong to Earthly Being's working spaces
       const data = await this.read()
       const mine = data.profiles.find((p) => p.companyId === companyId && p.accountScope === 'observer')
       const orphans = data.profiles.filter((p) => p.accountScope === 'observer' && !p.companyId && !isSystemId(p.id))

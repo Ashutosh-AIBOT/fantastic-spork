@@ -3,11 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from '../../../src/main/system/scoped-stores'
-import { inWorld, setWorld, worldOf } from '../../../src/main/world'
+import { inWorld, setSpace, setWorld, spaceOf, worldOf } from '../../../src/main/world'
 
 let dir: string
-beforeEach(() => { setWorld('earth'); dir = mkdtempSync(join(tmpdir(), 'world-')) })
-afterEach(() => { setWorld('earth'); rmSync(dir, { recursive: true, force: true }) })
+beforeEach(() => { setWorld('earth'); setSpace('workspace'); dir = mkdtempSync(join(tmpdir(), 'world-')) })
+afterEach(() => { setWorld('earth'); setSpace('workspace'); rmSync(dir, { recursive: true, force: true }) })
 
 describe('worlds', () => {
   it('an item belongs to the world of its workspace; the system by its own id', () => {
@@ -51,7 +51,7 @@ describe('the workspaces Voids Plans starts with', () => {
     expect(await s.listCompanies()).toEqual([]) // Earthly Being sees none
     setWorld('void-plans')
     const names = (await s.listCompanies()).map((c) => c.name)
-    expect(names).toEqual(VOID_PLANS_WORKSPACES.map((w) => w.name)); expect(names.slice(0, 3)).toEqual(['ContentCreationWorkspace', 'FreelancerWorkspace', 'TradingWorkspace'])
+    expect(names).toEqual(VOID_PLANS_WORKSPACES.map((w) => w.name)); expect(names.slice(0, 3)).toEqual(['01 \u00b7 ContentCreationWorkspace', '02 \u00b7 FreelancerWorkspace', '03 \u00b7 TradingWorkspace'])
     await s.updateCompany('vp-co-trading', { name: 'My Trading' }); await s.ensureVoidPlans(VOID_PLANS_WORKSPACES)
     expect((await s.listCompanies()).find((c) => c.id === 'vp-co-trading')!.name).toBe('My Trading')
     await expect(s.deleteCompany('vp-co-content')).rejects.toThrow('cannot be deleted')
@@ -66,5 +66,42 @@ describe('the company list at start', () => {
     const { VOID_PLANS_WORKSPACES } = await import('../../../src/shared/void-plans')
     await Promise.all([s.listCompanies(), s.ensureVoidPlans(VOID_PLANS_WORKSPACES), s.listCompanies()])
     setWorld('void-plans'); expect((await s.listCompanies()).length).toBe(VOID_PLANS_WORKSPACES.length)
+  })
+})
+
+describe('numbering the first version', () => {
+  it('a workspace that still has its old plain name gets its number; a name the person chose is kept', async () => {
+    const { VOID_PLANS_WORKSPACES: W } = await import('../../../src/shared/void-plans')
+    const s = new ScopedCompanyStore({ baseDir: dir })
+    await s.ensureVoidPlans(W.map((w) => ({ id: w.id, name: w.plainName })))
+    setWorld('void-plans'); await s.updateCompany('vp-co-trading', { name: 'My Trading' })
+    await s.ensureVoidPlans(W)
+    const byId = new Map((await s.listCompanies()).map((c) => [c.id, c.name]))
+    expect(byId.get('vp-co-content')).toBe('01 \u00b7 ContentCreationWorkspace'); expect(byId.get('vp-co-trading')).toBe('My Trading')
+  })
+})
+
+describe('My Companies: a second space inside each world', () => {
+  it('the space of an item comes from its workspace', () => {
+    expect(spaceOf({ id: 'a' })).toBe('workspace'); expect(spaceOf({ id: 'mc-1' })).toBe('companies'); expect(spaceOf({ id: 'p', companyId: 'mc-1' })).toBe('companies')
+    expect(spaceOf({ id: 'vp-mc-1' })).toBe('companies'); expect(spaceOf({ id: 'vp-co-trading' })).toBe('workspace'); expect(spaceOf({ id: 'p', companyId: 'vp-9' })).toBe('workspace')
+  })
+  it('working spaces and companies are listed apart, in Earthly Being and in Voids Plans', async () => {
+    const s = new ScopedCompanyStore({ baseDir: dir })
+    const ws = await s.createCompany('Work'); setSpace('companies'); const mc = await s.createCompany('Mine Inc')
+    expect(ws.id.startsWith('mc-')).toBe(false); expect(mc.id.startsWith('mc-')).toBe(true)
+    expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Mine Inc'])
+    setSpace('workspace'); expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Work'])
+    setWorld('void-plans'); setSpace('companies'); const v = await s.createCompany('Plans Inc'); expect(v.id.startsWith('vp-mc-')).toBe(true)
+    expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Plans Inc'])
+    setSpace('workspace'); expect(await s.listCompanies()).toEqual([])
+    setWorld('earth'); setSpace('companies'); expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Mine Inc'])
+  })
+  it('profiles of a company are only in the companies space; Voids Plans\u2019 fixed workspaces stay in the workspace space', async () => {
+    const profiles = new ScopedProfileStore({ filePath: join(dir, 'profiles.json') })
+    setSpace('companies'); const o = await profiles.ensureObserver('mc-x'); expect(o.companyId).toBe('mc-x')
+    expect((await profiles.list()).map((p) => p.id)).toEqual([o.id]); setSpace('workspace'); expect(await profiles.list()).toEqual([])
+    const { VOID_PLANS_WORKSPACES } = await import('../../../src/shared/void-plans'); const c = new ScopedCompanyStore({ baseDir: dir }); await c.ensureVoidPlans(VOID_PLANS_WORKSPACES)
+    setWorld('void-plans'); setSpace('companies'); expect(await c.listCompanies()).toEqual([])
   })
 })

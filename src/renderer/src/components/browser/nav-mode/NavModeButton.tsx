@@ -3,10 +3,11 @@ import { useNavMode, type NavMode } from '../../../lib/nav-mode'
 
 const OPTIONS: Array<{ mode: NavMode; icon: string; label: string; hint: string }> = [
   { mode: 'home', icon: '🏡', label: 'Home', hint: 'A plain browser, nothing about working spaces' },
-  { mode: 'company', icon: '🏙️', label: 'Working Space', hint: 'Your working spaces, profiles and cards' }
+  { mode: 'company', icon: '🏙️', label: 'Working Space', hint: 'Your working spaces, profiles and cards' },
+  { mode: 'companies', icon: '🏢', label: 'My Companies', hint: 'Your own companies, apart from working spaces' }
 ]
 
-/** First button of the navbar: choose Home or Company. */
+/** First button of the navbar: choose Home, Working Space or My Companies. */
 export function NavModeButton(): React.JSX.Element {
   const { mode, setMode } = useNavMode()
   const [open, setOpen] = useState(false)
@@ -22,7 +23,7 @@ export function NavModeButton(): React.JSX.Element {
   const current = OPTIONS.find((o) => o.mode === mode) ?? OPTIONS[1]
   return (
     <div className="cosmic-navbar-selector-container" data-info-level={7} ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Mode: Home or Working Space" aria-expanded={open} data-testid="nav-mode-btn" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Mode: Home, Working Space or My Companies" aria-expanded={open} data-testid="nav-mode-btn" onClick={() => setOpen((o) => !o)}>
         <span className="cosmic-navbar-selector-icon">{current.icon}</span>
         <span className="cosmic-navbar-selector-label">{current.label}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>

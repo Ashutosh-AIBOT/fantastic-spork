@@ -6,7 +6,7 @@ import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { seedSystem, type SystemStores } from './seed'
 import { VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
-import { asWorld, setWorld } from '../world'
+import { asSpace, asWorld, setSpace, setWorld } from '../world'
 import { setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { createSystemCards, type SystemCards } from './system-cards'
@@ -32,7 +32,7 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
   let stored: Promise<unknown> = Promise.resolve()
   // The screen reads its lists again right after this answer, so the system's items must be stored first.
   handleInvoke(IpcChannels.CollectionsSystemActive, async (on: boolean) => { await stored; return { ok: true as const, value: { changed: setSystemActive(on === true) } } })
-  handleInvoke(IpcChannels.CollectionsWorld, async (world: unknown) => { await stored; return { ok: true as const, value: { changed: setWorld(asWorld(world)) } } })
+  handleInvoke(IpcChannels.CollectionsWorld, async (req: unknown) => { await stored; const r = (typeof req === 'object' && req ? req : { world: req }) as { world?: unknown; space?: unknown }; const a = setWorld(asWorld(r.world)); const b = setSpace(asSpace(r.space)); return { ok: true as const, value: { changed: a || b } } })
   if (deps.companyStore instanceof ScopedCompanyStore) { const voidPlans = deps.companyStore.ensureVoidPlans(VOID_PLANS_WORKSPACES).catch((err) => log.warn('could not store the Voids Plans workspaces', { error: String(err) })); stored = Promise.all([stored, voidPlans]) }
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
     stored = Promise.all([stored, seedSystem(system.data, stores as SystemStores)]).then(([, r]) => r).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
