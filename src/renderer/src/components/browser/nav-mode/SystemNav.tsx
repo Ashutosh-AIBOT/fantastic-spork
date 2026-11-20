@@ -3,7 +3,7 @@ import { useSystemTree } from '../../../../../cards-collection/freelancer/render
 import { SYSTEM_USERS } from '../../../../../shared/system'
 import { useSystemUi } from '../../../lib/system-ui'
 
-interface Item { id: string; label: string; on: boolean; pick: () => void }
+interface Item { id: string; label: string; on: boolean; pick: () => void; group?: string }
 
 function Drop({ testid, icon, label, title, items, fixed }: { testid: string; icon: string; label: string; title: string; items: Item[]; fixed?: boolean }): React.JSX.Element {
   const [open, setOpen] = useState(false)
@@ -22,10 +22,13 @@ function Drop({ testid, icon, label, title, items, fixed }: { testid: string; ic
       </button>
       {open ? (
         <div className="cosmic-navbar-dropdown-menu" role="menu" style={{ maxHeight: 360, overflowY: "auto" }}>
-          {items.map((i) => (
-            <button key={i.id} type="button" role="menuitemradio" aria-checked={i.on} data-testid={`${testid}-${i.id}`} className={`cosmic-navbar-dropdown-item${i.on ? ' is-selected' : ''}`} onClick={() => { i.pick(); setOpen(false) }}>
+          {items.map((i, n) => (
+            <React.Fragment key={i.id}>
+            {i.group && i.group !== items[n - 1]?.group ? <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">{i.group} ({items.filter((x) => x.group === i.group).length})</span></div> : null}
+            <button type="button" role="menuitemradio" aria-checked={i.on} data-testid={`${testid}-${i.id}`} className={`cosmic-navbar-dropdown-item${i.on ? ' is-selected' : ''}`} onClick={() => { i.pick(); setOpen(false) }}>
               <span>{i.label}</span>{i.on ? <span className="cosmic-navbar-check">✓</span> : null}
             </button>
+            </React.Fragment>
           ))}
         </div>
       ) : null}
@@ -50,7 +53,7 @@ export function SystemNav(): React.JSX.Element | null {
       <Drop testid="system-profile" icon="🙂" label={user.name} title="Filter by Profile" items={[{ id: 'all', label: '▦ All Profiles', on: false, pick: () => undefined }, { id: 'domains-lord', label: `${user.icon} ${user.name} · system profile`, on: true, pick: () => undefined }]} />
       <Drop testid="system-domain" icon="🌍" label={domain === null ? 'All Domains' : domains.find(([n]) => n === domain)?.[1] ?? 'All Domains'} title="Show the cards of one knowledge domain" items={[{ id: 'all', label: 'All Domains', on: domain === null, pick: () => setDomain(null) }, ...domains.map(([n, name]) => ({ id: String(n), label: `${n}  ${name}`, on: domain === n, pick: () => setDomain(n) }))]} />
       <Drop testid="system-type" icon="🌐" label="Domain Scraper" title="Card type" items={[{ id: 'domain', label: '🌐 Domain Scraper · made by the system', on: true, pick: () => undefined }]} />
-      <Drop testid="system-card" icon="🗂️" label={card ? `${card.domainName} · ${card.section}` : 'Choose a card'} title="System card" items={shown.map((c) => ({ id: c.id, label: `🗂️ ${c.domainName} · ${c.section} (${c.sites})`, on: card?.id === c.id, pick: () => setCard(c) }))} />
+      <Drop testid="system-card" icon="🎴" label={card ? card.section : 'Select Card'} title="System card" items={shown.map((c) => ({ id: c.id, label: `📁 ${c.section} · ${c.sites} websites`, group: c.domainName, on: card?.id === c.id, pick: () => setCard(c) }))} />
     </>
   )
 }
