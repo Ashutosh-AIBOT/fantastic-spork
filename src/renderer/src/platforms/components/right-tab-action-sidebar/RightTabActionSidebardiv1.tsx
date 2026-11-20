@@ -1,3 +1,4 @@
+import { XomniLogo } from '../../../components/XomniLogo'
 import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
@@ -28,7 +29,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
             }}
           >
             <span style={{ fontSize: 15 }}>
-              {activeView === 'tab' ? platformIcon : '🤖'}
+              {activeView === 'tab' ? platformIcon : <XomniLogo size={20} />}
             </span>
             <span>
               {activeView === 'tab' ? (activeTabTitle || 'Current Tab') : resolvedAgentTitle}

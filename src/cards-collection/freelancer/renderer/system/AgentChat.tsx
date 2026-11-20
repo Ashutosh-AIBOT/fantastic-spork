@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
+import { XomniLogo } from '../../../../renderer/src/components/XomniLogo'
 import { parseAnswer, SUGGESTIONS, useAgentChats } from './agent-chat-model'
 
 const NONE: never[] = [] // one empty list for every card without a conversation (a new one each render would loop)
@@ -20,14 +21,15 @@ export function AgentChat({ project }: { project: DashboardProject }): React.JSX
   return (
     <section data-testid="agent-chat" aria-label="Talk to Project AI" style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 14, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-        <span aria-hidden style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', fontSize: 22, borderRadius: 12, background: 'linear-gradient(135deg,#4f46e5,#7c3aed)' }}>🤖</span>
+        <XomniLogo size={46} />
         <div><b style={{ fontSize: 16 }}>Xomni</b> <small style={{ color: '#4ade80' }}>● online</small><div style={{ fontSize: 12.5, color: '#94a3b8' }}>Your agent for {section} · {project.clientName}</div></div>
       </header>
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '18px 4px', display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="chat-thread">
-        <div style={bubble(false)} data-testid="agent-welcome"><span>Hi! I follow the sources of <b>{section}</b> in <b>{project.clientName}</b> for you. I can tell you what is new, which sources are failing, how many you follow, and read them now. I never open a site on my own.</span></div>
+        <div style={{ ...bubble(false), flexDirection: 'row', display: 'flex', gap: 10, alignItems: 'flex-start' }} data-testid="agent-welcome"><XomniLogo size={30} /><span>Hi! I follow the sources of <b>{section}</b> in <b>{project.clientName}</b> for you. I can tell you what is new, which sources are failing, how many you follow, and read them now. I never open a site on my own.</span></div>
         {messages.length === 0 ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{SUGGESTIONS.map((s) => <button key={s.ask} type="button" className="cosmic-btn-secondary" style={{ width: 'auto', padding: '7px 14px', borderRadius: 999, fontSize: 13 }} data-testid="suggestion" onClick={() => void send(s.ask)}>{s.icon} {s.label}</button>)}</div> : null}
         {messages.map((m) => (
           <div key={m.id} style={bubble(m.role === 'user')} data-testid={`msg-${m.role}`}>
+            {m.role === 'agent' ? <small style={{ display: 'inline-flex', gap: 6, alignItems: 'center', color: '#a5b4fc', fontWeight: 700 }}><XomniLogo size={18} />Xomni</small> : null}
             {m.role === 'user' ? m.text : parseAnswer(m.text).map((l, i) => l.kind === 'item' ? <div key={i} style={{ display: 'grid' }}><a href={l.url} target="_blank" rel="noreferrer noopener" style={{ color: '#a5b4fc', fontWeight: 600 }}>{l.title}</a><small style={{ color: '#94a3b8' }}>{l.site}</small></div> : <div key={i}>{l.text}</div>)}
           </div>
         ))}

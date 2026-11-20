@@ -7,6 +7,7 @@ import type { ProfileDeleteTarget } from '../../../cards-collection/freelancer/r
 import { ProfileSidebar } from '../components/ProfileSidebar'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
+import { XomniLogo } from '../components/XomniLogo'
 import { XomniSidebarPanel } from '../../../cards-collection/freelancer/renderer'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
@@ -125,13 +126,7 @@ export function SidebarContainer({
                   title={`Talk to Project Agent (Xomni)${activeCardProject ? ` · ${activeCardProject.name || activeCardProject.teamName}` : ''}`}
                   aria-label="Talk to Project Agent (Xomni)"
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="11" width="18" height="10" rx="2" />
-                    <circle cx="12" cy="5" r="2" />
-                    <path d="M12 7v4" />
-                    <line x1="8" y1="16" x2="8" y2="16" />
-                    <line x1="16" y1="16" x2="16" y2="16" />
-                  </svg>
+                  <XomniLogo size={18} />
                 </button>
                 <button
                   type="button"
@@ -351,13 +346,7 @@ export function SidebarContainer({
             aria-label="Talk to Project Agent (Xomni)"
             tabIndex={settings.sidebarCollapsed ? 0 : -1}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="3" y="11" width="18" height="10" rx="2" />
-              <circle cx="12" cy="5" r="2" />
-              <path d="M12 7v4" />
-              <line x1="8" y1="16" x2="8" y2="16" />
-              <line x1="16" y1="16" x2="16" y2="16" />
-            </svg>
+            <XomniLogo size={21} />
           </button>
         </div>
 

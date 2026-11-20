@@ -5,6 +5,7 @@ import type {
   ProjectSourceChannel
 } from '../../../../shared/dashboard-contract'
 import { suiteIcon, suiteName, suiteShortName } from '../../../../shared/suites'
+import { XomniLogo } from '../../../../renderer/src/components/XomniLogo'
 import { SidebarPanelIcon } from '../../../../renderer/src/components/SidebarPanelIcon'
 import { formatShortModelName, modelSourceLabel } from './chat-helpers'
 
@@ -60,7 +61,6 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
             const pName = suiteShortName(platform)
             const platformLabel = `${pName} Agent`
             const platformBadge = `${pName.toUpperCase()} AGENT`
-
             const rawWsName = socialSource.workspaceName?.trim()
             const workspaceName =
               rawWsName && rawWsName.toLowerCase() !== 'agentwork'
@@ -172,7 +172,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                 )}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
                   <h3 className="chat-head-title" style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-                    <span style={{ fontSize: '15px', flexShrink: 0 }}>🤖</span>
+                    <XomniLogo size={28} />
                     <span style={{ fontWeight: 700, color: '#f8fafc', flexShrink: 0 }}>Xomni</span>
                     <span style={{ color: '#64748b', fontWeight: 400, flexShrink: 0 }}>—</span>
                     <span

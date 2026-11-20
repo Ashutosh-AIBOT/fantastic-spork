@@ -1,3 +1,4 @@
+import { XomniLogo } from '../../../components/XomniLogo'
 import React from 'react'
 import { SuiteViewButtons } from './SuiteViewButtons'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
@@ -76,7 +77,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                       gap: 8
                     }}
                   >
-                    <span>🤖</span>
+                    <XomniLogo size={18} />
                     <span>{resolvedAgentTitle}</span>
                   </div>
                   <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 4, lineHeight: 1.4 }}>

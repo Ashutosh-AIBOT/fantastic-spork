@@ -1,3 +1,4 @@
+import { XomniLogo } from '../../../../renderer/src/components/XomniLogo'
 import React from 'react'
 import type {
   DashboardProjectChatSourceRef,
@@ -8,7 +9,6 @@ import { A2ADispatchCard, A2AReceivedTaskCard, A2AResultCard } from '../agent-ta
 import ChatMarkdown from '../ChatMarkdown'
 import { ActionCard } from './chat-action-cards'
 import { parseActionCard, sourceLabel, timeLabel } from './chat-helpers'
-
 export interface DisplayChatMessage {
   id: string
   role: 'user' | 'assistant' | 'client'
@@ -113,7 +113,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             </span>
           </div>
         ) : (
-          <span>{message.authorName}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{message.role === 'assistant' && /^(cosmic|xomni)( supervisor)?$/i.test(message.authorName.trim()) ? <><XomniLogo size={20} /><b style={{ color: '#c4b5fd' }}>Xomni</b></> : message.authorName}</span>
         )}
         <span>{timeLabel(message.atIso)}</span>
         {message.pending ? <span style={{ color: '#fbbf24', fontSize: 10 }}>sending…</span> : null}

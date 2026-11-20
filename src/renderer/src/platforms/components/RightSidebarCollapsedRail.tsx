@@ -1,3 +1,4 @@
+import { XomniLogo } from '../../components/XomniLogo'
 import React from 'react'
 
 export interface RightSidebarCollapsedRailProps {
@@ -89,7 +90,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
         aria-label="Open Current Agent info"
         style={railBtnStyle}
       >
-        <span>🤖</span>
+        <XomniLogo size={20} />
       </button>
 
       {/* Button 3 (Dashboard Only): Dashboard Edit */}

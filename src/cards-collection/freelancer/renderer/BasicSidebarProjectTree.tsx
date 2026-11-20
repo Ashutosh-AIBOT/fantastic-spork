@@ -6,6 +6,7 @@ import { AppIcon } from '../../../renderer/src/components/AppIcon'
 import { layoutItemsFor, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
+import { XomniLogo } from '../../../renderer/src/components/XomniLogo'
 import { useActiveCompanyId } from '../../../renderer/src/lib/active-company'
 import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
@@ -345,9 +346,7 @@ export function BasicSidebarProjectTree({
                         className={`basic-project-tab-btn${isAiActive ? ' is-active' : ''}`}
                         onClick={() => handleSelectTab(projectId, 'xomni')}
                       >
-                        <span style={{ fontSize: '12px', lineHeight: 1 }} aria-hidden>
-                          🤖
-                        </span>
+                        <XomniLogo size={16} />
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           Talk to Project AI
                         </span>
