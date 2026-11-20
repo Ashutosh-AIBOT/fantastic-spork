@@ -1,22 +1,43 @@
 import { describe, expect, it } from 'vitest'
-import { ASHUTOSH_HOME, ASHUTOSH_ID } from '../../../src/shared/persons/ashutosh'
-import { homeOf } from '../../../src/shared/persons'
-import { homeTemplate, MAX_PROFILES, TOP_ONE } from '../../../src/shared/person-home'
+import type { PersonData } from '../../../src/shared/contracts/ipc'
+import { buildContext } from '../../../src/shared/person-context'
+import { MAX_PROFILES, STAGES, TOP_ONE } from '../../../src/shared/person-home'
+import { MORE_WAYS, PAGES, WAYS, keyOf, pageOf } from '../../../src/shared/person-pages'
+import { ASHUTOSH_ID } from '../../../src/shared/persons/ashutosh'
+import { defaultsOf } from '../../../src/shared/persons'
 
-describe('person Home pages', () => {
-  it('every page has the 13 sections, 5 stages and the one shared goal', () => {
-    const h = homeTemplate('x', 'X')
-    expect(h.sections.map((s) => s.id)).toEqual(['top-one', 'identity', 'story', 'now', 'money', 'plans', 'home', 'skills', 'presence', 'rules', 'risks', 'rhythm', 'provenance'])
-    expect(h.stages).toHaveLength(5); expect(h.goal).toBe(TOP_ONE)
-    expect(h.sections.find((s) => s.id === 'presence')!.items).toHaveLength(MAX_PROFILES)
+describe('person pages', () => {
+  it('the sidebar has the Dashboard first, then life, every way to earn, money and the journey', () => {
+    expect(PAGES.map((p) => p.id)).toEqual(['dashboard', 'about', 'home', 'school', 'college', 'company', 'content', 'social', 'trader', 'freelancer', 'business', 'more', 'money', 'targets', 'tries', 'checkin'])
+    expect(WAYS.map((w) => w.id)).toEqual(['company', 'content', 'social', 'trader', 'freelancer', 'business'])
+    expect(pageOf('content')!.slots).toMatchObject({ count: MAX_PROFILES })
+    expect(MORE_WAYS.length).toBeGreaterThanOrEqual(10); expect(STAGES).toBe(5)
   })
-  it('Ashutosh has only what he has said: his name, the goal, his activities and that he is real; everything else is empty', () => {
-    const given = ASHUTOSH_HOME.sections.flatMap((s) => [...s.fields, ...s.items.flatMap((i) => i.fields)]).filter((x) => x.value !== null).map((x) => `${x.label}=${x.value}`)
-    expect(given.sort()).toEqual(['Allowed activities=Content creation, gaming, development', 'Last updated=2026-11-21', 'Name=Ashutosh', 'Real or fictional=Real person'].sort())
-    expect(ASHUTOSH_HOME.goal).toBe(TOP_ONE); expect(ASHUTOSH_HOME.id).toBe(ASHUTOSH_ID)
+  it('every answer has its own key', () => {
+    const keys = PAGES.flatMap((p) => [...p.sections.flatMap((s) => s.fields.map((f) => keyOf(p.id, f.label))), ...(p.slots ? Array.from({ length: p.slots.count }, (_, i) => p.slots!.fields.map((f) => keyOf(p.id, f.label, i + 1))).flat() : [])])
+    expect(new Set(keys).size).toBe(keys.length); expect(keys.every((k) => /^[A-Za-z0-9._-]{1,90}$/.test(k))).toBe(true)
+    expect(keyOf('content', 'Handle', 3)).toBe('content.3.handle')
   })
-  it('a person nobody has written yet gets the empty page', () => {
-    expect(homeOf('other', 'Other').sections.every((s) => s.fields.every((x) => x.value === null))).toBe(true)
-    expect(homeOf(ASHUTOSH_ID, 'Ashutosh')).toBe(ASHUTOSH_HOME)
+  it('Ashutosh starts with only what he has said', () => {
+    expect(defaultsOf(ASHUTOSH_ID)).toEqual({ 'about.name': 'Ashutosh', 'about.real-or-fictional': 'Real person', 'about.allowed-activities': 'Content creation, gaming, development' })
+    expect(defaultsOf('someone-else')).toEqual({})
+  })
+})
+
+describe('the brief for an AI agent', () => {
+  const data: PersonData = { values: { 'content.1.handle': '@ash', 'stage.1.target': '1000', 'more.gaming-streams-tournaments-status': 'Thinking' }, entries: [
+    { id: 'a', kind: 'target' as const, at: '2026-11-21T08:00:00Z', data: { text: 'First 1000 subscribers', done: false } },
+    { id: 'b', kind: 'try' as const, at: '2026-11-21T09:00:00Z', way: 'content', data: { what: 'Daily shorts', result: 'Failed', lesson: 'No hook' } },
+    { id: 'c', kind: 'checkin' as const, at: '2026-11-21T20:00:00Z', data: { feeling: '3 · Okay', hours: 4, tomorrow: 'Film two videos' } }
+  ] }
+  it('has the goal, what is written, targets, tries and the check-ins; empty things are left out', () => {
+    const t = buildContext('Ashutosh', defaultsOf(ASHUTOSH_ID), data)
+    expect(t).toContain(`Goal: ${TOP_ONE}`); expect(t).toContain('- Name: Ashutosh'); expect(t).toContain('Profile 1 Handle: @ash'); expect(t).toContain('Stage 1: 1000')
+    expect(t).toContain('First 1000 subscribers'); expect(t).toContain('Daily shorts'); expect(t).toContain('tomorrow=Film two videos')
+    expect(t).not.toContain('Year of birth'); expect(t).not.toContain('## School')
+  })
+  it('keeps only the last check-ins', () => {
+    const many = Array.from({ length: 20 }, (_, i) => ({ id: `c${i}`, kind: 'checkin' as const, at: `2026-11-${String(i + 1).padStart(2, '0')}T08:00:00Z`, data: { hours: i } }))
+    expect(buildContext('X', {}, { values: {}, entries: many }, 5)).toContain('last 5')
   })
 })

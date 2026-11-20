@@ -46,6 +46,8 @@ export class PeopleStore {
   }
 
   async list(): Promise<PeopleState> { return this.view(await this.load()) }
+  /** Every account of every world (for the AI brief, which is asked by id). */
+  async listAll(): Promise<Person[]> { return (await this.load()).people }
 
   async create(name: string, planetId: string, country?: string): Promise<PeopleState> {
     const clean = String(name ?? '').replace(/\s+/g, ' ').trim()

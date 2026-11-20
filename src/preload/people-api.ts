@@ -5,5 +5,11 @@ import { IpcChannels, type PeopleApi } from '../shared/ipc-contract'
 export const peopleApi: PeopleApi = {
   list: () => ipcRenderer.invoke(IpcChannels.PeopleList),
   create: (name, planetId, country) => ipcRenderer.invoke(IpcChannels.PeopleCreate, { name, planetId, country }),
-  setActive: (id) => ipcRenderer.invoke(IpcChannels.PeopleSetActive, id)
+  setActive: (id) => ipcRenderer.invoke(IpcChannels.PeopleSetActive, id),
+  data: (personId) => ipcRenderer.invoke(IpcChannels.PeopleData, personId),
+  setValue: (personId, key, value) => ipcRenderer.invoke(IpcChannels.PeopleSetValue, { personId, key, value }),
+  addEntry: (personId, entry) => ipcRenderer.invoke(IpcChannels.PeopleAddEntry, { personId, entry }),
+  updateEntry: (personId, entryId, patch) => ipcRenderer.invoke(IpcChannels.PeopleUpdateEntry, { personId, entryId, patch }),
+  removeEntry: (personId, entryId) => ipcRenderer.invoke(IpcChannels.PeopleRemoveEntry, { personId, entryId }),
+  context: (personId) => ipcRenderer.invoke(IpcChannels.PeopleContext, personId)
 }
