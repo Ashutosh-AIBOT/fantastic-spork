@@ -14,6 +14,9 @@
   "arxiv-org": {
     "status": "custom"
   },
+  "boxofficemojo-com": {
+    "status": "blocked"
+  },
   "crates-io": {
     "status": "custom"
   },
@@ -32,6 +35,9 @@
   "huggingface-co": {
     "status": "custom"
   },
+  "imdb-com": {
+    "status": "blocked"
+  },
   "internshala": {
     "status": "custom"
   },
@@ -40,6 +46,9 @@
   },
   "lobste-rs": {
     "status": "custom"
+  },
+  "netflix-com": {
+    "status": "blocked"
   },
   "news-google-com": {
     "status": "blocked"
@@ -56,6 +65,9 @@
   "remoteok": {
     "status": "custom"
   },
+  "reuters-com": {
+    "status": "blocked"
+  },
   "sparktoro-com": {
     "status": "blocked"
   },
@@ -70,5 +82,8 @@
   },
   "workingnomads": {
     "status": "custom"
+  },
+  "x-com": {
+    "status": "blocked"
   }
 }

@@ -8872,7 +8872,7 @@
       "url": "https://www.boxofficemojo.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "bprd-nic-in",
@@ -32524,7 +32524,7 @@
       "url": "https://www.imdb.com/chart/moviemeter/",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "imec-int-com",
@@ -45304,7 +45304,7 @@
       "url": "https://www.naukri.com",
       "kind": "job",
       "domain": null,
-      "status": "custom"
+      "status": "blocked"
     },
     {
       "id": "naukri-com",
@@ -46114,7 +46114,7 @@
       "url": "https://www.netflix.com/tudum/top10",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "netflixtechblog-com",
@@ -57742,7 +57742,7 @@
       "url": "https://www.reuters.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "reutersinstitute-politics-ox-ac-uk",
@@ -73966,7 +73966,7 @@
       "id": "workingnomads",
       "name": "Working Nomads",
       "host": "workingnomads.com",
-      "url": "https://workingnomads.com",
+      "url": "https://www.workingnomads.com",
       "kind": "job",
       "domain": null,
       "status": "custom"
@@ -74707,7 +74707,7 @@
       "url": "https://x.com/explore/tabs/trending",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "xanadu-ai",

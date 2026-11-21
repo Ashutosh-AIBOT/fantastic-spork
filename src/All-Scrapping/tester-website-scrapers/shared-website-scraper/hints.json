@@ -678,6 +678,21 @@
     "disrupt-africa-com": {
       "feedUrl": "https://disrupt-africa.com/feed/",
       "note": "Disrupt Africa: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "x-com": {
+      "reason": "Blocked: robots.txt disallows automated reading of this website."
+    },
+    "reuters-com": {
+      "reason": "Blocked: robots.txt disallows automated reading of this website."
+    },
+    "boxofficemojo-com": {
+      "reason": "Blocked: robots.txt disallows automated reading of this website."
+    },
+    "imdb-com": {
+      "reason": "Blocked: robots.txt disallows automated reading of this website."
+    },
+    "netflix-com": {
+      "reason": "Blocked: robots.txt disallows automated reading of this website."
     }
   }
 }
