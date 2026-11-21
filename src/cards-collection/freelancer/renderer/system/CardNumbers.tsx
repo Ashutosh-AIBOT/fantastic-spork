@@ -31,7 +31,7 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
             <tr key={s.id} data-testid={`num-row-${s.id}`} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
               <td style={{ padding: '6px 4px' }}><b>{s.name}</b> <small className="powers-hint">{s.host}</small></td><td>{st?.total ?? '–'}</td><td>{st?.new7d[0] ?? '–'}</td><td>{st ? ago(st.lastNewAt) : 'not read yet'}</td>
               <td>{st ? <span style={{ color: DOT[st.health] }}>● {st.health}</span> : '–'}</td>
-              <td><button type="button" className="powers-open" onClick={() => useSuiteControlStore.getState().openSuite({ suiteId: 'website-control', projectId: 'global', projectName, siteId: s.id })}>Control</button></td></tr>) })}</tbody>
+              <td><button type="button" className="powers-open" onClick={() => useSuiteControlStore.getState().openSuite({ suiteId: 'website-control', projectId: 'global', projectName, siteId: s.id, siteName: s.name })}>Control</button></td></tr>) })}</tbody>
         </table>)}
       {on.length > 12 ? <button type="button" className="powers-open" onClick={() => setMore((m) => !m)}>{more ? 'Show fewer' : `Show all ${on.length}`}</button> : null}
     </div>
