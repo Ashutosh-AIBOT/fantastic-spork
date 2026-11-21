@@ -3,7 +3,7 @@ import type { DashboardProject } from '../../shared/dashboard-contract'
 import { buildIndex, rowOn, summarize, toggle, type Overrides, type ScopeIndex } from '../../shared/scraping'
 import { setPower } from '../../shared/powers'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
-import { loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
+import { hintOf, loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { SystemCards } from '../system/system-cards'
 
@@ -43,6 +43,8 @@ export function siteFacts(id: string): { links: number; india: boolean } {
   try { const s = loadSources(id); return { links: s.length, india: s.some((x) => x.india) } } catch { return { links: 0, india: false } }
 }
 
+/** What is known by hand about a website: what it really gives, or why it is not read. */
+const hintFacts = (siteId: string): { note?: string; reason?: string } => { const h = hintOf(siteId); return { ...(h?.note ? { note: h.note } : {}), ...(h?.reason ? { reason: h.reason } : {}) } }
 const ok = <T>(value: T): CollectionsResult<T> => ({ ok: true, value })
 const fail = (err: unknown): CollectionsResult<never> => ({ ok: false, error: err instanceof Error ? err.message : String(err) })
 const KEY = /^(g:\d{2}|d:\d{3}|[sr]:[a-z0-9-]+)$/
@@ -76,7 +78,7 @@ export function createScrapingHandlers(store: Store, onChanged: (p: DashboardPro
         // Every row of the sources in this domain is one item with its own switch (a card of the system: the rows of its own section).
         const ids = system?.has(projectId) ? system.siteIds(projectId) : index.rowsOfDomain?.get(domain) ?? []
         const status = new Map(registry.sites.map((s) => [s.id, s.status]))
-        return ok(ids.map((id) => rowMetaOf(id)).filter((r): r is RowMeta => Boolean(r)).map((r) => ({ id: r.id, key: `r:${r.id}`, name: r.name, host: r.host, status: status.get(r.host) ?? 'pending', on: system?.has(projectId) ? o[`r:${r.id}`] === 'on' : rowOn(o, index, r.id), links: 1, india: r.india, url: r.url, section: r.section })))
+        return ok(ids.map((id) => rowMetaOf(id)).filter((r): r is RowMeta => Boolean(r)).map((r) => ({ id: r.id, key: `r:${r.id}`, name: r.name, host: r.host, status: status.get(r.host) ?? 'pending', ...hintFacts(r.host), on: system?.has(projectId) ? o[`r:${r.id}`] === 'on' : rowOn(o, index, r.id), links: 1, india: r.india, url: r.url, section: r.section })))
       } catch (e) { return fail(e) }
     },
     async links(siteId: string): Promise<CollectionsResult<ScrapingLink[]>> {

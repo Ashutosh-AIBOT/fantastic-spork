@@ -1,4 +1,5 @@
 import { contentHash } from '../store/hash'
+import type { SiteHint } from '../hints'
 import type { SiteMemory } from '../state/site-state'
 import type { ScrapeContext, ScrapeItem, SiteScraper, SiteSummaryRecord } from '../types'
 import { readOne, type Make, type Part } from './read-one'
@@ -22,7 +23,7 @@ async function viaRecipe(ctx: ScrapeContext, feedUrl: string, etag: string | und
  * With a memory it learns: the feed address that worked (read with If-None-Match / If-Modified-Since next time) and that a site has no feed (not searched for a week).
  * Politeness (robots, rate limit) is in `http`; a refused page is reported as blocked, an empty one as nothing found. A login or human check page is not read.
  */
-export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>, links: readonly string[] = [], memory?: SiteMemory): SiteScraper {
+export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>, links: readonly string[] = [], memory?: SiteMemory, hint?: SiteHint): SiteScraper {
   const all = [...new Set([site.url, ...links])]
   return {
     id: site.id,
@@ -31,11 +32,12 @@ export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>
       const make: Make = (i) => ({ title: i.title, url: i.url, publishedAt: i.publishedAt, snippet: i.snippet.slice(0, 280), sourceId: site.id, siteId: site.id, hash: contentHash([site.id, i.url]), fetchedAt: stamp, ...(i.author ? { author: i.author } : {}) })
       const st = (await memory?.get()) ?? {}
       const fresh = (st.recipe?.learnedAt ?? 0) > ctx.now() - WEEK
-      if (st.recipe?.feedUrl && fresh) {
+      const known = hint?.feedUrl ?? (fresh ? st.recipe?.feedUrl : undefined) // a feed address given by hand is always tried first
+      if (known) {
         try {
-          const r = await viaRecipe(ctx, st.recipe.feedUrl, st.etag, st.lastModified, make)
+          const r = await viaRecipe(ctx, known, st.recipe?.feedUrl === known ? st.etag : undefined, st.recipe?.feedUrl === known ? st.lastModified : undefined, make)
           if (r?.unchanged) return { items: [], rung: 'feed', health: 'healthy', unchanged: true, reason: 'Not changed since the last read.' }
-          if (r) { await memory?.patch({ etag: r.etag, lastModified: r.lastModified }); return { items: r.items, rung: 'feed', health: 'healthy' } }
+          if (r) { await memory?.patch({ etag: r.etag, lastModified: r.lastModified, recipe: { feedUrl: known, rung: 'feed', learnedAt: ctx.now() } }); return { items: r.items, rung: 'feed', health: 'healthy' } }
         } catch { /* the learned address failed: search again below */ }
         await memory?.patch({ recipe: undefined, etag: undefined, lastModified: undefined })
       }

@@ -21,6 +21,8 @@ export interface ServiceDeps {
   sites: readonly SiteSummaryRecord[]
   /** Sites with no scraper of their own (read by the generic reader): run only while `scopeOn` says so. */
   pool?: readonly SiteSummaryRecord[]
+  /** Websites that are shown (their control page says why) but never read: blocked ones and tools with no public data. */
+  idle?: readonly SiteSummaryRecord[]
   scopeOn?: (siteId: string) => boolean
   /** Is a website listed in this domain? Default: only where it is registered. */
   inDomain?: (siteId: string, domain: number) => boolean
@@ -30,6 +32,8 @@ export interface ServiceDeps {
   scheduleOf?: (siteId: string) => Schedule
   /** What the reader has learned about each site (feed address, reading rate); with it a site's rate follows how often it has news, wherever `adaptive` says the owner has no rule of their own. */
   state?: StateStore; adaptive?: (siteId: string) => boolean
+  /** How many items a site keeps (50 by default for a website read by the generic reader). */
+  latestOf?: (siteId: string) => number | undefined
   /** The numbers of each site for the dashboards, updated after every run. */
   stats?: StatsStore
   /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
@@ -43,7 +47,7 @@ export function createScraperService(deps: ServiceDeps) {
   const now = deps.now ?? Date.now
   const startedAt = now()
   const running = new Set<string>()
-  const byId = new Map([...deps.sites, ...(deps.pool ?? [])].map((s) => [s.id, s]))
+  const byId = new Map([...deps.sites, ...(deps.pool ?? []), ...(deps.idle ?? [])].map((s) => [s.id, s])); const idleIds = new Set((deps.idle ?? []).map((s) => s.id))
   const learned = createLearned({ state: deps.state, adaptive: deps.adaptive, scheduleOf: deps.scheduleOf, now })
   const plan = (id: string): Schedule => learned.plan(id)
   const poolIds = new Set((deps.pool ?? []).map((s) => s.id))
@@ -60,11 +64,11 @@ export function createScraperService(deps: ServiceDeps) {
   }
   const runOne = async (siteId: string): Promise<void> => {
     const s = byId.get(siteId)
-    if (!s || running.has(siteId)) return
+    if (!s || idleIds.has(siteId) || running.has(siteId)) return
     running.add(siteId)
     try {
       const scraper = await deps.load(siteId)
-      const site = { ...s, schedule: plan(s.id), latestN: poolIds.has(s.id) ? 50 : 100, killSwitch: false, sources: [] } as unknown as SiteRecord
+      const site = { ...s, schedule: plan(s.id), latestN: deps.latestOf?.(s.id) ?? (poolIds.has(s.id) ? 50 : 100), killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
       const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
       await learned.after(siteId, run)
@@ -94,13 +98,12 @@ export function createScraperService(deps: ServiceDeps) {
     /** Delete the stored items of websites that are off for everyone. */
     prune: (drop: ReadonlySet<string>): Promise<number> => deps.store.prune(drop),
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
-    /** A test read of one website: nothing is saved and no run is logged (see `probe.ts`). */
+    /** A test read: nothing is saved, no run is logged (`probe.ts`). */
     probe: (siteId: string) => { const s = byId.get(siteId); return s ? probeSite({ load: deps.load, http: deps.http, now }, s, plan(siteId)) : Promise.resolve(null) },
     /** Everything the control page of one website shows: its row, numbers, what the reader learned and the schedule in force. */
     async detail(siteId: string) {
-      const s = byId.get(siteId); if (!s) return null
-      const row = await rowOf(s, poolIds.has(siteId) ? deps.scopeOn?.(siteId) ?? false : !(await loadOff()).has(siteId))
-      return { row, stats: (await deps.stats?.get(siteId)) ?? null, learned: await learned.of(siteId), plan: plan(siteId), adaptive: deps.adaptive?.(siteId) ?? false }
+      const s = byId.get(siteId); const row = s && await rowOf(s, poolIds.has(siteId) ? deps.scopeOn?.(siteId) ?? false : !(await loadOff()).has(siteId))
+      return row ? { row, stats: (await deps.stats?.get(siteId)) ?? null, learned: await learned.of(siteId), plan: plan(siteId), adaptive: deps.adaptive?.(siteId) ?? false } : null
     },
     /** The numbers of these websites (total, new a day, health) for a dashboard; a site never read is left out. */
     stats: (ids: readonly string[]) => deps.stats?.many(ids, now()) ?? Promise.resolve({} as Record<string, SiteStats>),

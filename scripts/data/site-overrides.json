@@ -1,4 +1,13 @@
 {
+  "ads-google-com": {
+    "status": "blocked"
+  },
+  "alsoasked-com": {
+    "status": "tool"
+  },
+  "answerthepublic-com": {
+    "status": "tool"
+  },
   "arbeitnow": {
     "status": "custom"
   },
@@ -17,7 +26,19 @@
   "jobicy": {
     "status": "custom"
   },
+  "pageviews-wmcloud-org": {
+    "status": "custom"
+  },
   "remoteok": {
+    "status": "custom"
+  },
+  "sparktoro-com": {
+    "status": "blocked"
+  },
+  "trendhunter-com": {
+    "status": "blocked"
+  },
+  "trends-google-com": {
     "status": "custom"
   },
   "weworkremotely": {

@@ -8,7 +8,7 @@ import type { ScopeApi } from './scope-api'
 import { useSites } from './use-scraping'
 
 type Show = 'all' | 'on' | 'off'
-const STATUS: Record<string, string> = { pending: 'Not read yet', custom: 'Own reader', blocked: 'Blocked' }
+const STATUS: Record<string, string> = { pending: 'Not read yet', custom: 'Own reader', blocked: 'Blocked', tool: 'Tool only' }
 
 function Row({ api, site, busy, extra, onToggle }: { api: ScopeApi; site: ScrapingSite; busy: boolean; extra?: (s: ScrapingSite) => React.ReactNode; onToggle: (on: boolean) => void }): React.JSX.Element {
   const [open, setOpen] = useState(false)
@@ -18,7 +18,7 @@ function Row({ api, site, busy, extra, onToggle }: { api: ScopeApi; site: Scrapi
       <span className="powers-name"><b>{site.name}</b><small className="powers-reason">{site.india ? '🇮🇳 ' : ''}{site.host}{site.section ? <> · {site.section.replace(/^[^\p{L}\p{N}]+/u, '')}</> : null}{site.key?.startsWith('r:') && site.url ? <> · <a href={site.url} target="_blank" rel="noreferrer">{site.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)}</a></> : site.links ? <> · <button type="button" className="powers-open" aria-expanded={open} onClick={() => setOpen(!open)}>{site.links} link{site.links === 1 ? '' : 's'}</button></> : null}</small>{open ? <LinkList api={api} siteId={site.id} /> : null}{extra?.(site)}</span>
       <span className={`powers-pill${site.status === 'blocked' ? ' powers-pill--bad' : ''}`}>{STATUS[site.status] ?? site.status}</span>
       <button type="button" className="powers-open" data-testid={`control-${site.id}`} title="Schedule, power, logs and what was scraped for this website" onClick={() => useSuiteControlStore.getState().openSuite({ suiteId: 'website-control', projectId: 'global', projectName: site.name, siteId: site.id, siteName: site.name })}>Control</button>
-      <TriSwitch state={site.on ? 'all' : 'none'} label={`${site.name} follow`} disabled={busy || site.status === 'blocked'} onChange={onToggle} />
+      <TriSwitch state={site.on ? 'all' : 'none'} label={`${site.name} follow`} disabled={busy || site.status === 'blocked' || site.status === 'tool'} onChange={onToggle} />
     </li>
   )
 }

@@ -29,3 +29,16 @@ describe('the agent of one website', () => {
   })
   it('the facts say what is not known', () => { expect(factsOf({ detail: { ...detail, lastRun: null, learned: {}, stats: null, itemCount: 0 }, items: [], runs: [] }, now)).toContain('It has not been read yet.') })
 })
+
+describe('the agent of a trending website and of a website that is not read', () => {
+  it('lists the top of its ranking with the numbers and the country, newest day first', async () => {
+    const ranked = [{ title: 'Grand Theft Auto VI', url: 'https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI', publishedAt: '2026-11-19T00:00:00Z', fetchedAt: '2026-11-20', snippet: '', metric: { label: 'views', value: '750,227' }, rank: 3, tag: 'EN' }, { title: 'Old page', url: 'https://en.wikipedia.org/wiki/Old', publishedAt: '2026-11-18T00:00:00Z', fetchedAt: '2026-11-19', snippet: '', metric: { label: 'views', value: '1' }, rank: 1, tag: 'EN' }]
+    const out = await askSite(make('what is the most viewed today?', { items: ranked }))
+    expect(out).toContain('Top in EN'); expect(out).toContain('#3 Grand Theft Auto VI — 750,227 views [EN]'); expect(out.indexOf('Grand Theft')).toBeLessThan(out.indexOf('Old page'))
+  })
+  it('a blocked or tool-only website says why it is not read, and its facts say so to an AI', async () => {
+    const blocked = { ...detail, reason: 'Blocked: robots.txt disallows all automated reading.' }
+    expect(await askSite(make('what is new?', { detail: blocked }))).toContain('is not read. Blocked: robots.txt')
+    expect(factsOf({ detail: blocked, items: [], runs: [] }, now)).toContain('It is NOT read: Blocked: robots.txt')
+  })
+})

@@ -83,3 +83,32 @@ describe('the numbers a dashboard reads (stats)', () => {
     expect(Object.keys(await store.many(['s1', 'never'], at('2026-11-19')))).toEqual(['s1'])
   })
 })
+
+describe('hints written by hand', () => {
+  it('a feed address given by hand is read at once (one request), also when nothing was learned yet', async () => {
+    const asked: string[] = []; const mem = memoryOf()
+    const get: PoliteHttp['get'] = async (url) => { asked.push(url); return ok(FEED, { etag: '"h1"' }, url) }
+    const out = await createGenericScraper(SITE, [], mem, { feedUrl: 'https://demo.example.org/blog/feed' }).scrape(ctxOf(get))
+    expect(asked).toEqual(['https://demo.example.org/blog/feed']); expect(out).toMatchObject({ rung: 'feed', health: 'healthy' }); expect(out.items).toHaveLength(1)
+    expect(mem.peek().recipe).toMatchObject({ feedUrl: 'https://demo.example.org/blog/feed' }); expect(mem.peek().etag).toBe('"h1"')
+  })
+  it('a hint whose feed stopped working falls back to the search for a feed', async () => {
+    const get: PoliteHttp['get'] = async (url) => (url.endsWith('/blog/feed') ? { status: 404, body: '', finalUrl: url, contentType: '' } : url.endsWith('/rss.xml') ? ok(FEED, {}, url) : ok(HOME))
+    const out = await createGenericScraper(SITE, [], memoryOf(), { feedUrl: 'https://demo.example.org/blog/feed' }).scrape(ctxOf(get))
+    expect(out.items).toHaveLength(1)
+  })
+  it('the hints file matches the registry: a reason only where the site is blocked or tool only, feed addresses are https, rates are sane', async () => {
+    const { registry } = await import('../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper')
+    const hints = (await import('../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/hints.json')).default.sites as Record<string, { feedUrl?: string; reason?: string; schedule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number }; latestN?: number }>
+    const status = new Map(registry.sites.map((s) => [s.id, s.status]))
+    for (const [id, h] of Object.entries(hints)) {
+      expect(status.has(id), id).toBe(true)
+      if (h.reason) { expect(['blocked', 'tool'], id).toContain(status.get(id)); expect(h.feedUrl ?? h.schedule, id).toBeUndefined() } else expect(['blocked', 'tool'], id).not.toContain(status.get(id))
+      if (h.feedUrl) expect(h.feedUrl.startsWith('https://'), id).toBe(true)
+      if (h.schedule) { expect(h.schedule.timesPerDay).toBeGreaterThanOrEqual(1); expect(h.schedule.timesPerDay).toBeLessThanOrEqual(24); expect(h.schedule.windowEndHour).toBeGreaterThan(h.schedule.windowStartHour) }
+    }
+    for (const id of ['ads-google-com', 'sparktoro-com', 'trendhunter-com']) expect(status.get(id)).toBe('blocked')
+    for (const id of ['alsoasked-com', 'answerthepublic-com']) expect(status.get(id)).toBe('tool')
+    for (const id of ['trends-google-com', 'pageviews-wmcloud-org']) expect(status.get(id)).toBe('custom')
+  })
+})

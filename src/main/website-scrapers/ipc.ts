@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
-  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, createStateStore, createStatsStore, registry,
+  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, createStateStore, createStatsStore, hintOf, registry,
   type PoliteHttp, type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
@@ -46,8 +46,12 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   void probePageFromEnv(userData)
   const contact = createContact(io)
   const states = createStateStore(io); const stats = createStatsStore(io)
-  const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
-  const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 0 && s.status !== 'custom' && s.status !== 'blocked') as SiteSummaryRecord[]
+  // The job portals run on their own; every website of the domains (also the ones with a reader of their own) runs only while it is switched on.
+  const sites = registry.sites.filter((s) => s.status === 'custom' && s.kind === 'job' && loaders[s.id]) as SiteSummaryRecord[]
+  const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 0 && s.status !== 'blocked' && s.status !== 'tool') as SiteSummaryRecord[]
+  const idle = registry.sites.filter((s) => s.kind === 'source' && (s.status === 'blocked' || s.status === 'tool')) as SiteSummaryRecord[]
+  /** The schedule in force: the owner's rule; else a rate worth more than the adaptive one (a hint, like an hourly feed); else the default, which adapts. */
+  const ruleFor = (id: string): { rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number }; from: 'default' | 'group' | 'domain' | 'site' } => { const r = scope?.ruleOf(id) ?? { rule: { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }, from: 'default' as const }; const h = hintOf(id)?.schedule; return r.from === 'default' && h ? { rule: h, from: 'default' } : r }
   let scope: GlobalScope | null = null
   let service: ScraperService | null = null
   let timer: ReturnType<typeof setInterval> | null = null
@@ -57,8 +61,8 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     let fetcher: PoliteHttp | null = null
     const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, 4); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
     service = createScraperService({
-      http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }, state: states, stats, adaptive: (id) => (scope?.ruleOf(id).from ?? 'default') === 'default',
-      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
+      http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
+      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id), hintOf(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
@@ -72,8 +76,8 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   /** One website's control data (its row, numbers, what was learned, the schedule in force), or null when there is no such website. */
   const siteDetail = async (id: string): Promise<ScraperSiteDetail | null> => {
     await ready; const d = await get().detail(id); if (!d) return null
-    const { row, stats, learned, adaptive } = d; const rule = scope?.ruleOf(id) ?? { rule: d.plan, from: 'default' as const }
-    return { id: row.id, name: row.name, host: row.host, url: row.url, domain: row.domain, on: row.enabled, running: row.running, health: row.health, lastRun: row.lastRun, nextRunAt: row.nextRunAt, itemCount: row.itemCount, stats, adaptive,
+    const { row, stats, learned, adaptive } = d; const rule = ruleFor(id)
+    return { id: row.id, name: row.name, host: row.host, url: row.url, domain: row.domain, on: row.enabled, running: row.running, health: row.health, lastRun: row.lastRun, nextRunAt: row.nextRunAt, itemCount: row.itemCount, stats, adaptive, status: row.status, note: hintOf(id)?.note, reason: hintOf(id)?.reason,
       learned: { feedUrl: learned.recipe?.feedUrl, noFeed: learned.recipe?.noFeed, rung: learned.recipe?.rung, times: learned.times, restUntil: learned.restUntil, lastNewAt: learned.lastNewAt }, rule: { ...(adaptive && learned.times ? { ...rule.rule, timesPerDay: learned.times } : rule.rule), from: rule.from } }
   }
   handleInvoke(IpcChannels.WebsiteScrapersSite, (id: string) => reply(() => siteDetail(siteOf(String(id)))))
@@ -83,7 +87,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     return askSite({ message: String(p?.message ?? ''), detail, items: await svc.items(id), runs: await svc.runs(id), chat: opts.chat,
       act: { runNow: async () => { svc.refresh([id]) }, setOn: async (on) => { await scope?.toggle(`s:${id}`, on); get() }, setTimes: async (n) => { await scope?.setRule(`s:${id}`, { timesPerDay: n, windowStartHour: 6, windowEndHour: 22 }) } } })
   }))
-  handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; return get().probe(siteOf(String(id))) }))
+  handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; const sid = siteOf(String(id)); const why = hintOf(sid)?.reason; if (why) return { rung: 'none', health: 'blocked', reason: why, count: 0, titles: [] }; return get().probe(sid) }))
   handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; const asked = Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []
     const byId = await get().stats([...new Set(asked.map(siteOf))]); return Object.fromEntries(asked.filter((i) => byId[siteOf(i)]).map((i) => [i, byId[siteOf(i)]])) // keyed by what was asked (a row of a card shows its website's numbers)
   }))

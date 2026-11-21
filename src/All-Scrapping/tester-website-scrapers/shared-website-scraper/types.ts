@@ -1,5 +1,6 @@
 export type SiteKind = 'source' | 'job'
-export type SiteStatus = 'pending' | 'custom' | 'done' | 'blocked'
+/** `blocked`: the site refuses automated reading (robots, 403) and is never read. `tool`: a tool with no public data (an account is needed) and is not read either. */
+export type SiteStatus = 'pending' | 'custom' | 'done' | 'blocked' | 'tool'
 export type Health = 'healthy' | 'degraded' | 'broken' | 'blocked'
 export type Rung = 'api' | 'feed' | 'structured' | 'listing' | 'selectors' | 'browser'
 export interface ScrapeItem {
@@ -7,6 +8,8 @@ export interface ScrapeItem {
   sourceId: string; siteId: string; hash: string; fetchedAt: string
   /** Key facts some pages give besides the title: who wrote it and in which language. */
   author?: string; lang?: string
+  /** A number the website gives with the item ("10000+ searches", "3.9M views"), its place in the website's own ranking, and a short group label (a country like "IN"). */
+  metric?: { label: string; value: string }; rank?: number; tag?: string
 }
 export interface JobItem extends ScrapeItem {
   company: string; location: string; remote: boolean

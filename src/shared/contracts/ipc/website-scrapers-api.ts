@@ -11,7 +11,11 @@ export interface ScraperSiteRow {
   enabled: boolean; running: boolean; health: { health: ScraperHealth; reason?: string }
   lastRun: ScraperRun | null; nextRunAt: number; itemCount: number
 }
-export interface ScraperItem { title: string; url: string; publishedAt: string | null; snippet: string; fetchedAt: string; company?: string; location?: string }
+export interface ScraperItem {
+  title: string; url: string; publishedAt: string | null; snippet: string; fetchedAt: string; company?: string; location?: string
+  /** What the website gives with the item: a number ("10000+ searches"), its place in the website's own ranking, a group label ("IN"). */
+  metric?: { label: string; value: string }; rank?: number; tag?: string
+}
 
 export interface ScraperStats { total: number; new7d: number[]; day: string; lastNewAt: number | null; lastRunAt: number | null; rung: string | null; health: ScraperHealth }
 export interface ScraperSiteDetail {
@@ -23,6 +27,8 @@ export interface ScraperSiteDetail {
   /** The schedule in force and where it comes from (a rule of the owner's, or the default that adapts). */
   rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }
   adaptive: boolean
+  /** The registry status and what is known by hand: what the website really gives, or why it is not read. */
+  status?: string; note?: string; reason?: string
 }
 export interface ContactStatus { url: string; ok: boolean; source: 'setting' | 'env' | 'none' }
 export interface ReaderCandidate { id: string; name: string; host: string; url: string; domain: number | null; need: 'no-feed' | 'broken'; why: string }

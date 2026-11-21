@@ -1,0 +1,15 @@
+{
+  "id": "trends-google-com",
+  "name": "Google Trends",
+  "host": "trends.google.com",
+  "method": "feed",
+  "endpoint": "https://trends.google.com/trending/rss",
+  "params": { "geo": "US, IN" },
+  "latestN": 100,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "unknown",
+  "needsAccount": false,
+  "quirks": ["every item of the feed links to the feed itself: the item link is its first news story", "only the public Trending now feed is read; /explore is disallowed by robots.txt and is never fetched"],
+  "status": "custom"
+}

@@ -76,6 +76,8 @@ export interface ScrapingSite {
   /** Only on the global page: how the last read went, when the next is due, how many items are kept. */
   /** Global page only: the rule this website follows and where it comes from. */
   rule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }
+  /** What the website really gives (one line), or why it is not read (blocked, tool only). */
+  note?: string; reason?: string
   run?: { at: number | null; outcome: string | null; items: number; health: string; reason?: string; nextRunAt: number; running: boolean }
 }
 

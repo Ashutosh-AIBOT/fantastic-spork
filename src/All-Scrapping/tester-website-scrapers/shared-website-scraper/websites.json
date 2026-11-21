@@ -1339,7 +1339,7 @@
       "url": "https://ads.google.com/home/tools/keyword-planner/",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "ads-microsoft-com",
@@ -2815,7 +2815,7 @@
       "url": "https://alsoasked.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "alternativeto-net",
@@ -3553,7 +3553,7 @@
       "url": "https://answerthepublic.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "ansys-com",
@@ -50983,7 +50983,7 @@
       "url": "https://pageviews.wmcloud.org/topviews/",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "paho-org",
@@ -63043,7 +63043,7 @@
       "url": "https://sparktoro.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "spatialsource-com-au",
@@ -69424,7 +69424,7 @@
       "url": "https://www.trendhunter.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "trendlyne-com",
@@ -69451,7 +69451,7 @@
       "url": "https://trends.google.com/trends/",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "trends-pinterest-com",
