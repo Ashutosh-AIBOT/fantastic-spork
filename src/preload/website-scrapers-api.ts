@@ -22,6 +22,7 @@ export const websiteScrapersApi: WebsiteScrapersApi = {
   ask: (siteId, message) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersAsk, { siteId, message }),
   probe: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersProbe, siteId),
   readNow: (siteIds) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersReadNow, siteIds),
+  page: (req) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersPage, req),
   day: (siteIds, day) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersDay, { siteIds, day }),
   days: (siteIds) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersDays, siteIds),
   cardSchedule: (siteIds) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersCardSchedule, siteIds),

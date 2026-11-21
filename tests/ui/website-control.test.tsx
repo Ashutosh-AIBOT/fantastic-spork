@@ -11,6 +11,7 @@ let api: Record<string, ReturnType<typeof vi.fn>>
 beforeEach(() => {
   api = {
     site: vi.fn(() => ok(detail())), runs: vi.fn(() => ok([{ at: Date.now() - 600_000, outcome: 'ok', rung: 'feed', items: 12, newItems: 3, durationMs: 800 }, { at: Date.now() - 86_400_000, outcome: 'blocked', rung: null, items: 0, newItems: 0, durationMs: 90, reason: 'The site answered 403.' }])),
+    page: vi.fn((r: { q?: string; page?: number }) => ok(r.q ? { items: [], total: 0, page: 1, pages: 1, pageSize: 25, tags: [] } : { items: [{ siteId: 'demo-site', title: 'First story', url: 'https://demo.example.org/a', publishedAt: '2026-11-20', snippet: 'About a', fetchedAt: '2026-11-20T10:00:00.000Z', hash: 'h' }], total: 60, page: r.page ?? 1, pages: 3, pageSize: 25, tags: [] })),
     items: vi.fn(() => ok([{ title: 'First story', url: 'https://demo.example.org/a', publishedAt: '2026-11-20', snippet: 'About a', fetchedAt: '2026-11-20' }])),
     run: vi.fn(() => ok(null)), scopeToggle: vi.fn(() => ok({})), setRule: vi.fn(() => ok({}))
   }
@@ -45,8 +46,9 @@ describe('Website Control (one website)', () => {
     render(<WebsiteControlPanel siteId="demo-site" />); fireEvent.click(await screen.findByRole('tab', { name: /Logs/ }))
     expect(screen.getAllByTestId('wc-log-row')).toHaveLength(2); expect(screen.getByText('The site answered 403.')).toBeTruthy()
     fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'bad' } }); expect(screen.getAllByTestId('wc-log-row')).toHaveLength(1)
-    fireEvent.click(screen.getByRole('tab', { name: /Scraped/ })); expect(screen.getAllByTestId('wc-item')).toHaveLength(1)
-    fireEvent.change(screen.getByLabelText('Search scraped items'), { target: { value: 'zzz' } }); expect(screen.getByText('Nothing matches.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: /Scraped/ })); expect(await screen.findAllByTestId('stored-row')).toHaveLength(1); expect(screen.getByTestId('stored-page').textContent).toContain('Page 1 of 3')
+    fireEvent.click(screen.getByRole('button', { name: /Next/ })); expect(await screen.findByText(/Page 2 of 3/)).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Search stored data'), { target: { value: 'zzz' } }); expect(await screen.findByText('Nothing matches.')).toBeTruthy()
   })
   it('says so when the website is not in the list', async () => {
     api.site.mockImplementation(() => ok(null)); render(<WebsiteControlPanel siteId="gone" />)

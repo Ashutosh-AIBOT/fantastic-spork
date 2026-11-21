@@ -31,7 +31,7 @@ export function WebsiteControlPanel({ siteId, siteName, projectName = '', onClos
           {site.error ? <p role="alert" className="nk-error">{site.error}</p> : null}
           {site.missing ? <p className="nk-empty">This website is not in the list.</p> : !d ? <p className="nk-empty">Loading…</p>
             : tab === 'overview' ? <OverviewTab d={d} /> : tab === 'schedule' ? <ScheduleTab key={d.rule.timesPerDay + d.rule.from} d={d} busy={site.busy} onSave={(r) => void site.setRule(r)} />
-            : tab === 'powers' ? <PowersTab d={d} busy={site.busy} onToggle={(on) => void site.setOn(on)} /> : tab === 'logs' ? <LogsTab runs={site.runs} /> : <ItemsTab items={site.items} />}
+            : tab === 'powers' ? <PowersTab d={d} busy={site.busy} onToggle={(on) => void site.setOn(on)} /> : tab === 'logs' ? <LogsTab runs={site.runs} /> : <ItemsTab siteId={site.detail?.id ?? siteId} version={site.items.length} />}
         </main>
       </div>
     </section>

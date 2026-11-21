@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import type { ScopeApi } from '../add-power/scope-api'
 import { DayFilter, todayKey } from './DayFilter'
+import { StoredTable } from '../../../../All-Scrapping/tester-website-scrapers/website-control/renderer/StoredTable'
 import { ReadAllNow } from './ReadAllNow'
 import { ScheduleBar } from './ScheduleBar'
 import { SiteTiles, tilesOf } from './SiteTiles'
@@ -42,6 +43,7 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
       {Object.keys(items).length === 0 ? <p className="powers-empty" data-testid="nothing-that-day">{day === todayKey() ? 'Nothing has been read today yet. Press Read all now, or set “Reads by itself” above.' : 'Nothing was read on this day.'}</p> : null}
       <TrendingBoards items={items} names={names} />
       <SiteTiles tiles={tiles} stats={n.stats} items={items} projectName={projectName} onRun={(h) => void window.api.websiteScrapers.readNow([h])} />
+      <StoredTable siteIds={readable} version={n.total} names={names} />
     </div>
   )
 }

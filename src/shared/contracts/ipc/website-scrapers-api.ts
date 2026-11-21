@@ -30,6 +30,7 @@ export interface ScraperSiteDetail {
   /** The registry status and what is known by hand: what the website really gives, or why it is not read. */
   status?: string; note?: string; reason?: string
 }
+export interface ScraperPage { items: Array<ScraperItem & { siteId: string }>; total: number; page: number; pages: number; pageSize: number; tags: string[] }
 export interface CardSchedule { on: number; total: number; times: number | 'auto' | 'mixed'; nextAt: number | null }
 export interface ContactStatus { url: string; ok: boolean; source: 'setting' | 'env' | 'none' }
 export interface ReaderCandidate { id: string; name: string; host: string; url: string; domain: number | null; need: 'no-feed' | 'broken'; why: string }
@@ -69,6 +70,8 @@ export interface WebsiteScrapersApi {
   /** Read these websites now, ahead of the scheduled ones (also when they are not switched on). Returns how many were queued; the reads go on in the background. */
   readNow: (siteIds: string[]) => Promise<ScraperResult<number>>
   /** What these websites found on one day (YYYY-MM-DD, local), by website; and the days that have anything, newest first. */
+  /** One page of everything stored for these websites: newest first, filtered by a day (or all days), a word and a group; `total` and `pages` count everything that matches. */
+  page: (req: { siteIds: string[]; day?: string; q?: string; tag?: string; page?: number; pageSize?: number }) => Promise<ScraperResult<ScraperPage>>
   day: (siteIds: string[], day: string) => Promise<ScraperResult<Record<string, ScraperItem[]>>>
   days: (siteIds: string[]) => Promise<ScraperResult<string[]>>
   /** The reading schedule of a card's websites (how many are on, once / twice / three times a day, automatic or mixed) and when the next read is due; and setting it (0 = off, 'auto' = each website at its own pace). */
