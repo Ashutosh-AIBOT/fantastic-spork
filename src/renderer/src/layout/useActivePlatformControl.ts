@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import type { BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
 import { useSuiteControlStore } from '../lib/suite-control-store'
-import { suiteControlFor } from './platform-control'
+import { suiteControlFor, websiteOfTab } from './platform-control'
 
 export interface ActiveControl {
   platform: string
@@ -30,12 +30,12 @@ export function useActivePlatformControl(a: {
   const openSuite = useSuiteControlStore((s) => s.openSuite)
   const { topbarMode, project, basicActiveTab, activeUrl, layout, links, openPlatformControl } = a
   return useMemo(() => {
-    const c = suiteControlFor({ topbarMode, hasProject: Boolean(project), basicActiveTab, activeUrl, layout, links })
+    const c = suiteControlFor({ topbarMode, hasProject: Boolean(project), basicActiveTab, activeUrl, layout, links, websiteId: websiteOfTab(project?.cardType, basicActiveTab) })
     if (!c) return undefined
     const onClick =
       c.kind === 'platform' || !project
         ? openPlatformControl
-        : () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name })
+        : () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name, siteId: c.siteId })
     const views = project ? c.views?.map((v) => ({ ...v, onClick: () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name, view: v.id }) })) : undefined
     return { platform: c.platform, label: c.label, hint: c.hint, onClick, views }
   }, [topbarMode, project, basicActiveTab, activeUrl, layout, links, openPlatformControl, openSuite])

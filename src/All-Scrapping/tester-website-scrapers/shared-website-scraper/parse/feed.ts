@@ -1,4 +1,4 @@
-export interface RawItem { title: string; url: string; publishedAt: string | null; snippet: string }
+export interface RawItem { title: string; url: string; publishedAt: string | null; snippet: string; /** Who wrote it, when the feed says. */ author?: string }
 
 const decode = (s: string): string => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -19,11 +19,13 @@ export function parseFeed(xml: string): RawItem[] {
   return blocks.map((b): RawItem => {
     const href = /<link[^>]*\shref=["']([^"']+)["']/.exec(b)?.[1]
     const link = href ?? field(b, 'link')
+    const author = field(b, 'dc:creator') || field(b, 'author') || field(b, 'name')
     return {
       title: field(b, 'title'),
       url: link,
       publishedAt: field(b, 'published') || field(b, 'updated') || field(b, 'pubDate') || null,
-      snippet: (field(b, 'summary') || field(b, 'description') || field(b, 'content')).slice(0, 200)
+      snippet: (field(b, 'summary') || field(b, 'description') || field(b, 'content')).slice(0, 280),
+      ...(author ? { author } : {})
     }
   }).filter((i) => i.title && i.url)
 }

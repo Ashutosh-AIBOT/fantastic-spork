@@ -10,7 +10,7 @@ const run1 = { at: Date.now() - 600000, outcome: 'ok', items: 12, health: 'healt
 
 beforeEach(() => {
   toggle = vi.fn(async () => view(3)); run = vi.fn(async () => ({ ok: true, value: null }))
-  ;(window as any).api = { websiteScrapers: { candidates: vi.fn(async () => ({ ok: true, value: [] })), upcoming: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', at: Date.now() + 3600000 }] })), setRule: vi.fn(async () => ({ ok: true, value: view() })), pauseAll: vi.fn(), scopeView: vi.fn(async () => view()), toggle, scopeToggle: toggle, run,
+  ;(window as any).api = { websiteScrapers: { contact: vi.fn(async () => ({ ok: true, value: { url: 'https://scrapers.test/contact', ok: true, source: 'setting' } })), setContact: vi.fn(async (url: string) => (url.includes('localhost') ? { ok: false, error: 'That is not a real contact address.' } : { ok: true, value: { url, ok: true, source: 'setting' } })), candidates: vi.fn(async () => ({ ok: true, value: [] })), upcoming: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', at: Date.now() + 3600000 }] })), setRule: vi.fn(async () => ({ ok: true, value: view() })), pauseAll: vi.fn(), scopeView: vi.fn(async () => view()), toggle, scopeToggle: toggle, run,
     scopeSites: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', host: 'a.org', status: 'pending', on: true, run: run1 }, { id: 'b', name: 'Beta', host: 'b.org', status: 'pending', on: false, run: { ...run1, at: null, outcome: null, items: 0, health: 'degraded', reason: 'Not run yet' } }] })) } }
 })
 afterEach(() => cleanup())
@@ -82,5 +82,18 @@ describe('schedule machine', () => {
     fireEvent.click(within(screen.getByTestId('group-1')).getByRole('button', { name: /3× a day/ }))
     fireEvent.change(screen.getByLabelText('g1 timesPerDay'), { target: { value: '12' } }); fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(setRule).toHaveBeenCalledWith('g:01', expect.objectContaining({ timesPerDay: 12 })))
+  })
+})
+
+describe('contact address of the scrapers', () => {
+  it('shows it as ready, saves a new one, and shows the refusal for one that is not real', async () => {
+    render(<DomainScrapersTab />)
+    expect(await screen.findByTestId('contact-ok')).toBeTruthy()
+    const input = screen.getByLabelText('Contact address of the scrapers') as HTMLInputElement
+    expect(input.value).toBe('https://scrapers.test/contact')
+    fireEvent.change(input, { target: { value: 'http://localhost/x' } }); fireEvent.click(screen.getByRole('button', { name: 'Save address' }))
+    expect(await screen.findByText('That is not a real contact address.')).toBeTruthy()
+    fireEvent.change(input, { target: { value: 'https://mine.test/contact' } }); fireEvent.click(screen.getByRole('button', { name: 'Save address' }))
+    await waitFor(() => expect((window as any).api.websiteScrapers.setContact).toHaveBeenLastCalledWith('https://mine.test/contact'))
   })
 })

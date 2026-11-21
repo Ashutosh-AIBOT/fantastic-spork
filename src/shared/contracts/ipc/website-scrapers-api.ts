@@ -13,6 +13,18 @@ export interface ScraperSiteRow {
 }
 export interface ScraperItem { title: string; url: string; publishedAt: string | null; snippet: string; fetchedAt: string; company?: string; location?: string }
 
+export interface ScraperStats { total: number; new7d: number[]; day: string; lastNewAt: number | null; lastRunAt: number | null; rung: string | null; health: ScraperHealth }
+export interface ScraperSiteDetail {
+  id: string; name: string; host: string; url: string; domain: number | null; on: boolean; running: boolean
+  health: { health: ScraperHealth; reason?: string }; lastRun: ScraperRun | null; nextRunAt: number; itemCount: number
+  stats: ScraperStats | null
+  /** What the reader has learned: the feed address, whether the site has none, the reading rate and a rest. */
+  learned: { feedUrl?: string; noFeed?: boolean; rung?: string; times?: number; restUntil?: number; lastNewAt?: number }
+  /** The schedule in force and where it comes from (a rule of the owner's, or the default that adapts). */
+  rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }
+  adaptive: boolean
+}
+export interface ContactStatus { url: string; ok: boolean; source: 'setting' | 'env' | 'none' }
 export interface ReaderCandidate { id: string; name: string; host: string; url: string; domain: number | null; need: 'no-feed' | 'broken'; why: string }
 
 /** window.api.websiteScrapers: read-only view of the website scrapers, plus run-now and on/off. */
@@ -38,4 +50,11 @@ export interface WebsiteScrapersApi {
   /** Websites that are on but would do better with a reader of their own. */
   candidates: () => Promise<ScraperResult<ReaderCandidate[]>>
   setEnabled: (siteId: string, enabled: boolean) => Promise<ScraperResult<null>>
+  /** The contact address the scrapers give websites (their User-Agent). Nothing is read until a real one is set. */
+  /** One website's control page: row, numbers, what was learned, the schedule. */
+  site: (siteId: string) => Promise<ScraperResult<ScraperSiteDetail | null>>
+  /** The numbers (total, new by day, health) of many websites at once, for the dashboards; a website never read is left out. */
+  cardStats: (ids: string[]) => Promise<ScraperResult<Record<string, ScraperStats>>>
+  contact: () => Promise<ScraperResult<ContactStatus>>
+  setContact: (url: string) => Promise<ScraperResult<ContactStatus>>
 }

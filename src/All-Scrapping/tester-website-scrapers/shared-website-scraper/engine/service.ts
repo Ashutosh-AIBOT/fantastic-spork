@@ -1,14 +1,17 @@
 import type { TraceDeps } from '../../../../shared/trace'
 import { deriveHealth, type HealthResult, type RunRecord } from '../health'
 import { nextRunAfter, type Schedule } from '../schedule/plan'
+import type { StateStore } from '../state/site-state'
+import { DEFAULT_SCHEDULE, createLearned } from './learned'
+import type { StatsStore } from './stats'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
 import { poolViews } from './pool-views'
 import { createRunQueue } from './queue'
+import { tick as runTick } from './tick'
 import { runSite } from './run-site'
 
-const BOOT_PER_TICK = 25
-export const DEFAULT_SCHEDULE: Schedule = { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }
+export { DEFAULT_SCHEDULE }
 export interface SiteRow extends SiteSummaryRecord {
   enabled: boolean; running: boolean; health: HealthResult; lastRun: RunRecord | null; nextRunAt: number; itemCount: number
 }
@@ -24,6 +27,10 @@ export interface ServiceDeps {
   followed?: () => Promise<ReadonlySet<string>>
   /** How often a website is read (the schedule machine); the default rule when absent. */
   scheduleOf?: (siteId: string) => Schedule
+  /** What the reader has learned about each site (feed address, reading rate); with it a site's rate follows how often it has news, wherever `adaptive` says the owner has no rule of their own. */
+  state?: StateStore; adaptive?: (siteId: string) => boolean
+  /** The numbers of each site for the dashboards, updated after every run. */
+  stats?: StatsStore
   /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
   load(siteId: string): Promise<SiteScraper>
   /** Small saved settings (which sites are switched off). */
@@ -36,7 +43,8 @@ export function createScraperService(deps: ServiceDeps) {
   const startedAt = now()
   const running = new Set<string>()
   const byId = new Map([...deps.sites, ...(deps.pool ?? [])].map((s) => [s.id, s]))
-  const plan = (id: string): Schedule => deps.scheduleOf?.(id) ?? DEFAULT_SCHEDULE
+  const learned = createLearned({ state: deps.state, adaptive: deps.adaptive, scheduleOf: deps.scheduleOf, now })
+  const plan = (id: string): Schedule => learned.plan(id)
   const poolIds = new Set((deps.pool ?? []).map((s) => s.id))
   const rowOf = async (s: SiteSummaryRecord, enabled: boolean): Promise<SiteRow> => {
     const runs = await deps.store.runs(s.id)
@@ -57,7 +65,8 @@ export function createScraperService(deps: ServiceDeps) {
       const scraper = await deps.load(siteId)
       const site = { ...s, schedule: plan(s.id), latestN: poolIds.has(s.id) ? 50 : 100, killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
-      await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
+      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
+      await learned.after(siteId, run)
     } catch (e) {
       await deps.store.addRun(siteId, { at: now(), outcome: 'error', rung: null, items: 0, newItems: 0, durationMs: 0, reason: e instanceof Error ? e.message : String(e) })
     } finally { running.delete(siteId) }
@@ -84,34 +93,21 @@ export function createScraperService(deps: ServiceDeps) {
     /** Delete the stored items of websites that are off for everyone. */
     prune: (drop: ReadonlySet<string>): Promise<number> => deps.store.prune(drop),
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
+    /** Everything the control page of one website shows: its row, numbers, what the reader learned and the schedule in force. */
+    async detail(siteId: string) {
+      const s = byId.get(siteId); if (!s) return null
+      const row = await rowOf(s, poolIds.has(siteId) ? deps.scopeOn?.(siteId) ?? false : !(await loadOff()).has(siteId))
+      return { row, stats: (await deps.stats?.get(siteId)) ?? null, learned: await learned.of(siteId), plan: plan(siteId), adaptive: deps.adaptive?.(siteId) ?? false }
+    },
+    /** The numbers of these websites (total, new a day, health) for a dashboard; a site never read is left out. */
+    stats: (ids: readonly string[]) => deps.stats?.many(ids, now()) ?? Promise.resolve({}),
     items: (siteId: string): Promise<ScrapeItem[]> => deps.store.items(siteId),
     async setEnabled(siteId: string, on: boolean): Promise<void> {
       const d = await loadOff(); if (on) d.delete(siteId); else d.add(siteId)
       await deps.settings.write(JSON.stringify([...d]))
     },
-    /** One scheduler step: queue every enabled site whose planned slot has passed since its last run (a never-run site waits for its next slot). */
-    async tick(): Promise<number> {
-      const disabled = await loadOff(); let queued = 0; let fresh = 0
-      for (const s of deps.sites) {
-        if (disabled.has(s.id) || running.has(s.id)) continue
-        const last = (await deps.store.runs(s.id))[0]?.at ?? startedAt
-        if (nextRunAfter(s.id, plan(s.id), last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
-      }
-      const mine = (await deps.followed?.()) ?? new Set<string>()
-      const ordered = [...(deps.pool ?? [])].sort((a, b) => Number(mine.has(b.id)) - Number(mine.has(a.id)))
-      for (const s of ordered) {
-        if (!deps.scopeOn?.(s.id) || running.has(s.id)) continue
-        const runs = await deps.store.runs(s.id)
-        const last = runs[0]?.at
-        // A site switched on runs soon (a few a minute, so thousands do not start at once); a failing one rests a day after five bad runs in a row.
-        if (last === undefined) { if (fresh < BOOT_PER_TICK) { fresh++; queue.enqueue(s.id, 'scheduled'); queued++ } continue }
-        // A site that refused (login, check, 403/429) is left alone for a week; one that keeps failing rests a day after five bad runs.
-        if (runs[0].outcome === 'blocked' && now() - last < 7 * 86_400_000) continue
-        if (runs.length >= 5 && runs.slice(0, 5).every((r) => r.outcome !== 'ok') && now() - last < 86_400_000) continue
-        if (nextRunAfter(s.id, plan(s.id), last) <= now()) { queue.enqueue(s.id, 'scheduled'); queued++ }
-      }
-      return queued
-    },
+    /** One scheduler step (see `tick.ts`). */
+    tick: (): Promise<number> => runTick({ sites: deps.sites, pool: deps.pool ?? [], store: deps.store, scopeOn: deps.scopeOn, followed: deps.followed, loadOff, running, enqueue: (id) => queue.enqueue(id, 'scheduled'), plan, awake: (id) => learned.awake(id), startedAt, now }),
     stop: (): void => queue.stop()
   }
 }

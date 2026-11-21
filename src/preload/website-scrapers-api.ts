@@ -16,5 +16,9 @@ export const websiteScrapersApi: WebsiteScrapersApi = {
   pauseAll: (paused) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersPause, paused),
   scopeToggle: (key, on) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersScopeToggle, { key, on }),
   candidates: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersCandidates),
-  setEnabled: (siteId, enabled) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetEnabled, { siteId, enabled })
+  setEnabled: (siteId, enabled) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetEnabled, { siteId, enabled }),
+  site: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSite, siteId),
+  cardStats: (ids) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersCardStats, ids),
+  contact: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersContact),
+  setContact: (url) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetContact, url)
 }

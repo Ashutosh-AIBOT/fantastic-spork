@@ -71,7 +71,7 @@ export function createRawFetcher(deps: {
           try {
             const res = await fetchImpl(url, {
               method: 'GET',
-              headers: { 'User-Agent': userAgent, Accept: '*/*' },
+              headers: { 'User-Agent': userAgent, Accept: '*/*', ...opts.headers },
               signal: controller.signal, redirect: 'follow'
             })
             const body = await readLimited(res, Math.min(opts.maxBytes ?? MAX_BODY, HARD_MAX_BODY))
@@ -85,7 +85,7 @@ export function createRawFetcher(deps: {
               await sleep(retryDelayMs(retryAfter, deps.now), opts.signal)
               continue
             }
-            if (res.ok) return { status: res.status, body, finalUrl: res.url, contentType: res.headers.get('content-type') ?? '' }
+            if (res.ok) return { status: res.status, body, finalUrl: res.url, contentType: res.headers.get('content-type') ?? '', etag: res.headers.get('etag') ?? undefined, lastModified: res.headers.get('last-modified') ?? undefined }
             // 4xx (except the 429+Retry-After case handled above) is terminal: never retry.
             if (res.status < 500) return blocked
             last = new Error(`HTTP ${res.status}`)

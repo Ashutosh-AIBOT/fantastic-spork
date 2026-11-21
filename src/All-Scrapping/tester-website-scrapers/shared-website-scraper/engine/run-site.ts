@@ -1,10 +1,11 @@
 import { TraceDenied, withTrace, type TraceDeps } from '../../../../shared/trace'
 import { RobotsDenied } from '../http/fetcher'
-import type { RunRecord } from '../health'
+import { deriveHealth, type RunRecord } from '../health'
 import type { ScraperStore } from '../store/latest'
+import type { StatsStore } from './stats'
 import type { PoliteHttp, ScrapeOutcome, SiteConfig, SiteRecord, SiteScraper, SourceRecord } from '../types'
 
-export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number }
+export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore }
 export interface RunInput {
   site: SiteRecord; source: SourceRecord; config: SiteConfig; scraper: SiteScraper
   /** The power id the run is traced under (e.g. the engine suite id), and the card that asked, if any. */
@@ -29,7 +30,7 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
         classify: (r) => {
           const o = r as ScrapeOutcome
           if (o.health === 'blocked') return { outcome: 'denied', reason: o.reason }
-          return o.items.length === 0 ? { outcome: 'error', reason: o.reason ?? 'No items found' } : { outcome: 'ok' }
+          return o.items.length === 0 && !o.unchanged ? { outcome: 'error', reason: o.reason ?? 'No items found' } : { outcome: 'ok' }
         }
       },
       () => input.scraper.scrape({ site, source, config: input.config, http: deps.http, now, signal: input.signal ?? new AbortController().signal }),
@@ -44,8 +45,9 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
     ? { at: started, outcome: failure.kind, rung: null, items: 0, newItems: 0, durationMs: now() - started, reason: failure.reason }
     : {
         at: started, rung: outcome!.rung, items: outcome!.items.length, newItems, durationMs: now() - started, reason: outcome!.reason,
-        outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 ? 'empty' : 'ok'
+        outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 && !outcome!.unchanged ? 'empty' : 'ok'
       }
   await deps.store.addRun(site.id, run)
+  if (deps.stats) { const total = (await deps.store.items(source.id)).length; await deps.stats.record(site.id, run, total, deriveHealth(await deps.store.runs(site.id)).health).catch(() => undefined) }
   return run
 }

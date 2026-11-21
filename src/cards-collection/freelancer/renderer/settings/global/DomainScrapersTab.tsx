@@ -6,6 +6,7 @@ import { SiteList } from '../../add-power/SiteList'
 import { globalScope } from '../../add-power/scope-api'
 import { TriSwitch } from '../../add-power/TriSwitch'
 import { nodeAt } from '../../add-power/tree-model'
+import { ContactSetting } from './ContactSetting'
 import { ReaderCandidates } from './ReaderCandidates'
 import { ScheduleChip } from './ScheduleChip'
 import { ScheduleMachine } from './ScheduleMachine'
@@ -51,6 +52,7 @@ export function DomainScrapersTab(): React.JSX.Element {
       </header>
       <div className="powers-root"><span aria-hidden>🕸️</span><b>{total.on} of {total.total} websites on</b>{s.view?.paused ? <span className="powers-pill powers-pill--warn">All reading is paused</span> : null}
         <button type="button" data-testid="pause-all" onClick={() => void window.api.websiteScrapers.pauseAll(!s.view?.paused).then(() => s.reload())}>{s.view?.paused ? 'Resume reading' : 'Pause all reading'}</button></div>
+      <ContactSetting onChange={() => setTick((n) => n + 1)} />
       <ScheduleMachine rule={sched['*'] ?? DEFAULT_RULE} own={Boolean(sched['*'])} refreshKey={`${tick}${JSON.stringify(sched)}${s.view?.paused}`} onSave={(r) => setRule('*', r)} />
       <ReaderCandidates refreshKey={`${tick}${JSON.stringify(s.view?.overrides)}`} />
       {s.error ? <div className="powers-error" role="alert">{s.error}</div> : null}

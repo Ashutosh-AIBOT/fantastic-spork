@@ -1,11 +1,13 @@
 import React from 'react'
 import { suiteRegistry } from '../../../shared/suites'
+import { WebsiteControlPanel } from '../../../All-Scrapping/tester-website-scrapers/website-control/renderer'
 import { AgentWorkPanel } from '../../../All-Scrapping/suites-collection/full-control/agentwork/renderer'
 import { NaukriControlPanel, NaukriJobsPage } from '../../../All-Scrapping/suites-collection/jobportals-scrapper/naukri/renderer'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useSuiteControlStore } from '../lib/suite-control-store'
 import { useTabUrl } from '../lib/tab-url'
 import { ModalShell } from './ModalShell'
+import { WEBSITE_CONTROL } from './platform-control'
 
 type PanelProps = { projectId: string; projectName: string; onClose?: () => void }
 
@@ -31,6 +33,11 @@ export function SuiteControlHost(): React.JSX.Element | null {
     useDashboardStore.getState().setBasicNavigation(projectId, `c:preset:${open?.suiteId ?? 'naukri'}`)
     close()
   }
+  if (open?.suiteId === WEBSITE_CONTROL.id && open.siteId) return (
+    <ModalShell title={`${WEBSITE_CONTROL.name}`} icon={WEBSITE_CONTROL.icon} subtitle={open.projectName} label="Website control" wide bare onClose={close}>
+      <WebsiteControlPanel siteId={open.siteId} projectName={open.projectName} onClose={leave} />
+    </ModalShell>
+  )
   const suite = open ? suiteRegistry.get(open.suiteId) : undefined
   const View = open?.view ? VIEWS[open.suiteId]?.[open.view] : undefined
   const Panel = open ? PANELS[open.suiteId] : undefined

@@ -2,12 +2,13 @@ import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult } from '../../shared/ipc-contract'
 import {
-  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, registry,
+  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, createStateStore, createStatsStore, registry,
   type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
 import { scopeIndex, siteFacts } from '../collections/scraping-handlers'
+import { createContact } from './contact'
 import { createGlobalScope, type GlobalScope } from './scope'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
 import { probePageFromEnv } from './page-probe'
@@ -39,6 +40,8 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     remove: async (k: string): Promise<void> => { await rm(file(k), { force: true }) }
   }
   void probePageFromEnv(userData)
+  const contact = createContact(io)
+  const states = createStateStore(io); const stats = createStatsStore(io)
   const sites = registry.sites.filter((s) => s.status === 'custom' && loaders[s.id]) as SiteSummaryRecord[]
   const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 0 && s.status !== 'custom' && s.status !== 'blocked') as SiteSummaryRecord[]
   let scope: GlobalScope | null = null
@@ -47,10 +50,11 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   const get = (): ScraperService => {
     if (service) return service
     const limiter = new RateLimiter(2000, 4)
-    const robots = createRobots(createRawFetcher({ limiter }))
+    const mine = contact.value() || undefined
+    const robots = createRobots(createRawFetcher({ limiter, contact: mine }))
     service = createScraperService({
-      http: routeHttp(createFetcher({ limiter, robots }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 },
-      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
+      http: routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }, state: states, stats, adaptive: (id) => (scope?.ruleOf(id).from ?? 'default') === 'default',
+      load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
@@ -60,7 +64,21 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     return service
   }
   // The scope is read at start; with websites switched on the scheduler runs without anyone opening the page.
-  const ready = createGlobalScope(io).then((s) => { scope = s; if (s.anyOn()) get(); return s })
+  const ready = Promise.all([createGlobalScope(io), contact.load()]).then(([s]) => { scope = s; if (s.anyOn()) { try { get() } catch (e) { log.warn('website scrapers wait for a contact address', { error: e instanceof Error ? e.message : String(e) }) } } return s })
+  handleInvoke(IpcChannels.WebsiteScrapersSite, (id: string) => reply(async () => {
+    await ready; const d = await get().detail(String(id)); if (!d) return null
+    const { row, stats, learned, adaptive } = d; const rule = scope?.ruleOf(row.id) ?? { rule: d.plan, from: 'default' as const }
+    return { id: row.id, name: row.name, host: row.host, url: row.url, domain: row.domain, on: row.enabled, running: row.running, health: row.health, lastRun: row.lastRun, nextRunAt: row.nextRunAt, itemCount: row.itemCount, stats, adaptive,
+      learned: { feedUrl: learned.recipe?.feedUrl, noFeed: learned.recipe?.noFeed, rung: learned.recipe?.rung, times: learned.times, restUntil: learned.restUntil, lastNewAt: learned.lastNewAt }, rule: { ...(adaptive && learned.times ? { ...rule.rule, timesPerDay: learned.times } : rule.rule), from: rule.from } }
+  }))
+  handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; return get().stats(Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []) }))
+  handleInvoke(IpcChannels.WebsiteScrapersContact, () => reply(async () => { await ready; return contact.status() }))
+  handleInvoke(IpcChannels.WebsiteScrapersSetContact, (url: string) => reply(async () => {
+    await ready; const st = await contact.set(url)
+    if (timer) clearInterval(timer); service?.stop(); service = null // the next read builds the fetcher again with the new address
+    if (st.ok && scope?.anyOn()) get()
+    return st
+  }))
   handleInvoke(IpcChannels.WebsiteScrapersScopeView, () => reply(async () => (await ready).view()))
   handleInvoke(IpcChannels.WebsiteScrapersScopeSites, (domain: number) => reply(async () => {
     await ready

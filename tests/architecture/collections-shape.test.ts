@@ -47,7 +47,7 @@ const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
  * checks are relaxed, and only for the exact paths below.
  */
 const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobportals-scrapper', 'leads-scrapper']
-const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'jobportals-scrapper/shared-jobportal', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
+const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/website-control', 'jobportals-scrapper/shared-jobportal', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
 const isScraperSupport = (p: string): boolean =>
   SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/')) || /^domains-scrapper\/\d{2}-/.test(p) // the group folders of the 100 domains (data, not suites)
 

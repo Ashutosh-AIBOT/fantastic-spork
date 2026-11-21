@@ -5,6 +5,8 @@ export type Rung = 'api' | 'feed' | 'structured' | 'listing' | 'selectors' | 'br
 export interface ScrapeItem {
   title: string; url: string; publishedAt: string | null; snippet: string
   sourceId: string; siteId: string; hash: string; fetchedAt: string
+  /** Key facts some pages give besides the title: who wrote it and in which language. */
+  author?: string; lang?: string
 }
 export interface JobItem extends ScrapeItem {
   company: string; location: string; remote: boolean
@@ -48,14 +50,16 @@ export interface SiteConfig {
   quirks?: string[]; robots?: string; tos?: string; needsAccount?: boolean
 }
 export interface PoliteHttp {
-  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal; maxBytes?: number }): Promise<{
-    status: number; body: string; finalUrl: string; contentType: string
+  /** `headers` are extra request headers (the conditional ones: If-None-Match, If-Modified-Since). A 304 answer has status 304 and an empty body. */
+  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal; maxBytes?: number; headers?: Record<string, string> }): Promise<{
+    status: number; body: string; finalUrl: string; contentType: string; etag?: string; lastModified?: string
   }>
 }
 export interface ScrapeContext {
   site: SiteRecord; source: SourceRecord; config: SiteConfig
   http: PoliteHttp; now: () => number; signal: AbortSignal
 }
-export interface ScrapeOutcome { items: ScrapeItem[]; rung: Rung; health: Health; reason?: string }
+/** `unchanged`: the site said nothing changed since the last read (a cheap, good run with no items). */
+export interface ScrapeOutcome { items: ScrapeItem[]; rung: Rung; health: Health; reason?: string; unchanged?: boolean }
 export interface SiteScraper { id: string; scrape(ctx: ScrapeContext): Promise<ScrapeOutcome> }
 export interface RobotsDecision { allowed: boolean; rule?: string; degraded?: boolean }

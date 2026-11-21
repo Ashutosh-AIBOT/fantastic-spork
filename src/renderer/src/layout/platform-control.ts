@@ -87,7 +87,14 @@ export function tabAddress(
   return null
 }
 
+/** The one generic control for every website of a Domain Scrapper card (not in the registry: there is no address to match, the tab says which website). */
+export const WEBSITE_CONTROL = { id: 'website-control', name: 'Website Control', icon: '🌐', urlPatterns: [], description: 'Schedule, power, logs and what was scraped for this website', capabilities: ['control-panel'], wide: true } as unknown as SiteSuiteManifest
+/** The website id of a Domain Scrapper card's website tab (`c:preset:site:<id>`), or null. */
+export const websiteOfTab = (cardType: string | undefined, tab: string | null | undefined): string | null => (cardType === 'domain_scraper' && tab?.startsWith('c:preset:site:') ? tab.slice('c:preset:site:'.length) : null)
+
 export interface SuiteControl {
+  /** Set for the generic website control: the website of the tab. */
+  siteId?: string
   suite: SiteSuiteManifest
   /** `platform` = the existing Slack/Teams/WhatsApp control modal; `panel` = the suite's own control panel. */
   kind: 'platform' | 'panel'
@@ -110,8 +117,11 @@ export function suiteControlFor(input: {
   layout?: BaseAppLayoutKey
   links?: ReadonlyArray<{ id: string; url: string }>
   registry?: SuiteRegistry
+  /** The website of the open tab when the card is a Domain Scrapper card and the tab is one of its websites. */
+  websiteId?: string | null
 }): SuiteControl | null {
   if (!input.hasProject) return null
+  if (input.websiteId) return { siteId: input.websiteId, suite: WEBSITE_CONTROL, kind: 'panel', platform: WEBSITE_CONTROL.id, label: WEBSITE_CONTROL.name, hint: WEBSITE_CONTROL.description }
   const registry = input.registry ?? suiteRegistry
   const legacy = platformControlFor(input)
   if (legacy) {

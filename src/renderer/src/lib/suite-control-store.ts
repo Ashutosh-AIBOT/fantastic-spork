@@ -6,6 +6,8 @@ export interface OpenSuiteControl {
   projectName: string
   /** An extra page of the suite (for example `jobs`) instead of its control panel. */
   view?: string
+  /** For the generic website control: which website (a Domain Scrapper card's website tab). */
+  siteId?: string
 }
 
 /** Which suite control panel is open (one at a time) and for which card. */
