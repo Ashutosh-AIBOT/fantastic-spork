@@ -1,9 +1,10 @@
 // Researches the public people of src/All-Scrapping/world-leaders from Wikidata and Wikipedia and writes one small file for each person:
-//   node scripts/enrich-leaders.mjs --field=trending-leaders [--person="Elon Musk"] [--refresh]
+//   node scripts/enrich-leaders.mjs --field=trending-leaders [--person="Elon Musk"] [--refresh (ask the network again)] [--rebuild (write the files again from the cached answers)]
 //   -> scripts/data/leaders/<field>/<slug>.json   { name, role, country, wikidata, wikipedia, about, handles{}, timeline[], companies[], education[], facts[] }
 // Rules: public people and public, sourced facts only. Every fact and every timeline entry carries its source link and a year. Nothing private (no addresses,
 // no children, no health), money only as the estimate Wikidata states, with its year. A person that cannot be resolved is reported, never guessed.
 // Polite: one request every two seconds, and a pause when the service asks for one (429), a descriptive User-Agent without any personal detail, answers cached in .scratch/leaders-cache so a re-run costs nothing.
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,7 +21,7 @@ let last = 0
 /** GET a JSON answer, cached on disk; at most one network request a second. */
 export async function getJson(url, fetcher = fetch) {
   mkdirSync(CACHE, { recursive: true })
-  const file = join(CACHE, Buffer.from(url).toString('base64url').slice(0, 180) + '.json')
+  const file = join(CACHE, createHash('sha1').update(url).digest('hex') + '.json') // the whole address makes the key (a cut address made two long ones share one answer)
   if (existsSync(file) && !process.argv.includes('--refresh')) return JSON.parse(readFileSync(file, 'utf8'))
   for (let attempt = 1; ; attempt++) {
     const wait = last + 2000 - Date.now(); if (wait > 0) await sleep(wait)
@@ -51,6 +52,8 @@ export async function resolve(name, role, get = getJson) {
 }
 
 const label = (labels, id) => labels[id] ?? id
+/** The currency of a quantity: Wikidata gives it as an entity address in the value ("http://www.wikidata.org/entity/Q4917"). */
+const unitId = (v) => { const m = /\/(Q\d+)$/.exec(v?.unit ?? ''); return m ? m[1] : null }
 /** " (2002–2018)", " (from 2002)", " (until 2018)": a missing end year means unknown, not "now". */
 const span = (s, e) => (s && e ? ` (${s}–${e})` : s ? ` (from ${s})` : e ? ` (until ${e})` : '')
 
@@ -59,7 +62,7 @@ export async function research(person, get = getJson) {
   const qid = await resolve(person.name, person.role, get); if (!qid) return null
   const entity = (await get(`${WD}?action=wbgetentities&ids=${qid}&props=claims|sitelinks|descriptions&sitefilter=enwiki&languages=en&format=json`)).entities[qid]
   const c = entity.claims ?? {}; const title = entity.sitelinks?.enwiki?.title ?? null
-  const refs = new Set(); for (const p of ['P19', 'P69', 'P108', 'P39', 'P166', 'P26', 'P551', 'P22', 'P25', 'P106', 'P27', 'P1066', 'P2218', 'P3441']) for (const cl of c[p] ?? []) { const v = val(cl); if (v?.id) refs.add(v.id); const u = qual(cl, 'P2237'); if (u?.id) refs.add(u.id); const ac = qual(cl, 'P1344'); if (ac?.id) refs.add(ac.id) }
+  const refs = new Set(); for (const p of ['P19', 'P69', 'P108', 'P39', 'P166', 'P26', 'P551', 'P22', 'P25', 'P106', 'P27', 'P1066', 'P2218', 'P3441']) for (const cl of c[p] ?? []) { const v = val(cl); if (v?.id) refs.add(v.id); const u = qual(cl, 'P2237'); if (u?.id) refs.add(u.id); const un = unitId(val(cl)); if (un) refs.add(un); const ac = qual(cl, 'P1344'); if (ac?.id) refs.add(ac.id) }
   const labels = {}; const list = [...refs]
   for (let i = 0; i < list.length; i += 40) { const r = await get(`${WD}?action=wbgetentities&ids=${list.slice(i, i + 40).join('|')}&props=labels&languages=en&format=json`); for (const [k, v] of Object.entries(r.entities ?? {})) labels[k] = v.labels?.en?.value ?? k }
   const src = `https://www.wikidata.org/wiki/${qid}`; const timeline = []; const facts = []
@@ -72,14 +75,15 @@ export async function research(person, get = getJson) {
   for (const p of ['P22', 'P25']) for (const id of ids(c, p)) facts.push({ kind: 'life', title: `${p === 'P22' ? 'Father' : 'Mother'}: ${label(labels, id)}`, source: src })
   for (const id of ids(c, 'P551')) facts.push({ kind: 'life', title: `Lives or lived in ${label(labels, id)}`, source: src })
   for (const id of ids(c, 'P1066')) facts.push({ kind: 'study', title: `Student of ${label(labels, id)}`, source: src })
-  for (const cl of c.P2218 ?? []) { const v = val(cl); const y = year(qual(cl, 'P585')?.time); const unit = label(labels, qual(cl, 'P2237')?.id ?? '') || ''; const amount = Number(v?.amount); if (y && Number.isFinite(amount)) timeline.push({ year: y, kind: 'money', title: `Net worth estimate: ${amount >= 1e9 ? `${(amount / 1e9).toFixed(1)} billion` : amount >= 1e6 ? `${(amount / 1e6).toFixed(1)} million` : amount} ${unit}`.trim(), source: src, note: 'An estimate as stated in Wikidata, not a verified figure.' }) }
+  for (const cl of c.P2218 ?? []) { const v = val(cl); const y = year(qual(cl, 'P585')?.time); const uid = unitId(v) ?? qual(cl, 'P2237')?.id; const unit = uid ? label(labels, uid) : ''; const amount = Number(v?.amount); if (y && Number.isFinite(amount)) timeline.push({ year: y, kind: 'money', title: `Net worth estimate: ${amount >= 1e9 ? `${(amount / 1e9).toFixed(1)} billion` : amount >= 1e6 ? `${(amount / 1e6).toFixed(1)} million` : amount} ${unit}`.trim(), source: src, note: 'An estimate as stated in Wikidata, not a verified figure.' }) }
   const h = (p) => val(c[p]?.[0]); const mast = h('P4033')
   const handles = { website: h('P856') ?? null, youtubeChannelId: h('P2397') ?? null, github: h('P2037') ?? null, x: h('P2002') ?? null, instagram: h('P2003') ?? null, facebook: h('P2013') ?? null, linkedin: h('P6634') ?? null, bluesky: h('P12361') ?? null, mastodon: mast ?? null, tiktok: h('P7085') ?? null }
   Object.keys(handles).forEach((k) => handles[k] === null && delete handles[k])
   let about = ''
   if (title) { try { about = (await get(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`)).extract ?? '' } catch { about = '' } }
+  const named = (e) => !/\bQ\d{3,}\b/.test(e.title) // an item Wikidata has no English name for is left out, never shown as a code
   timeline.sort((a, b) => a.year - b.year)
-  return { name: person.name, role: person.role, country: person.country, wikidata: qid, wikipedia: title, about, aboutSource: title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null, handles, timeline, facts }
+  return { name: person.name, role: person.role, country: person.country, wikidata: qid, wikipedia: title, about, aboutSource: title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null, handles, timeline: timeline.filter(named), facts: facts.filter(named) }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -89,7 +93,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const p of cat.people) {
     const f = slug(p.name); if (seen.has(f) || (only && p.name !== only)) continue; seen.add(f)
     const out = join(ROOT, 'scripts/data/leaders', field, `${f}.json`)
-    if (existsSync(out) && !process.argv.includes('--refresh')) { done++; continue }
+    if (existsSync(out) && !process.argv.includes('--refresh') && !process.argv.includes('--rebuild')) { done++; continue }
     try { const r = await research(p); if (!r) { missing.push(p.name); continue }; mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, JSON.stringify(r, null, 1) + '\n'); done++; console.log(`${p.name}: ${r.timeline.length} dated entries, ${r.facts.length} facts, ${Object.keys(r.handles).length} handles`) } catch (e) { missing.push(`${p.name} (${e.message})`) }
   }
   console.log(`${done} people written; not found: ${missing.length ? missing.join('; ') : 'none'}`)

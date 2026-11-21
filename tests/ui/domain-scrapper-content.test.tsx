@@ -83,10 +83,10 @@ describe('Domain Scrapper content', () => {
   })
   it('a day can be chosen: today by default, yesterday, or any day that has data; an empty day says so', async () => {
     render(<DomainScrapperContent project={project} openGroup="dash" />)
-    expect((await screen.findByTestId('trending-title')).textContent).toContain('What is trending now'); expect((await screen.findAllByTestId('board-row')).length).toBeGreaterThan(0)
+    expect((await screen.findByTestId('trending-title')).textContent).toContain('The newest'); expect((await screen.findAllByTestId('board-row')).length).toBeGreaterThan(0)
     fireEvent.change(screen.getByLabelText('Pick a day'), { target: { value: '1999-01-02' } })
     await waitFor(() => expect((window as any).api.websiteScrapers.day).toHaveBeenLastCalledWith(['a.org', 'b.org'], '1999-01-02'))
-    expect((await screen.findByTestId('trending-title')).textContent).toContain('What was trending on 1999-01-02'); expect((await screen.findByTestId('nothing-that-day')).textContent).toContain('Nothing was read on this day.')
+    expect((await screen.findByTestId('trending-title')).textContent).toContain('What was found on 1999-01-02'); expect((await screen.findByTestId('nothing-that-day')).textContent).toContain('Nothing was read on this day.')
     fireEvent.click(screen.getByTestId('day-today')); expect(await screen.findAllByTestId('board-row')).toBeTruthy()
   })
   it('all stored data is shown a page at a time, and the next page asks the storage for page 2', async () => {

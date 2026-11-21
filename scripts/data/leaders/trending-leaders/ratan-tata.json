@@ -12,12 +12,6 @@
  },
  "timeline": [
   {
-   "year": 1937,
-   "kind": "life",
-   "title": "Born in Q5470698",
-   "source": "https://www.wikidata.org/wiki/Q333460"
-  },
-  {
    "year": 1959,
    "kind": "study",
    "title": "Studied at Cornell University College of Architecture, Art, and Planning",
@@ -102,11 +96,6 @@
   {
    "kind": "business",
    "title": "Worked at IBM",
-   "source": "https://www.wikidata.org/wiki/Q333460"
-  },
-  {
-   "kind": "business",
-   "title": "Worked at Q331715",
    "source": "https://www.wikidata.org/wiki/Q333460"
   },
   {
