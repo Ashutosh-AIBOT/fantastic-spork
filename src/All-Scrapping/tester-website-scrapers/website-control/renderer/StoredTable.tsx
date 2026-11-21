@@ -21,8 +21,18 @@ export function StoredTable({ siteIds, version, names, title = 'All stored data'
       </div>
       {error ? <p className="nk-empty" role="alert">{error}</p> : null}
       {page && page.items.length === 0 && !loading ? <p className="nk-empty">{page.total === 0 && !q.q && !q.tag && !q.day ? 'Nothing stored yet.' : 'Nothing matches.'}</p> : (
-        <ul className="powers-list" aria-busy={loading}>{(page?.items ?? []).map((i) => (
-          <li key={`${i.siteId}-${i.url}`} className="powers-row powers-site" data-testid="stored-row"><span className="powers-name">{i.rank ? <b style={{ opacity: 0.55, marginRight: 6 }}>#{i.rank}</b> : null}<a href={i.url} target="_blank" rel="noreferrer noopener"><b>{i.title}</b></a>{i.metric ? <small style={{ color: '#a5b4fc', marginLeft: 8 }}>{i.metric.value} {i.metric.label}</small> : null}{i.tag ? <small className="powers-hint"> · {i.tag}</small> : null}<small className="powers-hint"> · {names?.[i.siteId] ?? i.siteId}</small>{i.snippet ? <small className="powers-reason">{i.snippet}</small> : null}</span><span className="powers-count">{when(i.fetchedAt)}</span></li>))}
+        <ul aria-busy={loading} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>{(page?.items ?? []).map((i) => (
+          <li key={`${i.siteId}-${i.url}`} data-testid="stored-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', columnGap: 12, alignItems: 'baseline', padding: '8px 12px', borderRadius: 10, background: 'rgba(255,255,255,0.04)', minWidth: 0 }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', minWidth: 0 }}>
+                {i.rank ? <b style={{ opacity: 0.5, fontSize: 12, flex: '0 0 auto' }}>#{i.rank}</b> : null}
+                <a href={i.url} target="_blank" rel="noreferrer noopener" title={i.title} style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{i.title}</a>
+                {i.metric ? <span style={{ flex: '0 0 auto', fontSize: 11, padding: '1px 8px', borderRadius: 999, background: 'rgba(99,102,241,0.22)', color: '#c7d2fe' }}>{i.metric.value} {i.metric.label}</span> : null}
+              </div>
+              <div style={{ fontSize: 12, opacity: 0.6, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{names?.[i.siteId] ?? i.siteId}{i.tag ? ` · ${i.tag}` : ''}{i.snippet ? ` · ${i.snippet.replace(/\s+/g, ' ')}` : ''}</div>
+            </div>
+            <span style={{ fontSize: 11, opacity: 0.55, whiteSpace: 'nowrap' }}>{when(i.fetchedAt)}</span>
+          </li>))}
         </ul>)}
       <nav style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8 }} aria-label="Pages">
         <button type="button" disabled={!page || page.page <= 1} onClick={() => setQ((v) => ({ ...v, page: v.page - 1 }))}>← Previous</button>

@@ -7,6 +7,7 @@ import { viewportBounds } from '../layout/AppGeometry'
 import { pickControlProject, splitAvailableFor } from '../layout/platform-control'
 
 import type { AppCtx } from './use-app'
+import { cardLabel } from '../../../shared/card-label'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
   const { profiles, activeProfileId, activeAppId, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
@@ -30,7 +31,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         profiles={companyProfiles}
         tabs={tabs}
         activeTabId={activeTabId}
-        activeProjectName={activeCardProject?.name || activeCardProject?.teamName || null}
+        activeProjectName={activeCardProject ? cardLabel(activeCardProject) || null : null}
         activeProjectId={activeCardProject?.id || null}
         allProjects={allProjectsList}
         onSelectProject={handleSelectProjectFromNavbar}

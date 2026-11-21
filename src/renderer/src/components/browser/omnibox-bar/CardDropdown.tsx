@@ -5,6 +5,7 @@ import type { ProfileKind } from '../../../../../shared/contracts/profiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useObservatory } from '../../../lib/cosmos'
 import type { OmniboxBarCtx } from './useOmniboxBar'
+import { cardLabel } from '../../../../../shared/card-label'
 
 export interface CardDropdownProps {
   c: OmniboxBarCtx
@@ -54,8 +55,8 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
                     <button key={p.id} type="button" className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`} onClick={() => { onSelectProject?.(p.id); setCardDropdownOpen(false) }} role="menuitem">
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span>📁</span>
-                        <span style={{ fontWeight: 600 }}>{p.name || p.teamName || 'Project'}</span>
-                        {p.clientName && <span style={{ fontSize: '11px', color: '#94a3b8' }}>[{p.clientName}]</span>}
+                        <span style={{ fontWeight: 600 }}>{cardLabel(p) || 'Project'}</span>
+                        {p.clientName && !p.system && <span style={{ fontSize: '11px', color: '#94a3b8' }}>[{p.clientName}]</span>}
                       </span>
                       {isSelected && <span className="cosmic-navbar-check">✓</span>}
                     </button>

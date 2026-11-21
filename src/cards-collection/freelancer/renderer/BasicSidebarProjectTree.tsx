@@ -11,6 +11,7 @@ import { useActiveCompanyId } from '../../../renderer/src/lib/active-company'
 import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
+import { cardLabel } from '../../../shared/card-label'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
   onNewProject?: () => void
@@ -199,9 +200,8 @@ export function BasicSidebarProjectTree({
           const projectId = project.id
           const isSelectedProject = cosmicSelectedCardId === projectId
           const isOpen = expandedProjects[projectId] ?? isSelectedProject
-          const projectName = project.name || project.teamName || 'Untitled Project'
+          const projectName = cardLabel(project) || 'Untitled Project'
           const profile = profiles.find((p) => p.id === project.profileId)
-
           const isPinned = pinnedOrder.includes(projectId)
 
           return (
