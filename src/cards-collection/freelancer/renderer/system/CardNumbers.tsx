@@ -20,11 +20,12 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
   const names = useMemo(() => Object.fromEntries(tiles.map((t) => [t.host, t.first.name])), [tiles])
   const reads = useMemo(() => Object.fromEntries(tiles.map((t) => [t.host, n?.stats[t.first.id]?.lastRunAt ?? null])), [tiles, n?.stats])
   if (!n) return <p className="powers-empty" role="status">Loading the numbers…</p>
-  const on = n.sites.filter((s) => s.on); const max = Math.max(1, ...n.new7d)
+  const readableSites = n.sites.filter((s) => s.status !== 'blocked' && s.status !== 'tool') // a blocked website or a tool with no public data is never read
+  const on = readableSites.filter((s) => s.on); const max = Math.max(1, ...n.new7d)
   return (
     <div data-testid="card-numbers" style={{ marginBottom: 18 }}>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <div style={tile}><small>Websites on</small><div style={big} data-testid="num-on">{on.length}<small style={{ fontSize: 13, opacity: 0.6 }}> of {n.sites.length}</small></div><small className="powers-hint">{n.readSites} read so far</small></div>
+        <div style={tile}><small>Websites on</small><div style={big} data-testid="num-on">{on.length}<small style={{ fontSize: 13, opacity: 0.6 }}> of {readableSites.length}</small></div><small className="powers-hint">{n.readSites} read so far</small></div>
         <div style={tile}><small>Stored</small><div style={big} data-testid="num-total">{n.total}</div><small className="powers-hint">title, link, date, snippet</small></div>
         <div style={tile}><small>New today</small><div style={{ ...big, color: n.newToday ? '#a5b4fc' : undefined }} data-testid="num-today">{n.newToday}</div><small className="powers-hint">{n.new7d.reduce((a, b) => a + b, 0)} in 7 days</small></div>
         <div style={tile}><small>Last 7 days</small>

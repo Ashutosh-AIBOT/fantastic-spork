@@ -46,7 +46,7 @@ describe('Domain Scrapper content', () => {
   it('dashboard numbers: websites on, stored, new today and in 7 days, health counts', async () => {
     render(<DomainScrapperContent project={project} openGroup="dash" />)
     await waitFor(() => expect(screen.getByTestId('num-total').textContent).toBe('10'))
-    expect(screen.getByTestId('num-on').textContent).toContain('3'); expect(screen.getByTestId('num-today').textContent).toBe('2')
+    expect(screen.getByTestId('num-on').textContent).toBe('3 of 3') // the blocked website is not counted; expect(screen.getByTestId('num-today').textContent).toBe('2')
     expect(screen.getByTestId('num-health').textContent).toContain('1 healthy'); expect(screen.getByTestId('num-health').textContent).toContain('1 blocked')
   })
   it('boards: the ranking of a website in its own order with its numbers (newest day only), and the newest articles; no sites are named in code', async () => {
