@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { Company } from '../../../../../shared/company-contract'
 import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../../shared/types'
-import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
+import { cardLabel, cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { groupProfilesByKind } from '../../../../../shared/company-tree'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useCardsMode } from '../../../lib/cards-mode'
@@ -105,14 +105,14 @@ export function AvatarMenuBody(p: AvatarMenuBodyProps): React.JSX.Element {
         ) : null}
       </MenuSection>
       <MenuSection title="Card">
-        <Current icon={profileIsCard ? '👤' : '📁'} label={profileIsCard ? profileName : currentCard?.name ?? 'No card selected'} testId="menu-card-current" />
+        <Current icon={profileIsCard ? '👤' : '📁'} label={profileIsCard ? profileName : currentCard ? cardLabel(currentCard) : 'No card selected'} testId="menu-card-current" />
         <div className="avatar-chips">
           <Chip icon="➕" label="+ New Card" onClick={() => { p.close(); useCreateCardUi.getState().open('freelance') }} testId="menu-new-card" />
           {p.onNewProject ? <Chip icon="📁" label="+ Freelancer Project Card" onClick={done(p.onNewProject)} testId="menu-new-freelancer" /> : null}
           <Chip icon="⇄" label={`Switch Card ${switchCard ? '▴' : '▾'}`} onClick={() => setSwitchCard((o) => !o)} testId="menu-switch-card" />
         </div>
         {switchCard && cards.filter((c) => c.id !== p.activeProjectId).length === 0 ? <div className="avatar-empty">No other cards for this profile</div> : null}
-        {switchCard ? <div className="avatar-card-list">{cards.filter((c) => c.id !== p.activeProjectId).map((c) => <MenuItem key={c.id} icon="📁" label={c.name} onClick={() => { p.close(); p.onSelectProject?.(c.id) }} testId={`menu-card-${c.id}`} />)}</div> : null}
+        {switchCard ? <div className="avatar-card-list">{cards.filter((c) => c.id !== p.activeProjectId).map((c) => <MenuItem key={c.id} icon="📁" label={cardLabel(c)} onClick={() => { p.close(); p.onSelectProject?.(c.id) }} testId={`menu-card-${c.id}`} />)}</div> : null}
       </MenuSection>
       {settings}
     </>

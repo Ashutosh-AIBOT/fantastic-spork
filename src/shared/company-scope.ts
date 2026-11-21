@@ -12,3 +12,4 @@ export const profilesOfCompany = <P extends Pick<Profile, 'companyId'>>(company:
 
 export const cardsOfCompany = <C extends { companyId?: string }>(company: Company | null, companies: readonly Company[], cards: readonly C[]): C[] =>
   cards.filter((c) => belongs(c.companyId, company, companies))
+export { cardLabel } from './card-label'

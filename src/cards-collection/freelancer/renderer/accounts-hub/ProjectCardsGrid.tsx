@@ -1,6 +1,6 @@
 import type { ProjectWorkflowStatus } from '../../../../shared/dashboard-contract'
-
 import type { AccountsManagementModalCtx } from './useAccountsHub'
+import { cardLabel } from '../../../../shared/card-label'
 
 export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): React.JSX.Element | null {
   const { projectStatusFilter, setDeleteTarget, filteredProjects, handleUpdateProjectStatus, handleToggleCardSidebarVisibility } = c
@@ -41,7 +41,7 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <h5 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600, color: '#f8fafc' }}>
-                        {project.name}
+                        {cardLabel(project)}
                       </h5>
                       {(project.hiddenInSidebar || status === 'removed') && (
                         <span
@@ -60,7 +60,7 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                       )}
                     </div>
                     <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
-                      Client: {project.clientName} • {project.teamName || 'Workspace'}
+                      {project.system ? project.clientName : `Client: ${project.clientName} • ${project.teamName || 'Workspace'}`}
                     </div>
                   </div>
             
@@ -131,7 +131,7 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                           }
                         })
                       }}
-                      title={`Delete card "${project.name}"`}
+                      title={`Delete card "${cardLabel(project)}"`}
                       style={{
                         background: 'rgba(239, 68, 68, 0.08)',
                         border: '1px solid rgba(239, 68, 68, 0.25)',

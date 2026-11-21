@@ -111,7 +111,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
           useCreateCardUi.getState().open('freelance')
         }}
         onObserver={system ? undefined : () => useObserverUi.getState().show()}
-        onOpenProfilesHub={system ? undefined : () => setAccountsModalOpen(true)}
+        onOpenProfilesHub={() => setAccountsModalOpen(true)}
         showProjectCards={(settings as any).showProjectCards ?? true}
         onRenameProject={handleRenameProject}
         splitMode={splitMode}

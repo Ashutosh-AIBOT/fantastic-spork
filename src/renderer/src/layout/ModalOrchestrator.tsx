@@ -28,7 +28,6 @@ import {
   applySidebarDensity,
   applySidebarWidth
 } from '../lib/workspace-theme'
-
 export interface ModalOrchestratorProps {
   activeCardProject: DashboardProject | null
   controlModalSource: ProjectSource | null
@@ -461,6 +460,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
           onSelectProfile={(id) => void handleSelectProfile(id)}
           onOpenCustomLink={(pId, link) => void handleSelectCustomLink(pId, link)}
           onOpenObserver={() => setShowObserverView(true)}
+          company={activeCompany} companies={companies}
         />
       ) : null}
 

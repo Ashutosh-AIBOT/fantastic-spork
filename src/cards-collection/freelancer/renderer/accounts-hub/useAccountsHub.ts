@@ -1,4 +1,6 @@
 // All state and handlers of AccountsManagementModal. The tabs read what they need from this one object.
+import type { Company } from '../../../../shared/company-contract'
+import { useScopedProfiles } from './use-scoped-profiles'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { DashboardProject, ProjectWorkflowStatus } from '../../../../shared/dashboard-contract'
 import { CustomLink, Profile, isGlobalAccountProfile, isIndividualProfile } from '../../../../shared/types'
@@ -7,8 +9,6 @@ import { useProfileStore } from '../../../../renderer/src/hooks/useProfiles'
 import { CardDeleteTarget, ProfileDeleteTarget } from '../DeleteConfirmNoticeModal'
 
 export type HubNavSection = 'observer' | 'global' | 'individual'
-
-
 export interface AccountsManagementModalProps {
   open: boolean
   onClose: () => void
@@ -19,20 +19,19 @@ export interface AccountsManagementModalProps {
   onSelectProfile?: (profileId: string) => void
   onOpenCustomLink?: (profileId: string, link: CustomLink) => void
   onOpenObserver?: () => void
+  company?: Company | null; companies?: Company[] // the working space whose profiles the hub lists
 }
 
 export function useAccountsHub(props: AccountsManagementModalProps) {
   const { open, onClose, onAddWebsite, onNewProject, onNewProfile, onAddGoogleAccount, onSelectProfile: _onSelectProfile, onOpenCustomLink: _onOpenCustomLink, onOpenObserver } = props
-  const profiles = useProfileStore((s) => s.profiles)
+  const { profiles, system } = useScopedProfiles(props.company, props.companies)
   const activeProfileId = useProfileStore((s) => s.activeProfileId)
   const snapshot = useDashboardStore((s) => s.snapshot)
   const loadSnapshot = useDashboardStore((s) => s.loadSnapshot)
   const upsertProject = useDashboardStore((s) => s.upsertProject)
 
-  // Strict Scopes Separation:
-  // Global company accounts (e.g. Rajesh)
+  // Strict scopes: global company accounts, and genuine individual client profiles
   const globalProfiles = useMemo(() => profiles.filter(isGlobalAccountProfile), [profiles])
-  // Genuine individual client profiles (e.g. ashutosh, unknown)
   const individualProfiles = useMemo(() => profiles.filter(isIndividualProfile), [profiles])
 
   // Navigation State in Hub: default to individual if available, else global
@@ -170,7 +169,7 @@ export function useAccountsHub(props: AccountsManagementModalProps) {
   }, [])
 
 
-  return { open, onClose, onAddWebsite, onNewProject, onNewProfile, onAddGoogleAccount, onOpenObserver, profiles, activeProfileId, snapshot, loadSnapshot, upsertProject, globalProfiles, individualProfiles, activeSection, setActiveSection, selectedProfileId, setSelectedProfileId, profilesDropdownExpanded, setProfilesDropdownExpanded, projectStatusFilter, setProjectStatusFilter, deleteTarget, setDeleteTarget, handleConfirmCardDelete, handleConfirmProfileDelete, currentProfile, allProjects, profileProjects, filteredProjects, projectMetrics, handleUpdateProjectStatus, handleToggleCardSidebarVisibility, handleToggleSidebarVisibility , errorMsg }
+  return { open, onClose, onAddWebsite, onNewProject: system ? undefined : onNewProject, onNewProfile: system ? undefined : onNewProfile, onAddGoogleAccount, onOpenObserver, profiles, activeProfileId, snapshot, loadSnapshot, upsertProject, globalProfiles, individualProfiles, activeSection, setActiveSection, selectedProfileId, setSelectedProfileId, profilesDropdownExpanded, setProfilesDropdownExpanded, projectStatusFilter, setProjectStatusFilter, deleteTarget, setDeleteTarget, handleConfirmCardDelete, handleConfirmProfileDelete, currentProfile, allProjects, profileProjects, filteredProjects, projectMetrics, handleUpdateProjectStatus, handleToggleCardSidebarVisibility, handleToggleSidebarVisibility , errorMsg }
 }
 
 export type AccountsManagementModalCtx = ReturnType<typeof useAccountsHub>
