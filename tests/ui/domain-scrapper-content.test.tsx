@@ -69,13 +69,8 @@ describe('Domain Scrapper content', () => {
     await waitFor(() => expect((window as any).api.websiteScrapers.readNow).toHaveBeenCalledWith(['a.org', 'b.org']))
     expect((await screen.findByTestId('read-progress')).textContent).toContain('of 2 read')
   })
-  it('the box for the contact address is on the card until one is saved, then it goes away; the title says which trending this card is about', async () => {
-    ;(window as any).api.websiteScrapers.contact = vi.fn(async () => ({ ok: true, value: { url: '', ok: false, source: 'none' } }))
-    ;(window as any).api.websiteScrapers.setContact = vi.fn(async (url: string) => ({ ok: true, value: { url, ok: true, source: 'setting' } }))
+  it('no box asks for anything: the card shows the data and the title says which trending it is', async () => {
     render(<DomainScrapperContent project={project} openGroup="dash" />)
-    expect(await screen.findByTestId('contact-gate')).toBeTruthy(); expect(screen.getByTestId('trending-title').textContent).toContain('News and magazines')
-    ;(window as any).api.websiteScrapers.contact = vi.fn(async () => ({ ok: true, value: { url: 'https://mine.test/c', ok: true, source: 'setting' } }))
-    fireEvent.change(screen.getByLabelText('Contact address of the scrapers'), { target: { value: 'https://mine.test/c' } }); fireEvent.click(screen.getByRole('button', { name: 'Save address' }))
-    await waitFor(() => expect(screen.queryByTestId('contact-gate')).toBeNull())
+    expect((await screen.findByTestId('trending-title')).textContent).toContain('News and magazines'); expect(screen.queryByTestId('contact-gate')).toBeNull()
   })
 })

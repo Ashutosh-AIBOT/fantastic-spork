@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
 import type { ScopeApi } from '../add-power/scope-api'
-import { ContactGate } from './ContactGate'
 import { ReadAllNow } from './ReadAllNow'
 import { SiteTiles, tilesOf } from './SiteTiles'
 import { TrendingBoards } from './TrendingBoards'
@@ -25,7 +24,6 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
   const on = readableSites.filter((s) => s.on); const max = Math.max(1, ...n.new7d)
   return (
     <div data-testid="card-numbers" style={{ marginBottom: 18 }}>
-      <ContactGate />
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         <div style={tile}><small>Websites on</small><div style={big} data-testid="num-on">{on.length}<small style={{ fontSize: 13, opacity: 0.6 }}> of {readableSites.length}</small></div><small className="powers-hint">{n.readSites} read so far</small></div>
         <div style={tile}><small>Stored</small><div style={big} data-testid="num-total">{n.total}</div><small className="powers-hint">title, link, date, snippet</small></div>

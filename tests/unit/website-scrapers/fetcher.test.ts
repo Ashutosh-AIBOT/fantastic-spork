@@ -205,3 +205,11 @@ describe('retryDelayMs', () => {
     expect(retryDelayMs(new Date(at - 5000).toUTCString(), () => at)).toBe(0)
   })
 })
+
+describe('the reader works without a contact address', () => {
+  it('says it is a read-only personal reader when there is none, and names the contact when there is one', async () => {
+    const { readerUserAgent } = await import('../../../src/shared/scraper-contact')
+    expect(readerUserAgent('')).toBe('CosmicBrowserScraper/1.0 (read-only personal reader)'); expect(readerUserAgent('http://localhost/x')).toContain('personal reader')
+    expect(readerUserAgent('https://real.site/contact')).toBe('CosmicBrowserScraper/1.0 (+https://real.site/contact)')
+  })
+})

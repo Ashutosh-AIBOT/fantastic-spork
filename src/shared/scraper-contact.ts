@@ -16,6 +16,11 @@ export function scraperContact(value: string = process.env[CONTACT_ENV] ?? ''): 
   }
 }
 
+/** The User-Agent the readers send: with a valid contact address (saved in the app or in the environment) it names who to reach; without one the reader still works and says only that it is a read-only personal reader (a few websites may refuse that). */
+export function readerUserAgent(contact?: string): string {
+  try { return scraperUserAgent(scraperContact((contact ?? process.env[CONTACT_ENV] ?? '').trim())) } catch { return 'CosmicBrowserScraper/1.0 (read-only personal reader)' }
+}
+
 export function scraperUserAgent(contact: string): string {
   return `CosmicBrowserScraper/1.0 (+${scraperContact(contact)})`
 }

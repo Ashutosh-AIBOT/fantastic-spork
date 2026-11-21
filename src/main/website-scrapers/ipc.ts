@@ -68,7 +68,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
     const prune = async (): Promise<void> => { if (!scope) return; const mine = (await opts.followed?.()) ?? new Set<string>(); const n = await service?.prune(new Set(pool.filter((p) => !scope?.chosen(p.id) && !mine.has(p.id)).map((p) => p.id))); if (n) log.info('removed stored items of websites that are off', { sites: n }) }
     setTimeout(() => void prune().catch(() => undefined), 120_000); setInterval(() => void prune().catch(() => undefined), 86_400_000).unref?.()
-    timer = setInterval(() => { if (!contact.value()) return; void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
+    timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
     return service
   }
   // The scope is read at start; with websites switched on the scheduler runs without anyone opening the page.
@@ -88,7 +88,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
       act: { runNow: async () => { svc.refresh([id]) }, setOn: async (on) => { await scope?.toggle(`s:${id}`, on); get() }, setTimes: async (n) => { await scope?.setRule(`s:${id}`, { timesPerDay: n, windowStartHour: 6, windowEndHour: 22 }) } } })
   }))
   handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; const sid = siteOf(String(id)); const why = hintOf(sid)?.reason; if (why) return { rung: 'none', health: 'blocked', reason: why, count: 0, titles: [] }; return get().probe(sid) }))
-  handleInvoke(IpcChannels.WebsiteScrapersReadNow, (ids: string[]) => reply(async () => { await ready; if (!contact.value()) throw new Error('Save a contact address first (Settings → Domain scrapers): websites are not read without one.'); return get().refresh([...new Set((Array.isArray(ids) ? ids : []).filter((i) => typeof i === 'string').slice(0, 500).map(siteOf))].filter((i) => !hintOf(i)?.reason)) }))
+  handleInvoke(IpcChannels.WebsiteScrapersReadNow, (ids: string[]) => reply(async () => { await ready; return get().refresh([...new Set((Array.isArray(ids) ? ids : []).filter((i) => typeof i === 'string').slice(0, 500).map(siteOf))].filter((i) => !hintOf(i)?.reason)) }))
   handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; const asked = Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []
     const byId = await get().stats([...new Set(asked.map(siteOf))]); return Object.fromEntries(asked.filter((i) => byId[siteOf(i)]).map((i) => [i, byId[siteOf(i)]])) // keyed by what was asked (a row of a card shows its website's numbers)
   }))

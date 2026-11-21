@@ -1,4 +1,4 @@
-import { scraperContact, scraperUserAgent } from '../../../../shared/scraper-contact'
+import { readerUserAgent } from '../../../../shared/scraper-contact'
 import type { PoliteHttp } from '../types'
 import type { RateLimiter } from './rate-limit'
 
@@ -55,8 +55,7 @@ export function createRawFetcher(deps: {
   contact?: string
 }): PoliteHttp {
   const fetchImpl = deps.fetchImpl ?? fetch
-  const contact = scraperContact(deps.contact)
-  const userAgent = scraperUserAgent(contact)
+  const userAgent = readerUserAgent(deps.contact)
   return {
     async get(url, opts = {}) {
       const release = await deps.limiter.take(new URL(url).hostname, opts.signal)
