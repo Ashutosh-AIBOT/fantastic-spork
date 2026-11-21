@@ -28,9 +28,9 @@ export class BodyTooLargeError extends Error {
 }
 
 /** Read at most MAX_BODY bytes; cancel the stream as soon as the limit is passed. */
-export async function readLimited(res: Response, max = MAX_BODY): Promise<string> {
+export async function readLimited(res: Response, max = MAX_BODY, truncate = false): Promise<string> {
   const declared = Number(res.headers.get('content-length'))
-  if (Number.isFinite(declared) && declared > max) throw new BodyTooLargeError()
+  if (!truncate && Number.isFinite(declared) && declared > max) throw new BodyTooLargeError()
   if (!res.body) return ''
   const reader = res.body.getReader()
   const decoder = new TextDecoder()
@@ -40,7 +40,7 @@ export async function readLimited(res: Response, max = MAX_BODY): Promise<string
     const { done, value } = await reader.read()
     if (done) break
     bytes += value.byteLength
-    if (bytes > max) { await reader.cancel(); throw new BodyTooLargeError() }
+    if (bytes > max) { await reader.cancel(); if (truncate) return out + decoder.decode(value.subarray(0, Math.max(0, max - (bytes - value.byteLength)))); throw new BodyTooLargeError() } // a page is read as far as the limit (the headlines are at the top); a feed or an API answer is not cut
     out += decoder.decode(value, { stream: true })
   }
   return out + decoder.decode()
@@ -73,7 +73,7 @@ export function createRawFetcher(deps: {
               headers: { 'User-Agent': userAgent, Accept: '*/*', ...opts.headers },
               signal: controller.signal, redirect: 'follow'
             })
-            const body = await readLimited(res, Math.min(opts.maxBytes ?? MAX_BODY, HARD_MAX_BODY))
+            const body = await readLimited(res, Math.min(opts.maxBytes ?? MAX_BODY, HARD_MAX_BODY), opts.truncate === true)
             const retryAfter = res.headers.get('retry-after')
             const blocked = { status: res.status, body: '', finalUrl: res.url, contentType: '' }
             if (res.status === 403 || (res.status === 429 && !retryAfter)) return blocked

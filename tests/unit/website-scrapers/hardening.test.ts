@@ -78,3 +78,12 @@ describe('the schedule machine', () => {
     await expect(a.setRule('nope', null)).rejects.toThrow()
   })
 })
+
+describe('a long page is read as far as the limit', () => {
+  it('truncates a page when asked, and still refuses an over-long feed or API answer', async () => {
+    const { readLimited, BodyTooLargeError } = await import('../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper/http/raw')
+    const res = () => new Response('x'.repeat(5000))
+    expect((await readLimited(res(), 1000, true)).length).toBeGreaterThanOrEqual(1000); expect((await readLimited(res(), 1000, true)).length).toBeLessThan(5000)
+    await expect(readLimited(res(), 1000)).rejects.toBeInstanceOf(BodyTooLargeError)
+  })
+})

@@ -54,7 +54,7 @@ export interface SiteConfig {
 }
 export interface PoliteHttp {
   /** `headers` are extra request headers (the conditional ones: If-None-Match, If-Modified-Since). A 304 answer has status 304 and an empty body. */
-  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal; maxBytes?: number; headers?: Record<string, string> }): Promise<{
+  get(url: string, opts?: { timeoutMs?: number; signal?: AbortSignal; maxBytes?: number; headers?: Record<string, string>; /** Read a page only as far as `maxBytes` instead of failing when it is longer (not for feeds or API answers). */ truncate?: boolean }): Promise<{
     status: number; body: string; finalUrl: string; contentType: string; etag?: string; lastModified?: string
   }>
 }

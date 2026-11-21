@@ -35,8 +35,8 @@ async function readSitemaps(ctx: ScrapeContext, base: string, make: Make): Promi
  * or a news sitemap does, and its headline links are the last resort. `search: false` skips the guessing of feed addresses and sitemaps (a site known to have none).
  */
 export async function readOne(ctx: ScrapeContext, target: string, make: Make, search = true): Promise<Part> {
-  const get = (url: string, maxBytes: number) => ctx.http.get(url, { timeoutMs: 15_000, signal: ctx.signal, maxBytes })
-  const page = await get(target, 800_000)
+  const get = (url: string, maxBytes: number, truncate = false) => ctx.http.get(url, { timeoutMs: 15_000, signal: ctx.signal, maxBytes, truncate })
+  const page = await get(target, 800_000, true) // a long page is read as far as the limit
   if (page.status === 403 || page.status === 429) return { items: [], rung: 'listing', health: 'blocked', reason: `The site answered ${page.status}.` }
   if (page.status >= 400) return { items: [], rung: 'listing', health: 'degraded', reason: `The site answered ${page.status}.` }
   const own = asFeed(page.body, make)
