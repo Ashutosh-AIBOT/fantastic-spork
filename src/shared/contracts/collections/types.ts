@@ -97,9 +97,10 @@ export interface ScrapingView {
 export interface ScrapingToggleRequest { projectId: string; key: string; on: boolean }
 
 /** One stored item from a website a card follows. */
-export interface FeedItem { title: string; url: string; site: string; siteId: string; domain: number; at: string; isNew: boolean }
+export interface FeedItem { title: string; url: string; site: string; siteId: string; domain: number; at: string; isNew: boolean; /** What the website gives with the item ("10000+ searches"). */ metric?: { label: string; value: string }; rank?: number; tag?: string }
 export interface ScrapingFeed { items: FeedItem[]; total: number; newToday: number; followed: number }
-export interface ScrapingFeedRequest { projectId: string; domain?: number; q?: string; newOnly?: boolean; limit?: number }
+/** `ranked`: only the items a website ranks (the newest list of each website and group), in their own order. */
+export interface ScrapingFeedRequest { projectId: string; domain?: number; q?: string; newOnly?: boolean; limit?: number; ranked?: boolean }
 export interface ScrapingAskRequest { projectId: string; message: string }
 
 /** One link of a website, as listed in the sources. */

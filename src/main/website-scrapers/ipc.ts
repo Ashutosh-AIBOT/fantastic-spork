@@ -88,6 +88,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
       act: { runNow: async () => { svc.refresh([id]) }, setOn: async (on) => { await scope?.toggle(`s:${id}`, on); get() }, setTimes: async (n) => { await scope?.setRule(`s:${id}`, { timesPerDay: n, windowStartHour: 6, windowEndHour: 22 }) } } })
   }))
   handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; const sid = siteOf(String(id)); const why = hintOf(sid)?.reason; if (why) return { rung: 'none', health: 'blocked', reason: why, count: 0, titles: [] }; return get().probe(sid) }))
+  handleInvoke(IpcChannels.WebsiteScrapersReadNow, (ids: string[]) => reply(async () => { await ready; if (!contact.value()) throw new Error('Save a contact address first (Settings → Domain scrapers): websites are not read without one.'); return get().refresh([...new Set((Array.isArray(ids) ? ids : []).filter((i) => typeof i === 'string').slice(0, 500).map(siteOf))].filter((i) => !hintOf(i)?.reason)) }))
   handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; const asked = Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []
     const byId = await get().stats([...new Set(asked.map(siteOf))]); return Object.fromEntries(asked.filter((i) => byId[siteOf(i)]).map((i) => [i, byId[siteOf(i)]])) // keyed by what was asked (a row of a card shows its website's numbers)
   }))

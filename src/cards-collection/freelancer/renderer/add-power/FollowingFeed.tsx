@@ -42,7 +42,7 @@ export function FollowingFeed({ projectId, refreshKey, show = 'both' }: { projec
         {(feed?.items ?? []).map((i) => (
           <li key={`${i.siteId}-${i.url}`} className="powers-row powers-site" data-testid="feed-item">
             <span className="powers-icon" aria-hidden>{i.isNew ? '🆕' : '📄'}</span>
-            <span className="powers-name"><a href={i.url} target="_blank" rel="noreferrer noopener"><b>{i.title}</b></a><small className="powers-reason">{i.site}</small></span>
+            <span className="powers-name"><a href={i.url} target="_blank" rel="noreferrer noopener"><b>{i.title}</b></a>{i.metric ? <small style={{ color: '#a5b4fc', marginLeft: 8 }}>{i.metric.value} {i.metric.label}</small> : null}<small className="powers-reason">{i.site}</small></span>
             <span className="powers-count">{when(i.at)}</span><span />
           </li>
         ))}

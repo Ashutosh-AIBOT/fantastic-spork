@@ -9,7 +9,7 @@ export function ReadControl({ api, domain, refreshKey }: { api: ScopeApi; domain
   const load = useCallback(() => {
     api.sites(domain).then(async (r) => {
       if (!r.ok) return
-      const all = r.value.map((s) => s.id); setIds(all)
+      const all = r.value.filter((s) => s.status !== 'blocked' && s.status !== 'tool').map((s) => s.id); setIds(all) // a blocked website or a tool with no public data is never switched on
       const s = await window.api.websiteScrapers.scopeStatus(all); if (s.ok) setState(s.value)
     }).catch(() => undefined)
   }, [api, domain])

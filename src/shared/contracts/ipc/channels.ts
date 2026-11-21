@@ -231,6 +231,7 @@ export const IpcChannels = {
   WebsiteScrapersCardStats: 'website-scrapers:card-stats',
   WebsiteScrapersAsk: 'website-scrapers:ask',
   WebsiteScrapersProbe: 'website-scrapers:probe',
+  WebsiteScrapersReadNow: 'website-scrapers:read-now',
   WebsiteScrapersContact: 'website-scrapers:contact',
   WebsiteScrapersSetContact: 'website-scrapers:set-contact',
   HubsList: 'hubs:list',

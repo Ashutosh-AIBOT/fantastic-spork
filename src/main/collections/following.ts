@@ -40,12 +40,14 @@ export function createFollowing(deps: FollowingDeps) {
     const all: FeedItem[] = []
     if (svc) for (let i = 0; i < ids.length; i += 40) {
       await Promise.all(ids.slice(i, i + 40).map(async (id) => {
-        for (const it of await svc.items(id)) all.push({ title: it.title, url: it.url, site: nameOf.get(id) ?? id, siteId: id, domain: index.domainOfSite.get(id) ?? 0, at: it.publishedAt ?? it.fetchedAt, isNew: now() - Date.parse(it.fetchedAt) < DAY })
+        for (const it of await svc.items(id)) all.push({ title: it.title, url: it.url, site: nameOf.get(id) ?? id, siteId: id, domain: index.domainOfSite.get(id) ?? 0, at: it.publishedAt ?? it.fetchedAt, isNew: now() - Date.parse(it.fetchedAt) < DAY, ...(it.metric ? { metric: it.metric } : {}), ...(it.rank ? { rank: it.rank } : {}), ...(it.tag ? { tag: it.tag } : {}) })
       }))
     }
     const words = (req.q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
     const hit = all.filter((i) => words.every((w) => `${i.title} ${i.site}`.toLowerCase().includes(w)))
-    const shown = hit.filter((i) => !req.newOnly || i.isNew).sort((a, b) => b.at.localeCompare(a.at))
+    const day = (i: FeedItem): string => i.at.slice(0, 10)
+    const newestOf = (list: FeedItem[]): FeedItem[] => { const top = new Map<string, string>(); for (const i of list) { const k = `${i.siteId}|${i.tag ?? ''}`; if (day(i) > (top.get(k) ?? '')) top.set(k, day(i)) } return list.filter((i) => day(i) === top.get(`${i.siteId}|${i.tag ?? ''}`)) }
+    const shown = req.ranked ? newestOf(hit.filter((i) => i.rank)).sort((a, b) => a.siteId.localeCompare(b.siteId) || (a.tag ?? '').localeCompare(b.tag ?? '') || (a.rank ?? 0) - (b.rank ?? 0)) : hit.filter((i) => !req.newOnly || i.isNew).sort((a, b) => b.at.localeCompare(a.at))
     return { items: shown.slice(0, Math.min(200, req.limit ?? 50)), total: hit.length, newToday: hit.filter((i) => i.isNew).length, followed: ids.length }
   }
 
@@ -61,7 +63,7 @@ export function createFollowing(deps: FollowingDeps) {
         return ok(await ask(String(req.message ?? ''), {
           domains: DOMAINS, sites: registry.sites.filter((s) => index.domainOfSite.has(s.id)),
           overview: () => { if (deps.system?.has(p.id)) { const ids = deps.system.siteIds(p.id); const o = p.scraping?.overrides ?? {}; return { on: ids.filter((id) => o[`r:${id}`] === 'on').length, total: ids.length, domains: 1 } } return { on: doms.reduce((a, c) => a + c.on, 0), total: doms.reduce((a, c) => a + c.total, 0), domains: doms.filter((c) => c.on > 0).length } },
-          latest: async (o) => { const f = await feed(p, o); return { total: f.total, newToday: f.newToday, items: f.items.map((i) => ({ title: i.title, url: i.url, site: i.site, fetchedAt: i.at })) } },
+          latest: async (o) => { const f = await feed(p, o); return { total: f.total, newToday: f.newToday, items: f.items.map((i) => ({ title: i.title, url: i.url, site: i.site, fetchedAt: i.at, ...(i.rank ? { rank: i.rank } : {}), ...(i.metric ? { metric: i.metric } : {}), ...(i.tag ? { tag: i.tag } : {}) })) } },
           failing: async () => {
             const svc = deps.service(); if (!svc) return []
             const mine = new Set(followed(p)); const out: Array<{ name: string; why: string }> = []

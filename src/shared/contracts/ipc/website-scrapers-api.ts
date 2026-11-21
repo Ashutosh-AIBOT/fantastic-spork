@@ -65,6 +65,8 @@ export interface WebsiteScrapersApi {
   ask: (siteId: string, message: string) => Promise<ScraperResult<string>>
   /** A test read of one website: what it would give, nothing saved and no run logged. */
   probe: (siteId: string) => Promise<ScraperResult<{ rung: string; health: string; reason?: string; count: number; titles: string[] } | null>>
+  /** Read these websites now, ahead of the scheduled ones (also when they are not switched on). Returns how many were queued; the reads go on in the background. */
+  readNow: (siteIds: string[]) => Promise<ScraperResult<number>>
   contact: () => Promise<ScraperResult<ContactStatus>>
   setContact: (url: string) => Promise<ScraperResult<ContactStatus>>
 }

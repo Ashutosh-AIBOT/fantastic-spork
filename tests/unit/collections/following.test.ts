@@ -31,4 +31,12 @@ describe('following', () => {
     const all = followedByAny([project, { id: 'p2' } as any])
     expect(all).toEqual(new Set([ids[0], ids[1]]))
   })
+  it('ranked: only what the websites rank, the newest list of each website and group, in their own order, with the numbers; and the agent answers "what is trending" from it', async () => {
+    const r = (title: string, rank: number, fetched: string, tag: string, value: string) => ({ ...item(title, fetched, fetched), rank, tag, metric: { label: 'searches', value } })
+    stored[ids[0]] = [r('old-top', 1, '2026-11-18T10:00:00Z', 'US', '1'), r('second', 2, '2026-11-19T10:00:00Z', 'US', '5000+'), r('first', 1, '2026-11-19T10:00:00Z', 'US', '10000+'), r('indian', 1, '2026-11-19T10:00:00Z', 'IN', '200+'), item('plain-post', '2026-11-19T09:00:00Z')]
+    const f = make(); const feed: any = (await f.feed({ projectId: 'p1', ranked: true })).ok ? await f.feed({ projectId: 'p1', ranked: true }) : null
+    expect(feed.value.items.map((i: any) => `${i.tag}${i.rank}:${i.title}`)).toEqual(['IN1:indian', 'US1:first', 'US2:second']); expect(feed.value.items[1].metric).toEqual({ label: 'searches', value: '10000+' })
+    const out = ((await f.ask({ projectId: 'p1', message: 'what is trending now?' })) as any).value as string
+    expect(out).toContain('#1 first — 10000+ searches'); expect(out).toContain(', IN)'); expect(out).not.toContain('old-top'); expect(out).not.toContain('plain-post')
+  })
 })

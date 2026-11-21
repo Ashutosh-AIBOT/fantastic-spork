@@ -21,6 +21,7 @@ export const websiteScrapersApi: WebsiteScrapersApi = {
   cardStats: (ids) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersCardStats, ids),
   ask: (siteId, message) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersAsk, { siteId, message }),
   probe: (siteId) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersProbe, siteId),
+  readNow: (siteIds) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersReadNow, siteIds),
   contact: () => ipcRenderer.invoke(IpcChannels.WebsiteScrapersContact),
   setContact: (url) => ipcRenderer.invoke(IpcChannels.WebsiteScrapersSetContact, url)
 }

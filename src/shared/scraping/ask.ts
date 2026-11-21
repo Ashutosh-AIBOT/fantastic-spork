@@ -1,10 +1,10 @@
-export interface LatestItem { title: string; url: string; site: string; fetchedAt: string }
+export interface LatestItem { title: string; url: string; site: string; fetchedAt: string; rank?: number; metric?: { label: string; value: string }; tag?: string }
 export interface AskDeps {
   domains: ReadonlyArray<{ n: number; name: string }>
   sites: ReadonlyArray<{ id: string; name: string; host: string }>
   /** Websites this card follows, and how many domains have at least one. */
   overview: () => { on: number; total: number; domains: number }
-  latest: (o: { domain?: number; q?: string; limit: number }) => Promise<{ items: LatestItem[]; total: number; newToday: number }>
+  latest: (o: { domain?: number; q?: string; limit: number; ranked?: boolean }) => Promise<{ items: LatestItem[]; total: number; newToday: number }>
   failing: () => Promise<Array<{ name: string; why: string }>>
   /** Read a domain's followed websites now (all followed ones when null). `notOn`: none of them is on in Settings → Domain scrapers. */
   refresh: (domain: number | null) => Promise<{ queued: number; notOn: boolean }>
@@ -27,7 +27,7 @@ export function findDomain(text: string, domains: AskDeps['domains']): { n: numb
   return best
 }
 
-const line = (i: LatestItem): string => `• ${i.title} (${i.site}) ${i.url}`
+const line = (i: LatestItem): string => `• ${i.rank ? `#${i.rank} ` : ''}${i.title}${i.metric ? ` — ${i.metric.value} ${i.metric.label}` : ''} (${i.site}${i.tag ? `, ${i.tag}` : ''}) ${i.url}`
 
 /** The card's agent for what it follows: reads the stored items and the health of the sites, can read a domain now or stop following a site. It never opens a site on its own. */
 export async function ask(message: string, d: AskDeps): Promise<string> {
@@ -50,6 +50,12 @@ export async function ask(message: string, d: AskDeps): Promise<string> {
     const r = await d.refresh(dom?.n ?? null)
     if (r.notOn) return 'None of those sites is switched on for reading yet. Switch them on in Global Settings → Domain scrapers first.'
     return r.queued ? `Reading ${r.queued} site(s)${dom ? ` of ${dom.name}` : ''} now. Ask "what is new" in a few minutes.` : 'Nothing to read: no followed site matches.'
+  }
+  if (/\b(trending|trend|top|most viewed|most searched|popular|ranking|rank)\b/.test(t) && o.on) {
+    const r = await d.latest({ limit: 60, ranked: true })
+    if (!r.items.length) return 'No ranking is stored yet (for example what people search, or the most viewed pages). Say "read now" and ask again in a minute.'
+    const groups = new Map<string, LatestItem[]>(); for (const i of r.items) groups.set(`${i.site}${i.tag ? ` · ${i.tag}` : ''}`, [...(groups.get(`${i.site}${i.tag ? ` · ${i.tag}` : ''}`) ?? []), i])
+    return [...groups.entries()].map(([k, list]) => `Top of ${k}:\n${list.slice(0, 5).map(line).join('\n')}`).join('\n\n')
   }
   if (/\b(how many|summary|overview|what (do|am) i follow)/.test(t)) return o.on ? `You follow ${o.on} of ${o.total} sources, in ${o.domains} domain(s).` : 'You follow no websites yet. Switch some on in Add Power.'
   if (!o.on) return 'You follow no websites yet. Switch some on in Add Power.'
