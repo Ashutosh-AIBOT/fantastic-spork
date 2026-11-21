@@ -11,4 +11,6 @@ const BASE: ReadonlyArray<{ id: string; name: string; way: string }> = [
 ]
 /** The workspace names with their number: "01 · ContentCreationWorkspace". */
 export const VOID_PLANS_WORKSPACES: ReadonlyArray<{ id: string; no: string; name: string; plainName: string; way: string }> = BASE.map((w, i) => { const no = String(i + 1).padStart(2, '0'); return { ...w, no, plainName: w.name, name: `${no} \u00b7 ${w.name}` } })
-export const isFixedVoidPlansWorkspace = (id: unknown): boolean => VOID_PLANS_WORKSPACES.some((w) => w.id === id)
+/** The companies Voids Plans starts with in its My Companies space (Thiago's Company01). The id is `vp-` (Voids Plans) then `mc-` (My Companies); they can be renamed, not deleted. */
+export const VOID_PLANS_COMPANIES: ReadonlyArray<{ id: string; name: string }> = [{ id: 'vp-mc-co-company01', name: 'Company01' }]
+export const isFixedVoidPlansWorkspace = (id: unknown): boolean => VOID_PLANS_WORKSPACES.some((w) => w.id === id) || VOID_PLANS_COMPANIES.some((c) => c.id === id)

@@ -59,6 +59,24 @@ describe('the workspaces Voids Plans starts with', () => {
   })
 })
 
+describe('the company Voids Plans starts with', () => {
+  it('Company01 is in Voids Plans > My Companies only, created once, renamable, not deletable', async () => {
+    const { VOID_PLANS_COMPANIES, VOID_PLANS_WORKSPACES } = await import('../../../src/shared/void-plans')
+    const all = [...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES]
+    const s = new ScopedCompanyStore({ baseDir: dir })
+    await s.ensureVoidPlans(all); await s.ensureVoidPlans(all)
+    setWorld('void-plans'); setSpace('workspace')
+    expect((await s.listCompanies()).map((c) => c.name)).not.toContain('Company01') // not among the working spaces
+    setSpace('companies')
+    expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Company01'])
+    setWorld('earth'); expect(await s.listCompanies()).toEqual([]) // Earthly Being's My Companies is its own
+    setWorld('void-plans')
+    await s.updateCompany('vp-mc-co-company01', { name: 'Thiago Co' }); await s.ensureVoidPlans(all)
+    expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Thiago Co'])
+    await expect(s.deleteCompany('vp-mc-co-company01')).rejects.toThrow('cannot be deleted')
+  })
+})
+
 describe('the company list at start', () => {
   it('two readers asking at once get one list, and a save made meanwhile is not lost', async () => {
     const seed = new ScopedCompanyStore({ baseDir: dir }); await seed.createCompany('First')

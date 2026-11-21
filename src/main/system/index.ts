@@ -5,7 +5,7 @@ import type { SystemTree } from '../../shared/system'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { seedSystem, type SystemStores } from './seed'
-import { VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
+import { VOID_PLANS_COMPANIES, VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
 import { asSpace, asWorld, setSpace, setWorld } from '../world'
 import { isSystemId, setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
@@ -43,7 +43,7 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
     }
     return { ok: true as const, value: { changed } }
   })
-  if (deps.companyStore instanceof ScopedCompanyStore) { const voidPlans = deps.companyStore.ensureVoidPlans(VOID_PLANS_WORKSPACES).catch((err) => log.warn('could not store the Voids Plans workspaces', { error: String(err) })); stored = Promise.all([stored, voidPlans]) }
+  if (deps.companyStore instanceof ScopedCompanyStore) { const voidPlans = deps.companyStore.ensureVoidPlans([...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES]).catch((err) => log.warn('could not store the Voids Plans workspaces', { error: String(err) })); stored = Promise.all([stored, voidPlans]) }
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
     stored = Promise.all([stored, seedSystem(system.data, stores as SystemStores)]).then(([, r]) => r).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
   }
