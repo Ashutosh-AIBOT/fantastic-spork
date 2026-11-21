@@ -1,0 +1,59 @@
+{
+ "name": "Bhavish Aggarwal",
+ "role": "Co-founder of Ola",
+ "country": "India",
+ "wikidata": "Q22575791",
+ "wikipedia": "Bhavish Aggarwal",
+ "about": "Bhavish Aggarwal is an Indian entrepreneur. He is the co-founder and CEO of Ola Consumer, founder of Ola Electric and founder of Ola Krutrim, a large language model artificial intelligence (AI) company which became India's first AI unicorn in 2024 an estimated valuation of $1 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bhavish_Aggarwal",
+ "handles": {
+  "x": "bhash",
+  "instagram": "bhavishaggarwal",
+  "linkedin": "bhavishaggarwal"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Ludhiana",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: intern (2007–2007)",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: research assistant (2008–2010)",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Role: co-founder (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Bombay",
+   "source": "https://www.wikidata.org/wiki/Q22575791"
+  }
+ ]
+}

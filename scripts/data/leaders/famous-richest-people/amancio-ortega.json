@@ -1,0 +1,81 @@
+{
+ "name": "Amancio Ortega",
+ "role": "Founder of Inditex (Zara); among the world's richest",
+ "country": "Spain",
+ "wikidata": "Q29279",
+ "wikipedia": "Amancio Ortega",
+ "about": "Amancio Ortega Gaona OMC is a Spanish billionaire businessman. He is the founder and former chairman of Inditex fashion group, best known for its chains of Zara and Bershka clothing and accessories shops. He is considered a pioneer in fast fashion. As of 2026, Ortega had a net worth of US$147 billion, making him the second-wealthiest person in Europe after Bernard Arnault and the 10th-wealthiest in the world. For a brief period of time in 2015, he was the richest man in the world, surpassing Bill Gates when his net worth peaked at $80 billion as Zara's parent company, Inditex's, stock peaked.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Amancio_Ortega",
+ "handles": {
+  "website": "http://www.faortega.org/"
+ },
+ "timeline": [
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Born in Busdongo de Arbas",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Married Rosalía Mera",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Castelao Medal",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Gold Medal of Work Merit",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Married Flora Pérez",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Civil Merit",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "year": 2021,
+   "kind": "money",
+   "title": "Net worth estimate: 77.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q29279",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 109.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q29279",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Antonio Ortega Rodríguez",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Josefina Gaona Hernández",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in A Coruña",
+   "source": "https://www.wikidata.org/wiki/Q29279"
+  }
+ ]
+}

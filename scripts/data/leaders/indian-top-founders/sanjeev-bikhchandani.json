@@ -1,0 +1,41 @@
+{
+ "name": "Sanjeev Bikhchandani",
+ "role": "Founder of Info Edge (Naukri.com)",
+ "country": "India",
+ "wikidata": "Q7418500",
+ "wikipedia": "Sanjeev Bikhchandani",
+ "about": "Sanjeev Bikhchandani is an Indian businessman, who is the founder and executive vice chairman of Info Edge which owns Naukri.com, a job portal, as well as the co-founder of Ashoka University. He was honored with the Padma Shri, India's fourth-highest civilian award, in January 2020.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sanjeev_Bikhchandani",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q7418500"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Padma Shri in Trade & Industry",
+   "source": "https://www.wikidata.org/wiki/Q7418500"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St. Stephen's College",
+   "source": "https://www.wikidata.org/wiki/Q7418500"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Management Ahmedabad",
+   "source": "https://www.wikidata.org/wiki/Q7418500"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Columba's School, Delhi",
+   "source": "https://www.wikidata.org/wiki/Q7418500"
+  }
+ ]
+}

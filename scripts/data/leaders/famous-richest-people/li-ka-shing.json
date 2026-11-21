@@ -1,0 +1,88 @@
+{
+ "name": "Li Ka-shing",
+ "role": "Businessman and investor; Hong Kong's best-known tycoon",
+ "country": "Hong Kong",
+ "wikidata": "Q20151",
+ "wikipedia": "Li Ka-shing",
+ "about": "Sir Ka-shing Li is a Hong Kong tycoon and philanthropist. He previously served as chairman of CK Hutchison Holdings and CK Asset Holdings, before retiring from those roles in May 2018. Following his retirement, he assumed the position of senior advisor to both companies. He is an investor, developer, and operator of the largest health and beauty retailer in Asia and Europe. In the 2026 Forbes list of The World's Billionaires, Li Ka-shing was ranked 42nd with a net worth of $47 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Li_Ka-shing",
+ "handles": {
+  "website": "http://www.ckh.com.hk/tc/about/chairman.php"
+ },
+ "timeline": [
+  {
+   "year": 1928,
+   "kind": "life",
+   "title": "Born in Chao'an District",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Married Chong Yuet Ming",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 1981,
+   "kind": "business",
+   "title": "Role: justice of the peace (from 1981)",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Peking University",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Chinese University of Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Grand Bauhinia Medal",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 31.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20151",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Tatler Most Influential Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Tatler Most Influential Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q20151"
+  }
+ ],
+ "facts": []
+}

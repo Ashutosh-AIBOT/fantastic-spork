@@ -1,0 +1,31 @@
+{
+ "name": "Zhong Shanshan",
+ "role": "Founder of Nongfu Spring; among China's richest",
+ "country": "China",
+ "wikidata": "Q99312028",
+ "wikipedia": "Zhong Shanshan",
+ "about": "Zhong Shanshan is a Chinese business magnate and billionaire. He is the founder and chairperson of the Nongfu Spring beverage company and majority owner of Beijing Wantai Biological Pharmacy Enterprise.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zhong_Shanshan",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Zhuji",
+   "source": "https://www.wikidata.org/wiki/Q99312028"
+  },
+  {
+   "year": 1996,
+   "kind": "business",
+   "title": "Role: président-directeur général (from 1996)",
+   "source": "https://www.wikidata.org/wiki/Q99312028"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hong Kong Metropolitan University",
+   "source": "https://www.wikidata.org/wiki/Q99312028"
+  }
+ ]
+}

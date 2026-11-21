@@ -1,0 +1,208 @@
+{
+ "name": "Sergey Brin",
+ "role": "Co-founder of Google; among the world's richest",
+ "country": "USA",
+ "wikidata": "Q92764",
+ "wikipedia": "Sergey Brin",
+ "about": "Sergey Mikhailovich Brin is an American computer scientist and businessman who co-founded Google with Larry Page. He was the president of Google's parent company, Alphabet Inc., until stepping down from the role in 2019. He and Page remain at Alphabet as co-founders, controlling shareholders, and board members. Brin is a centibillionaire and among the richest people in the world; as of 18 October 2026, his estimated net worth is US$257.1 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sergey_Brin",
+ "handles": {
+  "x": "sergeybrinn"
+ },
+ "timeline": [
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Born in Moscow",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at Eleanor Roosevelt High School (1987–1990)",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 1990,
+   "kind": "study",
+   "title": "Studied at University of Maryland (1990–1993)",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 1993,
+   "kind": "study",
+   "title": "Studied at Stanford University (1993–1995)",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Abramowitz Award",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: board of directors member (from 1998)",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Marconi Prize",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2004,
+   "kind": "money",
+   "title": "Net worth estimate: 4.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2005,
+   "kind": "money",
+   "title": "Net worth estimate: 11.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2006,
+   "kind": "money",
+   "title": "Net worth estimate: 14.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2007,
+   "kind": "money",
+   "title": "Net worth estimate: 16.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2008,
+   "kind": "money",
+   "title": "Net worth estimate: 18.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Married Anne Wojcicki",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2009,
+   "kind": "money",
+   "title": "Net worth estimate: 15.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2010,
+   "kind": "money",
+   "title": "Net worth estimate: 15.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2013,
+   "kind": "money",
+   "title": "Net worth estimate: 33.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2014,
+   "kind": "money",
+   "title": "Net worth estimate: 32.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Seoul Test of Time Award",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 34.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Married Nicole Shanahan",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 49.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92764",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Asia's Most Influential Singapore",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Johns Hopkins Center for Talented Youth",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Alphabet Inc.",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Michael Brin",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Eugenia Brin",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Altos",
+   "source": "https://www.wikidata.org/wiki/Q92764"
+  }
+ ]
+}

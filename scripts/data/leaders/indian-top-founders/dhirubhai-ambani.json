@@ -1,0 +1,41 @@
+{
+ "name": "Dhirubhai Ambani",
+ "role": "Founder of Reliance Industries",
+ "country": "India",
+ "wikidata": "Q468364",
+ "wikipedia": "Dhirubhai Ambani",
+ "about": "Dhirajlal Hirachand \"Dhirubhai\" Ambani was an Indian businessman who founded Reliance Industries in 1958. Ambani took Reliance public in 1977. In 2016, he was honoured posthumously with the Padma Vibhushan, India's second-highest civilian honour for his contributions to trade and industry.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dhirubhai_Ambani",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Born in Junagadh",
+   "source": "https://www.wikidata.org/wiki/Q468364"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Trade & Industry",
+   "source": "https://www.wikidata.org/wiki/Q468364"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Spouse: Kokilaben Ambani",
+   "source": "https://www.wikidata.org/wiki/Q468364"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Hirachand Gordhanbhai Ambani",
+   "source": "https://www.wikidata.org/wiki/Q468364"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jamnaben",
+   "source": "https://www.wikidata.org/wiki/Q468364"
+  }
+ ]
+}

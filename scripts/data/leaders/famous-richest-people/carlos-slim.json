@@ -1,0 +1,40 @@
+{
+ "name": "Carlos Slim",
+ "role": "Businessman, telecom and finance; among the world's richest",
+ "country": "Mexico",
+ "wikidata": "Q5042663",
+ "wikipedia": "Carlos Slim Domit",
+ "about": "Carlos Slim Domit is a Mexican businessman and the son of Carlos Slim Helú.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Carlos_Slim_Domit",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Born in Mexico City",
+   "source": "https://www.wikidata.org/wiki/Q5042663"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Anahuac University Network",
+   "source": "https://www.wikidata.org/wiki/Q5042663"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: María Elena Torruco",
+   "source": "https://www.wikidata.org/wiki/Q5042663"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Carlos Slim",
+   "source": "https://www.wikidata.org/wiki/Q5042663"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Soumaya Domit Gemayel",
+   "source": "https://www.wikidata.org/wiki/Q5042663"
+  }
+ ]
+}

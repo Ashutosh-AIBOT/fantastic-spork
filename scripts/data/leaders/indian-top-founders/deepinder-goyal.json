@@ -1,0 +1,28 @@
+{
+ "name": "Deepinder Goyal",
+ "role": "Founder of Zomato",
+ "country": "India",
+ "wikidata": "Q106238379",
+ "wikipedia": "Deepinder Goyal",
+ "about": "Zomato is an Indian online food ordering and delivery service owned by Eternal Limited. Created in 2008 by Deepinder Goyal and Pankaj Chaddah, it began as a restaurant aggregator, providing menu information, user reviews, and recommendations, and expanding to more than 20 countries by 2015. In 2015, Zomato entered the food delivery market in India, which soon after became its core business.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Deepinder_Goyal",
+ "handles": {
+  "x": "deepigoyal",
+  "linkedin": "deepigoyal"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q106238379"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Delhi",
+   "source": "https://www.wikidata.org/wiki/Q106238379"
+  }
+ ]
+}

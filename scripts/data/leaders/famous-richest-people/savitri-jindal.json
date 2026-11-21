@@ -1,0 +1,39 @@
+{
+ "name": "Savitri Jindal",
+ "role": "Chair of Jindal Group; among India's richest women",
+ "country": "India",
+ "wikidata": "Q541662",
+ "wikipedia": "Savitri Jindal",
+ "about": "Savitri Devi Jindal is an Indian businesswoman and politician. She is the chairperson emeritus of the O.P. Jindal Group. She is also the president of Maharaja Agrasen Medical College, Agroha. As of October 2025, the Jindal family's net worth is estimated at US$40 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Savitri_Jindal",
+ "handles": {
+  "x": "SavitriJindal"
+ },
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in Tinsukia",
+   "source": "https://www.wikidata.org/wiki/Q541662"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Married O. P. Jindal",
+   "source": "https://www.wikidata.org/wiki/Q541662"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Role: Member of the Haryana Legislative Assembly (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q541662"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hisar",
+   "source": "https://www.wikidata.org/wiki/Q541662"
+  }
+ ]
+}

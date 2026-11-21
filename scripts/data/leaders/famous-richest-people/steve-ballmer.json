@@ -1,0 +1,94 @@
+{
+ "name": "Steve Ballmer",
+ "role": "Former CEO of Microsoft; among the world's richest",
+ "country": "USA",
+ "wikidata": "Q181162",
+ "wikipedia": "Steve Ballmer",
+ "about": "Steven Anthony Ballmer is an American businessman and investor who was the chief executive officer (CEO) of Microsoft from 2000 to 2014. He is the owner of the Los Angeles Clippers of the National Basketball Association (NBA), and a co-founder of the Ballmer Group, a philanthropic investment company.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Steve_Ballmer",
+ "handles": {
+  "website": "https://www.ballmergroup.org/steve-ballmer",
+  "x": "Steven_Ballmer"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in Detroit",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "year": 1977,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "year": 1980,
+   "kind": "business",
+   "title": "Worked at Microsoft (1980–2014)",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: chief executive officer (2000–2014)",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 24.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q181162",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 40.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q181162",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 51.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q181162",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 41.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q181162",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford Graduate School of Business",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lawrence Technological University",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Detroit Country Day School",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q181162"
+  }
+ ]
+}

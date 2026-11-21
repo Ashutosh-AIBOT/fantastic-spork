@@ -1,0 +1,76 @@
+{
+ "name": "Phil Knight",
+ "role": "Co-founder of Nike; among the world's richest",
+ "country": "USA",
+ "wikidata": "Q557305",
+ "wikipedia": "Phil Knight",
+ "about": "Philip Hampson Knight is an American businessman who co-founded Nike, Inc., a global sports footwear, equipment and apparel company. He previously was its chairman and CEO. As of October 2025, Forbes estimated his net worth at US$35.4 billion. He is also the owner of the stop motion film production company Laika. Knight is a graduate of the University of Oregon and the Stanford Graduate School of Business. He was part of the track and field club under coach Bill Bowerman at the University of Oregon with whom he would later co-found Nike.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Phil_Knight",
+ "handles": {
+  "website": "http://nikeinc.com"
+ },
+ "timeline": [
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Born in Portland",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 40.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q557305",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 40.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q557305",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Oregon",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Oregon State University",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cleveland High School",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Charles H. Lundquist College of Business",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at ASICS",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "life",
+   "title": "Father: William W. Knight",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lota Cloy Hatfield",
+   "source": "https://www.wikidata.org/wiki/Q557305"
+  }
+ ]
+}

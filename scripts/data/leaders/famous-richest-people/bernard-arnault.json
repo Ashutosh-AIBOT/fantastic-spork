@@ -1,0 +1,143 @@
+{
+ "name": "Bernard Arnault",
+ "role": "Chair of LVMH; among the world's richest",
+ "country": "France",
+ "wikidata": "Q32055",
+ "wikipedia": "Bernard Arnault",
+ "about": "Bernard Jean Étienne Arnault is a French businessman. He is the chairman and chief executive officer (CEO) of LVMH, the world's largest luxury goods company. Arnault is one of the richest individuals in the world; as of December 2025, he has an estimated net worth of US$190.4 billion according to Forbes and US$203 billion according to the Bloomberg Billionaires Index.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bernard_Arnault",
+ "handles": {
+  "website": "http://www.lvmh.com/comfi/pg_strategie.asp?rub=1",
+  "x": "BernardArnault"
+ },
+ "timeline": [
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Born in Roubaix",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Married Anne Dewavrin",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 1978,
+   "kind": "business",
+   "title": "Role: président-directeur général (1978–1995)",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 1984,
+   "kind": "business",
+   "title": "Role: chairperson (from 1984)",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Role: président-directeur général (from 1989)",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Married Hélène Mercier-Arnault",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Pushkin Medal",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: director (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2022,
+   "kind": "money",
+   "title": "Net worth estimate: 143.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q32055",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "year": 2024,
+   "kind": "money",
+   "title": "Net worth estimate: 207.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q32055",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Lycée Faidherbe",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at École polytechnique",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "business",
+   "title": "Role: président-directeur général",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Marie Josephe Arnault",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saint-Tropez",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Clairefontaine-en-Yvelines",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in The Bahamas",
+   "source": "https://www.wikidata.org/wiki/Q32055"
+  }
+ ]
+}

@@ -33,7 +33,7 @@ async function refreshAll(): Promise<void> {
   const [profiles, snapshot] = await Promise.all([api.profiles.list(), api.dashboard.getSnapshot().catch(() => null), usePeople.getState().reload()])
   const prev = useProfileStore.getState()
   const keep = profiles.some((p) => p.id === prev.activeProfileId)
-  useProfileStore.setState({ profiles, activeProfileId: keep ? prev.activeProfileId : (profiles[0]?.id ?? null), workspacesByProfileId: {}, workspaces: [], channels: [], selectedTeamId: null })
+  useProfileStore.setState({ profiles, activeProfileId: keep ? prev.activeProfileId : (profiles.find((p) => p.accountScope !== 'observer')?.id ?? profiles[0]?.id ?? null), workspacesByProfileId: {}, workspaces: [], channels: [], selectedTeamId: null })
   useDashboardStore.setState({ ...(snapshot ? { snapshot } : {}), cosmicLevel1: 'all', cosmicSelectedCardId: null, dashboardOpen: false, wizardOpenFor: null })
   // The Slack workspaces of the profiles that can have any are read afterwards, a few at a time; the screen does not wait for them.
   void useProfileStore.getState().loadWorkspacesForAll(profiles.filter((p) => !skipsWorkspaceList(p.id, p.accountScope)).map((p) => p.id))
@@ -53,8 +53,8 @@ function settleSnapshot(epoch: number): void {
 /** Choose Domains-Lord or World Leaders in the system's world: main shows only that user's workspaces, profiles and cards, and the screen reads its data again. */
 export function chooseSystemUser(user: SystemUserName): Promise<void> {
   if (useWorld.getState().user === user) return Promise.resolve()
-  useWorld.setState({ user }); const { world, space } = useWorld.getState()
-  return applyWorld(world, space, undefined, true)
+  useWorld.setState({ user })
+  return applyWorld('system', 'workspace', undefined, true) // the button only exists in the system's world
 }
 
 let chain: Promise<void> = Promise.resolve()

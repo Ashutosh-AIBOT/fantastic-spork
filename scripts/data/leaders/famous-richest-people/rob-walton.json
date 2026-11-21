@@ -1,0 +1,58 @@
+{
+ "name": "Rob Walton",
+ "role": "Walmart heir, former chairman; among the world's richest",
+ "country": "USA",
+ "wikidata": "Q736477",
+ "wikipedia": "Rob Walton",
+ "about": "Samuel Robson Walton is an American billionaire heir to the fortune of Walmart, the world's largest retailer. He is the eldest son of Helen Walton and Sam Walton, and was chairman of Walmart from 1992 to 2015. As of February 2026, Forbes estimated his net worth to be US$145.1 billion, making him the 11th richest person in the world. He is also the principal owner of the Denver Broncos.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Rob_Walton",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Born in Tulsa",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Married Melani Lowman-Walton",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 44.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q736477",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Arkansas",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Columbia Law School",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Sam Walton",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Helen Walton",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bentonville",
+   "source": "https://www.wikidata.org/wiki/Q736477"
+  }
+ ]
+}

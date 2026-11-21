@@ -1,0 +1,62 @@
+{
+ "name": "Alice Walton",
+ "role": "Walmart heir and art collector; among the world's richest",
+ "country": "USA",
+ "wikidata": "Q289571",
+ "wikipedia": "Alice Walton",
+ "about": "Alice Louise Walton is an American billionaire and heiress to the fortune of Walmart, as she is the daughter of founder Sam Walton. As of September 2026, Walton has an estimated net worth of $134 billion, making her the richest woman in the world and 14th richest person overall, according to the Bloomberg Billionaires Index.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alice_Walton",
+ "handles": {
+  "website": "http://alicewalton.org/"
+ },
+ "timeline": [
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Born in Newport",
+   "source": "https://www.wikidata.org/wiki/Q289571"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Arkansas Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q289571"
+  },
+  {
+   "year": 2017,
+   "kind": "money",
+   "title": "Net worth estimate: 38.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q289571",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 44.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q289571",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Trinity University",
+   "source": "https://www.wikidata.org/wiki/Q289571"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Sam Walton",
+   "source": "https://www.wikidata.org/wiki/Q289571"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Helen Walton",
+   "source": "https://www.wikidata.org/wiki/Q289571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mineral Wells",
+   "source": "https://www.wikidata.org/wiki/Q289571"
+  }
+ ]
+}
