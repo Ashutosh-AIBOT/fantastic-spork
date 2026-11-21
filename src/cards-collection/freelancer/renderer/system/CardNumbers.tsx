@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import type { ScopeApi } from '../add-power/scope-api'
+import { ContactGate } from './ContactGate'
 import { ReadAllNow } from './ReadAllNow'
 import { SiteTiles, tilesOf } from './SiteTiles'
 import { TrendingBoards } from './TrendingBoards'
@@ -24,6 +25,7 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
   const on = readableSites.filter((s) => s.on); const max = Math.max(1, ...n.new7d)
   return (
     <div data-testid="card-numbers" style={{ marginBottom: 18 }}>
+      <ContactGate />
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         <div style={tile}><small>Websites on</small><div style={big} data-testid="num-on">{on.length}<small style={{ fontSize: 13, opacity: 0.6 }}> of {readableSites.length}</small></div><small className="powers-hint">{n.readSites} read so far</small></div>
         <div style={tile}><small>Stored</small><div style={big} data-testid="num-total">{n.total}</div><small className="powers-hint">title, link, date, snippet</small></div>
@@ -33,6 +35,7 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
         <div style={tile}><small>Health</small><div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 }} data-testid="num-health">{Object.entries(n.health).map(([h, c]) => <span key={h} title={h} style={{ fontSize: 13 }}><span style={{ color: DOT[h] }}>●</span> {c} {h}</span>)}</div><small className="powers-hint">last read {ago(n.lastReadAt)}</small></div>
       </div>
       <ReadAllNow hosts={readable} reads={reads} />
+      <h4 style={{ margin: '4px 0 10px' }} data-testid="trending-title">🔥 What is trending now · {projectName.split(' · ').slice(1).join(' · ') || projectName}</h4>
       <TrendingBoards items={items} names={names} />
       <SiteTiles tiles={tiles} stats={n.stats} items={items} projectName={projectName} onRun={(h) => void window.api.websiteScrapers.readNow([h])} />
     </div>
