@@ -115,8 +115,12 @@
       "reason": "Blocked: Google News's robots.txt disallows reading its feeds and pages."
     },
     "bbc-com": {
-      "feedUrl": "https://feeds.bbci.co.uk/news/rss.xml",
-      "note": "BBC News top stories (public feed)"
+      "note": "BBC News top stories (public feed)",
+      "feedUrls": [
+        "https://feeds.bbci.co.uk/news/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "http://feeds.bbci.co.uk/news/world/rss.xml"
+      ]
     },
     "producthunt-com": {
       "feedUrl": "https://www.producthunt.com/feed",
@@ -125,6 +129,262 @@
     "techcrunch-com": {
       "feedUrl": "https://techcrunch.com/feed/",
       "note": "TechCrunch articles (public feed)"
+    },
+    "nasa-gov": {
+      "feedUrl": "https://www.nasa.gov/feed/",
+      "note": "NASA: New discoveries in space, physics and the universe (public feed)"
+    },
+    "science-nasa-gov": {
+      "feedUrl": "https://science.nasa.gov/feed/",
+      "note": "NASA Science: New discoveries in space, physics and the universe (public feed)"
+    },
+    "space-com": {
+      "feedUrl": "https://www.space.com/feeds/all",
+      "note": "Space.com: New discoveries in space, physics and the universe (public feed)"
+    },
+    "phys-org": {
+      "feedUrl": "https://phys.org/rss-feed/",
+      "note": "Phys.org: New discoveries in space, physics and the universe (public feed)"
+    },
+    "sciencedaily-com": {
+      "feedUrl": "https://www.sciencedaily.com/rss/all.xml",
+      "note": "ScienceDaily: New discoveries in space, physics and the universe (public feed)"
+    },
+    "quantamagazine-org": {
+      "feedUrl": "https://www.quantamagazine.org/feed/",
+      "note": "Quanta Magazine: New discoveries in space, physics and the universe (public feed)"
+    },
+    "nature-com": {
+      "note": "Nature news: New discoveries in space, physics and the universe (public feed)",
+      "feedUrls": [
+        "https://www.nature.com/nature.rss",
+        "https://www.nature.com/nm.rss",
+        "https://www.nature.com/nataging.rss",
+        "https://www.nature.com/nbt.rss"
+      ]
+    },
+    "science-org": {
+      "feedUrl": "https://www.science.org/rss/news_current.xml",
+      "note": "Science (AAAS) news: New discoveries in space, physics and the universe (public feed)"
+    },
+    "universetoday-com": {
+      "feedUrl": "https://www.universetoday.com/feed",
+      "note": "Universe Today: New discoveries in space, physics and the universe (public feed)"
+    },
+    "livescience-com": {
+      "feedUrl": "https://www.livescience.com/feeds/all",
+      "note": "Live Science: New discoveries in space, physics and the universe (public feed)"
+    },
+    "scientificamerican-com": {
+      "feedUrl": "https://www.scientificamerican.com/platform/syndication/rss/",
+      "note": "Scientific American: New discoveries in space, physics and the universe (public feed)"
+    },
+    "biorxiv-org": {
+      "feedUrl": "https://connect.biorxiv.org/biorxiv_xml.php?subject=all",
+      "note": "bioRxiv: New research in biology, medicine and longevity (public feed)"
+    },
+    "medrxiv-org": {
+      "feedUrl": "https://connect.medrxiv.org/medrxiv_xml.php?subject=all",
+      "note": "medRxiv: New research in biology, medicine and longevity (public feed)"
+    },
+    "fightaging-org": {
+      "feedUrl": "https://www.fightaging.org/feed/",
+      "note": "Fight Aging!: New research in biology, medicine and longevity (public feed)"
+    },
+    "lifespan-io": {
+      "feedUrl": "https://www.lifespan.io/feed/",
+      "note": "Lifespan.io: New research in biology, medicine and longevity (public feed)"
+    },
+    "statnews-com": {
+      "feedUrl": "https://www.statnews.com/feed/",
+      "note": "STAT News: New research in biology, medicine and longevity (public feed)"
+    },
+    "cell-com": {
+      "feedUrl": "https://www.cell.com/cell/current.rss",
+      "note": "Cell: New research in biology, medicine and longevity (public feed)"
+    },
+    "genengnews-com": {
+      "feedUrl": "https://www.genengnews.com/feed/",
+      "note": "GEN: New research in biology, medicine and longevity (public feed)"
+    },
+    "buckinstitute-org": {
+      "feedUrl": "https://www.buckinstitute.org/feed/",
+      "note": "Buck Institute: New research in biology, medicine and longevity (public feed)"
+    },
+    "theverge-com": {
+      "feedUrl": "https://www.theverge.com/rss/index.xml",
+      "note": "The Verge: The latest in technology, hardware and engineering (public feed)"
+    },
+    "arstechnica-com": {
+      "feedUrl": "https://feeds.arstechnica.com/arstechnica/index",
+      "note": "Ars Technica: The latest in technology, hardware and engineering (public feed)"
+    },
+    "wired-com": {
+      "feedUrl": "https://www.wired.com/feed/rss",
+      "note": "Wired: The latest in technology, hardware and engineering (public feed)"
+    },
+    "spectrum-ieee-org": {
+      "feedUrl": "https://spectrum.ieee.org/feeds/feed.rss",
+      "note": "IEEE Spectrum: The latest in technology, hardware and engineering (public feed)"
+    },
+    "technologyreview-com": {
+      "feedUrl": "https://www.technologyreview.com/feed/",
+      "note": "MIT Technology Review: The latest in technology, hardware and engineering (public feed)"
+    },
+    "hackaday-com": {
+      "feedUrl": "https://hackaday.com/blog/feed/",
+      "note": "Hackaday: The latest in technology, hardware and engineering (public feed)"
+    },
+    "tomshardware-com": {
+      "feedUrl": "https://www.tomshardware.com/feeds/all",
+      "note": "Tom's Hardware: The latest in technology, hardware and engineering (public feed)"
+    },
+    "engadget-com": {
+      "feedUrl": "https://www.engadget.com/rss.xml",
+      "note": "Engadget: The latest in technology, hardware and engineering (public feed)"
+    },
+    "therobotreport-com": {
+      "feedUrl": "https://www.therobotreport.com/feed/",
+      "note": "The Robot Report: The latest in technology, hardware and engineering (public feed)"
+    },
+    "thequantuminsider-com": {
+      "feedUrl": "https://thequantuminsider.com/feed/",
+      "note": "The Quantum Insider: The latest in technology, hardware and engineering (public feed)"
+    },
+    "venturebeat-com": {
+      "feedUrl": "https://venturebeat.com/feed/",
+      "note": "VentureBeat: The latest in technology, hardware and engineering (public feed)"
+    },
+    "zdnet-com": {
+      "feedUrl": "https://www.zdnet.com/news/rss.xml",
+      "note": "ZDNet: The latest in technology, hardware and engineering (public feed)"
+    },
+    "semiengineering-com": {
+      "feedUrl": "https://semiengineering.com/feed/",
+      "note": "Semiconductor Engineering: The latest in technology, hardware and engineering (public feed)"
+    },
+    "carbonbrief-org": {
+      "feedUrl": "https://www.carbonbrief.org/feed/",
+      "note": "Carbon Brief: Climate, energy and environment news and research (public feed)"
+    },
+    "cleantechnica-com": {
+      "feedUrl": "https://cleantechnica.com/feed/",
+      "note": "CleanTechnica: Climate, energy and environment news and research (public feed)"
+    },
+    "electrek-co": {
+      "feedUrl": "https://electrek.co/feed/",
+      "note": "Electrek: Climate, energy and environment news and research (public feed)"
+    },
+    "canarymedia-com": {
+      "feedUrl": "https://www.canarymedia.com/rss.xml",
+      "note": "Canary Media: Climate, energy and environment news and research (public feed)"
+    },
+    "insideclimatenews-org": {
+      "feedUrl": "https://insideclimatenews.org/feed/",
+      "note": "Inside Climate News: Climate, energy and environment news and research (public feed)"
+    },
+    "news-mongabay-com": {
+      "feedUrl": "https://news.mongabay.com/feed/",
+      "note": "Mongabay: Climate, energy and environment news and research (public feed)"
+    },
+    "grist-org": {
+      "feedUrl": "https://grist.org/feed/",
+      "note": "Grist: Climate, energy and environment news and research (public feed)"
+    },
+    "aljazeera-com": {
+      "feedUrl": "https://www.aljazeera.com/xml/rss/all.xml",
+      "note": "Al Jazeera: Where the world is heading: politics, conflicts and global issues (public feed)"
+    },
+    "theguardian-com": {
+      "feedUrl": "https://www.theguardian.com/world/rss",
+      "note": "The Guardian World: Where the world is heading: politics, conflicts and global issues (public feed)"
+    },
+    "foreignpolicy-com": {
+      "feedUrl": "https://foreignpolicy.com/feed/",
+      "note": "Foreign Policy: Where the world is heading: politics, conflicts and global issues (public feed)"
+    },
+    "ourworldindata-org": {
+      "feedUrl": "https://ourworldindata.org/atom.xml",
+      "note": "Our World in Data: Where the world is heading: politics, conflicts and global issues (public feed)"
+    },
+    "crisisgroup-org": {
+      "feedUrl": "https://www.crisisgroup.org/rss",
+      "note": "Crisis Group: Where the world is heading: politics, conflicts and global issues (public feed)"
+    },
+    "thediplomat-com": {
+      "feedUrl": "https://thediplomat.com/feed/",
+      "note": "The Diplomat: Where the world is heading: politics, conflicts and global issues (public feed)"
+    },
+    "fastcompany-com": {
+      "feedUrl": "https://www.fastcompany.com/latest/rss",
+      "note": "Fast Company: Work, jobs and skills of the future (public feed)"
+    },
+    "hiringlab-org": {
+      "feedUrl": "https://www.hiringlab.org/feed/",
+      "note": "Indeed Hiring Lab: Work, jobs and skills of the future (public feed)"
+    },
+    "stackoverflow-blog": {
+      "feedUrl": "https://stackoverflow.blog/feed/",
+      "note": "Stack Overflow Blog: Work, jobs and skills of the future (public feed)"
+    },
+    "sloanreview-mit-edu": {
+      "feedUrl": "https://sloanreview.mit.edu/feed/",
+      "note": "MIT Sloan Review: Work, jobs and skills of the future (public feed)"
+    },
+    "mckinsey-com": {
+      "feedUrl": "https://www.mckinsey.com/insights/rss",
+      "note": "McKinsey Insights: Work, jobs and skills of the future (public feed)"
+    },
+    "notboring-co": {
+      "feedUrl": "https://www.notboring.co/feed",
+      "note": "Not Boring: Startup ideas, market gaps and big problems to solve (public feed)"
+    },
+    "ycombinator-com": {
+      "feedUrl": "https://www.ycombinator.com/blog/rss",
+      "note": "Y Combinator blog: Startup ideas, market gaps and big problems to solve (public feed)"
+    },
+    "paulgraham-com": {
+      "note": "Paul Graham essays: Startup ideas, market gaps and big problems to solve (public feed)"
+    },
+    "lennysnewsletter-com": {
+      "feedUrl": "https://www.lennysnewsletter.com/feed",
+      "note": "Lenny's Newsletter: Startup ideas, market gaps and big problems to solve (public feed)"
+    },
+    "saastr-com": {
+      "feedUrl": "https://www.saastr.com/feed/",
+      "note": "SaaStr: Startup ideas, market gaps and big problems to solve (public feed)"
+    },
+    "news-crunchbase-com": {
+      "feedUrl": "https://news.crunchbase.com/feed/",
+      "note": "Crunchbase News: Startup ideas, market gaps and big problems to solve (public feed)"
+    },
+    "tubefilter-com": {
+      "feedUrl": "https://www.tubefilter.com/feed/",
+      "note": "Tubefilter: What creators and marketers say works now (public feed)"
+    },
+    "socialmediatoday-com": {
+      "feedUrl": "https://www.socialmediatoday.com/feeds/news/",
+      "note": "Social Media Today: What creators and marketers say works now (public feed)"
+    },
+    "buffer-com": {
+      "feedUrl": "https://buffer.com/resources/feed/",
+      "note": "Buffer: What creators and marketers say works now (public feed)"
+    },
+    "blog-hootsuite-com": {
+      "feedUrl": "https://blog.hootsuite.com/feed/",
+      "note": "Hootsuite blog: What creators and marketers say works now (public feed)"
+    },
+    "socialmediaexaminer-com": {
+      "feedUrl": "https://www.socialmediaexaminer.com/feed/",
+      "note": "Social Media Examiner: What creators and marketers say works now (public feed)"
+    },
+    "sproutsocial-com": {
+      "feedUrl": "https://sproutsocial.com/insights/feed/",
+      "note": "Sprout Social: What creators and marketers say works now (public feed)"
+    },
+    "backlinko-com": {
+      "feedUrl": "https://backlinko.com/feed",
+      "note": "Backlinko: What creators and marketers say works now (public feed)"
     }
   }
 }

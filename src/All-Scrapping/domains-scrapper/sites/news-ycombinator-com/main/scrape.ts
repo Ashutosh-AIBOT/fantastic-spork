@@ -1,10 +1,10 @@
 import { rankedItems, type PoliteHttp, type RankedRow, type ScrapeItem } from '../../../../tester-website-scrapers/shared-website-scraper'
 
 const API = 'https://hn.algolia.com/api/v1/search'
-const LISTS: ReadonlyArray<{ tag: string; query: string }> = [{ tag: 'Front page', query: 'tags=front_page&hitsPerPage=30' }, { tag: 'Show HN', query: 'tags=show_hn&hitsPerPage=20' }]
+const LISTS: ReadonlyArray<{ tag: string; query: string }> = [{ tag: 'Front page', query: 'tags=front_page&hitsPerPage=30' }, { tag: 'Show HN', query: 'tags=show_hn&hitsPerPage=20' }, { tag: 'Ask HN', query: 'tags=ask_hn&hitsPerPage=20' }]
 interface Hit { objectID: string; title?: string; url?: string | null; points?: number; num_comments?: number; created_at?: string }
 
-/** What the Hacker News community is reading right now: the front page and Show HN, in their own order, with points and comments. */
+/** What the Hacker News community is reading right now: the front page, Show HN and Ask HN (the questions and problems people bring), in their own order, with points and comments. */
 export async function scrape(http: PoliteHttp, siteId = 'news-ycombinator-com', sourceId = 'news-ycombinator-com', now: () => number = Date.now): Promise<ScrapeItem[] | { items: ScrapeItem[]; blocked?: string }> {
   const rows: RankedRow[] = []; let blocked = ''
   for (const { tag, query } of LISTS) {

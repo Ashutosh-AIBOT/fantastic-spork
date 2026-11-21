@@ -6360,6 +6360,34 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "aljazeera-com-0-311",
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "aljazeera-com-0-312",
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "5. News trends (what's in the news now)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "all3dp-com": [
@@ -11694,6 +11722,34 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "arstechnica-com-0-287",
+        "name": "Ars Technica",
+        "url": "https://arstechnica.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "arstechnica-com-0-288",
+        "name": "Ars Technica",
+        "url": "https://arstechnica.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "2. AI trends (models, papers, tools)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "artemis-bm": [
@@ -15664,6 +15720,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "backlinko-com-0-340",
+        "name": "Backlinko",
+        "url": "https://backlinko.com/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "backloggd-com": [
@@ -17005,6 +17075,34 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "bbc-com-0-315",
+        "name": "BBC World",
+        "url": "https://www.bbc.com/news/world",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "bbc-com-0-353",
+        "name": "BBC News",
+        "url": "https://www.bbc.com/news",
+        "use": "Top world stories",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -19852,6 +19950,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "biorxiv-org-0-275",
+        "name": "bioRxiv",
+        "url": "https://www.biorxiv.org/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "biospace-com": [
@@ -21025,6 +21137,20 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "blog-hootsuite-com-0-337",
+        "name": "Hootsuite blog",
+        "url": "https://blog.hootsuite.com/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -24166,6 +24292,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "buckinstitute-org-0-284",
+        "name": "Buck Institute",
+        "url": "https://www.buckinstitute.org/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "budburst-org": [
@@ -24271,6 +24411,20 @@
         "section": "🎓 Learn — courses and guides",
         "sectionKind": "learn",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "buffer-com-0-336",
+        "name": "Buffer",
+        "url": "https://buffer.com/resources/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -25938,6 +26092,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "canarymedia-com-0-307",
+        "name": "Canary Media",
+        "url": "https://www.canarymedia.com/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "cancer-gov": [
@@ -26409,6 +26577,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "carbonbrief-org-0-304",
+        "name": "Carbon Brief",
+        "url": "https://www.carbonbrief.org/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -28479,6 +28661,20 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "cell-com-0-282",
+        "name": "Cell",
+        "url": "https://www.cell.com/cell/home",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -31907,6 +32103,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "cleantechnica-com-0-305",
+        "name": "CleanTechnica",
+        "url": "https://cleantechnica.com/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -38905,6 +39115,20 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "crisisgroup-org-0-318",
+        "name": "Crisis Group",
+        "url": "https://www.crisisgroup.org/",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -52734,6 +52958,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "electrek-co-0-306",
+        "name": "Electrek",
+        "url": "https://electrek.co/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "electrical101-com": [
@@ -54333,6 +54571,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "engadget-com-0-296",
+        "name": "Engadget",
+        "url": "https://www.engadget.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -58006,6 +58258,34 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "explodingtopics-com-0-346",
+        "name": "Exploding Topics",
+        "url": "https://explodingtopics.com",
+        "use": "Topics growing before they go mainstream",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "explodingtopics-com-0-350",
+        "name": "Exploding Topics",
+        "url": "https://explodingtopics.com",
+        "use": "Topics growing before they go mainstream",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "exploit-db-com": [
@@ -59366,6 +59646,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "fastcompany-com-0-320",
+        "name": "Fast Company",
+        "url": "https://www.fastcompany.com/",
+        "use": "Work, jobs and skills of the future",
+        "section": "19. Work, jobs and skills of the future",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "fasterthanli-me": [
@@ -60579,6 +60873,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "fightaging-org-0-277",
+        "name": "Fight Aging!",
+        "url": "https://www.fightaging.org/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -63141,6 +63449,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "foreignpolicy-com-0-316",
+        "name": "Foreign Policy",
+        "url": "https://foreignpolicy.com/",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -67113,6 +67435,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "genengnews-com-0-283",
+        "name": "GEN",
+        "url": "https://www.genengnews.com/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -72453,6 +72789,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "grist-org-0-310",
+        "name": "Grist",
+        "url": "https://grist.org/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "groq-com": [
@@ -73334,6 +73684,34 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "hackaday-com-0-293",
+        "name": "Hackaday",
+        "url": "https://hackaday.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "hackaday-com-0-294",
+        "name": "Hackaday",
+        "url": "https://hackaday.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "7. Developer and GitHub trends",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -76217,6 +76595,20 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "hiringlab-org-0-321",
+        "name": "Indeed Hiring Lab",
+        "url": "https://www.hiringlab.org/",
+        "use": "Work, jobs and skills of the future",
+        "section": "19. Work, jobs and skills of the future",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -87929,6 +88321,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "indiehackers-com-0-352",
+        "name": "Indie Hackers",
+        "url": "https://www.indiehackers.com",
+        "use": "What indie founders build and struggle with",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "indiewire-com": [
@@ -88630,6 +89036,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "insideclimatenews-org-0-308",
+        "name": "Inside Climate News",
+        "url": "https://insideclimatenews.org/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -101740,6 +102160,34 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "lennysnewsletter-com-0-330",
+        "name": "Lenny's Newsletter",
+        "url": "https://www.lennysnewsletter.com/",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "lennysnewsletter-com-0-331",
+        "name": "Lenny's Newsletter",
+        "url": "https://www.lennysnewsletter.com/",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "8. Startup and product trends",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "lens-google": [
@@ -102741,6 +103189,20 @@
         "section": "🎓 Learn — courses and guides",
         "sectionKind": "learn",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "lifespan-io-0-278",
+        "name": "Lifespan.io",
+        "url": "https://www.lifespan.io/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -104060,6 +104522,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "livescience-com-0-273",
+        "name": "Live Science",
+        "url": "https://www.livescience.com/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -109041,6 +109517,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "mckinsey-com-0-325",
+        "name": "McKinsey Insights",
+        "url": "https://www.mckinsey.com/insights",
+        "use": "Work, jobs and skills of the future",
+        "section": "19. Work, jobs and skills of the future",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "mcsuk-org": [
@@ -109842,6 +110332,20 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "medrxiv-org-0-276",
+        "name": "medRxiv",
+        "url": "https://www.medrxiv.org/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -116931,6 +117435,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "nasa-gov-0-264",
+        "name": "NASA",
+        "url": "https://www.nasa.gov/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "nasaspaceflight-com": [
@@ -118648,6 +119166,62 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "nature-com-0-270",
+        "name": "Nature news",
+        "url": "https://www.nature.com/nature/news",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "nature-com-0-280",
+        "name": "Nature Medicine",
+        "url": "https://www.nature.com/nm/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "nature-com-0-281",
+        "name": "Nature Aging",
+        "url": "https://www.nature.com/nataging/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "nature-com-0-285",
+        "name": "Nature Biotechnology",
+        "url": "https://www.nature.com/nbt/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -120906,6 +121480,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "neilpatel-com-0-341",
+        "name": "Neil Patel",
+        "url": "https://neilpatel.com/blog/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "nejm-org": [
@@ -121562,6 +122150,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "news-crunchbase-com-0-333",
+        "name": "Crunchbase News",
+        "url": "https://news.crunchbase.com/",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "news-gallup-com": [
@@ -121749,6 +122351,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "news-mongabay-com-0-309",
+        "name": "Mongabay",
+        "url": "https://news.mongabay.com/",
+        "use": "Climate, energy and environment news and research",
+        "section": "17. Climate, energy and the planet",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -121957,6 +122573,34 @@
         "section": "💬 Communities and forums",
         "sectionKind": "community",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "news-ycombinator-com-0-345",
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "use": "What the tech community is talking about",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "news-ycombinator-com-0-349",
+        "name": "Hacker News – Ask HN",
+        "url": "https://news.ycombinator.com/ask",
+        "use": "The problems and questions people ask",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -126359,6 +127003,34 @@
         "section": "📬 Newsletters and podcasts",
         "sectionKind": "newsletter",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "notboring-co-0-326",
+        "name": "Not Boring",
+        "url": "https://www.notboring.co/",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "notboring-co-0-327",
+        "name": "Not Boring",
+        "url": "https://www.notboring.co/",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "8. Startup and product trends",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -135174,6 +135846,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "ourworldindata-org-0-317",
+        "name": "Our World in Data",
+        "url": "https://ourworldindata.org/",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "outbreaknewstoday-com": [
@@ -136169,6 +136855,20 @@
         "section": "1. Google and search trends (what people search)",
         "sectionKind": "trend",
         "sourceType": "🔎 Search data",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "pageviews-wmcloud-org-0-343",
+        "name": "Wikipedia Topviews",
+        "url": "https://pageviews.wmcloud.org/topviews/",
+        "use": "Most-viewed subjects on Wikipedia yesterday",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -137409,6 +138109,20 @@
         "section": "🎓 Learn — courses and guides",
         "sectionKind": "learn",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "paulgraham-com-0-329",
+        "name": "Paul Graham essays",
+        "url": "https://paulgraham.com/articles.html",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -139823,6 +140537,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "phys-org-0-267",
+        "name": "Phys.org",
+        "url": "https://phys.org/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -144734,6 +145462,34 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "producthunt-com-0-344",
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com",
+        "use": "What launches and gets attention",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "producthunt-com-0-348",
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com",
+        "use": "What people launch and what is missing",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "production-ig-co-jp": [
@@ -147437,6 +148193,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "quantamagazine-org-0-269",
+        "name": "Quanta Magazine",
+        "url": "https://www.quantamagazine.org/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -167965,6 +168735,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "saastr-com-0-332",
+        "name": "SaaStr",
+        "url": "https://www.saastr.com/",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "saatchiart-com": [
@@ -170404,6 +171188,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "science-nasa-gov-0-265",
+        "name": "NASA Science",
+        "url": "https://science.nasa.gov/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "science-org": [
@@ -170569,6 +171367,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "science-org-0-271",
+        "name": "Science (AAAS) news",
+        "url": "https://www.science.org/news",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -170945,6 +171757,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "sciencedaily-com-0-268",
+        "name": "ScienceDaily",
+        "url": "https://www.sciencedaily.com/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -172105,6 +172931,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "scientificamerican-com-0-274",
+        "name": "Scientific American",
+        "url": "https://www.scientificamerican.com/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -174387,6 +175227,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "semiengineering-com-0-303",
+        "name": "Semiconductor Engineering",
+        "url": "https://semiengineering.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -178154,6 +179008,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "sloanreview-mit-edu-0-324",
+        "name": "MIT Sloan Review",
+        "url": "https://sloanreview.mit.edu/",
+        "use": "Work, jobs and skills of the future",
+        "section": "19. Work, jobs and skills of the future",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "slowfood-com": [
@@ -178865,6 +179733,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "socialmediatoday-com-0-335",
+        "name": "Social Media Today",
+        "url": "https://www.socialmediatoday.com/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -179588,6 +180470,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "space-com-0-266",
+        "name": "Space.com",
+        "url": "https://www.space.com/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "space-skyrocket-de": [
@@ -180193,6 +181089,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "spectrum-ieee-org-0-290",
+        "name": "IEEE Spectrum",
+        "url": "https://spectrum.ieee.org/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -180838,6 +181748,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "sproutsocial-com-0-339",
+        "name": "Sprout Social",
+        "url": "https://sproutsocial.com/insights/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "sprudge-com": [
@@ -181405,6 +182329,34 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "stackoverflow-blog-0-322",
+        "name": "Stack Overflow Blog",
+        "url": "https://stackoverflow.blog/",
+        "use": "Work, jobs and skills of the future",
+        "section": "19. Work, jobs and skills of the future",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "stackoverflow-blog-0-323",
+        "name": "Stack Overflow Blog",
+        "url": "https://stackoverflow.blog/",
+        "use": "Work, jobs and skills of the future",
+        "section": "7. Developer and GitHub trends",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -182313,6 +183265,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "statnews-com-0-279",
+        "name": "STAT News",
+        "url": "https://www.statnews.com/",
+        "use": "New research in biology, medicine and longevity",
+        "section": "15. Biology, health and longevity research",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -187964,6 +188930,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "techcrunch-com-0-299",
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "techdirt-com": [
@@ -188115,6 +189095,34 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "technologyreview-com-0-291",
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "technologyreview-com-0-292",
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "2. AI trends (models, papers, tools)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -190426,6 +191434,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "thediplomat-com-0-319",
+        "name": "The Diplomat",
+        "url": "https://thediplomat.com/",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "thedodo-com": [
@@ -190971,6 +191993,34 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "theguardian-com-0-313",
+        "name": "The Guardian World",
+        "url": "https://www.theguardian.com/world",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "theguardian-com-0-314",
+        "name": "The Guardian World",
+        "url": "https://www.theguardian.com/world",
+        "use": "Where the world is heading: politics, conflicts and global issues",
+        "section": "5. News trends (what's in the news now)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -193042,6 +194092,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "thequantuminsider-com-0-298",
+        "name": "The Quantum Insider",
+        "url": "https://thequantuminsider.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "thequint-com": [
@@ -193339,6 +194403,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "therobotreport-com-0-297",
+        "name": "The Robot Report",
+        "url": "https://www.therobotreport.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -194031,6 +195109,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "theverge-com-0-286",
+        "name": "The Verge",
+        "url": "https://www.theverge.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -196054,6 +197146,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "tomshardware-com-0-295",
+        "name": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "toniic-com": [
@@ -197494,6 +198600,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "treendly-com-0-347",
+        "name": "Treendly",
+        "url": "https://treendly.com",
+        "use": "Rising topics and trend graphs",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "trekthehimalayas-com": [
@@ -197783,6 +198903,20 @@
         "section": "🧰 Data, databases and tools",
         "sectionKind": "tool",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "trends-google-com-0-342",
+        "name": "Google Trends – Trending Now (US and India)",
+        "url": "https://trends.google.com/trending",
+        "use": "What people search right now, with the numbers",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -198366,6 +199500,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "trustmrr-com-0-351",
+        "name": "TrustMRR",
+        "url": "https://trustmrr.com",
+        "use": "What real startups earn",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "trustpilot-com": [
@@ -198609,6 +199757,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "tubefilter-com-0-334",
+        "name": "Tubefilter",
+        "url": "https://www.tubefilter.com/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -200996,6 +202158,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "universetoday-com-0-272",
+        "name": "Universe Today",
+        "url": "https://www.universetoday.com/",
+        "use": "New discoveries in space, physics and the universe",
+        "section": "14. Science and discovery (space, physics, the universe)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "universityworldnews-com": [
@@ -203249,6 +204425,34 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "venturebeat-com-0-300",
+        "name": "VentureBeat",
+        "url": "https://venturebeat.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "venturebeat-com-0-301",
+        "name": "VentureBeat",
+        "url": "https://venturebeat.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "2. AI trends (models, papers, tools)",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -208811,6 +210015,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "wired-com-0-289",
+        "name": "Wired",
+        "url": "https://www.wired.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "wireshark-org": [
@@ -211866,6 +213084,20 @@
         "section": "🎓 Learn — courses and guides",
         "sectionKind": "learn",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "ycombinator-com-0-328",
+        "name": "Y Combinator blog",
+        "url": "https://www.ycombinator.com/blog",
+        "use": "Startup ideas, market gaps and big problems to solve",
+        "section": "20. Startup gaps and unsolved problems",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -230366,6 +231598,38 @@
         "section": "🧰 Data, databases and tools",
         "sectionKind": "tool",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "zdnet-com": [
+      {
+        "id": "zdnet-com-0-302",
+        "name": "ZDNet",
+        "url": "https://www.zdnet.com/",
+        "use": "The latest in technology, hardware and engineering",
+        "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "socialmediaexaminer-com": [
+      {
+        "id": "socialmediaexaminer-com-0-338",
+        "name": "Social Media Examiner",
+        "url": "https://www.socialmediaexaminer.com/",
+        "use": "What creators and marketers say works now",
+        "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,

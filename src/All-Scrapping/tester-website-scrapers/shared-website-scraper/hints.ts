@@ -4,6 +4,8 @@ import data from './hints.json'
 export interface SiteHint {
   /** A feed address that works, so the first read is one request. */
   feedUrl?: string
+  /** Several feeds of one website (for example a publisher's news and its journals): all are read and merged. */
+  feedUrls?: string[]
   /** A rate better than the adaptive one (a feed that changes by the hour), until the owner sets a rule. */
   schedule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number }
   /** How many items to keep (default 50). */

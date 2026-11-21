@@ -21,8 +21,8 @@ const checks = (items: ScrapeItem[], tags: string[]): void => {
 
 describe('readers of public rankings (real saved answers)', () => {
   it('Hacker News: front page and Show HN with points; the story without an address links to its discussion', async () => {
-    const out = await run(hn, 'news-ycombinator-com', answer({ 'tags=front_page': fx('news-ycombinator-com', 'front.json'), 'tags=show_hn': fx('news-ycombinator-com', 'show.json') }))
-    checks(out, ['Front page', 'Show HN']); expect(out[0]).toMatchObject({ metric: { label: 'points' }, rank: 1 }); expect(out[0].snippet).toContain('news.ycombinator.com/item?id=')
+    const out = await run(hn, 'news-ycombinator-com', answer({ 'tags=front_page': fx('news-ycombinator-com', 'front.json'), 'tags=show_hn': fx('news-ycombinator-com', 'show.json'), 'tags=ask_hn': fx('news-ycombinator-com', 'show.json') }))
+    checks(out, ['Front page', 'Show HN', 'Ask HN']); expect(out[0]).toMatchObject({ metric: { label: 'points' }, rank: 1 }); expect(out[0].snippet).toContain('news.ycombinator.com/item?id=')
   })
   it('Hugging Face: trending models, Spaces and daily papers with likes and upvotes', async () => {
     const out = await run(hf, 'huggingface-co', answer({ 'models?': fx('huggingface-co', 'models.json'), 'spaces?': fx('huggingface-co', 'spaces.json'), 'daily_papers': fx('huggingface-co', 'papers.json') }))

@@ -32,6 +32,11 @@ export function createGenericScraper(site: Pick<SiteSummaryRecord, 'id' | 'url'>
       const make: Make = (i) => ({ title: i.title, url: i.url, publishedAt: i.publishedAt, snippet: i.snippet.slice(0, 280), sourceId: site.id, siteId: site.id, hash: contentHash([site.id, i.url]), fetchedAt: stamp, ...(i.author ? { author: i.author } : {}) })
       const st = (await memory?.get()) ?? {}
       const fresh = (st.recipe?.learnedAt ?? 0) > ctx.now() - WEEK
+      if (hint?.feedUrls?.length) {
+        const seen = new Set<string>(); const merged: ScrapeItem[] = []
+        for (const u of hint.feedUrls) { try { const r = await viaRecipe(ctx, u, undefined, undefined, make); for (const i of r?.items ?? []) if (!seen.has(i.hash)) { seen.add(i.hash); merged.push(i) } } catch { /* the other feeds still count */ } }
+        if (merged.length) return { items: merged, rung: 'feed', health: 'healthy' }
+      }
       const known = hint?.feedUrl ?? (fresh ? st.recipe?.feedUrl : undefined) // a feed address given by hand is always tried first
       if (known) {
         try {

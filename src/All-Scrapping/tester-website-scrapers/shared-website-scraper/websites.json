@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 15252,
-    "uniqueUrls": 13017,
-    "hosts": 8369
+    "sourceRows": 15342,
+    "uniqueUrls": 13079,
+    "hosts": 8371
   },
   "sites": [
     {
@@ -62560,6 +62560,15 @@
       "status": "pending"
     },
     {
+      "id": "socialmediaexaminer-com",
+      "name": "Social Media Examiner",
+      "host": "socialmediaexaminer.com",
+      "url": "https://www.socialmediaexaminer.com",
+      "kind": "source",
+      "domain": 0,
+      "status": "pending"
+    },
+    {
       "id": "socialmediatoday-com",
       "name": "Social Media Today",
       "host": "socialmediatoday.com",
@@ -75139,6 +75148,15 @@
       "url": "https://zbmath.org",
       "kind": "source",
       "domain": 25,
+      "status": "pending"
+    },
+    {
+      "id": "zdnet-com",
+      "name": "ZDNet",
+      "host": "zdnet.com",
+      "url": "https://www.zdnet.com",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {

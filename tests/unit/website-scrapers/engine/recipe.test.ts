@@ -112,3 +112,12 @@ describe('hints written by hand', () => {
     for (const id of ['trends-google-com', 'pageviews-wmcloud-org']) expect(status.get(id)).toBe('custom')
   })
 })
+
+describe('several feeds of one website', () => {
+  it('reads all the feeds of a website and merges them without repeats', async () => {
+    const F2 = FEED.replace('First news', 'Second news').replace('https://demo.example.org/a', 'https://demo.example.org/b')
+    const get: PoliteHttp['get'] = async (url) => ok(url.endsWith('/a.xml') ? FEED : url.endsWith('/b.xml') ? F2 : '', {}, url)
+    const out = await createGenericScraper(SITE, [], memoryOf(), { feedUrls: ['https://demo.example.org/a.xml', 'https://demo.example.org/b.xml', 'https://demo.example.org/a.xml'] }).scrape(ctxOf(get))
+    expect(out).toMatchObject({ rung: 'feed', health: 'healthy' }); expect(out.items.map((i) => i.title).sort()).toEqual(['First news', 'Second news'])
+  })
+})
