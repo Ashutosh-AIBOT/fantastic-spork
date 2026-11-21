@@ -33,7 +33,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const openAddPower = (): void => { if (powerProject) useAddPowerUi.getState().show(powerProject.id) }
   return (
     <>
-      <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative">
+      <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative" data-view={home ? 'home' : 'work'}>
         {!home && !hubMode && (
         <SidebarContainer
           settings={settings}

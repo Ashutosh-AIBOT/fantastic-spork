@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
+import { useDropdown } from '../../dropdown'
 import { CONTINENTS, COUNTRIES, countryByCode, flagOf, WORLD, type Continent } from '../../../../../shared/countries'
 import { useCountryPick } from '../../../lib/country-pick'
 import { useCountryUi } from '../../../lib/country-ui'
@@ -7,23 +8,15 @@ import { useCountryUi } from '../../../lib/country-ui'
 export function CountriesButton({ locked = false }: { locked?: boolean }): React.JSX.Element {
   const saved = useCountryPick()
   const chosen = locked ? undefined : countryByCode(saved.filter)
-  const [open, setOpen] = useState(false)
+  const { open, setOpen, toggle, ref } = useDropdown()
   const [q, setQ] = useState('')
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const close = (e: MouseEvent): void => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
-    const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', close); document.addEventListener('keydown', esc)
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc) }
-  }, [open])
   const want = q.trim().toLowerCase()
   const shown = COUNTRIES.filter((c) => !want || c.name.toLowerCase().includes(want) || c.code.toLowerCase() === want)
   const continents = (Object.keys(CONTINENTS) as Continent[]).filter((k) => shown.some((c) => c.continent === k))
   const choose = (code: string | null): void => { if (!locked) saved.setFilter(code); useCountryUi.getState().close(); setOpen(false); setQ('') }
   return (
     <div className="cosmic-navbar-selector-container" data-info-level={8} ref={ref}>
-      <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Country selector" aria-expanded={open} title="Show the cards of one country" data-testid="countries-btn" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={`cosmic-navbar-selector-btn${chosen ? ' is-active' : ''}`} aria-label="Country selector" aria-expanded={open} title="Show the cards of one country" data-testid="countries-btn" onClick={() => toggle()}>
         <span className="cosmic-navbar-selector-icon">{chosen ? flagOf(chosen.code) : WORLD.flag}</span>
         <span className="cosmic-navbar-selector-label">{chosen ? chosen.name : WORLD.name}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>

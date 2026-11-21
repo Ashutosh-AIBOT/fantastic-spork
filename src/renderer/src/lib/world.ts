@@ -51,17 +51,18 @@ function settleSnapshot(epoch: number): void {
 
 let chain: Promise<void> = Promise.resolve()
 /** Tells main which world and space are chosen and, when that really changed them, refreshes the screen's data in place (no page reload). Switches run one after another. */
-export function applyWorld(world: WorldName, space: SpaceName): Promise<void> {
+export function applyWorld(world: WorldName, space: SpaceName, onReady?: () => void): Promise<void> {
   chain = chain.then(async () => {
     const api = setWorldApi(); const cur = useWorld.getState()
-    if (!api) { useWorld.setState({ world, space, ready: true }); return }
-    if (cur.ready && cur.world === world && cur.space === space) return
+    if (!api) { useWorld.setState({ world, space, ready: true }); onReady?.(); return }
+    if (cur.ready && cur.world === world && cur.space === space) { onReady?.(); return }
     const first = !cur.ready
     if (!first) useWorld.setState({ switching: true })
     try {
       const r = await api(world, space)
       useWorld.setState({ world, space, ready: true })
-      if (!first && r?.ok && r.value.changed) { await window.api.profiles.setEmbedVisible(false).catch(() => undefined); await refreshAll(); useWorld.setState((s) => ({ epoch: s.epoch + 1 })); settleSnapshot(useWorld.getState().epoch); if (!pageOpen()) await window.api.profiles.setEmbedVisible(true).catch(() => undefined) }
+      if (!first && r?.ok && r.value.changed) { await window.api.profiles.setEmbedVisible(false).catch(() => undefined); await refreshAll(); onReady?.(); useWorld.setState((s) => ({ epoch: s.epoch + 1 })); settleSnapshot(useWorld.getState().epoch); if (!pageOpen()) await window.api.profiles.setEmbedVisible(true).catch(() => undefined) }
+      else onReady?.()
     } catch { useWorld.setState({ ready: true }) } finally { useWorld.setState({ switching: false }) }
   })
   return chain

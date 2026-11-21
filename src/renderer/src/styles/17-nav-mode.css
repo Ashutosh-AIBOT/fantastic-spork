@@ -80,3 +80,19 @@
 /* Full size gives the room to the dropdowns: the tabs next to them give way first but always keep enough width to show a couple of tabs. */
 .cosmic-tab-strip:has(.cosmic-navbar-selectors-group.is-nav-full:not(.is-compact)) .cosmic-navbar-selectors-group { flex-shrink: .3; }
 .cosmic-tab-strip:has(.cosmic-navbar-selectors-group.is-nav-full:not(.is-compact)) .cosmic-tabs-scroll-area { flex-shrink: 6; min-width: 200px; }
+/* One look for every top-bar dropdown: the menu fades in, a button that appears fades in, the choice being switched to shows a spinner. */
+@keyframes cosmic-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes cosmic-slot-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cosmic-spin { to { transform: rotate(360deg); } }
+.cosmic-navbar-dropdown-menu { animation: cosmic-menu-in 0.12s ease-out; }
+.cosmic-slot-fade { display: contents; }
+.cosmic-slot-fade > .cosmic-navbar-selector-container { animation: cosmic-slot-in 0.15s ease-out; }
+.cosmic-navbar-dropdown-item.is-pending { opacity: 0.8; }
+.cosmic-navbar-spinner { width: 11px; height: 11px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); border-top-color: #8b5cf6; animation: cosmic-spin 0.7s linear infinite; flex: none; }
+@media (prefers-reduced-motion: reduce) { .cosmic-navbar-dropdown-menu, .cosmic-slot-fade > .cosmic-navbar-selector-container, .cosmic-navbar-spinner { animation: none; } }
+/* Home <-> Working Space: what comes in fades in (the animation name changes with the view, so it plays again at every change) instead of replacing the screen in one frame. */
+@keyframes cosmic-body-home { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes cosmic-body-work { from { opacity: 0.35; } to { opacity: 1; } }
+.app-body[data-view="home"] > * { animation: cosmic-body-home 0.16s ease-out; }
+.app-body[data-view="work"] > * { animation: cosmic-body-work 0.16s ease-out; }
+@media (prefers-reduced-motion: reduce) { .app-body > * { animation: none !important; } }

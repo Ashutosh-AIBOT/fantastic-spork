@@ -1,7 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { factsOf } from '../../../../../shared/planet-facts'
 import { planetsOf } from '../../../../../shared/cosmos'
 import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
+import { switchTo, usePendingSwitch } from '../../../lib/switch'
+import { Dropdown, DropdownItem } from '../../dropdown'
 import { ModalShell } from '../../../layout/ModalShell'
 import { ComingSoon, PlanetStats } from './PlanetPages'
 
@@ -24,59 +26,40 @@ const PAGES: ReadonlyArray<Item> = [...INFO, ...PLACES]
  */
 export function Observatory(): React.JSX.Element | null {
   const { system, planet } = useCosmos((s) => s.path)
-  const { view, setView } = useObservatory()
+  const view = useObservatory((s) => s.view)
+  const pending = usePendingSwitch((s) => s.view)
   const canLive = useCanLive()
-  const [open, setOpen] = useState(false)
   const [page, setPage] = useState<ObservatoryView | null>(null)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const close = (e: MouseEvent): void => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
-    const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', close); document.addEventListener('keydown', esc)
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc) }
-  }, [open])
   const current = planetsOf(system).find((p) => p.id === planet)
   if (!current) return null
   const active = PAGES.find((p) => p.id === view) ?? PLACES[1]!
   const shown = PAGES.find((p) => p.id === page)
+  // The choice (label, buttons, page) changes when its data is ready, see `switchTo`.
   const choose = (id: ObservatoryView): void => {
-    setView(id); setOpen(false)
-    if (id === 'system' && canLive) { setPage(null); return }
-    setPage((id === 'people' || id === 'voidplans') && canLive ? null : id)
+    void switchTo({ view: id }, () => setPage(((id === 'people' || id === 'voidplans' || id === 'system') && canLive) ? null : id))
   }
+  const item = (p: Item, close: () => void): React.JSX.Element => (
+    <DropdownItem key={p.id} testId={`observatory-${p.id}`} selected={p.id === view} pending={p.id === pending} onSelect={() => { choose(p.id); close() }}>{p.icon} {p.name}</DropdownItem>
+  )
   return (
-    <div className="cosmic-navbar-selector-container" data-info-level={5} ref={ref}>
-      <button type="button" className="cosmic-navbar-selector-btn is-active" aria-label="Observatory selector" aria-expanded={open} data-testid="observatory-btn" title={`Observatory: ${current.name}`} onClick={() => setOpen((o) => !o)}>
-        <span className="cosmic-navbar-selector-icon">{active.icon}</span>
-        <span className="cosmic-navbar-selector-label">{active.name}</span>
-        <span className="cosmic-navbar-selector-arrow">▾</span>
-      </button>
-      {open ? (
-        <div className="cosmic-navbar-dropdown-menu" role="menu">
-          <div className="cosmos-info-section" data-testid="observatory-information">
-            <div className="cosmic-navbar-dropdown-header">Information</div>
-            {INFO.map((p) => (
-            <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === view} data-testid={`observatory-${p.id}`} className={`cosmic-navbar-dropdown-item${p.id === view ? ' is-selected' : ''}`} onClick={() => choose(p.id)}>
-              <span>{p.icon} {p.name}</span>{p.id === view ? <span className="cosmic-navbar-check">✓</span> : null}
-            </button>
-            ))}
-          </div>
-          <div className="cosmic-navbar-dropdown-header">{current.name}</div>
-          {PLACES.map((p) => (
-            <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === view} data-testid={`observatory-${p.id}`} className={`cosmic-navbar-dropdown-item${p.id === view ? ' is-selected' : ''}`} onClick={() => choose(p.id)}>
-              <span>{p.icon} {p.name}</span>{p.id === view ? <span className="cosmic-navbar-check">✓</span> : null}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      {shown ? (
+    <Dropdown testId="observatory-btn" ariaLabel="Observatory selector" title={`Observatory: ${current.name}`} infoLevel={5} icon={active.icon} label={active.name}
+      after={shown ? (
         <ModalShell title={shown.name} icon={shown.icon} subtitle={current.name} label={`${shown.name} of ${current.name}`} onClose={() => setPage(null)}>
           <div data-testid={`observatory-page-${shown.id}`} style={{ padding: '4px 8px' }}>
             {shown.id === 'stats' ? <PlanetStats facts={factsOf(current.id)} /> : <ComingSoon />}
           </div>
         </ModalShell>
-      ) : null}
-    </div>
+      ) : null}>
+      {(close) => (
+        <>
+          <div className="cosmos-info-section" data-testid="observatory-information">
+            <div className="cosmic-navbar-dropdown-header">Information</div>
+            {INFO.map((p) => item(p, close))}
+          </div>
+          <div className="cosmic-navbar-dropdown-header">{current.name}</div>
+          {PLACES.map((p) => item(p, close))}
+        </>
+      )}
+    </Dropdown>
   )
 }
