@@ -1,3 +1,4 @@
+import './runtime-env' // first import of the main process (see runtime-env.ts)
 import { app, type App } from 'electron'
 
 /**
