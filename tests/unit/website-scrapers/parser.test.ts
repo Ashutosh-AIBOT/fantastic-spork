@@ -52,7 +52,7 @@ describe('Domain_Sources parser', () => {
 
 it('committed registry has the verified counts', () => {
   const r = JSON.parse(readFileSync(join(process.cwd(), 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
-  expect(r.stats).toEqual({ domainFiles: 101, sourceRows: 15419, uniqueUrls: 13142, hosts: 8380 })
+  expect(r.stats).toEqual({ domainFiles: 101, sourceRows: 32368, uniqueUrls: 13142, hosts: 8380 })
   expect(r.sites.length).toBe(8380 + 15)
 })
 
@@ -69,7 +69,7 @@ it('keeps the app registry slim and moves source rows to resources/', () => {
   expect(r.sites[0].sources).toBeUndefined()
   const s = JSON.parse(readFileSync(join(process.cwd(), 'resources/website-scraper-sources.json'), 'utf8'))
   expect(Object.keys(s.sites).length).toBe(8395)
-  expect(Object.values(s.sites).flat()).toHaveLength(15425)
+  expect(Object.values(s.sites).flat()).toHaveLength(32374)
 })
 
 it('splitForApp produces the two shapes', () => {

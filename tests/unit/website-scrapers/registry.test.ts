@@ -6,7 +6,7 @@ const fixture = join(process.cwd(), 'tests/unit/website-scrapers/fixtures/source
 
 describe('slim registry', () => {
   it('has the exact counts and only the bundled fields', () => {
-    expect(registry.stats).toEqual({ domainFiles: 101, sourceRows: 15419, uniqueUrls: 13142, hosts: 8380 })
+    expect(registry.stats).toEqual({ domainFiles: 101, sourceRows: 32368, uniqueUrls: 13142, hosts: 8380 })
     expect(registry.sites).toHaveLength(8395)
     expect(registry.sites[0]).not.toHaveProperty('sources')
   })

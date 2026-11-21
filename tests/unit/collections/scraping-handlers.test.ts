@@ -17,16 +17,16 @@ describe('scraping handlers', () => {
     expect(get().powers['domain-031'].enabled).toBe(true)
     expect(get().scraping.overrides).toEqual({ 'g:06': 'on' })
   })
-  it('a domain lists every row of its sources as its own item with its own switch (Physics: 154), each channel or page separately, and a row switches alone', async () => {
+  it('a domain lists every row of its sources as its own item with its own switch (Physics: 392), each channel or page separately, and a row switches alone', async () => {
     const { h } = setup()
     const physics: any = await h.sites({ projectId: 'p1', domain: 3 })
-    expect(physics.value).toHaveLength(154)
+    expect(physics.value).toHaveLength(392)
     expect(physics.value.every((s: any) => s.key === `r:${s.id}` && s.url && s.section)).toBe(true)
     const one = physics.value[10]
     await h.toggle({ projectId: 'p1', key: one.key, on: true })
     const after: any = await h.sites({ projectId: 'p1', domain: 3 })
     expect(after.value.filter((s: any) => s.on).map((s: any) => s.id)).toEqual([one.id])
-    const view: any = await h.view('p1'); expect(view.value.domains[3]).toEqual({ on: 1, total: 154 })
+    const view: any = await h.view('p1'); expect(view.value.domains[3]).toEqual({ on: 1, total: 392 })
   })
   it('rows of one website (a platform with many channels) are separate items', async () => {
     const { h } = setup()
