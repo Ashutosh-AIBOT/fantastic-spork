@@ -1,0 +1,99 @@
+{
+ "name": "Tim Cook",
+ "role": "CEO of Apple",
+ "country": "USA",
+ "wikidata": "Q265852",
+ "wikipedia": "Tim Cook",
+ "about": "Timothy Donald Cook is an American business executive who served as the chief executive officer (CEO) of Apple from August 24, 2011, to August 31, 2026, and has been the company's executive chairman since September 1, 2026. Cook joined the technology company in 1998 as senior vice president for worldwide operations, and later served as vice president for worldwide sales and operations and then as chief operating officer under co-founder Steve Jobs. He was appointed chief executive in 2011, when Jobs resigned due to failing health. Under Cook, Apple grew into one of the world's most valuable companies; in 2025 it was the second largest technology company by revenue in the world, at US $416 billion. Cook led a succession plan that saw John Ternus succeed him as CEO.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tim_Cook",
+ "handles": {
+  "website": "https://www.apple.com/leadership/tim-cook/",
+  "x": "tim_cook"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Mobile",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 1982,
+   "kind": "study",
+   "title": "Studied at Auburn University",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 1982,
+   "kind": "business",
+   "title": "Worked at IBM (1982–1994)",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at Fuqua School of Business",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at Duke University",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at Apple Inc. (from 1998)",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Role: chief executive officer (2011–2026)",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: member of the Alabama Academy of Honor",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "year": 2026,
+   "kind": "money",
+   "title": "Net worth estimate: 2.8 billion",
+   "source": "https://www.wikidata.org/wiki/Q265852",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Robertsdale High School",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Rostrevor College",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q265852"
+  }
+ ]
+}

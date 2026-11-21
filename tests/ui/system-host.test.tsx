@@ -21,7 +21,7 @@ describe('SystemHost', () => {
     await act(async () => { useObservatory.setState({ view: 'people' }) })
     await act(async () => { useObservatory.setState({ view: 'voidplans' }) })
     await act(async () => { useNavMode.setState({ mode: 'companies' }) })
-    expect(setWorld.mock.calls).toEqual([['earth', 'workspace'], ['system', 'workspace'], ['earth', 'workspace'], ['void-plans', 'workspace'], ['void-plans', 'companies']])
+    expect(setWorld.mock.calls).toEqual([['earth', 'workspace', 'domains-lord'], ['system', 'workspace', 'domains-lord'], ['earth', 'workspace', 'domains-lord'], ['void-plans', 'workspace', 'domains-lord'], ['void-plans', 'companies', 'domains-lord']])
     expect(reload).not.toHaveBeenCalled(); expect(useWorld.getState().epoch).toBe(4); expect(useWorld.getState().switching).toBe(false)
     expect(errors.mock.calls.flat().join(' ')).not.toMatch(/order of Hooks|Rendered (more|fewer) hooks/)
     errors.mockRestore(); Object.defineProperty(window, 'location', { value: loc, configurable: true })

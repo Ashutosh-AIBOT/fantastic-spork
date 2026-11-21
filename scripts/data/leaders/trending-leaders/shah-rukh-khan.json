@@ -1,0 +1,168 @@
+{
+ "name": "Shah Rukh Khan",
+ "role": "Actor",
+ "country": "India",
+ "wikidata": "Q9535",
+ "wikipedia": "Shah Rukh Khan",
+ "about": "Shah Rukh Khan, popularly known by the initials SRK, is an Indian actor and film producer renowned for his work in Hindi cinema. Referred to in the media as the \"Baadshah of Bollywood\" and \"King Khan\", he has appeared in more than 90 films and earned numerous accolades, including a National Film Award and 15 Filmfare Awards. He has been awarded the Padma Shri by the Government of India, as well as the Order of Arts and Letters and Legion of Honour by the Government of France. Khan has a significant following in Asia and among the Indian diaspora worldwide. In terms of audience size and income, several media outlets have described him as one of the most successful film stars in the world. Many of his films thematise Indian national identity and connections with diaspora communities, or gender, racial, social and religious differences and grievances.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
+ "handles": {
+  "x": "iamsrk",
+  "instagram": "iamsrk",
+  "facebook": "IamSRK"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Married Gauri Khan",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Male Debut",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Performance in a Negative Role",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Filmfare Critics Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Filmfare Critics Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Padma Shri in Art",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Officer of Arts and Letters",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Crystal Award",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Dadasaheb Phalke Award",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at National School of Drama",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Jamia Millia Islamia",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Delhi",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Taj Mohammed Khan",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lateef Fatima",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q9535"
+  }
+ ]
+}

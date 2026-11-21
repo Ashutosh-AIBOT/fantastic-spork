@@ -1,0 +1,74 @@
+{
+ "name": "MrBeast",
+ "role": "YouTube creator",
+ "country": "USA",
+ "wikidata": "Q57618112",
+ "wikipedia": "MrBeast",
+ "about": "James Stephen \"Jimmy\" Donaldson, better known as MrBeast, is an American YouTuber, internet personality, entrepreneur, and philanthropist. He is the founder of Beast Industries, a conglomerate that holds various media channels, MrBeast Burger, Feastables, Lunchly, and more. He produces high-paced YouTube videos built around elaborate challenges and philanthropic efforts that are noted for their high production values. With more than 527 million subscribers, his main channel is the most subscribed on YouTube. He is also the third most followed account on TikTok.",
+ "aboutSource": "https://en.wikipedia.org/wiki/MrBeast",
+ "handles": {
+  "youtubeChannelId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+  "x": "MrBeast",
+  "instagram": "mrbeast",
+  "facebook": "MrBeast6000",
+  "linkedin": "mr-beast",
+  "tiktok": "mrbeast"
+ },
+ "timeline": [
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Born in Wichita",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2016,
+   "kind": "study",
+   "title": "Studied at East Carolina University",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Silver Play Button",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Gold Play Button",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Diamond Play Button",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Custom Play Button",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Forbes 30 Under 30",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Married Thea Booysen",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Lives or lived in Greenville",
+   "source": "https://www.wikidata.org/wiki/Q57618112"
+  }
+ ]
+}

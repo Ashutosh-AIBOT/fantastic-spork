@@ -1,0 +1,120 @@
+{
+ "name": "Lisa Su",
+ "role": "CEO of AMD",
+ "country": "Taiwan",
+ "wikidata": "Q18207172",
+ "wikipedia": "Lisa Su",
+ "about": "Lisa Tzwu-Fang Su is a Taiwanese and American business executive, computer scientist, and electrical engineer who has been the president and CEO of the American semiconductor company AMD since 2014.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lisa_Su",
+ "handles": {
+  "x": "LisaSu",
+  "linkedin": "lisa-su-3ba3364"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Tainan County",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 1994,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Worked at Texas Instruments (from 1994)",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Worked at IBM Research (from 1995)",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Worked at Freescale Semiconductor (from 2007)",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: IEEE Fellow",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Worked at AMD (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: board of directors member (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: IEEE Robert N. Noyce Medal",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Women in Technology Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Chun Hwai Tom Su",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Texas",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Austin",
+   "source": "https://www.wikidata.org/wiki/Q18207172"
+  }
+ ]
+}

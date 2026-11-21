@@ -30,6 +30,16 @@ export function personOf(item: { id: string; companyId?: string | null }): strin
   const rest = key.slice(VOID_PLANS_PREFIX.length); const token = (rest.startsWith(COMPANIES_MARK) ? rest.slice(COMPANIES_MARK.length) : rest).split('-')[0]
   return token || null
 }
+/** Inside the system's world there are two users: Domains-Lord (the websites of the knowledge domains) and World Leaders (a workspace for each field, a profile for each person); only the chosen one's items are shown. */
+export type SystemUser = 'domains-lord' | 'world-leaders'
+let currentUser: SystemUser = 'domains-lord'
+export const systemUserNow = (): SystemUser => currentUser
+/** Returns true when the choice changed. */
+export function setSystemUser(u: SystemUser): boolean { const changed = currentUser !== u; currentUser = u; return changed }
+export const asSystemUser = (v: unknown): SystemUser => (v === 'world-leaders' ? 'world-leaders' : 'domains-lord')
+/** World Leaders items: its workspaces `sys-co-wl-`, profiles `sys-pr-wl-`, observers `sys-ob-wl-`, and its cards (a person is a domain numbered from 1000: `sys-1000-...`). */
+const isLeadersId = (id: string): boolean => /^sys-(co|pr|ob)-wl-/.test(id) || /^sys-\d{4,}-/.test(id)
+export const systemUserOf = (item: { id: string }): SystemUser => (isLeadersId(item.id) ? 'world-leaders' : 'domains-lord')
 export const isSystemId = (id: unknown): boolean => typeof id === 'string' && id.startsWith('sys-')
 /** The world of an item: the system's items by their own id, the others by the workspace they are in (a workspace by its own id). */
 export function worldOf(item: { id: string; companyId?: string | null }): World {
@@ -42,4 +52,4 @@ export function spaceOf(item: { id: string; companyId?: string | null }): Space 
   return (key.startsWith(VOID_PLANS_PREFIX) ? key.slice(VOID_PLANS_PREFIX.length) : key).startsWith(COMPANIES_MARK) ? 'companies' : 'workspace'
 }
 /** The items of the chosen world and, outside the system's world, of the chosen space. */
-export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current && (current === 'system' || spaceOf(i) === currentSpace) && (current !== 'void-plans' || personOf(i) === currentPerson))
+export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current && (current === 'system' || spaceOf(i) === currentSpace) && (current !== 'void-plans' || personOf(i) === currentPerson) && (current !== 'system' || systemUserOf(i) === currentUser))

@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { CosmosPath } from '../../src/renderer/src/components/browser/nav-mode'
 import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { useWorld } from '../../src/renderer/src/lib/world'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' }) })
@@ -25,8 +26,15 @@ describe('Observatory dropdown', () => {
     expect(screen.getByTestId('system-btn').textContent).toContain('Domains-Lord')
     expect(screen.queryByTestId('people-btn')).toBeNull(); expect(screen.getByTestId('nav-mode-btn')).toBeTruthy()
     fireEvent.click(screen.getByTestId('system-btn'))
-    expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy(); expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(true)
+    expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy(); expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(false)
     expect(screen.queryByText(/Create account/)).toBeNull()
+  })
+  it('choosing World Leaders in the System button shows its name and tells the world which user is chosen; Domains-Lord brings the other back', async () => {
+    render(<CosmosPath />); choose('system')
+    fireEvent.click(screen.getByTestId('system-btn')); fireEvent.click(screen.getByTestId('system-user-world-leaders'))
+    await waitFor(() => expect(useWorld.getState().user).toBe('world-leaders')); expect(screen.getByTestId('system-btn').textContent).toContain('World Leaders')
+    fireEvent.click(screen.getByTestId('system-btn')); fireEvent.click(screen.getByTestId('system-user-domains-lord'))
+    await waitFor(() => expect(useWorld.getState().user).toBe('domains-lord')); expect(screen.getByTestId('system-btn').textContent).toContain('Domains-Lord')
   })
   it('Voids Plans on Earth shows Home / Working Space like Earthly Being, opens no window, and shows its own name', () => {
     render(<CosmosPath />)

@@ -1,0 +1,363 @@
+{
+ "name": "Donald Trump",
+ "role": "President of the United States",
+ "country": "USA",
+ "wikidata": "Q22686",
+ "wikipedia": "Donald Trump",
+ "about": "Donald John Trump is an American politician, media personality, and businessman who is the 47th president of the United States. A member of the Republican Party, he served as the 45th president from 2017 to 2021.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Donald_Trump",
+ "handles": {
+  "website": "https://donaldjtrump.com",
+  "youtubeChannelId": "UCAql2DyGU2un1Ei2nMYsqOA",
+  "x": "realDonaldTrump",
+  "instagram": "realdonaldtrump",
+  "facebook": "DonaldTrump",
+  "tiktok": "realdonaldtrump"
+ },
+ "timeline": [
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Born in Jamaica Hospital Medical Center",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1959,
+   "kind": "study",
+   "title": "Studied at New York Military Academy (1959–1964)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1964,
+   "kind": "study",
+   "title": "Studied at Fordham University (1964–1966)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1964,
+   "kind": "study",
+   "title": "Studied at The Kew-Forest School",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at The Wharton School (1966–1968)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1968,
+   "kind": "business",
+   "title": "Worked at The Trump Organization (from 1968)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1971,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 1971)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1971,
+   "kind": "business",
+   "title": "Role: president (1971–2017)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Married Ivana Trump",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Jewish National Fund Tree of Life Award",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Ellis Island Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Golden Raspberry Award for Worst Supporting Actor",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Married Marla Maples",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Gaming Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Married Melania Trump",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Presidential Order of Excellence",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: WWE Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Role: President-elect of the United States (2016–2017)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Doublespeak Award",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: President of the United States (2017–2021)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: King Abdulaziz Medal",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 3.1 billion",
+   "source": "https://www.wikidata.org/wiki/Q22686",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Doublespeak Award",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Ig Nobel Prize",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Order of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Order of Mohammed",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2022,
+   "kind": "money",
+   "title": "Net worth estimate: 2.5 billion",
+   "source": "https://www.wikidata.org/wiki/Q22686",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Role: President-elect of the United States (2024–2025)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Role: President of the United States (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Order of Zayed",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Order of the Nile",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: FIFA Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Grand Order of Mugunghwa",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Israel Prize",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "business",
+   "title": "Role: director",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Presidential Medal of Distinction",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Fred Trump",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mary Anne MacLeod Trump",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Trump Tower",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mar-a-Lago",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in White House",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Manhattan",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Queens",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palm Beach",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Jamaica Estates",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in White House",
+   "source": "https://www.wikidata.org/wiki/Q22686"
+  }
+ ]
+}

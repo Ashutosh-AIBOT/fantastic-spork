@@ -693,6 +693,1140 @@
     },
     "netflix-com": {
       "reason": "Blocked: robots.txt disallows automated reading of this website."
+    },
+    "wl-elon-musk-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-elon-musk-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-elon-musk-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-elon-musk-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-elon-musk-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-elon-musk-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Elon%20Musk%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-elon-musk-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Elon_Musk&action=history&feed=atom"
+    },
+    "wl-elon-musk-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-jensen-huang-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-jensen-huang-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-jensen-huang-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-jensen-huang-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-jensen-huang-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-jensen-huang-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Jensen%20Huang%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-jensen-huang-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Jensen_Huang&action=history&feed=atom"
+    },
+    "wl-jensen-huang-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-sam-altman-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-sam-altman-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-sam-altman-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-sam-altman-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-sam-altman-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-sam-altman-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-sam-altman-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-sam-altman-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Sam%20Altman%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-sam-altman-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Sam_Altman&action=history&feed=atom"
+    },
+    "wl-sam-altman-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-mark-zuckerberg-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-mark-zuckerberg-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-mark-zuckerberg-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-mark-zuckerberg-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTGbeZAPPifbLC8JKAZvlYA"
+    },
+    "wl-mark-zuckerberg-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mark-zuckerberg-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mark-zuckerberg-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mark-zuckerberg-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Mark%20Zuckerberg%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-mark-zuckerberg-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Mark_Zuckerberg&action=history&feed=atom"
+    },
+    "wl-mark-zuckerberg-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-jeff-bezos-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-jeff-bezos-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-jeff-bezos-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-jeff-bezos-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-jeff-bezos-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-jeff-bezos-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Jeff%20Bezos%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-jeff-bezos-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Jeff_Bezos&action=history&feed=atom"
+    },
+    "wl-jeff-bezos-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-sundar-pichai-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-sundar-pichai-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-sundar-pichai-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-sundar-pichai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-sundar-pichai-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-sundar-pichai-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-sundar-pichai-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Sundar%20Pichai%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-sundar-pichai-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Sundar_Pichai&action=history&feed=atom"
+    },
+    "wl-sundar-pichai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-satya-nadella-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-satya-nadella-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-satya-nadella-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-satya-nadella-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-satya-nadella-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-satya-nadella-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-satya-nadella-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Satya%20Nadella%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-satya-nadella-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Satya_Nadella&action=history&feed=atom"
+    },
+    "wl-satya-nadella-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-tim-cook-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-tim-cook-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-tim-cook-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-tim-cook-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-tim-cook-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-tim-cook-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Tim%20Cook%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-tim-cook-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Tim_Cook&action=history&feed=atom"
+    },
+    "wl-tim-cook-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-bill-gates-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-bill-gates-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-bill-gates-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-bill-gates-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-bill-gates-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnEiGCE13SUI7ZvojTAVBKw"
+    },
+    "wl-bill-gates-bluesky": {
+      "feedUrl": "https://bsky.app/profile/billgates.bsky.social/rss"
+    },
+    "wl-bill-gates-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-bill-gates-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-bill-gates-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-bill-gates-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-bill-gates-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-bill-gates-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Bill%20Gates%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-bill-gates-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Bill_Gates&action=history&feed=atom"
+    },
+    "wl-bill-gates-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-warren-buffett-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-warren-buffett-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-warren-buffett-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-warren-buffett-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-warren-buffett-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Warren%20Buffett%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-warren-buffett-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Warren_Buffett&action=history&feed=atom"
+    },
+    "wl-warren-buffett-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-larry-ellison-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-larry-ellison-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-larry-ellison-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-larry-ellison-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-larry-ellison-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-larry-ellison-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Larry%20Ellison%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-larry-ellison-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Larry_Ellison&action=history&feed=atom"
+    },
+    "wl-larry-ellison-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-lisa-su-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-lisa-su-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-lisa-su-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-lisa-su-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-lisa-su-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-lisa-su-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Lisa%20Su%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-lisa-su-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Lisa_Su&action=history&feed=atom"
+    },
+    "wl-lisa-su-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-demis-hassabis-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-demis-hassabis-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-demis-hassabis-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-demis-hassabis-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-demis-hassabis-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Demis%20Hassabis%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-demis-hassabis-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Demis_Hassabis&action=history&feed=atom"
+    },
+    "wl-demis-hassabis-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-dario-amodei-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-dario-amodei-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-dario-amodei-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-dario-amodei-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-dario-amodei-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-dario-amodei-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Dario%20Amodei%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-dario-amodei-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Dario_Amodei&action=history&feed=atom"
+    },
+    "wl-dario-amodei-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-aravind-srinivas-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-aravind-srinivas-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-aravind-srinivas-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-aravind-srinivas-github": {
+      "feedUrl": "https://github.com/aravindsrinivas.atom"
+    },
+    "wl-aravind-srinivas-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-aravind-srinivas-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-aravind-srinivas-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Aravind%20Srinivas%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-aravind-srinivas-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Aravind_Srinivas&action=history&feed=atom"
+    },
+    "wl-aravind-srinivas-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-masayoshi-son-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-masayoshi-son-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-masayoshi-son-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-masayoshi-son-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-masayoshi-son-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-masayoshi-son-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Masayoshi%20Son%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-masayoshi-son-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Masayoshi_Son&action=history&feed=atom"
+    },
+    "wl-masayoshi-son-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-narendra-modi-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-narendra-modi-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-narendra-modi-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-narendra-modi-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-narendra-modi-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1NF71EwP41VdjAU1iXdLkw"
+    },
+    "wl-narendra-modi-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-narendra-modi-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-narendra-modi-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-narendra-modi-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-narendra-modi-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Narendra%20Modi%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-narendra-modi-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Narendra_Modi&action=history&feed=atom"
+    },
+    "wl-narendra-modi-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-donald-trump-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-donald-trump-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-donald-trump-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-donald-trump-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-donald-trump-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAql2DyGU2un1Ei2nMYsqOA"
+    },
+    "wl-donald-trump-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-donald-trump-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-donald-trump-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-donald-trump-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-donald-trump-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Donald%20Trump%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-donald-trump-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Donald_Trump&action=history&feed=atom"
+    },
+    "wl-donald-trump-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-xi-jinping-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-xi-jinping-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-xi-jinping-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-xi-jinping-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-xi-jinping-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Xi%20Jinping%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-xi-jinping-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Xi_Jinping&action=history&feed=atom"
+    },
+    "wl-xi-jinping-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-vladimir-putin-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-vladimir-putin-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-vladimir-putin-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-vladimir-putin-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-vladimir-putin-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-vladimir-putin-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Vladimir%20Putin%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-vladimir-putin-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Vladimir_Putin&action=history&feed=atom"
+    },
+    "wl-vladimir-putin-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-volodymyr-zelensky-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-volodymyr-zelensky-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-volodymyr-zelensky-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-volodymyr-zelensky-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-volodymyr-zelensky-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCp2zBKrqP0ZQF6RN4RJtF2Q"
+    },
+    "wl-volodymyr-zelensky-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-volodymyr-zelensky-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-volodymyr-zelensky-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-volodymyr-zelensky-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-volodymyr-zelensky-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Volodymyr%20Zelensky%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-volodymyr-zelensky-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Volodymyr_Zelenskyy&action=history&feed=atom"
+    },
+    "wl-volodymyr-zelensky-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-mukesh-ambani-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-mukesh-ambani-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-mukesh-ambani-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-mukesh-ambani-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-mukesh-ambani-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Mukesh%20Ambani%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-mukesh-ambani-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Mukesh_Ambani&action=history&feed=atom"
+    },
+    "wl-mukesh-ambani-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-gautam-adani-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-gautam-adani-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-gautam-adani-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-gautam-adani-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-gautam-adani-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-gautam-adani-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Gautam%20Adani%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-gautam-adani-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Gautam_Adani&action=history&feed=atom"
+    },
+    "wl-gautam-adani-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-ratan-tata-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-ratan-tata-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-ratan-tata-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-ratan-tata-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-ratan-tata-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-ratan-tata-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Ratan%20Tata%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-ratan-tata-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Ratan_Tata&action=history&feed=atom"
+    },
+    "wl-ratan-tata-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-shah-rukh-khan-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-shah-rukh-khan-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-shah-rukh-khan-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-shah-rukh-khan-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-shah-rukh-khan-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-shah-rukh-khan-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-shah-rukh-khan-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Shah%20Rukh%20Khan%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-shah-rukh-khan-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Shah_Rukh_Khan&action=history&feed=atom"
+    },
+    "wl-shah-rukh-khan-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-virat-kohli-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-virat-kohli-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-virat-kohli-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-virat-kohli-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-virat-kohli-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-virat-kohli-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-virat-kohli-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-virat-kohli-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Virat%20Kohli%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-virat-kohli-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Virat_Kohli&action=history&feed=atom"
+    },
+    "wl-virat-kohli-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-lionel-messi-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-lionel-messi-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-lionel-messi-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-lionel-messi-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-lionel-messi-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmkNr8WQC7zAC5TnYDI0wQw"
+    },
+    "wl-lionel-messi-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-lionel-messi-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-lionel-messi-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-lionel-messi-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Lionel%20Messi%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-lionel-messi-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Lionel_Messi&action=history&feed=atom"
+    },
+    "wl-lionel-messi-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-cristiano-ronaldo-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-cristiano-ronaldo-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-cristiano-ronaldo-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-cristiano-ronaldo-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-cristiano-ronaldo-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtxD0x6AuNNqdXO9Wp5GHew"
+    },
+    "wl-cristiano-ronaldo-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-cristiano-ronaldo-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-cristiano-ronaldo-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-cristiano-ronaldo-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Cristiano%20Ronaldo%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-cristiano-ronaldo-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Cristiano_Ronaldo&action=history&feed=atom"
+    },
+    "wl-cristiano-ronaldo-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-taylor-swift-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-taylor-swift-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-taylor-swift-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-taylor-swift-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wl-taylor-swift-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqECaJ8Gagnn7YCbPEzWH6g"
+    },
+    "wl-taylor-swift-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-taylor-swift-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-taylor-swift-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-taylor-swift-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-taylor-swift-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22Taylor%20Swift%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-taylor-swift-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Taylor_Swift&action=history&feed=atom"
+    },
+    "wl-taylor-swift-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wl-mrbeast-life": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-leaders.mjs"
+    },
+    "wl-mrbeast-business": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-mrbeast-study": {
+      "note": "Researched from Wikidata"
+    },
+    "wl-mrbeast-youtube": {
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCX6OQ3DkcsbYNE6H8uQQuVA"
+    },
+    "wl-mrbeast-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mrbeast-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mrbeast-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mrbeast-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mrbeast-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wl-mrbeast-news": {
+      "feedUrl": "https://news.google.com/rss/search?q=%22MrBeast%22&hl=en-US&gl=US&ceid=US:en",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wl-mrbeast-wikipedia": {
+      "feedUrl": "https://en.wikipedia.org/w/index.php?title=MrBeast&action=history&feed=atom"
+    },
+    "wl-mrbeast-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
     }
   }
 }

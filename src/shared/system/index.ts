@@ -1,9 +1,9 @@
-/** The users the system creates itself (nobody can add, rename or remove them). Domains-Lord is built; World Leaders comes later. */
+/** The users the system creates itself (nobody can add, rename or remove them). Domains-Lord reads the websites of the knowledge domains; World Leaders follows well-known public people. */
 export interface SystemUser { id: 'domains-lord' | 'world-leaders'; name: string; icon: string; about: string; ready: boolean }
 
 export const SYSTEM_USERS: readonly SystemUser[] = [
   { id: 'domains-lord', name: 'Domains-Lord', icon: '🌐', ready: true, about: 'Reads the public websites of the 100 knowledge domains and Trending. One workspace for each group, and for each domain one card for every section of its websites.' },
-  { id: 'world-leaders', name: 'World Leaders', icon: '🌍', ready: false, about: 'Follows the world\'s well-known public people. Coming soon.' }
+  { id: 'world-leaders', name: 'World Leaders', icon: '🌍', ready: true, about: 'Follows the world\'s well-known public people: a workspace for each field, a profile for each person, and cards for their life story, business, studies, social media and news.' }
 ]
 
 /** One card of the system: a section of the websites of one domain (for example "News and magazines" of Physics). Its Agent and Dashboard are fixed. */

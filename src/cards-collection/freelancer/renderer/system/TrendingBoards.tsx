@@ -19,7 +19,7 @@ export function rankedBoards(items: Record<string, ScraperItem[]>, names: Record
 }
 /** The newest of everything that has no ranking (articles, posts), with the website each came from. */
 export function latestRows(items: Record<string, ScraperItem[]>, limit = 12): Array<ScraperItem & { host: string }> {
-  return Object.entries(items).flatMap(([host, list]) => list.filter((i) => !i.rank).slice(0, 6).map((i) => ({ ...i, host }))).sort((a, b) => (b.publishedAt ?? b.fetchedAt).localeCompare(a.publishedAt ?? a.fetchedAt)).slice(0, limit)
+  return Object.entries(items).flatMap(([host, list]) => list.filter((i) => !i.rank && i.metric?.label !== 'year').slice(0, 6).map((i) => ({ ...i, host }))).sort((a, b) => (b.publishedAt ?? b.fetchedAt).localeCompare(a.publishedAt ?? a.fetchedAt)).slice(0, limit)
 }
 
 /** What is on top right now (the rankings the websites give, with their numbers) and the newest articles: the data this card exists for. */

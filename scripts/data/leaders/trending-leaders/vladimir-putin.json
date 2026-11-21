@@ -1,0 +1,722 @@
+{
+ "name": "Vladimir Putin",
+ "role": "President of Russia",
+ "country": "Russia",
+ "wikidata": "Q7747",
+ "wikipedia": "Vladimir Putin",
+ "about": "Vladimir Vladimirovich Putin is a Russian politician and former intelligence officer who has served as President of Russia since 2012, having previously served from 1999 to 2008. Putin also served as Prime Minister of Russia from 1999 to 2000 and again from 2008 to 2012. He has been described as the de facto leader of Russia since 1999.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+ "handles": {
+  "website": "http://putin.kremlin.ru",
+  "facebook": "Putin.President"
+ },
+ "timeline": [
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Born in V.F. Snegiryov Maternity Hospital No.6",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1960,
+   "kind": "study",
+   "title": "Studied at School 193 (1960–1968)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1968,
+   "kind": "study",
+   "title": "Studied at School 281 (1968–1970)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at Faculty of Law, Saint Petersburg State University (1970–1975)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Worked at KGB (1975–1991)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Married Lyudmila Ocheretnaya",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Worked at First Chief Directorate (1985–1990)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Medal of Merit of the National People's Army",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1996,
+   "kind": "business",
+   "title": "Worked at Administrative Directorate of the President of the Russian Federation (1996–1997)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Order of Honour",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1997,
+   "kind": "study",
+   "title": "Studied at Saint Petersburg Mining University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1997,
+   "kind": "business",
+   "title": "Worked at Presidential Administration of Russia (1997–1998)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: Director of the Federal Security Service (1998–1999)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Prime Minister of Russia (1999–2000)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Prime Minister of Russia (1999–1999)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: First Deputy Chairman of the Government of the Russian Federation (1999–1999)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Secretary of the Security Council of Russia (1999–1999)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Acting President of Russia (1999–2000)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Supreme Commander-in-Chief of the Armed Forces of the Russian Federation (1999–2000)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: President of Russia (2000–2008)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: Supreme Commander-in-Chief of the Armed Forces of the Russian Federation (2000–2008)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: Chairman of the Council of CIS Heads of State (2000–2003)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: Q140788044 (2000–2008)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Medal \"Participant of the March-Shot Bosnia-Kosovo 12 June 1999\"",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Order of Hồ Chí Minh",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Commemorative medal of A. M. Gorchakov",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Gold Olympic Order",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Order of St. Prince Vladimir",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Role: Chairman of the Council of CIS Heads of State (2004–2006)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Merited Coach",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: 'Verschlossene Auster' award",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: King Abdulaziz Medal",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Order of Ismoili Somoni",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Order of Zayed",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Order of Glory and Honor",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: Prime Minister of Russia (2008–2012)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: party leader (2008–2012)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Order of Outstanding Merit",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Order of the Precious Wand",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Order of the Liberator",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Registered firearms",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Confucius Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Order of St. Sava",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: President of Russia (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: Supreme Commander-in-Chief of the Armed Forces of the Russian Federation (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: chairperson (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: Q140788044 (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: The World's Most Powerful People",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Order of the Republic of Serbia",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Order of the Friendship of Peoples",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Saint-Charles",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: The World's Most Powerful People",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Order \"For Merit to the Republic of Dagestan\"",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Order of José Martí",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Person of the Year in Organized Crime and Corruption (Ironic denominación, not a real award)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: The World's Most Powerful People",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2015,
+   "kind": "money",
+   "title": "Net worth estimate: 8.9 million",
+   "source": "https://www.wikidata.org/wiki/Q7747",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: The World's Most Powerful People",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: Chairman of the Council of CIS Heads of State (2017–2017)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Order \"For contribution to the development of cooperation\"",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Friendship Medal",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Order of Nazarbayev",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Ig Nobel Prize",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Role: Chairman of the Council of CIS Heads of State (2024–2024)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Order of Kim Il Sung",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Academy of the Federal Security Service of the Russian Federation",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Academy of Foreign Intelligence",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Saint Petersburg State University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Petersburg Institute of the FSB of Russia",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Permanent member of the Security Council of Russia",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Q38715852",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "business",
+   "title": "Role: president for life",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "business",
+   "title": "Role: recruiter",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Badge of Honour",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Master of Sport of the USSR",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary professor",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary member",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Merited Coach of Russia",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of St. Sergius of Radonezh 1st class",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal \"For Impeccable Service\"",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Golden Eagle",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Manas, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Saint Petersburg",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: weapon of honor",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Athens",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Honour and Glory",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Uatsamonga Order",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Agostinho Neto",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Tsinghua University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Saint Petersburg State University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Jawaharlal Nehru University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Yerevan State University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Turkmen State University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Baku Slavic University",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Belgrade",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the S. M. Kirov Military Medical Academy",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal \"For Impeccable Service\", 3rd class",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal \"For Impeccable Service\", 2nd class",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Astrakhan",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the \"Commonwealth\"",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Sevastopol",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of St. Sergius of Radonezh",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint-Charles",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: King Abdulaziz Medal",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Kazan",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Sheikh-ul-Islam",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Akhmad Kadyrov",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of St. Vladimir the Equal-to-the-Apostles (first class)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Q140277450",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the National Order of Merit (Guinea)",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal of Merit of the National People's Army in Bronze",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Vladimir Putin",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Putina",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Baskov Lane 12, Mansion of Louise von Taube",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Akademika Zelinskogo Street",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Dresden",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saint Petersburg",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saint Petersburg",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Moscow",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Yury Tolstoy",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Anatoly Rakhlin",
+   "source": "https://www.wikidata.org/wiki/Q7747"
+  }
+ ]
+}

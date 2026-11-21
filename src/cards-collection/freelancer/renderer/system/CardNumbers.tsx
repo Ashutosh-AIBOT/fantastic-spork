@@ -5,6 +5,7 @@ import { StoredTable } from '../../../../All-Scrapping/tester-website-scrapers/w
 import { ReadAllNow } from './ReadAllNow'
 import { ScheduleBar } from './ScheduleBar'
 import { SiteTiles, tilesOf } from './SiteTiles'
+import { TimelineBoard } from './TimelineBoard'
 import { TrendingBoards } from './TrendingBoards'
 import { useCardItems } from './use-card-items'
 import { useCardNumbers } from './use-card-numbers'
@@ -41,6 +42,7 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
       <DayFilter day={day} days={days} onDay={setDay} />
       <h4 style={{ margin: '4px 0 10px' }} data-testid="trending-title">🔥 {day === todayKey() ? 'What is trending now' : `What was trending on ${day}`} · {projectName.split(' · ').slice(1).join(' · ') || projectName}</h4>
       {Object.keys(items).length === 0 ? <p className="powers-empty" data-testid="nothing-that-day">{day === todayKey() ? 'Nothing has been read today yet. Press Read all now, or set “Reads by itself” above.' : 'Nothing was read on this day.'}</p> : null}
+      <TimelineBoard hosts={readable} version={n.total} />
       <TrendingBoards items={items} names={names} />
       <SiteTiles tiles={tiles} stats={n.stats} items={items} projectName={projectName} onRun={(h) => void window.api.websiteScrapers.readNow([h])} />
       <StoredTable siteIds={readable} version={n.total} names={names} />

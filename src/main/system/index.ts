@@ -4,38 +4,40 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import type { SystemTree } from '../../shared/system'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
-import { seedSystem, type SystemStores } from './seed'
+import { LEADERS_IDS, seedSystem, type SystemStores } from './seed'
 import { VOID_PLANS_CARDS, VOID_PLANS_COMPANIES, VOID_PLANS_PROFILES, VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
-import { asSpace, asWorld, personNow, setSpace, setWorld } from '../world'
+import { asSpace, asSystemUser, asWorld, personNow, setSpace, setSystemUser, setWorld } from '../world'
 import { isSystemId, setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { createSystemCards, type SystemCards } from './system-cards'
 import { buildSystemData } from './system-tree'
+import { buildLeadersData } from './leaders-tree'
 
 export type { SystemCards } from './system-cards'
 
 /** The system users (Domains-Lord): their workspaces and cards, built once from the sources, and the saved choices of their cards. */
-export function createSystem(userData: string): { cards: SystemCards; tree: () => SystemTree; data: ReturnType<typeof buildSystemData> } {
-  const data = buildSystemData()
+export function createSystem(userData: string): { cards: SystemCards; tree: (user?: 'domains-lord' | 'world-leaders') => SystemTree; data: ReturnType<typeof buildSystemData>; leaders: ReturnType<typeof buildLeadersData> } {
+  const data = buildSystemData(); const leaders = buildLeadersData()
+  const all = { tree: data.tree, cards: new Map([...data.cards, ...leaders.cards]) } // the cards of both users are controlled the same way
   const file = (k: string): string => join(userData, k)
-  const cards = createSystemCards(data, {
+  const cards = createSystemCards(all, {
     read: async (k) => { try { return await readFile(file(k), 'utf8') } catch { return null } },
     write: async (k, t) => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) }
   })
-  return { cards, tree: () => data.tree, data }
+  return { cards, tree: (user) => (user === 'world-leaders' ? leaders.tree : data.tree), data, leaders }
 }
 
 /** Answers the System screens and stores Domains-Lord for real (its workspaces, profiles and cards) at every start; the lists show it only while the System user is chosen. */
 export function wireSystem(system: ReturnType<typeof createSystem> | undefined, deps: { companyStore?: unknown; profileStore?: unknown; monitorStore?: unknown }): void {
   const stores = deps as Partial<SystemStores>
-  handleInvoke(IpcChannels.CollectionsSystemTree, async () => (system ? { ok: true as const, value: system.tree() } : { ok: false as const, error: 'The system users are not available.' }))
+  handleInvoke(IpcChannels.CollectionsSystemTree, async (user?: unknown) => (system ? { ok: true as const, value: system.tree(user === 'world-leaders' ? 'world-leaders' : 'domains-lord') } : { ok: false as const, error: 'The system users are not available.' }))
   let stored: Promise<unknown> = Promise.resolve()
   // The screen reads its lists again right after this answer, so the system's items must be stored first.
   handleInvoke(IpcChannels.CollectionsSystemActive, async (on: boolean) => { await stored; return { ok: true as const, value: { changed: setSystemActive(on === true) } } })
   handleInvoke(IpcChannels.CollectionsWorld, async (req: unknown) => {
     await stored
-    const r = (typeof req === 'object' && req ? req : { world: req }) as { world?: unknown; space?: unknown }
-    const changed = [setWorld(asWorld(r.world)), setSpace(asSpace(r.space)), personChanged()].some(Boolean) // a different person is also a change: Voids Plans shows only the active person's items
+    const r = (typeof req === 'object' && req ? req : { world: req }) as { world?: unknown; space?: unknown; user?: unknown }
+    const changed = [setWorld(asWorld(r.world)), setSpace(asSpace(r.space)), setSystemUser(asSystemUser(r.user)), personChanged()].some(Boolean) // a different person is also a change: Voids Plans shows only the active person's items
     // Every workspace of the world that was just chosen has its Observer (at start only the first world's were made).
     if (changed && deps.companyStore instanceof ScopedCompanyStore && deps.profileStore instanceof ScopedProfileStore) {
       const profiles = deps.profileStore
@@ -50,7 +52,7 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
     stored = stored.then(() => profiles.ensureVoidPlansProfiles(VOID_PLANS_PROFILES)).then(() => monitor.ensureVoidPlansCards(VOID_PLANS_CARDS)).catch((err) => log.warn('could not store the Voids Plans profiles and cards', { error: String(err) }))
   }
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
-    stored = Promise.all([stored, seedSystem(system.data, stores as SystemStores)]).then(([, r]) => r).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
+    stored = Promise.all([stored, seedSystem(system.data, stores as SystemStores), seedSystem(system.leaders, stores as SystemStores, undefined, LEADERS_IDS)]).then(([, r, l]) => ({ ...r, leaders: l })).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
   }
 }
 import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'

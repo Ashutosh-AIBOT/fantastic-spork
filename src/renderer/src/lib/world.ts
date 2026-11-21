@@ -9,9 +9,10 @@ import { useVoidUi } from './void-ui'
 
 export type WorldName = 'earth' | 'system' | 'void-plans'
 export type SpaceName = 'workspace' | 'companies'
+export type SystemUserName = 'domains-lord' | 'world-leaders'
 
-interface WorldState { world: WorldName; space: SpaceName; /** Bumped after every real switch: whatever was read for the old world is read again. */ epoch: number; /** A switch is in progress: the old screen stays until the new data is ready. */ switching: boolean; /** Main has been told the world once (the first answer is not a switch). */ ready: boolean }
-export const useWorld = create<WorldState>(() => ({ world: 'earth', space: 'workspace', epoch: 0, switching: false, ready: false }))
+interface WorldState { world: WorldName; space: SpaceName; /** Which user of the system's world is chosen (Domains-Lord or World Leaders). */ user: SystemUserName; /** Bumped after every real switch: whatever was read for the old world is read again. */ epoch: number; /** A switch is in progress: the old screen stays until the new data is ready. */ switching: boolean; /** Main has been told the world once (the first answer is not a switch). */ ready: boolean }
+export const useWorld = create<WorldState>(() => ({ world: 'earth', space: 'workspace', user: 'domains-lord', epoch: 0, switching: false, ready: false }))
 
 const setWorldApi = (): Window['api']['collections']['setWorld'] | undefined => (typeof window === 'undefined' ? undefined : window.api?.collections?.setWorld)
 /** True once main knows the world. Where there is no main to ask (tests), it is true at once. */
@@ -49,6 +50,13 @@ function settleSnapshot(epoch: number): void {
   }, 700)
 }
 
+/** Choose Domains-Lord or World Leaders in the system's world: main shows only that user's workspaces, profiles and cards, and the screen reads its data again. */
+export function chooseSystemUser(user: SystemUserName): Promise<void> {
+  if (useWorld.getState().user === user) return Promise.resolve()
+  useWorld.setState({ user }); const { world, space } = useWorld.getState()
+  return applyWorld(world, space, undefined, true)
+}
+
 let chain: Promise<void> = Promise.resolve()
 /** `force` asks main again although world and space are the same (a different person was chosen in Voids Plans: main answers `changed` and the screen reads its data again). Tells main which world and space are chosen and, when that really changed them, refreshes the screen's data in place (no page reload). Switches run one after another. */
 export function applyWorld(world: WorldName, space: SpaceName, onReady?: () => void, force = false): Promise<void> {
@@ -59,7 +67,7 @@ export function applyWorld(world: WorldName, space: SpaceName, onReady?: () => v
     const first = !cur.ready
     if (!first) useWorld.setState({ switching: true })
     try {
-      const r = await api(world, space)
+      const r = await api(world, space, cur.user)
       useWorld.setState({ world, space, ready: true })
       if (!first && r?.ok && r.value.changed) { await window.api.profiles.setEmbedVisible(false).catch(() => undefined); await refreshAll(); onReady?.(); useWorld.setState((s) => ({ epoch: s.epoch + 1 })); settleSnapshot(useWorld.getState().epoch); if (!pageOpen()) await window.api.profiles.setEmbedVisible(true).catch(() => undefined) }
       else onReady?.()

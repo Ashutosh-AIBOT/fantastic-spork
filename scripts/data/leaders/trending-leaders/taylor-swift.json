@@ -1,0 +1,405 @@
+{
+ "name": "Taylor Swift",
+ "role": "Singer and songwriter",
+ "country": "USA",
+ "wikidata": "Q26876",
+ "wikipedia": "Taylor Swift",
+ "about": "Taylor Alison Swift is an American singer-songwriter. An influential figure in popular culture, Swift is known for her autobiographical songwriting and artistic reinventions. She is the highest-grossing live music artist, the wealthiest female musician, and one of the best-selling music artists of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Taylor_Swift",
+ "handles": {
+  "website": "https://taylorswift.com",
+  "youtubeChannelId": "UCqECaJ8Gagnn7YCbPEzWH6g",
+  "x": "taylorswift13",
+  "instagram": "taylorswift",
+  "facebook": "TaylorSwift",
+  "tiktok": "taylorswift"
+ },
+ "timeline": [
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Born in West Reading",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Female Video",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: American Music Award for Artist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Favorite Adult Contemporary New Artiste",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Country Music Association Award for International Achievement",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Country Music Association Award for Female Vocalist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Country Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Female Country Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Country Song",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Billboard 21 Under 21",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: American Music Award for Artist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Country Solo Performance",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Country Song",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: American Music Award for Artist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Country Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Song Written for Visual Media",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Female Video",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Country Music Association Award for International Achievement",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Dick Clark Award for Excellence",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Favorite Adult Contemporary New Artiste",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: American Music Award for Single of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: BRIT Award for International Female Solo Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Female Video",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Pop Video",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Video of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Collaboration",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Pop Vocal Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Music Video",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Collaboration",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: American Music Award for Artist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: American Music Award for Tour of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: American Music Award for Artist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Favorite Adult Contemporary New Artiste",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: American Music Award for Video of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Pop/Rock Album",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Video of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Video with a Social Message",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Visual Effects",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 360.0 million",
+   "source": "https://www.wikidata.org/wiki/Q26876",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: GLAAD Vanguard Award",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Married Travis Kelce",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hendersonville High School",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Wyomissing Area Junior/Senior High School",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "kind": "life",
+   "title": "Award: list of awards and nominations received by Taylor Swift",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "kind": "life",
+   "title": "Award: American Music Award for Artist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Scott Swift",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Andrea Finlay",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Nashville",
+   "source": "https://www.wikidata.org/wiki/Q26876"
+  }
+ ]
+}
