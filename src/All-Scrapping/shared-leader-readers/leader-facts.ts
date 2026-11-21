@@ -4,7 +4,7 @@ import { loadLeaders, type LeaderKind, type LeadersFile } from './leader-data'
 /** The three researched cards of a person: which kinds of entries each one shows, and the label of each kind. */
 const SHOWS: Record<string, LeaderKind[]> = { life: ['life', 'money'], business: ['business'], study: ['study'] }
 const LABEL: Record<LeaderKind, string> = { life: 'Life', money: 'Money (estimate)', business: 'Business', study: 'Studies' }
-export const parseLeaderSite = (siteId: string): { slug: string; kind: string } | null => { const m = /^wl-(.+)-(life|business|study|views|edits|hn)$/.exec(siteId); return m ? { slug: m[1]!, kind: m[2]! } : null }
+export const parseLeaderSite = (siteId: string): { slug: string; kind: string } | null => { const m = /^wl-(.+)-(life|business|study|views|hn)$/.exec(siteId); return m ? { slug: m[1]!, kind: m[2]! } : null }
 
 /**
  * What was researched about one person for one card, year by year from birth: dated entries (with the year as their number) and the undated facts. Every item links the public page it comes from.

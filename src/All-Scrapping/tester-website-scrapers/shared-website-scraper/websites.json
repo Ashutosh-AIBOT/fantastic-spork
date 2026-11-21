@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 68516,
+    "sourceRows": 68486,
     "uniqueUrls": 13330,
-    "hosts": 8658
+    "hosts": 8628
   },
   "sites": [
     {
@@ -73837,15 +73837,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-aravind-srinivas-edits",
-      "name": "Aravind Srinivas: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
-      "kind": "source",
-      "domain": 1014,
-      "status": "pending"
-    },
-    {
       "id": "wl-aravind-srinivas-github",
       "name": "Aravind Srinivas: GitHub",
       "host": "github.com",
@@ -73922,15 +73913,6 @@
       "name": "Bill Gates: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q5284",
-      "kind": "source",
-      "domain": 1008,
-      "status": "pending"
-    },
-    {
-      "id": "wl-bill-gates-edits",
-      "name": "Bill Gates: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Bill_Gates",
       "kind": "source",
       "domain": 1008,
       "status": "pending"
@@ -74032,22 +74014,13 @@
       "url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw",
       "kind": "source",
       "domain": 1008,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-cristiano-ronaldo-business",
       "name": "Cristiano Ronaldo: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q11571",
-      "kind": "source",
-      "domain": 1027,
-      "status": "pending"
-    },
-    {
-      "id": "wl-cristiano-ronaldo-edits",
-      "name": "Cristiano Ronaldo: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
       "kind": "source",
       "domain": 1027,
       "status": "pending"
@@ -74131,22 +74104,13 @@
       "url": "https://www.youtube.com/channel/UCtxD0x6AuNNqdXO9Wp5GHew",
       "kind": "source",
       "domain": 1027,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-dario-amodei-business",
       "name": "Dario Amodei: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q103335665",
-      "kind": "source",
-      "domain": 1013,
-      "status": "pending"
-    },
-    {
-      "id": "wl-dario-amodei-edits",
-      "name": "Dario Amodei: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Dario_Amodei",
       "kind": "source",
       "domain": 1013,
       "status": "pending"
@@ -74215,15 +74179,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-demis-hassabis-edits",
-      "name": "Demis Hassabis: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Demis_Hassabis",
-      "kind": "source",
-      "domain": 1012,
-      "status": "pending"
-    },
-    {
       "id": "wl-demis-hassabis-hn",
       "name": "Demis Hassabis: Hacker News mentions",
       "host": "hn.algolia.com",
@@ -74273,15 +74228,6 @@
       "name": "Donald Trump: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q22686",
-      "kind": "source",
-      "domain": 1017,
-      "status": "pending"
-    },
-    {
-      "id": "wl-donald-trump-edits",
-      "name": "Donald Trump: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Donald_Trump",
       "kind": "source",
       "domain": 1017,
       "status": "pending"
@@ -74374,22 +74320,13 @@
       "url": "https://www.youtube.com/channel/UCAql2DyGU2un1Ei2nMYsqOA",
       "kind": "source",
       "domain": 1017,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-elon-musk-business",
       "name": "Elon Musk: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q317521",
-      "kind": "source",
-      "domain": 1000,
-      "status": "pending"
-    },
-    {
-      "id": "wl-elon-musk-edits",
-      "name": "Elon Musk: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Elon_Musk",
       "kind": "source",
       "domain": 1000,
       "status": "pending"
@@ -74458,15 +74395,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-gautam-adani-edits",
-      "name": "Gautam Adani: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
-      "kind": "source",
-      "domain": 1022,
-      "status": "pending"
-    },
-    {
       "id": "wl-gautam-adani-hn",
       "name": "Gautam Adani: Hacker News mentions",
       "host": "hn.algolia.com",
@@ -74525,15 +74453,6 @@
       "name": "Jeff Bezos: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q312556",
-      "kind": "source",
-      "domain": 1004,
-      "status": "pending"
-    },
-    {
-      "id": "wl-jeff-bezos-edits",
-      "name": "Jeff Bezos: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
       "kind": "source",
       "domain": 1004,
       "status": "pending"
@@ -74602,15 +74521,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-jensen-huang-edits",
-      "name": "Jensen Huang: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
-      "kind": "source",
-      "domain": 1001,
-      "status": "pending"
-    },
-    {
       "id": "wl-jensen-huang-hn",
       "name": "Jensen Huang: Hacker News mentions",
       "host": "hn.algolia.com",
@@ -74674,15 +74584,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-larry-ellison-edits",
-      "name": "Larry Ellison: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
-      "kind": "source",
-      "domain": 1010,
-      "status": "pending"
-    },
-    {
       "id": "wl-larry-ellison-hn",
       "name": "Larry Ellison: Hacker News mentions",
       "host": "hn.algolia.com",
@@ -74741,15 +74642,6 @@
       "name": "Lionel Messi: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q615",
-      "kind": "source",
-      "domain": 1026,
-      "status": "pending"
-    },
-    {
-      "id": "wl-lionel-messi-edits",
-      "name": "Lionel Messi: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
       "kind": "source",
       "domain": 1026,
       "status": "pending"
@@ -74833,22 +74725,13 @@
       "url": "https://www.youtube.com/channel/UCmkNr8WQC7zAC5TnYDI0wQw",
       "kind": "source",
       "domain": 1026,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-lisa-su-business",
       "name": "Lisa Su: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q18207172",
-      "kind": "source",
-      "domain": 1011,
-      "status": "pending"
-    },
-    {
-      "id": "wl-lisa-su-edits",
-      "name": "Lisa Su: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Lisa_Su",
       "kind": "source",
       "domain": 1011,
       "status": "pending"
@@ -74912,15 +74795,6 @@
       "name": "Mark Zuckerberg: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q36215",
-      "kind": "source",
-      "domain": 1003,
-      "status": "pending"
-    },
-    {
-      "id": "wl-mark-zuckerberg-edits",
-      "name": "Mark Zuckerberg: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
       "kind": "source",
       "domain": 1003,
       "status": "pending"
@@ -74995,22 +74869,13 @@
       "url": "https://www.youtube.com/channel/UCTGbeZAPPifbLC8JKAZvlYA",
       "kind": "source",
       "domain": 1003,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-masayoshi-son-business",
       "name": "Masayoshi Son: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q717038",
-      "kind": "source",
-      "domain": 1015,
-      "status": "pending"
-    },
-    {
-      "id": "wl-masayoshi-son-edits",
-      "name": "Masayoshi Son: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
       "kind": "source",
       "domain": 1015,
       "status": "pending"
@@ -75074,15 +74939,6 @@
       "name": "MrBeast: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q57618112",
-      "kind": "source",
-      "domain": 1029,
-      "status": "pending"
-    },
-    {
-      "id": "wl-mrbeast-edits",
-      "name": "MrBeast: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/MrBeast",
       "kind": "source",
       "domain": 1029,
       "status": "pending"
@@ -75175,22 +75031,13 @@
       "url": "https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA",
       "kind": "source",
       "domain": 1029,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-mukesh-ambani-business",
       "name": "Mukesh Ambani: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q298547",
-      "kind": "source",
-      "domain": 1021,
-      "status": "pending"
-    },
-    {
-      "id": "wl-mukesh-ambani-edits",
-      "name": "Mukesh Ambani: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
       "kind": "source",
       "domain": 1021,
       "status": "pending"
@@ -75245,15 +75092,6 @@
       "name": "Narendra Modi: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q1058",
-      "kind": "source",
-      "domain": 1016,
-      "status": "pending"
-    },
-    {
-      "id": "wl-narendra-modi-edits",
-      "name": "Narendra Modi: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Narendra_Modi",
       "kind": "source",
       "domain": 1016,
       "status": "pending"
@@ -75346,22 +75184,13 @@
       "url": "https://www.youtube.com/channel/UC1NF71EwP41VdjAU1iXdLkw",
       "kind": "source",
       "domain": 1016,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-ratan-tata-business",
       "name": "Ratan Tata: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q333460",
-      "kind": "source",
-      "domain": 1023,
-      "status": "pending"
-    },
-    {
-      "id": "wl-ratan-tata-edits",
-      "name": "Ratan Tata: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Ratan_Tata",
       "kind": "source",
       "domain": 1023,
       "status": "pending"
@@ -75425,15 +75254,6 @@
       "name": "Sam Altman: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q7407093",
-      "kind": "source",
-      "domain": 1002,
-      "status": "pending"
-    },
-    {
-      "id": "wl-sam-altman-edits",
-      "name": "Sam Altman: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Sam_Altman",
       "kind": "source",
       "domain": 1002,
       "status": "pending"
@@ -75520,15 +75340,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-satya-nadella-edits",
-      "name": "Satya Nadella: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Satya_Nadella",
-      "kind": "source",
-      "domain": 1006,
-      "status": "pending"
-    },
-    {
       "id": "wl-satya-nadella-hn",
       "name": "Satya Nadella: Hacker News mentions",
       "host": "hn.algolia.com",
@@ -75596,15 +75407,6 @@
       "name": "Shah Rukh Khan: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q9535",
-      "kind": "source",
-      "domain": 1024,
-      "status": "pending"
-    },
-    {
-      "id": "wl-shah-rukh-khan-edits",
-      "name": "Shah Rukh Khan: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
       "kind": "source",
       "domain": 1024,
       "status": "pending"
@@ -75682,15 +75484,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-sundar-pichai-edits",
-      "name": "Sundar Pichai: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Sundar_Pichai",
-      "kind": "source",
-      "domain": 1005,
-      "status": "pending"
-    },
-    {
       "id": "wl-sundar-pichai-hn",
       "name": "Sundar Pichai: Hacker News mentions",
       "host": "hn.algolia.com",
@@ -75758,15 +75551,6 @@
       "name": "Taylor Swift: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q26876",
-      "kind": "source",
-      "domain": 1028,
-      "status": "pending"
-    },
-    {
-      "id": "wl-taylor-swift-edits",
-      "name": "Taylor Swift: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Taylor_Swift",
       "kind": "source",
       "domain": 1028,
       "status": "pending"
@@ -75859,22 +75643,13 @@
       "url": "https://www.youtube.com/channel/UCqECaJ8Gagnn7YCbPEzWH6g",
       "kind": "source",
       "domain": 1028,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-tim-cook-business",
       "name": "Tim Cook: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q265852",
-      "kind": "source",
-      "domain": 1007,
-      "status": "pending"
-    },
-    {
-      "id": "wl-tim-cook-edits",
-      "name": "Tim Cook: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Tim_Cook",
       "kind": "source",
       "domain": 1007,
       "status": "pending"
@@ -75938,15 +75713,6 @@
       "name": "Virat Kohli: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q213854",
-      "kind": "source",
-      "domain": 1025,
-      "status": "pending"
-    },
-    {
-      "id": "wl-virat-kohli-edits",
-      "name": "Virat Kohli: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Virat_Kohli",
       "kind": "source",
       "domain": 1025,
       "status": "pending"
@@ -76033,15 +75799,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-vladimir-putin-edits",
-      "name": "Vladimir Putin: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
-      "kind": "source",
-      "domain": 1019,
-      "status": "pending"
-    },
-    {
       "id": "wl-vladimir-putin-facebook",
       "name": "Vladimir Putin: Facebook",
       "host": "facebook.com",
@@ -76100,15 +75857,6 @@
       "name": "Volodymyr Zelensky: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q3874799",
-      "kind": "source",
-      "domain": 1020,
-      "status": "pending"
-    },
-    {
-      "id": "wl-volodymyr-zelensky-edits",
-      "name": "Volodymyr Zelensky: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy",
       "kind": "source",
       "domain": 1020,
       "status": "pending"
@@ -76201,22 +75949,13 @@
       "url": "https://www.youtube.com/channel/UCp2zBKrqP0ZQF6RN4RJtF2Q",
       "kind": "source",
       "domain": 1020,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "wl-warren-buffett-business",
       "name": "Warren Buffett: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q47213",
-      "kind": "source",
-      "domain": 1009,
-      "status": "pending"
-    },
-    {
-      "id": "wl-warren-buffett-edits",
-      "name": "Warren Buffett: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
       "kind": "source",
       "domain": 1009,
       "status": "pending"
@@ -76271,15 +76010,6 @@
       "name": "Xi Jinping: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q15031",
-      "kind": "source",
-      "domain": 1018,
-      "status": "pending"
-    },
-    {
-      "id": "wl-xi-jinping-edits",
-      "name": "Xi Jinping: Wikipedia edits",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
       "kind": "source",
       "domain": 1018,
       "status": "pending"

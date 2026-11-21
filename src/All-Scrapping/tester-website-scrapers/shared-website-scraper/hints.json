@@ -717,14 +717,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-elon-musk-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-elon-musk-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -750,14 +742,6 @@
     },
     "wl-jensen-huang-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-jensen-huang-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -801,14 +785,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-sam-altman-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-sam-altman-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -827,7 +803,7 @@
       "note": "Researched from Wikidata"
     },
     "wl-mark-zuckerberg-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTGbeZAPPifbLC8JKAZvlYA"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-mark-zuckerberg-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -840,14 +816,6 @@
     },
     "wl-mark-zuckerberg-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-mark-zuckerberg-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -879,14 +847,6 @@
     },
     "wl-jeff-bezos-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-jeff-bezos-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -927,14 +887,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-sundar-pichai-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-sundar-pichai-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -963,14 +915,6 @@
     },
     "wl-satya-nadella-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-satya-nadella-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1008,14 +952,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-tim-cook-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-tim-cook-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1037,7 +973,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-bill-gates-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnEiGCE13SUI7ZvojTAVBKw"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-bill-gates-bluesky": {
       "feedUrl": "https://bsky.app/profile/billgates.bsky.social/rss"
@@ -1059,14 +995,6 @@
     },
     "wl-bill-gates-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-bill-gates-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1095,14 +1023,6 @@
     },
     "wl-warren-buffett-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-warren-buffett-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1140,14 +1060,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-larry-ellison-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-larry-ellison-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1173,14 +1085,6 @@
     },
     "wl-lisa-su-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-lisa-su-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1215,14 +1119,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-demis-hassabis-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-demis-hassabis-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1248,14 +1144,6 @@
     },
     "wl-dario-amodei-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-dario-amodei-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1296,14 +1184,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-aravind-srinivas-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-aravind-srinivas-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1335,14 +1215,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-masayoshi-son-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-masayoshi-son-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1364,7 +1236,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-narendra-modi-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1NF71EwP41VdjAU1iXdLkw"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-narendra-modi-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1380,14 +1252,6 @@
     },
     "wl-narendra-modi-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-narendra-modi-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1415,7 +1279,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-donald-trump-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAql2DyGU2un1Ei2nMYsqOA"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-donald-trump-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1431,14 +1295,6 @@
     },
     "wl-donald-trump-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-donald-trump-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1467,14 +1323,6 @@
     },
     "wl-xi-jinping-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-xi-jinping-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1512,14 +1360,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-vladimir-putin-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-vladimir-putin-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1541,7 +1381,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-volodymyr-zelensky-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCp2zBKrqP0ZQF6RN4RJtF2Q"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-volodymyr-zelensky-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1557,14 +1397,6 @@
     },
     "wl-volodymyr-zelensky-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-volodymyr-zelensky-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1593,14 +1425,6 @@
     },
     "wl-mukesh-ambani-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-mukesh-ambani-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1638,14 +1462,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-gautam-adani-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-gautam-adani-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1671,14 +1487,6 @@
     },
     "wl-ratan-tata-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-ratan-tata-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1713,14 +1521,6 @@
     },
     "wl-shah-rukh-khan-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-shah-rukh-khan-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1764,14 +1564,6 @@
         "windowEndHour": 24
       }
     },
-    "wl-virat-kohli-edits": {
-      "note": "Official MediaWiki API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "wl-virat-kohli-views": {
       "schedule": {
         "timesPerDay": 1,
@@ -1793,7 +1585,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-lionel-messi-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmkNr8WQC7zAC5TnYDI0wQw"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-lionel-messi-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1806,14 +1598,6 @@
     },
     "wl-lionel-messi-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-lionel-messi-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1841,7 +1625,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-cristiano-ronaldo-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtxD0x6AuNNqdXO9Wp5GHew"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-cristiano-ronaldo-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1854,14 +1638,6 @@
     },
     "wl-cristiano-ronaldo-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-cristiano-ronaldo-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1889,7 +1665,7 @@
       "note": "Official website (found in Wikidata)"
     },
     "wl-taylor-swift-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqECaJ8Gagnn7YCbPEzWH6g"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-taylor-swift-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1905,14 +1681,6 @@
     },
     "wl-taylor-swift-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-taylor-swift-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
@@ -1937,7 +1705,7 @@
       "note": "Researched from Wikidata"
     },
     "wl-mrbeast-youtube": {
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCX6OQ3DkcsbYNE6H8uQQuVA"
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
     },
     "wl-mrbeast-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
@@ -1956,14 +1724,6 @@
     },
     "wl-mrbeast-hn": {
       "note": "Public Hacker News search API",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "wl-mrbeast-edits": {
-      "note": "Official MediaWiki API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,

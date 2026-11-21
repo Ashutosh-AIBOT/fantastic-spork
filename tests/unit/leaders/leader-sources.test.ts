@@ -9,10 +9,10 @@ describe('the websites of a researched person', () => {
   it('gives the three researched cards, each feed with its address, X and Instagram as link-only, and the news and page views', () => {
     const s = sitesOf(person, 'ada-lovelace'); const by = Object.fromEntries(s.map((x) => [x.id, x]))
     expect(by['wl-ada-lovelace-life']).toMatchObject({ status: 'pending', section: SECTIONS.life, url: 'https://www.wikidata.org/wiki/Q7259' })
-    expect(by['wl-ada-lovelace-youtube']!.hint).toEqual({ feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC123' })
+    expect(by['wl-ada-lovelace-youtube']).toMatchObject({ status: 'tool', host: 'youtube.com' }); expect(String(by['wl-ada-lovelace-youtube']!.hint!.reason)).toContain('robots.txt')
     expect(by['wl-ada-lovelace-github']!.hint).toEqual({ feedUrl: 'https://github.com/ada.atom' }); expect(by['wl-ada-lovelace-mastodon']!.hint).toEqual({ feedUrl: 'https://mastodon.social/@ada.rss' }); expect(by['wl-ada-lovelace-bluesky']!.hint).toEqual({ feedUrl: 'https://bsky.app/profile/ada.bsky.social/rss' })
     expect(by['wl-ada-lovelace-x']).toMatchObject({ status: 'tool', host: 'x.com' }); expect(String(by['wl-ada-lovelace-x']!.hint!.reason)).toContain('Not read'); expect(by['wl-ada-lovelace-instagram']!.status).toBe('tool')
-    expect(by['wl-ada-lovelace-hn']).toMatchObject({ section: SECTIONS.news, host: 'hn.algolia.com' }); expect(by['wl-ada-lovelace-edits']!.section).toBe(SECTIONS.news); expect(by['wl-ada-lovelace-views']!.status).toBe('pending'); expect(by['wl-ada-lovelace-news']).toBeUndefined() // Google News forbids automated reading
+    expect(by['wl-ada-lovelace-hn']).toMatchObject({ section: SECTIONS.news, host: 'hn.algolia.com' }); expect(by['wl-ada-lovelace-views']!.status).toBe('pending'); expect(by['wl-ada-lovelace-news']).toBeUndefined() // Google News forbids automated reading
     expect(by['wl-ada-lovelace-site']).toMatchObject({ host: 'ada.example.org', section: SECTIONS.social })
   })
   it('adds the websites and one link on each card once; a second run adds nothing; a person without handles still has the researched cards and the news', () => {

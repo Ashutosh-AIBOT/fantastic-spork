@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest'
 import { leaderLoader, parseLeaderSite, type LeadersFile } from '../../../../src/All-Scrapping/shared-leader-readers'
 import facts from '../../../../src/All-Scrapping/shared-leader-readers/leader-facts'
 import views from '../../../../src/All-Scrapping/shared-leader-readers/leader-views'
-import edits from '../../../../src/All-Scrapping/shared-leader-readers/leader-edits'
 import hn from '../../../../src/All-Scrapping/shared-leader-readers/leader-hn'
 import type { PoliteHttp, ScrapeItem } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
@@ -15,8 +14,8 @@ const run = async (id: string): Promise<ScrapeItem[]> => (await facts(noHttp, id
 
 describe('leader sites', () => {
   it('knows which websites it reads and gives each its reader', () => {
-    expect(parseLeaderSite('wl-elon-musk-life')).toEqual({ slug: 'elon-musk', kind: 'life' }); expect(parseLeaderSite('wl-elon-musk-edits')).toEqual({ slug: 'elon-musk', kind: 'edits' }); expect(parseLeaderSite('wl-elon-musk-news')).toBeNull(); expect(parseLeaderSite('bbc-co-uk')).toBeNull()
-    expect(leaderLoader('wl-elon-musk-study')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-views')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-edits')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-hn')).toBeTypeOf('function'); expect(leaderLoader('arxiv-org')).toBeUndefined()
+    expect(parseLeaderSite('wl-elon-musk-life')).toEqual({ slug: 'elon-musk', kind: 'life' }); expect(parseLeaderSite('wl-elon-musk-edits')).toBeNull(); expect(parseLeaderSite('wl-elon-musk-news')).toBeNull(); expect(parseLeaderSite('bbc-co-uk')).toBeNull()
+    expect(leaderLoader('wl-elon-musk-study')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-views')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-hn')).toBeTypeOf('function'); expect(leaderLoader('arxiv-org')).toBeUndefined()
   })
   it('the life card has the about text, the born entry and the dated money estimates, each with its source', async () => {
     const items = await run('wl-elon-musk-life')
@@ -46,12 +45,6 @@ describe('leader sites', () => {
   })
   const fx = (n: string): string => readFileSync(join(process.cwd(), 'src/All-Scrapping/shared-leader-readers/tests/fixtures', n), 'utf8')
   const answer = (body: string, status = 200): PoliteHttp => ({ get: async (u) => ({ status, body, finalUrl: u, contentType: 'application/json' }) })
-  it('the edits reader maps the real MediaWiki answer: who changed the article and what they wrote, newest first, each with its diff link', async () => {
-    const out = (await edits(answer(fx('elon-musk-edits.json')), 'wl-elon-musk-edits', 'x', () => T, data)) as ScrapeItem[]
-    expect(out.length).toBe(15); expect(out[0]).toMatchObject({ tag: 'Wikipedia edit', url: expect.stringMatching(/^https:\/\/en\.wikipedia\.org\/w\/index\.php\?title=Elon_Musk&diff=prev&oldid=\d+$/) }); expect(out[0]!.title).toContain('Smokinmans')
-    expect(new Set(out.map((i) => i.hash)).size).toBe(15); expect(out[0]!.publishedAt! >= out[14]!.publishedAt!).toBe(true)
-    expect(await edits(answer('', 429), 'wl-elon-musk-edits', 'x', () => T, data)).toMatchObject({ blocked: expect.stringContaining('429') })
-  })
   it('the Hacker News reader maps the real Algolia answer: the story, its points and comments, and a link to the story or its discussion', async () => {
     const out = (await hn(answer(fx('elon-musk-hn.json')), 'wl-elon-musk-hn', 'x', () => T, data)) as ScrapeItem[]
     expect(out.length).toBeGreaterThan(5); expect(out[0]).toMatchObject({ tag: 'Hacker News', metric: { label: 'points' } }); expect(out.every((i) => /^https?:\/\//.test(i.url))).toBe(true); expect(new Set(out.map((i) => i.hash)).size).toBe(out.length)

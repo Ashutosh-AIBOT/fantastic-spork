@@ -26,16 +26,15 @@ export function sitesOf(p, slugName) {
   add('study', { name: `${p.name}: studies (researched)`, url: wd, use: 'Schools and universities with their years', section: SECTIONS.study, status: 'pending', hint: { note: 'Researched from Wikidata' } })
   const h = p.handles ?? {}
   if (h.website) add('site', { name: `${p.name}: official website`, url: h.website, use: 'The person\'s own website', section: SECTIONS.social, hint: { note: 'Official website (found in Wikidata)' } })
-  if (h.youtubeChannelId) add('youtube', { name: `${p.name}: YouTube channel`, url: `https://www.youtube.com/channel/${h.youtubeChannelId}`, use: 'New videos', section: SECTIONS.social, hint: { feedUrl: `https://www.youtube.com/feeds/videos.xml?channel_id=${h.youtubeChannelId}` } })
+  if (h.youtubeChannelId) add('youtube', { name: `${p.name}: YouTube channel`, url: `https://www.youtube.com/channel/${h.youtubeChannelId}`, host: 'youtube.com', use: 'YouTube channel (link only)', section: SECTIONS.social, status: 'tool', hint: { reason: 'Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it.' } })
   if (h.github) add('github', { name: `${p.name}: GitHub`, url: `https://github.com/${h.github}`, use: 'Public activity on GitHub', section: SECTIONS.social, hint: { feedUrl: `https://github.com/${h.github}.atom` } })
   if (h.bluesky) add('bluesky', { name: `${p.name}: Bluesky`, url: `https://bsky.app/profile/${h.bluesky}`, use: 'Posts on Bluesky', section: SECTIONS.social, hint: { feedUrl: `https://bsky.app/profile/${h.bluesky}/rss` } })
   const m = /^@?([^@]+)@(.+)$/.exec(h.mastodon ?? ''); if (m) add('mastodon', { name: `${p.name}: Mastodon`, url: `https://${m[2]}/@${m[1]}`, use: 'Posts on Mastodon', section: SECTIONS.social, hint: { feedUrl: `https://${m[2]}/@${m[1]}.rss` } })
   for (const [k, [label, host, url]] of Object.entries(NOT_READ)) if (h[k]) add(k, { name: `${p.name}: ${label}`, url: url(h[k]), host, use: `${label} profile (link only)`, section: SECTIONS.social, status: 'tool', hint: { reason: `Not read: ${host} forbids automated reading or needs a login. The link is kept so you can open it.` } })
-  // General news is not read: Google News and Bing forbid automated reading in their robots.txt. What is read: Hacker News stories that name the person, the edits of their Wikipedia article, and its daily page views.
+  // General news is not read: Google News and Bing forbid automated reading in their robots.txt. What is read: Hacker News stories that name the person and the daily page views of their Wikipedia article (Wikipedia's robots.txt forbids reading its edit history, YouTube's its channel feeds).
   add('hn', { name: `${p.name}: Hacker News mentions`, url: `https://hn.algolia.com/?q=${encodeURIComponent(`"${p.name}"`)}`, host: 'hn.algolia.com', use: 'The newest Hacker News stories that name the person', section: SECTIONS.news, hint: { note: 'Public Hacker News search API', schedule: { timesPerDay: 6, windowStartHour: 0, windowEndHour: 24 } } })
   if (p.wikipedia) {
     const t = encodeURIComponent(p.wikipedia.replace(/ /g, '_'))
-    add('edits', { name: `${p.name}: Wikipedia edits`, url: `https://en.wikipedia.org/wiki/${t}`, use: 'The latest edits of the article: what people just changed about the person', section: SECTIONS.news, hint: { note: 'Official MediaWiki API', schedule: { timesPerDay: 6, windowStartHour: 0, windowEndHour: 24 } } })
     add('views', { name: `${p.name}: Wikipedia page views`, url: `https://en.wikipedia.org/wiki/${t}`, use: 'How many people opened the article each day', section: SECTIONS.news, hint: { schedule: { timesPerDay: 1, windowStartHour: 6, windowEndHour: 22 }, note: 'Official Wikimedia page-views API' } })
   }
   return out
