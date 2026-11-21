@@ -87,6 +87,8 @@ export interface StartGoogleAuthPayload {
   profileId: string
   /** Right-pane bounds so Google sign-in loads in the main embed. */
   bounds?: ViewportBounds
+  /** Sign in again even when the profile is already signed in (a new Google login replaces the old one and is shared to the profile's cards). A failed or cancelled try never deletes the profile. */
+  reauth?: boolean
 }
 
 export interface ActivateAppPayload {

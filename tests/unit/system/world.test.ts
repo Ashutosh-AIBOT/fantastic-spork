@@ -77,6 +77,30 @@ describe('the company Voids Plans starts with', () => {
   })
 })
 
+describe('the profiles and cards Voids Plans starts with', () => {
+  it('5 named profiles in each workspace, 1 freelancer card in 2 profiles and 2 content cards in 2 profiles, only in Voids Plans, created once, not deletable', async () => {
+    const { VOID_PLANS_PROFILES, VOID_PLANS_CARDS, VOID_PLANS_WORKSPACES } = await import('../../../src/shared/void-plans')
+    expect(VOID_PLANS_PROFILES).toHaveLength(VOID_PLANS_WORKSPACES.length * 5)
+    expect(new Set(VOID_PLANS_PROFILES.map((p) => p.name)).size).toBe(VOID_PLANS_PROFILES.length) // no two names alike (duplicates by name are cleaned up)
+    const cards = (co: string): typeof VOID_PLANS_CARDS => VOID_PLANS_CARDS.filter((c) => c.companyId === co)
+    expect(cards('vp-co-freelancer').map((c) => [c.profileId, c.cardType])).toEqual([['vp-pr-freelancer-1', 'freelance'], ['vp-pr-freelancer-2', 'freelance']])
+    expect(cards('vp-co-content').map((c) => c.profileId)).toEqual(['vp-pr-content-1', 'vp-pr-content-1', 'vp-pr-content-2', 'vp-pr-content-2'])
+    expect(VOID_PLANS_CARDS).toHaveLength(6)
+    const ps = new ScopedProfileStore({ filePath: join(dir, 'profiles.json') })
+    const ms = new ScopedMonitorStore({ rootDir: dir, encryptionAvailable: false })
+    await ps.ensureVoidPlansProfiles(VOID_PLANS_PROFILES); await ps.ensureVoidPlansProfiles(VOID_PLANS_PROFILES)
+    await ms.ensureVoidPlansCards(VOID_PLANS_CARDS); await ms.ensureVoidPlansCards(VOID_PLANS_CARDS)
+    expect(await ps.list()).toEqual([]); expect(await ms.listProjects()).toEqual([]) // Earthly Being sees none
+    setWorld('void-plans')
+    const list = await ps.list(); expect(list).toHaveLength(40)
+    expect(list.every((p) => p.accountScope === 'individual' && p.googleAuthStatus === 'not-signed-in' && p.hiddenInSidebar)).toBe(true)
+    expect(list.filter((p) => p.companyId === 'vp-co-trading')).toHaveLength(5)
+    const projects = await ms.listProjects(); expect(projects).toHaveLength(6)
+    expect(projects.filter((p) => p.cardType === 'content_creation')).toHaveLength(4)
+    await expect(ps.delete('vp-pr-content-1')).rejects.toThrow('cannot be deleted'); await expect(ms.deleteProject('vp-card-content-1')).rejects.toThrow('cannot be deleted')
+  })
+})
+
 describe('the company list at start', () => {
   it('two readers asking at once get one list, and a save made meanwhile is not lost', async () => {
     const seed = new ScopedCompanyStore({ baseDir: dir }); await seed.createCompany('First')

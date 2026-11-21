@@ -1,9 +1,10 @@
 import { profileDisplayLabel } from '../../../../shared/types'
+import { reverifyProfile } from '../../../../renderer/src/lib/reverify'
 
 import type { AccountsManagementModalCtx } from './useAccountsHub'
 
 export function ProfileIdentityBar({ c }: { c: AccountsManagementModalCtx }): React.JSX.Element | null {
-  const { activeProfileId, setDeleteTarget, currentProfile, allProjects, handleToggleSidebarVisibility } = c
+  const { onClose, activeProfileId, setDeleteTarget, currentProfile, allProjects, handleToggleSidebarVisibility } = c
   return (
     <>
       <div
@@ -60,6 +61,16 @@ export function ProfileIdentityBar({ c }: { c: AccountsManagementModalCtx }): Re
             title="Toggle visibility in left sidebar"
           >
             {currentProfile.hiddenInSidebar ? '🚫 Hidden in sidebar' : '👁 Shown in sidebar'}
+          </button>
+          <button
+            type="button"
+            className="btn ghost btn-sm"
+            style={{ fontSize: '12px', padding: '6px 12px' }}
+            data-testid="profile-reverify"
+            onClick={() => { void reverifyProfile(currentProfile.id, onClose) }}
+            title="Sign in to Google again for this profile. The new Google session is shared to all its cards."
+          >
+            🔄 {currentProfile.googleAuthStatus === 'signed-in' ? 'Sign in again' : 'Sign in with Google'}
           </button>
           <button
             type="button"

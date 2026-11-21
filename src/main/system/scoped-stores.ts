@@ -6,7 +6,8 @@ import { MonitorStore } from '../dashboard/monitor-store'
 import { ProfileStore } from '../profiles/profile-store'
 import { newObserver } from '../profiles/observer-rules'
 import { registerCardSession } from '../profiles/card-session-registry'
-import { isFixedVoidPlansWorkspace } from '../../shared/void-plans'
+import { buildCardProject } from '../../shared/create-card'
+import { isFixedVoidPlansCard, isFixedVoidPlansProfile, isFixedVoidPlansWorkspace, type VoidPlansCard, type VoidPlansProfile } from '../../shared/void-plans'
 import { COMPANIES_MARK, VOID_PLANS_PREFIX, inWorld, spaceNow, worldNow } from '../world'
 import { isSystemId, systemActive } from './visibility'
 
@@ -73,7 +74,14 @@ export class ScopedProfileStore extends ProfileStore {
     for (const p of data.profiles) { const g = /^sys-(?:pr|ob)-(\d\d)/.exec(p.id)?.[1]; if (g) p.companyId = `sys-co-${g}` }
     return data
   }
-  override async delete(profileId: string): Promise<void> { refuse(profileId); return super.delete(profileId) }
+  override async delete(profileId: string): Promise<void> { refuse(profileId); if (isFixedVoidPlansProfile(profileId)) throw new Error('This profile is part of Voids Plans and cannot be deleted.'); return super.delete(profileId) }
+  /** The profiles Voids Plans starts with (named only, no email or Google login yet): created if missing; nothing that exists is changed. */
+  async ensureVoidPlansProfiles(items: ReadonlyArray<VoidPlansProfile>): Promise<void> {
+    const data = await this.read(); const have = new Set(data.profiles.map((p) => p.id)); const now = new Date().toISOString()
+    const missing = items.filter((i) => !have.has(i.id)); if (missing.length === 0) return
+    data.profiles.push(...missing.map((i): Profile => ({ id: i.id, companyId: i.companyId, displayName: i.name, createdAt: now, avatarColor: '#8b5cf6', googleAuthStatus: 'not-signed-in', accountScope: 'individual', hiddenInSidebar: true, apps: emptyProfileApps(), customLinks: [] })))
+    await this.write(data)
+  }
   /** The system's profiles (no Google, no apps): created or renamed to match, saved once; nothing else is touched. */
   async ensureSystem(items: ReadonlyArray<{ id: string; name: string; companyId: string; observer?: boolean }>): Promise<void> {
     const data = await this.read(); let changed = false
@@ -96,7 +104,20 @@ export class ScopedMonitorStore extends MonitorStore {
   protected override async write(data: Parameters<MonitorStore['write']>[0]): Promise<void> { return super.write({ ...data, projects: withSystem(data.projects, this.own) }) }
   override async listProjects(): Promise<DashboardProject[]> { return inWorld(await super.listProjects()) }
   override async upsertProject(input: Parameters<MonitorStore['upsertProject']>[0]): Promise<DashboardProject> { refuse((input.project as { id?: string }).id); return super.upsertProject(input) }
-  override async deleteProject(projectId: string): Promise<void> { refuse(projectId); return super.deleteProject(projectId) }
+  override async deleteProject(projectId: string): Promise<void> { refuse(projectId); if (isFixedVoidPlansCard(projectId)) throw new Error('This card is part of Voids Plans and cannot be deleted.'); return super.deleteProject(projectId) }
+  /** The cards Voids Plans starts with: created if missing (a card the person changed is kept as it is). */
+  async ensureVoidPlansCards(items: ReadonlyArray<VoidPlansCard>): Promise<void> {
+    return this.enqueueMutation(async () => {
+      const data = await this.read(); const have = new Set(data.projects.map((p) => p.id)); const at = new Date().toISOString()
+      const missing = items.filter((i) => !have.has(i.id)); if (missing.length === 0) { for (const p of data.projects) if (isFixedVoidPlansCard(p.id)) registerCardSession(p); return }
+      for (const i of missing) {
+        const base = buildCardProject({ name: i.name, profile: { id: i.profileId, apps: {} } as unknown as Profile, now: () => Date.parse(at), random: () => 0 })
+        const card: DashboardProject = { ...base, id: i.id, companyId: i.companyId, profileId: i.profileId, cardType: i.cardType, sessionScheme: 'v2', teamId: `pending-${i.id}`, createdAt: at }
+        data.projects.push(card); registerCardSession(card)
+      }
+      await this.write(data)
+    })
+  }
   /** The system's cards, in one write: created or updated to match; nothing else is touched. */
   async ensureSystemProjects(items: readonly DashboardProject[]): Promise<void> {
     return this.enqueueMutation(async () => {

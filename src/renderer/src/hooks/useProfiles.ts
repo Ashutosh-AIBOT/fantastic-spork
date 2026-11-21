@@ -28,7 +28,7 @@ interface ProfileState {
   activateProfile: (profileId: string, bounds: ViewportBounds) => Promise<void>
   selectApp: (profileId: string, appId: AppId, bounds: ViewportBounds) => Promise<void>
   clearActiveApp: () => void
-  startGoogleAuth: (profileId: string, bounds?: ViewportBounds) => Promise<void>
+  startGoogleAuth: (profileId: string, bounds?: ViewportBounds, reauth?: boolean) => Promise<void>
   startFirstLogin: (profileId: string, bounds?: ViewportBounds) => Promise<Profile | undefined>
   startAppLogin: (profileId: string, appId: AppId, bounds?: ViewportBounds) => Promise<void>
   connectWorkspace: (profileId: string) => Promise<void>
@@ -300,7 +300,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
     }
   },
 
-  startGoogleAuth: async (profileId, bounds) => {
+  startGoogleAuth: async (profileId, bounds, reauth) => {
     set({ error: null })
     try {
       // Optimistic: clear any premature ✓ while Chrome auth is open.
@@ -313,7 +313,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
           })
         })
       }
-      const updated = await window.api.profiles.startGoogleAuth(profileId, bounds)
+      const updated = await window.api.profiles.startGoogleAuth(profileId, bounds, reauth)
       set({ profiles: replaceProfile(get().profiles, updated) })
     } catch (err) {
       set({ error: String(err) })

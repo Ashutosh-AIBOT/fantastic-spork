@@ -124,7 +124,7 @@ async function runGoogleBrowserAuth(
   deps: ProfileIpcDeps,
   profileId: string,
   bounds?: ViewportBounds,
-  options?: { deleteOrphanOnFail?: boolean }
+  options?: { deleteOrphanOnFail?: boolean; reauth?: boolean }
 ): Promise<Profile> {
   const key = `google-browser:${profileId}`
   if (inFlightLogin.has(key)) {
@@ -138,7 +138,7 @@ async function runGoogleBrowserAuth(
     if (!existing) throw new Error(`Profile not found: ${profileId}`)
 
     // Already signed in — do not reopen Chrome / re-import cookies (that can wipe Slack).
-    if (existing.googleAuthStatus === 'signed-in') {
+    if (existing.googleAuthStatus === 'signed-in' && !options?.reauth) {
       log.info('google auth skipped — already signed in', { profileId })
       notifyAuthProgress(deps.getMainWindow, 'Google already signed in for this profile.')
       return existing
@@ -436,9 +436,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
 
   handleInvoke(IpcChannels.ProfileStartGoogleAuth, async (payload: StartGoogleAuthPayload) => {
     notifyAuthProgress(deps.getMainWindow, 'Waiting for Google / 2SV…')
-    return runGoogleBrowserAuth(deps, payload.profileId, payload.bounds, {
-      deleteOrphanOnFail: true
-    })
+    return runGoogleBrowserAuth(deps, payload.profileId, payload.bounds, { deleteOrphanOnFail: !payload.reauth, reauth: payload.reauth })
   })
 
   handleInvoke(IpcChannels.ProfileStartAppLogin, async (payload: StartAppLoginPayload) => {

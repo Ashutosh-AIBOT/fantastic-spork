@@ -63,7 +63,7 @@ export interface ProfilesApi {
   startCardAppLogin: (payload: { projectId: string; profileId: string; appId: AppId; bounds?: ViewportBounds }) => Promise<Profile>
   updateCardSlackEmbedBounds: (bounds: ViewportBounds) => Promise<void>
   clearCardSlackEmbed: (targetKey?: string) => Promise<void>
-  startGoogleAuth: (profileId: string, bounds?: ViewportBounds) => Promise<Profile>
+  startGoogleAuth: (profileId: string, bounds?: ViewportBounds, reauth?: boolean) => Promise<Profile>
   startAppLogin: (profileId: string, appId: AppId, bounds?: ViewportBounds) => Promise<Profile>
   startFirstLogin: (profileId: string, bounds?: ViewportBounds) => Promise<Profile>
   confirmChromeEmbed: () => Promise<boolean>

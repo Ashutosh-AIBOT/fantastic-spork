@@ -123,8 +123,8 @@ const api: IpcApi = {
       ipcRenderer.invoke(IpcChannels.ProfileUpdateCardSlackEmbedBounds, { bounds }),
     clearCardSlackEmbed: (targetKey?: string) =>
       ipcRenderer.invoke(IpcChannels.ProfileClearCardSlackEmbed, targetKey ? { targetKey } : undefined),
-    startGoogleAuth: (profileId: string, bounds?: ViewportBounds) =>
-      ipcRenderer.invoke(IpcChannels.ProfileStartGoogleAuth, { profileId, bounds }),
+    startGoogleAuth: (profileId: string, bounds?: ViewportBounds, reauth?: boolean) =>
+      ipcRenderer.invoke(IpcChannels.ProfileStartGoogleAuth, { profileId, bounds, reauth }),
     startAppLogin: (profileId: string, appId: AppId, bounds?: ViewportBounds) =>
       ipcRenderer.invoke(IpcChannels.ProfileStartAppLogin, { profileId, appId, bounds }),
     startFirstLogin: (profileId: string, bounds?: ViewportBounds) =>
