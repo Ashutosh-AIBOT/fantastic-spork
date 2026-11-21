@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ScraperItem } from '../../../../shared/contracts/ipc'
 
-/** The stored items of some websites (newest first), read again when `version` changes. At most 24 websites; a website that has none is left out. */
-export function useCardItems(hosts: readonly string[], version: unknown): Record<string, ScraperItem[]> {
+/** What these websites found on one day (local), by website, read again when `version` changes; and the days that have anything. At most 24 websites; a website with nothing that day is left out. */
+export function useCardItems(hosts: readonly string[], version: unknown, day: string): { items: Record<string, ScraperItem[]>; days: string[] } {
   const key = useMemo(() => [...new Set(hosts)].slice(0, 24).join(','), [hosts])
-  const [items, setItems] = useState<Record<string, ScraperItem[]>>({})
+  const [items, setItems] = useState<Record<string, ScraperItem[]>>({}); const [days, setDays] = useState<string[]>([])
   useEffect(() => {
     if (!key) return undefined
-    let live = true
-    void Promise.all(key.split(',').map(async (h) => { const r = await window.api.websiteScrapers.items(h); return [h, r.ok ? r.value : []] as const })).then((all) => { if (live) setItems(Object.fromEntries(all.filter(([, v]) => v.length > 0))) })
+    let live = true; const api = window.api.websiteScrapers; const ids = key.split(',')
+    void api.day(ids, day).then((r) => { if (live && r.ok) setItems(r.value) })
+    void api.days(ids).then((r) => { if (live && r.ok) setDays(r.value) })
     return () => { live = false }
-  }, [key, version])
-  return items
+  }, [key, version, day])
+  return { items, days }
 }

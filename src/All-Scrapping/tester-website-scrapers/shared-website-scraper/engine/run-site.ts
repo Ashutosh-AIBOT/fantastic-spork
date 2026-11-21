@@ -2,10 +2,11 @@ import { TraceDenied, withTrace, type TraceDeps } from '../../../../shared/trace
 import { RobotsDenied } from '../http/fetcher'
 import { deriveHealth, type RunRecord } from '../health'
 import type { ScraperStore } from '../store/latest'
+import type { HistoryStore } from '../store/history'
 import type { StatsStore } from './stats'
 import type { PoliteHttp, ScrapeOutcome, SiteConfig, SiteRecord, SiteScraper, SourceRecord } from '../types'
 
-export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore }
+export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore; /** When given, everything a read finds is also kept by day. */ history?: HistoryStore }
 export interface RunInput {
   site: SiteRecord; source: SourceRecord; config: SiteConfig; scraper: SiteScraper
   /** The power id the run is traced under (e.g. the engine suite id), and the card that asked, if any. */
@@ -40,7 +41,7 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
     failure = e instanceof RobotsDenied ? { kind: 'blocked', reason: e.message } : e instanceof TraceDenied ? { kind: 'blocked', reason: e.message } : { kind: 'error', reason: e instanceof Error ? e.message : String(e) }
   }
   let newItems = 0
-  if (outcome && outcome.items.length > 0) newItems = await deps.store.putItems(source.id, outcome.items, input.config.latestN ?? site.latestN)
+  if (outcome && outcome.items.length > 0) { newItems = await deps.store.putItems(source.id, outcome.items, input.config.latestN ?? site.latestN); await deps.history?.add(site.id, outcome.items).catch(() => undefined) }
   const run: RunRecord = failure
     ? { at: started, outcome: failure.kind, rung: null, items: 0, newItems: 0, durationMs: now() - started, reason: failure.reason }
     : {

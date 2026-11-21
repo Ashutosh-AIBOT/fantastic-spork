@@ -33,6 +33,17 @@ export async function createGlobalScope(io: { read(k: string): Promise<string | 
       for (const id of ids as string[]) overrides = toggle(overrides, scopeIndex(), `s:${id}`, on === true)
       await save(); return view()
     },
+    /** Switch these websites on or off and give them one rule (`null` takes the rule away, `undefined` leaves it), all in one save: what a card's reading schedule does. */
+    async apply(ids: unknown, on: unknown, rule: Partial<Rule> | null | undefined): Promise<ScrapingView> {
+      if (!Array.isArray(ids) || ids.length > 2000 || ids.some((i) => typeof i !== 'string' || !/^[a-z0-9-]+$/.test(i))) throw new Error('That is not a list of websites.')
+      for (const id of ids as string[]) { overrides = toggle(overrides, scopeIndex(), `s:${id}`, on === true); if (rule !== undefined) schedules = setRule(schedules, scopeIndex(), `s:${id}`, rule) }
+      await save(); return view()
+    },
+    /** What these websites are set to: how many are on, and the one rule they share (or none / mixed). */
+    schedule: (ids: readonly string[]): { on: number; total: number; times: number | 'auto' | 'mixed' } => {
+      const rules = ids.map((i) => ruleOf(schedules, scopeIndex(), i)); const own = rules.filter((r) => r.from === 'site').map((r) => r.rule.timesPerDay)
+      return { on: ids.filter((i) => siteOn(overrides, scopeIndex(), i)).length, total: ids.length, times: own.length === 0 ? 'auto' : own.length === ids.length && new Set(own).size === 1 ? own[0]! : 'mixed' }
+    },
     /** How many of these websites are switched on for reading (pause not counted). */
     status: (ids: readonly string[]): { on: number; total: number } => ({ on: ids.filter((i) => siteOn(overrides, scopeIndex(), i)).length, total: ids.length }),
     async pause(value: unknown): Promise<ScrapingView> { paused = value === true; await save(); return view() },

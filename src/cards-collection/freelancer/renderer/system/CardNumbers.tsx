@@ -1,6 +1,8 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { ScopeApi } from '../add-power/scope-api'
+import { DayFilter, todayKey } from './DayFilter'
 import { ReadAllNow } from './ReadAllNow'
+import { ScheduleBar } from './ScheduleBar'
 import { SiteTiles, tilesOf } from './SiteTiles'
 import { TrendingBoards } from './TrendingBoards'
 import { useCardItems } from './use-card-items'
@@ -16,7 +18,8 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
   const n = useCardNumbers(api, domain, version)
   const tiles = useMemo(() => tilesOf(n?.sites ?? []), [n?.sites])
   const readable = useMemo(() => tiles.filter((t) => t.first.status !== 'blocked' && t.first.status !== 'tool').map((t) => t.host), [tiles])
-  const items = useCardItems(readable, n?.total)
+  const [day, setDay] = useState(todayKey())
+  const { items, days } = useCardItems(readable, n?.total, day)
   const names = useMemo(() => Object.fromEntries(tiles.map((t) => [t.host, t.first.name])), [tiles])
   const reads = useMemo(() => Object.fromEntries(tiles.map((t) => [t.host, n?.stats[t.first.id]?.lastRunAt ?? null])), [tiles, n?.stats])
   if (!n) return <p className="powers-empty" role="status">Loading the numbers…</p>
@@ -29,11 +32,14 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
         <div style={tile}><small>Stored</small><div style={big} data-testid="num-total">{n.total}</div><small className="powers-hint">title, link, date, snippet</small></div>
         <div style={tile}><small>New today</small><div style={{ ...big, color: n.newToday ? '#a5b4fc' : undefined }} data-testid="num-today">{n.newToday}</div><small className="powers-hint">{n.new7d.reduce((a, b) => a + b, 0)} in 7 days</small></div>
         <div style={tile}><small>Last 7 days</small>
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 44, marginTop: 6 }} aria-label="New items by day, today on the right">{[...n.new7d].reverse().map((v, i) => <div key={i} title={`${v} new`} style={{ flex: 1, height: `${Math.max(6, (v / max) * 100)}%`, background: v ? '#6366f1' : 'rgba(255,255,255,0.1)', borderRadius: 3 }} />)}</div></div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 44, marginTop: 6 }} aria-label="New items by day, today on the right">{[...n.new7d].reverse().map((v, i) => { const back = 6 - i; const d = new Date(); d.setDate(d.getDate() - back); const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return <button type="button" key={i} title={`${v} new · ${key}`} aria-label={`Show ${key}`} onClick={() => setDay(key)} style={{ flex: 1, height: `${Math.max(6, (v / max) * 100)}%`, background: v ? '#6366f1' : 'rgba(255,255,255,0.1)', borderRadius: 3, border: day === key ? '1px solid #fff' : 0, padding: 0, cursor: 'pointer' }} /> })}</div></div>
         <div style={tile}><small>Health</small><div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 }} data-testid="num-health">{Object.entries(n.health).map(([h, c]) => <span key={h} title={h} style={{ fontSize: 13 }}><span style={{ color: DOT[h] }}>●</span> {c} {h}</span>)}</div><small className="powers-hint">last read {ago(n.lastReadAt)}</small></div>
       </div>
+      <ScheduleBar hosts={readable} version={version} />
       <ReadAllNow hosts={readable} reads={reads} />
-      <h4 style={{ margin: '4px 0 10px' }} data-testid="trending-title">🔥 What is trending now · {projectName.split(' · ').slice(1).join(' · ') || projectName}</h4>
+      <DayFilter day={day} days={days} onDay={setDay} />
+      <h4 style={{ margin: '4px 0 10px' }} data-testid="trending-title">🔥 {day === todayKey() ? 'What is trending now' : `What was trending on ${day}`} · {projectName.split(' · ').slice(1).join(' · ') || projectName}</h4>
+      {Object.keys(items).length === 0 ? <p className="powers-empty" data-testid="nothing-that-day">{day === todayKey() ? 'Nothing has been read today yet. Press Read all now, or set “Reads by itself” above.' : 'Nothing was read on this day.'}</p> : null}
       <TrendingBoards items={items} names={names} />
       <SiteTiles tiles={tiles} stats={n.stats} items={items} projectName={projectName} onRun={(h) => void window.api.websiteScrapers.readNow([h])} />
     </div>

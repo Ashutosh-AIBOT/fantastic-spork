@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
-  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, createStateStore, createStatsStore, hintOf, registry,
+  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
   type PoliteHttp, type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
@@ -45,7 +45,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }
   void probePageFromEnv(userData)
   const contact = createContact(io)
-  const states = createStateStore(io); const stats = createStatsStore(io)
+  const states = createStateStore(io); const stats = createStatsStore(io); const history = createHistoryStore(io)
   // The job portals run on their own; every website of the domains (also the ones with a reader of their own) runs only while it is switched on.
   const sites = registry.sites.filter((s) => s.status === 'custom' && s.kind === 'job' && loaders[s.id]) as SiteSummaryRecord[]
   const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 0 && s.status !== 'blocked' && s.status !== 'tool') as SiteSummaryRecord[]
@@ -61,12 +61,12 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     let fetcher: PoliteHttp | null = null
     const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, 4); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
     service = createScraperService({
-      http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
+      http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
       load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id), hintOf(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
-    const prune = async (): Promise<void> => { if (!scope) return; const mine = (await opts.followed?.()) ?? new Set<string>(); const n = await service?.prune(new Set(pool.filter((p) => !scope?.chosen(p.id) && !mine.has(p.id)).map((p) => p.id))); if (n) log.info('removed stored items of websites that are off', { sites: n }) }
+    const prune = async (): Promise<void> => { if (!scope) return; void history.prune(Date.now(), pool.map((p) => p.id)).catch(() => undefined); const mine = (await opts.followed?.()) ?? new Set<string>(); const n = await service?.prune(new Set(pool.filter((p) => !scope?.chosen(p.id) && !mine.has(p.id)).map((p) => p.id))); if (n) log.info('removed stored items of websites that are off', { sites: n }) }
     setTimeout(() => void prune().catch(() => undefined), 120_000); setInterval(() => void prune().catch(() => undefined), 86_400_000).unref?.()
     timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
     return service
@@ -89,6 +89,16 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }))
   handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; const sid = siteOf(String(id)); const why = hintOf(sid)?.reason; if (why) return { rung: 'none', health: 'blocked', reason: why, count: 0, titles: [] }; return get().probe(sid) }))
   handleInvoke(IpcChannels.WebsiteScrapersReadNow, (ids: string[]) => reply(async () => { await ready; return get().refresh([...new Set((Array.isArray(ids) ? ids : []).filter((i) => typeof i === 'string').slice(0, 500).map(siteOf))].filter((i) => !hintOf(i)?.reason)) }))
+  const hostsOf = (ids: unknown): string[] => [...new Set((Array.isArray(ids) ? ids : []).filter((i): i is string => typeof i === 'string').slice(0, 2000).map(siteOf))]
+  handleInvoke(IpcChannels.WebsiteScrapersDay, (p: { siteIds: string[]; day: string }) => reply(async () => { await ready; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p?.day))) throw new Error('That is not a day.'); return get().day(hostsOf(p?.siteIds), p.day) }))
+  handleInvoke(IpcChannels.WebsiteScrapersDays, (ids: string[]) => reply(async () => { await ready; return get().days(hostsOf(ids)) }))
+  const scheduleOf = async (ids: string[]) => { const hosts = hostsOf(ids).filter((h) => !hintOf(h)?.reason); const s = scope!.schedule(hosts); const next = (await get().upcoming(500)).filter((u) => hosts.includes(u.id)).map((u) => u.at); return { ...s, nextAt: s.on > 0 && next.length ? Math.min(...next) : null } }
+  handleInvoke(IpcChannels.WebsiteScrapersCardSchedule, (ids: string[]) => reply(async () => { await ready; return scheduleOf(ids) }))
+  handleInvoke(IpcChannels.WebsiteScrapersSetCardSchedule, (p: { siteIds: string[]; times: 0 | 1 | 2 | 3 | 'auto' }) => reply(async () => {
+    await ready; const hosts = hostsOf(p?.siteIds).filter((h) => !hintOf(h)?.reason); const t = p?.times
+    if (t !== 0 && t !== 1 && t !== 2 && t !== 3 && t !== 'auto') throw new Error('That is not a schedule.')
+    await scope!.apply(hosts, t !== 0, t === 'auto' || t === 0 ? null : { timesPerDay: t, windowStartHour: 6, windowEndHour: 22 }); get(); return scheduleOf(p.siteIds)
+  }))
   handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; const asked = Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []
     const byId = await get().stats([...new Set(asked.map(siteOf))]); return Object.fromEntries(asked.filter((i) => byId[siteOf(i)]).map((i) => [i, byId[siteOf(i)]])) // keyed by what was asked (a row of a card shows its website's numbers)
   }))

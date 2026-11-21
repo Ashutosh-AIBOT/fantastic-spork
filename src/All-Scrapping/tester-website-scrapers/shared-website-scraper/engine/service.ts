@@ -2,8 +2,10 @@ import type { TraceDeps } from '../../../../shared/trace'
 import { deriveHealth, type HealthResult, type RunRecord } from '../health'
 import { nextRunAfter, type Schedule } from '../schedule/plan'
 import type { StateStore } from '../state/site-state'
+import { createArchive } from './archive'
 import { DEFAULT_SCHEDULE, createLearned } from './learned'
-import type { SiteStats, StatsStore } from './stats'
+import type { HistoryStore } from '../store/history'
+import type { StatsStore } from './stats'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
 import { poolViews } from './pool-views'
@@ -36,6 +38,8 @@ export interface ServiceDeps {
   latestOf?: (siteId: string) => number | undefined
   /** The numbers of each site for the dashboards, updated after every run. */
   stats?: StatsStore
+  /** Everything every read found, kept by day (what the dashboard shows for a chosen day). */
+  history?: HistoryStore
   /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
   load(siteId: string): Promise<SiteScraper>
   /** Small saved settings (which sites are switched off). */
@@ -70,7 +74,7 @@ export function createScraperService(deps: ServiceDeps) {
       const scraper = await deps.load(siteId)
       const site = { ...s, schedule: plan(s.id), latestN: deps.latestOf?.(s.id) ?? (poolIds.has(s.id) ? 50 : 100), killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
-      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
+      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
       await learned.after(siteId, run)
     } catch (e) {
       await deps.store.addRun(siteId, { at: now(), outcome: 'error', rung: null, items: 0, newItems: 0, durationMs: 0, reason: e instanceof Error ? e.message : String(e) })
@@ -95,18 +99,14 @@ export function createScraperService(deps: ServiceDeps) {
     /** Read these websites now, ahead of the scheduled ones (only ones the service knows). Returns how many were queued. */
     refresh(ids: readonly string[]): number { const known = ids.filter((id) => byId.has(id)); known.forEach((id) => queue.enqueue(id, 'manual')); return known.length },
     ...poolViews({ pool: deps.pool ?? [], on: (id) => deps.scopeOn?.(id) ?? false, runs: (id) => deps.store.runs(id), plan, now }),
-    /** Delete the stored items of websites that are off for everyone. */
-    prune: (drop: ReadonlySet<string>): Promise<number> => deps.store.prune(drop),
+    ...createArchive({ store: deps.store, history: deps.history, stats: deps.stats, now }),
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
-    /** A test read: nothing is saved, no run is logged (`probe.ts`). */
     probe: (siteId: string) => { const s = byId.get(siteId); return s ? probeSite({ load: deps.load, http: deps.http, now }, s, plan(siteId)) : Promise.resolve(null) },
     /** Everything the control page of one website shows: its row, numbers, what the reader learned and the schedule in force. */
     async detail(siteId: string) {
       const s = byId.get(siteId); const row = s && await rowOf(s, poolIds.has(siteId) ? deps.scopeOn?.(siteId) ?? false : !(await loadOff()).has(siteId))
       return row ? { row, stats: (await deps.stats?.get(siteId)) ?? null, learned: await learned.of(siteId), plan: plan(siteId), adaptive: deps.adaptive?.(siteId) ?? false } : null
     },
-    /** The numbers of these websites (total, new a day, health) for a dashboard; a site never read is left out. */
-    stats: (ids: readonly string[]) => deps.stats?.many(ids, now()) ?? Promise.resolve({} as Record<string, SiteStats>),
     items: (siteId: string): Promise<ScrapeItem[]> => deps.store.items(siteId),
     async setEnabled(siteId: string, on: boolean): Promise<void> {
       const d = await loadOff(); if (on) d.delete(siteId); else d.add(siteId)

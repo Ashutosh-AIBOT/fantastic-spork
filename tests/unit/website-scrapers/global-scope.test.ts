@@ -21,3 +21,18 @@ describe('global scope', () => {
     await expect(a.toggle('x', true)).rejects.toThrow()
   })
 })
+
+describe('a card\'s reading schedule', () => {
+  const ids = registry.sites.filter((s) => s.domain === 3).slice(0, 3).map((s) => s.id)
+  it('switches its websites on with one rule in one save, reports it, goes back to automatic, and switches off; all kept across a restart', async () => {
+    const io = mem(); const a = await createGlobalScope(io)
+    expect(a.schedule(ids)).toEqual({ on: 0, total: 3, times: 'auto' })
+    await a.apply(ids, true, { timesPerDay: 2, windowStartHour: 6, windowEndHour: 22 })
+    expect(a.schedule(ids)).toEqual({ on: 3, total: 3, times: 2 }); expect(ids.every((i) => a.on(i) && a.ruleOf(i).rule.timesPerDay === 2 && a.ruleOf(i).from === 'site')).toBe(true)
+    expect((await createGlobalScope(io)).schedule(ids)).toEqual({ on: 3, total: 3, times: 2 })
+    await a.apply([ids[0]], true, { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }); expect(a.schedule(ids).times).toBe('mixed')
+    await a.apply(ids, true, null); expect(a.schedule(ids)).toEqual({ on: 3, total: 3, times: 'auto' })
+    await a.apply(ids, false, null); expect(a.schedule(ids).on).toBe(0)
+    await expect(a.apply(['Bad Id!'], true, null)).rejects.toThrow('not a list of websites')
+  })
+})
