@@ -1,6 +1,6 @@
 export type Priority = 'manual' | 'scheduled'
-/** How many different websites are read at the same moment (about 20-25 a minute). Each website is still read at most once every 2 s, so more parallel sites never means more load on one site. */
-export const PARALLEL_SITES = 8
+/** How many different websites are read at the same moment (8 gave about 21 a minute, 40 about 120). Each website is still read at most once every 2 s, so more parallel sites never means more load on one site. */
+export const PARALLEL_SITES = 50
 
 /** Runs jobs a few at a time: a manual run goes before scheduled ones. Per-host politeness is in the fetcher; this only caps how many sites run at once. */
 export function createRunQueue<J>(run: (job: J) => Promise<void>, maxConcurrent = PARALLEL_SITES) {
