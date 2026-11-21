@@ -22,11 +22,11 @@ describe('The Void', () => {
     expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['◉ Void 01 · our universe✓', '◉ Void 02 · coming soon', '◉ Void 03 · coming soon'])
     expect((screen.getByTestId('void-v2') as HTMLButtonElement).disabled).toBe(true)
   })
-  it('The Void opens one page with the round picture and nothing else; every other dropdown hides; Esc returns', () => {
+  it('The Void opens one page that is only the full-screen artwork (no round logo); every other dropdown hides; Esc returns', () => {
     render(<><CosmosPath /><CosmosInfoHost /></>)
     fireEvent.click(screen.getByTestId('void-btn')); fireEvent.click(screen.getByTestId('void-absolute'))
     const page = screen.getByTestId('void-page')
-    expect(page.querySelectorAll('img').length).toBe(1); expect(page.textContent).toBe('')
+    expect(page.querySelectorAll('img').length).toBe(0); expect(page.textContent).toBe(''); expect(page.style.backgroundImage).toContain('url(')
     expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-0')
     expect(screen.getByTestId('void-btn').getAttribute('title')).toBe('The Void')
     fireEvent.keyDown(window, { key: 'Escape' }); expect(screen.queryByTestId('void-page')).toBeNull()

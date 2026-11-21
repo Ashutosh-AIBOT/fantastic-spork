@@ -87,7 +87,5 @@
 
 /* The thin line shown while the world or space is being switched. */
 @keyframes world-switch-slide { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-/* The Void page: the night sky fills the whole screen; a soft dark centre keeps the circle the one thing you look at. */
+/* The Void page: the artwork alone fills the whole screen. */
 .void-sky { background-size: cover; background-position: center; background-repeat: no-repeat; }
-.void-sky::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 52% 62% at 50% 58%, rgba(5, 3, 13, 0.94) 0%, rgba(5, 3, 13, 0.9) 55%, rgba(5, 3, 13, 0) 100%); }
-.void-sky > * { position: relative; }
