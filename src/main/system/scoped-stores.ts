@@ -21,7 +21,11 @@ const withSystem = <T extends { id: string }>(list: readonly T[], own: readonly 
 export class ScopedCompanyStore extends CompanyStore {
   private own: Company[] | null = null
   protected override async save(companies: Company[]): Promise<void> { return super.save(withSystem(companies, this.own)) }
-  override async listCompanies(): Promise<Company[]> { return inWorld(await super.listCompanies()) }
+  /** WorldEScrapers lists Trending (what is talked about now) first, then the groups of domains in their order. */
+  override async listCompanies(): Promise<Company[]> {
+    const list = inWorld(await super.listCompanies())
+    return worldNow() === 'system' ? [...list.filter((c) => c.name === 'Trending'), ...list.filter((c) => c.name !== 'Trending')] : list
+  }
   protected override newCompanyId(): string { const voids = worldNow() === 'void-plans'; return `${voids ? VOID_PLANS_PREFIX : ''}${spaceNow() === 'companies' ? COMPANIES_MARK : ''}${voids && personNow() ? `${personNow()}-` : ''}${super.newCompanyId()}` }
   override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
   override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }

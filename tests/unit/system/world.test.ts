@@ -93,6 +93,14 @@ describe('what Voids Plans starts with: each person has their own', () => {
   })
 })
 
+describe('WorldEScrapers lists Trending first', () => {
+  it('Trending comes before the groups of domains, which keep their order', async () => {
+    const s = new ScopedCompanyStore({ baseDir: dir })
+    await s.ensureSystem([{ id: 'sys-co-01', name: 'Universe and the Physical World' }, { id: 'sys-co-02', name: 'Life on Earth' }, { id: 'sys-co-13', name: 'Trending' }])
+    setWorld('system'); expect((await s.listCompanies()).map((c) => c.name)).toEqual(['Trending', 'Universe and the Physical World', 'Life on Earth'])
+  })
+})
+
 describe('the company list at start', () => {
   it('two readers asking at once get one list, and a save made meanwhile is not lost', async () => {
     const seed = new ScopedCompanyStore({ baseDir: dir }); await seed.createCompany('First')
