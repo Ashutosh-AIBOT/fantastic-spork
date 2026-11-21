@@ -64,12 +64,13 @@ export function splitBigCards(sources, max = MAX_PER_CARD) {
   let moved = 0, created = 0
   for (const [k, g] of groups) {
     if (g.size <= max) continue
+    const parts = Math.ceil(g.size / max); const size = Math.ceil(g.size / parts) // even parts: 51 websites make two cards of 26 and 25, never a card of 50 and a card of 1
     const order = [...g].sort((a, b) => a[1] - b[1]).map(([site]) => site); const [d, section] = [k.slice(0, k.indexOf('|')), k.slice(k.indexOf('|') + 1)]
     order.forEach((site, i) => {
-      const part = Math.floor(i / max) + 1; const name = part === 1 ? section : `${section} (${part})`
+      const part = Math.floor(i / size) + 1; const name = part === 1 ? section : `${section} (${part})`
       for (const r of sources.sites[site]) if (new RegExp(`-${d}-\\d+$`).test(r.id) && base(r.section) === section && r.section !== name) { r.section = name; moved++ }
     })
-    created += Math.ceil(order.length / max) - 1
+    created += parts - 1
   }
   return { moved, created }
 }
