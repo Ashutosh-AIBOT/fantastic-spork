@@ -709,16 +709,21 @@
     "wl-elon-musk-instagram": {
       "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-elon-musk-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Elon%20Musk%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-elon-musk-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-elon-musk-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Elon_Musk&action=history&feed=atom"
+    "wl-elon-musk-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-elon-musk-views": {
       "schedule": {
@@ -743,16 +748,21 @@
     "wl-jensen-huang-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-jensen-huang-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Jensen%20Huang%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-jensen-huang-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-jensen-huang-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Jensen_Huang&action=history&feed=atom"
+    "wl-jensen-huang-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-jensen-huang-views": {
       "schedule": {
@@ -783,16 +793,21 @@
     "wl-sam-altman-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-sam-altman-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Sam%20Altman%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-sam-altman-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-sam-altman-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Sam_Altman&action=history&feed=atom"
+    "wl-sam-altman-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-sam-altman-views": {
       "schedule": {
@@ -823,16 +838,21 @@
     "wl-mark-zuckerberg-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-mark-zuckerberg-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Mark%20Zuckerberg%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-mark-zuckerberg-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-mark-zuckerberg-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Mark_Zuckerberg&action=history&feed=atom"
+    "wl-mark-zuckerberg-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-mark-zuckerberg-views": {
       "schedule": {
@@ -857,16 +877,21 @@
     "wl-jeff-bezos-instagram": {
       "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-jeff-bezos-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Jeff%20Bezos%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-jeff-bezos-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-jeff-bezos-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Jeff_Bezos&action=history&feed=atom"
+    "wl-jeff-bezos-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-jeff-bezos-views": {
       "schedule": {
@@ -894,16 +919,21 @@
     "wl-sundar-pichai-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-sundar-pichai-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Sundar%20Pichai%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-sundar-pichai-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-sundar-pichai-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Sundar_Pichai&action=history&feed=atom"
+    "wl-sundar-pichai-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-sundar-pichai-views": {
       "schedule": {
@@ -931,16 +961,21 @@
     "wl-satya-nadella-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-satya-nadella-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Satya%20Nadella%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-satya-nadella-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-satya-nadella-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Satya_Nadella&action=history&feed=atom"
+    "wl-satya-nadella-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-satya-nadella-views": {
       "schedule": {
@@ -965,16 +1000,21 @@
     "wl-tim-cook-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-tim-cook-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Tim%20Cook%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-tim-cook-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-tim-cook-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Tim_Cook&action=history&feed=atom"
+    "wl-tim-cook-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-tim-cook-views": {
       "schedule": {
@@ -1017,16 +1057,21 @@
     "wl-bill-gates-tiktok": {
       "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-bill-gates-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Bill%20Gates%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-bill-gates-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-bill-gates-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Bill_Gates&action=history&feed=atom"
+    "wl-bill-gates-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-bill-gates-views": {
       "schedule": {
@@ -1048,16 +1093,21 @@
     "wl-warren-buffett-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-warren-buffett-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Warren%20Buffett%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-warren-buffett-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-warren-buffett-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Warren_Buffett&action=history&feed=atom"
+    "wl-warren-buffett-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-warren-buffett-views": {
       "schedule": {
@@ -1082,16 +1132,21 @@
     "wl-larry-ellison-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-larry-ellison-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Larry%20Ellison%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-larry-ellison-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-larry-ellison-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Larry_Ellison&action=history&feed=atom"
+    "wl-larry-ellison-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-larry-ellison-views": {
       "schedule": {
@@ -1116,16 +1171,21 @@
     "wl-lisa-su-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-lisa-su-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Lisa%20Su%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-lisa-su-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-lisa-su-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Lisa_Su&action=history&feed=atom"
+    "wl-lisa-su-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-lisa-su-views": {
       "schedule": {
@@ -1147,16 +1207,21 @@
     "wl-demis-hassabis-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-demis-hassabis-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Demis%20Hassabis%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-demis-hassabis-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-demis-hassabis-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Demis_Hassabis&action=history&feed=atom"
+    "wl-demis-hassabis-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-demis-hassabis-views": {
       "schedule": {
@@ -1181,16 +1246,21 @@
     "wl-dario-amodei-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-dario-amodei-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Dario%20Amodei%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-dario-amodei-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-dario-amodei-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Dario_Amodei&action=history&feed=atom"
+    "wl-dario-amodei-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-dario-amodei-views": {
       "schedule": {
@@ -1218,16 +1288,21 @@
     "wl-aravind-srinivas-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-aravind-srinivas-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Aravind%20Srinivas%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-aravind-srinivas-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-aravind-srinivas-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Aravind_Srinivas&action=history&feed=atom"
+    "wl-aravind-srinivas-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-aravind-srinivas-views": {
       "schedule": {
@@ -1252,16 +1327,21 @@
     "wl-masayoshi-son-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-masayoshi-son-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Masayoshi%20Son%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-masayoshi-son-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-masayoshi-son-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Masayoshi_Son&action=history&feed=atom"
+    "wl-masayoshi-son-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-masayoshi-son-views": {
       "schedule": {
@@ -1298,16 +1378,21 @@
     "wl-narendra-modi-linkedin": {
       "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-narendra-modi-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Narendra%20Modi%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-narendra-modi-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-narendra-modi-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Narendra_Modi&action=history&feed=atom"
+    "wl-narendra-modi-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-narendra-modi-views": {
       "schedule": {
@@ -1344,16 +1429,21 @@
     "wl-donald-trump-tiktok": {
       "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-donald-trump-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Donald%20Trump%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-donald-trump-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-donald-trump-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Donald_Trump&action=history&feed=atom"
+    "wl-donald-trump-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-donald-trump-views": {
       "schedule": {
@@ -1375,16 +1465,21 @@
     "wl-xi-jinping-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-xi-jinping-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Xi%20Jinping%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-xi-jinping-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-xi-jinping-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Xi_Jinping&action=history&feed=atom"
+    "wl-xi-jinping-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-xi-jinping-views": {
       "schedule": {
@@ -1409,16 +1504,21 @@
     "wl-vladimir-putin-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-vladimir-putin-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Vladimir%20Putin%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-vladimir-putin-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-vladimir-putin-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Vladimir_Putin&action=history&feed=atom"
+    "wl-vladimir-putin-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-vladimir-putin-views": {
       "schedule": {
@@ -1455,16 +1555,21 @@
     "wl-volodymyr-zelensky-tiktok": {
       "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-volodymyr-zelensky-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Volodymyr%20Zelensky%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-volodymyr-zelensky-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-volodymyr-zelensky-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Volodymyr_Zelenskyy&action=history&feed=atom"
+    "wl-volodymyr-zelensky-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-volodymyr-zelensky-views": {
       "schedule": {
@@ -1486,16 +1591,21 @@
     "wl-mukesh-ambani-site": {
       "note": "Official website (found in Wikidata)"
     },
-    "wl-mukesh-ambani-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Mukesh%20Ambani%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-mukesh-ambani-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-mukesh-ambani-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Mukesh_Ambani&action=history&feed=atom"
+    "wl-mukesh-ambani-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-mukesh-ambani-views": {
       "schedule": {
@@ -1520,16 +1630,21 @@
     "wl-gautam-adani-x": {
       "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-gautam-adani-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Gautam%20Adani%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-gautam-adani-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-gautam-adani-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Gautam_Adani&action=history&feed=atom"
+    "wl-gautam-adani-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-gautam-adani-views": {
       "schedule": {
@@ -1554,16 +1669,21 @@
     "wl-ratan-tata-instagram": {
       "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-ratan-tata-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Ratan%20Tata%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-ratan-tata-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-ratan-tata-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Ratan_Tata&action=history&feed=atom"
+    "wl-ratan-tata-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-ratan-tata-views": {
       "schedule": {
@@ -1591,16 +1711,21 @@
     "wl-shah-rukh-khan-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-shah-rukh-khan-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Shah%20Rukh%20Khan%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-shah-rukh-khan-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-shah-rukh-khan-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Shah_Rukh_Khan&action=history&feed=atom"
+    "wl-shah-rukh-khan-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-shah-rukh-khan-views": {
       "schedule": {
@@ -1631,16 +1756,21 @@
     "wl-virat-kohli-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-virat-kohli-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Virat%20Kohli%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-virat-kohli-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-virat-kohli-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Virat_Kohli&action=history&feed=atom"
+    "wl-virat-kohli-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-virat-kohli-views": {
       "schedule": {
@@ -1674,16 +1804,21 @@
     "wl-lionel-messi-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-lionel-messi-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Lionel%20Messi%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-lionel-messi-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-lionel-messi-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Lionel_Messi&action=history&feed=atom"
+    "wl-lionel-messi-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-lionel-messi-views": {
       "schedule": {
@@ -1717,16 +1852,21 @@
     "wl-cristiano-ronaldo-facebook": {
       "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-cristiano-ronaldo-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Cristiano%20Ronaldo%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-cristiano-ronaldo-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-cristiano-ronaldo-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Cristiano_Ronaldo&action=history&feed=atom"
+    "wl-cristiano-ronaldo-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-cristiano-ronaldo-views": {
       "schedule": {
@@ -1763,16 +1903,21 @@
     "wl-taylor-swift-tiktok": {
       "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-taylor-swift-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22Taylor%20Swift%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-taylor-swift-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-taylor-swift-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=Taylor_Swift&action=history&feed=atom"
+    "wl-taylor-swift-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-taylor-swift-views": {
       "schedule": {
@@ -1809,16 +1954,21 @@
     "wl-mrbeast-tiktok": {
       "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
     },
-    "wl-mrbeast-news": {
-      "feedUrl": "https://news.google.com/rss/search?q=%22MrBeast%22&hl=en-US&gl=US&ceid=US:en",
+    "wl-mrbeast-hn": {
+      "note": "Public Hacker News search API",
       "schedule": {
         "timesPerDay": 6,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "wl-mrbeast-wikipedia": {
-      "feedUrl": "https://en.wikipedia.org/w/index.php?title=MrBeast&action=history&feed=atom"
+    "wl-mrbeast-edits": {
+      "note": "Official MediaWiki API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     },
     "wl-mrbeast-views": {
       "schedule": {

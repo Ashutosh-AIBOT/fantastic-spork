@@ -73837,10 +73837,28 @@
       "status": "pending"
     },
     {
+      "id": "wl-aravind-srinivas-edits",
+      "name": "Aravind Srinivas: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
+      "kind": "source",
+      "domain": 1014,
+      "status": "pending"
+    },
+    {
       "id": "wl-aravind-srinivas-github",
       "name": "Aravind Srinivas: GitHub",
       "host": "github.com",
       "url": "https://github.com/aravindsrinivas",
+      "kind": "source",
+      "domain": 1014,
+      "status": "pending"
+    },
+    {
+      "id": "wl-aravind-srinivas-hn",
+      "name": "Aravind Srinivas: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Aravind%20Srinivas%22",
       "kind": "source",
       "domain": 1014,
       "status": "pending"
@@ -73864,15 +73882,6 @@
       "status": "tool"
     },
     {
-      "id": "wl-aravind-srinivas-news",
-      "name": "Aravind Srinivas: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Aravind%20Srinivas%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1014,
-      "status": "pending"
-    },
-    {
       "id": "wl-aravind-srinivas-study",
       "name": "Aravind Srinivas: studies (researched)",
       "host": "wikidata.org",
@@ -73884,15 +73893,6 @@
     {
       "id": "wl-aravind-srinivas-views",
       "name": "Aravind Srinivas: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
-      "kind": "source",
-      "domain": 1014,
-      "status": "pending"
-    },
-    {
-      "id": "wl-aravind-srinivas-wikipedia",
-      "name": "Aravind Srinivas: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
       "kind": "source",
@@ -73927,6 +73927,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-bill-gates-edits",
+      "name": "Bill Gates: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Bill_Gates",
+      "kind": "source",
+      "domain": 1008,
+      "status": "pending"
+    },
+    {
       "id": "wl-bill-gates-facebook",
       "name": "Bill Gates: Facebook",
       "host": "facebook.com",
@@ -73934,6 +73943,15 @@
       "kind": "source",
       "domain": 1008,
       "status": "tool"
+    },
+    {
+      "id": "wl-bill-gates-hn",
+      "name": "Bill Gates: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Bill%20Gates%22",
+      "kind": "source",
+      "domain": 1008,
+      "status": "pending"
     },
     {
       "id": "wl-bill-gates-instagram",
@@ -73961,15 +73979,6 @@
       "kind": "source",
       "domain": 1008,
       "status": "tool"
-    },
-    {
-      "id": "wl-bill-gates-news",
-      "name": "Bill Gates: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Bill%20Gates%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1008,
-      "status": "pending"
     },
     {
       "id": "wl-bill-gates-site",
@@ -74008,15 +74017,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-bill-gates-wikipedia",
-      "name": "Bill Gates: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Bill_Gates",
-      "kind": "source",
-      "domain": 1008,
-      "status": "pending"
-    },
-    {
       "id": "wl-bill-gates-x",
       "name": "Bill Gates: X",
       "host": "x.com",
@@ -74044,6 +74044,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-cristiano-ronaldo-edits",
+      "name": "Cristiano Ronaldo: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+      "kind": "source",
+      "domain": 1027,
+      "status": "pending"
+    },
+    {
       "id": "wl-cristiano-ronaldo-facebook",
       "name": "Cristiano Ronaldo: Facebook",
       "host": "facebook.com",
@@ -74051,6 +74060,15 @@
       "kind": "source",
       "domain": 1027,
       "status": "tool"
+    },
+    {
+      "id": "wl-cristiano-ronaldo-hn",
+      "name": "Cristiano Ronaldo: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Cristiano%20Ronaldo%22",
+      "kind": "source",
+      "domain": 1027,
+      "status": "pending"
     },
     {
       "id": "wl-cristiano-ronaldo-instagram",
@@ -74066,15 +74084,6 @@
       "name": "Cristiano Ronaldo: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q11571",
-      "kind": "source",
-      "domain": 1027,
-      "status": "pending"
-    },
-    {
-      "id": "wl-cristiano-ronaldo-news",
-      "name": "Cristiano Ronaldo: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Cristiano%20Ronaldo%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1027,
       "status": "pending"
@@ -74100,15 +74109,6 @@
     {
       "id": "wl-cristiano-ronaldo-views",
       "name": "Cristiano Ronaldo: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
-      "kind": "source",
-      "domain": 1027,
-      "status": "pending"
-    },
-    {
-      "id": "wl-cristiano-ronaldo-wikipedia",
-      "name": "Cristiano Ronaldo: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
       "kind": "source",
@@ -74143,6 +74143,24 @@
       "status": "pending"
     },
     {
+      "id": "wl-dario-amodei-edits",
+      "name": "Dario Amodei: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Dario_Amodei",
+      "kind": "source",
+      "domain": 1013,
+      "status": "pending"
+    },
+    {
+      "id": "wl-dario-amodei-hn",
+      "name": "Dario Amodei: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Dario%20Amodei%22",
+      "kind": "source",
+      "domain": 1013,
+      "status": "pending"
+    },
+    {
       "id": "wl-dario-amodei-life",
       "name": "Dario Amodei: life story (researched)",
       "host": "wikidata.org",
@@ -74159,15 +74177,6 @@
       "kind": "source",
       "domain": 1013,
       "status": "tool"
-    },
-    {
-      "id": "wl-dario-amodei-news",
-      "name": "Dario Amodei: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Dario%20Amodei%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1013,
-      "status": "pending"
     },
     {
       "id": "wl-dario-amodei-site",
@@ -74197,15 +74206,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-dario-amodei-wikipedia",
-      "name": "Dario Amodei: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Dario_Amodei",
-      "kind": "source",
-      "domain": 1013,
-      "status": "pending"
-    },
-    {
       "id": "wl-demis-hassabis-business",
       "name": "Demis Hassabis: business and roles (researched)",
       "host": "wikidata.org",
@@ -74215,19 +74215,28 @@
       "status": "pending"
     },
     {
-      "id": "wl-demis-hassabis-life",
-      "name": "Demis Hassabis: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q3022141",
+      "id": "wl-demis-hassabis-edits",
+      "name": "Demis Hassabis: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Demis_Hassabis",
       "kind": "source",
       "domain": 1012,
       "status": "pending"
     },
     {
-      "id": "wl-demis-hassabis-news",
-      "name": "Demis Hassabis: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Demis%20Hassabis%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-demis-hassabis-hn",
+      "name": "Demis Hassabis: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Demis%20Hassabis%22",
+      "kind": "source",
+      "domain": 1012,
+      "status": "pending"
+    },
+    {
+      "id": "wl-demis-hassabis-life",
+      "name": "Demis Hassabis: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q3022141",
       "kind": "source",
       "domain": 1012,
       "status": "pending"
@@ -74244,15 +74253,6 @@
     {
       "id": "wl-demis-hassabis-views",
       "name": "Demis Hassabis: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Demis_Hassabis",
-      "kind": "source",
-      "domain": 1012,
-      "status": "pending"
-    },
-    {
-      "id": "wl-demis-hassabis-wikipedia",
-      "name": "Demis Hassabis: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Demis_Hassabis",
       "kind": "source",
@@ -74278,6 +74278,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-donald-trump-edits",
+      "name": "Donald Trump: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Donald_Trump",
+      "kind": "source",
+      "domain": 1017,
+      "status": "pending"
+    },
+    {
       "id": "wl-donald-trump-facebook",
       "name": "Donald Trump: Facebook",
       "host": "facebook.com",
@@ -74285,6 +74294,15 @@
       "kind": "source",
       "domain": 1017,
       "status": "tool"
+    },
+    {
+      "id": "wl-donald-trump-hn",
+      "name": "Donald Trump: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Donald%20Trump%22",
+      "kind": "source",
+      "domain": 1017,
+      "status": "pending"
     },
     {
       "id": "wl-donald-trump-instagram",
@@ -74300,15 +74318,6 @@
       "name": "Donald Trump: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q22686",
-      "kind": "source",
-      "domain": 1017,
-      "status": "pending"
-    },
-    {
-      "id": "wl-donald-trump-news",
-      "name": "Donald Trump: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Donald%20Trump%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1017,
       "status": "pending"
@@ -74350,15 +74359,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-donald-trump-wikipedia",
-      "name": "Donald Trump: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Donald_Trump",
-      "kind": "source",
-      "domain": 1017,
-      "status": "pending"
-    },
-    {
       "id": "wl-donald-trump-x",
       "name": "Donald Trump: X",
       "host": "x.com",
@@ -74386,6 +74386,24 @@
       "status": "pending"
     },
     {
+      "id": "wl-elon-musk-edits",
+      "name": "Elon Musk: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+      "kind": "source",
+      "domain": 1000,
+      "status": "pending"
+    },
+    {
+      "id": "wl-elon-musk-hn",
+      "name": "Elon Musk: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Elon%20Musk%22",
+      "kind": "source",
+      "domain": 1000,
+      "status": "pending"
+    },
+    {
       "id": "wl-elon-musk-instagram",
       "name": "Elon Musk: Instagram",
       "host": "instagram.com",
@@ -74404,15 +74422,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-elon-musk-news",
-      "name": "Elon Musk: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Elon%20Musk%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1000,
-      "status": "pending"
-    },
-    {
       "id": "wl-elon-musk-study",
       "name": "Elon Musk: studies (researched)",
       "host": "wikidata.org",
@@ -74424,15 +74433,6 @@
     {
       "id": "wl-elon-musk-views",
       "name": "Elon Musk: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Elon_Musk",
-      "kind": "source",
-      "domain": 1000,
-      "status": "pending"
-    },
-    {
-      "id": "wl-elon-musk-wikipedia",
-      "name": "Elon Musk: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Elon_Musk",
       "kind": "source",
@@ -74458,19 +74458,28 @@
       "status": "pending"
     },
     {
-      "id": "wl-gautam-adani-life",
-      "name": "Gautam Adani: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q5527865",
+      "id": "wl-gautam-adani-edits",
+      "name": "Gautam Adani: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
       "kind": "source",
       "domain": 1022,
       "status": "pending"
     },
     {
-      "id": "wl-gautam-adani-news",
-      "name": "Gautam Adani: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Gautam%20Adani%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-gautam-adani-hn",
+      "name": "Gautam Adani: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Gautam%20Adani%22",
+      "kind": "source",
+      "domain": 1022,
+      "status": "pending"
+    },
+    {
+      "id": "wl-gautam-adani-life",
+      "name": "Gautam Adani: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q5527865",
       "kind": "source",
       "domain": 1022,
       "status": "pending"
@@ -74503,15 +74512,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-gautam-adani-wikipedia",
-      "name": "Gautam Adani: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
-      "kind": "source",
-      "domain": 1022,
-      "status": "pending"
-    },
-    {
       "id": "wl-gautam-adani-x",
       "name": "Gautam Adani: X",
       "host": "x.com",
@@ -74525,6 +74525,24 @@
       "name": "Jeff Bezos: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q312556",
+      "kind": "source",
+      "domain": 1004,
+      "status": "pending"
+    },
+    {
+      "id": "wl-jeff-bezos-edits",
+      "name": "Jeff Bezos: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+      "kind": "source",
+      "domain": 1004,
+      "status": "pending"
+    },
+    {
+      "id": "wl-jeff-bezos-hn",
+      "name": "Jeff Bezos: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Jeff%20Bezos%22",
       "kind": "source",
       "domain": 1004,
       "status": "pending"
@@ -74548,15 +74566,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-jeff-bezos-news",
-      "name": "Jeff Bezos: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Jeff%20Bezos%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1004,
-      "status": "pending"
-    },
-    {
       "id": "wl-jeff-bezos-study",
       "name": "Jeff Bezos: studies (researched)",
       "host": "wikidata.org",
@@ -74568,15 +74577,6 @@
     {
       "id": "wl-jeff-bezos-views",
       "name": "Jeff Bezos: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
-      "kind": "source",
-      "domain": 1004,
-      "status": "pending"
-    },
-    {
-      "id": "wl-jeff-bezos-wikipedia",
-      "name": "Jeff Bezos: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
       "kind": "source",
@@ -74602,6 +74602,24 @@
       "status": "pending"
     },
     {
+      "id": "wl-jensen-huang-edits",
+      "name": "Jensen Huang: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+      "kind": "source",
+      "domain": 1001,
+      "status": "pending"
+    },
+    {
+      "id": "wl-jensen-huang-hn",
+      "name": "Jensen Huang: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Jensen%20Huang%22",
+      "kind": "source",
+      "domain": 1001,
+      "status": "pending"
+    },
+    {
       "id": "wl-jensen-huang-life",
       "name": "Jensen Huang: life story (researched)",
       "host": "wikidata.org",
@@ -74620,15 +74638,6 @@
       "status": "tool"
     },
     {
-      "id": "wl-jensen-huang-news",
-      "name": "Jensen Huang: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Jensen%20Huang%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1001,
-      "status": "pending"
-    },
-    {
       "id": "wl-jensen-huang-study",
       "name": "Jensen Huang: studies (researched)",
       "host": "wikidata.org",
@@ -74640,15 +74649,6 @@
     {
       "id": "wl-jensen-huang-views",
       "name": "Jensen Huang: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
-      "kind": "source",
-      "domain": 1001,
-      "status": "pending"
-    },
-    {
-      "id": "wl-jensen-huang-wikipedia",
-      "name": "Jensen Huang: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
       "kind": "source",
@@ -74674,19 +74674,28 @@
       "status": "pending"
     },
     {
-      "id": "wl-larry-ellison-life",
-      "name": "Larry Ellison: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q92759",
+      "id": "wl-larry-ellison-edits",
+      "name": "Larry Ellison: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
       "kind": "source",
       "domain": 1010,
       "status": "pending"
     },
     {
-      "id": "wl-larry-ellison-news",
-      "name": "Larry Ellison: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Larry%20Ellison%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-larry-ellison-hn",
+      "name": "Larry Ellison: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Larry%20Ellison%22",
+      "kind": "source",
+      "domain": 1010,
+      "status": "pending"
+    },
+    {
+      "id": "wl-larry-ellison-life",
+      "name": "Larry Ellison: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q92759",
       "kind": "source",
       "domain": 1010,
       "status": "pending"
@@ -74719,15 +74728,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-larry-ellison-wikipedia",
-      "name": "Larry Ellison: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
-      "kind": "source",
-      "domain": 1010,
-      "status": "pending"
-    },
-    {
       "id": "wl-larry-ellison-x",
       "name": "Larry Ellison: X",
       "host": "x.com",
@@ -74746,6 +74746,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-lionel-messi-edits",
+      "name": "Lionel Messi: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+      "kind": "source",
+      "domain": 1026,
+      "status": "pending"
+    },
+    {
       "id": "wl-lionel-messi-facebook",
       "name": "Lionel Messi: Facebook",
       "host": "facebook.com",
@@ -74753,6 +74762,15 @@
       "kind": "source",
       "domain": 1026,
       "status": "tool"
+    },
+    {
+      "id": "wl-lionel-messi-hn",
+      "name": "Lionel Messi: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Lionel%20Messi%22",
+      "kind": "source",
+      "domain": 1026,
+      "status": "pending"
     },
     {
       "id": "wl-lionel-messi-instagram",
@@ -74768,15 +74786,6 @@
       "name": "Lionel Messi: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q615",
-      "kind": "source",
-      "domain": 1026,
-      "status": "pending"
-    },
-    {
-      "id": "wl-lionel-messi-news",
-      "name": "Lionel Messi: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Lionel%20Messi%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1026,
       "status": "pending"
@@ -74802,15 +74811,6 @@
     {
       "id": "wl-lionel-messi-views",
       "name": "Lionel Messi: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
-      "kind": "source",
-      "domain": 1026,
-      "status": "pending"
-    },
-    {
-      "id": "wl-lionel-messi-wikipedia",
-      "name": "Lionel Messi: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
       "kind": "source",
@@ -74845,6 +74845,24 @@
       "status": "pending"
     },
     {
+      "id": "wl-lisa-su-edits",
+      "name": "Lisa Su: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Lisa_Su",
+      "kind": "source",
+      "domain": 1011,
+      "status": "pending"
+    },
+    {
+      "id": "wl-lisa-su-hn",
+      "name": "Lisa Su: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Lisa%20Su%22",
+      "kind": "source",
+      "domain": 1011,
+      "status": "pending"
+    },
+    {
       "id": "wl-lisa-su-life",
       "name": "Lisa Su: life story (researched)",
       "host": "wikidata.org",
@@ -74863,15 +74881,6 @@
       "status": "tool"
     },
     {
-      "id": "wl-lisa-su-news",
-      "name": "Lisa Su: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Lisa%20Su%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1011,
-      "status": "pending"
-    },
-    {
       "id": "wl-lisa-su-study",
       "name": "Lisa Su: studies (researched)",
       "host": "wikidata.org",
@@ -74883,15 +74892,6 @@
     {
       "id": "wl-lisa-su-views",
       "name": "Lisa Su: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Lisa_Su",
-      "kind": "source",
-      "domain": 1011,
-      "status": "pending"
-    },
-    {
-      "id": "wl-lisa-su-wikipedia",
-      "name": "Lisa Su: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Lisa_Su",
       "kind": "source",
@@ -74917,6 +74917,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-mark-zuckerberg-edits",
+      "name": "Mark Zuckerberg: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+      "kind": "source",
+      "domain": 1003,
+      "status": "pending"
+    },
+    {
       "id": "wl-mark-zuckerberg-facebook",
       "name": "Mark Zuckerberg: Facebook",
       "host": "facebook.com",
@@ -74924,6 +74933,15 @@
       "kind": "source",
       "domain": 1003,
       "status": "tool"
+    },
+    {
+      "id": "wl-mark-zuckerberg-hn",
+      "name": "Mark Zuckerberg: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Mark%20Zuckerberg%22",
+      "kind": "source",
+      "domain": 1003,
+      "status": "pending"
     },
     {
       "id": "wl-mark-zuckerberg-instagram",
@@ -74944,15 +74962,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-mark-zuckerberg-news",
-      "name": "Mark Zuckerberg: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Mark%20Zuckerberg%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1003,
-      "status": "pending"
-    },
-    {
       "id": "wl-mark-zuckerberg-study",
       "name": "Mark Zuckerberg: studies (researched)",
       "host": "wikidata.org",
@@ -74964,15 +74973,6 @@
     {
       "id": "wl-mark-zuckerberg-views",
       "name": "Mark Zuckerberg: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
-      "kind": "source",
-      "domain": 1003,
-      "status": "pending"
-    },
-    {
-      "id": "wl-mark-zuckerberg-wikipedia",
-      "name": "Mark Zuckerberg: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
       "kind": "source",
@@ -75007,6 +75007,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-masayoshi-son-edits",
+      "name": "Masayoshi Son: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
+      "kind": "source",
+      "domain": 1015,
+      "status": "pending"
+    },
+    {
       "id": "wl-masayoshi-son-facebook",
       "name": "Masayoshi Son: Facebook",
       "host": "facebook.com",
@@ -75016,19 +75025,19 @@
       "status": "tool"
     },
     {
-      "id": "wl-masayoshi-son-life",
-      "name": "Masayoshi Son: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q717038",
+      "id": "wl-masayoshi-son-hn",
+      "name": "Masayoshi Son: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Masayoshi%20Son%22",
       "kind": "source",
       "domain": 1015,
       "status": "pending"
     },
     {
-      "id": "wl-masayoshi-son-news",
-      "name": "Masayoshi Son: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Masayoshi%20Son%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-masayoshi-son-life",
+      "name": "Masayoshi Son: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q717038",
       "kind": "source",
       "domain": 1015,
       "status": "pending"
@@ -75045,15 +75054,6 @@
     {
       "id": "wl-masayoshi-son-views",
       "name": "Masayoshi Son: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
-      "kind": "source",
-      "domain": 1015,
-      "status": "pending"
-    },
-    {
-      "id": "wl-masayoshi-son-wikipedia",
-      "name": "Masayoshi Son: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
       "kind": "source",
@@ -75079,6 +75079,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-mrbeast-edits",
+      "name": "MrBeast: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/MrBeast",
+      "kind": "source",
+      "domain": 1029,
+      "status": "pending"
+    },
+    {
       "id": "wl-mrbeast-facebook",
       "name": "MrBeast: Facebook",
       "host": "facebook.com",
@@ -75086,6 +75095,15 @@
       "kind": "source",
       "domain": 1029,
       "status": "tool"
+    },
+    {
+      "id": "wl-mrbeast-hn",
+      "name": "MrBeast: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22MrBeast%22",
+      "kind": "source",
+      "domain": 1029,
+      "status": "pending"
     },
     {
       "id": "wl-mrbeast-instagram",
@@ -75115,15 +75133,6 @@
       "status": "tool"
     },
     {
-      "id": "wl-mrbeast-news",
-      "name": "MrBeast: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22MrBeast%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1029,
-      "status": "pending"
-    },
-    {
       "id": "wl-mrbeast-study",
       "name": "MrBeast: studies (researched)",
       "host": "wikidata.org",
@@ -75144,15 +75153,6 @@
     {
       "id": "wl-mrbeast-views",
       "name": "MrBeast: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/MrBeast",
-      "kind": "source",
-      "domain": 1029,
-      "status": "pending"
-    },
-    {
-      "id": "wl-mrbeast-wikipedia",
-      "name": "MrBeast: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/MrBeast",
       "kind": "source",
@@ -75187,19 +75187,28 @@
       "status": "pending"
     },
     {
-      "id": "wl-mukesh-ambani-life",
-      "name": "Mukesh Ambani: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q298547",
+      "id": "wl-mukesh-ambani-edits",
+      "name": "Mukesh Ambani: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
       "kind": "source",
       "domain": 1021,
       "status": "pending"
     },
     {
-      "id": "wl-mukesh-ambani-news",
-      "name": "Mukesh Ambani: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Mukesh%20Ambani%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-mukesh-ambani-hn",
+      "name": "Mukesh Ambani: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Mukesh%20Ambani%22",
+      "kind": "source",
+      "domain": 1021,
+      "status": "pending"
+    },
+    {
+      "id": "wl-mukesh-ambani-life",
+      "name": "Mukesh Ambani: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q298547",
       "kind": "source",
       "domain": 1021,
       "status": "pending"
@@ -75232,19 +75241,19 @@
       "status": "pending"
     },
     {
-      "id": "wl-mukesh-ambani-wikipedia",
-      "name": "Mukesh Ambani: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
-      "kind": "source",
-      "domain": 1021,
-      "status": "pending"
-    },
-    {
       "id": "wl-narendra-modi-business",
       "name": "Narendra Modi: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q1058",
+      "kind": "source",
+      "domain": 1016,
+      "status": "pending"
+    },
+    {
+      "id": "wl-narendra-modi-edits",
+      "name": "Narendra Modi: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Narendra_Modi",
       "kind": "source",
       "domain": 1016,
       "status": "pending"
@@ -75257,6 +75266,15 @@
       "kind": "source",
       "domain": 1016,
       "status": "tool"
+    },
+    {
+      "id": "wl-narendra-modi-hn",
+      "name": "Narendra Modi: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Narendra%20Modi%22",
+      "kind": "source",
+      "domain": 1016,
+      "status": "pending"
     },
     {
       "id": "wl-narendra-modi-instagram",
@@ -75286,15 +75304,6 @@
       "status": "tool"
     },
     {
-      "id": "wl-narendra-modi-news",
-      "name": "Narendra Modi: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Narendra%20Modi%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1016,
-      "status": "pending"
-    },
-    {
       "id": "wl-narendra-modi-site",
       "name": "Narendra Modi: official website",
       "host": "narendramodi.in",
@@ -75315,15 +75324,6 @@
     {
       "id": "wl-narendra-modi-views",
       "name": "Narendra Modi: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Narendra_Modi",
-      "kind": "source",
-      "domain": 1016,
-      "status": "pending"
-    },
-    {
-      "id": "wl-narendra-modi-wikipedia",
-      "name": "Narendra Modi: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Narendra_Modi",
       "kind": "source",
@@ -75358,6 +75358,24 @@
       "status": "pending"
     },
     {
+      "id": "wl-ratan-tata-edits",
+      "name": "Ratan Tata: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Ratan_Tata",
+      "kind": "source",
+      "domain": 1023,
+      "status": "pending"
+    },
+    {
+      "id": "wl-ratan-tata-hn",
+      "name": "Ratan Tata: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Ratan%20Tata%22",
+      "kind": "source",
+      "domain": 1023,
+      "status": "pending"
+    },
+    {
       "id": "wl-ratan-tata-instagram",
       "name": "Ratan Tata: Instagram",
       "host": "instagram.com",
@@ -75376,15 +75394,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-ratan-tata-news",
-      "name": "Ratan Tata: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Ratan%20Tata%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1023,
-      "status": "pending"
-    },
-    {
       "id": "wl-ratan-tata-study",
       "name": "Ratan Tata: studies (researched)",
       "host": "wikidata.org",
@@ -75396,15 +75405,6 @@
     {
       "id": "wl-ratan-tata-views",
       "name": "Ratan Tata: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Ratan_Tata",
-      "kind": "source",
-      "domain": 1023,
-      "status": "pending"
-    },
-    {
-      "id": "wl-ratan-tata-wikipedia",
-      "name": "Ratan Tata: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Ratan_Tata",
       "kind": "source",
@@ -75430,6 +75430,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-sam-altman-edits",
+      "name": "Sam Altman: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Sam_Altman",
+      "kind": "source",
+      "domain": 1002,
+      "status": "pending"
+    },
+    {
       "id": "wl-sam-altman-facebook",
       "name": "Sam Altman: Facebook",
       "host": "facebook.com",
@@ -75437,6 +75446,15 @@
       "kind": "source",
       "domain": 1002,
       "status": "tool"
+    },
+    {
+      "id": "wl-sam-altman-hn",
+      "name": "Sam Altman: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Sam%20Altman%22",
+      "kind": "source",
+      "domain": 1002,
+      "status": "pending"
     },
     {
       "id": "wl-sam-altman-instagram",
@@ -75452,15 +75470,6 @@
       "name": "Sam Altman: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q7407093",
-      "kind": "source",
-      "domain": 1002,
-      "status": "pending"
-    },
-    {
-      "id": "wl-sam-altman-news",
-      "name": "Sam Altman: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Sam%20Altman%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1002,
       "status": "pending"
@@ -75493,15 +75502,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-sam-altman-wikipedia",
-      "name": "Sam Altman: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Sam_Altman",
-      "kind": "source",
-      "domain": 1002,
-      "status": "pending"
-    },
-    {
       "id": "wl-sam-altman-x",
       "name": "Sam Altman: X",
       "host": "x.com",
@@ -75515,6 +75515,24 @@
       "name": "Satya Nadella: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q7426870",
+      "kind": "source",
+      "domain": 1006,
+      "status": "pending"
+    },
+    {
+      "id": "wl-satya-nadella-edits",
+      "name": "Satya Nadella: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Satya_Nadella",
+      "kind": "source",
+      "domain": 1006,
+      "status": "pending"
+    },
+    {
+      "id": "wl-satya-nadella-hn",
+      "name": "Satya Nadella: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Satya%20Nadella%22",
       "kind": "source",
       "domain": 1006,
       "status": "pending"
@@ -75536,15 +75554,6 @@
       "kind": "source",
       "domain": 1006,
       "status": "tool"
-    },
-    {
-      "id": "wl-satya-nadella-news",
-      "name": "Satya Nadella: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Satya%20Nadella%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1006,
-      "status": "pending"
     },
     {
       "id": "wl-satya-nadella-site",
@@ -75574,15 +75583,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-satya-nadella-wikipedia",
-      "name": "Satya Nadella: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Satya_Nadella",
-      "kind": "source",
-      "domain": 1006,
-      "status": "pending"
-    },
-    {
       "id": "wl-satya-nadella-x",
       "name": "Satya Nadella: X",
       "host": "x.com",
@@ -75601,6 +75601,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-shah-rukh-khan-edits",
+      "name": "Shah Rukh Khan: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
+      "kind": "source",
+      "domain": 1024,
+      "status": "pending"
+    },
+    {
       "id": "wl-shah-rukh-khan-facebook",
       "name": "Shah Rukh Khan: Facebook",
       "host": "facebook.com",
@@ -75608,6 +75617,15 @@
       "kind": "source",
       "domain": 1024,
       "status": "tool"
+    },
+    {
+      "id": "wl-shah-rukh-khan-hn",
+      "name": "Shah Rukh Khan: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Shah%20Rukh%20Khan%22",
+      "kind": "source",
+      "domain": 1024,
+      "status": "pending"
     },
     {
       "id": "wl-shah-rukh-khan-instagram",
@@ -75623,15 +75641,6 @@
       "name": "Shah Rukh Khan: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q9535",
-      "kind": "source",
-      "domain": 1024,
-      "status": "pending"
-    },
-    {
-      "id": "wl-shah-rukh-khan-news",
-      "name": "Shah Rukh Khan: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Shah%20Rukh%20Khan%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1024,
       "status": "pending"
@@ -75655,15 +75664,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-shah-rukh-khan-wikipedia",
-      "name": "Shah Rukh Khan: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
-      "kind": "source",
-      "domain": 1024,
-      "status": "pending"
-    },
-    {
       "id": "wl-shah-rukh-khan-x",
       "name": "Shah Rukh Khan: X",
       "host": "x.com",
@@ -75677,6 +75677,24 @@
       "name": "Sundar Pichai: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q3503829",
+      "kind": "source",
+      "domain": 1005,
+      "status": "pending"
+    },
+    {
+      "id": "wl-sundar-pichai-edits",
+      "name": "Sundar Pichai: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+      "kind": "source",
+      "domain": 1005,
+      "status": "pending"
+    },
+    {
+      "id": "wl-sundar-pichai-hn",
+      "name": "Sundar Pichai: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Sundar%20Pichai%22",
       "kind": "source",
       "domain": 1005,
       "status": "pending"
@@ -75709,15 +75727,6 @@
       "status": "tool"
     },
     {
-      "id": "wl-sundar-pichai-news",
-      "name": "Sundar Pichai: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Sundar%20Pichai%22&hl=en-US&gl=US&ceid=US:en",
-      "kind": "source",
-      "domain": 1005,
-      "status": "pending"
-    },
-    {
       "id": "wl-sundar-pichai-study",
       "name": "Sundar Pichai: studies (researched)",
       "host": "wikidata.org",
@@ -75729,15 +75738,6 @@
     {
       "id": "wl-sundar-pichai-views",
       "name": "Sundar Pichai: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Sundar_Pichai",
-      "kind": "source",
-      "domain": 1005,
-      "status": "pending"
-    },
-    {
-      "id": "wl-sundar-pichai-wikipedia",
-      "name": "Sundar Pichai: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Sundar_Pichai",
       "kind": "source",
@@ -75763,6 +75763,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-taylor-swift-edits",
+      "name": "Taylor Swift: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Taylor_Swift",
+      "kind": "source",
+      "domain": 1028,
+      "status": "pending"
+    },
+    {
       "id": "wl-taylor-swift-facebook",
       "name": "Taylor Swift: Facebook",
       "host": "facebook.com",
@@ -75770,6 +75779,15 @@
       "kind": "source",
       "domain": 1028,
       "status": "tool"
+    },
+    {
+      "id": "wl-taylor-swift-hn",
+      "name": "Taylor Swift: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Taylor%20Swift%22",
+      "kind": "source",
+      "domain": 1028,
+      "status": "pending"
     },
     {
       "id": "wl-taylor-swift-instagram",
@@ -75785,15 +75803,6 @@
       "name": "Taylor Swift: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q26876",
-      "kind": "source",
-      "domain": 1028,
-      "status": "pending"
-    },
-    {
-      "id": "wl-taylor-swift-news",
-      "name": "Taylor Swift: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Taylor%20Swift%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1028,
       "status": "pending"
@@ -75835,15 +75844,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-taylor-swift-wikipedia",
-      "name": "Taylor Swift: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Taylor_Swift",
-      "kind": "source",
-      "domain": 1028,
-      "status": "pending"
-    },
-    {
       "id": "wl-taylor-swift-x",
       "name": "Taylor Swift: X",
       "host": "x.com",
@@ -75871,19 +75871,28 @@
       "status": "pending"
     },
     {
-      "id": "wl-tim-cook-life",
-      "name": "Tim Cook: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q265852",
+      "id": "wl-tim-cook-edits",
+      "name": "Tim Cook: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Tim_Cook",
       "kind": "source",
       "domain": 1007,
       "status": "pending"
     },
     {
-      "id": "wl-tim-cook-news",
-      "name": "Tim Cook: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Tim%20Cook%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-tim-cook-hn",
+      "name": "Tim Cook: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Tim%20Cook%22",
+      "kind": "source",
+      "domain": 1007,
+      "status": "pending"
+    },
+    {
+      "id": "wl-tim-cook-life",
+      "name": "Tim Cook: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q265852",
       "kind": "source",
       "domain": 1007,
       "status": "pending"
@@ -75916,15 +75925,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-tim-cook-wikipedia",
-      "name": "Tim Cook: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Tim_Cook",
-      "kind": "source",
-      "domain": 1007,
-      "status": "pending"
-    },
-    {
       "id": "wl-tim-cook-x",
       "name": "Tim Cook: X",
       "host": "x.com",
@@ -75943,6 +75943,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-virat-kohli-edits",
+      "name": "Virat Kohli: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Virat_Kohli",
+      "kind": "source",
+      "domain": 1025,
+      "status": "pending"
+    },
+    {
       "id": "wl-virat-kohli-facebook",
       "name": "Virat Kohli: Facebook",
       "host": "facebook.com",
@@ -75950,6 +75959,15 @@
       "kind": "source",
       "domain": 1025,
       "status": "tool"
+    },
+    {
+      "id": "wl-virat-kohli-hn",
+      "name": "Virat Kohli: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Virat%20Kohli%22",
+      "kind": "source",
+      "domain": 1025,
+      "status": "pending"
     },
     {
       "id": "wl-virat-kohli-instagram",
@@ -75965,15 +75983,6 @@
       "name": "Virat Kohli: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q213854",
-      "kind": "source",
-      "domain": 1025,
-      "status": "pending"
-    },
-    {
-      "id": "wl-virat-kohli-news",
-      "name": "Virat Kohli: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Virat%20Kohli%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1025,
       "status": "pending"
@@ -76006,15 +76015,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-virat-kohli-wikipedia",
-      "name": "Virat Kohli: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Virat_Kohli",
-      "kind": "source",
-      "domain": 1025,
-      "status": "pending"
-    },
-    {
       "id": "wl-virat-kohli-x",
       "name": "Virat Kohli: X",
       "host": "x.com",
@@ -76033,6 +76033,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-vladimir-putin-edits",
+      "name": "Vladimir Putin: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+      "kind": "source",
+      "domain": 1019,
+      "status": "pending"
+    },
+    {
       "id": "wl-vladimir-putin-facebook",
       "name": "Vladimir Putin: Facebook",
       "host": "facebook.com",
@@ -76042,19 +76051,19 @@
       "status": "tool"
     },
     {
-      "id": "wl-vladimir-putin-life",
-      "name": "Vladimir Putin: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q7747",
+      "id": "wl-vladimir-putin-hn",
+      "name": "Vladimir Putin: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Vladimir%20Putin%22",
       "kind": "source",
       "domain": 1019,
       "status": "pending"
     },
     {
-      "id": "wl-vladimir-putin-news",
-      "name": "Vladimir Putin: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Vladimir%20Putin%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-vladimir-putin-life",
+      "name": "Vladimir Putin: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q7747",
       "kind": "source",
       "domain": 1019,
       "status": "pending"
@@ -76087,19 +76096,19 @@
       "status": "pending"
     },
     {
-      "id": "wl-vladimir-putin-wikipedia",
-      "name": "Vladimir Putin: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
-      "kind": "source",
-      "domain": 1019,
-      "status": "pending"
-    },
-    {
       "id": "wl-volodymyr-zelensky-business",
       "name": "Volodymyr Zelensky: business and roles (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q3874799",
+      "kind": "source",
+      "domain": 1020,
+      "status": "pending"
+    },
+    {
+      "id": "wl-volodymyr-zelensky-edits",
+      "name": "Volodymyr Zelensky: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy",
       "kind": "source",
       "domain": 1020,
       "status": "pending"
@@ -76112,6 +76121,15 @@
       "kind": "source",
       "domain": 1020,
       "status": "tool"
+    },
+    {
+      "id": "wl-volodymyr-zelensky-hn",
+      "name": "Volodymyr Zelensky: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Volodymyr%20Zelensky%22",
+      "kind": "source",
+      "domain": 1020,
+      "status": "pending"
     },
     {
       "id": "wl-volodymyr-zelensky-instagram",
@@ -76127,15 +76145,6 @@
       "name": "Volodymyr Zelensky: life story (researched)",
       "host": "wikidata.org",
       "url": "https://www.wikidata.org/wiki/Q3874799",
-      "kind": "source",
-      "domain": 1020,
-      "status": "pending"
-    },
-    {
-      "id": "wl-volodymyr-zelensky-news",
-      "name": "Volodymyr Zelensky: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Volodymyr%20Zelensky%22&hl=en-US&gl=US&ceid=US:en",
       "kind": "source",
       "domain": 1020,
       "status": "pending"
@@ -76177,15 +76186,6 @@
       "status": "pending"
     },
     {
-      "id": "wl-volodymyr-zelensky-wikipedia",
-      "name": "Volodymyr Zelensky: Wikipedia (recent changes)",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy",
-      "kind": "source",
-      "domain": 1020,
-      "status": "pending"
-    },
-    {
       "id": "wl-volodymyr-zelensky-x",
       "name": "Volodymyr Zelensky: X",
       "host": "x.com",
@@ -76213,19 +76213,28 @@
       "status": "pending"
     },
     {
-      "id": "wl-warren-buffett-life",
-      "name": "Warren Buffett: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q47213",
+      "id": "wl-warren-buffett-edits",
+      "name": "Warren Buffett: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
       "kind": "source",
       "domain": 1009,
       "status": "pending"
     },
     {
-      "id": "wl-warren-buffett-news",
-      "name": "Warren Buffett: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Warren%20Buffett%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-warren-buffett-hn",
+      "name": "Warren Buffett: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Warren%20Buffett%22",
+      "kind": "source",
+      "domain": 1009,
+      "status": "pending"
+    },
+    {
+      "id": "wl-warren-buffett-life",
+      "name": "Warren Buffett: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q47213",
       "kind": "source",
       "domain": 1009,
       "status": "pending"
@@ -76242,15 +76251,6 @@
     {
       "id": "wl-warren-buffett-views",
       "name": "Warren Buffett: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
-      "kind": "source",
-      "domain": 1009,
-      "status": "pending"
-    },
-    {
-      "id": "wl-warren-buffett-wikipedia",
-      "name": "Warren Buffett: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
       "kind": "source",
@@ -76276,6 +76276,15 @@
       "status": "pending"
     },
     {
+      "id": "wl-xi-jinping-edits",
+      "name": "Xi Jinping: Wikipedia edits",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
+      "kind": "source",
+      "domain": 1018,
+      "status": "pending"
+    },
+    {
       "id": "wl-xi-jinping-facebook",
       "name": "Xi Jinping: Facebook",
       "host": "facebook.com",
@@ -76285,19 +76294,19 @@
       "status": "tool"
     },
     {
-      "id": "wl-xi-jinping-life",
-      "name": "Xi Jinping: life story (researched)",
-      "host": "wikidata.org",
-      "url": "https://www.wikidata.org/wiki/Q15031",
+      "id": "wl-xi-jinping-hn",
+      "name": "Xi Jinping: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Xi%20Jinping%22",
       "kind": "source",
       "domain": 1018,
       "status": "pending"
     },
     {
-      "id": "wl-xi-jinping-news",
-      "name": "Xi Jinping: news (Google News)",
-      "host": "news.google.com",
-      "url": "https://news.google.com/rss/search?q=%22Xi%20Jinping%22&hl=en-US&gl=US&ceid=US:en",
+      "id": "wl-xi-jinping-life",
+      "name": "Xi Jinping: life story (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q15031",
       "kind": "source",
       "domain": 1018,
       "status": "pending"
@@ -76314,15 +76323,6 @@
     {
       "id": "wl-xi-jinping-views",
       "name": "Xi Jinping: Wikipedia page views",
-      "host": "en.wikipedia.org",
-      "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
-      "kind": "source",
-      "domain": 1018,
-      "status": "pending"
-    },
-    {
-      "id": "wl-xi-jinping-wikipedia",
-      "name": "Xi Jinping: Wikipedia (recent changes)",
       "host": "en.wikipedia.org",
       "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
       "kind": "source",

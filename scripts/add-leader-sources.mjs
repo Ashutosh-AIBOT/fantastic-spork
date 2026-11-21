@@ -31,12 +31,12 @@ export function sitesOf(p, slugName) {
   if (h.bluesky) add('bluesky', { name: `${p.name}: Bluesky`, url: `https://bsky.app/profile/${h.bluesky}`, use: 'Posts on Bluesky', section: SECTIONS.social, hint: { feedUrl: `https://bsky.app/profile/${h.bluesky}/rss` } })
   const m = /^@?([^@]+)@(.+)$/.exec(h.mastodon ?? ''); if (m) add('mastodon', { name: `${p.name}: Mastodon`, url: `https://${m[2]}/@${m[1]}`, use: 'Posts on Mastodon', section: SECTIONS.social, hint: { feedUrl: `https://${m[2]}/@${m[1]}.rss` } })
   for (const [k, [label, host, url]] of Object.entries(NOT_READ)) if (h[k]) add(k, { name: `${p.name}: ${label}`, url: url(h[k]), host, use: `${label} profile (link only)`, section: SECTIONS.social, status: 'tool', hint: { reason: `Not read: ${host} forbids automated reading or needs a login. The link is kept so you can open it.` } })
-  const q = encodeURIComponent(`"${p.name}"`); const news = `https://news.google.com/rss/search?q=${q}&hl=en-US&gl=US&ceid=US:en`
-  add('news', { name: `${p.name}: news (Google News)`, url: news, use: 'The newest news about the person', section: SECTIONS.news, hint: { feedUrl: news, schedule: { timesPerDay: 6, windowStartHour: 0, windowEndHour: 24 } } })
+  // General news is not read: Google News and Bing forbid automated reading in their robots.txt. What is read: Hacker News stories that name the person, the edits of their Wikipedia article, and its daily page views.
+  add('hn', { name: `${p.name}: Hacker News mentions`, url: `https://hn.algolia.com/?q=${encodeURIComponent(`"${p.name}"`)}`, host: 'hn.algolia.com', use: 'The newest Hacker News stories that name the person', section: SECTIONS.news, hint: { note: 'Public Hacker News search API', schedule: { timesPerDay: 6, windowStartHour: 0, windowEndHour: 24 } } })
   if (p.wikipedia) {
     const t = encodeURIComponent(p.wikipedia.replace(/ /g, '_'))
-    add('wikipedia', { name: `${p.name}: Wikipedia (recent changes)`, url: `https://en.wikipedia.org/wiki/${t}`, use: 'Recent edits of the article: what changed about the person', section: SECTIONS.news, hint: { feedUrl: `https://en.wikipedia.org/w/index.php?title=${t}&action=history&feed=atom` } })
-    add('views', { name: `${p.name}: Wikipedia page views`, url: `https://en.wikipedia.org/wiki/${t}`, use: 'How many people opened the article each day', section: SECTIONS.news, status: 'pending', hint: { schedule: { timesPerDay: 1, windowStartHour: 6, windowEndHour: 22 }, note: 'Official Wikimedia page-views API' } })
+    add('edits', { name: `${p.name}: Wikipedia edits`, url: `https://en.wikipedia.org/wiki/${t}`, use: 'The latest edits of the article: what people just changed about the person', section: SECTIONS.news, hint: { note: 'Official MediaWiki API', schedule: { timesPerDay: 6, windowStartHour: 0, windowEndHour: 24 } } })
+    add('views', { name: `${p.name}: Wikipedia page views`, url: `https://en.wikipedia.org/wiki/${t}`, use: 'How many people opened the article each day', section: SECTIONS.news, hint: { schedule: { timesPerDay: 1, windowStartHour: 6, windowEndHour: 22 }, note: 'Official Wikimedia page-views API' } })
   }
   return out
 }

@@ -3,6 +3,7 @@ import type { DashboardProject } from '../../shared/dashboard-contract'
 import { buildIndex, rowOn, summarize, toggle, type Overrides, type ScopeIndex } from '../../shared/scraping'
 import { setPower } from '../../shared/powers'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
+import { loadLeaders } from '../../All-Scrapping/shared-leader-readers'
 import { hintOf, loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { SystemCards } from '../system/system-cards'
@@ -35,7 +36,9 @@ export const scopeIndex = (): ScopeIndex => {
   if (cached) return cached
   const { membership, rows } = readRows()
   for (const r of rows) metas.set(r.id, r)
-  return (cached = buildIndex(DOMAINS, registry.sites, membership, rows))
+  // The people of World Leaders are domains too (numbered from 1000, in groups after the knowledge domains), so their websites are switched and scheduled like any other.
+  const people = loadLeaders().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `World Leaders: ${f.title}` })))
+  return (cached = buildIndex([...DOMAINS, ...people], registry.sites, membership, rows))
 }
 
 /** How many links a website has in the sources, and whether any is an India source. Empty when the sources file is not there. */

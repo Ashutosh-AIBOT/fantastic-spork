@@ -972279,33 +972279,33 @@
         "error": null
       }
     ],
-    "wl-elon-musk-news": [
+    "wl-elon-musk-hn": [
       {
-        "id": "wl-elon-musk-news-1000-5",
-        "name": "Elon Musk: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Elon%20Musk%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-elon-musk-hn-1000-5",
+        "name": "Elon Musk: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Elon%20Musk%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-elon-musk-wikipedia": [
+    "wl-elon-musk-edits": [
       {
-        "id": "wl-elon-musk-wikipedia-1000-5",
-        "name": "Elon Musk: Wikipedia (recent changes)",
+        "id": "wl-elon-musk-edits-1000-5",
+        "name": "Elon Musk: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Elon_Musk",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -972407,33 +972407,33 @@
         "error": null
       }
     ],
-    "wl-jensen-huang-news": [
+    "wl-jensen-huang-hn": [
       {
-        "id": "wl-jensen-huang-news-1001-5",
-        "name": "Jensen Huang: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Jensen%20Huang%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-jensen-huang-hn-1001-5",
+        "name": "Jensen Huang: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Jensen%20Huang%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-jensen-huang-wikipedia": [
+    "wl-jensen-huang-edits": [
       {
-        "id": "wl-jensen-huang-wikipedia-1001-5",
-        "name": "Jensen Huang: Wikipedia (recent changes)",
+        "id": "wl-jensen-huang-edits-1001-5",
+        "name": "Jensen Huang: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -972567,33 +972567,33 @@
         "error": null
       }
     ],
-    "wl-sam-altman-news": [
+    "wl-sam-altman-hn": [
       {
-        "id": "wl-sam-altman-news-1002-5",
-        "name": "Sam Altman: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Sam%20Altman%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-sam-altman-hn-1002-5",
+        "name": "Sam Altman: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Sam%20Altman%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-sam-altman-wikipedia": [
+    "wl-sam-altman-edits": [
       {
-        "id": "wl-sam-altman-wikipedia-1002-5",
-        "name": "Sam Altman: Wikipedia (recent changes)",
+        "id": "wl-sam-altman-edits-1002-5",
+        "name": "Sam Altman: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Sam_Altman",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -972727,33 +972727,33 @@
         "error": null
       }
     ],
-    "wl-mark-zuckerberg-news": [
+    "wl-mark-zuckerberg-hn": [
       {
-        "id": "wl-mark-zuckerberg-news-1003-5",
-        "name": "Mark Zuckerberg: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Mark%20Zuckerberg%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-mark-zuckerberg-hn-1003-5",
+        "name": "Mark Zuckerberg: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Mark%20Zuckerberg%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-mark-zuckerberg-wikipedia": [
+    "wl-mark-zuckerberg-edits": [
       {
-        "id": "wl-mark-zuckerberg-wikipedia-1003-5",
-        "name": "Mark Zuckerberg: Wikipedia (recent changes)",
+        "id": "wl-mark-zuckerberg-edits-1003-5",
+        "name": "Mark Zuckerberg: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -972855,33 +972855,33 @@
         "error": null
       }
     ],
-    "wl-jeff-bezos-news": [
+    "wl-jeff-bezos-hn": [
       {
-        "id": "wl-jeff-bezos-news-1004-5",
-        "name": "Jeff Bezos: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Jeff%20Bezos%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-jeff-bezos-hn-1004-5",
+        "name": "Jeff Bezos: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Jeff%20Bezos%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-jeff-bezos-wikipedia": [
+    "wl-jeff-bezos-edits": [
       {
-        "id": "wl-jeff-bezos-wikipedia-1004-5",
-        "name": "Jeff Bezos: Wikipedia (recent changes)",
+        "id": "wl-jeff-bezos-edits-1004-5",
+        "name": "Jeff Bezos: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -972999,33 +972999,33 @@
         "error": null
       }
     ],
-    "wl-sundar-pichai-news": [
+    "wl-sundar-pichai-hn": [
       {
-        "id": "wl-sundar-pichai-news-1005-5",
-        "name": "Sundar Pichai: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Sundar%20Pichai%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-sundar-pichai-hn-1005-5",
+        "name": "Sundar Pichai: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Sundar%20Pichai%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-sundar-pichai-wikipedia": [
+    "wl-sundar-pichai-edits": [
       {
-        "id": "wl-sundar-pichai-wikipedia-1005-5",
-        "name": "Sundar Pichai: Wikipedia (recent changes)",
+        "id": "wl-sundar-pichai-edits-1005-5",
+        "name": "Sundar Pichai: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Sundar_Pichai",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973143,33 +973143,33 @@
         "error": null
       }
     ],
-    "wl-satya-nadella-news": [
+    "wl-satya-nadella-hn": [
       {
-        "id": "wl-satya-nadella-news-1006-5",
-        "name": "Satya Nadella: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Satya%20Nadella%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-satya-nadella-hn-1006-5",
+        "name": "Satya Nadella: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Satya%20Nadella%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-satya-nadella-wikipedia": [
+    "wl-satya-nadella-edits": [
       {
-        "id": "wl-satya-nadella-wikipedia-1006-5",
-        "name": "Satya Nadella: Wikipedia (recent changes)",
+        "id": "wl-satya-nadella-edits-1006-5",
+        "name": "Satya Nadella: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Satya_Nadella",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973271,33 +973271,33 @@
         "error": null
       }
     ],
-    "wl-tim-cook-news": [
+    "wl-tim-cook-hn": [
       {
-        "id": "wl-tim-cook-news-1007-5",
-        "name": "Tim Cook: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Tim%20Cook%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-tim-cook-hn-1007-5",
+        "name": "Tim Cook: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Tim%20Cook%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-tim-cook-wikipedia": [
+    "wl-tim-cook-edits": [
       {
-        "id": "wl-tim-cook-wikipedia-1007-5",
-        "name": "Tim Cook: Wikipedia (recent changes)",
+        "id": "wl-tim-cook-edits-1007-5",
+        "name": "Tim Cook: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Tim_Cook",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973495,33 +973495,33 @@
         "error": null
       }
     ],
-    "wl-bill-gates-news": [
+    "wl-bill-gates-hn": [
       {
-        "id": "wl-bill-gates-news-1008-5",
-        "name": "Bill Gates: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Bill%20Gates%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-bill-gates-hn-1008-5",
+        "name": "Bill Gates: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Bill%20Gates%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-bill-gates-wikipedia": [
+    "wl-bill-gates-edits": [
       {
-        "id": "wl-bill-gates-wikipedia-1008-5",
-        "name": "Bill Gates: Wikipedia (recent changes)",
+        "id": "wl-bill-gates-edits-1008-5",
+        "name": "Bill Gates: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Bill_Gates",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973607,33 +973607,33 @@
         "error": null
       }
     ],
-    "wl-warren-buffett-news": [
+    "wl-warren-buffett-hn": [
       {
-        "id": "wl-warren-buffett-news-1009-5",
-        "name": "Warren Buffett: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Warren%20Buffett%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-warren-buffett-hn-1009-5",
+        "name": "Warren Buffett: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Warren%20Buffett%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-warren-buffett-wikipedia": [
+    "wl-warren-buffett-edits": [
       {
-        "id": "wl-warren-buffett-wikipedia-1009-5",
-        "name": "Warren Buffett: Wikipedia (recent changes)",
+        "id": "wl-warren-buffett-edits-1009-5",
+        "name": "Warren Buffett: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973735,33 +973735,33 @@
         "error": null
       }
     ],
-    "wl-larry-ellison-news": [
+    "wl-larry-ellison-hn": [
       {
-        "id": "wl-larry-ellison-news-1010-5",
-        "name": "Larry Ellison: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Larry%20Ellison%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-larry-ellison-hn-1010-5",
+        "name": "Larry Ellison: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Larry%20Ellison%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-larry-ellison-wikipedia": [
+    "wl-larry-ellison-edits": [
       {
-        "id": "wl-larry-ellison-wikipedia-1010-5",
-        "name": "Larry Ellison: Wikipedia (recent changes)",
+        "id": "wl-larry-ellison-edits-1010-5",
+        "name": "Larry Ellison: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973863,33 +973863,33 @@
         "error": null
       }
     ],
-    "wl-lisa-su-news": [
+    "wl-lisa-su-hn": [
       {
-        "id": "wl-lisa-su-news-1011-5",
-        "name": "Lisa Su: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Lisa%20Su%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-lisa-su-hn-1011-5",
+        "name": "Lisa Su: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Lisa%20Su%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-lisa-su-wikipedia": [
+    "wl-lisa-su-edits": [
       {
-        "id": "wl-lisa-su-wikipedia-1011-5",
-        "name": "Lisa Su: Wikipedia (recent changes)",
+        "id": "wl-lisa-su-edits-1011-5",
+        "name": "Lisa Su: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Lisa_Su",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -973975,33 +973975,33 @@
         "error": null
       }
     ],
-    "wl-demis-hassabis-news": [
+    "wl-demis-hassabis-hn": [
       {
-        "id": "wl-demis-hassabis-news-1012-5",
-        "name": "Demis Hassabis: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Demis%20Hassabis%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-demis-hassabis-hn-1012-5",
+        "name": "Demis Hassabis: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Demis%20Hassabis%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-demis-hassabis-wikipedia": [
+    "wl-demis-hassabis-edits": [
       {
-        "id": "wl-demis-hassabis-wikipedia-1012-5",
-        "name": "Demis Hassabis: Wikipedia (recent changes)",
+        "id": "wl-demis-hassabis-edits-1012-5",
+        "name": "Demis Hassabis: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Demis_Hassabis",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974103,33 +974103,33 @@
         "error": null
       }
     ],
-    "wl-dario-amodei-news": [
+    "wl-dario-amodei-hn": [
       {
-        "id": "wl-dario-amodei-news-1013-5",
-        "name": "Dario Amodei: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Dario%20Amodei%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-dario-amodei-hn-1013-5",
+        "name": "Dario Amodei: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Dario%20Amodei%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-dario-amodei-wikipedia": [
+    "wl-dario-amodei-edits": [
       {
-        "id": "wl-dario-amodei-wikipedia-1013-5",
-        "name": "Dario Amodei: Wikipedia (recent changes)",
+        "id": "wl-dario-amodei-edits-1013-5",
+        "name": "Dario Amodei: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Dario_Amodei",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974247,33 +974247,33 @@
         "error": null
       }
     ],
-    "wl-aravind-srinivas-news": [
+    "wl-aravind-srinivas-hn": [
       {
-        "id": "wl-aravind-srinivas-news-1014-5",
-        "name": "Aravind Srinivas: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Aravind%20Srinivas%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-aravind-srinivas-hn-1014-5",
+        "name": "Aravind Srinivas: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Aravind%20Srinivas%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-aravind-srinivas-wikipedia": [
+    "wl-aravind-srinivas-edits": [
       {
-        "id": "wl-aravind-srinivas-wikipedia-1014-5",
-        "name": "Aravind Srinivas: Wikipedia (recent changes)",
+        "id": "wl-aravind-srinivas-edits-1014-5",
+        "name": "Aravind Srinivas: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974375,33 +974375,33 @@
         "error": null
       }
     ],
-    "wl-masayoshi-son-news": [
+    "wl-masayoshi-son-hn": [
       {
-        "id": "wl-masayoshi-son-news-1015-5",
-        "name": "Masayoshi Son: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Masayoshi%20Son%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-masayoshi-son-hn-1015-5",
+        "name": "Masayoshi Son: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Masayoshi%20Son%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-masayoshi-son-wikipedia": [
+    "wl-masayoshi-son-edits": [
       {
-        "id": "wl-masayoshi-son-wikipedia-1015-5",
-        "name": "Masayoshi Son: Wikipedia (recent changes)",
+        "id": "wl-masayoshi-son-edits-1015-5",
+        "name": "Masayoshi Son: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974567,33 +974567,33 @@
         "error": null
       }
     ],
-    "wl-narendra-modi-news": [
+    "wl-narendra-modi-hn": [
       {
-        "id": "wl-narendra-modi-news-1016-5",
-        "name": "Narendra Modi: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Narendra%20Modi%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-narendra-modi-hn-1016-5",
+        "name": "Narendra Modi: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Narendra%20Modi%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-narendra-modi-wikipedia": [
+    "wl-narendra-modi-edits": [
       {
-        "id": "wl-narendra-modi-wikipedia-1016-5",
-        "name": "Narendra Modi: Wikipedia (recent changes)",
+        "id": "wl-narendra-modi-edits-1016-5",
+        "name": "Narendra Modi: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Narendra_Modi",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974759,33 +974759,33 @@
         "error": null
       }
     ],
-    "wl-donald-trump-news": [
+    "wl-donald-trump-hn": [
       {
-        "id": "wl-donald-trump-news-1017-5",
-        "name": "Donald Trump: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Donald%20Trump%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-donald-trump-hn-1017-5",
+        "name": "Donald Trump: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Donald%20Trump%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-donald-trump-wikipedia": [
+    "wl-donald-trump-edits": [
       {
-        "id": "wl-donald-trump-wikipedia-1017-5",
-        "name": "Donald Trump: Wikipedia (recent changes)",
+        "id": "wl-donald-trump-edits-1017-5",
+        "name": "Donald Trump: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Donald_Trump",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974871,33 +974871,33 @@
         "error": null
       }
     ],
-    "wl-xi-jinping-news": [
+    "wl-xi-jinping-hn": [
       {
-        "id": "wl-xi-jinping-news-1018-5",
-        "name": "Xi Jinping: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Xi%20Jinping%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-xi-jinping-hn-1018-5",
+        "name": "Xi Jinping: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Xi%20Jinping%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-xi-jinping-wikipedia": [
+    "wl-xi-jinping-edits": [
       {
-        "id": "wl-xi-jinping-wikipedia-1018-5",
-        "name": "Xi Jinping: Wikipedia (recent changes)",
+        "id": "wl-xi-jinping-edits-1018-5",
+        "name": "Xi Jinping: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -974999,33 +974999,33 @@
         "error": null
       }
     ],
-    "wl-vladimir-putin-news": [
+    "wl-vladimir-putin-hn": [
       {
-        "id": "wl-vladimir-putin-news-1019-5",
-        "name": "Vladimir Putin: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Vladimir%20Putin%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-vladimir-putin-hn-1019-5",
+        "name": "Vladimir Putin: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Vladimir%20Putin%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-vladimir-putin-wikipedia": [
+    "wl-vladimir-putin-edits": [
       {
-        "id": "wl-vladimir-putin-wikipedia-1019-5",
-        "name": "Vladimir Putin: Wikipedia (recent changes)",
+        "id": "wl-vladimir-putin-edits-1019-5",
+        "name": "Vladimir Putin: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -975191,33 +975191,33 @@
         "error": null
       }
     ],
-    "wl-volodymyr-zelensky-news": [
+    "wl-volodymyr-zelensky-hn": [
       {
-        "id": "wl-volodymyr-zelensky-news-1020-5",
-        "name": "Volodymyr Zelensky: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Volodymyr%20Zelensky%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-volodymyr-zelensky-hn-1020-5",
+        "name": "Volodymyr Zelensky: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Volodymyr%20Zelensky%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-volodymyr-zelensky-wikipedia": [
+    "wl-volodymyr-zelensky-edits": [
       {
-        "id": "wl-volodymyr-zelensky-wikipedia-1020-5",
-        "name": "Volodymyr Zelensky: Wikipedia (recent changes)",
+        "id": "wl-volodymyr-zelensky-edits-1020-5",
+        "name": "Volodymyr Zelensky: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -975303,33 +975303,33 @@
         "error": null
       }
     ],
-    "wl-mukesh-ambani-news": [
+    "wl-mukesh-ambani-hn": [
       {
-        "id": "wl-mukesh-ambani-news-1021-5",
-        "name": "Mukesh Ambani: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Mukesh%20Ambani%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-mukesh-ambani-hn-1021-5",
+        "name": "Mukesh Ambani: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Mukesh%20Ambani%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-mukesh-ambani-wikipedia": [
+    "wl-mukesh-ambani-edits": [
       {
-        "id": "wl-mukesh-ambani-wikipedia-1021-5",
-        "name": "Mukesh Ambani: Wikipedia (recent changes)",
+        "id": "wl-mukesh-ambani-edits-1021-5",
+        "name": "Mukesh Ambani: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -975431,33 +975431,33 @@
         "error": null
       }
     ],
-    "wl-gautam-adani-news": [
+    "wl-gautam-adani-hn": [
       {
-        "id": "wl-gautam-adani-news-1022-5",
-        "name": "Gautam Adani: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Gautam%20Adani%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-gautam-adani-hn-1022-5",
+        "name": "Gautam Adani: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Gautam%20Adani%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-gautam-adani-wikipedia": [
+    "wl-gautam-adani-edits": [
       {
-        "id": "wl-gautam-adani-wikipedia-1022-5",
-        "name": "Gautam Adani: Wikipedia (recent changes)",
+        "id": "wl-gautam-adani-edits-1022-5",
+        "name": "Gautam Adani: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -975559,33 +975559,33 @@
         "error": null
       }
     ],
-    "wl-ratan-tata-news": [
+    "wl-ratan-tata-hn": [
       {
-        "id": "wl-ratan-tata-news-1023-5",
-        "name": "Ratan Tata: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Ratan%20Tata%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-ratan-tata-hn-1023-5",
+        "name": "Ratan Tata: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Ratan%20Tata%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-ratan-tata-wikipedia": [
+    "wl-ratan-tata-edits": [
       {
-        "id": "wl-ratan-tata-wikipedia-1023-5",
-        "name": "Ratan Tata: Wikipedia (recent changes)",
+        "id": "wl-ratan-tata-edits-1023-5",
+        "name": "Ratan Tata: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Ratan_Tata",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -975703,33 +975703,33 @@
         "error": null
       }
     ],
-    "wl-shah-rukh-khan-news": [
+    "wl-shah-rukh-khan-hn": [
       {
-        "id": "wl-shah-rukh-khan-news-1024-5",
-        "name": "Shah Rukh Khan: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Shah%20Rukh%20Khan%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-shah-rukh-khan-hn-1024-5",
+        "name": "Shah Rukh Khan: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Shah%20Rukh%20Khan%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-shah-rukh-khan-wikipedia": [
+    "wl-shah-rukh-khan-edits": [
       {
-        "id": "wl-shah-rukh-khan-wikipedia-1024-5",
-        "name": "Shah Rukh Khan: Wikipedia (recent changes)",
+        "id": "wl-shah-rukh-khan-edits-1024-5",
+        "name": "Shah Rukh Khan: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -975863,33 +975863,33 @@
         "error": null
       }
     ],
-    "wl-virat-kohli-news": [
+    "wl-virat-kohli-hn": [
       {
-        "id": "wl-virat-kohli-news-1025-5",
-        "name": "Virat Kohli: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Virat%20Kohli%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-virat-kohli-hn-1025-5",
+        "name": "Virat Kohli: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Virat%20Kohli%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-virat-kohli-wikipedia": [
+    "wl-virat-kohli-edits": [
       {
-        "id": "wl-virat-kohli-wikipedia-1025-5",
-        "name": "Virat Kohli: Wikipedia (recent changes)",
+        "id": "wl-virat-kohli-edits-1025-5",
+        "name": "Virat Kohli: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Virat_Kohli",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -976039,33 +976039,33 @@
         "error": null
       }
     ],
-    "wl-lionel-messi-news": [
+    "wl-lionel-messi-hn": [
       {
-        "id": "wl-lionel-messi-news-1026-5",
-        "name": "Lionel Messi: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Lionel%20Messi%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-lionel-messi-hn-1026-5",
+        "name": "Lionel Messi: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Lionel%20Messi%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-lionel-messi-wikipedia": [
+    "wl-lionel-messi-edits": [
       {
-        "id": "wl-lionel-messi-wikipedia-1026-5",
-        "name": "Lionel Messi: Wikipedia (recent changes)",
+        "id": "wl-lionel-messi-edits-1026-5",
+        "name": "Lionel Messi: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -976215,33 +976215,33 @@
         "error": null
       }
     ],
-    "wl-cristiano-ronaldo-news": [
+    "wl-cristiano-ronaldo-hn": [
       {
-        "id": "wl-cristiano-ronaldo-news-1027-5",
-        "name": "Cristiano Ronaldo: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Cristiano%20Ronaldo%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-cristiano-ronaldo-hn-1027-5",
+        "name": "Cristiano Ronaldo: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Cristiano%20Ronaldo%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-cristiano-ronaldo-wikipedia": [
+    "wl-cristiano-ronaldo-edits": [
       {
-        "id": "wl-cristiano-ronaldo-wikipedia-1027-5",
-        "name": "Cristiano Ronaldo: Wikipedia (recent changes)",
+        "id": "wl-cristiano-ronaldo-edits-1027-5",
+        "name": "Cristiano Ronaldo: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -976407,33 +976407,33 @@
         "error": null
       }
     ],
-    "wl-taylor-swift-news": [
+    "wl-taylor-swift-hn": [
       {
-        "id": "wl-taylor-swift-news-1028-5",
-        "name": "Taylor Swift: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22Taylor%20Swift%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-taylor-swift-hn-1028-5",
+        "name": "Taylor Swift: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22Taylor%20Swift%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-taylor-swift-wikipedia": [
+    "wl-taylor-swift-edits": [
       {
-        "id": "wl-taylor-swift-wikipedia-1028-5",
-        "name": "Taylor Swift: Wikipedia (recent changes)",
+        "id": "wl-taylor-swift-edits-1028-5",
+        "name": "Taylor Swift: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/Taylor_Swift",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -976599,33 +976599,33 @@
         "error": null
       }
     ],
-    "wl-mrbeast-news": [
+    "wl-mrbeast-hn": [
       {
-        "id": "wl-mrbeast-news-1029-5",
-        "name": "MrBeast: news (Google News)",
-        "url": "https://news.google.com/rss/search?q=%22MrBeast%22&hl=en-US&gl=US&ceid=US:en",
-        "use": "The newest news about the person",
+        "id": "wl-mrbeast-hn-1029-5",
+        "name": "MrBeast: Hacker News mentions",
+        "url": "https://hn.algolia.com/?q=%22MrBeast%22",
+        "use": "The newest Hacker News stories that name the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null
       }
     ],
-    "wl-mrbeast-wikipedia": [
+    "wl-mrbeast-edits": [
       {
-        "id": "wl-mrbeast-wikipedia-1029-5",
-        "name": "MrBeast: Wikipedia (recent changes)",
+        "id": "wl-mrbeast-edits-1029-5",
+        "name": "MrBeast: Wikipedia edits",
         "url": "https://en.wikipedia.org/wiki/MrBeast",
-        "use": "Recent edits of the article: what changed about the person",
+        "use": "The latest edits of the article: what people just changed about the person",
         "section": "5. News and trending now",
         "sectionKind": "person",
         "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "feed",
+        "methodHint": "api",
         "rung": null,
         "lastRunAt": null,
         "error": null

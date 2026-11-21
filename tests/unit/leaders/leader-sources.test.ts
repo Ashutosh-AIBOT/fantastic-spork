@@ -12,7 +12,7 @@ describe('the websites of a researched person', () => {
     expect(by['wl-ada-lovelace-youtube']!.hint).toEqual({ feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC123' })
     expect(by['wl-ada-lovelace-github']!.hint).toEqual({ feedUrl: 'https://github.com/ada.atom' }); expect(by['wl-ada-lovelace-mastodon']!.hint).toEqual({ feedUrl: 'https://mastodon.social/@ada.rss' }); expect(by['wl-ada-lovelace-bluesky']!.hint).toEqual({ feedUrl: 'https://bsky.app/profile/ada.bsky.social/rss' })
     expect(by['wl-ada-lovelace-x']).toMatchObject({ status: 'tool', host: 'x.com' }); expect(String(by['wl-ada-lovelace-x']!.hint!.reason)).toContain('Not read'); expect(by['wl-ada-lovelace-instagram']!.status).toBe('tool')
-    expect(by['wl-ada-lovelace-news']).toMatchObject({ section: SECTIONS.news, host: 'news.google.com' }); expect(by['wl-ada-lovelace-views']!.status).toBe('pending')
+    expect(by['wl-ada-lovelace-hn']).toMatchObject({ section: SECTIONS.news, host: 'hn.algolia.com' }); expect(by['wl-ada-lovelace-edits']!.section).toBe(SECTIONS.news); expect(by['wl-ada-lovelace-views']!.status).toBe('pending'); expect(by['wl-ada-lovelace-news']).toBeUndefined() // Google News forbids automated reading
     expect(by['wl-ada-lovelace-site']).toMatchObject({ host: 'ada.example.org', section: SECTIONS.social })
   })
   it('adds the websites and one link on each card once; a second run adds nothing; a person without handles still has the researched cards and the news', () => {
@@ -20,7 +20,7 @@ describe('the websites of a researched person', () => {
     expect(first.sites).toBeGreaterThan(8); expect(first.rows).toBe(first.sites); expect(rows.every((r) => new RegExp(`-${BASE}-\\d+$`).test(r.id))).toBe(true)
     expect(merge(b)).toEqual({ sites: 0, rows: 0 })
     const bare = book(); bare.leaders.people['ada-lovelace'] = { name: 'Ada', wikidata: 'Q1', wikipedia: null, handles: {} }; const ids = sitesOf(bare.leaders.people['ada-lovelace'], 'ada-lovelace').map((x) => x.id)
-    expect(ids).toEqual(['wl-ada-lovelace-life', 'wl-ada-lovelace-business', 'wl-ada-lovelace-study', 'wl-ada-lovelace-news'])
+    expect(ids).toEqual(['wl-ada-lovelace-life', 'wl-ada-lovelace-business', 'wl-ada-lovelace-study', 'wl-ada-lovelace-hn'])
   })
 })
 
