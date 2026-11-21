@@ -1,573 +1,1075 @@
 {
- "sections": [
-  {
-   "section": "14. Science and discovery (space, physics, the universe)",
-   "sites": [
+  "sections": [
     {
-     "name": "NASA",
-     "url": "https://www.nasa.gov/",
-     "feed": "https://www.nasa.gov/feed/",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "14. Science and discovery (space, physics, the universe)",
+      "sites": [
+        {
+          "name": "NASA",
+          "url": "https://www.nasa.gov/",
+          "feed": "https://www.nasa.gov/feed/",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "NASA Science",
+          "url": "https://science.nasa.gov/",
+          "feed": "https://science.nasa.gov/feed/",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Space.com",
+          "url": "https://www.space.com/",
+          "feed": "https://www.space.com/feeds/all",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Phys.org",
+          "url": "https://phys.org/",
+          "feed": "https://phys.org/rss-feed/",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/",
+          "feed": "https://www.sciencedaily.com/rss/all.xml",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Quanta Magazine",
+          "url": "https://www.quantamagazine.org/",
+          "feed": "https://www.quantamagazine.org/feed/",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Nature news",
+          "url": "https://www.nature.com/nature/news",
+          "feed": "https://www.nature.com/nature.rss",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Science (AAAS) news",
+          "url": "https://www.science.org/news",
+          "feed": "https://www.science.org/rss/news_current.xml",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Universe Today",
+          "url": "https://www.universetoday.com/",
+          "feed": "https://www.universetoday.com/feed",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Live Science",
+          "url": "https://www.livescience.com/",
+          "feed": "https://www.livescience.com/feeds/all",
+          "use": "New discoveries in space, physics and the universe"
+        },
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com/",
+          "feed": "https://www.scientificamerican.com/platform/syndication/rss/",
+          "use": "New discoveries in space, physics and the universe"
+        }
+      ]
     },
     {
-     "name": "NASA Science",
-     "url": "https://science.nasa.gov/",
-     "feed": "https://science.nasa.gov/feed/",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "15. Biology, health and longevity research",
+      "sites": [
+        {
+          "name": "bioRxiv",
+          "url": "https://www.biorxiv.org/",
+          "feed": "https://connect.biorxiv.org/biorxiv_xml.php?subject=all",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "medRxiv",
+          "url": "https://www.medrxiv.org/",
+          "feed": "https://connect.medrxiv.org/medrxiv_xml.php?subject=all",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Fight Aging!",
+          "url": "https://www.fightaging.org/",
+          "feed": "https://www.fightaging.org/feed/",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Lifespan.io",
+          "url": "https://www.lifespan.io/",
+          "feed": "https://www.lifespan.io/feed/",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "STAT News",
+          "url": "https://www.statnews.com/",
+          "feed": "https://www.statnews.com/feed/",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Nature Medicine",
+          "url": "https://www.nature.com/nm/",
+          "feed": "https://www.nature.com/nm.rss",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Nature Aging",
+          "url": "https://www.nature.com/nataging/",
+          "feed": "https://www.nature.com/nataging.rss",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Cell",
+          "url": "https://www.cell.com/cell/home",
+          "feed": "https://www.cell.com/cell/current.rss",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "GEN",
+          "url": "https://www.genengnews.com/",
+          "feed": "https://www.genengnews.com/feed/",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Buck Institute",
+          "url": "https://www.buckinstitute.org/",
+          "feed": "https://www.buckinstitute.org/feed/",
+          "use": "New research in biology, medicine and longevity"
+        },
+        {
+          "name": "Nature Biotechnology",
+          "url": "https://www.nature.com/nbt/",
+          "feed": "https://www.nature.com/nbt.rss",
+          "use": "New research in biology, medicine and longevity"
+        }
+      ]
     },
     {
-     "name": "Space.com",
-     "url": "https://www.space.com/",
-     "feed": "https://www.space.com/feeds/all",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "16. Latest technology and hardware",
+      "sites": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/",
+          "feed": "https://www.theverge.com/rss/index.xml",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "Ars Technica",
+          "url": "https://arstechnica.com/",
+          "feed": "https://feeds.arstechnica.com/arstechnica/index",
+          "use": "The latest in technology, hardware and engineering",
+          "also": [
+            "2. AI trends (models, papers, tools)"
+          ]
+        },
+        {
+          "name": "Wired",
+          "url": "https://www.wired.com/",
+          "feed": "https://www.wired.com/feed/rss",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/",
+          "feed": "https://spectrum.ieee.org/feeds/feed.rss",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/",
+          "feed": "https://www.technologyreview.com/feed/",
+          "use": "The latest in technology, hardware and engineering",
+          "also": [
+            "2. AI trends (models, papers, tools)"
+          ]
+        },
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com/",
+          "feed": "https://hackaday.com/blog/feed/",
+          "use": "The latest in technology, hardware and engineering",
+          "also": [
+            "7. Developer and GitHub trends"
+          ]
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/",
+          "feed": "https://www.tomshardware.com/feeds/all",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "Engadget",
+          "url": "https://www.engadget.com/",
+          "feed": "https://www.engadget.com/rss.xml",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "The Robot Report",
+          "url": "https://www.therobotreport.com/",
+          "feed": "https://www.therobotreport.com/feed/",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "The Quantum Insider",
+          "url": "https://thequantuminsider.com/",
+          "feed": "https://thequantuminsider.com/feed/",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/",
+          "feed": "https://techcrunch.com/feed/",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "VentureBeat",
+          "url": "https://venturebeat.com/",
+          "feed": "https://venturebeat.com/feed/",
+          "use": "The latest in technology, hardware and engineering",
+          "also": [
+            "2. AI trends (models, papers, tools)"
+          ]
+        },
+        {
+          "name": "ZDNet",
+          "url": "https://www.zdnet.com/",
+          "feed": "https://www.zdnet.com/news/rss.xml",
+          "use": "The latest in technology, hardware and engineering"
+        },
+        {
+          "name": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/",
+          "feed": "https://semiengineering.com/feed/",
+          "use": "The latest in technology, hardware and engineering"
+        }
+      ]
     },
     {
-     "name": "Phys.org",
-     "url": "https://phys.org/",
-     "feed": "https://phys.org/rss-feed/",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "17. Climate, energy and the planet",
+      "sites": [
+        {
+          "name": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/",
+          "feed": "https://www.carbonbrief.org/feed/",
+          "use": "Climate, energy and environment news and research"
+        },
+        {
+          "name": "CleanTechnica",
+          "url": "https://cleantechnica.com/",
+          "feed": "https://cleantechnica.com/feed/",
+          "use": "Climate, energy and environment news and research"
+        },
+        {
+          "name": "Electrek",
+          "url": "https://electrek.co/",
+          "feed": "https://electrek.co/feed/",
+          "use": "Climate, energy and environment news and research"
+        },
+        {
+          "name": "Canary Media",
+          "url": "https://www.canarymedia.com/",
+          "feed": "https://www.canarymedia.com/rss.xml",
+          "use": "Climate, energy and environment news and research"
+        },
+        {
+          "name": "Inside Climate News",
+          "url": "https://insideclimatenews.org/",
+          "feed": "https://insideclimatenews.org/feed/",
+          "use": "Climate, energy and environment news and research"
+        },
+        {
+          "name": "Mongabay",
+          "url": "https://news.mongabay.com/",
+          "feed": "https://news.mongabay.com/feed/",
+          "use": "Climate, energy and environment news and research"
+        },
+        {
+          "name": "Grist",
+          "url": "https://grist.org/",
+          "feed": "https://grist.org/feed/",
+          "use": "Climate, energy and environment news and research"
+        }
+      ]
     },
     {
-     "name": "ScienceDaily",
-     "url": "https://www.sciencedaily.com/",
-     "feed": "https://www.sciencedaily.com/rss/all.xml",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "18. World issues and where the world is heading",
+      "sites": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/",
+          "feed": "https://www.aljazeera.com/xml/rss/all.xml",
+          "use": "Where the world is heading: politics, conflicts and global issues",
+          "also": [
+            "5. News trends (what's in the news now)"
+          ]
+        },
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/world",
+          "feed": "https://www.theguardian.com/world/rss",
+          "use": "Where the world is heading: politics, conflicts and global issues",
+          "also": [
+            "5. News trends (what's in the news now)"
+          ]
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.com/news/world",
+          "feed": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "use": "Where the world is heading: politics, conflicts and global issues"
+        },
+        {
+          "name": "Foreign Policy",
+          "url": "https://foreignpolicy.com/",
+          "feed": "https://foreignpolicy.com/feed/",
+          "use": "Where the world is heading: politics, conflicts and global issues"
+        },
+        {
+          "name": "Our World in Data",
+          "url": "https://ourworldindata.org/",
+          "feed": "https://ourworldindata.org/atom.xml",
+          "use": "Where the world is heading: politics, conflicts and global issues"
+        },
+        {
+          "name": "Crisis Group",
+          "url": "https://www.crisisgroup.org/",
+          "feed": "https://www.crisisgroup.org/rss",
+          "use": "Where the world is heading: politics, conflicts and global issues"
+        },
+        {
+          "name": "The Diplomat",
+          "url": "https://thediplomat.com/",
+          "feed": "https://thediplomat.com/feed/",
+          "use": "Where the world is heading: politics, conflicts and global issues"
+        }
+      ]
     },
     {
-     "name": "Quanta Magazine",
-     "url": "https://www.quantamagazine.org/",
-     "feed": "https://www.quantamagazine.org/feed/",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "19. Work, jobs and skills of the future",
+      "sites": [
+        {
+          "name": "Fast Company",
+          "url": "https://www.fastcompany.com/",
+          "feed": "https://www.fastcompany.com/latest/rss",
+          "use": "Work, jobs and skills of the future"
+        },
+        {
+          "name": "Indeed Hiring Lab",
+          "url": "https://www.hiringlab.org/",
+          "feed": "https://www.hiringlab.org/feed/",
+          "use": "Work, jobs and skills of the future"
+        },
+        {
+          "name": "Stack Overflow Blog",
+          "url": "https://stackoverflow.blog/",
+          "feed": "https://stackoverflow.blog/feed/",
+          "use": "Work, jobs and skills of the future",
+          "also": [
+            "7. Developer and GitHub trends"
+          ]
+        },
+        {
+          "name": "MIT Sloan Review",
+          "url": "https://sloanreview.mit.edu/",
+          "feed": "https://sloanreview.mit.edu/feed/",
+          "use": "Work, jobs and skills of the future"
+        },
+        {
+          "name": "McKinsey Insights",
+          "url": "https://www.mckinsey.com/insights",
+          "feed": "https://www.mckinsey.com/insights/rss",
+          "use": "Work, jobs and skills of the future"
+        }
+      ]
     },
     {
-     "name": "Nature news",
-     "url": "https://www.nature.com/nature/news",
-     "feed": "https://www.nature.com/nature.rss",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "20. Startup gaps and unsolved problems",
+      "sites": [
+        {
+          "name": "Not Boring",
+          "url": "https://www.notboring.co/",
+          "feed": "https://www.notboring.co/feed",
+          "use": "Startup ideas, market gaps and big problems to solve",
+          "also": [
+            "8. Startup and product trends"
+          ]
+        },
+        {
+          "name": "Y Combinator blog",
+          "url": "https://www.ycombinator.com/blog",
+          "feed": "https://www.ycombinator.com/blog/rss",
+          "use": "Startup ideas, market gaps and big problems to solve"
+        },
+        {
+          "name": "Paul Graham essays",
+          "url": "https://paulgraham.com/articles.html",
+          "use": "Startup ideas, market gaps and big problems to solve"
+        },
+        {
+          "name": "Lenny's Newsletter",
+          "url": "https://www.lennysnewsletter.com/",
+          "feed": "https://www.lennysnewsletter.com/feed",
+          "use": "Startup ideas, market gaps and big problems to solve",
+          "also": [
+            "8. Startup and product trends"
+          ]
+        },
+        {
+          "name": "SaaStr",
+          "url": "https://www.saastr.com/",
+          "feed": "https://www.saastr.com/feed/",
+          "use": "Startup ideas, market gaps and big problems to solve"
+        },
+        {
+          "name": "Crunchbase News",
+          "url": "https://news.crunchbase.com/",
+          "feed": "https://news.crunchbase.com/feed/",
+          "use": "Startup ideas, market gaps and big problems to solve"
+        }
+      ]
     },
     {
-     "name": "Science (AAAS) news",
-     "url": "https://www.science.org/news",
-     "feed": "https://www.science.org/rss/news_current.xml",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "21. Content ideas: what to create now",
+      "sites": [
+        {
+          "name": "Tubefilter",
+          "url": "https://www.tubefilter.com/",
+          "feed": "https://www.tubefilter.com/feed/",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Social Media Today",
+          "url": "https://www.socialmediatoday.com/",
+          "feed": "https://www.socialmediatoday.com/feeds/news/",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Buffer",
+          "url": "https://buffer.com/resources/",
+          "feed": "https://buffer.com/resources/feed/",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Hootsuite blog",
+          "url": "https://blog.hootsuite.com/",
+          "feed": "https://blog.hootsuite.com/feed/",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Social Media Examiner",
+          "url": "https://www.socialmediaexaminer.com/",
+          "feed": "https://www.socialmediaexaminer.com/feed/",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Sprout Social",
+          "url": "https://sproutsocial.com/insights/",
+          "feed": "https://sproutsocial.com/insights/feed/",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Backlinko",
+          "url": "https://backlinko.com/",
+          "feed": "https://backlinko.com/feed",
+          "use": "What creators and marketers say works now"
+        },
+        {
+          "name": "Neil Patel",
+          "url": "https://neilpatel.com/blog/",
+          "feed": "https://neilpatel.com/blog/feed",
+          "use": "What creators and marketers say works now"
+        }
+      ]
     },
     {
-     "name": "Universe Today",
-     "url": "https://www.universetoday.com/",
-     "feed": "https://www.universetoday.com/feed",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "22. Artificial intelligence: research, models and products",
+      "sites": [
+        {
+          "name": "arXiv AI",
+          "url": "https://arxiv.org/list/cs.AI/recent",
+          "feed": "https://rss.arxiv.org/rss/cs.AI",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "arXiv Machine Learning",
+          "url": "https://arxiv.org/list/cs.LG/recent",
+          "feed": "https://rss.arxiv.org/rss/cs.LG",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/news/",
+          "feed": "https://openai.com/news/rss.xml",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Google DeepMind Blog",
+          "url": "https://deepmind.google/discover/blog/",
+          "feed": "https://deepmind.google/blog/rss.xml",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Google AI Blog",
+          "url": "https://blog.google/technology/ai/",
+          "feed": "https://blog.google/technology/ai/rss/",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog",
+          "feed": "https://huggingface.co/blog/feed.xml",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "MIT Technology Review AI",
+          "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+          "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Berkeley AI Research Blog",
+          "url": "https://bair.berkeley.edu/blog/",
+          "feed": "https://bair.berkeley.edu/blog/feed.xml",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Import AI",
+          "url": "https://importai.substack.com/",
+          "feed": "https://importai.substack.com/feed",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Latent Space",
+          "url": "https://www.latent.space/",
+          "feed": "https://www.latent.space/feed",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/",
+          "feed": "https://simonwillison.net/atom/everything/",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Synced",
+          "url": "https://syncedreview.com/",
+          "feed": "https://syncedreview.com/feed",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "The Gradient",
+          "url": "https://thegradient.pub/",
+          "feed": "https://thegradient.pub/rss/",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "Microsoft Research Blog",
+          "url": "https://www.microsoft.com/en-us/research/blog/",
+          "feed": "https://www.microsoft.com/en-us/research/feed/",
+          "use": "New AI research, models and products"
+        },
+        {
+          "name": "NVIDIA Blog",
+          "url": "https://blogs.nvidia.com/",
+          "feed": "https://blogs.nvidia.com/feed/",
+          "use": "New AI research, models and products"
+        }
+      ]
     },
     {
-     "name": "Live Science",
-     "url": "https://www.livescience.com/",
-     "feed": "https://www.livescience.com/feeds/all",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "23. Money: markets, crypto and the economy",
+      "sites": [
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/",
+          "feed": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Cointelegraph",
+          "url": "https://cointelegraph.com/",
+          "feed": "https://cointelegraph.com/rss",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/",
+          "feed": "https://feeds.marketwatch.com/marketwatch/topstories/",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "CNBC Top News",
+          "url": "https://www.cnbc.com/",
+          "feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Economic Times Markets",
+          "url": "https://economictimes.indiatimes.com/markets",
+          "feed": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Federal Reserve Press",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+          "feed": "https://www.federalreserve.gov/feeds/press_all.xml",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Our World in Data",
+          "url": "https://ourworldindata.org/",
+          "feed": "https://ourworldindata.org/atom.xml",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Bitcoin Magazine",
+          "url": "https://bitcoinmagazine.com/",
+          "feed": "https://bitcoinmagazine.com/.rss/full/",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Decrypt",
+          "url": "https://decrypt.co/",
+          "feed": "https://decrypt.co/feed",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Livemint Markets",
+          "url": "https://www.livemint.com/market",
+          "feed": "https://www.livemint.com/rss/markets",
+          "use": "What is moving in markets, crypto and the economy"
+        },
+        {
+          "name": "Calculated Risk",
+          "url": "https://www.calculatedriskblog.com/",
+          "feed": "https://www.calculatedriskblog.com/feeds/posts/default",
+          "use": "What is moving in markets, crypto and the economy"
+        }
+      ]
     },
     {
-     "name": "Scientific American",
-     "url": "https://www.scientificamerican.com/",
-     "feed": "https://www.scientificamerican.com/platform/syndication/rss/",
-     "use": "New discoveries in space, physics and the universe"
+      "section": "24. Policy, law and regulation of technology",
+      "sites": [
+        {
+          "name": "EFF Updates",
+          "url": "https://www.eff.org/updates",
+          "feed": "https://www.eff.org/rss/updates.xml",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "Ars Technica Policy",
+          "url": "https://arstechnica.com/tech-policy/",
+          "feed": "https://feeds.arstechnica.com/arstechnica/tech-policy",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "Politico Europe",
+          "url": "https://www.politico.eu/",
+          "feed": "https://www.politico.eu/feed/",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "Center for Democracy and Technology",
+          "url": "https://cdt.org/",
+          "feed": "https://cdt.org/feed/",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "MediaNama",
+          "url": "https://www.medianama.com/",
+          "feed": "https://www.medianama.com/feed/",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "Access Now",
+          "url": "https://www.accessnow.org/",
+          "feed": "https://www.accessnow.org/feed/",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "TechPolicy.Press",
+          "url": "https://www.techpolicy.press/",
+          "feed": "https://www.techpolicy.press/rss/feed.xml",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "Electronic Privacy Information Center",
+          "url": "https://epic.org/",
+          "feed": "https://epic.org/feed/",
+          "use": "New rules, laws and court cases that shape technology"
+        },
+        {
+          "name": "The Verge Policy",
+          "url": "https://www.theverge.com/policy",
+          "feed": "https://www.theverge.com/rss/policy/index.xml",
+          "use": "New rules, laws and court cases that shape technology"
+        }
+      ]
+    },
+    {
+      "section": "25. Security: breaches and new vulnerabilities",
+      "sites": [
+        {
+          "name": "Krebs on Security",
+          "url": "https://krebsonsecurity.com/",
+          "feed": "https://krebsonsecurity.com/feed/",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/",
+          "feed": "https://www.bleepingcomputer.com/feed/",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/",
+          "feed": "https://feeds.feedburner.com/TheHackersNews",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+          "feed": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "Schneier on Security",
+          "url": "https://www.schneier.com/",
+          "feed": "https://www.schneier.com/feed/atom/",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "Dark Reading",
+          "url": "https://www.darkreading.com/",
+          "feed": "https://www.darkreading.com/rss.xml",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/",
+          "feed": "https://feeds.feedburner.com/securityweek",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "Troy Hunt",
+          "url": "https://www.troyhunt.com/",
+          "feed": "https://www.troyhunt.com/rss/",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "Google Project Zero",
+          "url": "https://googleprojectzero.blogspot.com/",
+          "feed": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+          "use": "New breaches, attacks and vulnerabilities"
+        },
+        {
+          "name": "Cloudflare Blog",
+          "url": "https://blog.cloudflare.com/",
+          "feed": "https://blog.cloudflare.com/rss/",
+          "use": "New breaches, attacks and vulnerabilities"
+        }
+      ]
+    },
+    {
+      "section": "26. Public health: outbreaks and medical news",
+      "sites": [
+        {
+          "name": "WHO News",
+          "url": "https://www.who.int/news",
+          "feed": "https://www.who.int/rss-feeds/news-english.xml",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "CDC Newsroom",
+          "url": "https://www.cdc.gov/media/",
+          "feed": "https://tools.cdc.gov/api/v2/resources/media/132608.rss",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "STAT News",
+          "url": "https://www.statnews.com/",
+          "feed": "https://www.statnews.com/feed/",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "KFF Health News",
+          "url": "https://kffhealthnews.org/",
+          "feed": "https://kffhealthnews.org/feed/",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "ECDC News",
+          "url": "https://www.ecdc.europa.eu/en/news-events",
+          "feed": "https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "CIDRAP",
+          "url": "https://www.cidrap.umn.edu/",
+          "feed": "https://www.cidrap.umn.edu/rss.xml",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "Healthline News",
+          "url": "https://www.healthline.com/health-news",
+          "feed": "https://www.healthline.com/rss/health-news",
+          "use": "Outbreaks, public-health alerts and medical news"
+        },
+        {
+          "name": "BMJ",
+          "url": "https://www.bmj.com/",
+          "feed": "https://www.bmj.com/rss/recent.xml",
+          "use": "Outbreaks, public-health alerts and medical news"
+        }
+      ]
+    },
+    {
+      "section": "27. Culture: entertainment, music, games and memes",
+      "sites": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/",
+          "feed": "https://variety.com/feed/",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "The Hollywood Reporter",
+          "url": "https://www.hollywoodreporter.com/",
+          "feed": "https://www.hollywoodreporter.com/feed/",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Pitchfork",
+          "url": "https://pitchfork.com/",
+          "feed": "https://pitchfork.com/feed/feed-news/rss",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Billboard",
+          "url": "https://www.billboard.com/",
+          "feed": "https://www.billboard.com/feed/",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Rolling Stone",
+          "url": "https://www.rollingstone.com/",
+          "feed": "https://www.rollingstone.com/feed/",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Polygon",
+          "url": "https://www.polygon.com/",
+          "feed": "https://www.polygon.com/rss/index.xml",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "IGN",
+          "url": "https://www.ign.com/",
+          "feed": "https://feeds.ign.com/ign/all",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Kotaku",
+          "url": "https://kotaku.com/",
+          "feed": "https://kotaku.com/rss",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Know Your Meme",
+          "url": "https://knowyourmeme.com/",
+          "feed": "https://knowyourmeme.com/newsfeed.rss",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Bandcamp Daily",
+          "url": "https://daily.bandcamp.com/",
+          "feed": "https://daily.bandcamp.com/feed",
+          "use": "What people watch, play, listen to and share"
+        },
+        {
+          "name": "Rock Paper Shotgun",
+          "url": "https://www.rockpapershotgun.com/",
+          "feed": "https://www.rockpapershotgun.com/feed",
+          "use": "What people watch, play, listen to and share"
+        }
+      ]
+    },
+    {
+      "section": "28. Education and learning",
+      "sites": [
+        {
+          "name": "EdSurge",
+          "url": "https://www.edsurge.com/",
+          "feed": "https://www.edsurge.com/articles_rss",
+          "use": "What is changing in how people learn"
+        },
+        {
+          "name": "The Hechinger Report",
+          "url": "https://hechingerreport.org/",
+          "feed": "https://hechingerreport.org/feed/",
+          "use": "What is changing in how people learn"
+        },
+        {
+          "name": "Class Central",
+          "url": "https://www.classcentral.com/report/",
+          "feed": "https://www.classcentral.com/report/feed/",
+          "use": "What is changing in how people learn"
+        },
+        {
+          "name": "freeCodeCamp News",
+          "url": "https://www.freecodecamp.org/news/",
+          "feed": "https://www.freecodecamp.org/news/rss/",
+          "use": "What is changing in how people learn"
+        },
+        {
+          "name": "The 74",
+          "url": "https://www.the74million.org/",
+          "feed": "https://www.the74million.org/feed/",
+          "use": "What is changing in how people learn"
+        }
+      ]
+    },
+    {
+      "section": "29. India and emerging markets: startups and business",
+      "sites": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/",
+          "feed": "https://inc42.com/feed/",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/",
+          "feed": "https://yourstory.com/feed",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "Rest of World",
+          "url": "https://restofworld.org/",
+          "feed": "https://restofworld.org/feed/",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "TechCabal",
+          "url": "https://techcabal.com/",
+          "feed": "https://techcabal.com/feed/",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "Moneycontrol",
+          "url": "https://www.moneycontrol.com/",
+          "feed": "https://www.moneycontrol.com/rss/latestnews.xml",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "The Ken",
+          "url": "https://the-ken.com/",
+          "feed": "https://the-ken.com/feed/",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "LatamList",
+          "url": "https://latamlist.com/",
+          "feed": "https://latamlist.com/feed/",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        },
+        {
+          "name": "Disrupt Africa",
+          "url": "https://disrupt-africa.com/",
+          "feed": "https://disrupt-africa.com/feed/",
+          "use": "Startups, funding and business in India, Africa, Asia and Latin America"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "section": "15. Biology, health and longevity research",
-   "sites": [
+  ],
+  "reuse": [
     {
-     "name": "bioRxiv",
-     "url": "https://www.biorxiv.org/",
-     "feed": "https://connect.biorxiv.org/biorxiv_xml.php?subject=all",
-     "use": "New research in biology, medicine and longevity"
+      "section": "21. Content ideas: what to create now",
+      "rows": [
+        {
+          "site": "trends-google-com",
+          "name": "Google Trends – Trending Now (US and India)",
+          "url": "https://trends.google.com/trending",
+          "use": "What people search right now, with the numbers"
+        },
+        {
+          "site": "pageviews-wmcloud-org",
+          "name": "Wikipedia Topviews",
+          "url": "https://pageviews.wmcloud.org/topviews/",
+          "use": "Most-viewed subjects on Wikipedia yesterday"
+        },
+        {
+          "site": "producthunt-com",
+          "name": "Product Hunt",
+          "url": "https://www.producthunt.com",
+          "use": "What launches and gets attention"
+        },
+        {
+          "site": "news-ycombinator-com",
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com",
+          "use": "What the tech community is talking about"
+        },
+        {
+          "site": "explodingtopics-com",
+          "name": "Exploding Topics",
+          "url": "https://explodingtopics.com",
+          "use": "Topics growing before they go mainstream"
+        },
+        {
+          "site": "treendly-com",
+          "name": "Treendly",
+          "url": "https://treendly.com",
+          "use": "Rising topics and trend graphs"
+        }
+      ]
     },
     {
-     "name": "medRxiv",
-     "url": "https://www.medrxiv.org/",
-     "feed": "https://connect.medrxiv.org/medrxiv_xml.php?subject=all",
-     "use": "New research in biology, medicine and longevity"
+      "section": "20. Startup gaps and unsolved problems",
+      "rows": [
+        {
+          "site": "producthunt-com",
+          "name": "Product Hunt",
+          "url": "https://www.producthunt.com",
+          "use": "What people launch and what is missing"
+        },
+        {
+          "site": "news-ycombinator-com",
+          "name": "Hacker News – Ask HN",
+          "url": "https://news.ycombinator.com/ask",
+          "use": "The problems and questions people ask"
+        },
+        {
+          "site": "explodingtopics-com",
+          "name": "Exploding Topics",
+          "url": "https://explodingtopics.com",
+          "use": "Topics growing before they go mainstream"
+        },
+        {
+          "site": "trustmrr-com",
+          "name": "TrustMRR",
+          "url": "https://trustmrr.com",
+          "use": "What real startups earn"
+        },
+        {
+          "site": "indiehackers-com",
+          "name": "Indie Hackers",
+          "url": "https://www.indiehackers.com",
+          "use": "What indie founders build and struggle with"
+        }
+      ]
     },
     {
-     "name": "Fight Aging!",
-     "url": "https://www.fightaging.org/",
-     "feed": "https://www.fightaging.org/feed/",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "Lifespan.io",
-     "url": "https://www.lifespan.io/",
-     "feed": "https://www.lifespan.io/feed/",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "STAT News",
-     "url": "https://www.statnews.com/",
-     "feed": "https://www.statnews.com/feed/",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "Nature Medicine",
-     "url": "https://www.nature.com/nm/",
-     "feed": "https://www.nature.com/nm.rss",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "Nature Aging",
-     "url": "https://www.nature.com/nataging/",
-     "feed": "https://www.nature.com/nataging.rss",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "Cell",
-     "url": "https://www.cell.com/cell/home",
-     "feed": "https://www.cell.com/cell/current.rss",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "GEN",
-     "url": "https://www.genengnews.com/",
-     "feed": "https://www.genengnews.com/feed/",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "Buck Institute",
-     "url": "https://www.buckinstitute.org/",
-     "feed": "https://www.buckinstitute.org/feed/",
-     "use": "New research in biology, medicine and longevity"
-    },
-    {
-     "name": "Nature Biotechnology",
-     "url": "https://www.nature.com/nbt/",
-     "feed": "https://www.nature.com/nbt.rss",
-     "use": "New research in biology, medicine and longevity"
+      "section": "18. World issues and where the world is heading",
+      "rows": [
+        {
+          "site": "bbc-com",
+          "name": "BBC News",
+          "url": "https://www.bbc.com/news",
+          "use": "Top world stories"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "section": "16. Latest technology and hardware",
-   "sites": [
-    {
-     "name": "The Verge",
-     "url": "https://www.theverge.com/",
-     "feed": "https://www.theverge.com/rss/index.xml",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "Ars Technica",
-     "url": "https://arstechnica.com/",
-     "feed": "https://feeds.arstechnica.com/arstechnica/index",
-     "use": "The latest in technology, hardware and engineering",
-     "also": [
-      "2. AI trends (models, papers, tools)"
-     ]
-    },
-    {
-     "name": "Wired",
-     "url": "https://www.wired.com/",
-     "feed": "https://www.wired.com/feed/rss",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "IEEE Spectrum",
-     "url": "https://spectrum.ieee.org/",
-     "feed": "https://spectrum.ieee.org/feeds/feed.rss",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "MIT Technology Review",
-     "url": "https://www.technologyreview.com/",
-     "feed": "https://www.technologyreview.com/feed/",
-     "use": "The latest in technology, hardware and engineering",
-     "also": [
-      "2. AI trends (models, papers, tools)"
-     ]
-    },
-    {
-     "name": "Hackaday",
-     "url": "https://hackaday.com/",
-     "feed": "https://hackaday.com/blog/feed/",
-     "use": "The latest in technology, hardware and engineering",
-     "also": [
-      "7. Developer and GitHub trends"
-     ]
-    },
-    {
-     "name": "Tom's Hardware",
-     "url": "https://www.tomshardware.com/",
-     "feed": "https://www.tomshardware.com/feeds/all",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "Engadget",
-     "url": "https://www.engadget.com/",
-     "feed": "https://www.engadget.com/rss.xml",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "The Robot Report",
-     "url": "https://www.therobotreport.com/",
-     "feed": "https://www.therobotreport.com/feed/",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "The Quantum Insider",
-     "url": "https://thequantuminsider.com/",
-     "feed": "https://thequantuminsider.com/feed/",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "TechCrunch",
-     "url": "https://techcrunch.com/",
-     "feed": "https://techcrunch.com/feed/",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "VentureBeat",
-     "url": "https://venturebeat.com/",
-     "feed": "https://venturebeat.com/feed/",
-     "use": "The latest in technology, hardware and engineering",
-     "also": [
-      "2. AI trends (models, papers, tools)"
-     ]
-    },
-    {
-     "name": "ZDNet",
-     "url": "https://www.zdnet.com/",
-     "feed": "https://www.zdnet.com/news/rss.xml",
-     "use": "The latest in technology, hardware and engineering"
-    },
-    {
-     "name": "Semiconductor Engineering",
-     "url": "https://semiengineering.com/",
-     "feed": "https://semiengineering.com/feed/",
-     "use": "The latest in technology, hardware and engineering"
-    }
-   ]
-  },
-  {
-   "section": "17. Climate, energy and the planet",
-   "sites": [
-    {
-     "name": "Carbon Brief",
-     "url": "https://www.carbonbrief.org/",
-     "feed": "https://www.carbonbrief.org/feed/",
-     "use": "Climate, energy and environment news and research"
-    },
-    {
-     "name": "CleanTechnica",
-     "url": "https://cleantechnica.com/",
-     "feed": "https://cleantechnica.com/feed/",
-     "use": "Climate, energy and environment news and research"
-    },
-    {
-     "name": "Electrek",
-     "url": "https://electrek.co/",
-     "feed": "https://electrek.co/feed/",
-     "use": "Climate, energy and environment news and research"
-    },
-    {
-     "name": "Canary Media",
-     "url": "https://www.canarymedia.com/",
-     "feed": "https://www.canarymedia.com/rss.xml",
-     "use": "Climate, energy and environment news and research"
-    },
-    {
-     "name": "Inside Climate News",
-     "url": "https://insideclimatenews.org/",
-     "feed": "https://insideclimatenews.org/feed/",
-     "use": "Climate, energy and environment news and research"
-    },
-    {
-     "name": "Mongabay",
-     "url": "https://news.mongabay.com/",
-     "feed": "https://news.mongabay.com/feed/",
-     "use": "Climate, energy and environment news and research"
-    },
-    {
-     "name": "Grist",
-     "url": "https://grist.org/",
-     "feed": "https://grist.org/feed/",
-     "use": "Climate, energy and environment news and research"
-    }
-   ]
-  },
-  {
-   "section": "18. World issues and where the world is heading",
-   "sites": [
-    {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/",
-     "feed": "https://www.aljazeera.com/xml/rss/all.xml",
-     "use": "Where the world is heading: politics, conflicts and global issues",
-     "also": [
-      "5. News trends (what's in the news now)"
-     ]
-    },
-    {
-     "name": "The Guardian World",
-     "url": "https://www.theguardian.com/world",
-     "feed": "https://www.theguardian.com/world/rss",
-     "use": "Where the world is heading: politics, conflicts and global issues",
-     "also": [
-      "5. News trends (what's in the news now)"
-     ]
-    },
-    {
-     "name": "BBC World",
-     "url": "https://www.bbc.com/news/world",
-     "feed": "https://feeds.bbci.co.uk/news/world/rss.xml",
-     "use": "Where the world is heading: politics, conflicts and global issues"
-    },
-    {
-     "name": "Foreign Policy",
-     "url": "https://foreignpolicy.com/",
-     "feed": "https://foreignpolicy.com/feed/",
-     "use": "Where the world is heading: politics, conflicts and global issues"
-    },
-    {
-     "name": "Our World in Data",
-     "url": "https://ourworldindata.org/",
-     "feed": "https://ourworldindata.org/atom.xml",
-     "use": "Where the world is heading: politics, conflicts and global issues"
-    },
-    {
-     "name": "Crisis Group",
-     "url": "https://www.crisisgroup.org/",
-     "feed": "https://www.crisisgroup.org/rss",
-     "use": "Where the world is heading: politics, conflicts and global issues"
-    },
-    {
-     "name": "The Diplomat",
-     "url": "https://thediplomat.com/",
-     "feed": "https://thediplomat.com/feed/",
-     "use": "Where the world is heading: politics, conflicts and global issues"
-    }
-   ]
-  },
-  {
-   "section": "19. Work, jobs and skills of the future",
-   "sites": [
-    {
-     "name": "Fast Company",
-     "url": "https://www.fastcompany.com/",
-     "feed": "https://www.fastcompany.com/latest/rss",
-     "use": "Work, jobs and skills of the future"
-    },
-    {
-     "name": "Indeed Hiring Lab",
-     "url": "https://www.hiringlab.org/",
-     "feed": "https://www.hiringlab.org/feed/",
-     "use": "Work, jobs and skills of the future"
-    },
-    {
-     "name": "Stack Overflow Blog",
-     "url": "https://stackoverflow.blog/",
-     "feed": "https://stackoverflow.blog/feed/",
-     "use": "Work, jobs and skills of the future",
-     "also": [
-      "7. Developer and GitHub trends"
-     ]
-    },
-    {
-     "name": "MIT Sloan Review",
-     "url": "https://sloanreview.mit.edu/",
-     "feed": "https://sloanreview.mit.edu/feed/",
-     "use": "Work, jobs and skills of the future"
-    },
-    {
-     "name": "McKinsey Insights",
-     "url": "https://www.mckinsey.com/insights",
-     "feed": "https://www.mckinsey.com/insights/rss",
-     "use": "Work, jobs and skills of the future"
-    }
-   ]
-  },
-  {
-   "section": "20. Startup gaps and unsolved problems",
-   "sites": [
-    {
-     "name": "Not Boring",
-     "url": "https://www.notboring.co/",
-     "feed": "https://www.notboring.co/feed",
-     "use": "Startup ideas, market gaps and big problems to solve",
-     "also": [
-      "8. Startup and product trends"
-     ]
-    },
-    {
-     "name": "Y Combinator blog",
-     "url": "https://www.ycombinator.com/blog",
-     "feed": "https://www.ycombinator.com/blog/rss",
-     "use": "Startup ideas, market gaps and big problems to solve"
-    },
-    {
-     "name": "Paul Graham essays",
-     "url": "https://paulgraham.com/articles.html",
-     "use": "Startup ideas, market gaps and big problems to solve"
-    },
-    {
-     "name": "Lenny's Newsletter",
-     "url": "https://www.lennysnewsletter.com/",
-     "feed": "https://www.lennysnewsletter.com/feed",
-     "use": "Startup ideas, market gaps and big problems to solve",
-     "also": [
-      "8. Startup and product trends"
-     ]
-    },
-    {
-     "name": "SaaStr",
-     "url": "https://www.saastr.com/",
-     "feed": "https://www.saastr.com/feed/",
-     "use": "Startup ideas, market gaps and big problems to solve"
-    },
-    {
-     "name": "Crunchbase News",
-     "url": "https://news.crunchbase.com/",
-     "feed": "https://news.crunchbase.com/feed/",
-     "use": "Startup ideas, market gaps and big problems to solve"
-    }
-   ]
-  },
-  {
-   "section": "21. Content ideas: what to create now",
-   "sites": [
-    {
-     "name": "Tubefilter",
-     "url": "https://www.tubefilter.com/",
-     "feed": "https://www.tubefilter.com/feed/",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Social Media Today",
-     "url": "https://www.socialmediatoday.com/",
-     "feed": "https://www.socialmediatoday.com/feeds/news/",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Buffer",
-     "url": "https://buffer.com/resources/",
-     "feed": "https://buffer.com/resources/feed/",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Hootsuite blog",
-     "url": "https://blog.hootsuite.com/",
-     "feed": "https://blog.hootsuite.com/feed/",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Social Media Examiner",
-     "url": "https://www.socialmediaexaminer.com/",
-     "feed": "https://www.socialmediaexaminer.com/feed/",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Sprout Social",
-     "url": "https://sproutsocial.com/insights/",
-     "feed": "https://sproutsocial.com/insights/feed/",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Backlinko",
-     "url": "https://backlinko.com/",
-     "feed": "https://backlinko.com/feed",
-     "use": "What creators and marketers say works now"
-    },
-    {
-     "name": "Neil Patel",
-     "url": "https://neilpatel.com/blog/",
-     "feed": "https://neilpatel.com/blog/feed",
-     "use": "What creators and marketers say works now"
-    }
-   ]
-  }
- ],
- "reuse": [
-  {
-   "section": "21. Content ideas: what to create now",
-   "rows": [
-    {
-     "site": "trends-google-com",
-     "name": "Google Trends – Trending Now (US and India)",
-     "url": "https://trends.google.com/trending",
-     "use": "What people search right now, with the numbers"
-    },
-    {
-     "site": "pageviews-wmcloud-org",
-     "name": "Wikipedia Topviews",
-     "url": "https://pageviews.wmcloud.org/topviews/",
-     "use": "Most-viewed subjects on Wikipedia yesterday"
-    },
-    {
-     "site": "producthunt-com",
-     "name": "Product Hunt",
-     "url": "https://www.producthunt.com",
-     "use": "What launches and gets attention"
-    },
-    {
-     "site": "news-ycombinator-com",
-     "name": "Hacker News",
-     "url": "https://news.ycombinator.com",
-     "use": "What the tech community is talking about"
-    },
-    {
-     "site": "explodingtopics-com",
-     "name": "Exploding Topics",
-     "url": "https://explodingtopics.com",
-     "use": "Topics growing before they go mainstream"
-    },
-    {
-     "site": "treendly-com",
-     "name": "Treendly",
-     "url": "https://treendly.com",
-     "use": "Rising topics and trend graphs"
-    }
-   ]
-  },
-  {
-   "section": "20. Startup gaps and unsolved problems",
-   "rows": [
-    {
-     "site": "producthunt-com",
-     "name": "Product Hunt",
-     "url": "https://www.producthunt.com",
-     "use": "What people launch and what is missing"
-    },
-    {
-     "site": "news-ycombinator-com",
-     "name": "Hacker News – Ask HN",
-     "url": "https://news.ycombinator.com/ask",
-     "use": "The problems and questions people ask"
-    },
-    {
-     "site": "explodingtopics-com",
-     "name": "Exploding Topics",
-     "url": "https://explodingtopics.com",
-     "use": "Topics growing before they go mainstream"
-    },
-    {
-     "site": "trustmrr-com",
-     "name": "TrustMRR",
-     "url": "https://trustmrr.com",
-     "use": "What real startups earn"
-    },
-    {
-     "site": "indiehackers-com",
-     "name": "Indie Hackers",
-     "url": "https://www.indiehackers.com",
-     "use": "What indie founders build and struggle with"
-    }
-   ]
-  },
-  {
-   "section": "18. World issues and where the world is heading",
-   "rows": [
-    {
-     "site": "bbc-com",
-     "name": "BBC News",
-     "url": "https://www.bbc.com/news",
-     "use": "Top world stories"
-    }
-   ]
-  }
- ]
+  ]
 }

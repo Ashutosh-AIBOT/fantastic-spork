@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 15342,
-    "uniqueUrls": 13079,
-    "hosts": 8371
+    "sourceRows": 15419,
+    "uniqueUrls": 13142,
+    "hosts": 8380
   },
   "sites": [
     {
@@ -6202,6 +6202,15 @@
       "status": "pending"
     },
     {
+      "id": "bair-berkeley-edu",
+      "name": "Berkeley AI Research Blog",
+      "host": "bair.berkeley.edu",
+      "url": "https://bair.berkeley.edu/blog",
+      "kind": "source",
+      "domain": 0,
+      "status": "pending"
+    },
+    {
       "id": "bajajallianz-com",
       "name": "Bajaj Allianz",
       "host": "bajajallianz.com",
@@ -7858,6 +7867,15 @@
       "status": "pending"
     },
     {
+      "id": "bitcoinmagazine-com",
+      "name": "Bitcoin Magazine",
+      "host": "bitcoinmagazine.com",
+      "url": "https://bitcoinmagazine.com",
+      "kind": "source",
+      "domain": 0,
+      "status": "pending"
+    },
+    {
       "id": "bitcoinops-org",
       "name": "Bitcoin Optech",
       "host": "bitcoinops.org",
@@ -8305,6 +8323,15 @@
       "url": "https://blogs.egu.eu",
       "kind": "source",
       "domain": 5,
+      "status": "pending"
+    },
+    {
+      "id": "blogs-nvidia-com",
+      "name": "NVIDIA Blog",
+      "host": "blogs.nvidia.com",
+      "url": "https://blogs.nvidia.com",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {
@@ -10996,6 +11023,15 @@
       "url": "https://www.cdslindia.com",
       "kind": "source",
       "domain": 51,
+      "status": "pending"
+    },
+    {
+      "id": "cdt-org",
+      "name": "Center for Democracy and Technology",
+      "host": "cdt.org",
+      "url": "https://cdt.org",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {
@@ -15859,6 +15895,15 @@
       "status": "pending"
     },
     {
+      "id": "daily-bandcamp-com",
+      "name": "Bandcamp Daily",
+      "host": "daily.bandcamp.com",
+      "url": "https://daily.bandcamp.com",
+      "kind": "source",
+      "domain": 0,
+      "status": "pending"
+    },
+    {
       "id": "daily-dev",
       "name": "daily.dev",
       "host": "daily.dev",
@@ -18124,6 +18169,15 @@
       "url": "https://disi.org/manyminds/",
       "kind": "source",
       "domain": 13,
+      "status": "pending"
+    },
+    {
+      "id": "disrupt-africa-com",
+      "name": "Disrupt Africa",
+      "host": "disrupt-africa.com",
+      "url": "https://disrupt-africa.com",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {
@@ -21148,6 +21202,15 @@
       "url": "https://epi.yale.edu",
       "kind": "source",
       "domain": 15,
+      "status": "pending"
+    },
+    {
+      "id": "epic-org",
+      "name": "Electronic Privacy Information Center",
+      "host": "epic.org",
+      "url": "https://epic.org",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {
@@ -38446,6 +38509,15 @@
       "url": "https://lastweekin.ai",
       "kind": "source",
       "domain": 31,
+      "status": "pending"
+    },
+    {
+      "id": "latamlist-com",
+      "name": "LatamList",
+      "host": "latamlist.com",
+      "url": "https://latamlist.com",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {
@@ -65995,6 +66067,15 @@
       "url": "https://tech.phonepe.com",
       "kind": "source",
       "domain": 33,
+      "status": "pending"
+    },
+    {
+      "id": "techcabal-com",
+      "name": "TechCabal",
+      "host": "techcabal.com",
+      "url": "https://techcabal.com",
+      "kind": "source",
+      "domain": 0,
       "status": "pending"
     },
     {

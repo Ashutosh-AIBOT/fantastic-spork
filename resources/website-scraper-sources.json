@@ -2482,6 +2482,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "accessnow-org-0-385",
+        "name": "Access Now",
+        "url": "https://www.accessnow.org/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "accesstoinsight-org": [
@@ -11750,6 +11764,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "arstechnica-com-0-381",
+        "name": "Ars Technica Policy",
+        "url": "https://arstechnica.com/tech-policy/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "artemis-bm": [
@@ -12629,6 +12657,34 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "arxiv-org-0-354",
+        "name": "arXiv AI",
+        "url": "https://arxiv.org/list/cs.AI/recent",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "arxiv-org-0-355",
+        "name": "arXiv Machine Learning",
+        "url": "https://arxiv.org/list/cs.LG/recent",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -19526,6 +19582,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "billboard-com-0-410",
+        "name": "Billboard",
+        "url": "https://www.billboard.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "bimabharosa-irdai-gov-in": [
@@ -20740,6 +20810,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "bleepingcomputer-com-0-390",
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "blender-org": [
@@ -21016,6 +21100,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "blog-cloudflare-com-0-398",
+        "name": "Cloudflare Blog",
+        "url": "https://blog.cloudflare.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "blog-cred-club": [
@@ -21105,6 +21203,20 @@
         "section": "🏛️ Official bodies and primary sources",
         "sectionKind": "official",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "blog-google-0-358",
+        "name": "Google AI Blog",
+        "url": "https://blog.google/technology/ai/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -22007,6 +22119,20 @@
         "sourceType": null,
         "india": false,
         "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "bmj-com-0-406",
+        "name": "BMJ",
+        "url": "https://www.bmj.com/",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -25486,6 +25612,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "calculatedriskblog-com-0-379",
+        "name": "Calculated Risk",
+        "url": "https://www.calculatedriskblog.com/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "calendar-google-com": [
@@ -28125,6 +28265,20 @@
         "section": "🏛️ Official bodies and primary sources",
         "sectionKind": "official",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "cdc-gov-0-400",
+        "name": "CDC Newsroom",
+        "url": "https://www.cdc.gov/media/",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -31162,6 +31316,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "cidrap-umn-edu-0-404",
+        "name": "CIDRAP",
+        "url": "https://www.cidrap.umn.edu/",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "cifa-nic-in": [
@@ -31565,6 +31733,20 @@
         "section": "🧰 Data, databases and tools",
         "sectionKind": "tool",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "cisa-gov-0-392",
+        "name": "CISA Advisories",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -31977,6 +32159,20 @@
         "section": "🧰 Data, databases and tools",
         "sectionKind": "tool",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "classcentral-com-0-420",
+        "name": "Class Central",
+        "url": "https://www.classcentral.com/report/",
+        "use": "What is changing in how people learn",
+        "section": "28. Education and learning",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -33212,6 +33408,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "cnbc-com-0-372",
+        "name": "CNBC Top News",
+        "url": "https://www.cnbc.com/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "cnbctv18-com": [
@@ -33854,6 +34064,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "coindesk-com-0-369",
+        "name": "CoinDesk",
+        "url": "https://www.coindesk.com/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "coingecko-com": [
@@ -33955,6 +34179,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "cointelegraph-com-0-370",
+        "name": "Cointelegraph",
+        "url": "https://cointelegraph.com/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -41980,6 +42218,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "darkreading-com-0-394",
+        "name": "Dark Reading",
+        "url": "https://www.darkreading.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "darktable-org": [
@@ -43550,6 +43802,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "decrypt-co-0-377",
+        "name": "Decrypt",
+        "url": "https://decrypt.co/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "deel-com": [
@@ -43699,6 +43965,20 @@
         "section": "🏛️ Official bodies and primary sources",
         "sectionKind": "official",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "deepmind-google-0-357",
+        "name": "Google DeepMind Blog",
+        "url": "https://deepmind.google/discover/blog/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -50754,6 +51034,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "ecdc-europa-eu-0-403",
+        "name": "ECDC News",
+        "url": "https://www.ecdc.europa.eu/en/news-events",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "ecgc-in": [
@@ -51244,6 +51538,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "economictimes-indiatimes-com-0-373",
+        "name": "Economic Times Markets",
+        "url": "https://economictimes.indiatimes.com/markets",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "economist-com": [
@@ -51603,6 +51911,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "edsurge-com-0-418",
+        "name": "EdSurge",
+        "url": "https://www.edsurge.com/",
+        "use": "What is changing in how people learn",
+        "section": "28. Education and learning",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -52255,6 +52577,20 @@
         "section": "🏛️ Official bodies and primary sources",
         "sectionKind": "official",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "eff-org-0-380",
+        "name": "EFF Updates",
+        "url": "https://www.eff.org/updates",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -60094,6 +60430,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "federalreserve-gov-0-374",
+        "name": "Federal Reserve Press",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "fedex-com": [
@@ -64479,6 +64829,20 @@
         "section": "🎓 Learn — courses and guides",
         "sectionKind": "learn",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "freecodecamp-org-0-421",
+        "name": "freeCodeCamp News",
+        "url": "https://www.freecodecamp.org/news/",
+        "use": "What is changing in how people learn",
+        "section": "28. Education and learning",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -71699,6 +72063,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "googleprojectzero-blogspot-com-0-397",
+        "name": "Google Project Zero",
+        "url": "https://googleprojectzero.blogspot.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "goonj-org": [
@@ -75149,6 +75527,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "healthline-com-0-405",
+        "name": "Healthline News",
+        "url": "https://www.healthline.com/health-news",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "healthmap-org": [
@@ -75464,6 +75856,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "hechingerreport-org-0-419",
+        "name": "The Hechinger Report",
+        "url": "https://hechingerreport.org/",
+        "use": "What is changing in how people learn",
+        "section": "28. Education and learning",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -77036,6 +77442,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "hollywoodreporter-com-0-408",
+        "name": "The Hollywood Reporter",
+        "url": "https://www.hollywoodreporter.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "hollywoodreporterindia-com": [
@@ -78417,6 +78837,20 @@
         "section": "🧰 Data, databases and tools",
         "sectionKind": "tool",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "huggingface-co-0-359",
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -82836,6 +83270,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "ign-com-0-413",
+        "name": "IGN",
+        "url": "https://www.ign.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "ignca-gov-in": [
@@ -84594,6 +85042,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "importai-substack-com-0-362",
+        "name": "Import AI",
+        "url": "https://importai.substack.com/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "imsc-res-in": [
@@ -85273,6 +85735,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "inc42-com-0-423",
+        "name": "Inc42",
+        "url": "https://inc42.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -98118,6 +98594,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "kffhealthnews-org-0-402",
+        "name": "KFF Health News",
+        "url": "https://kffhealthnews.org/",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "kfintech-com": [
@@ -99476,6 +99966,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "knowyourmeme-com-0-415",
+        "name": "Know Your Meme",
+        "url": "https://knowyourmeme.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "ko-fi-com": [
@@ -99760,6 +100264,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "kotaku-com-0-414",
+        "name": "Kotaku",
+        "url": "https://kotaku.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "koyfin-com": [
@@ -99877,6 +100395,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "krebsonsecurity-com-0-389",
+        "name": "Krebs on Security",
+        "url": "https://krebsonsecurity.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -100879,6 +101411,20 @@
         "section": "📬 Newsletters and podcasts",
         "sectionKind": "newsletter",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "latent-space-0-363",
+        "name": "Latent Space",
+        "url": "https://www.latent.space/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -104420,6 +104966,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "livemint-com-0-378",
+        "name": "Livemint Markets",
+        "url": "https://www.livemint.com/market",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -108125,6 +108685,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "marketwatch-com-0-371",
+        "name": "MarketWatch",
+        "url": "https://www.marketwatch.com/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "markmanson-net": [
@@ -109945,6 +110519,20 @@
         "sectionKind": "news",
         "sourceType": null,
         "india": true,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "medianama-com-0-384",
+        "name": "MediaNama",
+        "url": "https://www.medianama.com/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
         "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
@@ -112315,6 +112903,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "microsoft-com-0-367",
+        "name": "Microsoft Research Blog",
+        "url": "https://www.microsoft.com/en-us/research/blog/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "midh-gov-in": [
@@ -114422,6 +115024,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "moneycontrol-com-0-427",
+        "name": "Moneycontrol",
+        "url": "https://www.moneycontrol.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -133614,6 +134230,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "openai-com-0-356",
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "openairinterface-org": [
@@ -135853,6 +136483,20 @@
         "url": "https://ourworldindata.org/",
         "use": "Where the world is heading: politics, conflicts and global issues",
         "section": "18. World issues and where the world is heading",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "ourworldindata-org-0-375",
+        "name": "Our World in Data",
+        "url": "https://ourworldindata.org/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
         "sectionKind": "trend",
         "sourceType": "📰 Feed",
         "india": false,
@@ -141244,6 +141888,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "pitchfork-com-0-409",
+        "name": "Pitchfork",
+        "url": "https://pitchfork.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "pitchonnet-com": [
@@ -143394,6 +144052,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "politico-eu-0-382",
+        "name": "Politico Europe",
+        "url": "https://www.politico.eu/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "politics-stackexchange-com": [
@@ -143525,6 +144197,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "polygon-com-0-412",
+        "name": "Polygon",
+        "url": "https://www.polygon.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -165871,6 +166557,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "restofworld-org-0-425",
+        "name": "Rest of World",
+        "url": "https://restofworld.org/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "results-eci-gov-in": [
@@ -167429,6 +168129,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "rockpapershotgun-com-0-417",
+        "name": "Rock Paper Shotgun",
+        "url": "https://www.rockpapershotgun.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "rockwellautomation-com": [
@@ -167550,6 +168264,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "rollingstone-com-0-411",
+        "name": "Rolling Stone",
+        "url": "https://www.rollingstone.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -170841,6 +171569,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "schneier-com-0-393",
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -174528,6 +175270,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "securityweek-com-0-395",
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "seds-org": [
@@ -177815,6 +178571,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "simonwillison-net-0-364",
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -183284,6 +184054,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "statnews-com-0-401",
+        "name": "STAT News",
+        "url": "https://www.statnews.com/",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "stats-stackexchange-com": [
@@ -186708,6 +187492,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "syncedreview-com-0-365",
+        "name": "Synced",
+        "url": "https://syncedreview.com/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "synchron-com": [
@@ -189126,6 +189924,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "technologyreview-com-0-360",
+        "name": "MIT Technology Review AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "technovationchallenge-org": [
@@ -189153,6 +189965,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "techpolicy-press-0-386",
+        "name": "TechPolicy.Press",
+        "url": "https://www.techpolicy.press/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -189860,6 +190686,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "the-ken-com-0-428",
+        "name": "The Ken",
+        "url": "https://the-ken.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "the-microbiologist-com": [
@@ -189963,6 +190803,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "the74million-org-0-422",
+        "name": "The 74",
+        "url": "https://www.the74million.org/",
+        "use": "What is changing in how people learn",
+        "section": "28. Education and learning",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -191810,6 +192664,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "thegradient-pub-0-366",
+        "name": "The Gradient",
+        "url": "https://thegradient.pub/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "thegraph-com": [
@@ -192037,6 +192905,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "thehackernews-com-0-391",
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -195121,6 +196003,20 @@
         "url": "https://www.theverge.com/",
         "use": "The latest in technology, hardware and engineering",
         "section": "16. Latest technology and hardware",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "theverge-com-0-388",
+        "name": "The Verge Policy",
+        "url": "https://www.theverge.com/policy",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
         "sectionKind": "trend",
         "sourceType": "📰 Feed",
         "india": false,
@@ -199433,6 +200329,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "troyhunt-com-0-396",
+        "name": "Troy Hunt",
+        "url": "https://www.troyhunt.com/",
+        "use": "New breaches, attacks and vulnerabilities",
+        "section": "25. Security: breaches and new vulnerabilities",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -204081,6 +204991,20 @@
         "section": "📰 News and magazines",
         "sectionKind": "news",
         "sourceType": null,
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "variety-com-0-407",
+        "name": "Variety",
+        "url": "https://variety.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
         "india": false,
         "methodHint": "feed",
         "rung": null,
@@ -209141,6 +210065,20 @@
         "rung": null,
         "lastRunAt": null,
         "error": null
+      },
+      {
+        "id": "who-int-0-399",
+        "name": "WHO News",
+        "url": "https://www.who.int/news",
+        "use": "Outbreaks, public-health alerts and medical news",
+        "section": "26. Public health: outbreaks and medical news",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
       }
     ],
     "whoi-edu": [
@@ -213479,6 +214417,20 @@
         "sectionKind": "official",
         "sourceType": null,
         "india": true,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      },
+      {
+        "id": "yourstory-com-0-424",
+        "name": "YourStory",
+        "url": "https://yourstory.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
         "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
@@ -231628,6 +232580,150 @@
         "url": "https://www.socialmediaexaminer.com/",
         "use": "What creators and marketers say works now",
         "section": "21. Content ideas: what to create now",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "bair-berkeley-edu": [
+      {
+        "id": "bair-berkeley-edu-0-361",
+        "name": "Berkeley AI Research Blog",
+        "url": "https://bair.berkeley.edu/blog/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "blogs-nvidia-com": [
+      {
+        "id": "blogs-nvidia-com-0-368",
+        "name": "NVIDIA Blog",
+        "url": "https://blogs.nvidia.com/",
+        "use": "New AI research, models and products",
+        "section": "22. Artificial intelligence: research, models and products",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "bitcoinmagazine-com": [
+      {
+        "id": "bitcoinmagazine-com-0-376",
+        "name": "Bitcoin Magazine",
+        "url": "https://bitcoinmagazine.com/",
+        "use": "What is moving in markets, crypto and the economy",
+        "section": "23. Money: markets, crypto and the economy",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "cdt-org": [
+      {
+        "id": "cdt-org-0-383",
+        "name": "Center for Democracy and Technology",
+        "url": "https://cdt.org/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "epic-org": [
+      {
+        "id": "epic-org-0-387",
+        "name": "Electronic Privacy Information Center",
+        "url": "https://epic.org/",
+        "use": "New rules, laws and court cases that shape technology",
+        "section": "24. Policy, law and regulation of technology",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "daily-bandcamp-com": [
+      {
+        "id": "daily-bandcamp-com-0-416",
+        "name": "Bandcamp Daily",
+        "url": "https://daily.bandcamp.com/",
+        "use": "What people watch, play, listen to and share",
+        "section": "27. Culture: entertainment, music, games and memes",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "techcabal-com": [
+      {
+        "id": "techcabal-com-0-426",
+        "name": "TechCabal",
+        "url": "https://techcabal.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "latamlist-com": [
+      {
+        "id": "latamlist-com-0-429",
+        "name": "LatamList",
+        "url": "https://latamlist.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
+        "sectionKind": "trend",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "disrupt-africa-com": [
+      {
+        "id": "disrupt-africa-com-0-430",
+        "name": "Disrupt Africa",
+        "url": "https://disrupt-africa.com/",
+        "use": "Startups, funding and business in India, Africa, Asia and Latin America",
+        "section": "29. India and emerging markets: startups and business",
         "sectionKind": "trend",
         "sourceType": "📰 Feed",
         "india": false,

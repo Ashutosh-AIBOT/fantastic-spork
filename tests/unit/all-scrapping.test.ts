@@ -113,9 +113,9 @@ describe('every website of every domain is on the disk', () => {
     const files = currentFiles(); const rels = Object.keys(files).filter((f) => f.endsWith('/websites.json'))
     expect(rels).toHaveLength(101)
     const sites = rels.flatMap((r) => JSON.parse(files[r]) as Array<{ id: string; links: unknown[] }>)
-    expect(new Set(sites.map((s) => s.id)).size).toBe(8371)
+    expect(new Set(sites.map((s) => s.id)).size).toBe(8380)
     for (const r of rels) { const ids = (JSON.parse(files[r]) as Array<{ id: string }>).map((s) => s.id); expect(new Set(ids).size, r).toBe(ids.length) }
-    expect(sites.reduce((n, s) => n + s.links.length, 0)).toBe(15342)
+    expect(sites.reduce((n, s) => n + s.links.length, 0)).toBe(15419)
     expect(existsSync(join(process.cwd(), rels[0]))).toBe(true); expect(readFileSync(join(process.cwd(), rels[0]), 'utf8')).toBe(files[rels[0]])
   })
 })

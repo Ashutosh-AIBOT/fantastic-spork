@@ -70,7 +70,8 @@
         "windowStartHour": 0,
         "windowEndHour": 24
       },
-      "latestN": 300
+      "latestN": 300,
+      "feedUrl": "https://huggingface.co/blog/feed.xml"
     },
     "github-com": {
       "note": "Repositories rising fastest this week by stars (public API)",
@@ -212,12 +213,18 @@
       "note": "Buck Institute: New research in biology, medicine and longevity (public feed)"
     },
     "theverge-com": {
-      "feedUrl": "https://www.theverge.com/rss/index.xml",
-      "note": "The Verge: The latest in technology, hardware and engineering (public feed)"
+      "note": "The Verge: The latest in technology, hardware and engineering (public feed)",
+      "feedUrls": [
+        "https://www.theverge.com/rss/index.xml",
+        "https://www.theverge.com/rss/policy/index.xml"
+      ]
     },
     "arstechnica-com": {
-      "feedUrl": "https://feeds.arstechnica.com/arstechnica/index",
-      "note": "Ars Technica: The latest in technology, hardware and engineering (public feed)"
+      "note": "Ars Technica: The latest in technology, hardware and engineering (public feed)",
+      "feedUrls": [
+        "https://feeds.arstechnica.com/arstechnica/index",
+        "https://feeds.arstechnica.com/arstechnica/tech-policy"
+      ]
     },
     "wired-com": {
       "feedUrl": "https://www.wired.com/feed/rss",
@@ -228,8 +235,11 @@
       "note": "IEEE Spectrum: The latest in technology, hardware and engineering (public feed)"
     },
     "technologyreview-com": {
-      "feedUrl": "https://www.technologyreview.com/feed/",
-      "note": "MIT Technology Review: The latest in technology, hardware and engineering (public feed)"
+      "note": "MIT Technology Review: The latest in technology, hardware and engineering (public feed)",
+      "feedUrls": [
+        "https://www.technologyreview.com/feed/",
+        "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      ]
     },
     "hackaday-com": {
       "feedUrl": "https://hackaday.com/blog/feed/",
@@ -385,6 +395,289 @@
     "backlinko-com": {
       "feedUrl": "https://backlinko.com/feed",
       "note": "Backlinko: What creators and marketers say works now (public feed)"
+    },
+    "arxiv-org": {
+      "note": "arXiv AI: New AI research, models and products (public feed)",
+      "feedUrls": [
+        "https://rss.arxiv.org/rss/cs.AI",
+        "https://rss.arxiv.org/rss/cs.LG"
+      ]
+    },
+    "openai-com": {
+      "feedUrl": "https://openai.com/news/rss.xml",
+      "note": "OpenAI News: New AI research, models and products (public feed)"
+    },
+    "deepmind-google": {
+      "feedUrl": "https://deepmind.google/blog/rss.xml",
+      "note": "Google DeepMind Blog: New AI research, models and products (public feed)"
+    },
+    "blog-google": {
+      "feedUrl": "https://blog.google/technology/ai/rss/",
+      "note": "Google AI Blog: New AI research, models and products (public feed)"
+    },
+    "bair-berkeley-edu": {
+      "feedUrl": "https://bair.berkeley.edu/blog/feed.xml",
+      "note": "Berkeley AI Research Blog: New AI research, models and products (public feed)"
+    },
+    "importai-substack-com": {
+      "feedUrl": "https://importai.substack.com/feed",
+      "note": "Import AI: New AI research, models and products (public feed)"
+    },
+    "latent-space": {
+      "feedUrl": "https://www.latent.space/feed",
+      "note": "Latent Space: New AI research, models and products (public feed)"
+    },
+    "simonwillison-net": {
+      "feedUrl": "https://simonwillison.net/atom/everything/",
+      "note": "Simon Willison: New AI research, models and products (public feed)"
+    },
+    "syncedreview-com": {
+      "feedUrl": "https://syncedreview.com/feed",
+      "note": "Synced: New AI research, models and products (public feed)"
+    },
+    "thegradient-pub": {
+      "feedUrl": "https://thegradient.pub/rss/",
+      "note": "The Gradient: New AI research, models and products (public feed)"
+    },
+    "microsoft-com": {
+      "feedUrl": "https://www.microsoft.com/en-us/research/feed/",
+      "note": "Microsoft Research Blog: New AI research, models and products (public feed)"
+    },
+    "blogs-nvidia-com": {
+      "feedUrl": "https://blogs.nvidia.com/feed/",
+      "note": "NVIDIA Blog: New AI research, models and products (public feed)"
+    },
+    "coindesk-com": {
+      "feedUrl": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "note": "CoinDesk: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "cointelegraph-com": {
+      "feedUrl": "https://cointelegraph.com/rss",
+      "note": "Cointelegraph: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "marketwatch-com": {
+      "feedUrl": "https://feeds.marketwatch.com/marketwatch/topstories/",
+      "note": "MarketWatch: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "cnbc-com": {
+      "feedUrl": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "note": "CNBC Top News: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "economictimes-indiatimes-com": {
+      "feedUrl": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+      "note": "Economic Times Markets: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "federalreserve-gov": {
+      "feedUrl": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "note": "Federal Reserve Press: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "bitcoinmagazine-com": {
+      "feedUrl": "https://bitcoinmagazine.com/.rss/full/",
+      "note": "Bitcoin Magazine: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "decrypt-co": {
+      "feedUrl": "https://decrypt.co/feed",
+      "note": "Decrypt: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "livemint-com": {
+      "feedUrl": "https://www.livemint.com/rss/markets",
+      "note": "Livemint Markets: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "calculatedriskblog-com": {
+      "feedUrl": "https://www.calculatedriskblog.com/feeds/posts/default",
+      "note": "Calculated Risk: What is moving in markets, crypto and the economy (public feed)"
+    },
+    "eff-org": {
+      "feedUrl": "https://www.eff.org/rss/updates.xml",
+      "note": "EFF Updates: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "politico-eu": {
+      "feedUrl": "https://www.politico.eu/feed/",
+      "note": "Politico Europe: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "cdt-org": {
+      "feedUrl": "https://cdt.org/feed/",
+      "note": "Center for Democracy and Technology: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "medianama-com": {
+      "feedUrl": "https://www.medianama.com/feed/",
+      "note": "MediaNama: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "accessnow-org": {
+      "feedUrl": "https://www.accessnow.org/feed/",
+      "note": "Access Now: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "techpolicy-press": {
+      "feedUrl": "https://www.techpolicy.press/rss/feed.xml",
+      "note": "TechPolicy.Press: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "epic-org": {
+      "feedUrl": "https://epic.org/feed/",
+      "note": "Electronic Privacy Information Center: New rules, laws and court cases that shape technology (public feed)"
+    },
+    "krebsonsecurity-com": {
+      "feedUrl": "https://krebsonsecurity.com/feed/",
+      "note": "Krebs on Security: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "bleepingcomputer-com": {
+      "feedUrl": "https://www.bleepingcomputer.com/feed/",
+      "note": "BleepingComputer: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "thehackernews-com": {
+      "feedUrl": "https://feeds.feedburner.com/TheHackersNews",
+      "note": "The Hacker News: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "cisa-gov": {
+      "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "note": "CISA Advisories: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "schneier-com": {
+      "feedUrl": "https://www.schneier.com/feed/atom/",
+      "note": "Schneier on Security: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "darkreading-com": {
+      "feedUrl": "https://www.darkreading.com/rss.xml",
+      "note": "Dark Reading: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "securityweek-com": {
+      "feedUrl": "https://feeds.feedburner.com/securityweek",
+      "note": "SecurityWeek: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "troyhunt-com": {
+      "feedUrl": "https://www.troyhunt.com/rss/",
+      "note": "Troy Hunt: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "googleprojectzero-blogspot-com": {
+      "feedUrl": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+      "note": "Google Project Zero: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "blog-cloudflare-com": {
+      "feedUrl": "https://blog.cloudflare.com/rss/",
+      "note": "Cloudflare Blog: New breaches, attacks and vulnerabilities (public feed)"
+    },
+    "who-int": {
+      "feedUrl": "https://www.who.int/rss-feeds/news-english.xml",
+      "note": "WHO News: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "cdc-gov": {
+      "feedUrl": "https://tools.cdc.gov/api/v2/resources/media/132608.rss",
+      "note": "CDC Newsroom: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "kffhealthnews-org": {
+      "feedUrl": "https://kffhealthnews.org/feed/",
+      "note": "KFF Health News: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "ecdc-europa-eu": {
+      "feedUrl": "https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed",
+      "note": "ECDC News: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "cidrap-umn-edu": {
+      "feedUrl": "https://www.cidrap.umn.edu/rss.xml",
+      "note": "CIDRAP: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "healthline-com": {
+      "feedUrl": "https://www.healthline.com/rss/health-news",
+      "note": "Healthline News: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "bmj-com": {
+      "feedUrl": "https://www.bmj.com/rss/recent.xml",
+      "note": "BMJ: Outbreaks, public-health alerts and medical news (public feed)"
+    },
+    "variety-com": {
+      "feedUrl": "https://variety.com/feed/",
+      "note": "Variety: What people watch, play, listen to and share (public feed)"
+    },
+    "hollywoodreporter-com": {
+      "feedUrl": "https://www.hollywoodreporter.com/feed/",
+      "note": "The Hollywood Reporter: What people watch, play, listen to and share (public feed)"
+    },
+    "pitchfork-com": {
+      "feedUrl": "https://pitchfork.com/feed/feed-news/rss",
+      "note": "Pitchfork: What people watch, play, listen to and share (public feed)"
+    },
+    "billboard-com": {
+      "feedUrl": "https://www.billboard.com/feed/",
+      "note": "Billboard: What people watch, play, listen to and share (public feed)"
+    },
+    "rollingstone-com": {
+      "feedUrl": "https://www.rollingstone.com/feed/",
+      "note": "Rolling Stone: What people watch, play, listen to and share (public feed)"
+    },
+    "polygon-com": {
+      "feedUrl": "https://www.polygon.com/rss/index.xml",
+      "note": "Polygon: What people watch, play, listen to and share (public feed)"
+    },
+    "ign-com": {
+      "feedUrl": "https://feeds.ign.com/ign/all",
+      "note": "IGN: What people watch, play, listen to and share (public feed)"
+    },
+    "kotaku-com": {
+      "feedUrl": "https://kotaku.com/rss",
+      "note": "Kotaku: What people watch, play, listen to and share (public feed)"
+    },
+    "knowyourmeme-com": {
+      "feedUrl": "https://knowyourmeme.com/newsfeed.rss",
+      "note": "Know Your Meme: What people watch, play, listen to and share (public feed)"
+    },
+    "daily-bandcamp-com": {
+      "feedUrl": "https://daily.bandcamp.com/feed",
+      "note": "Bandcamp Daily: What people watch, play, listen to and share (public feed)"
+    },
+    "rockpapershotgun-com": {
+      "feedUrl": "https://www.rockpapershotgun.com/feed",
+      "note": "Rock Paper Shotgun: What people watch, play, listen to and share (public feed)"
+    },
+    "edsurge-com": {
+      "feedUrl": "https://www.edsurge.com/articles_rss",
+      "note": "EdSurge: What is changing in how people learn (public feed)"
+    },
+    "hechingerreport-org": {
+      "feedUrl": "https://hechingerreport.org/feed/",
+      "note": "The Hechinger Report: What is changing in how people learn (public feed)"
+    },
+    "classcentral-com": {
+      "feedUrl": "https://www.classcentral.com/report/feed/",
+      "note": "Class Central: What is changing in how people learn (public feed)"
+    },
+    "freecodecamp-org": {
+      "feedUrl": "https://www.freecodecamp.org/news/rss/",
+      "note": "freeCodeCamp News: What is changing in how people learn (public feed)"
+    },
+    "the74million-org": {
+      "feedUrl": "https://www.the74million.org/feed/",
+      "note": "The 74: What is changing in how people learn (public feed)"
+    },
+    "inc42-com": {
+      "feedUrl": "https://inc42.com/feed/",
+      "note": "Inc42: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "yourstory-com": {
+      "feedUrl": "https://yourstory.com/feed",
+      "note": "YourStory: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "restofworld-org": {
+      "feedUrl": "https://restofworld.org/feed/",
+      "note": "Rest of World: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "techcabal-com": {
+      "feedUrl": "https://techcabal.com/feed/",
+      "note": "TechCabal: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "moneycontrol-com": {
+      "feedUrl": "https://www.moneycontrol.com/rss/latestnews.xml",
+      "note": "Moneycontrol: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "the-ken-com": {
+      "feedUrl": "https://the-ken.com/feed/",
+      "note": "The Ken: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "latamlist-com": {
+      "feedUrl": "https://latamlist.com/feed/",
+      "note": "LatamList: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
+    },
+    "disrupt-africa-com": {
+      "feedUrl": "https://disrupt-africa.com/feed/",
+      "note": "Disrupt Africa: Startups, funding and business in India, Africa, Asia and Latin America (public feed)"
     }
   }
 }
