@@ -37,7 +37,7 @@ export function FollowingFeed({ projectId, refreshKey, show = 'both' }: { projec
       </div>
       {error ? <p className="powers-error" role="alert">{error}</p> : null}
       {feed && feed.followed === 0 ? <p className="powers-empty">You follow no websites yet. Switch some on under Powers.</p> : null}
-      {feed && feed.followed > 0 && feed.items.length === 0 ? <p className="powers-empty">Nothing stored yet. Websites are read about 3 times a day once they are switched on in Global Settings → Domain scrapers.</p> : null}
+      {feed && feed.followed > 0 && feed.items.length === 0 ? <p className="powers-empty">Nothing stored yet. Websites are read about once a day (more when a site has news often) once they are switched on in Global Settings → Domain scrapers.</p> : null}
       <ul className="powers-list">
         {(feed?.items ?? []).map((i) => (
           <li key={`${i.siteId}-${i.url}`} className="powers-row powers-site" data-testid="feed-item">

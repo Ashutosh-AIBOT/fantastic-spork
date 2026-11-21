@@ -48,7 +48,7 @@ export function DomainScrapersTab(): React.JSX.Element {
     <section className="powers-page" data-testid="domain-scrapers-tab" aria-label="Domain scrapers">
       <header>
         <h3 style={{ margin: 0, fontSize: 16, color: '#f8fafc' }}>🕸️ Domain scrapers</h3>
-        <p className="powers-hint">Switch on what the app reads in the background: all of it, a group, a domain or single websites. Each website is read about 3 times a day, politely (robots.txt, one request every 2 seconds per site). Nothing is read until you switch it on. Cards then follow what they need in Add Power.</p>
+        <p className="powers-hint">Switch on what the app reads in the background: all of it, a group, a domain or single websites. Each website is read about once a day to start (more when it has news often, less when it does not), politely (robots.txt, one request every 2 seconds per site). Nothing is read until you switch it on. Cards then follow what they need in Add Power.</p>
       </header>
       <div className="powers-root"><span aria-hidden>🕸️</span><b>{total.on} of {total.total} websites on</b>{s.view?.paused ? <span className="powers-pill powers-pill--warn">All reading is paused</span> : null}
         <button type="button" data-testid="pause-all" onClick={() => void window.api.websiteScrapers.pauseAll(!s.view?.paused).then(() => s.reload())}>{s.view?.paused ? 'Resume reading' : 'Pause all reading'}</button></div>

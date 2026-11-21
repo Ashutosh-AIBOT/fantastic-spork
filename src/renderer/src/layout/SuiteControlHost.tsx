@@ -35,7 +35,7 @@ export function SuiteControlHost(): React.JSX.Element | null {
   }
   if (open?.suiteId === WEBSITE_CONTROL.id && open.siteId) return (
     <ModalShell title={`${WEBSITE_CONTROL.name}`} icon={WEBSITE_CONTROL.icon} subtitle={open.projectName} label="Website control" wide bare onClose={close}>
-      <WebsiteControlPanel siteId={open.siteId} projectName={open.projectName} onClose={leave} />
+      <WebsiteControlPanel siteId={open.siteId} siteName={open.siteName} projectName={open.projectName} onClose={leave} />
     </ModalShell>
   )
   const suite = open ? suiteRegistry.get(open.suiteId) : undefined

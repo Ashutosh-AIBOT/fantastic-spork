@@ -56,6 +56,6 @@ export async function ask(message: string, d: AskDeps): Promise<string> {
   const dom = findDomain(t, d.domains)
   const rest = norm(t).filter((w) => !STOP.has(w))
   const r = await d.latest({ domain: dom?.n, q: dom ? undefined : rest.join(' ') || undefined, limit: 8 })
-  if (!r.total) return `Nothing stored yet${dom ? ` for ${dom.name}` : ''}. The sites are read about 3 times a day once they are switched on in Domain scrapers; say "read ${dom?.name.toLowerCase() ?? 'physics'} now" to read them at once.`
+  if (!r.total) return `Nothing stored yet${dom ? ` for ${dom.name}` : ''}. The sites are read about once a day (more when a site has news often) once they are switched on in Domain scrapers; say "read ${dom?.name.toLowerCase() ?? 'physics'} now" to read them at once.`
   return `${r.newToday} new today, ${r.total} stored${dom ? ` in ${dom.name}` : ''}:\n${r.items.map(line).join('\n')}`
 }

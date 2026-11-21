@@ -22,10 +22,11 @@ export function useSite(siteId: string) {
     setS((p) => ({ ...p, busy: true, error: null }))
     try { const r = await fn(); if (!r.ok) setS((p) => ({ ...p, error: r.error ?? 'Something went wrong.' })) } finally { setS((p) => ({ ...p, busy: false })); reload() }
   }, [reload])
+  const sid = s.detail?.id ?? siteId // a row of a card is controlled as the website it belongs to
   return {
     ...s, reload,
-    runNow: () => act(() => api.run(siteId)),
-    setOn: (on: boolean) => act(() => api.scopeToggle(`s:${siteId}`, on)),
-    setRule: (rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number } | null) => act(() => api.setRule(`s:${siteId}`, rule))
+    runNow: () => act(() => api.run(sid)),
+    setOn: (on: boolean) => act(() => api.scopeToggle(`s:${sid}`, on)),
+    setRule: (rule: { timesPerDay: number; windowStartHour: number; windowEndHour: number } | null) => act(() => api.setRule(`s:${sid}`, rule))
   }
 }

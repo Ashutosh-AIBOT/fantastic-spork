@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
+import { cardWebsite } from '../lib/card-websites'
 import { useSuiteControlStore } from '../lib/suite-control-store'
 import { suiteControlFor, websiteOfTab } from './platform-control'
 
@@ -35,7 +36,7 @@ export function useActivePlatformControl(a: {
     const onClick =
       c.kind === 'platform' || !project
         ? openPlatformControl
-        : () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name, siteId: c.siteId })
+        : () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name, siteId: c.siteId, siteName: c.siteId ? cardWebsite(project.id, c.siteId.replace(/^site:/, ''))?.name : undefined })
     const views = project ? c.views?.map((v) => ({ ...v, onClick: () => openSuite({ suiteId: c.suite.id, projectId: project.id, projectName: project.name, view: v.id }) })) : undefined
     return { platform: c.platform, label: c.label, hint: c.hint, onClick, views }
   }, [topbarMode, project, basicActiveTab, activeUrl, layout, links, openPlatformControl, openSuite])

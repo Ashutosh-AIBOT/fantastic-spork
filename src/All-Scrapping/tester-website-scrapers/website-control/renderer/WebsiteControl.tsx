@@ -10,14 +10,14 @@ import { useSite } from './use-site'
 type Tab = 'overview' | 'schedule' | 'powers' | 'logs' | 'items'
 
 /** The control page of one website, built like the Slack and Naukri ones: a header with its health and Run now, a rail of options with counters, and the chosen page. */
-export function WebsiteControlPanel({ siteId, projectName = '', onClose }: { siteId: string; projectName?: string; onClose?: () => void }): React.JSX.Element {
+export function WebsiteControlPanel({ siteId, siteName, projectName = '', onClose }: { siteId: string; siteName?: string; projectName?: string; onClose?: () => void }): React.JSX.Element {
   const [tab, setTab] = useState<Tab>('overview')
   const site = useSite(siteId); const d = site.detail
   const items: Array<[Tab, string, string, string]> = [['overview', '📊', 'Overview', String(d?.stats?.total ?? d?.itemCount ?? 0)], ['schedule', '⏱️', 'Schedule', d ? `${d.rule.timesPerDay}/day` : ''], ['powers', '⚡', 'Power', d?.on ? 'on' : 'off'], ['logs', '🕷️', 'Logs', String(site.runs.length)], ['items', '📄', 'Scraped', String(site.items.length)]]
   return (
     <section className="nk-ctl" aria-label="Website control" data-testid="website-control-panel">
       <header className="nk-ctl-head">
-        <div className="nk-ctl-title"><span className="nk-ctl-icon" aria-hidden>🌐</span><div><h2>{d?.name ?? 'Website'}</h2><small>{projectName ? `${projectName} · ` : ''}{d?.host ?? siteId}{d ? ` · ${HEALTH_LABEL[d.health.health]}` : ''}</small></div></div>
+        <div className="nk-ctl-title"><span className="nk-ctl-icon" aria-hidden>🌐</span><div><h2>{siteName ?? d?.name ?? 'Website'}</h2><small>{projectName ? `${projectName} · ` : ''}{d?.host ?? ''}{d ? ` · ${HEALTH_LABEL[d.health.health]}` : ''}</small></div></div>
         <div style={{ display: 'flex', gap: 8 }}>
           <button type="button" className="nk-primary" disabled={site.busy || d?.running} onClick={() => void site.runNow()} data-testid="wc-run">{d?.running ? 'Reading…' : 'Run now'}</button>
           {onClose ? <button type="button" onClick={onClose}>Close</button> : null}

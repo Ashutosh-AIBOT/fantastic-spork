@@ -8,6 +8,8 @@ export interface OpenSuiteControl {
   view?: string
   /** For the generic website control: which website (a Domain Scrapper card's website tab). */
   siteId?: string
+  /** The name the tab shows for that website (a row of the sources has its own name, like a channel). */
+  siteName?: string
 }
 
 /** Which suite control panel is open (one at a time) and for which card. */

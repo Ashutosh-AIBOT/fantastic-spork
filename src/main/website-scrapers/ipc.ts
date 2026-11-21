@@ -3,11 +3,11 @@ import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
   RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, createStateStore, createStatsStore, registry,
-  type Rung, type ScraperService, type SiteSummaryRecord
+  type PoliteHttp, type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
-import { scopeIndex, siteFacts } from '../collections/scraping-handlers'
+import { rowMetaOf, scopeIndex, siteFacts } from '../collections/scraping-handlers'
 import { askSite, type SiteChat } from './ask'
 import { createContact } from './contact'
 import { createGlobalScope, type GlobalScope } from './scope'
@@ -25,6 +25,9 @@ const RUNG = (id: string): 'api' | 'feed' | 'listing' | 'browser' => (FEEDS.has(
 
 /** The addresses of a website in the sources (the generic reader reads from all of them). */
 const siteLinks = (id: string, rowOn?: (rowId: string) => boolean): string[] => { try { const all = loadSources(id); const mine = rowOn ? all.filter((r) => rowOn(r.id)) : all; return (mine.length ? mine : all).map((s) => s.url) } catch { return [] } }
+
+/** A website tab of a card can be a row of the sources (a channel, a section of a site): it is read as the website it belongs to. */
+const siteOf = (id: string): string => (registry.sites.some((s) => s.id === id) ? id : rowMetaOf(id)?.host ?? id)
 
 const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
@@ -50,18 +53,18 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   let timer: ReturnType<typeof setInterval> | null = null
   const get = (): ScraperService => {
     if (service) return service
-    const limiter = new RateLimiter(2000, 4)
-    const mine = contact.value() || undefined
-    const robots = createRobots(createRawFetcher({ limiter, contact: mine }))
+    // The fetcher is built at the first request, so the pages (numbers, logs, schedule, agent) work before a contact address is set; only reading a website needs it.
+    let fetcher: PoliteHttp | null = null
+    const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, 4); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
     service = createScraperService({
-      http: routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']), store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }, state: states, stats, adaptive: (id) => (scope?.ruleOf(id).from ?? 'default') === 'default',
+      http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => scope?.ruleOf(id).rule ?? { timesPerDay: 3, windowStartHour: 6, windowEndHour: 22 }, state: states, stats, adaptive: (id) => (scope?.ruleOf(id).from ?? 'default') === 'default',
       load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
     const prune = async (): Promise<void> => { if (!scope) return; const mine = (await opts.followed?.()) ?? new Set<string>(); const n = await service?.prune(new Set(pool.filter((p) => !scope?.chosen(p.id) && !mine.has(p.id)).map((p) => p.id))); if (n) log.info('removed stored items of websites that are off', { sites: n }) }
     setTimeout(() => void prune().catch(() => undefined), 120_000); setInterval(() => void prune().catch(() => undefined), 86_400_000).unref?.()
-    timer = setInterval(() => { void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
+    timer = setInterval(() => { if (!contact.value()) return; void service?.tick().catch((e) => log.warn('scraper tick failed', { error: String(e) })) }, 60_000)
     return service
   }
   // The scope is read at start; with websites switched on the scheduler runs without anyone opening the page.
@@ -73,15 +76,17 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     return { id: row.id, name: row.name, host: row.host, url: row.url, domain: row.domain, on: row.enabled, running: row.running, health: row.health, lastRun: row.lastRun, nextRunAt: row.nextRunAt, itemCount: row.itemCount, stats, adaptive,
       learned: { feedUrl: learned.recipe?.feedUrl, noFeed: learned.recipe?.noFeed, rung: learned.recipe?.rung, times: learned.times, restUntil: learned.restUntil, lastNewAt: learned.lastNewAt }, rule: { ...(adaptive && learned.times ? { ...rule.rule, timesPerDay: learned.times } : rule.rule), from: rule.from } }
   }
-  handleInvoke(IpcChannels.WebsiteScrapersSite, (id: string) => reply(() => siteDetail(String(id))))
+  handleInvoke(IpcChannels.WebsiteScrapersSite, (id: string) => reply(() => siteDetail(siteOf(String(id)))))
   handleInvoke(IpcChannels.WebsiteScrapersAsk, (p: { siteId: string; message: string }) => reply(async () => {
-    const id = String(p?.siteId); const detail = await siteDetail(id); if (!detail) throw new Error('This website is not in the list.')
+    const id = siteOf(String(p?.siteId)); const detail = await siteDetail(id); if (!detail) throw new Error('This website is not in the list.')
     const svc = get()
     return askSite({ message: String(p?.message ?? ''), detail, items: await svc.items(id), runs: await svc.runs(id), chat: opts.chat,
       act: { runNow: async () => { svc.refresh([id]) }, setOn: async (on) => { await scope?.toggle(`s:${id}`, on); get() }, setTimes: async (n) => { await scope?.setRule(`s:${id}`, { timesPerDay: n, windowStartHour: 6, windowEndHour: 22 }) } } })
   }))
-  handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; return get().probe(String(id)) }))
-  handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; return get().stats(Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []) }))
+  handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; return get().probe(siteOf(String(id))) }))
+  handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; const asked = Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []
+    const byId = await get().stats([...new Set(asked.map(siteOf))]); return Object.fromEntries(asked.filter((i) => byId[siteOf(i)]).map((i) => [i, byId[siteOf(i)]])) // keyed by what was asked (a row of a card shows its website's numbers)
+  }))
   handleInvoke(IpcChannels.WebsiteScrapersContact, () => reply(async () => { await ready; return contact.status() }))
   handleInvoke(IpcChannels.WebsiteScrapersSetContact, (url: string) => reply(async () => {
     await ready; const st = await contact.set(url)
@@ -103,9 +108,9 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
   handleInvoke(IpcChannels.WebsiteScrapersCandidates, () => reply(async () => { await ready; return get().candidates() }))
   handleInvoke(IpcChannels.WebsiteScrapersList, () => reply(() => get().list()))
-  handleInvoke(IpcChannels.WebsiteScrapersRun, (id: string) => reply(() => get().runNow(String(id))))
-  handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(String(id))))
-  handleInvoke(IpcChannels.WebsiteScrapersItems, (id: string) => reply(() => get().items(String(id))))
+  handleInvoke(IpcChannels.WebsiteScrapersRun, (id: string) => reply(() => get().runNow(siteOf(String(id)))))
+  handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(siteOf(String(id)))))
+  handleInvoke(IpcChannels.WebsiteScrapersItems, (id: string) => reply(() => get().items(siteOf(String(id)))))
   handleInvoke(IpcChannels.WebsiteScrapersSetEnabled, (p: { siteId: string; enabled: boolean }) => reply(async () => { await get().setEnabled(String(p?.siteId), p?.enabled === true); return null }))
   return { stop: () => { if (timer) clearInterval(timer); service?.stop() }, service: () => service, scopeOn: () => (id) => scope?.on(id) ?? false }
 }
