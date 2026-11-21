@@ -31,7 +31,12 @@ export const usePeople = create<PeopleUi>((set, get) => ({
     if (r.ok) { set(apply(r)); return null }
     return r.error
   },
-  setActive: async (id) => { const r = await api()?.setActive(id); if (r) set(apply(r)) }
+  setActive: async (id) => {
+    const r = await api()?.setActive(id); if (r) set(apply(r))
+    // In Voids Plans every person has their own workspaces, profiles and cards: the screen reads them again for the chosen person, in place.
+    const { applyWorld, useWorld } = await import('./world'); const w = useWorld.getState()
+    if (r?.ok && w.world === 'void-plans') await applyWorld(w.world, w.space, undefined, true)
+  }
 }))
 
 /** Loads the accounts once, then returns the active person when they live on this planet. */

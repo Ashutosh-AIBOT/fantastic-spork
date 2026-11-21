@@ -7,8 +7,8 @@ import { ProfileStore } from '../profiles/profile-store'
 import { newObserver } from '../profiles/observer-rules'
 import { registerCardSession } from '../profiles/card-session-registry'
 import { buildCardProject } from '../../shared/create-card'
-import { isFixedVoidPlansCard, isFixedVoidPlansProfile, isFixedVoidPlansWorkspace, type VoidPlansCard, type VoidPlansProfile } from '../../shared/void-plans'
-import { COMPANIES_MARK, VOID_PLANS_PREFIX, inWorld, spaceNow, worldNow } from '../world'
+import { isFixedVoidPlansCard, isFixedVoidPlansProfile, isFixedVoidPlansWorkspace, isLegacyVoidPlansItem, type VoidPlansCard, type VoidPlansProfile } from '../../shared/void-plans'
+import { COMPANIES_MARK, VOID_PLANS_PREFIX, inWorld, personNow, spaceNow, worldNow } from '../world'
 import { isSystemId, systemActive } from './visibility'
 
 /** Nobody changes what the system made (and no workspace is made while the System user is chosen: it would be hidden at once). */
@@ -22,13 +22,14 @@ export class ScopedCompanyStore extends CompanyStore {
   private own: Company[] | null = null
   protected override async save(companies: Company[]): Promise<void> { return super.save(withSystem(companies, this.own)) }
   override async listCompanies(): Promise<Company[]> { return inWorld(await super.listCompanies()) }
-  protected override newCompanyId(): string { return `${worldNow() === 'void-plans' ? VOID_PLANS_PREFIX : ''}${spaceNow() === 'companies' ? COMPANIES_MARK : ''}${super.newCompanyId()}` }
+  protected override newCompanyId(): string { const voids = worldNow() === 'void-plans'; return `${voids ? VOID_PLANS_PREFIX : ''}${spaceNow() === 'companies' ? COMPANIES_MARK : ''}${voids && personNow() ? `${personNow()}-` : ''}${super.newCompanyId()}` }
   override async createCompany(name: string): Promise<Company> { if (systemActive()) throw new Error('Workspaces are not made while the System user is chosen.'); return super.createCompany(name) }
   override async updateCompany(id: string, updates: Parameters<CompanyStore['updateCompany']>[1]): Promise<Company> { refuse(id); return super.updateCompany(id, updates) }
   override async deleteCompany(id: string): Promise<boolean> { refuse(id); if (isFixedVoidPlansWorkspace(id)) throw new Error('This workspace is part of Voids Plans and cannot be deleted.'); return super.deleteCompany(id) }
   /** The workspaces Voids Plans starts with: created if missing (a person's rename is kept); nothing else is touched. */
   async ensureVoidPlans(items: ReadonlyArray<{ id: string; name: string; plainName?: string }>): Promise<void> {
-    const list = await this.load(); const now = new Date().toISOString(); let changed = false
+    const stored = await this.load(); const now = new Date().toISOString(); let changed = false
+    const list = stored.filter((c) => !isLegacyVoidPlansItem(c.id)); if (list.length !== stored.length) changed = true // the older shared starting workspaces: each person has their own now
     const next = list.map((c) => { const i = items.find((x) => x.id === c.id); if (i && i.plainName && c.name === i.plainName) { changed = true; return { ...c, name: i.name, updatedAt: now } } return c }) // the first version had no number: it gets one; a name the person chose is kept
     const missing = items.filter((i) => !next.some((c) => c.id === i.id))
     if (missing.length > 0) { changed = true; next.push(...missing.map((i) => ({ id: i.id, name: i.name, createdAt: now, updatedAt: now }))) }
@@ -77,8 +78,9 @@ export class ScopedProfileStore extends ProfileStore {
   override async delete(profileId: string): Promise<void> { refuse(profileId); if (isFixedVoidPlansProfile(profileId)) throw new Error('This profile is part of Voids Plans and cannot be deleted.'); return super.delete(profileId) }
   /** The profiles Voids Plans starts with (named only, no email or Google login yet): created if missing; nothing that exists is changed. */
   async ensureVoidPlansProfiles(items: ReadonlyArray<VoidPlansProfile>): Promise<void> {
-    const data = await this.read(); const have = new Set(data.profiles.map((p) => p.id)); const now = new Date().toISOString()
-    const missing = items.filter((i) => !have.has(i.id)); if (missing.length === 0) return
+    const data = await this.read(); const now = new Date().toISOString()
+    const kept = data.profiles.filter((p) => !isLegacyVoidPlansItem(p.id) && !(p.companyId && isLegacyVoidPlansItem(p.companyId))); const dropped = kept.length !== data.profiles.length; data.profiles = kept
+    const have = new Set(data.profiles.map((p) => p.id)); const missing = items.filter((i) => !have.has(i.id)); if (missing.length === 0) { if (dropped) await this.write(data); return }
     data.profiles.push(...missing.map((i): Profile => ({ id: i.id, companyId: i.companyId, displayName: i.name, createdAt: now, avatarColor: '#8b5cf6', googleAuthStatus: 'not-signed-in', accountScope: 'individual', hiddenInSidebar: true, apps: emptyProfileApps(), customLinks: [] })))
     await this.write(data)
   }
@@ -108,8 +110,10 @@ export class ScopedMonitorStore extends MonitorStore {
   /** The cards Voids Plans starts with: created if missing (a card the person changed is kept as it is). */
   async ensureVoidPlansCards(items: ReadonlyArray<VoidPlansCard>): Promise<void> {
     return this.enqueueMutation(async () => {
-      const data = await this.read(); const have = new Set(data.projects.map((p) => p.id)); const at = new Date().toISOString()
-      const missing = items.filter((i) => !have.has(i.id)); if (missing.length === 0) { for (const p of data.projects) if (isFixedVoidPlansCard(p.id)) registerCardSession(p); return }
+      const data = await this.read(); const at = new Date().toISOString()
+      const kept = data.projects.filter((p) => !isLegacyVoidPlansItem(p.id)); const dropped = kept.length !== data.projects.length; data.projects = kept
+      const have = new Set(data.projects.map((p) => p.id)); const missing = items.filter((i) => !have.has(i.id))
+      if (missing.length === 0) { for (const p of data.projects) if (isFixedVoidPlansCard(p.id)) registerCardSession(p); if (dropped) await this.write(data); return }
       for (const i of missing) {
         const base = buildCardProject({ name: i.name, profile: { id: i.profileId, apps: {} } as unknown as Profile, now: () => Date.parse(at), random: () => 0 })
         const card: DashboardProject = { ...base, id: i.id, companyId: i.companyId, profileId: i.profileId, cardType: i.cardType, sessionScheme: 'v2', teamId: `pending-${i.id}`, createdAt: at }

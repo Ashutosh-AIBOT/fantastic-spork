@@ -50,12 +50,12 @@ function settleSnapshot(epoch: number): void {
 }
 
 let chain: Promise<void> = Promise.resolve()
-/** Tells main which world and space are chosen and, when that really changed them, refreshes the screen's data in place (no page reload). Switches run one after another. */
-export function applyWorld(world: WorldName, space: SpaceName, onReady?: () => void): Promise<void> {
+/** `force` asks main again although world and space are the same (a different person was chosen in Voids Plans: main answers `changed` and the screen reads its data again). Tells main which world and space are chosen and, when that really changed them, refreshes the screen's data in place (no page reload). Switches run one after another. */
+export function applyWorld(world: WorldName, space: SpaceName, onReady?: () => void, force = false): Promise<void> {
   chain = chain.then(async () => {
     const api = setWorldApi(); const cur = useWorld.getState()
     if (!api) { useWorld.setState({ world, space, ready: true }); onReady?.(); return }
-    if (cur.ready && cur.world === world && cur.space === space) { onReady?.(); return }
+    if (cur.ready && cur.world === world && cur.space === space && !force) { onReady?.(); return }
     const first = !cur.ready
     if (!first) useWorld.setState({ switching: true })
     try {

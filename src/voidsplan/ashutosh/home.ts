@@ -1,4 +1,4 @@
-import { keyOf } from '../person-pages'
+import { keyOf } from '../../shared/person-pages'
 
 /** Ashutosh, the first person of Voids Plans, written by hand. Only what he has said is here; every other answer stays empty until he writes it on his Home page. The goal is the same as everyone's. */
 export const ASHUTOSH_ID = 'vp-person-ashutosh'

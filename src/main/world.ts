@@ -16,6 +16,20 @@ export function setWorld(w: World): boolean { const changed = current !== w; cur
 export const asWorld = (v: unknown): World => (v === 'system' || v === 'void-plans' ? v : 'earth')
 
 export const VOID_PLANS_PREFIX = 'vp-'
+/** In Voids Plans every person has workspaces, profiles and cards of their own: their ids carry the person's key right after the prefix (`vp-<person>-...`, `vp-mc-<person>-...`), and only the chosen person's are listed. */
+let currentPerson: string | null = null
+export const personNow = (): string | null => currentPerson
+/** Returns true when the choice changed. */
+export function setPerson(key: string | null): boolean { const changed = currentPerson !== key; currentPerson = key; return changed }
+/** The key a person's items carry: the hand-written people by their slug (`thiago`), the others by the start of their id. */
+export const personKey = (person: { id: string }, slug?: string): string => slug ?? `p${person.id.replace(/[^a-z0-9]/gi, '').slice(0, 10).toLowerCase()}`
+/** Whose item it is inside Voids Plans (the token after `vp-` and the optional `mc-`), or null for anything that belongs to no person. */
+export function personOf(item: { id: string; companyId?: string | null }): string | null {
+  const key = item.companyId ?? item.id
+  if (!key.startsWith(VOID_PLANS_PREFIX)) return null
+  const rest = key.slice(VOID_PLANS_PREFIX.length); const token = (rest.startsWith(COMPANIES_MARK) ? rest.slice(COMPANIES_MARK.length) : rest).split('-')[0]
+  return token || null
+}
 export const isSystemId = (id: unknown): boolean => typeof id === 'string' && id.startsWith('sys-')
 /** The world of an item: the system's items by their own id, the others by the workspace they are in (a workspace by its own id). */
 export function worldOf(item: { id: string; companyId?: string | null }): World {
@@ -28,4 +42,4 @@ export function spaceOf(item: { id: string; companyId?: string | null }): Space 
   return (key.startsWith(VOID_PLANS_PREFIX) ? key.slice(VOID_PLANS_PREFIX.length) : key).startsWith(COMPANIES_MARK) ? 'companies' : 'workspace'
 }
 /** The items of the chosen world and, outside the system's world, of the chosen space. */
-export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current && (current === 'system' || spaceOf(i) === currentSpace))
+export const inWorld = <T extends { id: string; companyId?: string | null }>(items: readonly T[]): T[] => items.filter((i) => worldOf(i) === current && (current === 'system' || spaceOf(i) === currentSpace) && (current !== 'void-plans' || personOf(i) === currentPerson))

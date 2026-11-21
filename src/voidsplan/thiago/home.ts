@@ -1,5 +1,5 @@
-import type { PersonEntry } from '../contracts/ipc'
-import { MORE_WAYS, keyOf } from '../person-pages'
+import type { PersonEntry } from '../../shared/contracts/ipc'
+import { MORE_WAYS, keyOf } from '../../shared/person-pages'
 
 /** Thiago, a made-up person of Voids Plans (not a real person; similar in name and life to many young men in Brazil). Everything here is invented, and every number is an estimate. He is independent of every other person and has the same goal. */
 export const THIAGO_ID = 'vp-person-thiago'

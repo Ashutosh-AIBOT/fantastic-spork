@@ -3,8 +3,8 @@ import type { PersonData } from '../../../src/shared/contracts/ipc'
 import { buildContext } from '../../../src/shared/person-context'
 import { MAX_PROFILES, STAGES, TOP_ONE } from '../../../src/shared/person-home'
 import { MORE_WAYS, PAGES, WAYS, keyOf, pageOf } from '../../../src/shared/person-pages'
-import { ASHUTOSH_ID } from '../../../src/shared/persons/ashutosh'
-import { SEED_PEOPLE, defaultsOf, seedEntriesOf, THIAGO_ID } from '../../../src/shared/persons'
+import { VOIDS_PEOPLE } from '../../../src/voidsplan'
+import { ASHUTOSH_ID, SEED_PEOPLE, defaultsOf, seedEntriesOf, THIAGO_ID } from '../../../src/shared/persons'
 
 describe('person pages', () => {
   it('the sidebar has the Dashboard first, then life, every way to earn, money and the journey', () => {
@@ -57,5 +57,19 @@ describe('Thiago, the made-up person', () => {
     const e = seedEntriesOf(THIAGO_ID); const by = (k: string): number => e.filter((x) => x.kind === k).length
     expect([by('target'), by('wish'), by('try'), by('checkin')]).toEqual([3, 3, 5, 7]); expect(new Set(e.map((x) => x.id)).size).toBe(e.length)
   })
-  it('the seeded people are Ashutosh first and Thiago, each with their own id', () => { expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['Ashutosh', 'Thiago Barbosa Lima']) })
+  it('the seeded people are the 7 of Voids Plans, Ashutosh first, each with their own id', () => { expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['Ashutosh', 'Thiago Barbosa Lima', 'Amara Okafor', 'Mateo Fernández', 'Liam O’Connor', 'Wei Chen', 'Kwame Mensah']); expect(new Set(SEED_PEOPLE.map((p) => p.id)).size).toBe(7) })
+  it('every answer of every person is a real field of the Home page, in the same format; only Ashutosh is nearly empty', () => {
+    const real = new Set(PAGES.flatMap((p) => [...p.sections.flatMap((s) => s.fields.map((f) => keyOf(p.id, f.label))), ...(p.slots ? Array.from({ length: p.slots.count }, (_, i) => p.slots!.fields.map((f) => keyOf(p.id, f.label, i + 1))).flat() : [])]))
+    const extra = (k: string): boolean => /^stage\.[1-5]\.(target|unit|due|status)$/.test(k) || /^more\.[a-z0-9-]+-(status|income|note)$/.test(k)
+    for (const person of VOIDS_PEOPLE) {
+      const bad = Object.keys(person.defaults).filter((k) => !real.has(k) && !extra(k)); expect(bad, person.slug).toEqual([])
+      if (person.slug === 'ashutosh') { expect(Object.keys(person.defaults)).toHaveLength(3); continue }
+      expect(Object.keys(person.defaults).length, person.slug).toBeGreaterThan(100)
+      expect(person.defaults[keyOf('about', 'Real or fictional')]).toContain('Fictional'); expect(person.entries.filter((e) => e.kind === 'checkin')).toHaveLength(7); expect(person.entries.filter((e) => e.kind === 'target').length).toBeGreaterThanOrEqual(3)
+      expect(person.defaults[keyOf('stage', 'Target', 5)], person.slug).toBeTruthy()
+    }
+    expect(new Set(VOIDS_PEOPLE.map((p) => p.defaults[keyOf('about', 'Name')])).size).toBe(7)
+    expect(VOIDS_PEOPLE.map((p) => p.country).filter((c) => c === 'CN' || c === 'US')).toEqual(['US', 'CN']) // one person from America, one from China
+    expect(VOIDS_PEOPLE.find((p) => p.slug === 'wei')!.defaults[keyOf('about', 'Country')]).toBe('China'); expect(VOIDS_PEOPLE.find((p) => p.slug === 'liam')!.defaults[keyOf('about', 'Country')]).toBe('United States')
+  })
 })

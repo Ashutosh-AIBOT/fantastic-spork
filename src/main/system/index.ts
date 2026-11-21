@@ -6,7 +6,7 @@ import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { seedSystem, type SystemStores } from './seed'
 import { VOID_PLANS_CARDS, VOID_PLANS_COMPANIES, VOID_PLANS_PROFILES, VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
-import { asSpace, asWorld, setSpace, setWorld } from '../world'
+import { asSpace, asWorld, personNow, setSpace, setWorld } from '../world'
 import { isSystemId, setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { createSystemCards, type SystemCards } from './system-cards'
@@ -35,7 +35,7 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
   handleInvoke(IpcChannels.CollectionsWorld, async (req: unknown) => {
     await stored
     const r = (typeof req === 'object' && req ? req : { world: req }) as { world?: unknown; space?: unknown }
-    const changed = [setWorld(asWorld(r.world)), setSpace(asSpace(r.space))].some(Boolean)
+    const changed = [setWorld(asWorld(r.world)), setSpace(asSpace(r.space)), personChanged()].some(Boolean) // a different person is also a change: Voids Plans shows only the active person's items
     // Every workspace of the world that was just chosen has its Observer (at start only the first world's were made).
     if (changed && deps.companyStore instanceof ScopedCompanyStore && deps.profileStore instanceof ScopedProfileStore) {
       const profiles = deps.profileStore
@@ -54,5 +54,9 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
   }
 }
 import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'
+
+let lastPerson: string | null | undefined
+/** True when the active Voids Plans person is not the one the last answer was about. */
+const personChanged = (): boolean => { const now = personNow(); const changed = lastPerson !== now; lastPerson = now; return changed }
 export { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'
 export { LightBrowserViewManager } from './light-views'

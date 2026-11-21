@@ -13,6 +13,7 @@ const reply = async <T>(fn: () => Promise<T>): Promise<PeopleResult<T>> => {
 /** The people channels: list, create (checks that life is possible on the planet) and choose the active person. */
 export function registerPeopleIpc(userData: string): PeopleStore {
   const store = new PeopleStore(join(userData, 'people.json'))
+  void store.list().catch(() => undefined) // read at once, so main knows whose Voids Plans items to list before the screen asks
   handleInvoke(IpcChannels.PeopleList, () => reply(() => store.list()))
   handleInvoke(IpcChannels.PeopleCreate, (p: { name: string; planetId: string; country?: string }) => reply(() => store.create(p?.name, p?.planetId, p?.country)))
   handleInvoke(IpcChannels.PeopleSetActive, (id: string) => reply(() => store.setActive(String(id))))
