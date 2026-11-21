@@ -38,6 +38,14 @@ describe('runSite', () => {
     expect(await s.run()).toMatchObject({ outcome: 'empty', items: 0 })
     expect(s.events[0]!.outcome).toBe('error')
   })
+  it('a feed that answers properly with nothing new is a quiet ok run (not empty, not broken); one that comes with a reason (nothing could be read) stays empty', async () => {
+    let first = true
+    const s = setup(async (): Promise<ScrapeOutcome> => { const items = first ? [it1] : []; first = false; return { items, rung: 'feed', health: 'healthy' } })
+    await s.run()
+    expect(await s.run()).toMatchObject({ outcome: 'ok', items: 0, reason: 'The feed answered and has nothing new right now.' })
+    const never = setup(async () => ({ items: [], rung: 'feed', health: 'degraded', reason: 'The feed could not be parsed.' }))
+    expect(await never.run()).toMatchObject({ outcome: 'empty' })
+  })
   it('robots denial becomes a blocked run, other errors become an error run; neither throws', async () => {
     const a = setup(async () => { throw new RobotsDenied('Disallow: /api') })
     expect(await a.run()).toMatchObject({ outcome: 'blocked', reason: 'robots.txt Disallow: /api' })

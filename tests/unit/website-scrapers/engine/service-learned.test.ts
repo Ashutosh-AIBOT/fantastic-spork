@@ -32,6 +32,14 @@ describe('the service keeps numbers and learns the rate of a site', () => {
     expect(await svc.tick()).toBe(0) // resting
     t.v += 4 * day; expect(await svc.tick()).toBe(1) // awake again and due
   })
+  it('a page with nothing to read (no feed, no headlines) is tried again after a week; other bad runs rest only a day', async () => {
+    const day = 86_400_000; const start = Date.parse('2026-11-18T08:00:00'); const t = { v: start }
+    const { svc, files } = setup(async () => [item(1)], t)
+    const runs = (reason: string) => JSON.stringify(Array.from({ length: 5 }, (_, i) => ({ at: start - i * day, outcome: 'empty', rung: 'listing', items: 0, newItems: 0, durationMs: 5, reason })))
+    await files.write('runs/p.json', runs('No feed and no headlines found.')); t.v = start + 2 * day; expect(await svc.tick()).toBe(0) // still resting
+    t.v = start + 8 * day; expect(await svc.tick()).toBe(1) // a week has passed
+    const other = setup(async () => [item(1)], { v: start + 2 * day }); await other.files.write('runs/p.json', runs('The site answered 500.')); expect(await other.svc.tick()).toBe(1) // a day is enough
+  })
   it('a test read shows what it would give and saves nothing and logs no run', async () => {
     const { svc, files } = setup(async () => [item(1), item(2), item(3)])
     expect(await svc.probe('p')).toMatchObject({ count: 3, rung: 'api', titles: ['t1', 't2', 't3'] })

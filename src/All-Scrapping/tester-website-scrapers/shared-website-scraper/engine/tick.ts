@@ -31,7 +31,7 @@ export async function tick(c: TickCtx): Promise<number> {
     if (last === undefined) { if (fresh < BOOT_PER_TICK) { fresh++; c.enqueue(s.id); queued++ } continue }
     // A site that refused (login, check, 403/429) is left alone for a week; one that keeps failing rests a day after five bad runs.
     if (runs[0].outcome === 'blocked' && c.now() - last < 7 * DAY) continue
-    if (runs.length >= 5 && runs.slice(0, 5).every((r) => r.outcome !== 'ok') && c.now() - last < DAY) continue
+    if (runs.length >= 5 && runs.slice(0, 5).every((r) => r.outcome !== 'ok') && c.now() - last < (runs.slice(0, 5).every((r) => /No feed and no headlines/.test(r.reason ?? '')) ? 7 * DAY : DAY)) continue // a page with nothing to read (no feed, no headlines) is tried again after a week, not every day
     if (nextRunAfter(s.id, c.plan(s.id), last) <= c.now()) { c.enqueue(s.id); queued++ }
   }
   return queued

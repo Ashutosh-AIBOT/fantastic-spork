@@ -42,11 +42,13 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
   }
   let newItems = 0
   if (outcome && outcome.items.length > 0) { newItems = await deps.store.putItems(source.id, outcome.items, input.config.latestN ?? site.latestN); await deps.history?.add(site.id, outcome.items).catch(() => undefined) }
+  // A feed or API that answered properly but has nothing new (arXiv announces nothing at weekends) is quiet, not broken: nothing went wrong (no refusal, no error, no reason given).
+  const quiet = !failure && !!outcome && outcome.items.length === 0 && !outcome.unchanged && !outcome.reason && outcome.health === 'healthy' && (outcome.rung === 'feed' || outcome.rung === 'api')
   const run: RunRecord = failure
     ? { at: started, outcome: failure.kind, rung: null, items: 0, newItems: 0, durationMs: now() - started, reason: failure.reason }
     : {
-        at: started, rung: outcome!.rung, items: outcome!.items.length, newItems, durationMs: now() - started, reason: outcome!.reason,
-        outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 && !outcome!.unchanged ? 'empty' : 'ok'
+        at: started, rung: outcome!.rung, items: outcome!.items.length, newItems, durationMs: now() - started, reason: quiet ? 'The feed answered and has nothing new right now.' : outcome!.reason,
+        outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 && !outcome!.unchanged && !quiet ? 'empty' : 'ok'
       }
   await deps.store.addRun(site.id, run)
   if (deps.stats) { const total = (await deps.store.items(source.id)).length; await deps.stats.record(site.id, run, total, deriveHealth(await deps.store.runs(site.id)).health).catch(() => undefined) }
