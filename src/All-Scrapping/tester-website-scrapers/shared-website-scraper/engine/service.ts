@@ -3,7 +3,7 @@ import { deriveHealth, type HealthResult, type RunRecord } from '../health'
 import { nextRunAfter, type Schedule } from '../schedule/plan'
 import type { StateStore } from '../state/site-state'
 import { DEFAULT_SCHEDULE, createLearned } from './learned'
-import type { StatsStore } from './stats'
+import type { SiteStats, StatsStore } from './stats'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
 import { poolViews } from './pool-views'
@@ -103,7 +103,7 @@ export function createScraperService(deps: ServiceDeps) {
       return { row, stats: (await deps.stats?.get(siteId)) ?? null, learned: await learned.of(siteId), plan: plan(siteId), adaptive: deps.adaptive?.(siteId) ?? false }
     },
     /** The numbers of these websites (total, new a day, health) for a dashboard; a site never read is left out. */
-    stats: (ids: readonly string[]) => deps.stats?.many(ids, now()) ?? Promise.resolve({}),
+    stats: (ids: readonly string[]) => deps.stats?.many(ids, now()) ?? Promise.resolve({} as Record<string, SiteStats>),
     items: (siteId: string): Promise<ScrapeItem[]> => deps.store.items(siteId),
     async setEnabled(siteId: string, on: boolean): Promise<void> {
       const d = await loadOff(); if (on) d.delete(siteId); else d.add(siteId)
