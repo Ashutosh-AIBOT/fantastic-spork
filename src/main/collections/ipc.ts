@@ -70,6 +70,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
   handleInvoke(IpcChannels.CollectionsSessionsAudit, async () => { try { return { ok: true as const, value: await runSessionAudit(await cards()) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
-  if (deps.userData) { wireScraping(deps.userData, deps.monitorStore, sc, system?.cards); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
+  if (deps.userData) { wireScraping(deps.userData, deps.monitorStore, sc, system?.cards, deps.aiProvider ? async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 500, temperature: 0.2 })).content : null } : undefined); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
   return { agents }
 }

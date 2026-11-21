@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { IpcChannels, type ScraperResult } from '../../shared/ipc-contract'
+import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
   RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createScraperService, createStateStore, createStatsStore, registry,
   type Rung, type ScraperService, type SiteSummaryRecord
@@ -8,6 +8,7 @@ import {
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
 import { scopeIndex, siteFacts } from '../collections/scraping-handlers'
+import { askSite, type SiteChat } from './ask'
 import { createContact } from './contact'
 import { createGlobalScope, type GlobalScope } from './scope'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
@@ -30,7 +31,7 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
 }
 
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
-export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>> } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {
+export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {
   const root = join(userData, 'website-scrapers')
   const file = (key: string): string => join(root, key)
   const io = {
@@ -65,12 +66,21 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }
   // The scope is read at start; with websites switched on the scheduler runs without anyone opening the page.
   const ready = Promise.all([createGlobalScope(io), contact.load()]).then(([s]) => { scope = s; if (s.anyOn()) { try { get() } catch (e) { log.warn('website scrapers wait for a contact address', { error: e instanceof Error ? e.message : String(e) }) } } return s })
-  handleInvoke(IpcChannels.WebsiteScrapersSite, (id: string) => reply(async () => {
-    await ready; const d = await get().detail(String(id)); if (!d) return null
-    const { row, stats, learned, adaptive } = d; const rule = scope?.ruleOf(row.id) ?? { rule: d.plan, from: 'default' as const }
+  /** One website's control data (its row, numbers, what was learned, the schedule in force), or null when there is no such website. */
+  const siteDetail = async (id: string): Promise<ScraperSiteDetail | null> => {
+    await ready; const d = await get().detail(id); if (!d) return null
+    const { row, stats, learned, adaptive } = d; const rule = scope?.ruleOf(id) ?? { rule: d.plan, from: 'default' as const }
     return { id: row.id, name: row.name, host: row.host, url: row.url, domain: row.domain, on: row.enabled, running: row.running, health: row.health, lastRun: row.lastRun, nextRunAt: row.nextRunAt, itemCount: row.itemCount, stats, adaptive,
       learned: { feedUrl: learned.recipe?.feedUrl, noFeed: learned.recipe?.noFeed, rung: learned.recipe?.rung, times: learned.times, restUntil: learned.restUntil, lastNewAt: learned.lastNewAt }, rule: { ...(adaptive && learned.times ? { ...rule.rule, timesPerDay: learned.times } : rule.rule), from: rule.from } }
+  }
+  handleInvoke(IpcChannels.WebsiteScrapersSite, (id: string) => reply(() => siteDetail(String(id))))
+  handleInvoke(IpcChannels.WebsiteScrapersAsk, (p: { siteId: string; message: string }) => reply(async () => {
+    const id = String(p?.siteId); const detail = await siteDetail(id); if (!detail) throw new Error('This website is not in the list.')
+    const svc = get()
+    return askSite({ message: String(p?.message ?? ''), detail, items: await svc.items(id), runs: await svc.runs(id), chat: opts.chat,
+      act: { runNow: async () => { svc.refresh([id]) }, setOn: async (on) => { await scope?.toggle(`s:${id}`, on); get() }, setTimes: async (n) => { await scope?.setRule(`s:${id}`, { timesPerDay: n, windowStartHour: 6, windowEndHour: 22 }) } } })
   }))
+  handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; return get().probe(String(id)) }))
   handleInvoke(IpcChannels.WebsiteScrapersCardStats, (ids: string[]) => reply(async () => { await ready; return get().stats(Array.isArray(ids) ? ids.filter((i) => typeof i === 'string').slice(0, 2000) : []) }))
   handleInvoke(IpcChannels.WebsiteScrapersContact, () => reply(async () => { await ready; return contact.status() }))
   handleInvoke(IpcChannels.WebsiteScrapersSetContact, (url: string) => reply(async () => {

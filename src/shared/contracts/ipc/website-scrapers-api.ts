@@ -55,6 +55,10 @@ export interface WebsiteScrapersApi {
   site: (siteId: string) => Promise<ScraperResult<ScraperSiteDetail | null>>
   /** The numbers (total, new by day, health) of many websites at once, for the dashboards; a website never read is left out. */
   cardStats: (ids: string[]) => Promise<ScraperResult<Record<string, ScraperStats>>>
+  /** Ask the agent of one website (answers from what is stored; can read now, switch on/off, set times a day). */
+  ask: (siteId: string, message: string) => Promise<ScraperResult<string>>
+  /** A test read of one website: what it would give, nothing saved and no run logged. */
+  probe: (siteId: string) => Promise<ScraperResult<{ rung: string; health: string; reason?: string; count: number; titles: string[] } | null>>
   contact: () => Promise<ScraperResult<ContactStatus>>
   setContact: (url: string) => Promise<ScraperResult<ContactStatus>>
 }

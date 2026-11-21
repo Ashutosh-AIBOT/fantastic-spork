@@ -14,7 +14,7 @@ beforeEach(() => {
     collections: { scrapingView: vi.fn(async () => view), scrapingToggle: vi.fn(async () => view),
       scrapingSites: vi.fn(async () => ({ ok: true, value: [{ id: 'a', name: 'Alpha', host: 'a.org', status: 'pending', on: true }, { id: 'b', name: 'Beta', host: 'b.org', status: 'pending', on: true }] })),
       scrapingFeed: vi.fn(async () => ({ ok: true, value: { items: [{ title: 'Dark matter map', url: 'https://x.org', site: 'Alpha', siteId: 'a', domain: 3, at: '2026-11-20T00:00:00Z', isNew: true }], total: 1, newToday: 1, followed: 2 } })), scrapingAsk: vi.fn(async () => ({ ok: true, value: 'ok' })), scrapingLinks: vi.fn() },
-    websiteScrapers: { scopeStatus: vi.fn(async () => ({ ok: true, value: { on: 0, total: 2 } })), toggleMany }
+    websiteScrapers: { cardStats: vi.fn(async () => ({ ok: true, value: { a: { total: 7, new7d: [2, 0, 1, 0, 0, 0, 0], day: '2026-11-21', lastNewAt: Date.now() - 3_600_000, lastRunAt: Date.now() - 60_000, rung: 'feed', health: 'healthy' }, b: { total: 3, new7d: [0, 0, 0, 0, 0, 0, 1], day: '2026-11-21', lastNewAt: Date.now() - 6 * 86_400_000, lastRunAt: Date.now() - 600_000, rung: 'listing', health: 'blocked' } } })), scopeStatus: vi.fn(async () => ({ ok: true, value: { on: 0, total: 2 } })), toggleMany }
   }
 })
 afterEach(cleanup)
@@ -42,5 +42,14 @@ describe('Domain Scrapper content', () => {
     expect(screen.getAllByTestId('msg-agent')).toHaveLength(1) // the conversation is still there
     fireEvent.change(screen.getByLabelText('Ask about what you follow'), { target: { value: 'which sites are failing' } }); fireEvent.submit(screen.getByLabelText('Ask about what you follow').closest('form')!)
     await waitFor(() => expect(ask).toHaveBeenCalledTimes(2))
+  })
+  it('dashboard numbers: websites on, stored, new today and in 7 days, health counts, and each website with its own numbers and a Control button', async () => {
+    render(<DomainScrapperContent project={project} openGroup="dash" />)
+    expect(await screen.findByTestId('num-total')).toBeTruthy()
+    await waitFor(() => expect(screen.getByTestId('num-total').textContent).toBe('10'))
+    expect(screen.getByTestId('num-on').textContent).toContain('2'); expect(screen.getByTestId('num-today').textContent).toBe('2')
+    expect(screen.getByTestId('num-health').textContent).toContain('1 healthy'); expect(screen.getByTestId('num-health').textContent).toContain('1 blocked')
+    const rows = screen.getAllByTestId(/num-row-/); expect(rows[0].getAttribute('data-testid')).toBe('num-row-a') // most new today first
+    expect(rows[0].textContent).toContain('Alpha'); expect(rows[0].textContent).toContain('7')
   })
 })

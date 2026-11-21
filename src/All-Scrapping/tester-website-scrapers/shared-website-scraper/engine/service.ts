@@ -7,6 +7,7 @@ import type { StatsStore } from './stats'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
 import { poolViews } from './pool-views'
+import { probeSite } from './probe'
 import { createRunQueue } from './queue'
 import { tick as runTick } from './tick'
 import { runSite } from './run-site'
@@ -93,6 +94,8 @@ export function createScraperService(deps: ServiceDeps) {
     /** Delete the stored items of websites that are off for everyone. */
     prune: (drop: ReadonlySet<string>): Promise<number> => deps.store.prune(drop),
     runs: (siteId: string): Promise<RunRecord[]> => deps.store.runs(siteId),
+    /** A test read of one website: nothing is saved and no run is logged (see `probe.ts`). */
+    probe: (siteId: string) => { const s = byId.get(siteId); return s ? probeSite({ load: deps.load, http: deps.http, now }, s, plan(siteId)) : Promise.resolve(null) },
     /** Everything the control page of one website shows: its row, numbers, what the reader learned and the schedule in force. */
     async detail(siteId: string) {
       const s = byId.get(siteId); if (!s) return null

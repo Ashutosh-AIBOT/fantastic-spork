@@ -1,5 +1,6 @@
 import React from 'react'
 import { SlotPage, type SuiteSlotPageProps } from '../../../../../components/kit'
+import { JobNumbers } from './JobNumbers'
 import { SiteDetail } from './SiteDetail'
 import { SiteRow } from './SiteRow'
 import { useScrapers } from './use-scrapers'
@@ -13,6 +14,7 @@ export function ScrapersPage(_props: SuiteSlotPageProps): React.JSX.Element {
   return (
     <SlotPage title="Website Scrapers" intro="Each site has its own scraper. They only read public data, respect robots.txt and rate limits, and run 2–5 times a day. Use Run now to fetch a site yourself.">
       {s.error ? <p role="alert" className="slot-empty">{s.error}</p> : null}
+      <JobNumbers rows={s.rows} />
       <p><button type="button" onClick={() => void s.runAll()}>Run all now</button></p>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead><tr>{['Site', 'Health', 'Last run', 'Next run', 'Items', ''].map((h) => <th key={h} style={head}>{h}</th>)}</tr></thead>

@@ -1,7 +1,7 @@
 import React from 'react'
 import CardLiveWebEmbed from '../CardLiveWebEmbed'
 import { findPresetItem } from '../../../../shared/base-app-presets'
-import { SUITE_AGENT } from '../../../../renderer/src/layout/suite-extras'
+import { SUITE_AGENT, websiteAgentFor } from '../../../../renderer/src/layout/suite-extras'
 import { cardWebsite } from '../../../../renderer/src/lib/card-websites'
 import { SuiteSplit } from '../../../../renderer/src/layout/SuiteSplit'
 
@@ -38,7 +38,7 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
       }
     }
 
-    const Agent = SUITE_AGENT[linkKey]
+    const Agent = SUITE_AGENT[linkKey] ?? (project.cardType === 'domain_scraper' && linkKey.startsWith('site:') ? websiteAgentFor(linkKey.slice(5), name) : undefined) // every website of a Domain Scrapper card has its own agent
     const handleReload = () => {
       void window.api?.profiles?.reloadCardEmbed?.()
     }

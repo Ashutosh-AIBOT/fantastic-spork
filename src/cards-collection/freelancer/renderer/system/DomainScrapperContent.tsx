@@ -6,6 +6,7 @@ import { cardScope } from '../add-power/scope-api'
 import { SiteList } from '../add-power/SiteList'
 import { useScraping } from '../add-power/use-scraping'
 import { AgentChat } from './AgentChat'
+import { CardNumbers } from './CardNumbers'
 import { ReadControl } from './ReadControl'
 
 const tile: React.CSSProperties = { flex: '1 1 160px', padding: 16, borderRadius: 14, background: 'rgba(255,255,255,0.04)' }
@@ -34,6 +35,7 @@ export function DomainScrapperContent({ project, openGroup }: { project: Dashboa
             <div style={tile}><small>Domain</small><div style={{ fontSize: 16, fontWeight: 700 }}>{project.clientName}</div><small className="powers-hint">{dom ? `${dom.on} of ${dom.total} websites on` : 'checking…'}</small></div>
             <div style={tile}><small>Section</small><div style={{ fontSize: 16, fontWeight: 700 }}>{project.name.split(' · ').slice(1).join(' · ') || project.name}</div><small className="powers-hint">fixed for this card</small></div>
           </div>
+          <CardNumbers api={api} domain={domain} projectName={project.name} version={scraping.view?.overrides} />
           <FollowingFeed projectId={project.id} refreshKey={scraping.view?.overrides} show="feed" />
           <h4 style={{ margin: '20px 0 8px' }}>Websites of this card</h4>
           <ReadControl api={api} domain={domain} refreshKey={scraping.view?.overrides} />

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { WebsiteControlPanel } from '../../src/All-Scrapping/tester-website-scrapers/website-control/renderer'
+import { SiteAgent, WebsiteControlPanel } from '../../src/All-Scrapping/tester-website-scrapers/website-control/renderer'
 import { websiteOfTab, suiteControlFor, WEBSITE_CONTROL } from '../../src/renderer/src/layout/platform-control'
 
 const detail = (over: object = {}) => ({ id: 'demo-site', name: 'Demo Site', host: 'demo.example.org', url: 'https://demo.example.org', domain: 31, on: true, running: false, health: { health: 'healthy', reason: undefined }, lastRun: { at: Date.now() - 600_000, outcome: 'ok', rung: 'feed', items: 12, newItems: 3, durationMs: 800 }, nextRunAt: Date.now() + 3_600_000, itemCount: 12,
@@ -54,11 +54,48 @@ describe('Website Control (one website)', () => {
   })
 })
 
+describe('test read', () => {
+  it('reads the website once and shows what it would give, saving nothing', async () => {
+    api.probe = vi.fn(() => ok({ rung: 'feed', health: 'healthy', count: 2, titles: ['One', 'Two'] }))
+    render(<WebsiteControlPanel siteId="demo-site" />); fireEvent.click(await screen.findByTestId('wc-probe'))
+    const out = await screen.findByTestId('wc-probe-result'); expect(out.textContent).toContain('2 items found (feed, healthy)'); expect(out.textContent).toContain('Nothing was saved.'); expect(api.run).not.toHaveBeenCalled()
+  })
+})
+
 describe('the control button of a website tab', () => {
   it('a Domain Scrapper card on a website tab gets Website Control; other cards and tabs do not', () => {
     expect(websiteOfTab('domain_scraper', 'c:preset:site:demo-site')).toBe('demo-site'); expect(websiteOfTab('freelance', 'c:preset:site:demo-site')).toBeNull(); expect(websiteOfTab('domain_scraper', 'slack')).toBeNull()
     const c = suiteControlFor({ topbarMode: 'card', hasProject: true, basicActiveTab: 'c:preset:site:demo-site', websiteId: 'demo-site' })
     expect(c).toMatchObject({ kind: 'panel', siteId: 'demo-site', platform: WEBSITE_CONTROL.id, label: 'Website Control' })
     expect(suiteControlFor({ topbarMode: 'card', hasProject: true, basicActiveTab: 'c:preset:site:demo-site' })).toBeNull()
+  })
+})
+
+describe('the agent of a website (Split button)', () => {
+  it('starts with suggestions, sends the question to this website only, and keeps the conversation per website', async () => {
+    api.ask = vi.fn(() => ok('2 new items from Demo Site.'))
+    const { unmount } = render(<SiteAgent siteId="demo-site" siteName="Demo Site" />)
+    fireEvent.click(screen.getByText('What is new?'))
+    expect(await screen.findByText('2 new items from Demo Site.')).toBeTruthy(); expect(api.ask).toHaveBeenCalledWith('demo-site', 'What is new?')
+    unmount(); render(<SiteAgent siteId="demo-site" siteName="Demo Site" />); expect(screen.getByText('2 new items from Demo Site.')).toBeTruthy() // kept
+    cleanup(); render(<SiteAgent siteId="other" />); expect(screen.queryByText('2 new items from Demo Site.')).toBeNull()
+  })
+  it('shows an answer it could not get instead of hiding it', async () => {
+    api.ask = vi.fn(() => Promise.resolve({ ok: false as const, error: 'No AI key.' }))
+    render(<SiteAgent siteId="x1" />); fireEvent.change(screen.getByLabelText("Ask this website's agent"), { target: { value: 'hi' } }); fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    expect(await screen.findByText('I could not answer: No AI key.')).toBeTruthy()
+  })
+})
+
+describe('job portals: the simple numbers (saved, new today, recent)', () => {
+  it('shows the total, the new today and the most recent jobs of the job portals only', async () => {
+    const { JobNumbers } = await import('../../src/All-Scrapping/suites-collection/jobportals-scrapper/job-engine/renderer/JobNumbers')
+    const row = (id: string, name: string, kind: 'job' | 'source', itemCount: number) => ({ id, name, host: `${id}.com`, url: '', kind, enabled: true, running: false, health: { health: 'healthy' }, lastRun: null, nextRunAt: 0, itemCount })
+    api.cardStats = vi.fn(() => ok({ naukri: { total: 40, new7d: [5, 0, 0, 0, 0, 0, 0], day: 'x', lastNewAt: null, lastRunAt: null, rung: null, health: 'healthy' }, himalayas: { total: 10, new7d: [2, 0, 0, 0, 0, 0, 0], day: 'x', lastNewAt: null, lastRunAt: null, rung: null, health: 'healthy' } }))
+    api.items = vi.fn((id: string) => ok([{ title: id === 'naukri' ? 'Backend engineer' : 'Remote designer', url: `https://${id}.com/1`, publishedAt: id === 'naukri' ? '2026-11-20' : '2026-11-21', snippet: '', fetchedAt: '2026-11-21', company: 'Acme' }]))
+    render(<JobNumbers rows={[row('naukri', 'Naukri', 'job', 40), row('himalayas', 'Himalayas', 'job', 10), row('arxiv-org', 'arXiv', 'source', 99)] as never} />)
+    await waitFor(() => expect(screen.getByTestId('job-total').textContent).toBe('50')); expect(screen.getByTestId('job-today').textContent).toBe('7')
+    const recent = await screen.findAllByTestId('job-recent'); expect(recent.map((r) => r.textContent)).toEqual([expect.stringContaining('Remote designer'), expect.stringContaining('Backend engineer')]) // newest first
+    expect(api.cardStats).toHaveBeenCalledWith(['naukri', 'himalayas']) // the arXiv source is not a job portal
   })
 })
