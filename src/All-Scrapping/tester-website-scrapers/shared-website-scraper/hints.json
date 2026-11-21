@@ -1,17 +1,130 @@
 {
   "version": 1,
   "sites": {
-    "trends-google-com": { "note": "Google's public Trending now feed (US and India)", "schedule": { "timesPerDay": 24, "windowStartHour": 0, "windowEndHour": 24 }, "latestN": 300 },
-    "pageviews-wmcloud-org": { "note": "Wikimedia's public most-viewed list (English Wikipedia, yesterday)", "schedule": { "timesPerDay": 1, "windowStartHour": 6, "windowEndHour": 12 }, "latestN": 150 },
-    "ahrefs-com": { "feedUrl": "https://ahrefs.com/blog/feed", "note": "Blog of a keyword tool (the keyword data itself needs an account)" },
-    "neilpatel-com": { "feedUrl": "https://neilpatel.com/blog/feed", "note": "Blog of Ubersuggest (the keyword data itself needs an account)" },
-    "buzzsumo-com": { "feedUrl": "https://buzzsumo.com/blog/feed", "note": "Blog of BuzzSumo (the content data itself needs an account)" },
-    "semrush-com": { "feedUrl": "https://www.semrush.com/blog/feed/", "note": "Blog of Semrush (the keyword data itself needs an account)" },
-    "keywordseverywhere-com": { "feedUrl": "https://keywordseverywhere.com/blog/feed/", "note": "Blog of Keywords Everywhere (the keyword data itself needs an account)" },
-    "ads-google-com": { "reason": "Blocked: robots.txt disallows all automated reading, and the tool needs a Google Ads login." },
-    "sparktoro-com": { "reason": "Blocked: the website answers 403 to automated requests." },
-    "trendhunter-com": { "reason": "Blocked: the website answers 403 to automated requests." },
-    "alsoasked-com": { "reason": "Tool only: the question maps need an account, there is no public data to read." },
-    "answerthepublic-com": { "reason": "Tool only: the question maps need an account, there is no public data to read." }
+    "trends-google-com": {
+      "note": "Google's public Trending now feed (US and India)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "pageviews-wmcloud-org": {
+      "note": "Wikimedia's public most-viewed list (English Wikipedia, yesterday)",
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 12
+      },
+      "latestN": 150
+    },
+    "ahrefs-com": {
+      "feedUrl": "https://ahrefs.com/blog/feed",
+      "note": "Blog of a keyword tool (the keyword data itself needs an account)"
+    },
+    "neilpatel-com": {
+      "feedUrl": "https://neilpatel.com/blog/feed",
+      "note": "Blog of Ubersuggest (the keyword data itself needs an account)"
+    },
+    "buzzsumo-com": {
+      "feedUrl": "https://buzzsumo.com/blog/feed",
+      "note": "Blog of BuzzSumo (the content data itself needs an account)"
+    },
+    "semrush-com": {
+      "feedUrl": "https://www.semrush.com/blog/feed/",
+      "note": "Blog of Semrush (the keyword data itself needs an account)"
+    },
+    "keywordseverywhere-com": {
+      "feedUrl": "https://keywordseverywhere.com/blog/feed/",
+      "note": "Blog of Keywords Everywhere (the keyword data itself needs an account)"
+    },
+    "ads-google-com": {
+      "reason": "Blocked: robots.txt disallows all automated reading, and the tool needs a Google Ads login."
+    },
+    "sparktoro-com": {
+      "reason": "Blocked: the website answers 403 to automated requests."
+    },
+    "trendhunter-com": {
+      "reason": "Blocked: the website answers 403 to automated requests."
+    },
+    "alsoasked-com": {
+      "reason": "Tool only: the question maps need an account, there is no public data to read."
+    },
+    "answerthepublic-com": {
+      "reason": "Tool only: the question maps need an account, there is no public data to read."
+    },
+    "news-ycombinator-com": {
+      "note": "Hacker News front page and Show HN with points and comments (public search API)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "huggingface-co": {
+      "note": "Trending models, Spaces and daily papers (public API)",
+      "schedule": {
+        "timesPerDay": 4,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "github-com": {
+      "note": "Repositories rising fastest this week by stars (public API)",
+      "schedule": {
+        "timesPerDay": 4,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "dev-to": {
+      "note": "Most reacted developer articles this week (public API)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "lobste-rs": {
+      "note": "Hottest Lobsters stories (public JSON)",
+      "schedule": {
+        "timesPerDay": 4,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "crates-io": {
+      "note": "Most downloaded Rust crates (public API)",
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "latestN": 300
+    },
+    "reddit-com": {
+      "reason": "Blocked: reddit.com's robots.txt disallows all automated reading."
+    },
+    "news-google-com": {
+      "reason": "Blocked: Google News's robots.txt disallows reading its feeds and pages."
+    },
+    "bbc-com": {
+      "feedUrl": "https://feeds.bbci.co.uk/news/rss.xml",
+      "note": "BBC News top stories (public feed)"
+    },
+    "producthunt-com": {
+      "feedUrl": "https://www.producthunt.com/feed",
+      "note": "Product Hunt's newest launches (public feed)"
+    },
+    "techcrunch-com": {
+      "feedUrl": "https://techcrunch.com/feed/",
+      "note": "TechCrunch articles (public feed)"
+    }
   }
 }

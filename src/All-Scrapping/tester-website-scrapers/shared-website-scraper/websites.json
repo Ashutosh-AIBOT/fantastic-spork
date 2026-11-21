@@ -14659,7 +14659,7 @@
       "url": "https://crates.io",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "create-fortnite-com",
@@ -17314,7 +17314,7 @@
       "url": "https://dev.to/top/week",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "devclass-com",
@@ -26620,7 +26620,7 @@
       "url": "https://github.com/trending",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "give-do",
@@ -30103,7 +30103,7 @@
       "url": "https://huggingface.co/models?sort=trending",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "hul-co-in",
@@ -39832,7 +39832,7 @@
       "url": "https://lobste.rs",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "loc-gov",
@@ -46294,7 +46294,7 @@
       "url": "https://news.google.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "news-harvard-edu",
@@ -46375,7 +46375,7 @@
       "url": "https://news.ycombinator.com",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "custom"
     },
     {
       "id": "news18-com",
@@ -56779,7 +56779,7 @@
       "url": "https://www.reddit.com/r/LocalLLaMA/",
       "kind": "source",
       "domain": 0,
-      "status": "pending"
+      "status": "blocked"
     },
     {
       "id": "redditinc-com",

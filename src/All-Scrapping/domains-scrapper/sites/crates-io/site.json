@@ -1,0 +1,16 @@
+{
+  "id": "crates-io",
+  "name": "crates.io",
+  "host": "crates.io",
+  "method": "api",
+  "endpoint": "https://crates.io/api/v1/crates",
+  "latestN": 300,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": [
+    "The Rust crates downloaded most in the last 90 days, from the public crates.io API."
+  ],
+  "status": "custom"
+}

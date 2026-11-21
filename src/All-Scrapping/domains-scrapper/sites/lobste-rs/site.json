@@ -1,0 +1,16 @@
+{
+  "id": "lobste-rs",
+  "name": "Lobsters",
+  "host": "lobste.rs",
+  "method": "api",
+  "endpoint": "https://lobste.rs/hottest.json",
+  "latestN": 300,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": [
+    "The hottest stories of Lobsters, from its public JSON list."
+  ],
+  "status": "custom"
+}

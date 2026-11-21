@@ -1,0 +1,16 @@
+{
+  "id": "dev-to",
+  "name": "DEV Community",
+  "host": "dev.to",
+  "method": "api",
+  "endpoint": "https://dev.to/api/articles",
+  "latestN": 300,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": [
+    "The most reacted articles of the last 7 days on DEV, from its public API."
+  ],
+  "status": "custom"
+}

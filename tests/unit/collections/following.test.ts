@@ -39,4 +39,18 @@ describe('following', () => {
     const out = ((await f.ask({ projectId: 'p1', message: 'what is trending now?' })) as any).value as string
     expect(out).toContain('#1 first — 10000+ searches'); expect(out).toContain(', IN)'); expect(out).not.toContain('old-top'); expect(out).not.toContain('plain-post')
   })
+  it('the card agent answers with an AI from everything the card knows (rankings with numbers, what is not read and why, health), and falls back to the plain answers', async () => {
+    const rows = ['trends-google-com-0-19', 'ads-google-com-0-31']
+    const proj: any = { id: 'sys-000-trends', name: "What's Trending · Google and search trends", scraping: { overrides: { 'r:trends-google-com-0-19': 'on', 'r:ads-google-com-0-31': 'on' } } }
+    const trend = (t: string, rank: number) => ({ ...item(t, '2026-11-19T10:00:00Z', '2026-11-19T10:00:00Z'), rank, tag: 'IN', metric: { label: 'searches', value: '200K+' } })
+    const service: any = { items: async (id: string) => (id === 'trends-google-com' ? [trend('aus vs eng', 1), trend('appa kutty movie', 2)] : []), refresh: () => 0, listDomain: async () => [], stats: async () => ({ 'trends-google-com': { total: 20, new7d: [20, 0, 0, 0, 0, 0, 0], health: 'healthy', lastRunAt: NOW - 600_000 } }) }
+    const sent: any[] = []
+    const make2 = (chat?: any) => createFollowing({ store: { listProjects: async () => [] }, service: () => service, scopeOn: () => () => true, toggle: async () => undefined, now: () => NOW, system: { has: () => true, project: () => proj, siteIds: () => rows } as any, chat })
+    const smart = make2(async (m: any) => { sent.push(m); return 'India is searching for aus vs eng (200K+ searches).' })
+    expect(((await smart.ask({ projectId: proj.id, message: 'what is India searching for?' })) as any).value).toBe('India is searching for aus vs eng (200K+ searches).')
+    const facts: string = sent[0][0].content
+    expect(facts).toContain('Answer ONLY from the facts'); expect(facts).toContain('#1 aus vs eng — 200K+ searches [IN]'); expect(facts).toContain('NOT READ.'); expect(facts).toContain('20 stored, 20 new today, healthy')
+    expect(((await make2(async () => { throw new Error('no key') }).ask({ projectId: proj.id, message: 'what is trending?' })) as any).value).toContain('#1 aus vs eng — 200K+ searches')
+    const cmd = await make2(async () => 'should not be used').ask({ projectId: proj.id, message: 'which sites are failing?' }); expect((cmd as any).value).not.toBe('should not be used') // commands stay exact
+  })
 })

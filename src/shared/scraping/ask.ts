@@ -9,6 +9,8 @@ export interface AskDeps {
   /** Read a domain's followed websites now (all followed ones when null). `notOn`: none of them is on in Settings → Domain scrapers. */
   refresh: (domain: number | null) => Promise<{ queued: number; notOn: boolean }>
   unfollow: (siteId: string) => Promise<void>
+  /** An answer from an AI that knows everything the card knows (null when there is none or it fails): used for every question that is not a command. */
+  explain?: (question: string) => Promise<string | null>
 }
 
 export const HELP = 'Ask me about what this card follows: "what is new in physics", "which sites are failing", "how many sites do I follow", "read physics now", "stop following arxiv".'
@@ -51,6 +53,7 @@ export async function ask(message: string, d: AskDeps): Promise<string> {
     if (r.notOn) return 'None of those sites is switched on for reading yet. Switch them on in Global Settings → Domain scrapers first.'
     return r.queued ? `Reading ${r.queued} site(s)${dom ? ` of ${dom.name}` : ''} now. Ask "what is new" in a few minutes.` : 'Nothing to read: no followed site matches.'
   }
+  if (d.explain && o.on) { const smart = await d.explain(message); if (smart && smart.trim()) return smart.trim() }
   if (/\b(trending|trend|top|most viewed|most searched|popular|ranking|rank)\b/.test(t) && o.on) {
     const r = await d.latest({ limit: 60, ranked: true })
     if (!r.items.length) return 'No ranking is stored yet (for example what people search, or the most viewed pages). Say "read now" and ask again in a minute.'

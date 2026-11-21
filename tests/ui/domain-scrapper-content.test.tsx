@@ -21,13 +21,15 @@ afterEach(cleanup)
 
 describe('Domain Scrapper content', () => {
   it('reads the domain from the card id', () => { expect(domainOfCard('sys-003-news')).toBe(3); expect(domainOfCard('sys-000-ai')).toBe(0) })
-  it('dashboard: its domain, what is new and its websites, all on, with a read-them button', async () => {
+  it('dashboard: its domain, what is new and a tile for each website; no on/off switches (those are in Add Power)', async () => {
     render(<DomainScrapperContent project={project} openGroup="dash" />)
-    expect(await screen.findByText('Dark matter map')).toBeTruthy()
-    expect(await screen.findByTestId('site-a')).toBeTruthy(); expect(screen.getByLabelText('Alpha follow').getAttribute('aria-checked')).toBe('true')
-    expect(screen.queryByRole('button', { name: /rename|delete/i })).toBeNull()
-    screen.getByRole('button', { name: 'Read these websites' }).click()
-    await waitFor(() => expect(toggleMany).toHaveBeenCalledWith(['a', 'b', 'a2'], true))
+    expect(await screen.findByText('Dark matter map')).toBeTruthy(); expect(await screen.findByTestId('tile-a.org')).toBeTruthy()
+    expect(screen.queryByLabelText('Alpha follow')).toBeNull(); expect(screen.queryByTestId('site-list')).toBeNull(); expect(screen.queryByTestId('read-control')).toBeNull()
+    expect(screen.queryByRole('button', { name: /rename|delete|Read these websites/i })).toBeNull()
+  })
+  it('the settings page of the card points to Add Power for the switches', async () => {
+    render(<DomainScrapperContent project={project} openGroup="settings" />)
+    expect((await screen.findByTestId('switches-in-add-power')).textContent).toContain('Add Power'); expect(screen.queryByTestId('site-list')).toBeNull()
   })
   it('Talk to Project AI is a chat: a welcome, suggestions that ask the agent, answers with clickable items, and the conversation is kept', async () => {
     const ask = vi.fn(async (_req: { projectId: string; message: string }) => ({ ok: true, value: `1 new today, 5 stored:\n• Dark matter map (Alpha Journal) https://x.org/map` }))

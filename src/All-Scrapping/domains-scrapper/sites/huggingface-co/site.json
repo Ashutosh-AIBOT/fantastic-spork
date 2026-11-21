@@ -1,0 +1,16 @@
+{
+  "id": "huggingface-co",
+  "name": "Hugging Face",
+  "host": "huggingface.co",
+  "method": "api",
+  "endpoint": "https://huggingface.co/api",
+  "latestN": 300,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": [
+    "Hugging Face trending models, trending Spaces and daily papers, from its public API: rank with likes or upvotes."
+  ],
+  "status": "custom"
+}

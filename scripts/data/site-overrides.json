@@ -14,10 +14,22 @@
   "arxiv-org": {
     "status": "custom"
   },
+  "crates-io": {
+    "status": "custom"
+  },
+  "dev-to": {
+    "status": "custom"
+  },
+  "github-com": {
+    "status": "custom"
+  },
   "himalayas": {
     "status": "custom"
   },
   "hn-hiring": {
+    "status": "custom"
+  },
+  "huggingface-co": {
     "status": "custom"
   },
   "internshala": {
@@ -26,8 +38,20 @@
   "jobicy": {
     "status": "custom"
   },
+  "lobste-rs": {
+    "status": "custom"
+  },
+  "news-google-com": {
+    "status": "blocked"
+  },
+  "news-ycombinator-com": {
+    "status": "custom"
+  },
   "pageviews-wmcloud-org": {
     "status": "custom"
+  },
+  "reddit-com": {
+    "status": "blocked"
   },
   "remoteok": {
     "status": "custom"

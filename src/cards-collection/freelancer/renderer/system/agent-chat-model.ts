@@ -20,8 +20,9 @@ export function parseAnswer(text: string): Line[] {
 
 export const SUGGESTIONS: ReadonlyArray<{ icon: string; label: string; ask: string }> = [
   { icon: '🆕', label: 'What is new today?', ask: 'what is new today' },
-  { icon: '🔎', label: 'Show the newest items', ask: 'show the newest' },
-  { icon: '⚠️', label: 'Which sources are failing?', ask: 'which sites are failing' },
+  { icon: '🔥', label: 'What is trending right now?', ask: 'what is trending right now' },
+  { icon: '🏆', label: 'Show the top of each list', ask: 'show the top of each ranking with the numbers' },
+  { icon: '⚠️', label: 'Which websites are failing or not read?', ask: 'which sites are failing' },
   { icon: '📚', label: 'How many do I follow?', ask: 'how many sites do I follow' },
   { icon: '🔄', label: 'Read them now', ask: 'read now' }
 ]

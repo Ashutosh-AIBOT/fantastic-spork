@@ -1,0 +1,16 @@
+{
+  "id": "github-com",
+  "name": "GitHub",
+  "host": "github.com",
+  "method": "api",
+  "endpoint": "https://api.github.com/search/repositories",
+  "latestN": 300,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": [
+    "The repositories that gained the most stars among those created in the last 7 days (all languages, Rust, Python), from GitHub's public API: a faithful 'rising now' list; the Trending page itself is not read."
+  ],
+  "status": "custom"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "news-ycombinator-com",
+  "name": "Hacker News",
+  "host": "news.ycombinator.com",
+  "method": "api",
+  "endpoint": "https://hn.algolia.com/api/v1/search",
+  "latestN": 300,
+  "rateLimitMs": 2000,
+  "robots": "allowed",
+  "tos": "allowed",
+  "needsAccount": false,
+  "quirks": [
+    "Hacker News front page and Show HN, from HN's public search API (Algolia): rank, points and comments."
+  ],
+  "status": "custom"
+}

@@ -5,6 +5,7 @@ import { DOMAINS } from '../../All-Scrapping/catalog.generated'
 import { registry, type ScraperService } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { SystemCards } from '../system/system-cards'
+import { cardFacts } from './card-facts'
 import { scopeIndex } from './scraping-handlers'
 
 export interface FollowingDeps {
@@ -16,6 +17,8 @@ export interface FollowingDeps {
   now?: () => number
   /** The system users' cards (Domains-Lord): found by their id like any card. */
   system?: SystemCards
+  /** The person's AI: with it the card's agent answers from the card's facts; without it the plain answers are used. */
+  chat?: (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>) => Promise<string | null>
 }
 
 const DAY = 86_400_000
@@ -75,7 +78,13 @@ export function createFollowing(deps: FollowingDeps) {
             const ids = followed(p).filter((id) => (domain === null || index.domainOfSite.get(id) === domain) && on(id))
             return { queued: svc ? svc.refresh(ids) : 0, notOn: ids.length === 0 && followed(p).length > 0 }
           },
-          unfollow: async (id) => { await deps.toggle(p.id, `s:${id}`, false) }
+          unfollow: async (id) => { await deps.toggle(p.id, `s:${id}`, false) },
+          explain: deps.chat ? async (question) => {
+            try {
+              const facts = await cardFacts(p, deps.system?.has(p.id) ? deps.system.siteIds(p.id) : [], { svc: deps.service(), feed: (r) => feed(p, r), now: now() })
+              return await deps.chat!([{ role: 'system', content: `You are Xomni, the agent of one card of the app. Answer ONLY from the facts below, in short plain sentences; if they do not say, say you do not know. Give the links of items you mention. Say plainly when a website is not read and why. Never invent items, numbers or dates.\n\n${facts}` }, { role: 'user', content: question.slice(0, 1000) }])
+            } catch { return null }
+          } : undefined
         }))
       } catch (e) { return fail(e) }
     }
