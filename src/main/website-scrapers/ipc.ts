@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
-  RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
+  PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
   type PoliteHttp, type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
@@ -59,7 +59,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     if (service) return service
     // The fetcher is built at the first request, so the pages (numbers, logs, schedule, agent) work before a contact address is set; only reading a website needs it.
     let fetcher: PoliteHttp | null = null
-    const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, 4); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
+    const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, PARALLEL_SITES); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
     service = createScraperService({
       http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
       load: async (id) => { if (!loaders[id]) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id), hintOf(id)); const mod = await loaders[id]!(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },

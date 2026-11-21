@@ -10,7 +10,7 @@ import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
 import { poolViews } from './pool-views'
 import { probeSite } from './probe'
-import { createRunQueue } from './queue'
+import { createRunQueue, PARALLEL_SITES } from './queue'
 import { tick as runTick } from './tick'
 import { runSite } from './run-site'
 
@@ -80,7 +80,7 @@ export function createScraperService(deps: ServiceDeps) {
       await deps.store.addRun(siteId, { at: now(), outcome: 'error', rung: null, items: 0, newItems: 0, durationMs: 0, reason: e instanceof Error ? e.message : String(e) })
     } finally { running.delete(siteId) }
   }
-  const queue = createRunQueue(runOne, 4)
+  const queue = createRunQueue(runOne, PARALLEL_SITES)
   return {
     async list(): Promise<SiteRow[]> {
       const disabled = await loadOff()
