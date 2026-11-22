@@ -1,0 +1,211 @@
+{
+ "name": "ASML",
+ "role": "Chip making machines",
+ "country": "Netherlands",
+ "stage": "Public",
+ "wikidata": "Q297879",
+ "wikipedia": "ASML",
+ "about": "ASML Holding N.V. is a Dutch multinational technology company that develops and manufactures photolithography machines used to produce integrated circuits. It is the largest supplier to the semiconductor industry and, as of 2026, the world's only manufacturer of extreme ultraviolet (EUV) lithography machines, which are required to manufacture the most advanced semiconductor chips. As of January 2026, ASML had a market capitalization of approximately $527 billion, making it Europe's largest technology company and one of its most valuable companies overall.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ASML",
+ "handles": {
+  "website": "https://www.asml.com/",
+  "x": "ASMLcompany",
+  "instagram": "asmlcompany",
+  "facebook": "asml",
+  "youtubeChannelId": "UCIT9d3JjHEnsVi_w9guSXvA"
+ },
+ "timeline": [
+  {
+   "year": 1984,
+   "kind": "overview",
+   "title": "Founded in Veldhoven",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 1995,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ASML)",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chief executive: Peter Wennink (2013–2024)",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 23,219",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 11.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 26,614",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 14.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 18.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 5.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 39,086",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 21.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 5.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 42,146",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 27.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 7.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 40.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Christophe Fouquet (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 44,027",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 28.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 7.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 48.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 32.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 9.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Total assets: 50.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q297879",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 43,520",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: ASM International",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Koninklijke Philips NV",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: photolithography",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Amsterdam Stock Exchange (ASML)",
+   "source": "https://www.wikidata.org/wiki/Q297879"
+  }
+ ]
+}

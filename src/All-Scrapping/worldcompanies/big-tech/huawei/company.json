@@ -3,5 +3,7 @@
   "about": "Telecom equipment and phones",
   "country": "China",
   "stage": "Late-stage",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Huawei Technologies Co., Ltd. is a Chinese multinational technology conglomerate company headquartered in Longgang, Shenzhen, Guangdong. Its main product lines include telecommunications equipment, consumer electronics, electric vehicle autonomous driving systems, and rooftop solar power products. The company was founded in Shenzhen in 1987 by Ren Zhengfei, a veteran officer of the People's Liberation Army (PLA).",
+  "summarySource": "https://en.wikipedia.org/wiki/Huawei"
 }

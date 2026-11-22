@@ -1,5 +1,3 @@
-import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
   PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
@@ -14,7 +12,7 @@ import { createGlobalScope, type GlobalScope } from './scope'
 import { createBrowserHttp, partitionForTab, routeHttp } from './browser-http'
 import { probePageFromEnv } from './page-probe'
 import { leaderLoader } from '../../All-Scrapping/shared-leader-readers'
-import { atomicWriteFile } from '../storage/atomic-write'
+import { openKvAt } from '../storage/sqlite-kv'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { traceHub } from '../trace'
@@ -38,13 +36,13 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
 
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
 export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {
-  const root = join(userData, 'website-scrapers')
-  const file = (key: string): string => join(root, key)
+  // The scraper's documents (items, history, runs, stats, state, the owner's switches) live in one SQLite file; the old folder of ~50,000 files is moved into it once, at the first start.
+  const opened = openKvAt(userData, 'website-scrapers').then((r) => { if (r.moved > 0) log.info('website scraper files moved into the database', { files: r.moved }); return r.kv })
   const io = {
-    read: async (k: string): Promise<string | null> => { try { return await readFile(file(k), 'utf8') } catch { return null } },
-    write: async (k: string, t: string): Promise<void> => { await mkdir(dirname(file(k)), { recursive: true }); await atomicWriteFile(file(k), t) },
-    list: async (prefix: string): Promise<string[]> => { try { return (await readdir(file(prefix))).map((n) => `${prefix}${n}`) } catch { return [] } },
-    remove: async (k: string): Promise<void> => { await rm(file(k), { force: true }) }
+    read: async (k: string): Promise<string | null> => (await opened).read(k),
+    write: async (k: string, t: string): Promise<void> => (await opened).write(k, t),
+    list: async (prefix: string): Promise<string[]> => (await opened).list(prefix),
+    remove: async (k: string): Promise<void> => (await opened).remove(k)
   }
   void probePageFromEnv(userData)
   const contact = createContact(io)

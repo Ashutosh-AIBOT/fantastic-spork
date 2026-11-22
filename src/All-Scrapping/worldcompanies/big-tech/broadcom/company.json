@@ -3,5 +3,7 @@
   "about": "Chips and infrastructure software",
   "country": "USA",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Broadcom Corporation was an American fabless semiconductor company that made products for the wireless and broadband communication industry.",
+  "summarySource": "https://en.wikipedia.org/wiki/Broadcom_Corporation"
 }

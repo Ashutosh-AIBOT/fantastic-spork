@@ -1,0 +1,170 @@
+{
+ "name": "Lenovo",
+ "role": "PCs and servers",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q14799",
+ "wikipedia": "Lenovo",
+ "about": "Lenovo Group Limited, trading as Lenovo, is a Hong Kong–based Chinese multinational corporation and technology company specializing in designing, manufacturing, and marketing consumer electronics, personal computers, software, servers, converged and hyperconverged infrastructure solutions, and related enterprise infrastructure services. Its current smartphone brand is Motorola, while its former smartphone brands were Lenovo Vibe and ZUK Mobile. Its global headquarters are in Beijing, China, and Morrisville, North Carolina, in the United States; it has research centers at these locations, elsewhere in mainland China, Hong Kong and Taiwan, in Stuttgart, Germany, and in Yamato, Kanagawa, Japan.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lenovo",
+ "handles": {
+  "website": "https://www.lenovo.com/",
+  "github": "lenovo",
+  "x": "Lenovo",
+  "instagram": "lenovo",
+  "facebook": "lenovo",
+  "linkedin": "lenovo",
+  "youtubeChannelId": "UCpvg0uZH-oxmCagOWJo9p9g",
+  "tiktok": "lenovo"
+ },
+ "timeline": [
+  {
+   "year": 1984,
+   "kind": "overview",
+   "title": "Founded in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "year": 1994,
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (992)",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chair: Yang Yuanqing (from 2005)",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chief executive: Yang Yuanqing (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 50.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14799",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 804.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14799",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 13.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14799",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 77,000",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Liu Chuanzhi",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: computer hardware industry",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: smartphone",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: desktop computer",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: server",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: laptop",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: tablet computer",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: netbook",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: peripheral",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: printer",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: television",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: image scanner",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer storage media",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer hardware",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: consumer electronics",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: television set",
+   "source": "https://www.wikidata.org/wiki/Q14799"
+  }
+ ]
+}

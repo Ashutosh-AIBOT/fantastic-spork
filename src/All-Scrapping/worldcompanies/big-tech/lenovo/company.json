@@ -3,5 +3,7 @@
   "about": "PCs and servers",
   "country": "China",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Lenovo Group Limited, trading as Lenovo, is a Hong Kong–based Chinese multinational corporation and technology company specializing in designing, manufacturing, and marketing consumer electronics, personal computers, software, servers, converged and hyperconverged infrastructure solutions, and related enterprise infrastructure services. Its current smartphone brand is Motorola, while its former smartphone brands were Lenovo Vibe and ZUK Mobile. Its global headquarters are in Beijing, China, and Morrisville, North Carolina, in the United States; it has research centers at these locations, elsewhere in mainland China, Hong Kong and Taiwan, in Stuttgart, Germany, and in Yamato, Kanagawa, Japan.",
+  "summarySource": "https://en.wikipedia.org/wiki/Lenovo"
 }

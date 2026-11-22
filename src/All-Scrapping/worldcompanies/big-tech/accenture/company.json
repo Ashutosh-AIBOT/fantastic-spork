@@ -3,5 +3,7 @@
   "about": "Consulting and IT services",
   "country": "Ireland",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Accenture plc is a technology consulting company headquartered in Dublin, Ireland. Founded in 1989 in the United States, Accenture provides information technology and management consulting services across 120 countries globally.",
+  "summarySource": "https://en.wikipedia.org/wiki/Accenture"
 }

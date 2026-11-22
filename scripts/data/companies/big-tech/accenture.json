@@ -1,0 +1,392 @@
+{
+ "name": "Accenture",
+ "role": "Consulting and IT services",
+ "country": "Ireland",
+ "stage": "Public",
+ "wikidata": "Q338825",
+ "wikipedia": "Accenture",
+ "about": "Accenture plc is a technology consulting company headquartered in Dublin, Ireland. Founded in 1989 in the United States, Accenture provides information technology and management consulting services across 120 countries globally.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Accenture",
+ "handles": {
+  "website": "https://www.accenture.com/",
+  "x": "Accenture",
+  "instagram": "accenture",
+  "facebook": "accenture",
+  "linkedin": "accenture"
+ },
+ "timeline": [
+  {
+   "year": 2001,
+   "kind": "overview",
+   "title": "Founded in Dublin",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2001,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (ACN)",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 25.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 23.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 23.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 27.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 2.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 29.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 30.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 31.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 32.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 3.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 34.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 36.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 41.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Julie Sweet (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 43.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 44.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 5.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 50.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 5.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 721,000",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 61.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 733,000",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 64.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 742,000",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 64.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 7.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 779,000",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 69.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 151.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 7.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q338825",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: management consulting industry",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: professional services industry",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Julie Sweet",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jaime Ardila",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Martin Brudermüller",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alan Jope",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nancy McKinstry",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Beth E. Mooney",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gilles Pélisson",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Paula Price",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Venkata Renduchintala",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Arun Sarin",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tracey Travis",
+   "source": "https://www.wikidata.org/wiki/Q338825"
+  }
+ ]
+}

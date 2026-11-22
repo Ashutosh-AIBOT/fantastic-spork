@@ -1,0 +1,104 @@
+{
+ "name": "Foxconn",
+ "role": "Makes iPhones and electronics",
+ "country": "Taiwan",
+ "stage": "Public",
+ "wikidata": "Q463094",
+ "wikipedia": "Foxconn",
+ "about": "Hon Hai Precision Industry Co., Ltd. (鴻海精密工業股份有限公司), doing business as Hon Hai Technology Group (鴻海科技集團) in Taiwan, Foxconn Technology Group (富士康科技集团) in China, and Foxconn (富士康) internationally, is a Taiwanese multinational electronics contract manufacturer established in 1974 with headquarters in Tucheng District, New Taipei City, Taiwan. In 2023, the company's annual revenue reached 6.16 trillion New Taiwan dollars and was ranked 20th in the 2023 Fortune Global 500. It is the world's largest contract manufacturer of electronics. While headquartered in Taiwan, the company earns the majority of its revenue from assets in China and is one of the largest employers worldwide. Terry Gou is the company founder and former chairman.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Foxconn",
+ "handles": {
+  "website": "https://www.foxconn.com/",
+  "x": "HonHai_Foxconn",
+  "facebook": "HonHai.Technology",
+  "linkedin": "鴻海精密工業股份有限公司"
+ },
+ "timeline": [
+  {
+   "year": 1974,
+   "kind": "overview",
+   "title": "Founded in New Taipei City",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "year": 1991,
+   "kind": "funding",
+   "title": "Listed on Taiwan Stock Exchange (2317)",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (2038)",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 727,000",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 151.4 billion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q463094",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 618,460",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 205.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q463094",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Terry Gou",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: motherboard",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: iPhone",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (HHPD)",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Terry Gou",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: Terry Gou",
+   "source": "https://www.wikidata.org/wiki/Q463094"
+  }
+ ]
+}

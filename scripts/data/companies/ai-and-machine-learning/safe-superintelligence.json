@@ -1,0 +1,44 @@
+{
+ "name": "Safe Superintelligence",
+ "role": "Safe superintelligence research",
+ "country": "USA",
+ "stage": "Early",
+ "wikidata": "Q130302670",
+ "wikipedia": "Safe Superintelligence Inc.",
+ "about": "Safe Superintelligence Inc. (SSI) is an American artificial intelligence company founded by Ilya Sutskever, the former chief scientist of OpenAI, Daniel Gross, former head of Apple’s AI efforts, and Daniel Levy, an investor and former AI researcher at OpenAI. The company's mission is to focus on safely developing a superintelligence, a computer-based agent capable of surpassing human intelligence.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
+ "handles": {
+  "website": "https://ssi.inc/",
+  "linkedin": "safe-superintelligence-inc"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "overview",
+   "title": "Founded in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q130302670"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ilya Sutskever",
+   "source": "https://www.wikidata.org/wiki/Q130302670"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Daniel Gross",
+   "source": "https://www.wikidata.org/wiki/Q130302670"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Daniel Levy",
+   "source": "https://www.wikidata.org/wiki/Q130302670"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Ilya Sutskever",
+   "source": "https://www.wikidata.org/wiki/Q130302670"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Indian IT services",
   "country": "India",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Infosys Limited is an Indian multinational technology company that offers information technology, business consulting, and outsourcing services. Founded in 1981 by seven engineers, the company is headquartered in Bengaluru and considered one of the Big Six Indian IT companies.",
+  "summarySource": "https://en.wikipedia.org/wiki/Infosys"
 }

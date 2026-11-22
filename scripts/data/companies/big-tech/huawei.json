@@ -1,0 +1,173 @@
+{
+ "name": "Huawei",
+ "role": "Telecom equipment and phones",
+ "country": "China",
+ "stage": "Late-stage",
+ "wikidata": "Q160120",
+ "wikipedia": "Huawei",
+ "about": "Huawei Technologies Co., Ltd. is a Chinese multinational technology conglomerate company headquartered in Longgang, Shenzhen, Guangdong. Its main product lines include telecommunications equipment, consumer electronics, electric vehicle autonomous driving systems, and rooftop solar power products. The company was founded in Shenzhen in 1987 by Ren Zhengfei, a veteran officer of the People's Liberation Army (PLA).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Huawei",
+ "handles": {
+  "website": "https://www.huawei.com/",
+  "x": "Huawei",
+  "instagram": "huawei",
+  "facebook": "huaweimobile",
+  "linkedin": "huawei",
+  "youtubeChannelId": "UCtjV1_XU6gvPYyreaFScxBQ",
+  "tiktok": "huawei"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "overview",
+   "title": "Founded in Shenzhen",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "year": 1988,
+   "kind": "team",
+   "title": "Chief executive: Ren Zhengfei (from 1988)",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 395.0 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 36.9 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 372.2 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 521.6 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 37.1 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 443.6 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 180,000",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 721.2 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q160120",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 180,000",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 197,000",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 105,000",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ren Zhengfei",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: telecommunications industry",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information and communications technology",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: broadband Internet access",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: smartphone",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: tablet computer",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: dongle",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: networking hardware",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: managed services",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: 5G",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: laptop",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: smartwatch",
+   "source": "https://www.wikidata.org/wiki/Q160120"
+  }
+ ]
+}

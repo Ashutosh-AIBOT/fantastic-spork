@@ -3,5 +3,7 @@
   "about": "Chip making machines",
   "country": "Netherlands",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "ASML Holding N.V. is a Dutch multinational technology company that develops and manufactures photolithography machines used to produce integrated circuits. It is the largest supplier to the semiconductor industry and, as of 2026, the world's only manufacturer of extreme ultraviolet (EUV) lithography machines, which are required to manufacture the most advanced semiconductor chips.",
+  "summarySource": "https://en.wikipedia.org/wiki/ASML"
 }

@@ -1,0 +1,72 @@
+{
+ "name": "Broadcom",
+ "role": "Chips and infrastructure software",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q555925",
+ "wikipedia": "Broadcom Corporation",
+ "about": "Broadcom Corporation was an American fabless semiconductor company that made products for the wireless and broadband communication industry. It was acquired by Avago Technologies for $37 billion in 2016 and currently operates as a wholly owned subsidiary of the merged entity Broadcom Inc.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Broadcom_Corporation",
+ "handles": {
+  "website": "https://www.broadcom.com/",
+  "x": "Broadcom",
+  "facebook": "Broadcom",
+  "linkedin": "broadcom",
+  "youtubeChannelId": "UCTr3zah69bISSVdBcHiKhpA"
+ },
+ "timeline": [
+  {
+   "year": 1991,
+   "kind": "overview",
+   "title": "Founded in Irvine",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  },
+  {
+   "year": 1998,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (AVGO)",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 927.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q555925",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 1.87 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q555925",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Henry Nicholas",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Henry Samueli",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Broadcom",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: integrated circuit",
+   "source": "https://www.wikidata.org/wiki/Q555925"
+  }
+ ]
+}

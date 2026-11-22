@@ -1,0 +1,57 @@
+{
+ "name": "Dell Technologies",
+ "role": "PCs and servers",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q27500963",
+ "wikipedia": "Dell Technologies",
+ "about": "Dell Technologies Inc. is an American multinational technology company that has been headquartered in Round Rock, Texas, since 1994. It was formed as a result of the September 2016 merger of Dell Inc. and EMC Corporation. Dell Technologies ranked 44th on the 2025 Fortune 500 rankings of the largest United States corporations based on its 2024 revenue; its products include personal computers, servers, monitors, computer software, computer security and network security, as well as information security services.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dell_Technologies",
+ "handles": {
+  "website": "http://www.delltechnologies.com/",
+  "github": "dell",
+  "x": "DellTech",
+  "facebook": "DellTechDeutschland",
+  "linkedin": "delltechnologies"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Round Rock",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Michael Dell",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer hardware",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: networking hardware",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (DELL)",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Michael Dell",
+   "source": "https://www.wikidata.org/wiki/Q27500963"
+  }
+ ]
+}

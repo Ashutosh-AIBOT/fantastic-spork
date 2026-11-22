@@ -1,0 +1,800 @@
+{
+ "name": "SAP",
+ "role": "Business software",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q552581",
+ "wikipedia": "SAP",
+ "about": "SAP SE is a German multinational software company based in Walldorf, Baden-Württemberg, that is the world's largest vendor of enterprise software. In June 2025, it was the largest European company by market capitalization, as well as one of the 30 most valuable publicly traded companies in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/SAP",
+ "handles": {
+  "website": "https://www.sap.com/",
+  "github": "SAP",
+  "x": "SAP",
+  "instagram": "sap",
+  "facebook": "SAP",
+  "linkedin": "sap",
+  "mastodon": "SAPOpenSource@fosstodon.org",
+  "youtubeChannelId": "UCVnIv2xF2wyMMCSKv1qF3pA"
+ },
+ "timeline": [
+  {
+   "year": 1972,
+   "kind": "overview",
+   "title": "Founded in Walldorf",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 1988,
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (SAP)",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 1998,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (SAP)",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 1999,
+   "kind": "growth",
+   "title": "Employees: 21,699",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 1999,
+   "kind": "growth",
+   "title": "Revenue: 5.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 1999,
+   "kind": "growth",
+   "title": "Net income: 601.0 million euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 1999,
+   "kind": "growth",
+   "title": "Total assets: 4.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2000,
+   "kind": "growth",
+   "title": "Employees: 24,177",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2000,
+   "kind": "growth",
+   "title": "Revenue: 6.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2000,
+   "kind": "growth",
+   "title": "Net income: 634.3 million euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2000,
+   "kind": "growth",
+   "title": "Total assets: 5.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2001,
+   "kind": "growth",
+   "title": "Employees: 28,410",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2001,
+   "kind": "growth",
+   "title": "Revenue: 7.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2001,
+   "kind": "growth",
+   "title": "Net income: 581.1 million euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2001,
+   "kind": "growth",
+   "title": "Total assets: 6.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2002,
+   "kind": "growth",
+   "title": "Employees: 28,797",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2002,
+   "kind": "growth",
+   "title": "Revenue: 7.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2002,
+   "kind": "growth",
+   "title": "Net income: 508.6 million euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2002,
+   "kind": "growth",
+   "title": "Total assets: 5.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2003,
+   "kind": "growth",
+   "title": "Employees: 29,610",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2003,
+   "kind": "growth",
+   "title": "Revenue: 7.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2003,
+   "kind": "growth",
+   "title": "Net income: 1.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2003,
+   "kind": "growth",
+   "title": "Total assets: 6.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2004,
+   "kind": "growth",
+   "title": "Employees: 32,205",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2004,
+   "kind": "growth",
+   "title": "Revenue: 7.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2004,
+   "kind": "growth",
+   "title": "Net income: 1.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2004,
+   "kind": "growth",
+   "title": "Total assets: 7.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2005,
+   "kind": "growth",
+   "title": "Employees: 35,873",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2005,
+   "kind": "growth",
+   "title": "Revenue: 8.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2005,
+   "kind": "growth",
+   "title": "Net income: 1.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2005,
+   "kind": "growth",
+   "title": "Total assets: 9.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2006,
+   "kind": "growth",
+   "title": "Employees: 39,355",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2006,
+   "kind": "growth",
+   "title": "Revenue: 9.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2006,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2006,
+   "kind": "growth",
+   "title": "Total assets: 9.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Employees: 42,129",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 10.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Total assets: 10.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Employees: 51,536",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 11.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Total assets: 13.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Employees: 47,584",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 10.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Total assets: 13.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Employees: 53,513",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 12.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Total assets: 20.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Employees: 55,765",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 14.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 3.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Total assets: 23.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Employees: 64,422",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 16.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 26.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 66,572",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 16.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 27.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Employees: 66,500",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Employees: 74,406",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 17.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 38.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 76,986",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 20.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 3.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 41.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 84,183",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 22.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 3.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 44.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 88,543",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 23.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 23.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 4.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 4.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 42.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 96,498",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 24.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 4.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 51.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Bill McDermott (until 2019)",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Jennifer Morgan (2019–2020)",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Christian Klein (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 100,330",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 27.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 60.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 102,430",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 27.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 5.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 58.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 107,415",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 27.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 5.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 71.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 111,961",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 30.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 2.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 72.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 106,043",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 31.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 6.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 68.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q552581",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Dietmar Hopp",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Hasso Plattner",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Klaus Tschira",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Claus Wellenreuther",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Hans-Werner Hector",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software development",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: SAP ERP",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Italian Stock Exchange (SAP)",
+   "source": "https://www.wikidata.org/wiki/Q552581"
+  }
+ ]
+}

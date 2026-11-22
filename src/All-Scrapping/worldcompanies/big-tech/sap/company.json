@@ -3,5 +3,7 @@
   "about": "Business software",
   "country": "Germany",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "SAP SE is a German multinational software company based in Walldorf, Baden-Württemberg, that is the world's largest vendor of enterprise software. In June 2025, it was the largest European company by market capitalization, as well as one of the 30 most valuable publicly traded companies in the world.",
+  "summarySource": "https://en.wikipedia.org/wiki/SAP"
 }

@@ -1,0 +1,62 @@
+{
+ "name": "Tata Consultancy Services",
+ "role": "Indian IT services",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q13227919",
+ "wikipedia": "Tata Consultancy Services",
+ "about": "Tata Consultancy Services Limited (TCS) is an Indian multinational technology company specialising in information technology services and consulting. Headquartered in Mumbai, it is a part of the Tata Group and operates in 150 locations across 46 countries. As of 2024, Tata Sons owned 71.74% of TCS, and close to 80% of Tata Sons' dividend income came from TCS.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services",
+ "handles": {
+  "website": "https://www.tcs.com/",
+  "x": "TCS",
+  "instagram": "tcsglobal",
+  "facebook": "TataConsultancyServices",
+  "youtubeChannelId": "UCaHyiyvJp4hhPNhIU7r9uqg"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Tata Sons",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: F. C. Kohli",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: IT service management",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology consulting",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Integration",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (TCS)",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Rajesh Gopinathan",
+   "source": "https://www.wikidata.org/wiki/Q13227919"
+  }
+ ]
+}

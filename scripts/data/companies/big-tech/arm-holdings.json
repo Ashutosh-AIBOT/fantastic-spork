@@ -1,0 +1,86 @@
+{
+ "name": "Arm Holdings",
+ "role": "Chip designs used in most phones",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q296782",
+ "wikipedia": "Arm Holdings",
+ "about": "Arm Holdings plc is a British semiconductor and software design company headquartered in Cambridge, whose primary business is the design of central processing unit (CPU) cores that implement the ARM architecture family of instruction sets. It also designs other chips, provides software development tools under the DS-5, RealView and Keil brands, and provides systems and platforms, system-on-chip (SoC) infrastructure and software. As a holding company, it also holds shares of other companies. Since 2016, it has been majority owned by Japanese conglomerate SoftBank Group.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Arm_Holdings",
+ "handles": {
+  "website": "https://www.arm.com/",
+  "x": "Arm",
+  "facebook": "Arm"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "overview",
+   "title": "Founded in Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "year": 1998,
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (ARM)",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "year": 1998,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ARMHY)",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "year": 2008,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ARMH)",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 3,294",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "year": 2022,
+   "kind": "team",
+   "title": "Chief executive: Rene Haas (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ARM)",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Robin Saxby",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: SoftBank Group",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: reduced instruction set computing",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Simon Segars",
+   "source": "https://www.wikidata.org/wiki/Q296782"
+  }
+ ]
+}

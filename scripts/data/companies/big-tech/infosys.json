@@ -1,0 +1,110 @@
+{
+ "name": "Infosys",
+ "role": "Indian IT services",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q26989",
+ "wikipedia": "Infosys",
+ "about": "Infosys Limited is an Indian multinational technology company that offers information technology, business consulting, and outsourcing services. Founded in 1981 by seven engineers, the company is headquartered in Bengaluru and considered one of the Big Six Indian IT companies.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Infosys",
+ "handles": {
+  "website": "https://www.infosys.com/",
+  "x": "infosys",
+  "instagram": "infosys",
+  "facebook": "Infosys",
+  "linkedin": "infosys",
+  "youtubeChannelId": "UCypQjdd_Mz0yX7M7rekN4Bw"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 1999,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (INFY)",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 2012,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (INFY)",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Vishal Sikka (2014–2017)",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 193,383",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 200,364",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chief executive: Salil Parekh (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 328,594",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: N. R. Narayana Murthy",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Nandan Nilekani",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: N. S. Raghavan",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Kris Gopalakrishnan",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: S. D. Shibulal",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: IT service management",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (500209)",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (INFY)",
+   "source": "https://www.wikidata.org/wiki/Q26989"
+  }
+ ]
+}

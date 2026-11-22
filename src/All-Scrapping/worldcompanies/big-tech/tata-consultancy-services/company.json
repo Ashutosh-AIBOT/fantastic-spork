@@ -3,5 +3,7 @@
   "about": "Indian IT services",
   "country": "India",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Tata Consultancy Services Limited (TCS) is an Indian multinational technology company specialising in information technology services and consulting. Headquartered in Mumbai, it is a part of the Tata Group and operates in 150 locations across 46 countries. As of 2024, Tata Sons owned 71.74% of TCS, and close to 80% of Tata Sons' dividend income came from TCS.",
+  "summarySource": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services"
 }
