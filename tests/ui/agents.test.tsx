@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProfileAgentPage, ScopeAgentChat } from '../../src/renderer/src/components/agents'
 import { useAgentPages } from '../../src/renderer/src/lib/agent-pages'
 
-const info = { scope: 'profile', id: 'p1', name: 'Crime and safety', workspace: 'India', profiles: [], cards: [{ id: 'c1', name: 'Crime · News', section: 'News', sites: 24, profile: 'Crime and safety', key: 'card' }, { id: 'c2', name: 'Crime · Numbers', section: 'Numbers', sites: 12, profile: 'Crime and safety', key: 'global' }] }
+const info = { scope: 'profile', id: 'p1', name: 'Crime and safety', workspace: 'India', about: 'Crime, police and courts.', profiles: [], cards: [{ id: 'c1', name: 'Crime · News', section: 'News', sites: 24, websites: ['Site A', 'Site B'], profile: 'Crime and safety', key: 'card' }, { id: 'c2', name: 'Crime · Numbers', section: 'Numbers', sites: 12, websites: [], profile: 'Crime and safety', key: 'global' }] }
 const agentAsk = vi.fn(); const agentInfo = vi.fn(); const saveAiSettings = vi.fn()
 beforeEach(() => {
   agentAsk.mockReset().mockResolvedValue({ ok: true, value: { answer: 'Two murders were reported.', ai: true, steps: [{ scope: 'profile', id: 'p1', name: 'Crime and safety', answer: 'x', ok: true, ms: 1200, children: [{ scope: 'card', id: 'c1', name: 'Crime · News', answer: 'card reply', ok: true, ms: 300 }] }] } })
@@ -30,7 +30,7 @@ describe('agents', () => {
   it('Profile info lists the cards with the key each agent uses, and sets a card key (then the global key again)', async () => {
     useAgentPages.getState().open('info', 'p1'); render(<ProfileAgentPage top={100} />)
     await waitFor(() => expect(screen.getAllByTestId('info-card')).toHaveLength(2))
-    expect(screen.getAllByTestId('key-level').map((e) => e.textContent)).toEqual(['● its own key', '● global key'])
+    expect(screen.getAllByTestId('key-level').map((e) => e.textContent)).toEqual(['its own key', 'global key'])
     fireEvent.click(screen.getByText('Set card key')); fireEvent.change(screen.getByLabelText('NVIDIA NIM key of Crime · Numbers'), { target: { value: ' nvapi-abc ' } })
     await act(async () => { fireEvent.click(screen.getByText('Save')) }); expect(saveAiSettings).toHaveBeenCalledWith({ projectId: 'c2', useGlobal: false, apiKey: 'nvapi-abc' })
     fireEvent.click(screen.getByText('Change key')); await act(async () => { fireEvent.click(screen.getByText('Use the global key')) }); expect(saveAiSettings).toHaveBeenLastCalledWith({ projectId: 'c1', useGlobal: true, apiKey: null })
@@ -39,6 +39,14 @@ describe('agents', () => {
     useAgentPages.getState().open('dashboard', 'p1'); render(<ProfileAgentPage top={100} />)
     await waitFor(() => expect(screen.getAllByTestId('dash-card')).toHaveLength(2)); expect(screen.getByLabelText('Profile agent')).toBeTruthy()
     fireEvent.click(screen.getAllByTestId('dash-card')[0]!); expect(screen.getByLabelText('Agent of Crime · News')).toBeTruthy()
-    fireEvent.click(screen.getByText('ℹ️ Profile info')); expect(useAgentPages.getState().page).toEqual({ kind: 'info', profileId: 'p1' })
+    expect(screen.getByTestId('activity').textContent).toContain('Nothing asked yet')
+    fireEvent.click(screen.getByText('What is new today?')); await waitFor(() => expect(screen.getAllByTestId('activity-item').length).toBeGreaterThan(0)); expect(screen.getByTestId('activity').textContent).toContain('Crime · News')
+    fireEvent.click(screen.getByRole('tab', { name: 'Profile info' })); expect(useAgentPages.getState().page).toEqual({ kind: 'info', profileId: 'p1' })
+  })
+  it('Profile info says what the profile is about and shows one card at a time with its websites', async () => {
+    useAgentPages.getState().open('info', 'p1'); render(<ProfileAgentPage top={100} />)
+    await waitFor(() => expect(screen.getByTestId('profile-info').textContent).toContain('Crime, police and courts.'))
+    fireEvent.click(screen.getAllByTestId('dash-card')[0]!); expect(screen.getByText('Site A')).toBeTruthy(); expect(screen.getByText('Talk to this card\'s agent')).toBeTruthy()
+    fireEvent.click(screen.getByTestId('nav-profile')); expect(screen.getByTestId('profile-info')).toBeTruthy()
   })
 })

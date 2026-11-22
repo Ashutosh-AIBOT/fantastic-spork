@@ -109,8 +109,8 @@ export interface AgentAskRequest { scope: AgentScope; id: string; message: strin
 /** One agent that was asked, what it answered, and the agents it asked in turn. */
 export interface AgentStep { scope: AgentScope; id: string; name: string; answer: string; ok: boolean; ms: number; children?: AgentStep[] }
 export interface AgentAnswer { answer: string; steps: AgentStep[]; /** True when the answer was written with the AI key; false when it is the plain joined answers. */ ai: boolean }
-export interface AgentCardInfo { id: string; name: string; /** The part of the name after the profile ("News", "Numbers and official data"). */ section: string; /** How many websites the card follows. */ sites: number; profile: string; /** Which key the card's agent uses: its own (card), the global one, or none. */ key: 'tab' | 'card' | 'global' | 'none' }
-export interface AgentInfo { scope: AgentScope; id: string; name: string; workspace: string; profiles: Array<{ id: string; name: string; cards: number }>; cards: AgentCardInfo[] }
+export interface AgentCardInfo { id: string; name: string; /** The part of the name after the profile ("News", "Numbers and official data"). */ section: string; /** How many websites the card follows. */ sites: number; /** Names of the websites the card follows (the first 40). */ websites: string[]; profile: string; /** Which key the card's agent uses: its own (card), the global one, or none. */ key: 'tab' | 'card' | 'global' | 'none' }
+export interface AgentInfo { scope: AgentScope; id: string; name: string; workspace: string; /** What the profile is about, in a sentence or two. */ about: string; profiles: Array<{ id: string; name: string; cards: number }>; cards: AgentCardInfo[] }
 
 /** One link of a website, as listed in the sources. */
 export interface ScrapingLink { name: string; url: string; use: string; section: string; india: boolean }

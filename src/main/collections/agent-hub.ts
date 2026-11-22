@@ -15,6 +15,8 @@ export interface HubDeps {
   chat?: HubChat
   /** How many websites a card follows. */
   sites?: (projectId: string) => number
+  websites?: (projectId: string) => string[]
+  about?: (profileId: string) => string
   keyLevel?: (projectId: string) => Promise<'tab' | 'card' | 'global' | 'none'>
   now?: () => number
 }
@@ -77,9 +79,9 @@ export function createAgentHub(deps: HubDeps) {
         const all = await deps.cards(); const pn = await deps.profileNames(); const wn = await deps.workspaceNames()
         const mine = req.scope === 'card' ? all.filter((c) => c.id === req.id) : req.scope === 'profile' ? all.filter((c) => c.profileId === req.id) : all.filter((c) => c.companyId === req.id)
         const first = mine[0]; const profiles = [...new Set(mine.map((c) => c.profileId).filter((p): p is string => Boolean(p)))]
-        const cards = await Promise.all(mine.slice(0, 200).map(async (c) => ({ id: c.id, name: c.name, section: c.name.split(' · ').slice(1).join(' · ') || c.name, sites: deps.sites?.(c.id) ?? 0, profile: pn.get(c.profileId ?? '') ?? '', key: (await deps.keyLevel?.(c.id).catch(() => 'none' as const)) ?? 'none' as const })))
+        const cards = await Promise.all(mine.slice(0, 200).map(async (c) => ({ id: c.id, name: c.name, section: c.name.split(' · ').slice(1).join(' · ') || c.name, sites: deps.sites?.(c.id) ?? 0, websites: (deps.websites?.(c.id) ?? []).slice(0, 40), profile: pn.get(c.profileId ?? '') ?? '', key: (await deps.keyLevel?.(c.id).catch(() => 'none' as const)) ?? 'none' as const })))
         const name = req.scope === 'workspace' ? wn.get(req.id) ?? req.id : req.scope === 'profile' ? pn.get(req.id) ?? req.id : first?.name ?? req.id
-        return { ok: true, value: { scope: req.scope, id: req.id, name, workspace: wn.get(first?.companyId ?? '') ?? '', profiles: profiles.map((p) => ({ id: p, name: pn.get(p) ?? p, cards: all.filter((c) => c.profileId === p).length })), cards } }
+        return { ok: true, value: { scope: req.scope, id: req.id, name, workspace: wn.get(first?.companyId ?? '') ?? '', about: req.scope === 'profile' ? deps.about?.(req.id) ?? '' : '', profiles: profiles.map((p) => ({ id: p, name: pn.get(p) ?? p, cards: all.filter((c) => c.profileId === p).length })), cards } }
       } catch (e) { return fail(e) }
     }
   }

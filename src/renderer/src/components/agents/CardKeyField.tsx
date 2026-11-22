@@ -11,9 +11,9 @@ export function CardKeyField({ card, onChanged }: { card: AgentCardInfo; onChang
     try { await window.api.dashboard.saveAiSettings(clear ? { projectId: card.id, useGlobal: true, apiKey: null } : { projectId: card.id, useGlobal: false, apiKey: key.trim() }); setKey(''); setOpen(false); onChanged() } finally { setBusy(false) }
   }
   return (
-    <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+    <span className="pa-root" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
       <AgentStyles />
-      <span className={`pa-chip ${card.key}`} data-testid="key-level">● {LABEL[card.key]}</span>
+      <span className={`pa-chip ${card.key}`} data-testid="key-level">{LABEL[card.key]}</span>
       <button type="button" className="pa-btn" onClick={() => setOpen((v) => !v)}>{open ? 'Close' : card.key === 'card' ? 'Change key' : 'Set card key'}</button>
       {open ? (
         <form onSubmit={(e) => { e.preventDefault(); if (key.trim()) void save(false) }} style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
