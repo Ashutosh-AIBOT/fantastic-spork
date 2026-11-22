@@ -4,7 +4,7 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import type { SystemTree } from '../../shared/system'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
-import { COMPANIES_IDS, LEADERS_IDS, seedSystem, type SystemStores } from './seed'
+import { COMPANIES_IDS, DOMAINS_LORD_IDS as DOMAINS_IDS, LEADERS_IDS, seedSystemUsers, type SystemStores } from './seed'
 import { VOID_PLANS_CARDS, VOID_PLANS_COMPANIES, VOID_PLANS_PROFILES, VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
 import { asSpace, asSystemUser, asWorld, personNow, setSpace, setSystemUser, setWorld } from '../world'
 import { isSystemId, setSystemActive } from './visibility'
@@ -52,7 +52,8 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
     stored = stored.then(() => profiles.ensureVoidPlansProfiles(VOID_PLANS_PROFILES)).then(() => monitor.ensureVoidPlansCards(VOID_PLANS_CARDS)).catch((err) => log.warn('could not store the Voids Plans profiles and cards', { error: String(err) }))
   }
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
-    stored = Promise.all([stored, seedSystem(system.data, stores as SystemStores), seedSystem(system.leaders, stores as SystemStores, undefined, LEADERS_IDS), seedSystem(system.companies, stores as SystemStores, undefined, COMPANIES_IDS)]).then(([, r, l, c]) => ({ ...r, leaders: l, companies: c })).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
+    // All the users in one call to each store (a store keeps exactly what it was last given as the system's items).
+    stored = stored.then(() => seedSystemUsers([{ data: system.data, ids: DOMAINS_IDS }, { data: system.leaders, ids: LEADERS_IDS }, { data: system.companies, ids: COMPANIES_IDS }], stores as SystemStores)).then((r) => log.info('system users stored', r)).catch((err) => log.warn('could not store the system users', { error: String(err) }))
   }
 }
 import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from './scoped-stores'

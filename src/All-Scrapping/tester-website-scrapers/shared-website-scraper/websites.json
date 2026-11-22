@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 73147,
-    "uniqueUrls": 16038,
-    "hosts": 12476
+    "sourceRows": 73295,
+    "uniqueUrls": 16156,
+    "hosts": 12624
   },
   "sites": [
     {
@@ -72809,6 +72809,1338 @@
       "kind": "source",
       "domain": 97,
       "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-bluesky",
+      "name": "Anthropic: Bluesky",
+      "host": "bsky.app",
+      "url": "https://bsky.app/profile/anthropic.com",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-funding",
+      "name": "Anthropic: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q116758847",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-github",
+      "name": "Anthropic: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/anthropics",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-hn",
+      "name": "Anthropic: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Anthropic%22",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-linkedin",
+      "name": "Anthropic: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/anthropicresearch/",
+      "kind": "source",
+      "domain": 2001,
+      "status": "tool"
+    },
+    {
+      "id": "wc-anthropic-overview",
+      "name": "Anthropic: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q116758847",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-site",
+      "name": "Anthropic: official website",
+      "host": "anthropic.com",
+      "url": "https://www.anthropic.com/",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-team",
+      "name": "Anthropic: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q116758847",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-views",
+      "name": "Anthropic: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Anthropic",
+      "kind": "source",
+      "domain": 2001,
+      "status": "pending"
+    },
+    {
+      "id": "wc-anthropic-x",
+      "name": "Anthropic: X",
+      "host": "x.com",
+      "url": "https://x.com/AnthropicAI",
+      "kind": "source",
+      "domain": 2001,
+      "status": "tool"
+    },
+    {
+      "id": "wc-anthropic-youtube",
+      "name": "Anthropic: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+      "kind": "source",
+      "domain": 2001,
+      "status": "tool"
+    },
+    {
+      "id": "wc-character-ai-facebook",
+      "name": "Character.AI: Facebook",
+      "host": "facebook.com",
+      "url": "https://www.facebook.com/CharacterAI",
+      "kind": "source",
+      "domain": 2013,
+      "status": "tool"
+    },
+    {
+      "id": "wc-character-ai-funding",
+      "name": "Character.AI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q115517493",
+      "kind": "source",
+      "domain": 2013,
+      "status": "pending"
+    },
+    {
+      "id": "wc-character-ai-hn",
+      "name": "Character.AI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Character.AI%22",
+      "kind": "source",
+      "domain": 2013,
+      "status": "pending"
+    },
+    {
+      "id": "wc-character-ai-instagram",
+      "name": "Character.AI: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/characterai/",
+      "kind": "source",
+      "domain": 2013,
+      "status": "tool"
+    },
+    {
+      "id": "wc-character-ai-overview",
+      "name": "Character.AI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q115517493",
+      "kind": "source",
+      "domain": 2013,
+      "status": "pending"
+    },
+    {
+      "id": "wc-character-ai-site",
+      "name": "Character.AI: official website",
+      "host": "character.ai",
+      "url": "https://character.ai/",
+      "kind": "source",
+      "domain": 2013,
+      "status": "pending"
+    },
+    {
+      "id": "wc-character-ai-team",
+      "name": "Character.AI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q115517493",
+      "kind": "source",
+      "domain": 2013,
+      "status": "pending"
+    },
+    {
+      "id": "wc-character-ai-tiktok",
+      "name": "Character.AI: TikTok",
+      "host": "tiktok.com",
+      "url": "https://www.tiktok.com/@characterai",
+      "kind": "source",
+      "domain": 2013,
+      "status": "tool"
+    },
+    {
+      "id": "wc-character-ai-views",
+      "name": "Character.AI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Character.ai",
+      "kind": "source",
+      "domain": 2013,
+      "status": "pending"
+    },
+    {
+      "id": "wc-character-ai-x",
+      "name": "Character.AI: X",
+      "host": "x.com",
+      "url": "https://x.com/character_ai",
+      "kind": "source",
+      "domain": 2013,
+      "status": "tool"
+    },
+    {
+      "id": "wc-cohere-funding",
+      "name": "Cohere: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q110363143",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-github",
+      "name": "Cohere: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/cohere-ai",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-hn",
+      "name": "Cohere: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Cohere%22",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-linkedin",
+      "name": "Cohere: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/cohere-ai/",
+      "kind": "source",
+      "domain": 2008,
+      "status": "tool"
+    },
+    {
+      "id": "wc-cohere-overview",
+      "name": "Cohere: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q110363143",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-site",
+      "name": "Cohere: official website",
+      "host": "cohere.com",
+      "url": "https://cohere.com/",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-team",
+      "name": "Cohere: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q110363143",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-views",
+      "name": "Cohere: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Cohere",
+      "kind": "source",
+      "domain": 2008,
+      "status": "pending"
+    },
+    {
+      "id": "wc-cohere-x",
+      "name": "Cohere: X",
+      "host": "x.com",
+      "url": "https://x.com/Cohere",
+      "kind": "source",
+      "domain": 2008,
+      "status": "tool"
+    },
+    {
+      "id": "wc-databricks-funding",
+      "name": "Databricks: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q18350420",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-github",
+      "name": "Databricks: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/databricks",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-hn",
+      "name": "Databricks: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Databricks%22",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-linkedin",
+      "name": "Databricks: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/databricks/",
+      "kind": "source",
+      "domain": 2005,
+      "status": "tool"
+    },
+    {
+      "id": "wc-databricks-overview",
+      "name": "Databricks: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q18350420",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-site",
+      "name": "Databricks: official website",
+      "host": "databricks.com",
+      "url": "http://databricks.com/",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-team",
+      "name": "Databricks: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q18350420",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-views",
+      "name": "Databricks: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Databricks",
+      "kind": "source",
+      "domain": 2005,
+      "status": "pending"
+    },
+    {
+      "id": "wc-databricks-x",
+      "name": "Databricks: X",
+      "host": "x.com",
+      "url": "https://x.com/databricks",
+      "kind": "source",
+      "domain": 2005,
+      "status": "tool"
+    },
+    {
+      "id": "wc-google-deepmind-funding",
+      "name": "Google DeepMind: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q15733006",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-github",
+      "name": "Google DeepMind: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/google-deepmind",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-hn",
+      "name": "Google DeepMind: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Google%20DeepMind%22",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-instagram",
+      "name": "Google DeepMind: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/googledeepmind/",
+      "kind": "source",
+      "domain": 2002,
+      "status": "tool"
+    },
+    {
+      "id": "wc-google-deepmind-linkedin",
+      "name": "Google DeepMind: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/googledeepmind/",
+      "kind": "source",
+      "domain": 2002,
+      "status": "tool"
+    },
+    {
+      "id": "wc-google-deepmind-overview",
+      "name": "Google DeepMind: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q15733006",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-site",
+      "name": "Google DeepMind: official website",
+      "host": "deepmind.google",
+      "url": "https://deepmind.google/",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-team",
+      "name": "Google DeepMind: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q15733006",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-views",
+      "name": "Google DeepMind: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Google_DeepMind",
+      "kind": "source",
+      "domain": 2002,
+      "status": "pending"
+    },
+    {
+      "id": "wc-google-deepmind-x",
+      "name": "Google DeepMind: X",
+      "host": "x.com",
+      "url": "https://x.com/DeepMindAI",
+      "kind": "source",
+      "domain": 2002,
+      "status": "tool"
+    },
+    {
+      "id": "wc-google-deepmind-youtube",
+      "name": "Google DeepMind: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCP7jMXSY2xbc3KCAE0MHQ-A",
+      "kind": "source",
+      "domain": 2002,
+      "status": "tool"
+    },
+    {
+      "id": "wc-hugging-face-bluesky",
+      "name": "Hugging Face: Bluesky",
+      "host": "bsky.app",
+      "url": "https://bsky.app/profile/hf.co",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-funding",
+      "name": "Hugging Face: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q108943604",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-github",
+      "name": "Hugging Face: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/huggingface",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-hn",
+      "name": "Hugging Face: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Hugging%20Face%22",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-linkedin",
+      "name": "Hugging Face: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/huggingface/",
+      "kind": "source",
+      "domain": 2009,
+      "status": "tool"
+    },
+    {
+      "id": "wc-hugging-face-mastodon",
+      "name": "Hugging Face: Mastodon",
+      "host": "mas.to",
+      "url": "https://mas.to/@huggingface",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-overview",
+      "name": "Hugging Face: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q108943604",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-site",
+      "name": "Hugging Face: official website",
+      "host": "huggingface.co",
+      "url": "https://huggingface.co/",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-team",
+      "name": "Hugging Face: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q108943604",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-views",
+      "name": "Hugging Face: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Hugging_Face",
+      "kind": "source",
+      "domain": 2009,
+      "status": "pending"
+    },
+    {
+      "id": "wc-hugging-face-x",
+      "name": "Hugging Face: X",
+      "host": "x.com",
+      "url": "https://x.com/huggingface",
+      "kind": "source",
+      "domain": 2009,
+      "status": "tool"
+    },
+    {
+      "id": "wc-hugging-face-youtube",
+      "name": "Hugging Face: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCHlNU7kIZhRgSbhHvFoy72w",
+      "kind": "source",
+      "domain": 2009,
+      "status": "tool"
+    },
+    {
+      "id": "wc-midjourney-funding",
+      "name": "Midjourney: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q113070628",
+      "kind": "source",
+      "domain": 2012,
+      "status": "pending"
+    },
+    {
+      "id": "wc-midjourney-hn",
+      "name": "Midjourney: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Midjourney%22",
+      "kind": "source",
+      "domain": 2012,
+      "status": "pending"
+    },
+    {
+      "id": "wc-midjourney-overview",
+      "name": "Midjourney: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q113070628",
+      "kind": "source",
+      "domain": 2012,
+      "status": "pending"
+    },
+    {
+      "id": "wc-midjourney-site",
+      "name": "Midjourney: official website",
+      "host": "midjourney.com",
+      "url": "https://www.midjourney.com/",
+      "kind": "source",
+      "domain": 2012,
+      "status": "pending"
+    },
+    {
+      "id": "wc-midjourney-team",
+      "name": "Midjourney: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q113070628",
+      "kind": "source",
+      "domain": 2012,
+      "status": "pending"
+    },
+    {
+      "id": "wc-midjourney-views",
+      "name": "Midjourney: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Midjourney",
+      "kind": "source",
+      "domain": 2012,
+      "status": "pending"
+    },
+    {
+      "id": "wc-midjourney-x",
+      "name": "Midjourney: X",
+      "host": "x.com",
+      "url": "https://x.com/midjourney",
+      "kind": "source",
+      "domain": 2012,
+      "status": "tool"
+    },
+    {
+      "id": "wc-mistral-ai-funding",
+      "name": "Mistral AI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q119718658",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-github",
+      "name": "Mistral AI: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/mistralai",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-hn",
+      "name": "Mistral AI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Mistral%20AI%22",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-linkedin",
+      "name": "Mistral AI: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/mistralai/",
+      "kind": "source",
+      "domain": 2004,
+      "status": "tool"
+    },
+    {
+      "id": "wc-mistral-ai-overview",
+      "name": "Mistral AI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q119718658",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-site",
+      "name": "Mistral AI: official website",
+      "host": "mistral.ai",
+      "url": "https://mistral.ai/",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-team",
+      "name": "Mistral AI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q119718658",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-views",
+      "name": "Mistral AI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+      "kind": "source",
+      "domain": 2004,
+      "status": "pending"
+    },
+    {
+      "id": "wc-mistral-ai-x",
+      "name": "Mistral AI: X",
+      "host": "x.com",
+      "url": "https://x.com/MistralAI",
+      "kind": "source",
+      "domain": 2004,
+      "status": "tool"
+    },
+    {
+      "id": "wc-mistral-ai-youtube",
+      "name": "Mistral AI: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UC5-pBdfdA3KUo-vq72l-umA",
+      "kind": "source",
+      "domain": 2004,
+      "status": "tool"
+    },
+    {
+      "id": "wc-openai-facebook",
+      "name": "OpenAI: Facebook",
+      "host": "facebook.com",
+      "url": "https://www.facebook.com/openai.research",
+      "kind": "source",
+      "domain": 2000,
+      "status": "tool"
+    },
+    {
+      "id": "wc-openai-funding",
+      "name": "OpenAI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q21708200",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-github",
+      "name": "OpenAI: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/openai",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-hn",
+      "name": "OpenAI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22OpenAI%22",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-instagram",
+      "name": "OpenAI: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/openai/",
+      "kind": "source",
+      "domain": 2000,
+      "status": "tool"
+    },
+    {
+      "id": "wc-openai-linkedin",
+      "name": "OpenAI: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/openai/",
+      "kind": "source",
+      "domain": 2000,
+      "status": "tool"
+    },
+    {
+      "id": "wc-openai-overview",
+      "name": "OpenAI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q21708200",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-site",
+      "name": "OpenAI: official website",
+      "host": "openai.com",
+      "url": "https://openai.com/",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-team",
+      "name": "OpenAI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q21708200",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-tiktok",
+      "name": "OpenAI: TikTok",
+      "host": "tiktok.com",
+      "url": "https://www.tiktok.com/@openai",
+      "kind": "source",
+      "domain": 2000,
+      "status": "tool"
+    },
+    {
+      "id": "wc-openai-views",
+      "name": "OpenAI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/OpenAI",
+      "kind": "source",
+      "domain": 2000,
+      "status": "pending"
+    },
+    {
+      "id": "wc-openai-x",
+      "name": "OpenAI: X",
+      "host": "x.com",
+      "url": "https://x.com/OpenAI",
+      "kind": "source",
+      "domain": 2000,
+      "status": "tool"
+    },
+    {
+      "id": "wc-openai-youtube",
+      "name": "OpenAI: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+      "kind": "source",
+      "domain": 2000,
+      "status": "tool"
+    },
+    {
+      "id": "wc-perplexity-ai-funding",
+      "name": "Perplexity AI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q124333951",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-github",
+      "name": "Perplexity AI: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/perplexityai",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-hn",
+      "name": "Perplexity AI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Perplexity%20AI%22",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-instagram",
+      "name": "Perplexity AI: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/perplexity.ai/",
+      "kind": "source",
+      "domain": 2007,
+      "status": "tool"
+    },
+    {
+      "id": "wc-perplexity-ai-linkedin",
+      "name": "Perplexity AI: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/perplexity-ai/",
+      "kind": "source",
+      "domain": 2007,
+      "status": "tool"
+    },
+    {
+      "id": "wc-perplexity-ai-overview",
+      "name": "Perplexity AI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q124333951",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-site",
+      "name": "Perplexity AI: official website",
+      "host": "perplexity.ai",
+      "url": "https://www.perplexity.ai/hub/",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-team",
+      "name": "Perplexity AI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q124333951",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-views",
+      "name": "Perplexity AI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Perplexity_AI",
+      "kind": "source",
+      "domain": 2007,
+      "status": "pending"
+    },
+    {
+      "id": "wc-perplexity-ai-x",
+      "name": "Perplexity AI: X",
+      "host": "x.com",
+      "url": "https://x.com/perplexity_ai",
+      "kind": "source",
+      "domain": 2007,
+      "status": "tool"
+    },
+    {
+      "id": "wc-perplexity-ai-youtube",
+      "name": "Perplexity AI: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCYqxnCFtaC4-iC_bwt2bRLg",
+      "kind": "source",
+      "domain": 2007,
+      "status": "tool"
+    },
+    {
+      "id": "wc-runway-facebook",
+      "name": "Runway: Facebook",
+      "host": "facebook.com",
+      "url": "https://www.facebook.com/runwaymagazineofficial",
+      "kind": "source",
+      "domain": 2011,
+      "status": "tool"
+    },
+    {
+      "id": "wc-runway-funding",
+      "name": "Runway: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q113486067",
+      "kind": "source",
+      "domain": 2011,
+      "status": "pending"
+    },
+    {
+      "id": "wc-runway-hn",
+      "name": "Runway: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Runway%22",
+      "kind": "source",
+      "domain": 2011,
+      "status": "pending"
+    },
+    {
+      "id": "wc-runway-instagram",
+      "name": "Runway: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/runwaymagazineofficial/",
+      "kind": "source",
+      "domain": 2011,
+      "status": "tool"
+    },
+    {
+      "id": "wc-runway-linkedin",
+      "name": "Runway: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/runwaymagazineofficial/",
+      "kind": "source",
+      "domain": 2011,
+      "status": "tool"
+    },
+    {
+      "id": "wc-runway-overview",
+      "name": "Runway: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q113486067",
+      "kind": "source",
+      "domain": 2011,
+      "status": "pending"
+    },
+    {
+      "id": "wc-runway-site",
+      "name": "Runway: official website",
+      "host": "runwaymagazines.com",
+      "url": "https://runwaymagazines.com",
+      "kind": "source",
+      "domain": 2011,
+      "status": "pending"
+    },
+    {
+      "id": "wc-runway-team",
+      "name": "Runway: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q113486067",
+      "kind": "source",
+      "domain": 2011,
+      "status": "pending"
+    },
+    {
+      "id": "wc-runway-youtube",
+      "name": "Runway: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCGHGGqmyRppGuLk360liVVQ",
+      "kind": "source",
+      "domain": 2011,
+      "status": "tool"
+    },
+    {
+      "id": "wc-scale-ai-funding",
+      "name": "Scale AI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q112629176",
+      "kind": "source",
+      "domain": 2006,
+      "status": "pending"
+    },
+    {
+      "id": "wc-scale-ai-hn",
+      "name": "Scale AI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Scale%20AI%22",
+      "kind": "source",
+      "domain": 2006,
+      "status": "pending"
+    },
+    {
+      "id": "wc-scale-ai-overview",
+      "name": "Scale AI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q112629176",
+      "kind": "source",
+      "domain": 2006,
+      "status": "pending"
+    },
+    {
+      "id": "wc-scale-ai-site",
+      "name": "Scale AI: official website",
+      "host": "scale.com",
+      "url": "https://www.scale.com",
+      "kind": "source",
+      "domain": 2006,
+      "status": "pending"
+    },
+    {
+      "id": "wc-scale-ai-team",
+      "name": "Scale AI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q112629176",
+      "kind": "source",
+      "domain": 2006,
+      "status": "pending"
+    },
+    {
+      "id": "wc-scale-ai-views",
+      "name": "Scale AI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Scale_AI",
+      "kind": "source",
+      "domain": 2006,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-facebook",
+      "name": "SpaceX: Facebook",
+      "host": "facebook.com",
+      "url": "https://www.facebook.com/SpaceX",
+      "kind": "source",
+      "domain": 2054,
+      "status": "tool"
+    },
+    {
+      "id": "wc-spacex-funding",
+      "name": "SpaceX: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q193701",
+      "kind": "source",
+      "domain": 2054,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-hn",
+      "name": "SpaceX: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22SpaceX%22",
+      "kind": "source",
+      "domain": 2054,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-instagram",
+      "name": "SpaceX: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/spacex/",
+      "kind": "source",
+      "domain": 2054,
+      "status": "tool"
+    },
+    {
+      "id": "wc-spacex-linkedin",
+      "name": "SpaceX: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/spacex/",
+      "kind": "source",
+      "domain": 2054,
+      "status": "tool"
+    },
+    {
+      "id": "wc-spacex-overview",
+      "name": "SpaceX: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q193701",
+      "kind": "source",
+      "domain": 2054,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-site",
+      "name": "SpaceX: official website",
+      "host": "spacex.com",
+      "url": "https://spacex.com",
+      "kind": "source",
+      "domain": 2054,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-team",
+      "name": "SpaceX: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q193701",
+      "kind": "source",
+      "domain": 2054,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-views",
+      "name": "SpaceX: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/SpaceX",
+      "kind": "source",
+      "domain": 2054,
+      "status": "pending"
+    },
+    {
+      "id": "wc-spacex-x",
+      "name": "SpaceX: X",
+      "host": "x.com",
+      "url": "https://x.com/SpaceX",
+      "kind": "source",
+      "domain": 2054,
+      "status": "tool"
+    },
+    {
+      "id": "wc-spacex-youtube",
+      "name": "SpaceX: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCtI0Hodo5o5dUb67FeUjDeA",
+      "kind": "source",
+      "domain": 2054,
+      "status": "tool"
+    },
+    {
+      "id": "wc-stability-ai-funding",
+      "name": "Stability AI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q123592234",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-github",
+      "name": "Stability AI: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/Stability-AI",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-hn",
+      "name": "Stability AI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22Stability%20AI%22",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-instagram",
+      "name": "Stability AI: Instagram",
+      "host": "instagram.com",
+      "url": "https://www.instagram.com/stability.ai/",
+      "kind": "source",
+      "domain": 2010,
+      "status": "tool"
+    },
+    {
+      "id": "wc-stability-ai-linkedin",
+      "name": "Stability AI: LinkedIn",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/in/stability-ai/",
+      "kind": "source",
+      "domain": 2010,
+      "status": "tool"
+    },
+    {
+      "id": "wc-stability-ai-overview",
+      "name": "Stability AI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q123592234",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-site",
+      "name": "Stability AI: official website",
+      "host": "stability.ai",
+      "url": "https://www.stability.ai",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-team",
+      "name": "Stability AI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q123592234",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-views",
+      "name": "Stability AI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Stability_AI",
+      "kind": "source",
+      "domain": 2010,
+      "status": "pending"
+    },
+    {
+      "id": "wc-stability-ai-x",
+      "name": "Stability AI: X",
+      "host": "x.com",
+      "url": "https://x.com/StabilityAI",
+      "kind": "source",
+      "domain": 2010,
+      "status": "tool"
+    },
+    {
+      "id": "wc-stability-ai-youtube",
+      "name": "Stability AI: YouTube channel",
+      "host": "youtube.com",
+      "url": "https://www.youtube.com/channel/UCpi_ULPErwrxGTDWZey5azQ",
+      "kind": "source",
+      "domain": 2010,
+      "status": "tool"
+    },
+    {
+      "id": "wc-xai-funding",
+      "name": "xAI: funding and growth (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q120599684",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-github",
+      "name": "xAI: GitHub",
+      "host": "github.com",
+      "url": "https://github.com/xai-org",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-hn",
+      "name": "xAI: Hacker News mentions",
+      "host": "hn.algolia.com",
+      "url": "https://hn.algolia.com/?q=%22xAI%22",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-overview",
+      "name": "xAI: overview (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q120599684",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-site",
+      "name": "xAI: official website",
+      "host": "x.ai",
+      "url": "https://x.ai",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-team",
+      "name": "xAI: leadership and team (researched)",
+      "host": "wikidata.org",
+      "url": "https://www.wikidata.org/wiki/Q120599684",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-views",
+      "name": "xAI: Wikipedia page views",
+      "host": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/SpaceXAI",
+      "kind": "source",
+      "domain": 2003,
+      "status": "pending"
+    },
+    {
+      "id": "wc-xai-x",
+      "name": "xAI: X",
+      "host": "x.com",
+      "url": "https://x.com/xai",
+      "kind": "source",
+      "domain": 2003,
+      "status": "tool"
     },
     {
       "id": "wcaanet-org",

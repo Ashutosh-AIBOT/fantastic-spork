@@ -18821,6 +18821,595 @@
         "windowEndHour": 22
       },
       "note": "Official Wikimedia page-views API"
+    },
+    "wc-openai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-openai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-openai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-openai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-openai-github": {
+      "feedUrl": "https://github.com/openai.atom"
+    },
+    "wc-openai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-openai-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-openai-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-openai-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-openai-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-openai-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-openai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-openai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-anthropic-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-anthropic-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-anthropic-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-anthropic-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-anthropic-github": {
+      "feedUrl": "https://github.com/anthropics.atom"
+    },
+    "wc-anthropic-bluesky": {
+      "feedUrl": "https://bsky.app/profile/anthropic.com/rss"
+    },
+    "wc-anthropic-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-anthropic-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-anthropic-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-anthropic-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-anthropic-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-google-deepmind-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-google-deepmind-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-google-deepmind-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-google-deepmind-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-google-deepmind-github": {
+      "feedUrl": "https://github.com/google-deepmind.atom"
+    },
+    "wc-google-deepmind-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-google-deepmind-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-google-deepmind-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-google-deepmind-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-google-deepmind-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-google-deepmind-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-xai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-xai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-xai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-xai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-xai-github": {
+      "feedUrl": "https://github.com/xai-org.atom"
+    },
+    "wc-xai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-xai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-xai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-mistral-ai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-mistral-ai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-mistral-ai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-mistral-ai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-mistral-ai-github": {
+      "feedUrl": "https://github.com/mistralai.atom"
+    },
+    "wc-mistral-ai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-mistral-ai-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-mistral-ai-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-mistral-ai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-mistral-ai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-databricks-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-databricks-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-databricks-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-databricks-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-databricks-github": {
+      "feedUrl": "https://github.com/databricks.atom"
+    },
+    "wc-databricks-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-databricks-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-databricks-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-databricks-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-scale-ai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-scale-ai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-scale-ai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-scale-ai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-scale-ai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-scale-ai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-perplexity-ai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-perplexity-ai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-perplexity-ai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-perplexity-ai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-perplexity-ai-github": {
+      "feedUrl": "https://github.com/perplexityai.atom"
+    },
+    "wc-perplexity-ai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-perplexity-ai-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-perplexity-ai-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-perplexity-ai-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-perplexity-ai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-perplexity-ai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-cohere-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-cohere-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-cohere-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-cohere-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-cohere-github": {
+      "feedUrl": "https://github.com/cohere-ai.atom"
+    },
+    "wc-cohere-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-cohere-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-cohere-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-cohere-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-hugging-face-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-hugging-face-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-hugging-face-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-hugging-face-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-hugging-face-github": {
+      "feedUrl": "https://github.com/huggingface.atom"
+    },
+    "wc-hugging-face-bluesky": {
+      "feedUrl": "https://bsky.app/profile/hf.co/rss"
+    },
+    "wc-hugging-face-mastodon": {
+      "feedUrl": "https://mas.to/@huggingface.rss"
+    },
+    "wc-hugging-face-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-hugging-face-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-hugging-face-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-hugging-face-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-hugging-face-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-stability-ai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-stability-ai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-stability-ai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-stability-ai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-stability-ai-github": {
+      "feedUrl": "https://github.com/Stability-AI.atom"
+    },
+    "wc-stability-ai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-stability-ai-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-stability-ai-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-stability-ai-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-stability-ai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-stability-ai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-runway-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-runway-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-runway-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-runway-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-runway-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-runway-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-runway-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-runway-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-runway-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-midjourney-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-midjourney-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-midjourney-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-midjourney-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-midjourney-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-midjourney-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-midjourney-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-character-ai-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-character-ai-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-character-ai-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-character-ai-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-character-ai-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-character-ai-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-character-ai-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-character-ai-tiktok": {
+      "reason": "Not read: tiktok.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-character-ai-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-character-ai-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
+    },
+    "wc-spacex-overview": {
+      "note": "Researched from Wikidata and Wikipedia; refresh with node scripts/enrich-companies.mjs"
+    },
+    "wc-spacex-funding": {
+      "note": "Researched from Wikidata plus a curated rounds file; check the source of each figure"
+    },
+    "wc-spacex-team": {
+      "note": "Researched from Wikidata"
+    },
+    "wc-spacex-site": {
+      "note": "Official website (found in Wikidata)"
+    },
+    "wc-spacex-x": {
+      "reason": "Not read: x.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-spacex-instagram": {
+      "reason": "Not read: instagram.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-spacex-facebook": {
+      "reason": "Not read: facebook.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-spacex-linkedin": {
+      "reason": "Not read: linkedin.com forbids automated reading or needs a login. The link is kept so you can open it."
+    },
+    "wc-spacex-youtube": {
+      "reason": "Not read: youtube.com forbids automated reading of its channel feeds in robots.txt. The link is kept so you can open it."
+    },
+    "wc-spacex-hn": {
+      "note": "Public Hacker News search API",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "wc-spacex-views": {
+      "schedule": {
+        "timesPerDay": 1,
+        "windowStartHour": 6,
+        "windowEndHour": 22
+      },
+      "note": "Official Wikimedia page-views API"
     }
   }
 }

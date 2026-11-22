@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { COMPANIES_IDS, LEADERS_IDS, seedSystem } from '../../../src/main/system/seed'
+import { COMPANIES_IDS, DOMAINS_LORD_IDS, LEADERS_IDS, seedSystem, seedSystemUsers } from '../../../src/main/system/seed'
 import { buildCompaniesData, buildLeadersData } from '../../../src/main/system/leaders-tree'
 import { asSystemUser, setSpace, setSystemUser, setWorld, systemUserOf, inWorld } from '../../../src/main/world'
+import type { SystemData } from '../../../src/main/system/system-tree'
 import type { LeadersFile } from '../../../src/All-Scrapping/shared-leader-readers'
 
 const leaders: LeadersFile = { people: {}, fields: [{ key: 'trending-leaders', title: 'Trending Leaders', about: '', people: [{ slug: 'ada', name: 'Ada Lovelace', role: '', country: '', domain: 1000 }, { slug: 'alan', name: 'Alan Turing', role: '', country: '', domain: 1001 }] }, { key: 'ai-leaders', title: 'AI Leaders', about: '', people: [{ slug: 'grace', name: 'Grace Hopper', role: '', country: '', domain: 1002 }] }] }
@@ -50,5 +51,14 @@ describe('World Companies tree', () => {
     const got: { companies: Array<{ id: string }>; profiles: Array<{ id: string; name: string; observer?: boolean }> } = { companies: [], profiles: [] }
     await seedSystem(cdata, { companyStore: { ensureSystem: async (i) => { got.companies = i } }, profileStore: { ensureSystem: async (i) => { got.profiles = i } }, monitorStore: { ensureSystemProjects: async () => undefined } }, undefined, COMPANIES_IDS)
     expect(got.companies.map((c) => c.id)).toEqual(['sys-co-wc-01']); expect(got.profiles.filter((p) => !p.observer).map((p) => [p.id, p.name])).toEqual([['sys-pr-wc-2000', 'SpaceX'], ['sys-pr-wc-2001', 'Blue Origin']])
+  })
+})
+
+describe('seeding all the system users', () => {
+  it('gives each store one call with everything of every user, so none removes the others\'', async () => {
+    const calls = { companies: [] as string[][], profiles: [] as string[][], cards: [] as string[][] }
+    const one = (id: string): SystemData => ({ tree: { user: { id: 'domains-lord' } as never, workspaces: [{ id: 'w', name: `W ${id}`, group: 1, cards: [{ id: `sys-${id}-x`, name: `P${id} · X`, domain: Number(id), domainName: `P${id}`, section: 'X', sites: 1 }] }], cards: 1 }, cards: new Map() })
+    const r = await seedSystemUsers([{ data: one('1'), ids: DOMAINS_LORD_IDS }, { data: one('1000'), ids: LEADERS_IDS }, { data: one('2000'), ids: COMPANIES_IDS }], { companyStore: { ensureSystem: async (i) => { calls.companies.push(i.map((x) => x.id)) } }, profileStore: { ensureSystem: async (i) => { calls.profiles.push(i.map((x) => x.id)) } }, monitorStore: { ensureSystemProjects: async (i) => { calls.cards.push(i.map((x) => x.id)) } } })
+    expect(calls.companies).toEqual([['sys-co-01', 'sys-co-wl-01', 'sys-co-wc-01']]); expect(calls.profiles).toHaveLength(1); expect(calls.profiles[0]).toEqual(expect.arrayContaining(['sys-pr-01-001', 'sys-pr-wl-1000', 'sys-pr-wc-2000', 'sys-ob-01', 'sys-ob-wl-01', 'sys-ob-wc-01'])); expect(calls.cards).toEqual([['sys-1-x', 'sys-1000-x', 'sys-2000-x']]); expect(r).toEqual({ companies: 3, cards: 3 })
   })
 })
