@@ -28,9 +28,9 @@ export const useCosmos = create<CosmosState>((set, get) => ({
   goHome: () => { try { localStorage.setItem(KEY, JSON.stringify(HOME_PATH)) } catch { /* lasts for this run only */ } set({ path: HOME_PATH }) }
 }))
 
-export type ObservatoryView = 'stats' | 'people' | 'growth' | 'system' | 'xomni' | 'business' | 'voidplans'
+export type ObservatoryView = 'stats' | 'people' | 'growth' | 'system' | 'xomni' | 'business' | 'voidplans' | 'starbusiness' | 'plans63'
 const VIEW_KEY = 'cosmic:observatory-view'
-const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' || v === 'system' || v === 'xomni' || v === 'business' || v === 'voidplans' ? v : 'people' } catch { return 'people' } }
+const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' || v === 'system' || v === 'xomni' || v === 'business' || v === 'voidplans' || v === 'starbusiness' || v === 'plans63' ? v : 'people' } catch { return 'people' } }
 
 /** Which Observatory page is chosen. People (and Voids Plans, its own separate copy) is the one that shows Home, working spaces, profiles and cards. Remembered between starts. */
 export const useObservatory = create<{ view: ObservatoryView; setView: (v: ObservatoryView) => void }>((set) => ({

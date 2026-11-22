@@ -12,13 +12,13 @@ const choose = (id: string): void => { fireEvent.click(screen.getByTestId('obser
 const pickIn = (button: string, name: RegExp): void => { fireEvent.click(screen.getByTestId(button)); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
 describe('Observatory dropdown', () => {
-  it('sits after Planet and before Home / Working Space, with an Information section (Planet Stats, Planet Growth) then XomniSystem, Earthly Being, WorldEScrapers, EarthlyBusiness and Voids Plans, Earthly Being first chosen', () => {
+  it('sits after Planet and before Home / Working Space, with an Information section (Planet Stats, Planet Growth) then Earthly Being, WorldEScrapers, XomniSystem, EarthlyBusiness, Voids Plans, Star System Business and 63 Years Plans (the last two coming soon), Earthly Being first chosen', () => {
     const { container } = render(<CosmosPath />)
     const order = [...container.querySelectorAll('[data-testid="cosmos-planet"],[data-testid="observatory-btn"],[data-testid="nav-mode-btn"]')].map((e) => e.getAttribute('data-testid'))
     expect(order).toEqual(['cosmos-planet', 'observatory-btn', 'nav-mode-btn'])
     expect(screen.getByTestId('observatory-btn').textContent).toContain('Earthly Being')
     fireEvent.click(screen.getByTestId('observatory-btn'))
-    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '🤖 XomniSystem', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '💼 EarthlyBusiness', '◉ Voids Plans'])
+    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '🤖 XomniSystem', '💼 EarthlyBusiness', '◉ Voids Plans', '⭐ Star System Business', '🗓️ 63 Years Plans'])
   })
   it('System on Earth shows the System button (Domains-Lord) instead of People, with Home / Working Space after it and no Create account', () => {
     render(<CosmosPath />)
@@ -88,5 +88,12 @@ describe('Observatory dropdown', () => {
     expect(screen.getByRole('dialog', { name: /XomniSystem of Earth/ })).toBeTruthy(); expect(screen.getByText('Coming soon')).toBeTruthy()
     fireEvent.keyDown(window, { key: 'Escape' })
     choose('business'); expect(screen.getByRole('dialog', { name: /EarthlyBusiness of Earth/ })).toBeTruthy()
+  })
+  it('Star System Business and 63 Years Plans are the last two places and open a Coming soon page without leaving the people places', async () => {
+    render(<CosmosPath />)
+    for (const [id, name] of [['starbusiness', 'Star System Business'], ['plans63', '63 Years Plans']] as const) {
+      choose(id); await waitFor(() => expect(screen.getByTestId(`observatory-page-${id}`)).toBeTruthy()); expect(screen.getByTestId('observatory-btn').textContent).toContain(name)
+      expect(screen.getByTestId(`observatory-page-${id}`).textContent).toMatch(/coming soon/i); cleanup(); render(<CosmosPath />)
+    }
   })
 })
