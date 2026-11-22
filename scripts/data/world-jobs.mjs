@@ -37,7 +37,9 @@ Anthropic | https://boards.greenhouse.io/anthropic | ats | greenhouse:anthropic 
   { key: 'lever-and-ashby-company-boards', title: 'Company Boards (Lever and Ashby)', about: 'Career boards on Lever and Ashby: open roles of fast-growing companies, one request each.', sites: S(`
 Spotify | https://jobs.lever.co/spotify | ats | lever:spotify | Open roles at Spotify
 Palantir | https://jobs.lever.co/palantir | ats | lever:palantir | Open roles at Palantir
-OpenAI | https://jobs.ashbyhq.com/openai | ats | ashby:openai | Open roles at OpenAI
+Perplexity | https://jobs.ashbyhq.com/perplexity | ats | ashby:perplexity | Open roles at Perplexity
+Cursor | https://jobs.ashbyhq.com/cursor | ats | ashby:cursor | Open roles at Cursor
+ElevenLabs | https://jobs.ashbyhq.com/elevenlabs | ats | ashby:elevenlabs | Open roles at ElevenLabs
 Notion | https://jobs.ashbyhq.com/notion | ats | ashby:notion | Open roles at Notion
 Ramp | https://jobs.ashbyhq.com/ramp | ats | ashby:ramp | Open roles at Ramp
 Linear | https://jobs.ashbyhq.com/linear | ats | ashby:linear | Open roles at Linear

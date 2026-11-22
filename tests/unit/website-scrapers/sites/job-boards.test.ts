@@ -29,7 +29,7 @@ describe('company career boards', () => {
   })
   it('finds the reader of each website from the data: boards, Remotive and the ready-made ones; links and feeds have none', () => {
     expect(isJobSite('jb-remote-ok')).toBe(true); expect(isJobSite('jb-stripe-links')).toBe(false); expect(isJobSite('wl-elon-musk-life')).toBe(false)
-    for (const id of ['jb-stripe', 'jb-spotify', 'jb-openai', 'jb-remote-ok', 'jb-himalayas', 'jb-hacker-news-who-is-hiring']) expect(jobLoader(id), id).toBeTypeOf('function')
+    for (const id of ['jb-stripe', 'jb-spotify', 'jb-perplexity', 'jb-remote-ok', 'jb-himalayas', 'jb-hacker-news-who-is-hiring']) expect(jobLoader(id), id).toBeTypeOf('function')
     for (const id of ['jb-remotive', 'jb-linkedin-jobs', 'jb-naukri', 'jb-stripe-links', 'jb-nothing-here']) expect(jobLoader(id), id).toBeUndefined()
   })
 })

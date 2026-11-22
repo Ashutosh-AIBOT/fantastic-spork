@@ -23919,15 +23919,37 @@
     "jb-palantir-links": {
       "reason": "Link only: open it in your browser."
     },
-    "jb-openai": {
-      "note": "Open roles at OpenAI",
+    "jb-perplexity": {
+      "note": "Open roles at Perplexity",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "jb-openai-links": {
+    "jb-perplexity-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-cursor": {
+      "note": "Open roles at Cursor",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-cursor-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-elevenlabs": {
+      "note": "Open roles at ElevenLabs",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-elevenlabs-links": {
       "reason": "Link only: open it in your browser."
     },
     "jb-notion": {

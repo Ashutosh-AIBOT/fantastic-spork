@@ -18,7 +18,7 @@ export function parseAshby(body: string, company: string): JobRow[] {
   const jobs = (JSON.parse(body) as { jobs?: Array<{ id: string; title: string; jobUrl: string; location?: string; isRemote?: boolean; workplaceType?: string; publishedAt?: string; department?: string; compensation?: { compensationTierSummary?: string } }> }).jobs ?? []
   return jobs.map((j) => ({ id: j.id, title: j.title, url: j.jobUrl, company: NAME(company), location: j.location ?? '', remote: Boolean(j.isRemote) || j.workplaceType === 'Remote', postedAt: iso(j.publishedAt), pay: j.compensation?.compensationTierSummary ?? null, team: j.department ?? '' }))
 }
-const API: Record<BoardKind, (co: string) => string> = { greenhouse: (c) => `https://boards-api.greenhouse.io/v1/boards/${c}/jobs`, lever: (c) => `https://api.lever.co/v0/postings/${c}?mode=json`, ashby: (c) => `https://api.ashbyhq.com/posting-api/job-board/${c}` }
+const API: Record<BoardKind, (co: string) => string> = { greenhouse: (c) => `https://boards-api.greenhouse.io/v1/boards/${c}/jobs`, lever: (c) => `https://api.lever.co/v0/postings/${c}?mode=json&limit=100`, ashby: (c) => `https://api.ashbyhq.com/posting-api/job-board/${c}` }
 const PARSE: Record<BoardKind, (b: string, c: string) => JobRow[]> = { greenhouse: parseGreenhouse, lever: parseLever, ashby: parseAshby }
 
 export const toItem = (r: JobRow, siteId: string, sourceId: string, stamp: string): ScrapeItem & { company: string; location: string; remote: boolean; salaryText: string | null; postedAt: string | null; applyUrl: string } => ({

@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 74434,
-    "uniqueUrls": 17020,
-    "hosts": 13751
+    "sourceRows": 74438,
+    "uniqueUrls": 17022,
+    "hosts": 13755
   },
   "sites": [
     {
@@ -36222,7 +36222,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/ashby",
       "kind": "source",
-      "domain": 3031,
+      "domain": 3033,
       "status": "pending"
     },
     {
@@ -36231,7 +36231,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/ashby",
       "kind": "source",
-      "domain": 3031,
+      "domain": 3033,
       "status": "tool"
     },
     {
@@ -36271,6 +36271,24 @@
       "status": "tool"
     },
     {
+      "id": "jb-cursor",
+      "name": "Cursor: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/cursor",
+      "kind": "source",
+      "domain": 3027,
+      "status": "pending"
+    },
+    {
+      "id": "jb-cursor-links",
+      "name": "Cursor: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/cursor",
+      "kind": "source",
+      "domain": 3027,
+      "status": "tool"
+    },
+    {
       "id": "jb-datadog",
       "name": "Datadog: latest jobs",
       "host": "boards.greenhouse.io",
@@ -36307,6 +36325,24 @@
       "status": "tool"
     },
     {
+      "id": "jb-elevenlabs",
+      "name": "ElevenLabs: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/elevenlabs",
+      "kind": "source",
+      "domain": 3028,
+      "status": "pending"
+    },
+    {
+      "id": "jb-elevenlabs-links",
+      "name": "ElevenLabs: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/elevenlabs",
+      "kind": "source",
+      "domain": 3028,
+      "status": "tool"
+    },
+    {
       "id": "jb-figma",
       "name": "Figma: latest jobs",
       "host": "boards.greenhouse.io",
@@ -36330,7 +36366,7 @@
       "host": "foundit.in",
       "url": "https://www.foundit.in/",
       "kind": "source",
-      "domain": 3041,
+      "domain": 3043,
       "status": "tool"
     },
     {
@@ -36357,7 +36393,7 @@
       "host": "glassdoor.com",
       "url": "https://www.glassdoor.com/Job/",
       "kind": "source",
-      "domain": 3040,
+      "domain": 3042,
       "status": "tool"
     },
     {
@@ -36366,7 +36402,7 @@
       "host": "news.ycombinator.com",
       "url": "https://news.ycombinator.com/jobs",
       "kind": "source",
-      "domain": 3032,
+      "domain": 3034,
       "status": "pending"
     },
     {
@@ -36375,7 +36411,7 @@
       "host": "news.ycombinator.com",
       "url": "https://news.ycombinator.com/jobs",
       "kind": "source",
-      "domain": 3032,
+      "domain": 3034,
       "status": "tool"
     },
     {
@@ -36402,7 +36438,7 @@
       "host": "indeed.com",
       "url": "https://www.indeed.com/",
       "kind": "source",
-      "domain": 3039,
+      "domain": 3041,
       "status": "tool"
     },
     {
@@ -36429,7 +36465,7 @@
       "host": "instahyre.com",
       "url": "https://www.instahyre.com/",
       "kind": "source",
-      "domain": 3042,
+      "domain": 3044,
       "status": "tool"
     },
     {
@@ -36438,7 +36474,7 @@
       "host": "internshala.com",
       "url": "https://internshala.com/",
       "kind": "source",
-      "domain": 3036,
+      "domain": 3038,
       "status": "pending"
     },
     {
@@ -36447,7 +36483,7 @@
       "host": "internshala.com",
       "url": "https://internshala.com/",
       "kind": "source",
-      "domain": 3036,
+      "domain": 3038,
       "status": "tool"
     },
     {
@@ -36474,7 +36510,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/linear",
       "kind": "source",
-      "domain": 3029,
+      "domain": 3031,
       "status": "pending"
     },
     {
@@ -36483,7 +36519,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/linear",
       "kind": "source",
-      "domain": 3029,
+      "domain": 3031,
       "status": "tool"
     },
     {
@@ -36492,7 +36528,7 @@
       "host": "linkedin.com",
       "url": "https://www.linkedin.com/jobs/",
       "kind": "source",
-      "domain": 3038,
+      "domain": 3040,
       "status": "tool"
     },
     {
@@ -36537,7 +36573,7 @@
       "host": "naukri.com",
       "url": "https://www.naukri.com/",
       "kind": "source",
-      "domain": 3037,
+      "domain": 3039,
       "status": "tool"
     },
     {
@@ -36546,7 +36582,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/notion",
       "kind": "source",
-      "domain": 3027,
+      "domain": 3029,
       "status": "pending"
     },
     {
@@ -36555,7 +36591,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/notion",
       "kind": "source",
-      "domain": 3027,
+      "domain": 3029,
       "status": "tool"
     },
     {
@@ -36577,24 +36613,6 @@
       "status": "tool"
     },
     {
-      "id": "jb-openai",
-      "name": "OpenAI: latest jobs",
-      "host": "jobs.ashbyhq.com",
-      "url": "https://jobs.ashbyhq.com/openai",
-      "kind": "source",
-      "domain": 3026,
-      "status": "pending"
-    },
-    {
-      "id": "jb-openai-links",
-      "name": "OpenAI: website and links",
-      "host": "jobs.ashbyhq.com",
-      "url": "https://jobs.ashbyhq.com/openai",
-      "kind": "source",
-      "domain": 3026,
-      "status": "tool"
-    },
-    {
       "id": "jb-palantir",
       "name": "Palantir: latest jobs",
       "host": "jobs.lever.co",
@@ -36610,6 +36628,24 @@
       "url": "https://jobs.lever.co/palantir",
       "kind": "source",
       "domain": 3025,
+      "status": "tool"
+    },
+    {
+      "id": "jb-perplexity",
+      "name": "Perplexity: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/perplexity",
+      "kind": "source",
+      "domain": 3026,
+      "status": "pending"
+    },
+    {
+      "id": "jb-perplexity-links",
+      "name": "Perplexity: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/perplexity",
+      "kind": "source",
+      "domain": 3026,
       "status": "tool"
     },
     {
@@ -36636,7 +36672,7 @@
       "host": "producthunt.com",
       "url": "https://www.producthunt.com/jobs",
       "kind": "source",
-      "domain": 3035,
+      "domain": 3037,
       "status": "tool"
     },
     {
@@ -36645,7 +36681,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/ramp",
       "kind": "source",
-      "domain": 3028,
+      "domain": 3030,
       "status": "pending"
     },
     {
@@ -36654,7 +36690,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/ramp",
       "kind": "source",
-      "domain": 3028,
+      "domain": 3030,
       "status": "tool"
     },
     {
@@ -36735,7 +36771,7 @@
       "host": "shine.com",
       "url": "https://www.shine.com/",
       "kind": "source",
-      "domain": 3043,
+      "domain": 3045,
       "status": "tool"
     },
     {
@@ -36780,7 +36816,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/supabase",
       "kind": "source",
-      "domain": 3030,
+      "domain": 3032,
       "status": "pending"
     },
     {
@@ -36789,7 +36825,7 @@
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/supabase",
       "kind": "source",
-      "domain": 3030,
+      "domain": 3032,
       "status": "tool"
     },
     {
@@ -36834,7 +36870,7 @@
       "host": "wellfound.com",
       "url": "https://wellfound.com/jobs",
       "kind": "source",
-      "domain": 3034,
+      "domain": 3036,
       "status": "tool"
     },
     {
@@ -36861,7 +36897,7 @@
       "host": "workatastartup.com",
       "url": "https://www.workatastartup.com/",
       "kind": "source",
-      "domain": 3033,
+      "domain": 3035,
       "status": "tool"
     },
     {

@@ -1069269,12 +1069269,12 @@
         "error": null
       }
     ],
-    "jb-openai": [
+    "jb-perplexity": [
       {
-        "id": "jb-openai-3026-1",
-        "name": "OpenAI: latest jobs",
-        "url": "https://jobs.ashbyhq.com/openai",
-        "use": "Open roles at OpenAI",
+        "id": "jb-perplexity-3026-1",
+        "name": "Perplexity: latest jobs",
+        "url": "https://jobs.ashbyhq.com/perplexity",
+        "use": "Open roles at Perplexity",
         "section": "1. Latest jobs",
         "sectionKind": "jobs",
         "sourceType": "🔌 API",
@@ -1069285,12 +1069285,76 @@
         "error": null
       }
     ],
-    "jb-openai-links": [
+    "jb-perplexity-links": [
       {
-        "id": "jb-openai-links-3026-2",
-        "name": "OpenAI: website and links",
-        "url": "https://jobs.ashbyhq.com/openai",
-        "use": "Open OpenAI in your browser",
+        "id": "jb-perplexity-links-3026-2",
+        "name": "Perplexity: website and links",
+        "url": "https://jobs.ashbyhq.com/perplexity",
+        "use": "Open Perplexity in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-cursor": [
+      {
+        "id": "jb-cursor-3027-1",
+        "name": "Cursor: latest jobs",
+        "url": "https://jobs.ashbyhq.com/cursor",
+        "use": "Open roles at Cursor",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-cursor-links": [
+      {
+        "id": "jb-cursor-links-3027-2",
+        "name": "Cursor: website and links",
+        "url": "https://jobs.ashbyhq.com/cursor",
+        "use": "Open Cursor in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-elevenlabs": [
+      {
+        "id": "jb-elevenlabs-3028-1",
+        "name": "ElevenLabs: latest jobs",
+        "url": "https://jobs.ashbyhq.com/elevenlabs",
+        "use": "Open roles at ElevenLabs",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-elevenlabs-links": [
+      {
+        "id": "jb-elevenlabs-links-3028-2",
+        "name": "ElevenLabs: website and links",
+        "url": "https://jobs.ashbyhq.com/elevenlabs",
+        "use": "Open ElevenLabs in your browser",
         "section": "2. Website and links",
         "sectionKind": "jobs",
         "sourceType": "🔌 API",
@@ -1069303,7 +1069367,7 @@
     ],
     "jb-notion": [
       {
-        "id": "jb-notion-3027-1",
+        "id": "jb-notion-3029-1",
         "name": "Notion: latest jobs",
         "url": "https://jobs.ashbyhq.com/notion",
         "use": "Open roles at Notion",
@@ -1069319,7 +1069383,7 @@
     ],
     "jb-notion-links": [
       {
-        "id": "jb-notion-links-3027-2",
+        "id": "jb-notion-links-3029-2",
         "name": "Notion: website and links",
         "url": "https://jobs.ashbyhq.com/notion",
         "use": "Open Notion in your browser",
@@ -1069335,7 +1069399,7 @@
     ],
     "jb-ramp": [
       {
-        "id": "jb-ramp-3028-1",
+        "id": "jb-ramp-3030-1",
         "name": "Ramp: latest jobs",
         "url": "https://jobs.ashbyhq.com/ramp",
         "use": "Open roles at Ramp",
@@ -1069351,7 +1069415,7 @@
     ],
     "jb-ramp-links": [
       {
-        "id": "jb-ramp-links-3028-2",
+        "id": "jb-ramp-links-3030-2",
         "name": "Ramp: website and links",
         "url": "https://jobs.ashbyhq.com/ramp",
         "use": "Open Ramp in your browser",
@@ -1069367,7 +1069431,7 @@
     ],
     "jb-linear": [
       {
-        "id": "jb-linear-3029-1",
+        "id": "jb-linear-3031-1",
         "name": "Linear: latest jobs",
         "url": "https://jobs.ashbyhq.com/linear",
         "use": "Open roles at Linear",
@@ -1069383,7 +1069447,7 @@
     ],
     "jb-linear-links": [
       {
-        "id": "jb-linear-links-3029-2",
+        "id": "jb-linear-links-3031-2",
         "name": "Linear: website and links",
         "url": "https://jobs.ashbyhq.com/linear",
         "use": "Open Linear in your browser",
@@ -1069399,7 +1069463,7 @@
     ],
     "jb-supabase": [
       {
-        "id": "jb-supabase-3030-1",
+        "id": "jb-supabase-3032-1",
         "name": "Supabase: latest jobs",
         "url": "https://jobs.ashbyhq.com/supabase",
         "use": "Open roles at Supabase",
@@ -1069415,7 +1069479,7 @@
     ],
     "jb-supabase-links": [
       {
-        "id": "jb-supabase-links-3030-2",
+        "id": "jb-supabase-links-3032-2",
         "name": "Supabase: website and links",
         "url": "https://jobs.ashbyhq.com/supabase",
         "use": "Open Supabase in your browser",
@@ -1069431,7 +1069495,7 @@
     ],
     "jb-ashby": [
       {
-        "id": "jb-ashby-3031-1",
+        "id": "jb-ashby-3033-1",
         "name": "Ashby: latest jobs",
         "url": "https://jobs.ashbyhq.com/ashby",
         "use": "Open roles at Ashby",
@@ -1069447,7 +1069511,7 @@
     ],
     "jb-ashby-links": [
       {
-        "id": "jb-ashby-links-3031-2",
+        "id": "jb-ashby-links-3033-2",
         "name": "Ashby: website and links",
         "url": "https://jobs.ashbyhq.com/ashby",
         "use": "Open Ashby in your browser",
@@ -1069463,7 +1069527,7 @@
     ],
     "jb-hacker-news-who-is-hiring": [
       {
-        "id": "jb-hacker-news-who-is-hiring-3032-1",
+        "id": "jb-hacker-news-who-is-hiring-3034-1",
         "name": "Hacker News: Who is hiring: latest jobs",
         "url": "https://news.ycombinator.com/jobs",
         "use": "The monthly \"Who is hiring?\" thread (Hacker News API)",
@@ -1069479,7 +1069543,7 @@
     ],
     "jb-hacker-news-who-is-hiring-links": [
       {
-        "id": "jb-hacker-news-who-is-hiring-links-3032-2",
+        "id": "jb-hacker-news-who-is-hiring-links-3034-2",
         "name": "Hacker News: Who is hiring: website and links",
         "url": "https://news.ycombinator.com/jobs",
         "use": "Open Hacker News: Who is hiring in your browser",
@@ -1069495,7 +1069559,7 @@
     ],
     "jb-y-combinator-work-at-a-startup-links": [
       {
-        "id": "jb-y-combinator-work-at-a-startup-links-3033-2",
+        "id": "jb-y-combinator-work-at-a-startup-links-3035-2",
         "name": "Y Combinator: Work at a Startup: website and links",
         "url": "https://www.workatastartup.com/",
         "use": "Startup jobs from Y Combinator companies (needs a login to read)",
@@ -1069511,7 +1069575,7 @@
     ],
     "jb-wellfound-links": [
       {
-        "id": "jb-wellfound-links-3034-2",
+        "id": "jb-wellfound-links-3036-2",
         "name": "Wellfound: website and links",
         "url": "https://wellfound.com/jobs",
         "use": "Startup jobs (answers automated requests with a challenge)",
@@ -1069527,7 +1069591,7 @@
     ],
     "jb-product-hunt-jobs-links": [
       {
-        "id": "jb-product-hunt-jobs-links-3035-2",
+        "id": "jb-product-hunt-jobs-links-3037-2",
         "name": "Product Hunt Jobs: website and links",
         "url": "https://www.producthunt.com/jobs",
         "use": "Jobs at new products (not read)",
@@ -1069543,7 +1069607,7 @@
     ],
     "jb-internshala": [
       {
-        "id": "jb-internshala-3036-1",
+        "id": "jb-internshala-3038-1",
         "name": "Internshala: latest jobs",
         "url": "https://internshala.com/",
         "use": "Internships and fresher jobs in India (listing page)",
@@ -1069559,7 +1069623,7 @@
     ],
     "jb-internshala-links": [
       {
-        "id": "jb-internshala-links-3036-2",
+        "id": "jb-internshala-links-3038-2",
         "name": "Internshala: website and links",
         "url": "https://internshala.com/",
         "use": "Open Internshala in your browser",
@@ -1069575,7 +1069639,7 @@
     ],
     "jb-naukri-links": [
       {
-        "id": "jb-naukri-links-3037-2",
+        "id": "jb-naukri-links-3039-2",
         "name": "Naukri: website and links",
         "url": "https://www.naukri.com/",
         "use": "India's largest portal: needs your login, so it is read by the Naukri suite (Add Power), not here",
@@ -1069591,7 +1069655,7 @@
     ],
     "jb-linkedin-jobs-links": [
       {
-        "id": "jb-linkedin-jobs-links-3038-2",
+        "id": "jb-linkedin-jobs-links-3040-2",
         "name": "LinkedIn Jobs: website and links",
         "url": "https://www.linkedin.com/jobs/",
         "use": "Not read: LinkedIn's robots.txt forbids all automated reading",
@@ -1069607,7 +1069671,7 @@
     ],
     "jb-indeed-links": [
       {
-        "id": "jb-indeed-links-3039-2",
+        "id": "jb-indeed-links-3041-2",
         "name": "Indeed: website and links",
         "url": "https://www.indeed.com/",
         "use": "Not read: shows a human check to automated requests",
@@ -1069623,7 +1069687,7 @@
     ],
     "jb-glassdoor-links": [
       {
-        "id": "jb-glassdoor-links-3040-2",
+        "id": "jb-glassdoor-links-3042-2",
         "name": "Glassdoor: website and links",
         "url": "https://www.glassdoor.com/Job/",
         "use": "Not read: shows a human check to automated requests",
@@ -1069639,7 +1069703,7 @@
     ],
     "jb-foundit-monster-india-links": [
       {
-        "id": "jb-foundit-monster-india-links-3041-2",
+        "id": "jb-foundit-monster-india-links-3043-2",
         "name": "foundit (Monster India): website and links",
         "url": "https://www.foundit.in/",
         "use": "Not read: shows a human check to automated requests",
@@ -1069655,7 +1069719,7 @@
     ],
     "jb-instahyre-links": [
       {
-        "id": "jb-instahyre-links-3042-2",
+        "id": "jb-instahyre-links-3044-2",
         "name": "Instahyre: website and links",
         "url": "https://www.instahyre.com/",
         "use": "Not read: needs a login",
@@ -1069671,7 +1069735,7 @@
     ],
     "jb-shine-links": [
       {
-        "id": "jb-shine-links-3043-2",
+        "id": "jb-shine-links-3045-2",
         "name": "Shine: website and links",
         "url": "https://www.shine.com/",
         "use": "Not read: shows a human check to automated requests",

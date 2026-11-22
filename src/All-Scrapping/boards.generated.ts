@@ -3,7 +3,7 @@ export interface BoardPower { id: string; name: string; group: 'jobs' | 'leads';
 export const BOARD_POWERS: BoardPower[] = [
   {"id":"jobs-remote-job-boards","name":"Remote Job Boards","group":"jobs","count":7},
   {"id":"jobs-greenhouse-company-boards","name":"Company Boards (Greenhouse)","group":"jobs","count":17},
-  {"id":"jobs-lever-and-ashby-company-boards","name":"Company Boards (Lever and Ashby)","group":"jobs","count":8},
+  {"id":"jobs-lever-and-ashby-company-boards","name":"Company Boards (Lever and Ashby)","group":"jobs","count":10},
   {"id":"jobs-startup-and-community-jobs","name":"Startup and Community Jobs","group":"jobs","count":4},
   {"id":"jobs-india-and-general-portals","name":"India and General Portals","group":"jobs","count":8},
   {"id":"leads-freelance-marketplaces","name":"Freelance Marketplaces","group":"leads","count":6},
