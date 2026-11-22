@@ -1,0 +1,7 @@
+{
+  "name": "Getbuilt",
+  "url": "https://boards.greenhouse.io/getbuilt",
+  "kind": "ats",
+  "ref": "greenhouse:getbuilt",
+  "use": "Open roles at Getbuilt (11 when checked), straight from its own career page"
+}

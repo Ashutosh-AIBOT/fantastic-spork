@@ -1,0 +1,7 @@
+{
+  "name": "Scopely",
+  "url": "https://boards.greenhouse.io/scopely",
+  "kind": "ats",
+  "ref": "greenhouse:scopely",
+  "use": "Open roles at Scopely (172 when checked), straight from its own career page"
+}

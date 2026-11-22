@@ -1,0 +1,337 @@
+# Big tech, MNC and AI companies to look for on Greenhouse, Lever and Ashby (a name that has no board there is simply skipped)
+Anthropic
+OpenAI
+Databricks
+Snowflake
+Scale AI
+Cohere
+Mistral AI
+Hugging Face
+Weights and Biases
+Anyscale
+Together AI
+Replicate
+Runway
+Stability AI
+Midjourney
+Character AI
+Perplexity
+Glean
+Harvey
+Sierra
+Decagon
+Cognition
+Replit
+Vercel
+Netlify
+Supabase
+PlanetScale
+Cockroach Labs
+Confluent
+Elastic
+HashiCorp
+Grafana Labs
+New Relic
+PagerDuty
+Splunk
+Sumo Logic
+Dynatrace
+Snyk
+CrowdStrike
+SentinelOne
+Palo Alto Networks
+Zscaler
+Cloudflare
+Fastly
+Akamai
+DigitalOcean
+Twilio
+Segment
+Amplitude
+Mixpanel
+Heap
+Fivetran
+dbt Labs
+Airbyte
+Hex
+Retool
+Airtable
+Asana
+Atlassian
+Dropbox
+Box
+Slack
+Zoom
+Square
+Block
+Affirm
+Plaid
+Brex
+Chime
+SoFi
+Klarna
+Adyen
+Wise
+Revolut
+Monzo
+N26
+Checkout.com
+Toast
+Shopify
+BigCommerce
+Etsy
+eBay
+Wayfair
+DoorDash
+Uber
+Lyft
+Waymo
+Cruise
+Aurora
+Nuro
+Zoox
+Rivian
+Lucid Motors
+Tesla
+SpaceX
+Anduril
+Palantir
+Shield AI
+Epic Games
+Roblox
+Unity
+Riot Games
+Niantic
+Discord
+Twitch
+Snap
+Pinterest
+Reddit
+Quora
+Medium
+Duolingo
+Coursera
+Udemy
+Khan Academy
+Chegg
+Grammarly
+Canva
+Figma
+Miro
+Notion
+Linear
+Loom
+Calendly
+HubSpot
+Salesforce
+Workday
+ServiceNow
+Okta
+Auth0
+1Password
+Dashlane
+Lastpass
+Zendesk
+Intercom
+Freshworks
+Gusto
+Rippling
+Deel
+Remote
+Oyster
+Lattice
+Greenhouse
+Lever
+Ashby
+Stripe
+Coinbase
+Kraken
+Gemini
+Ripple
+Chainalysis
+Consensys
+Alchemy
+OpenSea
+Circle
+Robinhood
+Carta
+Mercury
+Ramp
+Navan
+Samsara
+Flexport
+Convoy
+Instacart
+Gopuff
+Peloton
+Strava
+Oura
+Whoop
+Calm
+Headspace
+Spotify
+SoundCloud
+Epidemic Sound
+Netflix
+Roku
+Hulu
+Vimeo
+Airbnb
+Vrbo
+Expedia
+Booking.com
+Tripadvisor
+Hopper
+Opendoor
+Zillow
+Redfin
+Compass
+Nvidia
+AMD
+Intel
+Qualcomm
+Broadcom
+Arm
+Cerebras
+Groq
+SambaNova
+Graphcore
+Lightmatter
+Tenstorrent
+Mythic
+Applied Intuition
+Wayve
+Skydio
+Boston Dynamics
+Figure AI
+Agility Robotics
+1X Technologies
+Sanctuary AI
+Physical Intelligence
+Covariant
+Dexterity
+Intrinsic
+DeepMind
+Inflection AI
+Adept
+Imbue
+Reka
+Writer
+Jasper
+Copy.ai
+Typeface
+Lightricks
+ElevenLabs
+Synthesia
+HeyGen
+Descript
+Suno
+Pika
+Luma AI
+Black Forest Labs
+Lamini
+Modal
+Baseten
+Fireworks AI
+Pinecone
+Weaviate
+Chroma
+Qdrant
+LangChain
+LlamaIndex
+Arize
+Labelbox
+Snorkel AI
+Cleanlab
+Hugging
+Samsara
+Zapier
+Webflow
+Wix
+Squarespace
+GoDaddy
+Namecheap
+Automattic
+GitLab
+GitHub
+JetBrains
+Docker
+Postman
+Sentry
+LaunchDarkly
+Datadog
+CircleCI
+Mulesoft
+Red Hat
+Canonical
+SUSE
+Mozilla
+Brave
+DuckDuckGo
+Proton
+Signal
+Telegram
+Bumble
+Match Group
+Grindr
+Hinge
+Zynga
+Scopely
+Playtika
+Supercell
+King
+Glovo
+Delivery Hero
+Zalando
+HelloFresh
+Trivago
+N26
+Bolt
+Wolt
+Truecaller
+Swiggy
+Zomato
+Razorpay
+Cred
+Meesho
+Flipkart
+PhonePe
+Paytm
+Zerodha
+Groww
+Ola
+Dream11
+Freshworks
+Postman
+Chargebee
+Innovaccer
+Browserstack
+Hasura
+Sharechat
+Unacademy
+Byjus
+Lenskart
+Nykaa
+Urban Company
+Zepto
+Dunzo
+Cars24
+Spinny
+Slice
+Jupiter
+Uniphore
+Haptik
+Yellow ai
+Gupshup
+Darwinbox
+Whatfix
+Sprinklr
+Zoho
+Atlan
+Observe.AI
+Leadsquared
+Clevertap
+MoEngage
+Netcore
+Mindtickle
+Icertis

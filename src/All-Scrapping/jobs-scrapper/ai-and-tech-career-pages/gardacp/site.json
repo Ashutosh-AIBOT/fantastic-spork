@@ -1,0 +1,7 @@
+{
+  "name": "Gardacp",
+  "url": "https://boards.greenhouse.io/gardacp",
+  "kind": "ats",
+  "ref": "greenhouse:gardacp",
+  "use": "Open roles at Gardacp (9 when checked), straight from its own career page"
+}

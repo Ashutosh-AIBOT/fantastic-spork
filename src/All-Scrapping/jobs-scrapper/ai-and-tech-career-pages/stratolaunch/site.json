@@ -1,0 +1,7 @@
+{
+  "name": "Stratolaunch",
+  "url": "https://boards.greenhouse.io/stratolaunch",
+  "kind": "ats",
+  "ref": "greenhouse:stratolaunch",
+  "use": "Open roles at Stratolaunch (85 when checked), straight from its own career page"
+}

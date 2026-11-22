@@ -1,0 +1,7 @@
+{
+  "name": "MBX",
+  "url": "https://boards.greenhouse.io/us",
+  "kind": "ats",
+  "ref": "greenhouse:us",
+  "use": "Open roles at MBX (1 when checked), straight from its own career page"
+}

@@ -1,7 +1,0 @@
-{
-  "name": "Indeed",
-  "url": "https://www.indeed.com/",
-  "kind": "link",
-  "ref": "blocked",
-  "use": "Not read: shows a human check to automated requests"
-}

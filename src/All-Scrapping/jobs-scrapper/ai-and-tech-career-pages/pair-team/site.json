@@ -1,0 +1,7 @@
+{
+  "name": "Pair Team",
+  "url": "https://boards.greenhouse.io/pairteam",
+  "kind": "ats",
+  "ref": "greenhouse:pairteam",
+  "use": "Open roles at Pair Team (2 when checked), straight from its own career page"
+}

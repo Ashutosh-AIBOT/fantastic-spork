@@ -1,0 +1,7 @@
+{
+  "name": "Tripadvisor",
+  "url": "https://boards.greenhouse.io/tripadvisor",
+  "kind": "ats",
+  "ref": "greenhouse:tripadvisor",
+  "use": "Open roles at Tripadvisor (15 when checked), straight from its own career page"
+}

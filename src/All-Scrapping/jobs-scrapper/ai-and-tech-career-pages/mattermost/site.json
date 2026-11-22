@@ -1,0 +1,7 @@
+{
+  "name": "Mattermost",
+  "url": "https://boards.greenhouse.io/mattermost",
+  "kind": "ats",
+  "ref": "greenhouse:mattermost",
+  "use": "Open roles at Mattermost (10 when checked), straight from its own career page"
+}

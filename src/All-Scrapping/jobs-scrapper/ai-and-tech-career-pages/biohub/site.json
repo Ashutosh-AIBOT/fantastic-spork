@@ -1,0 +1,7 @@
+{
+  "name": "Biohub",
+  "url": "https://boards.greenhouse.io/biohub",
+  "kind": "ats",
+  "ref": "greenhouse:biohub",
+  "use": "Open roles at Biohub (17 when checked), straight from its own career page"
+}

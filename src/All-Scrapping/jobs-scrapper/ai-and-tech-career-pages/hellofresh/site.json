@@ -1,0 +1,7 @@
+{
+  "name": "HelloFresh",
+  "url": "https://boards.greenhouse.io/hellofresh",
+  "kind": "ats",
+  "ref": "greenhouse:hellofresh",
+  "use": "Open roles at HelloFresh (375 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Xendit",
+  "url": "https://boards.greenhouse.io/xendit",
+  "kind": "ats",
+  "ref": "greenhouse:xendit",
+  "use": "Open roles at Xendit (19 when checked), straight from its own career page"
+}

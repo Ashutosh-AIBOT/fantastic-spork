@@ -1,0 +1,7 @@
+{
+  "name": "TED (EU tenders)",
+  "url": "https://ted.europa.eu/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (tender pages are drawn by scripts)"
+}

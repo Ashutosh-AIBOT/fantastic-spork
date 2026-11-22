@@ -1,0 +1,7 @@
+{
+  "name": "Superapp",
+  "url": "https://boards.greenhouse.io/superapp",
+  "kind": "ats",
+  "ref": "greenhouse:superapp",
+  "use": "Open roles at Superapp (7 when checked), straight from its own career page"
+}

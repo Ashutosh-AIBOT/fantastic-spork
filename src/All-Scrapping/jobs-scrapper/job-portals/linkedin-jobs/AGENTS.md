@@ -1,0 +1,9 @@
+# LinkedIn Jobs
+
+**Purpose:** LinkedIn Jobs: Link only: LinkedIn's robots.txt forbids all automated reading.
+
+**Rules:**
+- Read only if it allows it; a link only otherwise.
+- Generated from the data file of the board.
+
+**Test:** `npx vitest run tests/unit/all-scrapping.test.ts`

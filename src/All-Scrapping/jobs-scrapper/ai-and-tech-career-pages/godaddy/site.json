@@ -1,0 +1,7 @@
+{
+  "name": "GoDaddy",
+  "url": "https://boards.greenhouse.io/godaddy",
+  "kind": "ats",
+  "ref": "greenhouse:godaddy",
+  "use": "Open roles at GoDaddy (19 when checked), straight from its own career page"
+}

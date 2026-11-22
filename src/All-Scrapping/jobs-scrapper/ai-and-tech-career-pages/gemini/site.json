@@ -1,0 +1,7 @@
+{
+  "name": "Gemini",
+  "url": "https://boards.greenhouse.io/gemini",
+  "kind": "ats",
+  "ref": "greenhouse:gemini",
+  "use": "Open roles at Gemini (26 when checked), straight from its own career page"
+}

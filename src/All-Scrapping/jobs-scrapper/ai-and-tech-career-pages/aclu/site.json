@@ -1,0 +1,7 @@
+{
+  "name": "ACLU",
+  "url": "https://boards.greenhouse.io/aclu",
+  "kind": "ats",
+  "ref": "greenhouse:aclu",
+  "use": "Open roles at ACLU (19 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Datacor",
+  "url": "https://boards.greenhouse.io/datacor",
+  "kind": "ats",
+  "ref": "greenhouse:datacor",
+  "use": "Open roles at Datacor (12 when checked), straight from its own career page"
+}

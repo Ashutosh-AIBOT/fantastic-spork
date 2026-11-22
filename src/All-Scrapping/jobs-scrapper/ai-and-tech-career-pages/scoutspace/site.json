@@ -1,0 +1,7 @@
+{
+  "name": "Scoutspace",
+  "url": "https://boards.greenhouse.io/scoutspace",
+  "kind": "ats",
+  "ref": "greenhouse:scoutspace",
+  "use": "Open roles at Scoutspace (16 when checked), straight from its own career page"
+}

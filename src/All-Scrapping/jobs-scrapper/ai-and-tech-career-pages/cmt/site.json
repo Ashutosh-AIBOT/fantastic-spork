@@ -1,0 +1,7 @@
+{
+  "name": "Cmt",
+  "url": "https://boards.greenhouse.io/cmt",
+  "kind": "ats",
+  "ref": "greenhouse:cmt",
+  "use": "Open roles at Cmt (4 when checked), straight from its own career page"
+}

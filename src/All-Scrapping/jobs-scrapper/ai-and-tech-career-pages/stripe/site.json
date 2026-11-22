@@ -1,0 +1,7 @@
+{
+  "name": "Stripe",
+  "url": "https://boards.greenhouse.io/stripe",
+  "kind": "ats",
+  "ref": "greenhouse:stripe",
+  "use": "Open roles at Stripe (777 when checked), straight from its own career page"
+}

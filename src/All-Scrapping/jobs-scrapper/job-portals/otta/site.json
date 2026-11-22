@@ -1,0 +1,7 @@
+{
+  "name": "Otta",
+  "url": "https://app.otta.com/",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: needs a login"
+}

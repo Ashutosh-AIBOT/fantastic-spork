@@ -1,0 +1,7 @@
+{
+  "name": "Indeed India",
+  "url": "https://in.indeed.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: shows a human check to automated requests"
+}

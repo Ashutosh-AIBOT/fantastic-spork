@@ -1,0 +1,7 @@
+{
+  "name": "Treasury Prime",
+  "url": "https://boards.greenhouse.io/treasuryprime",
+  "kind": "ats",
+  "ref": "greenhouse:treasuryprime",
+  "use": "Open roles at Treasury Prime (3 when checked), straight from its own career page"
+}

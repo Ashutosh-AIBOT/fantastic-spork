@@ -1,0 +1,7 @@
+{
+  "name": "Mixmode",
+  "url": "https://boards.greenhouse.io/mixmode",
+  "kind": "ats",
+  "ref": "greenhouse:mixmode",
+  "use": "Open roles at Mixmode (2 when checked), straight from its own career page"
+}

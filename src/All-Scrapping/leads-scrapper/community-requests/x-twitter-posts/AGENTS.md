@@ -1,6 +1,6 @@
 # X (Twitter) posts
 
-**Purpose:** X (Twitter) posts: Not read: X forbids automated reading.
+**Purpose:** X (Twitter) posts: Link only: open it in your browser (X forbids automated reading).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

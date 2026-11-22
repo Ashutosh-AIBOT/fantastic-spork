@@ -1,0 +1,7 @@
+{
+  "name": "Adzuna",
+  "url": "https://www.adzuna.com/",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: its API needs a key"
+}

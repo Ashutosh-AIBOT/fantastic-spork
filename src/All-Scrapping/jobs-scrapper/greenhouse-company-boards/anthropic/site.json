@@ -1,7 +1,0 @@
-{
-  "name": "Anthropic",
-  "url": "https://boards.greenhouse.io/anthropic",
-  "kind": "ats",
-  "ref": "greenhouse:anthropic",
-  "use": "Open roles at Anthropic"
-}

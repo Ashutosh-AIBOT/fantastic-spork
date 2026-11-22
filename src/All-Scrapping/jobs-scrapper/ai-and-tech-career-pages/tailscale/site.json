@@ -1,0 +1,7 @@
+{
+  "name": "Tailscale",
+  "url": "https://boards.greenhouse.io/tailscale",
+  "kind": "ats",
+  "ref": "greenhouse:tailscale",
+  "use": "Open roles at Tailscale (89 when checked), straight from its own career page"
+}

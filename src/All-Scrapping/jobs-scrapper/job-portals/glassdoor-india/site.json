@@ -1,0 +1,7 @@
+{
+  "name": "Glassdoor India",
+  "url": "https://www.glassdoor.co.in/Job/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: shows a human check to automated requests"
+}

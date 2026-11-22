@@ -1,0 +1,7 @@
+{
+  "name": "Mentimeter",
+  "url": "https://boards.greenhouse.io/mentimeter",
+  "kind": "ats",
+  "ref": "greenhouse:mentimeter",
+  "use": "Open roles at Mentimeter (14 when checked), straight from its own career page"
+}

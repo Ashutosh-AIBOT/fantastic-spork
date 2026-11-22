@@ -1,0 +1,7 @@
+{
+  "name": "Mastodon",
+  "url": "https://mastodon.social/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (per-server rules)"
+}

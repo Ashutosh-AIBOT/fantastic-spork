@@ -1,0 +1,7 @@
+{
+  "name": "Assembly",
+  "url": "https://boards.greenhouse.io/asm",
+  "kind": "ats",
+  "ref": "greenhouse:asm",
+  "use": "Open roles at Assembly (539 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "LinkedIn Hiring Posts",
+  "url": "https://www.linkedin.com/search/results/content/?keywords=hiring",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (robots.txt forbids all automated reading)"
+}

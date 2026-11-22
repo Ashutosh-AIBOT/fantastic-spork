@@ -1,0 +1,7 @@
+{
+  "name": "Salt Security",
+  "url": "https://boards.greenhouse.io/saltsecurity",
+  "kind": "ats",
+  "ref": "greenhouse:saltsecurity",
+  "use": "Open roles at Salt Security (14 when checked), straight from its own career page"
+}

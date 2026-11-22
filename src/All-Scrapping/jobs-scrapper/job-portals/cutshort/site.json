@@ -1,0 +1,7 @@
+{
+  "name": "Cutshort",
+  "url": "https://cutshort.io/",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: needs a login"
+}

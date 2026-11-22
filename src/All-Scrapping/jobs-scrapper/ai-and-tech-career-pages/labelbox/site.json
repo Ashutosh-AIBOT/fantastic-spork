@@ -1,0 +1,7 @@
+{
+  "name": "Labelbox",
+  "url": "https://boards.greenhouse.io/labelbox",
+  "kind": "ats",
+  "ref": "greenhouse:labelbox",
+  "use": "Open roles at Labelbox (13 when checked), straight from its own career page"
+}

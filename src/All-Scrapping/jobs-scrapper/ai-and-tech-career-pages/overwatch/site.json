@@ -1,0 +1,7 @@
+{
+  "name": "Overwatch",
+  "url": "https://boards.greenhouse.io/overwatch",
+  "kind": "ats",
+  "ref": "greenhouse:overwatch",
+  "use": "Open roles at Overwatch (2 when checked), straight from its own career page"
+}

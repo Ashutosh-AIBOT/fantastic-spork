@@ -1,0 +1,7 @@
+{
+  "name": "EggAI",
+  "url": "https://boards.greenhouse.io/eggai",
+  "kind": "ats",
+  "ref": "greenhouse:eggai",
+  "use": "Open roles at EggAI (3 when checked), straight from its own career page"
+}

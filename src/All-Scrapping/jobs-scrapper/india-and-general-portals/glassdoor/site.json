@@ -1,7 +1,0 @@
-{
-  "name": "Glassdoor",
-  "url": "https://www.glassdoor.com/Job/",
-  "kind": "link",
-  "ref": "blocked",
-  "use": "Not read: shows a human check to automated requests"
-}

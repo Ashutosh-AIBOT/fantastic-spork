@@ -1,0 +1,7 @@
+{
+  "name": "OpenWork",
+  "url": "https://boards.greenhouse.io/openwork",
+  "kind": "ats",
+  "ref": "greenhouse:openwork",
+  "use": "Open roles at OpenWork (18 when checked), straight from its own career page"
+}

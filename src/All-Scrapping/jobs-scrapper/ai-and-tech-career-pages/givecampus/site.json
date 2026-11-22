@@ -1,0 +1,7 @@
+{
+  "name": "GiveCampus",
+  "url": "https://boards.greenhouse.io/givecampus",
+  "kind": "ats",
+  "ref": "greenhouse:givecampus",
+  "use": "Open roles at GiveCampus (14 when checked), straight from its own career page"
+}

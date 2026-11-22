@@ -1,6 +1,6 @@
 # Algora
 
-**Purpose:** Algora: Not read: the bounty pages are drawn by scripts.
+**Purpose:** Algora: Link only: open it in your browser (the bounty pages are drawn by scripts).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

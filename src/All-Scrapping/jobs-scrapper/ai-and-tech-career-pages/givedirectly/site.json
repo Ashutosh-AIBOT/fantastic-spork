@@ -1,0 +1,7 @@
+{
+  "name": "Givedirectly",
+  "url": "https://boards.greenhouse.io/givedirectly",
+  "kind": "ats",
+  "ref": "greenhouse:givedirectly",
+  "use": "Open roles at Givedirectly (21 when checked), straight from its own career page"
+}

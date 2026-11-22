@@ -1,0 +1,7 @@
+{
+  "name": "Jooble",
+  "url": "https://jooble.org/",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: its API needs a key"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Whitespace",
+  "url": "https://boards.greenhouse.io/whitespace",
+  "kind": "ats",
+  "ref": "greenhouse:whitespace",
+  "use": "Open roles at Whitespace (1 when checked), straight from its own career page"
+}

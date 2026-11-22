@@ -3,5 +3,5 @@
   "url": "https://www.upwork.com/nx/search/jobs/",
   "kind": "link",
   "ref": "blocked",
-  "use": "Not read: Upwork shows a human check and its terms forbid scraping"
+  "use": "Link only: open it in your browser (forbids scraping, human check)"
 }

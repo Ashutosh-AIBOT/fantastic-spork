@@ -1,0 +1,7 @@
+{
+  "name": "SIRUM",
+  "url": "https://boards.greenhouse.io/sirum",
+  "kind": "ats",
+  "ref": "greenhouse:sirum",
+  "use": "Open roles at SIRUM (4 when checked), straight from its own career page"
+}

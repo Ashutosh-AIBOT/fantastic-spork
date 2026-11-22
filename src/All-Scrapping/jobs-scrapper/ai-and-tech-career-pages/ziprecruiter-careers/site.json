@@ -1,0 +1,7 @@
+{
+  "name": "Ziprecruiter Careers",
+  "url": "https://boards.greenhouse.io/ziprecruiter",
+  "kind": "ats",
+  "ref": "greenhouse:ziprecruiter",
+  "use": "Open roles at Ziprecruiter (55 when checked), straight from its own career page"
+}

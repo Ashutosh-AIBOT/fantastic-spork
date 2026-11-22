@@ -1,0 +1,7 @@
+{
+  "name": "Udemy",
+  "url": "https://boards.greenhouse.io/udemy",
+  "kind": "ats",
+  "ref": "greenhouse:udemy",
+  "use": "Open roles at Udemy (2 when checked), straight from its own career page"
+}

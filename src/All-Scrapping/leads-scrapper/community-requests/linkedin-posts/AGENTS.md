@@ -1,6 +1,6 @@
 # LinkedIn posts
 
-**Purpose:** LinkedIn posts: Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login.
+**Purpose:** LinkedIn posts: Link only: open it in your browser (robots.txt forbids all automated reading, needs a login).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

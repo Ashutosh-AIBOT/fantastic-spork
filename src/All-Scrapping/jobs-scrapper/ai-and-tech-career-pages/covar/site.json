@@ -1,0 +1,7 @@
+{
+  "name": "CoVar",
+  "url": "https://boards.greenhouse.io/covar",
+  "kind": "ats",
+  "ref": "greenhouse:covar",
+  "use": "Open roles at CoVar (6 when checked), straight from its own career page"
+}

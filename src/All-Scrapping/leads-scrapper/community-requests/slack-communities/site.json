@@ -1,0 +1,7 @@
+{
+  "name": "Slack communities",
+  "url": "https://slack.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (needs an invitation)"
+}

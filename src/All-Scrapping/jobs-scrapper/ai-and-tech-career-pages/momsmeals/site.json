@@ -1,0 +1,7 @@
+{
+  "name": "Momsmeals",
+  "url": "https://boards.greenhouse.io/momsmeals",
+  "kind": "ats",
+  "ref": "greenhouse:momsmeals",
+  "use": "Open roles at Momsmeals (9 when checked), straight from its own career page"
+}

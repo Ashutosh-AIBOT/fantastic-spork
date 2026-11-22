@@ -1,0 +1,7 @@
+{
+  "name": "Dropbox",
+  "url": "https://boards.greenhouse.io/dropbox",
+  "kind": "ats",
+  "ref": "greenhouse:dropbox",
+  "use": "Open roles at Dropbox (47 when checked), straight from its own career page"
+}

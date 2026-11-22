@@ -1,7 +1,0 @@
-{
-  "name": "Coinbase",
-  "url": "https://boards.greenhouse.io/coinbase",
-  "kind": "ats",
-  "ref": "greenhouse:coinbase",
-  "use": "Open roles at Coinbase"
-}

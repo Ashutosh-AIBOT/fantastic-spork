@@ -1,0 +1,7 @@
+{
+  "name": "Singlestore",
+  "url": "https://boards.greenhouse.io/singlestore",
+  "kind": "ats",
+  "ref": "greenhouse:singlestore",
+  "use": "Open roles at Singlestore (43 when checked), straight from its own career page"
+}

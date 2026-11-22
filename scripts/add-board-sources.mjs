@@ -1,6 +1,8 @@
 // Turns the Jobs Scrapper and Leads Scrapper data files into websites and cards:
 //   node scripts/add-board-sources.mjs --board=jobs        (or --board=leads; rebuilt from the data file every time, ids are stable)
 //   then: node scripts/gen-website-scrapers.mjs && node scripts/gen-all-scrapping.mjs
+// NEW MODEL (a workspace with `profiles`): a profile is a level or a group ("Level 2 – Junior", "All government portals"), a card is a section of it, and a card holds 20 or more WEBSITES
+// (each website has a row in that profile's section). Websites are shared: one site can sit in many cards. OLD MODEL (a workspace with `sites`): see below.
 // A workspace is a kind of source, a profile is one website (a "domain" numbered 3000+ for jobs, 4000+ for leads), and a profile has up to two cards:
 // "Latest jobs" / "Latest leads" (what the website publishes, read by an API, a feed or a reader of its own) and "Website and links" (its pages as links, so you can open them).
 // A website that is only a link (forbidden to read, or behind a login) has the second card only, with the reason.
@@ -33,12 +35,27 @@ export function sitesOf(board, s) {
   return out
 }
 
-/** The tree file the app reads: workspaces (fields) with their profiles (people: slug, name, what it gives, domain number) and how each is read. */
+/** A website of the new model: { id, name, url, use, host, status, hint } (a link-only website is status 'tool'). */
+export function siteRecord(board, s) {
+  const b = BOARDS[board]; const id = `${b.prefix}-${slug(s.name, 60)}`; const reads = s.kind !== 'link'
+  const hint = reads ? { note: s.use, schedule: { timesPerDay: b.times[s.kind] ?? 6, windowStartHour: 0, windowEndHour: 24 }, ...(/^https?:/.test(s.ref) ? { feedUrl: s.ref } : {}) } : { reason: s.use }
+  return { id, name: s.name, url: s.url, use: s.use, section: '', host: hostOf(s.url), status: reads ? 'pending' : 'tool', hint, feed: /^https?:/.test(s.ref) }
+}
+const sectionNo = (section) => Number(/^\d+/.exec(section)?.[0] ?? 0)
+
+/** The tree file the app reads: workspaces (fields) with their profiles (slug, name, what it gives, domain number, cards) and the websites (people: how each is read). */
 export function collect(board) {
   const b = BOARDS[board]; const fields = []; const people = {}; let n = 0
   for (const w of b.workspaces) {
     const list = []; const seen = new Set()
-    for (const s of w.sites) { const sl = slug(s.name, 60); if (seen.has(sl)) continue; seen.add(sl); const domain = b.base + n++; people[sl] = { name: s.name, kind: s.kind, ref: s.ref, url: s.url }; list.push({ slug: sl, name: s.name, role: s.use, country: '', domain, site: s }) }
+    if (w.profiles) {
+      for (const pr of w.profiles) {
+        const sl = slug(pr.name, 60); if (seen.has(sl)) continue; seen.add(sl); const domain = b.base + n++
+        const cards = pr.cards.map((c) => ({ section: c.section, sites: [...new Map(c.sites.map((x) => [slug(x.name, 60), x])).values()] }))
+        for (const c of cards) for (const x of c.sites) { const k = slug(x.name, 60); if (people[k] && people[k].url !== x.url) throw new Error(`two websites share the id ${b.prefix}-${k}: ${people[k].url} and ${x.url}`); people[k] ??= { name: x.name, kind: x.kind, ref: x.ref, url: x.url } }
+        list.push({ slug: sl, name: pr.name, role: pr.role, country: '', domain, cards })
+      }
+    } else for (const s of w.sites) { const sl = slug(s.name, 60); if (seen.has(sl)) continue; seen.add(sl); const domain = b.base + n++; people[sl] = { name: s.name, kind: s.kind, ref: s.ref, url: s.url }; list.push({ slug: sl, name: s.name, role: s.use, country: '', domain, site: s }) }
     fields.push({ key: w.key, title: w.title, about: w.about, people: list })
   }
   return { fields, people }
@@ -47,10 +64,20 @@ export function collect(board) {
 export function merge({ board, tree, registry, sources, hints }) {
   const byId = new Map(registry.sites.map((s) => [s.id, s])); const added = { sites: 0, rows: 0 }
   for (const f of tree.fields) for (const p of f.people) {
+    if (p.cards) {
+      for (const c of p.cards) for (const x of c.sites) {
+        const s = siteRecord(board, x)
+        if (!byId.has(s.id)) { const site = { id: s.id, name: s.name, host: s.host, url: s.url, kind: 'source', domain: p.domain, status: s.status }; registry.sites.push(site); byId.set(s.id, site); added.sites++ }
+        const list = (sources.sites[s.id] ??= []); const rid = `${s.id}-${p.domain}-${sectionNo(c.section)}`
+        if (!list.some((r) => r.id === rid)) { list.push({ id: rid, name: s.name, url: s.url, use: s.use, section: c.section, sectionKind: board, sourceType: s.feed ? '📰 Feed' : '🔌 API', india: false, methodHint: s.feed ? 'feed' : 'api', rung: null, lastRunAt: null, error: null }); added.rows++ }
+        hints.sites[s.id] = { ...(hints.sites[s.id] ?? {}), ...s.hint }
+      }
+      continue
+    }
     for (const s of sitesOf(board, p.site)) {
       if (!byId.has(s.id)) { const site = { id: s.id, name: s.name, host: s.host, url: s.url, kind: 'source', domain: p.domain, status: s.status }; registry.sites.push(site); byId.set(s.id, site); added.sites++ }
       const list = (sources.sites[s.id] ??= [])
-      if (!list.some((r) => r.section === s.section && new RegExp(`-${p.domain}-\\d+$`).test(r.id))) { list.push({ id: `${s.id}-${p.domain}-${Number(/^\d/.exec(s.section)?.[0] ?? 0)}`, name: s.name, url: s.url, use: s.use, section: s.section, sectionKind: board, sourceType: s.hint?.feedUrl ? '📰 Feed' : '🔌 API', india: false, methodHint: s.hint?.feedUrl ? 'feed' : 'api', rung: null, lastRunAt: null, error: null }); added.rows++ }
+      if (!list.some((r) => r.section === s.section && new RegExp(`-${p.domain}-\\d+$`).test(r.id))) { list.push({ id: `${s.id}-${p.domain}-${sectionNo(s.section)}`, name: s.name, url: s.url, use: s.use, section: s.section, sectionKind: board, sourceType: s.hint?.feedUrl ? '📰 Feed' : '🔌 API', india: false, methodHint: s.hint?.feedUrl ? 'feed' : 'api', rung: null, lastRunAt: null, error: null }); added.rows++ }
       if (s.hint) hints.sites[s.id] = { ...(hints.sites[s.id] ?? {}), ...s.hint }
     }
   }
@@ -68,7 +95,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rows = Object.entries(sources.sites).filter(([id]) => sourceIds.has(id)).reduce((n, [, l]) => n + l.length, 0)
   const uniqueUrls = new Set(Object.entries(sources.sites).filter(([id]) => sourceIds.has(id)).flatMap(([, l]) => l.map((r) => r.url))).size
   registry.stats = { ...registry.stats, sourceRows: rows, uniqueUrls, hosts: registry.sites.filter((s) => s.kind === 'source').length }
-  const file = { fields: tree.fields.map((f) => ({ ...f, people: f.people.map(({ site, ...p }) => p) })), people: tree.people }
+  const file = { fields: tree.fields.map((f) => ({ ...f, people: f.people.map(({ site, cards, ...p }) => p) })), people: tree.people }
   writeFileSync(regPath, JSON.stringify(registry, null, 2) + '\n'); writeFileSync(srcPath, JSON.stringify(sources, null, 2) + '\n'); writeFileSync(hintPath, JSON.stringify(hints, null, 2) + '\n'); writeFileSync(join(ROOT, b.file), JSON.stringify(file) + '\n')
   console.log(`${board}: ${tree.fields.reduce((n, f) => n + f.people.length, 0)} websites in ${tree.fields.length} workspaces; added ${added.sites} websites and ${added.rows} links`)
 }

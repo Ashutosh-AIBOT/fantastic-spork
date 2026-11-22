@@ -1,0 +1,7 @@
+{
+  "name": "Spacex",
+  "url": "https://boards.greenhouse.io/spacex",
+  "kind": "ats",
+  "ref": "greenhouse:spacex",
+  "use": "Open roles at Spacex (2845 when checked), straight from its own career page"
+}

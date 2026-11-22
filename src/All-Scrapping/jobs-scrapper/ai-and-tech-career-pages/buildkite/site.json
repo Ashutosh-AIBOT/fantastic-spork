@@ -1,0 +1,7 @@
+{
+  "name": "Buildkite",
+  "url": "https://boards.greenhouse.io/buildkite",
+  "kind": "ats",
+  "ref": "greenhouse:buildkite",
+  "use": "Open roles at Buildkite (12 when checked), straight from its own career page"
+}

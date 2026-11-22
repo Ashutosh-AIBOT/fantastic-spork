@@ -1,0 +1,7 @@
+{
+  "name": "Shine",
+  "url": "https://www.shine.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: shows a human check to automated requests"
+}

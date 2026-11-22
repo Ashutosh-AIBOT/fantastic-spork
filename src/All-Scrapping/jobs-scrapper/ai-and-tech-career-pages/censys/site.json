@@ -1,0 +1,7 @@
+{
+  "name": "Censys",
+  "url": "https://boards.greenhouse.io/censys",
+  "kind": "ats",
+  "ref": "greenhouse:censys",
+  "use": "Open roles at Censys (25 when checked), straight from its own career page"
+}

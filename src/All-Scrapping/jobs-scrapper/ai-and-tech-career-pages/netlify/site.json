@@ -1,0 +1,7 @@
+{
+  "name": "Netlify",
+  "url": "https://boards.greenhouse.io/netlify",
+  "kind": "ats",
+  "ref": "greenhouse:netlify",
+  "use": "Open roles at Netlify (6 when checked), straight from its own career page"
+}

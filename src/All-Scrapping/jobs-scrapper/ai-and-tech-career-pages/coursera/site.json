@@ -1,0 +1,7 @@
+{
+  "name": "Coursera",
+  "url": "https://boards.greenhouse.io/coursera",
+  "kind": "ats",
+  "ref": "greenhouse:coursera",
+  "use": "Open roles at Coursera (34 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Chainguard",
+  "url": "https://boards.greenhouse.io/chainguard",
+  "kind": "ats",
+  "ref": "greenhouse:chainguard",
+  "use": "Open roles at Chainguard (109 when checked), straight from its own career page"
+}

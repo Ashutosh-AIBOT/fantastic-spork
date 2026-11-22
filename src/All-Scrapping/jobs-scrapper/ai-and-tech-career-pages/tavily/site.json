@@ -1,0 +1,7 @@
+{
+  "name": "Tavily",
+  "url": "https://boards.greenhouse.io/tavily",
+  "kind": "ats",
+  "ref": "greenhouse:tavily",
+  "use": "Open roles at Tavily (15 when checked), straight from its own career page"
+}

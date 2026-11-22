@@ -1,0 +1,7 @@
+{
+  "name": "PagerDuty",
+  "url": "https://boards.greenhouse.io/pagerduty",
+  "kind": "ats",
+  "ref": "greenhouse:pagerduty",
+  "use": "Open roles at PagerDuty (48 when checked), straight from its own career page"
+}

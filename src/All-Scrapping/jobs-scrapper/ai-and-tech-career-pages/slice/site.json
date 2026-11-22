@@ -1,0 +1,7 @@
+{
+  "name": "Slice",
+  "url": "https://boards.greenhouse.io/slice",
+  "kind": "ats",
+  "ref": "greenhouse:slice",
+  "use": "Open roles at Slice (22 when checked), straight from its own career page"
+}

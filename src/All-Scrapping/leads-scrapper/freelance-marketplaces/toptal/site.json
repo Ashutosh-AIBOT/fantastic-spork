@@ -2,6 +2,6 @@
   "name": "Toptal",
   "url": "https://www.toptal.com/",
   "kind": "link",
-  "ref": "login",
-  "use": "Not read: clients are matched after an application"
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (clients are matched after an application)"
 }

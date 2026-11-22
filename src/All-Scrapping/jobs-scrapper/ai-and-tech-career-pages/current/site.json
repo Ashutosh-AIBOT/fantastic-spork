@@ -1,0 +1,7 @@
+{
+  "name": "Current",
+  "url": "https://boards.greenhouse.io/current",
+  "kind": "ats",
+  "ref": "greenhouse:current",
+  "use": "Open roles at Current (4 when checked), straight from its own career page"
+}

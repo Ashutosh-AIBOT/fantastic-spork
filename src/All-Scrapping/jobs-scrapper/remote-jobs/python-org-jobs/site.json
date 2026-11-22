@@ -1,0 +1,7 @@
+{
+  "name": "Python.org Jobs",
+  "url": "https://www.python.org/jobs/",
+  "kind": "feed",
+  "ref": "https://www.python.org/jobs/feed/rss/",
+  "use": "Python jobs (RSS feed)"
+}

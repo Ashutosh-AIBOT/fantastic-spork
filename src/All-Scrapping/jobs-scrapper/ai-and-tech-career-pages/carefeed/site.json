@@ -1,0 +1,7 @@
+{
+  "name": "Carefeed",
+  "url": "https://boards.greenhouse.io/carefeed",
+  "kind": "ats",
+  "ref": "greenhouse:carefeed",
+  "use": "Open roles at Carefeed (1 when checked), straight from its own career page"
+}

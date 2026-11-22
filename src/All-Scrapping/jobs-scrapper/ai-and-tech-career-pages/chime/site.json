@@ -1,0 +1,7 @@
+{
+  "name": "Chime",
+  "url": "https://boards.greenhouse.io/chime",
+  "kind": "ats",
+  "ref": "greenhouse:chime",
+  "use": "Open roles at Chime (80 when checked), straight from its own career page"
+}

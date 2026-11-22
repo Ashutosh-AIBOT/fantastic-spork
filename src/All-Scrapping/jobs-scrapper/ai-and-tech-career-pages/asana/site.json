@@ -1,0 +1,7 @@
+{
+  "name": "Asana",
+  "url": "https://boards.greenhouse.io/asana",
+  "kind": "ats",
+  "ref": "greenhouse:asana",
+  "use": "Open roles at Asana (111 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Vestwell",
+  "url": "https://boards.greenhouse.io/vestwell",
+  "kind": "ats",
+  "ref": "greenhouse:vestwell",
+  "use": "Open roles at Vestwell (30 when checked), straight from its own career page"
+}

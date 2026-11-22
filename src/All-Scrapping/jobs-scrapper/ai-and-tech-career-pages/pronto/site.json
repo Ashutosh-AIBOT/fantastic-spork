@@ -1,0 +1,7 @@
+{
+  "name": "Pronto",
+  "url": "https://boards.greenhouse.io/pronto",
+  "kind": "ats",
+  "ref": "greenhouse:pronto",
+  "use": "Open roles at Pronto (40 when checked), straight from its own career page"
+}

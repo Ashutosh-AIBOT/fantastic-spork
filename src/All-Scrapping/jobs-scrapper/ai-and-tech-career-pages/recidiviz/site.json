@@ -1,0 +1,7 @@
+{
+  "name": "Recidiviz",
+  "url": "https://boards.greenhouse.io/recidiviz",
+  "kind": "ats",
+  "ref": "greenhouse:recidiviz",
+  "use": "Open roles at Recidiviz (13 when checked), straight from its own career page"
+}

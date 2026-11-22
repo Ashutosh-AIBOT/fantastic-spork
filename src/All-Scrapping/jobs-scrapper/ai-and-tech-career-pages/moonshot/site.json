@@ -1,0 +1,7 @@
+{
+  "name": "Moonshot",
+  "url": "https://boards.greenhouse.io/moonshot",
+  "kind": "ats",
+  "ref": "greenhouse:moonshot",
+  "use": "Open roles at Moonshot (26 when checked), straight from its own career page"
+}

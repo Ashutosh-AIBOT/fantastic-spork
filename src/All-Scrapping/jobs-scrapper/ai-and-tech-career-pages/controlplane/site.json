@@ -1,0 +1,7 @@
+{
+  "name": "ControlPlane",
+  "url": "https://boards.greenhouse.io/controlplane",
+  "kind": "ats",
+  "ref": "greenhouse:controlplane",
+  "use": "Open roles at ControlPlane (2 when checked), straight from its own career page"
+}

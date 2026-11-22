@@ -1,0 +1,7 @@
+{
+  "name": "Superset",
+  "url": "https://boards.greenhouse.io/superset",
+  "kind": "ats",
+  "ref": "greenhouse:superset",
+  "use": "Open roles at Superset (4 when checked), straight from its own career page"
+}

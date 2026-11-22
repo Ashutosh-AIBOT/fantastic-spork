@@ -1,0 +1,7 @@
+{
+  "name": "Calendly",
+  "url": "https://boards.greenhouse.io/calendly",
+  "kind": "ats",
+  "ref": "greenhouse:calendly",
+  "use": "Open roles at Calendly (4 when checked), straight from its own career page"
+}

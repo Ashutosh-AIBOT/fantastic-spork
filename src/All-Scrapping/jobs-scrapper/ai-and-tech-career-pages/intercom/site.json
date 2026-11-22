@@ -1,0 +1,7 @@
+{
+  "name": "Intercom",
+  "url": "https://boards.greenhouse.io/intercom",
+  "kind": "ats",
+  "ref": "greenhouse:intercom",
+  "use": "Open roles at Intercom (120 when checked), straight from its own career page"
+}

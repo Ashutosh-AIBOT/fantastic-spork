@@ -1,0 +1,7 @@
+{
+  "name": "Pulse",
+  "url": "https://boards.greenhouse.io/pulse",
+  "kind": "ats",
+  "ref": "greenhouse:pulse",
+  "use": "Open roles at Pulse (2791 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "GitLab",
+  "url": "https://boards.greenhouse.io/gitlab",
+  "kind": "ats",
+  "ref": "greenhouse:gitlab",
+  "use": "Open roles at GitLab (246 when checked), straight from its own career page"
+}

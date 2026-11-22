@@ -1,6 +1,6 @@
 # Reddit: r/forhire
 
-**Purpose:** Reddit: r/forhire: Not read: Reddit's robots.txt forbids automated reading.
+**Purpose:** Reddit: r/forhire: Link only: open it in your browser (robots.txt forbids automated reading).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

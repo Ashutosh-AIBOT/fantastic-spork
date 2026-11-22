@@ -1,0 +1,7 @@
+{
+  "name": "Paperless Post",
+  "url": "https://boards.greenhouse.io/paperlesspost",
+  "kind": "ats",
+  "ref": "greenhouse:paperlesspost",
+  "use": "Open roles at Paperless Post (1 when checked), straight from its own career page"
+}

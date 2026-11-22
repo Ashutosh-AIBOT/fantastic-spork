@@ -1,0 +1,7 @@
+{
+  "name": "GUILD",
+  "url": "https://boards.greenhouse.io/guild",
+  "kind": "ats",
+  "ref": "greenhouse:guild",
+  "use": "Open roles at GUILD (5 when checked), straight from its own career page"
+}

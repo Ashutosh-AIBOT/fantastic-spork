@@ -1,7 +1,0 @@
-{
-  "name": "MongoDB",
-  "url": "https://boards.greenhouse.io/mongodb",
-  "kind": "ats",
-  "ref": "greenhouse:mongodb",
-  "use": "Open roles at MongoDB"
-}

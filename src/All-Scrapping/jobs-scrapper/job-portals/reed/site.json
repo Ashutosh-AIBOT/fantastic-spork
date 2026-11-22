@@ -1,0 +1,7 @@
+{
+  "name": "Reed",
+  "url": "https://www.reed.co.uk/",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: its API needs a key"
+}

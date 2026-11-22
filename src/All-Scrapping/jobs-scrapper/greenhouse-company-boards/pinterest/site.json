@@ -1,7 +1,0 @@
-{
-  "name": "Pinterest",
-  "url": "https://boards.greenhouse.io/pinterest",
-  "kind": "ats",
-  "ref": "greenhouse:pinterest",
-  "use": "Open roles at Pinterest"
-}

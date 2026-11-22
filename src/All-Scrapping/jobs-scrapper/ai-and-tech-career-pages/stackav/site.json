@@ -1,0 +1,7 @@
+{
+  "name": "Stackav",
+  "url": "https://boards.greenhouse.io/stackav",
+  "kind": "ats",
+  "ref": "greenhouse:stackav",
+  "use": "Open roles at Stackav (15 when checked), straight from its own career page"
+}

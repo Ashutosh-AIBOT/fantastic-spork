@@ -1,0 +1,7 @@
+{
+  "name": "Monster",
+  "url": "https://www.monster.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: shows a human check to automated requests"
+}

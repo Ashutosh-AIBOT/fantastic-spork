@@ -1,6 +1,6 @@
 # Upwork
 
-**Purpose:** Upwork: Not read: Upwork shows a human check and its terms forbid scraping.
+**Purpose:** Upwork: Link only: open it in your browser (forbids scraping, human check).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

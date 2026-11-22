@@ -1,0 +1,7 @@
+{
+  "name": "Deeplocal",
+  "url": "https://boards.greenhouse.io/deeplocal",
+  "kind": "ats",
+  "ref": "greenhouse:deeplocal",
+  "use": "Open roles at Deeplocal (5 when checked), straight from its own career page"
+}

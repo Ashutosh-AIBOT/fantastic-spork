@@ -1,0 +1,7 @@
+{
+  "name": "SAM.gov",
+  "url": "https://sam.gov/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (needs a key for its API)"
+}

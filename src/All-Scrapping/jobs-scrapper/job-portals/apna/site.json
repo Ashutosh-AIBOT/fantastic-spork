@@ -1,0 +1,7 @@
+{
+  "name": "Apna",
+  "url": "https://apna.co/jobs",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: needs a login"
+}

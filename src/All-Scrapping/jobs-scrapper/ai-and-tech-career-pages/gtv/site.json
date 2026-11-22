@@ -1,0 +1,7 @@
+{
+  "name": "Gtv",
+  "url": "https://boards.greenhouse.io/gtv",
+  "kind": "ats",
+  "ref": "greenhouse:gtv",
+  "use": "Open roles at Gtv (3 when checked), straight from its own career page"
+}

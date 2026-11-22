@@ -1,0 +1,7 @@
+{
+  "name": "Lob",
+  "url": "https://boards.greenhouse.io/lob",
+  "kind": "ats",
+  "ref": "greenhouse:lob",
+  "use": "Open roles at Lob (4 when checked), straight from its own career page"
+}

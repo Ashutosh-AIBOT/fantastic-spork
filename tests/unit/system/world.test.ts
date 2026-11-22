@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -41,6 +42,14 @@ describe('worlds', () => {
   it('cards of the three worlds are kept apart in one store', async () => {
     const monitor = new ScopedMonitorStore({ rootDir: dir, encryptionAvailable: false })
     expect(await monitor.listProjects()).toEqual([])
+  })
+  it('a system card that the system no longer gives is removed on the next seed (an old model leaves nothing behind)', async () => {
+    const monitor = new ScopedMonitorStore({ rootDir: dir, encryptionAvailable: false })
+    const card = (id: string): never => ({ id, name: id, clientName: 'c', profileId: 'sys-pr-jb-3000', teamId: `system-${id}`, teamName: id, appId: 'slack', tokenSource: 'oauth', sourcePreference: 'browser_only', sources: [], monitors: [], powers: {}, cardType: 'domain_scraper', createdAt: '2026-11-22T00:00:00Z', system: true, companyId: 'sys-co-jb-01', sessionScheme: 'v2' }) as never
+    await monitor.ensureSystemProjects([card('sys-3000-latest-jobs'), card('sys-3000-new-card')])
+    await monitor.ensureSystemProjects([card('sys-3000-new-card')])
+    const raw = JSON.parse(readFileSync(join(dir, 'monitors.json'), 'utf8')) as { projects: Array<{ id: string }> }
+    expect(raw.projects.map((p) => p.id)).toEqual(['sys-3000-new-card'])
   })
 })
 

@@ -1,0 +1,7 @@
+{
+  "name": "Unstop",
+  "url": "https://unstop.com/jobs",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

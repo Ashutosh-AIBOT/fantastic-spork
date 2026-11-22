@@ -1,0 +1,7 @@
+{
+  "name": "Block",
+  "url": "https://boards.greenhouse.io/block",
+  "kind": "ats",
+  "ref": "greenhouse:block",
+  "use": "Open roles at Block (184 when checked), straight from its own career page"
+}

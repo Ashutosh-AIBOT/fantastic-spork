@@ -1,0 +1,7 @@
+{
+  "name": "CircleCI",
+  "url": "https://boards.greenhouse.io/circleci",
+  "kind": "ats",
+  "ref": "greenhouse:circleci",
+  "use": "Open roles at CircleCI (14 when checked), straight from its own career page"
+}

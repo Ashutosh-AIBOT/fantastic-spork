@@ -1,0 +1,7 @@
+{
+  "name": "HeyGen",
+  "url": "https://boards.greenhouse.io/heygen",
+  "kind": "ats",
+  "ref": "greenhouse:heygen",
+  "use": "Open roles at HeyGen (16 when checked), straight from its own career page"
+}

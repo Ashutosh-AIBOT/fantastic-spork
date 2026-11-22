@@ -1,0 +1,7 @@
+{
+  "name": "Coinbase",
+  "url": "https://boards.greenhouse.io/coinbase",
+  "kind": "ats",
+  "ref": "greenhouse:coinbase",
+  "use": "Open roles at Coinbase (252 when checked), straight from its own career page"
+}

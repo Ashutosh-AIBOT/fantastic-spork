@@ -1,0 +1,7 @@
+{
+  "name": "Alpaca",
+  "url": "https://boards.greenhouse.io/alpaca",
+  "kind": "ats",
+  "ref": "greenhouse:alpaca",
+  "use": "Open roles at Alpaca (68 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Wikimedia",
+  "url": "https://boards.greenhouse.io/wikimedia",
+  "kind": "ats",
+  "ref": "greenhouse:wikimedia",
+  "use": "Open roles at Wikimedia (12 when checked), straight from its own career page"
+}

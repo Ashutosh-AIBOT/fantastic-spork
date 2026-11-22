@@ -1,0 +1,7 @@
+{
+  "name": "Tesseract",
+  "url": "https://boards.greenhouse.io/tesseract",
+  "kind": "ats",
+  "ref": "greenhouse:tesseract",
+  "use": "Open roles at Tesseract (1 when checked), straight from its own career page"
+}

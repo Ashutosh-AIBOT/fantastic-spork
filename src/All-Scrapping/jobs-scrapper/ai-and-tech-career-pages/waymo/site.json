@@ -1,0 +1,7 @@
+{
+  "name": "Waymo",
+  "url": "https://boards.greenhouse.io/waymo",
+  "kind": "ats",
+  "ref": "greenhouse:waymo",
+  "use": "Open roles at Waymo (363 when checked), straight from its own career page"
+}

@@ -3,5 +3,5 @@
   "url": "https://www.linkedin.com/feed/",
   "kind": "link",
   "ref": "blocked",
-  "use": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login"
+  "use": "Link only: open it in your browser (robots.txt forbids all automated reading, needs a login)"
 }

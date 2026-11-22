@@ -1,0 +1,7 @@
+{
+  "name": "PMG",
+  "url": "https://boards.greenhouse.io/pmg",
+  "kind": "ats",
+  "ref": "greenhouse:pmg",
+  "use": "Open roles at PMG (102 when checked), straight from its own career page"
+}

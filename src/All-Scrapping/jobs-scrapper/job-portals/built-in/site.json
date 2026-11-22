@@ -1,0 +1,7 @@
+{
+  "name": "Built In",
+  "url": "https://builtin.com/jobs",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: shows a human check to automated requests"
+}

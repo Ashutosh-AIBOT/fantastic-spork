@@ -1,0 +1,7 @@
+{
+  "name": "SFOX",
+  "url": "https://boards.greenhouse.io/sfox",
+  "kind": "ats",
+  "ref": "greenhouse:sfox",
+  "use": "Open roles at SFOX (1 when checked), straight from its own career page"
+}

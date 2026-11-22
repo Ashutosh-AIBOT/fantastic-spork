@@ -1,0 +1,7 @@
+{
+  "name": "Kinelo",
+  "url": "https://boards.greenhouse.io/kinelo",
+  "kind": "ats",
+  "ref": "greenhouse:kinelo",
+  "use": "Open roles at Kinelo (1 when checked), straight from its own career page"
+}

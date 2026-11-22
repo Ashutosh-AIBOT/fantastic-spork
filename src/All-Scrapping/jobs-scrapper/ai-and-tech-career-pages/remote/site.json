@@ -1,0 +1,7 @@
+{
+  "name": "Remote",
+  "url": "https://boards.greenhouse.io/remote",
+  "kind": "ats",
+  "ref": "greenhouse:remote",
+  "use": "Open roles at Remote (2 when checked), straight from its own career page"
+}

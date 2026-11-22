@@ -1,0 +1,7 @@
+{
+  "name": "Discord",
+  "url": "https://boards.greenhouse.io/discord",
+  "kind": "ats",
+  "ref": "greenhouse:discord",
+  "use": "Open roles at Discord (29 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Purestorage",
+  "url": "https://boards.greenhouse.io/purestorage",
+  "kind": "ats",
+  "ref": "greenhouse:purestorage",
+  "use": "Open roles at Purestorage (401 when checked), straight from its own career page"
+}

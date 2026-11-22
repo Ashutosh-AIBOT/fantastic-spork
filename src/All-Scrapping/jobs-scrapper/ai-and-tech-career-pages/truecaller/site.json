@@ -1,0 +1,7 @@
+{
+  "name": "Truecaller",
+  "url": "https://boards.greenhouse.io/truecaller",
+  "kind": "ats",
+  "ref": "greenhouse:truecaller",
+  "use": "Open roles at Truecaller (34 when checked), straight from its own career page"
+}

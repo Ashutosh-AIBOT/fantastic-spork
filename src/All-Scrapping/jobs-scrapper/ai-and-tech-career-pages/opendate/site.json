@@ -1,0 +1,7 @@
+{
+  "name": "Opendate",
+  "url": "https://boards.greenhouse.io/opendate",
+  "kind": "ats",
+  "ref": "greenhouse:opendate",
+  "use": "Open roles at Opendate (2 when checked), straight from its own career page"
+}

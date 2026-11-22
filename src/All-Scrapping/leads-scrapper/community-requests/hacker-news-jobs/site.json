@@ -1,0 +1,7 @@
+{
+  "name": "Hacker News: Jobs",
+  "url": "https://hnrss.org/jobs",
+  "kind": "feed",
+  "ref": "https://hnrss.org/jobs",
+  "use": "Jobs posted to Hacker News (public feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Scoutmotors",
+  "url": "https://boards.greenhouse.io/scoutmotors",
+  "kind": "ats",
+  "ref": "greenhouse:scoutmotors",
+  "use": "Open roles at Scoutmotors (210 when checked), straight from its own career page"
+}

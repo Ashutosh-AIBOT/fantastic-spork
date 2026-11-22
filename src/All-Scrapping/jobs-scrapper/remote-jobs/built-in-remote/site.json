@@ -1,0 +1,7 @@
+{
+  "name": "Built In Remote",
+  "url": "https://builtin.com/jobs/remote",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: shows a human check to automated requests"
+}

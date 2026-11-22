@@ -1,0 +1,7 @@
+{
+  "name": "BCC",
+  "url": "https://boards.greenhouse.io/bcc",
+  "kind": "ats",
+  "ref": "greenhouse:bcc",
+  "use": "Open roles at BCC (10 when checked), straight from its own career page"
+}

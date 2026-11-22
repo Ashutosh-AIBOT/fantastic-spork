@@ -1,0 +1,7 @@
+{
+  "name": "Medium",
+  "url": "https://boards.greenhouse.io/medium",
+  "kind": "ats",
+  "ref": "greenhouse:medium",
+  "use": "Open roles at Medium (2 when checked), straight from its own career page"
+}

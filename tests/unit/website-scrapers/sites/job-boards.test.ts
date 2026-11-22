@@ -27,9 +27,11 @@ describe('company career boards', () => {
   it('a refusal is reported as blocked, an error or an unknown board gives nothing', async () => {
     expect(await readBoard(http('', 429), 'greenhouse:x', 'a', 'a', () => T)).toMatchObject({ blocked: expect.stringContaining('429') }); expect(await readBoard(http('', 404), 'lever:x', 'a', 'a', () => T)).toEqual([]); expect(await readBoard(http('[]'), 'nope:x', 'a', 'a', () => T)).toEqual([])
   })
-  it('finds the reader of each website from the data: boards, Remotive and the ready-made ones; links and feeds have none', () => {
+  it('finds the reader of each website from the data: company boards, the ready-made ones and feeds; links have none', () => {
+    const people = JSON.parse(readFileSync(join(__dirname, '../../../../resources/world-jobs.json'), 'utf8')).people as Record<string, { ref: string; kind: string }>
+    const first = (board: string): string => `jb-${Object.entries(people).find(([, p]) => p.ref.startsWith(`${board}:`))![0]}`
     expect(isJobSite('jb-remote-ok')).toBe(true); expect(isJobSite('jb-stripe-links')).toBe(false); expect(isJobSite('wl-elon-musk-life')).toBe(false)
-    for (const id of ['jb-stripe', 'jb-spotify', 'jb-perplexity', 'jb-remote-ok', 'jb-himalayas', 'jb-hacker-news-who-is-hiring']) expect(jobLoader(id), id).toBeTypeOf('function')
-    for (const id of ['jb-remotive', 'jb-linkedin-jobs', 'jb-naukri', 'jb-stripe-links', 'jb-nothing-here']) expect(jobLoader(id), id).toBeUndefined()
+    for (const id of [first('greenhouse'), first('lever'), first('ashby'), 'jb-remote-ok', 'jb-himalayas', 'jb-hacker-news-who-is-hiring']) expect(jobLoader(id), id).toBeTypeOf('function')
+    for (const id of ['jb-remotive', 'jb-linkedin-jobs', 'jb-naukri', 'jb-upsc', 'jb-nothing-here']) expect(jobLoader(id), id).toBeUndefined()
   })
 })

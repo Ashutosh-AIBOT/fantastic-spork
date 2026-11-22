@@ -1,0 +1,7 @@
+{
+  "name": "Juno",
+  "url": "https://boards.greenhouse.io/juno",
+  "kind": "ats",
+  "ref": "greenhouse:juno",
+  "use": "Open roles at Juno (6 when checked), straight from its own career page"
+}

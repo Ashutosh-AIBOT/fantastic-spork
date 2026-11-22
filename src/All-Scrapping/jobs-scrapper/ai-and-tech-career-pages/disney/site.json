@@ -1,0 +1,7 @@
+{
+  "name": "Disney",
+  "url": "https://boards.greenhouse.io/disney",
+  "kind": "ats",
+  "ref": "greenhouse:disney",
+  "use": "Open roles at Disney (1 when checked), straight from its own career page"
+}

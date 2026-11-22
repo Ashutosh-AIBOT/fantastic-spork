@@ -1,0 +1,7 @@
+{
+  "name": "Gofundme",
+  "url": "https://boards.greenhouse.io/gofundme",
+  "kind": "ats",
+  "ref": "greenhouse:gofundme",
+  "use": "Open roles at Gofundme (21 when checked), straight from its own career page"
+}

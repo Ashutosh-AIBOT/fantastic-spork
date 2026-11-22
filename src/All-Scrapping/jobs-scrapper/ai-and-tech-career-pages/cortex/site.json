@@ -1,0 +1,7 @@
+{
+  "name": "Cortex",
+  "url": "https://boards.greenhouse.io/cortex",
+  "kind": "ats",
+  "ref": "greenhouse:cortex",
+  "use": "Open roles at Cortex (3 when checked), straight from its own career page"
+}

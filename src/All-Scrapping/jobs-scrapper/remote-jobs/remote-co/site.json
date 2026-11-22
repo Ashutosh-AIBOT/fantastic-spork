@@ -1,0 +1,7 @@
+{
+  "name": "Remote.co",
+  "url": "https://remote.co/remote-jobs/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: the site does not answer automated requests"
+}

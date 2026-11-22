@@ -1,0 +1,7 @@
+{
+  "name": "Long Term Stock Exchange",
+  "url": "https://boards.greenhouse.io/ltse",
+  "kind": "ats",
+  "ref": "greenhouse:ltse",
+  "use": "Open roles at Long Term Stock Exchange (2 when checked), straight from its own career page"
+}

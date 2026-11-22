@@ -1,0 +1,7 @@
+{
+  "name": "Tempo",
+  "url": "https://boards.greenhouse.io/tempo",
+  "kind": "ats",
+  "ref": "greenhouse:tempo",
+  "use": "Open roles at Tempo (5 when checked), straight from its own career page"
+}

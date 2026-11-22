@@ -1,0 +1,7 @@
+{
+  "name": "Calm",
+  "url": "https://boards.greenhouse.io/calm",
+  "kind": "ats",
+  "ref": "greenhouse:calm",
+  "use": "Open roles at Calm (1 when checked), straight from its own career page"
+}

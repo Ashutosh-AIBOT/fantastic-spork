@@ -1,0 +1,7 @@
+{
+  "name": "Icarus",
+  "url": "https://boards.greenhouse.io/icarus",
+  "kind": "ats",
+  "ref": "greenhouse:icarus",
+  "use": "Open roles at Icarus (30 when checked), straight from its own career page"
+}

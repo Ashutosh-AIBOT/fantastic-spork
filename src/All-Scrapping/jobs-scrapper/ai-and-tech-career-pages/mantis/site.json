@@ -1,0 +1,7 @@
+{
+  "name": "Mantis",
+  "url": "https://boards.greenhouse.io/mantis",
+  "kind": "ats",
+  "ref": "greenhouse:mantis",
+  "use": "Open roles at Mantis (6 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "FreeJobAlert",
+  "url": "https://www.freejobalert.com/",
+  "kind": "feed",
+  "ref": "https://www.freejobalert.com/feed/",
+  "use": "New posts of FreeJobAlert (RSS feed)"
+}

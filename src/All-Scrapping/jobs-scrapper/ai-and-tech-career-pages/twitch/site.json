@@ -1,0 +1,7 @@
+{
+  "name": "Twitch",
+  "url": "https://boards.greenhouse.io/twitch",
+  "kind": "ats",
+  "ref": "greenhouse:twitch",
+  "use": "Open roles at Twitch (50 when checked), straight from its own career page"
+}

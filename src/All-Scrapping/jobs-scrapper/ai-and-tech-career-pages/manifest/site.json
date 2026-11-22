@@ -1,0 +1,7 @@
+{
+  "name": "Manifest",
+  "url": "https://boards.greenhouse.io/manifest",
+  "kind": "ats",
+  "ref": "greenhouse:manifest",
+  "use": "Open roles at Manifest (5 when checked), straight from its own career page"
+}

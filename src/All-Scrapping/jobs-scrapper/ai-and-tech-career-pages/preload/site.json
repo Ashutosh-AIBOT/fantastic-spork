@@ -1,0 +1,7 @@
+{
+  "name": "Preload",
+  "url": "https://boards.greenhouse.io/preload",
+  "kind": "ats",
+  "ref": "greenhouse:preload",
+  "use": "Open roles at Preload (5 when checked), straight from its own career page"
+}

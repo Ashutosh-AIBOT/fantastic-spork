@@ -1,0 +1,7 @@
+{
+  "name": "EnergyHub",
+  "url": "https://boards.greenhouse.io/energyhub",
+  "kind": "ats",
+  "ref": "greenhouse:energyhub",
+  "use": "Open roles at EnergyHub (17 when checked), straight from its own career page"
+}

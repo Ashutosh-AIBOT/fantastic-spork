@@ -1,0 +1,7 @@
+{
+  "name": "Papa",
+  "url": "https://boards.greenhouse.io/papa",
+  "kind": "ats",
+  "ref": "greenhouse:papa",
+  "use": "Open roles at Papa (1 when checked), straight from its own career page"
+}

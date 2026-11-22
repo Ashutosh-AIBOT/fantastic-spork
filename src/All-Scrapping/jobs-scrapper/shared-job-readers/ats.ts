@@ -1,8 +1,9 @@
+import { MORE_API, MORE_PARSE } from './ats-more'
 import { contentHash, type PoliteHttp, type ScrapeItem } from '../../tester-website-scrapers/shared-website-scraper'
 
 /** A job as every reader gives it: a title and apply link, who and where, when it was posted, pay when stated. Nothing is invented. */
 export interface JobRow { id: string; title: string; url: string; company: string; location: string; remote: boolean; postedAt: string | null; pay: string | null; team: string }
-export type BoardKind = 'greenhouse' | 'lever' | 'ashby'
+export type BoardKind = 'greenhouse' | 'lever' | 'ashby' | 'workable' | 'recruitee' | 'smartrecruiters'
 const iso = (v: unknown): string | null => { const t = typeof v === 'number' ? v : Date.parse(String(v ?? '')); return Number.isFinite(t) && t > 0 ? new Date(t).toISOString() : null }
 const NAME = (slug: string): string => slug.replace(/(^|-)([a-z])/g, (_m, a: string, b: string) => `${a ? ' ' : ''}${b.toUpperCase()}`)
 
@@ -18,8 +19,8 @@ export function parseAshby(body: string, company: string): JobRow[] {
   const jobs = (JSON.parse(body) as { jobs?: Array<{ id: string; title: string; jobUrl: string; location?: string; isRemote?: boolean; workplaceType?: string; publishedAt?: string; department?: string; compensation?: { compensationTierSummary?: string } }> }).jobs ?? []
   return jobs.map((j) => ({ id: j.id, title: j.title, url: j.jobUrl, company: NAME(company), location: j.location ?? '', remote: Boolean(j.isRemote) || j.workplaceType === 'Remote', postedAt: iso(j.publishedAt), pay: j.compensation?.compensationTierSummary ?? null, team: j.department ?? '' }))
 }
-const API: Record<BoardKind, (co: string) => string> = { greenhouse: (c) => `https://boards-api.greenhouse.io/v1/boards/${c}/jobs`, lever: (c) => `https://api.lever.co/v0/postings/${c}?mode=json&limit=100`, ashby: (c) => `https://api.ashbyhq.com/posting-api/job-board/${c}` }
-const PARSE: Record<BoardKind, (b: string, c: string) => JobRow[]> = { greenhouse: parseGreenhouse, lever: parseLever, ashby: parseAshby }
+const API: Record<BoardKind, (co: string) => string> = { greenhouse: (c) => `https://boards-api.greenhouse.io/v1/boards/${c}/jobs`, lever: (c) => `https://api.lever.co/v0/postings/${c}?mode=json&limit=100`, ashby: (c) => `https://api.ashbyhq.com/posting-api/job-board/${c}` , ...MORE_API }
+const PARSE: Record<BoardKind, (b: string, c: string) => JobRow[]> = { greenhouse: parseGreenhouse, lever: parseLever, ashby: parseAshby, ...MORE_PARSE }
 
 export const toItem = (r: JobRow, siteId: string, sourceId: string, stamp: string): ScrapeItem & { company: string; location: string; remote: boolean; salaryText: string | null; postedAt: string | null; applyUrl: string } => ({
   title: r.title, url: r.url, publishedAt: r.postedAt, snippet: [r.team, r.location, r.pay].filter(Boolean).join(' · ').slice(0, 200), sourceId, siteId, hash: contentHash([siteId, r.id]), fetchedAt: stamp,

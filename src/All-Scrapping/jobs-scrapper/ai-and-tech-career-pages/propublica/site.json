@@ -1,0 +1,7 @@
+{
+  "name": "Propublica",
+  "url": "https://boards.greenhouse.io/propublica",
+  "kind": "ats",
+  "ref": "greenhouse:propublica",
+  "use": "Open roles at Propublica (4 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Duolingo",
+  "url": "https://boards.greenhouse.io/duolingo",
+  "kind": "ats",
+  "ref": "greenhouse:duolingo",
+  "use": "Open roles at Duolingo (54 when checked), straight from its own career page"
+}

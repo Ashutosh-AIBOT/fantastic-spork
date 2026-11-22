@@ -1,0 +1,7 @@
+{
+  "name": "Naukri Campus",
+  "url": "https://www.naukri.com/campus",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: needs a login"
+}

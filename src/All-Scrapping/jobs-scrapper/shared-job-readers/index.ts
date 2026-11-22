@@ -13,6 +13,6 @@ export const isJobSite = (id: string): boolean => slugOf(id) !== null
 export function jobLoader(id: string): (() => Promise<unknown>) | undefined {
   const slug = slugOf(id); const site = slug ? jobSites()[slug] : undefined; const ref = site?.ref
   if (!ref || site?.kind === 'link' || /^https?:/.test(ref)) return undefined
-  if (/^(greenhouse|lever|ashby):/.test(ref)) return () => import('./boards')
+  if (/^(greenhouse|lever|ashby|workable|recruitee|smartrecruiters):/.test(ref)) return () => import('./boards')
   return CUSTOM_SITES[ref]
 }

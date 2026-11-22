@@ -1,0 +1,7 @@
+{
+  "name": "Camp",
+  "url": "https://boards.greenhouse.io/camp",
+  "kind": "ats",
+  "ref": "greenhouse:camp",
+  "use": "Open roles at Camp (2 when checked), straight from its own career page"
+}

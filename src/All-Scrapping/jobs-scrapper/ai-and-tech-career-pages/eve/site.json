@@ -1,0 +1,7 @@
+{
+  "name": "Eve",
+  "url": "https://boards.greenhouse.io/eve",
+  "kind": "ats",
+  "ref": "greenhouse:eve",
+  "use": "Open roles at Eve (18 when checked), straight from its own career page"
+}

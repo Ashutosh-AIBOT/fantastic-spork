@@ -1,0 +1,7 @@
+{
+  "name": "HackerRank",
+  "url": "https://boards.greenhouse.io/hackerrank",
+  "kind": "ats",
+  "ref": "greenhouse:hackerrank",
+  "use": "Open roles at HackerRank (31 when checked), straight from its own career page"
+}

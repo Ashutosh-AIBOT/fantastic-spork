@@ -20,4 +20,9 @@ describe('NewestBoard', () => {
     expect(screen.getByRole('region', { name: 'Newest leads' }).textContent).toContain('100–200 USD budget'); expect(screen.getByTestId('newest-row').textContent).toContain('1 h ago')
     cleanup(); render(<NewestBoard items={{ techcrunch: [job('x', '2026-11-22T11:00:00Z')] }} names={{}} now={NOW} />); expect(screen.queryByTestId('newest-board')).toBeNull()
   })
+  it('a level card shows only the jobs of that level, and says which', () => {
+    const lv = { 'jb-stripe': [job('Software Engineering Intern', '2026-11-22T11:50:00Z', { company: 'Stripe' }), job('Senior Backend Engineer', '2026-11-22T11:40:00Z', { company: 'Stripe' }), job('Backend Engineer', '2026-11-22T11:30:00Z', { company: 'Stripe' })] }
+    expect(newestOf(lv, 15, 1).map((r) => r.title)).toEqual(['Software Engineering Intern']); expect(newestOf(lv, 15, 4).map((r) => r.title)).toEqual(['Senior Backend Engineer']); expect(newestOf(lv, 15, null)).toHaveLength(3)
+    render(<NewestBoard items={lv} names={{}} now={NOW} level={4} />); expect(screen.getAllByTestId('newest-row')).toHaveLength(1); expect(screen.getByRole('region', { name: 'Newest jobs' }).textContent).toContain('level 4: Senior')
+  })
 })

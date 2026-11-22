@@ -1,0 +1,7 @@
+{
+  "name": "Khan Academy",
+  "url": "https://boards.greenhouse.io/khanacademy",
+  "kind": "ats",
+  "ref": "greenhouse:khanacademy",
+  "use": "Open roles at Khan Academy (3 when checked), straight from its own career page"
+}

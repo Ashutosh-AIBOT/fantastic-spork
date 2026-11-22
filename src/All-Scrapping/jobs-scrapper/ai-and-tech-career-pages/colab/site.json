@@ -1,0 +1,7 @@
+{
+  "name": "CoLab",
+  "url": "https://boards.greenhouse.io/colabsoftware",
+  "kind": "ats",
+  "ref": "greenhouse:colabsoftware",
+  "use": "Open roles at CoLab (27 when checked), straight from its own career page"
+}

@@ -1,7 +1,0 @@
-{
-  "name": "Reddit",
-  "url": "https://boards.greenhouse.io/reddit",
-  "kind": "ats",
-  "ref": "greenhouse:reddit",
-  "use": "Open roles at Reddit"
-}

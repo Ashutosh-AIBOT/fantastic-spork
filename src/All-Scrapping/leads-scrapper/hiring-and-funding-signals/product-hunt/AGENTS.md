@@ -1,6 +1,6 @@
 # Product Hunt
 
-**Purpose:** Product Hunt: Not read: shows a human check to automated requests.
+**Purpose:** Product Hunt: Link only: open it in your browser (human check).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

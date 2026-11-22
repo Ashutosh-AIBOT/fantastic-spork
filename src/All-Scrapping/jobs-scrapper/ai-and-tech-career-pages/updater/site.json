@@ -1,0 +1,7 @@
+{
+  "name": "Updater",
+  "url": "https://boards.greenhouse.io/updater",
+  "kind": "ats",
+  "ref": "greenhouse:updater",
+  "use": "Open roles at Updater (4 when checked), straight from its own career page"
+}

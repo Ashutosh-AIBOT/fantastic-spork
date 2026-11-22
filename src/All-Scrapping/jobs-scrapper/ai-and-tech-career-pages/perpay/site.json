@@ -1,0 +1,7 @@
+{
+  "name": "Perpay",
+  "url": "https://boards.greenhouse.io/perpay",
+  "kind": "ats",
+  "ref": "greenhouse:perpay",
+  "use": "Open roles at Perpay (15 when checked), straight from its own career page"
+}

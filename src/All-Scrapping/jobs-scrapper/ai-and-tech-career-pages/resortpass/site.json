@@ -1,0 +1,7 @@
+{
+  "name": "ResortPass",
+  "url": "https://boards.greenhouse.io/resortpass",
+  "kind": "ats",
+  "ref": "greenhouse:resortpass",
+  "use": "Open roles at ResortPass (5 when checked), straight from its own career page"
+}

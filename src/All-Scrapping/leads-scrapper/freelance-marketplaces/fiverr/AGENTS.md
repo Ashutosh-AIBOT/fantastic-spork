@@ -1,6 +1,6 @@
 # Fiverr
 
-**Purpose:** Fiverr: Not read: shows a human check to automated requests.
+**Purpose:** Fiverr: Link only: open it in your browser (human check).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

@@ -1,0 +1,7 @@
+{
+  "name": "PlanetScale",
+  "url": "https://boards.greenhouse.io/planetscale",
+  "kind": "ats",
+  "ref": "greenhouse:planetscale",
+  "use": "Open roles at PlanetScale (12 when checked), straight from its own career page"
+}

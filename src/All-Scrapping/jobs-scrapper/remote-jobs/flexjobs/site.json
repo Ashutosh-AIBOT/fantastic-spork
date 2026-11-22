@@ -1,0 +1,7 @@
+{
+  "name": "FlexJobs",
+  "url": "https://www.flexjobs.com/",
+  "kind": "link",
+  "ref": "login",
+  "use": "Link only: listings need a paid account"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "FINN App",
+  "url": "https://boards.greenhouse.io/finnapp",
+  "kind": "ats",
+  "ref": "greenhouse:finnapp",
+  "use": "Open roles at FINN App (6 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Newsbreak",
+  "url": "https://boards.greenhouse.io/newsbreak",
+  "kind": "ats",
+  "ref": "greenhouse:newsbreak",
+  "use": "Open roles at Newsbreak (65 when checked), straight from its own career page"
+}

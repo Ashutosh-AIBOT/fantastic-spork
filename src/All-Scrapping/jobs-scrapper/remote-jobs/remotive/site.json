@@ -1,0 +1,7 @@
+{
+  "name": "Remotive",
+  "url": "https://remotive.com/",
+  "kind": "feed",
+  "ref": "https://remotive.com/remote-jobs/feed",
+  "use": "Remote jobs by category (RSS; Remotive's robots.txt forbids its API)"
+}

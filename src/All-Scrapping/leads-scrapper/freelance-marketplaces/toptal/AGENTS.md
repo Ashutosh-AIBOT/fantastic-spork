@@ -1,6 +1,6 @@
 # Toptal
 
-**Purpose:** Toptal: Not read: clients are matched after an application.
+**Purpose:** Toptal: Link only: open it in your browser (clients are matched after an application).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

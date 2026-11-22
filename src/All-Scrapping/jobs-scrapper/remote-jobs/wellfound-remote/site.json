@@ -1,0 +1,7 @@
+{
+  "name": "Wellfound Remote",
+  "url": "https://wellfound.com/remote",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: answers automated requests with a challenge"
+}

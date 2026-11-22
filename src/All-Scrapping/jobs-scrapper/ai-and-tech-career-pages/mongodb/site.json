@@ -1,0 +1,7 @@
+{
+  "name": "MongoDB",
+  "url": "https://boards.greenhouse.io/mongodb",
+  "kind": "ats",
+  "ref": "greenhouse:mongodb",
+  "use": "Open roles at MongoDB (417 when checked), straight from its own career page"
+}

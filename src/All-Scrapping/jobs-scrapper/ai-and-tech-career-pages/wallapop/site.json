@@ -1,0 +1,7 @@
+{
+  "name": "Wallapop",
+  "url": "https://boards.greenhouse.io/wallapop",
+  "kind": "ats",
+  "ref": "greenhouse:wallapop",
+  "use": "Open roles at Wallapop (4 when checked), straight from its own career page"
+}

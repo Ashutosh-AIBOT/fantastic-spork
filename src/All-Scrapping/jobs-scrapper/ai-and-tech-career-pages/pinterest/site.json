@@ -1,0 +1,7 @@
+{
+  "name": "Pinterest",
+  "url": "https://boards.greenhouse.io/pinterest",
+  "kind": "ats",
+  "ref": "greenhouse:pinterest",
+  "use": "Open roles at Pinterest (174 when checked), straight from its own career page"
+}

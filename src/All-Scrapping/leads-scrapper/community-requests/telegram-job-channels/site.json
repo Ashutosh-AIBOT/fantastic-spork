@@ -1,0 +1,7 @@
+{
+  "name": "Telegram job channels",
+  "url": "https://telegram.org/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (needs an app)"
+}

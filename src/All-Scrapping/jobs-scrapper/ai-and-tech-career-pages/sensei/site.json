@@ -1,0 +1,7 @@
+{
+  "name": "Sensei",
+  "url": "https://boards.greenhouse.io/sensei",
+  "kind": "ats",
+  "ref": "greenhouse:sensei",
+  "use": "Open roles at Sensei (10 when checked), straight from its own career page"
+}

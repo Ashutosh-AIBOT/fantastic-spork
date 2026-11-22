@@ -1,0 +1,7 @@
+{
+  "name": "Lastpass",
+  "url": "https://boards.greenhouse.io/lastpass",
+  "kind": "ats",
+  "ref": "greenhouse:lastpass",
+  "use": "Open roles at Lastpass (11 when checked), straight from its own career page"
+}

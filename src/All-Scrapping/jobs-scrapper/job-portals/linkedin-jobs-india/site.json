@@ -1,0 +1,7 @@
+{
+  "name": "LinkedIn Jobs India",
+  "url": "https://www.linkedin.com/jobs/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: LinkedIn's robots.txt forbids all automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "UserGems",
+  "url": "https://boards.greenhouse.io/usergems",
+  "kind": "ats",
+  "ref": "greenhouse:usergems",
+  "use": "Open roles at UserGems (4 when checked), straight from its own career page"
+}

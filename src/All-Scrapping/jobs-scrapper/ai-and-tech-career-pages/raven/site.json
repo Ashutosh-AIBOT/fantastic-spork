@@ -1,0 +1,7 @@
+{
+  "name": "Raven",
+  "url": "https://boards.greenhouse.io/raven",
+  "kind": "ats",
+  "ref": "greenhouse:raven",
+  "use": "Open roles at Raven (1 when checked), straight from its own career page"
+}
