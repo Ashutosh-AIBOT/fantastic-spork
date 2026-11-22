@@ -1,0 +1,131 @@
+{
+ "name": "Chris Hadfield",
+ "role": "Astronaut and commander of the ISS",
+ "country": "Canada",
+ "wikidata": "Q1076962",
+ "wikipedia": "Chris Hadfield",
+ "about": "Chris Austin Hadfield is a retired Royal Canadian Air Force colonel, test pilot, and CSA astronaut. As the first Canadian to perform extravehicular activity in outer space, he has flown two Space Shuttle missions and also served as commander of the International Space Station (ISS). Prior to his career as an astronaut, he served in the Canadian Armed Forces for 25 years as an Air Command fighter pilot.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Chris_Hadfield",
+ "handles": {
+  "website": "https://chrishadfield.ca",
+  "youtubeChannelId": "UCtGG8ucQgEJPeUPhJZ4M4jA",
+  "x": "Cmdr_Hadfield",
+  "facebook": "AstronautChrisHadfield",
+  "bluesky": "cmdr-hadfield.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Sarnia",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1978,
+   "kind": "study",
+   "title": "Studied at Royal Roads University (1978–1980)",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1980,
+   "kind": "study",
+   "title": "Studied at Royal Military College of Canada (1980–1982)",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1982,
+   "kind": "study",
+   "title": "Studied at University of Waterloo (1982–1983)",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1990,
+   "kind": "study",
+   "title": "Studied at University of Tennessee Space Institute (1990–1992)",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Order of Ontario",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Meritorious Service Cross",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: NASA Exceptional Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth II Golden Jubilee Medal",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth II Diamond Jubilee Medal",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2013–2013)",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Meritorious Service Cross",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Officer of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Canada's Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Milton District High School",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at White Oaks Secondary School",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Canadian Space Agency",
+   "source": "https://www.wikidata.org/wiki/Q1076962"
+  }
+ ]
+}

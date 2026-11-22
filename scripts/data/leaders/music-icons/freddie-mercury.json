@@ -1,0 +1,70 @@
+{
+ "name": "Freddie Mercury",
+ "role": "Singer of Queen",
+ "country": "UK",
+ "wikidata": "Q15869",
+ "wikipedia": "Freddie Mercury",
+ "about": "Freddie Mercury was a British singer and songwriter who achieved global fame as the lead vocalist and pianist of the rock band Queen. Regarded as one of the greatest singers in the history of rock music, he is known for his flamboyant stage persona and four-octave vocal range. Mercury defied the conventions of a rock frontman with his theatrical style, influencing the artistic direction of Queen.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Freddie_Mercury",
+ "handles": {
+  "website": "http://www.freddiemercury.com",
+  "instagram": "freddiemercury",
+  "facebook": "freddiemercury"
+ },
+ "timeline": [
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Born in Zanzibar City",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at Ealing Art College (1966–1969)",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St. Peter's Boys School",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at West Thames College",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Mary's School",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of West London",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Bomi Bulsara",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jer Bulsara",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Garden Lodge, Kensington",
+   "source": "https://www.wikidata.org/wiki/Q15869"
+  }
+ ]
+}

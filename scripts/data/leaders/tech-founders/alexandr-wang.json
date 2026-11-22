@@ -1,0 +1,33 @@
+{
+ "name": "Alexandr Wang",
+ "role": "Founder of Scale AI",
+ "country": "USA",
+ "wikidata": "Q112629173",
+ "wikipedia": "Alexandr Wang",
+ "about": "Alexandr Wang is an American entrepreneur. He has been the chief AI officer of Meta Platforms since 2025 and leads its Superintelligence Labs. He is a co-founder and former CEO of Scale AI, an artificial intelligence company that provides data labeling and large language model evaluation services to develop AI applications. In 2021, Wang became the world's youngest \"self-made billionaire\" at age 24. Forbes estimated his net worth at $3.6 billion as of April 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alexandr_Wang",
+ "handles": {
+  "x": "alexandr_wang",
+  "linkedin": "alexandrwang"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Born in Los Alamos",
+   "source": "https://www.wikidata.org/wiki/Q112629173"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q112629173"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Los Alamos High School",
+   "source": "https://www.wikidata.org/wiki/Q112629173"
+  }
+ ]
+}

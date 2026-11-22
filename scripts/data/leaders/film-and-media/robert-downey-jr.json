@@ -1,0 +1,164 @@
+{
+ "name": "Robert Downey Jr.",
+ "role": "Actor",
+ "country": "USA",
+ "wikidata": "Q165219",
+ "wikipedia": "Robert Downey Jr.",
+ "about": "Robert John Downey Jr. is an American actor and producer. His films as a leading actor have grossed over $14.3 billion worldwide, making him one of the highest-grossing actors of all time. Downey was the highest-paid actor in the world annually from 2013 to 2015. Known for his versatility across roles, he is the recipient of various accolades, including an Academy Award, a Daytime Emmy Award, three Golden Globe Awards, and two British Academy Film Awards.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robert_Downey_Jr.",
+ "handles": {
+  "x": "RobertDowneyJr",
+  "instagram": "robertdowneyjr",
+  "facebook": "robertdowneyjr"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Manhattan",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Married Deborah Falconer",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Actor in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Supporting Actor – Series, Miniseries or Television Film",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Screen Actors Guild Award for Outstanding Performance by a Male Actor in a Comedy Series",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Sitges Film Festival Best Actor award",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Married Susan Downey",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: MTV Movie & TV Awards",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Disney Legends",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Supporting Actor – Motion Picture",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Broadcast Film Critics Association Award for Best Supporting Actor",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Actor in a Supporting Role",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Supporting Actor",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Santa Monica High School",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Robert Downey Sr.",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Elsie Downey",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Malibu",
+   "source": "https://www.wikidata.org/wiki/Q165219"
+  }
+ ]
+}

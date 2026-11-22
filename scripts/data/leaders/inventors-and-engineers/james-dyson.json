@@ -1,0 +1,96 @@
+{
+ "name": "James Dyson",
+ "role": "Inventor of the bagless vacuum cleaner",
+ "country": "UK",
+ "wikidata": "Q1346101",
+ "wikipedia": "James Dyson",
+ "about": "Sir James Dyson is an English inventor, industrial designer, farmer, and business magnate who founded the company Dyson. He is best known as the inventor of the bagless vacuum cleaner, which works on the principle of cyclonic separation. In the Sunday Times Rich List 2023, he was the fifth-richest person in the United Kingdom, with an estimated family net worth of £25 billion. As of September 2026, Forbes lists Dyson's net worth as $15.1 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/James_Dyson",
+ "handles": {
+  "website": "https://www.jamesdysonfoundation.com/",
+  "youtubeChannelId": "UCCmpkX9j9RNtGiJSpicFAHQ"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Cromer",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Prince Philip Designers Prize",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Lord Lloyd of Kilgerran Award",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Royal Designer for Industry",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Asia's Most Influential Singapore",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Byam Shaw School of Art",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Royal College of Art",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Gresham's School",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Academy of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Bath",
+   "source": "https://www.wikidata.org/wiki/Q1346101"
+  }
+ ]
+}

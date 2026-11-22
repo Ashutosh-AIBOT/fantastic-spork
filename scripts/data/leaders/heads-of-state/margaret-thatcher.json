@@ -1,0 +1,338 @@
+{
+ "name": "Margaret Thatcher",
+ "role": "Former Prime Minister of the United Kingdom",
+ "country": "UK",
+ "wikidata": "Q7416",
+ "wikipedia": "Margaret Thatcher",
+ "about": "Margaret Hilda Thatcher, Baroness Thatcher was a British stateswoman who served as Prime Minister of the United Kingdom from 1979 to 1990 and Leader of the Conservative Party from 1975 to 1990. She was the longest-serving British prime minister of the 20th century and the first woman to hold the office. As prime minister, she implemented policies that came to be known as Thatcherism. A Soviet journalist dubbed her the \"Iron Lady\", a nickname that became associated with her uncompromising politics and leadership style.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Margaret_Thatcher",
+ "handles": {
+  "website": "http://margaretthatcher.org"
+ },
+ "timeline": [
+  {
+   "year": 1925,
+   "kind": "life",
+   "title": "Born in Grantham",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1943,
+   "kind": "study",
+   "title": "Studied at Somerville College (1943–1947)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Role: president of the Oxford University Conservative Association (1946–1947)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Married Denis Thatcher",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1959,
+   "kind": "business",
+   "title": "Role: member of the 42nd Parliament of the United Kingdom (1959–1964)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1961,
+   "kind": "business",
+   "title": "Role: Parliamentary Secretary to the Minister for Pensions (1961–1964)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1964,
+   "kind": "business",
+   "title": "Role: member of the 43rd Parliament of the United Kingdom (1964–1966)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1966,
+   "kind": "business",
+   "title": "Role: member of the 44th Parliament of the United Kingdom (1966–1970)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1967,
+   "kind": "business",
+   "title": "Role: Shadow Secretary of State for Education (1967–1970)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Role: Secretary of State for Education (1970–1974)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Role: Member of the Privy Council of the United Kingdom (1970–2013)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Role: member of the 45th Parliament of the United Kingdom (1970–1974)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1974,
+   "kind": "business",
+   "title": "Role: Shadow Secretary of State for Environment, Food and Rural Affairs (1974–1975)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1974,
+   "kind": "business",
+   "title": "Role: member of the 47th Parliament of the United Kingdom (1974–1979)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1974,
+   "kind": "business",
+   "title": "Role: member of the 46th Parliament of the United Kingdom (1974–1974)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Role: Leader of the Opposition (1975–1979)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Role: Leader of the Conservative Party (1975–1990)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: Prime Minister of the United Kingdom (1979–1990)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: Minister for the Civil Service (1979–1990)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: First Lord of the Treasury (1979–1990)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: member of the 48th Parliament of the United Kingdom (1979–1983)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Institute of Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1981,
+   "kind": "business",
+   "title": "Role: President-in-Office of the European Council (1981–1981)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1983,
+   "kind": "business",
+   "title": "Role: member of the 49th Parliament of the United Kingdom (1983–1987)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1986,
+   "kind": "business",
+   "title": "Role: President-in-Office of the European Council (1986–1986)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Role: member of the 50th Parliament of the United Kingdom (1987–1992)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1992,
+   "kind": "business",
+   "title": "Role: member of the House of Lords (1992–2013)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Role: Chancellor of the College of William & Mary (1993–2000)",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Knight of the Garter",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Order of the Precious Crown, 1st Class",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Ronald Reagan Freedom Award",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Grand Order of King Dmitar Zvonimir",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary citizen of Zagreb",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Clare Boothe Luce Award",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Łódź",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "year": 2013,
+   "kind": "money",
+   "title": "Net worth estimate: 4.7 million pound sterling",
+   "source": "https://www.wikidata.org/wiki/Q7416",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at City Law School",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Kesteven and Grantham Girls' School",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Order of King Petar Krešimir IV",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Dostyk Order of grade I",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Good Hope",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hofstra University",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Bar-Ilan University",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Gdańsk",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint John",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Royal Order of Francis I",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Alfred Roberts",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Beatrice Ethel Stephenson",
+   "source": "https://www.wikidata.org/wiki/Q7416"
+  }
+ ]
+}

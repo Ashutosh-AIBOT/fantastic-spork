@@ -1,0 +1,79 @@
+{
+ "name": "Hedy Lamarr",
+ "role": "Actress and frequency-hopping inventor",
+ "country": "Austria",
+ "wikidata": "Q49034",
+ "wikipedia": "Hedy Lamarr",
+ "about": "Hedy Lamarr was an Austrian and American actress and inventor. Regarded as a successful film star, she also co-invented a radio guidance system during World War II.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hedy_Lamarr",
+ "handles": {
+  "website": "https://hedylamarr.com"
+ },
+ "timeline": [
+  {
+   "year": 1914,
+   "kind": "life",
+   "title": "Born in Vienna",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 1933,
+   "kind": "life",
+   "title": "Married Friedrich Mandl",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 1939,
+   "kind": "life",
+   "title": "Married Gene Markey",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Married John Loder",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Married Teddy Stauffer",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Married W. Howard Lee",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: EFF Award",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Emil Kiesler",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Gertrud Kiesler",
+   "source": "https://www.wikidata.org/wiki/Q49034"
+  }
+ ]
+}

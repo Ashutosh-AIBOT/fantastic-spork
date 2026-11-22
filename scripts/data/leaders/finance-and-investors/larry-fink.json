@@ -1,0 +1,82 @@
+{
+ "name": "Larry Fink",
+ "role": "CEO of BlackRock",
+ "country": "USA",
+ "wikidata": "Q3218882",
+ "wikipedia": "Larry Fink",
+ "about": "Laurence Douglas Fink is an American billionaire businessman. He is a co-founder, chairman, and CEO of BlackRock, an American multinational investment management corporation. BlackRock is the largest money-management firm in the world with more than US$10 trillion in assets under management. In April 2024, Fink's net worth was estimated at US$1.2 billion according to Forbes. He is a co-chairman of the World Economic Forum. In 2025, Time magazine listed him as one of the world's 100 most influential people.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Larry_Fink",
+ "handles": {
+  "website": "https://www.blackrock.com/corporate/about-us/leadership/larry-fink",
+  "linkedin": "laurencefink"
+ },
+ "timeline": [
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Born in Van Nuys",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "year": 1988,
+   "kind": "business",
+   "title": "Worked at BlackRock (from 1988)",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "year": 1988,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 1988)",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Role: president (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at UCLA Anderson School of Management",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at First Boston",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lila Fink",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Manhattan",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in North Salem",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Vail",
+   "source": "https://www.wikidata.org/wiki/Q3218882"
+  }
+ ]
+}

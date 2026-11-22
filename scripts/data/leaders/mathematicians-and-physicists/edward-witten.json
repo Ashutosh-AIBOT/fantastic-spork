@@ -1,0 +1,248 @@
+{
+ "name": "Edward Witten",
+ "role": "String theory",
+ "country": "USA",
+ "wikidata": "Q201513",
+ "wikipedia": "Edward Witten",
+ "about": "Edward Witten is an American theoretical physicist known for his contributions to string theory, topological quantum field theory, general relativity and various areas of mathematics. He is a professor emeritus in the school of natural sciences at the Institute for Advanced Study in Princeton. Witten is a researcher in string theory, quantum gravity, supersymmetric quantum field theories, and other areas of mathematical physics. Witten's work has also significantly impacted pure mathematics. In 1990, he became the first physicist to be awarded a Fields Medal by the International Mathematical Union, for his mathematical insights in physics, such as his 1981 proof of the positive energy theorem in general relativity, and his interpretation of the Jones invariants of knots as Feynman integrals. He is considered the practical founder of M-theory.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Edward_Witten",
+ "handles": {
+  "website": "https://www.ias.edu/sns/witten"
+ },
+ "timeline": [
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Born in Baltimore",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1976,
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Albert Einstein Medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: ICTP Dirac Medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Alan T. Waterman Award",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Fields medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: James Madison Medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Golden Plate Award",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Oskar Klein Medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Josiah Willard Gibbs Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Dannie Heineman Prize for Mathematical Physics",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Nemmers Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Clay Research Award",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Henri Poincaré Prize",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Crafoord Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Isaac Newton Medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Lorentz Medal",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Fundamental Physics",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Fellow of the American Mathematical Society",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Kyoto Prize in Basic Sciences",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Albert Einstein World Award of Science",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Chinese Academy of Sciences",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: APS Medal for Exceptional Achievement in Research",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Learned Society of Wales",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Wisconsin–Madison",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Brandeis University",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Park School of Baltimore",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Chiara Nappi",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Louis Witten",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Princeton",
+   "source": "https://www.wikidata.org/wiki/Q201513"
+  }
+ ]
+}

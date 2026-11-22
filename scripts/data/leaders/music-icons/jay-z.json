@@ -1,0 +1,104 @@
+{
+ "name": "Jay-Z",
+ "role": "Rapper and businessman",
+ "country": "USA",
+ "wikidata": "Q62766",
+ "wikipedia": "Jay-Z",
+ "about": "Shawn Corey Carter, known professionally as Jay-Z, is an American rapper, businessman, and record executive. Rooted in East Coast hip-hop, Jay-Z is known for his complex lyricism that often uses double entendres, wordplay, and braggadocio—built on a rags to riches narrative. In 2023, Billboard and Vibe ranked him as the greatest rapper of all time. According to Forbes, he is the wealthiest music artist in history, worth an estimated US$2.8 billion as of 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jay-Z",
+ "handles": {
+  "website": "http://jayz30.com/",
+  "youtubeChannelId": "UC_Bf08Y-3m6CMAvTms3EkKg",
+  "x": "sc",
+  "instagram": "jayz",
+  "facebook": "JayZ"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Married Nobody",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Melodic Rap Performance",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Rap Performance",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Performance",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Song",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 2.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q62766",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at George Westinghouse Career and Technical Education High School",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Trenton Central High School",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Louis Vuitton",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "kind": "life",
+   "title": "Award: GLAAD Vanguard Award",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Adnes Reeves",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Gloria Carter",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in L",
+   "source": "https://www.wikidata.org/wiki/Q62766"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "name": "Peter Beck",
+ "role": "Founder of Rocket Lab",
+ "country": "New Zealand",
+ "wikidata": "Q55629586",
+ "wikipedia": "Peter Beck",
+ "about": "Sir Peter Joseph Beck is a New Zealand entrepreneur and founder of Rocket Lab, an aerospace manufacturer and launch service provider. Before founding Rocket Lab, Beck worked in various occupations and built rocket-powered contraptions.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peter_Beck",
+ "handles": {
+  "x": "Peter_J_Beck",
+  "facebook": "petebeck"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Invercargill",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2001,
+   "kind": "business",
+   "title": "Worked at Industrial Research Limited (from 2001)",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Worked at Rocket Lab (from 2006)",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Cooper Award",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Innovator of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Entrepreneur of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Blake Leader Award",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Knight Companion of the New Zealand Order of Merit‎",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at James Hargest College",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Fisher & Paykel",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson of the executive board",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Russell Beck",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Auckland",
+   "source": "https://www.wikidata.org/wiki/Q55629586"
+  }
+ ]
+}

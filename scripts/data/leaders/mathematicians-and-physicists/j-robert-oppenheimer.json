@@ -1,0 +1,221 @@
+{
+ "name": "J. Robert Oppenheimer",
+ "role": "Led the Manhattan Project",
+ "country": "USA",
+ "wikidata": "Q132537",
+ "wikipedia": "J. Robert Oppenheimer",
+ "about": "J. Robert Oppenheimer was an American theoretical physicist who served as the director of the Manhattan Project's Los Alamos Laboratory during World War II. He is often called the \"Father of the Atomic Bomb\" for his role in overseeing the development of the first nuclear weapons.",
+ "aboutSource": "https://en.wikipedia.org/wiki/J._Robert_Oppenheimer",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1904,
+   "kind": "life",
+   "title": "Born in New York City",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Married Katherine Oppenheimer",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1943,
+   "kind": "business",
+   "title": "Role: director (1943–1945)",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Messenger Lectures",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Medal for Merit",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1947,
+   "kind": "business",
+   "title": "Role: director (1947–1966)",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Richtmyer Memorial Lecture Award",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Three Physicists Prize",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Nessim-Habif Award",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: Enrico Fermi Award",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cavendish Laboratory",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Ethical Culture Fieldston School",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Jesus College",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at California Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Manhattan Project",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Princeton",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Alamos",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Percy Williams Bridgman",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Alfred North Whitehead",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Joseph John Thomson",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Paul Dirac",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Patrick Blackett",
+   "source": "https://www.wikidata.org/wiki/Q132537"
+  }
+ ]
+}

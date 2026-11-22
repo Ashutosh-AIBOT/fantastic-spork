@@ -1,0 +1,41 @@
+{
+ "name": "Randeep Guleria",
+ "role": "Pulmonologist, former AIIMS director",
+ "country": "India",
+ "wikidata": "Q19612523",
+ "wikipedia": "Randeep Guleria",
+ "about": "Randeep Guleria is an Indian pulmonologist and former director of AIIMS New Delhi, credited with the establishment of India's first centre for pulmonary medicines and sleep disorders at AIIMS. He is also the former President of AIIMS Bilaspur. In 2015, he was honoured with Padma Shri, the fourth highest Indian civilian award, by Government of India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Randeep_Guleria",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Himachal Pradesh",
+   "source": "https://www.wikidata.org/wiki/Q19612523"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: Director of the All India Institute of Medical Sciences, New Delhi (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q19612523"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Himachal Pradesh University",
+   "source": "https://www.wikidata.org/wiki/Q19612523"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Shri in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q19612523"
+  },
+  {
+   "kind": "life",
+   "title": "Father: J. S. Guleria",
+   "source": "https://www.wikidata.org/wiki/Q19612523"
+  }
+ ]
+}

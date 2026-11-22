@@ -1,0 +1,240 @@
+{
+ "name": "J. K. Rowling",
+ "role": "Author of Harry Potter",
+ "country": "UK",
+ "wikidata": "Q34660",
+ "wikipedia": "J. K. Rowling",
+ "about": "Joanne Rowling, better known by her pen name J. K. Rowling, is a British author, philanthropist, producer and screenwriter. She is best known for writing Harry Potter, a seven-volume fantasy series about a young wizard and the best-selling book series in history, with over 600 million copies sold. She also writes Cormoran Strike, an ongoing crime fiction series, under the alias Robert Galbraith.",
+ "aboutSource": "https://en.wikipedia.org/wiki/J._K._Rowling",
+ "handles": {
+  "website": "https://www.jkrowling.com",
+  "x": "jk_rowling",
+  "facebook": "JKRowling"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Yate",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1983,
+   "kind": "study",
+   "title": "Studied at Wyedean School",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1983,
+   "kind": "study",
+   "title": "Studied at University of Exeter",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Married Jorge Arantes",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Nestlé Children's Book Prize",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Nestlé Children's Book Prize",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Nestlé Children's Book Prize",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Children's bookshop prize",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Locus Award for Best Fantasy Novel",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of St Andrews",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Edinburgh Napier University",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Exeter",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Novel",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Publieksprijs voor het Nederlandse Boek",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Married Neil Murray",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Hotze de Roos Prize",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Prijs van de Jonge Jury",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: De Kinderjury",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Concord",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Anthony Award",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Aberdeen",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Andre Norton Award",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Geffen Award",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Hans Christian Andersen Literature Award",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: James Joyce Awards",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Smile",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Literature",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Children's Book Award (UK)",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Best Work for Young Readers",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Peter James Rowling",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Anne Rowling",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Killiechassie House",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kensington",
+   "source": "https://www.wikidata.org/wiki/Q34660"
+  }
+ ]
+}

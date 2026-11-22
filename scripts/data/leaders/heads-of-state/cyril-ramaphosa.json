@@ -1,0 +1,118 @@
+{
+ "name": "Cyril Ramaphosa",
+ "role": "President of South Africa",
+ "country": "South Africa",
+ "wikidata": "Q1148669",
+ "wikipedia": "Cyril Ramaphosa",
+ "about": "Matamela Cyril Ramaphosa is a South African businessman and politician who is serving as the fifth president of South Africa since 2018. A former anti-apartheid activist and trade union leader, Ramaphosa is also the president of the African National Congress (ANC).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cyril_Ramaphosa",
+ "handles": {
+  "x": "cyrilramaphosa"
+ },
+ "timeline": [
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Born in Soweto",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Olof Palme Prize",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: member of the National Assembly of South Africa (2014–2018)",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: Deputy President of South Africa (2014–2018)",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: President of South Africa (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: member of the National Assembly of South Africa (2019–2019)",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "year": 2020,
+   "kind": "business",
+   "title": "Role: Chairperson of the African Union (2020–2021)",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Damelin",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of South Africa",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Cape Town",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of King Abdulaziz al Saud",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Order of the Lion of Senegal",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Bath",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Tshepo Motsepe",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Tshivhase Samuel Ramaphosa",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Nyamuofhe Erdmuth Ramaphosa",
+   "source": "https://www.wikidata.org/wiki/Q1148669"
+  }
+ ]
+}

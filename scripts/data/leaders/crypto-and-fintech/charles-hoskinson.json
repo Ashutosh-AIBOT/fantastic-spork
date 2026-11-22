@@ -1,0 +1,48 @@
+{
+ "name": "Charles Hoskinson",
+ "role": "Co-founder of Ethereum and founder of Cardano",
+ "country": "USA",
+ "wikidata": "Q90574565",
+ "wikipedia": "Charles Hoskinson",
+ "about": "Charles Hoskinson is an American entrepreneur who is a co-founder of the blockchain engineering company IOHK, and the Cardano blockchain platform, and was a co-founder of the Ethereum blockchain platform.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Charles_Hoskinson",
+ "handles": {
+  "youtubeChannelId": "UCiJiqEvUZxT6isIaXK7RXTg",
+  "x": "IOHK_Charles"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Born in Hawaii",
+   "source": "https://www.wikidata.org/wiki/Q90574565"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Metropolitan State University of Denver",
+   "source": "https://www.wikidata.org/wiki/Q90574565"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Colorado Boulder",
+   "source": "https://www.wikidata.org/wiki/Q90574565"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Makawao",
+   "source": "https://www.wikidata.org/wiki/Q90574565"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Wheatland",
+   "source": "https://www.wikidata.org/wiki/Q90574565"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Boulder",
+   "source": "https://www.wikidata.org/wiki/Q90574565"
+  }
+ ]
+}

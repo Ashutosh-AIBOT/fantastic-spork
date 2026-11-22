@@ -1,0 +1,83 @@
+{
+ "name": "Mary Barra",
+ "role": "CEO of General Motors",
+ "country": "USA",
+ "wikidata": "Q6779013",
+ "wikipedia": "Mary Barra",
+ "about": "Mary Teresa Barra is an American businesswoman who has been the chair and chief executive officer (CEO) of General Motors since January 15, 2014. She is the first female CEO of a 'Big Three' automaker.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mary_Barra",
+ "handles": {
+  "website": "http://www.gm.com/company/leadership/corporate-officers/mary-barra.html/",
+  "x": "mtbarra",
+  "linkedin": "mary-barra"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born in Waterford",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: vice president (2008–2014)",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: honorary degree",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Kettering University",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford Graduate School of Business",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Waterford Mott High School",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at General Motors",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "kind": "business",
+   "title": "Role: manager",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Northville",
+   "source": "https://www.wikidata.org/wiki/Q6779013"
+  }
+ ]
+}

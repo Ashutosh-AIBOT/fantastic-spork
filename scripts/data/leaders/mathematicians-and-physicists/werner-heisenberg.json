@@ -1,0 +1,181 @@
+{
+ "name": "Werner Heisenberg",
+ "role": "Uncertainty principle",
+ "country": "Germany",
+ "wikidata": "Q40904",
+ "wikipedia": "Werner Heisenberg",
+ "about": "Werner Karl Heisenberg was a German theoretical physicist, one of the main pioneers of the theory of quantum mechanics and a principal scientist in the German nuclear program during World War II.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Werner_Heisenberg",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1901,
+   "kind": "life",
+   "title": "Born in Würzburg",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1920,
+   "kind": "study",
+   "title": "Studied at LMU Munich (1920–1923)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1924,
+   "kind": "business",
+   "title": "Worked at University of Göttingen (1924–1924)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1926,
+   "kind": "business",
+   "title": "Worked at University of Copenhagen (1926–1927)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1927,
+   "kind": "business",
+   "title": "Worked at Leipzig University (1927–1941)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1933,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Married Elisabeth Heisenberg",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1941,
+   "kind": "business",
+   "title": "Worked at Humboldt-Universität zu Berlin (1941–1941)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1941,
+   "kind": "business",
+   "title": "Worked at German nuclear program during World War II (1941–1945)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Worked at Max Planck Institute for Physics (1946–1970)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Worked at University of St Andrews (1955–1956)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1958,
+   "kind": "business",
+   "title": "Worked at LMU Munich (1958–1958)",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Civil Order of Alfonso X the Wise",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Great Cross with Star and Sash of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Niels Bohr International Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Sigmund Freud Prize",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Romano Guardini award",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Hall of Fame of German Research",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Bavarian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Zagreb",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Karlsruhe Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary golden medal of the state capital Munich",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "kind": "life",
+   "title": "Father: August Heisenberg",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Annie Heisenberg",
+   "source": "https://www.wikidata.org/wiki/Q40904"
+  }
+ ]
+}

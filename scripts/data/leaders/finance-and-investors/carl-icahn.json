@@ -1,0 +1,45 @@
+{
+ "name": "Carl Icahn",
+ "role": "Activist investor",
+ "country": "USA",
+ "wikidata": "Q981479",
+ "wikipedia": "Carl Icahn",
+ "about": "Carl Celian Icahn is an American businessman and investor. He is the founder and controlling shareholder of Icahn Enterprises, a public company and diversified conglomerate holding company based in Sunny Isles Beach, Florida. Icahn's business model is to take large stakes in companies that he believes will appreciate from changes to corporate policy; Icahn then pressures management to make the changes that he believes will benefit shareholders, and him. Widely regarded as one of the most successful hedge fund managers of all time and one of the greatest investors on Wall Street, he was one of the first activist shareholders and is credited with making that investment strategy mainstream for hedge funds.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Carl_Icahn",
+ "handles": {
+  "website": "https://carlicahn.com/",
+  "x": "Carl_C_Icahn"
+ },
+ "timeline": [
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Born in Far Rockaway",
+   "source": "https://www.wikidata.org/wiki/Q981479"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 17.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q981479",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q981479"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Grossman School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q981479"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Far Rockaway High School",
+   "source": "https://www.wikidata.org/wiki/Q981479"
+  }
+ ]
+}

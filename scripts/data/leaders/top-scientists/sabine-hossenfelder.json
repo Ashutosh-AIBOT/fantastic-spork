@@ -1,0 +1,70 @@
+{
+ "name": "Sabine Hossenfelder",
+ "role": "Theoretical physicist and author",
+ "country": "Germany",
+ "wikidata": "Q21264604",
+ "wikipedia": "Sabine Hossenfelder",
+ "about": "Sabine Karin Doris Hossenfelder is a German science communicator, writer, and YouTuber who previously worked as an academic theoretical physicist. After working as an academic physicist for two decades, Hossenfelder rose to prominence on YouTube in the early 2020s. By September 2026, her channel had 1.79 million subscribers. Hossenfelder is known for her controversial criticism of modern physics research.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sabine_Hossenfelder",
+ "handles": {
+  "website": "http://sabinehossenfelder.com",
+  "youtubeChannelId": "UC1yNl2E66ZzKApQdRuTQ4tw",
+  "x": "skdh",
+  "facebook": "sabine.hossenfelder",
+  "linkedin": "hossenfelder"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Worked at Nordic Institute for Theoretical Physics (2009–2015)",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Worked at Frankfurt Institute for Advanced Studies (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Silver Play Button",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Gold Play Button",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Goethe University Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at GSI Helmholtz Centre for Heavy Ion Research",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Stefan Scherer",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Walter Greiner",
+   "source": "https://www.wikidata.org/wiki/Q21264604"
+  }
+ ]
+}

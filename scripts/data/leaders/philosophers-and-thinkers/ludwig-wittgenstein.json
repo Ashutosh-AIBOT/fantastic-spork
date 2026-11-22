@@ -1,0 +1,19 @@
+{
+ "name": "Ludwig Wittgenstein",
+ "role": "Philosophy of language",
+ "country": "Austria",
+ "wikidata": "Q104985206",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1845,
+   "kind": "life",
+   "title": "Born in Gohlis",
+   "source": "https://www.wikidata.org/wiki/Q104985206"
+  }
+ ],
+ "facts": []
+}

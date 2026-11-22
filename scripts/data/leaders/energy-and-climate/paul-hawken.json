@@ -1,0 +1,22 @@
+{
+ "name": "Paul Hawken",
+ "role": "Environmentalist, Project Drawdown",
+ "country": "USA",
+ "wikidata": "Q1442418",
+ "wikipedia": "Paul Hawken",
+ "about": "Paul Gerard Hawken is an American environmentalist, entrepreneur, author, economist, and activist. Hawken is the co-founder of Project Drawdown, a non-profit that describes how global warming can be reversed. He served as Drawdown's executive director from 2014 until 2017 and is credited as the primary author on their eponymous book project.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paul_Hawken",
+ "handles": {
+  "website": "https://paulhawken.com",
+  "linkedin": "paul-hawken-0792b"
+ },
+ "timeline": [
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Born in San Mateo",
+   "source": "https://www.wikidata.org/wiki/Q1442418"
+  }
+ ],
+ "facts": []
+}

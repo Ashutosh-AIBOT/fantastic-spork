@@ -1,0 +1,36 @@
+{
+ "name": "Varun Sivaram",
+ "role": "Clean energy policy expert",
+ "country": "USA",
+ "wikidata": "Q27916436",
+ "wikipedia": "Varun Sivaram",
+ "about": "Varun Srinivasan Sivaram is an American former U.S. State Department policy advisor and clean energy entrepreneur.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Varun_Sivaram",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q27916436"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Rhodes Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q27916436"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St John's College",
+   "source": "https://www.wikidata.org/wiki/Q27916436"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Saratoga High School",
+   "source": "https://www.wikidata.org/wiki/Q27916436"
+  }
+ ]
+}

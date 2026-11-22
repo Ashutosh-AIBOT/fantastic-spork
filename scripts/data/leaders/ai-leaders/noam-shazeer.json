@@ -1,0 +1,50 @@
+{
+ "name": "Noam Shazeer",
+ "role": "Transformer co-author, Character.AI co-founder",
+ "country": "USA",
+ "wikidata": "Q30251943",
+ "wikipedia": "Noam Shazeer",
+ "about": "Noam Shazeer is an American software engineer and entrepreneur known for his contributions to the field of artificial intelligence and deep learning, particularly in the development of transformer models and natural language processing. He lives in Palo Alto, California.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Noam_Shazeer",
+ "handles": {
+  "website": "https://www.noamshazeer.com/",
+  "github": "noamshazeer",
+  "x": "NoamShazeer",
+  "instagram": "noamshazeer",
+  "facebook": "noam.shazeer",
+  "linkedin": "noam-shazeer-3b27288"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Philadelphia",
+   "source": "https://www.wikidata.org/wiki/Q30251943"
+  },
+  {
+   "year": 1994,
+   "kind": "study",
+   "title": "Studied at Duke University (1994–1998)",
+   "source": "https://www.wikidata.org/wiki/Q30251943"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Worked at Google (2000–2021)",
+   "source": "https://www.wikidata.org/wiki/Q30251943"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Worked at Character.ai (2021–2024)",
+   "source": "https://www.wikidata.org/wiki/Q30251943"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Worked at Google (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q30251943"
+  }
+ ],
+ "facts": []
+}

@@ -1,0 +1,35 @@
+{
+ "name": "Brahmagupta",
+ "role": "Mathematician and astronomer",
+ "country": "India",
+ "wikidata": "Q202943",
+ "wikipedia": "Brahmagupta",
+ "about": "Brahmagupta was an Indian mathematician and astronomer who is credited as the first person to understand and formalize the concept of the number zero for nothing in mathematics. He is the author of two early works on mathematics and astronomy: the Brāhmasphuṭasiddhānta, a theoretical treatise, and the Khandakhadyaka, a more practical text. He is also credited with the first clear description of the quadratic formula in his main work, the Brāhma-sphuṭa-siddhānta.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Brahmagupta",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 598,
+   "kind": "life",
+   "title": "Born in Bhinmal",
+   "source": "https://www.wikidata.org/wiki/Q202943"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Jishnugupta",
+   "source": "https://www.wikidata.org/wiki/Q202943"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bhinmal",
+   "source": "https://www.wikidata.org/wiki/Q202943"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Ujjain",
+   "source": "https://www.wikidata.org/wiki/Q202943"
+  }
+ ]
+}

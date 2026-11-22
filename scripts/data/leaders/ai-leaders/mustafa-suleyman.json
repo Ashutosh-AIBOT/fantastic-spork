@@ -1,0 +1,72 @@
+{
+ "name": "Mustafa Suleyman",
+ "role": "CEO of Microsoft AI, co-founder of DeepMind",
+ "country": "UK",
+ "wikidata": "Q16847797",
+ "wikipedia": "Mustafa Suleyman",
+ "about": "Mustafa Suleyman is a British artificial intelligence (AI) entrepreneur. He is the CEO of Microsoft AI, and the co-founder and former head of applied AI at DeepMind, an AI company which was acquired by Google. After leaving DeepMind, he co-founded Inflection AI, a machine learning and generative AI company, in 2022.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mustafa_Suleyman",
+ "handles": {
+  "website": "https://greylock.com/team/mustafa-suleyman/",
+  "youtubeChannelId": "UC5hekR6-7a64HHp37Tli9Rw",
+  "x": "mustafasuleyman",
+  "linkedin": "mustafa-suleyman"
+ },
+ "timeline": [
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Born in London",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Ellison–Cliffe Lecture",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Worked at Microsoft AI (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Thornhill Primary School",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Queen Elizabeth's School, Barnet",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Inflection AI",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Greylock Partners",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google DeepMind",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q16847797"
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "name": "John von Neumann",
+ "role": "Mathematics and computing",
+ "country": "Hungary",
+ "wikidata": "Q17455",
+ "wikipedia": "John von Neumann",
+ "about": "John von Neumann was a Hungarian and American mathematician, physicist, computer scientist and engineer. Von Neumann had perhaps the widest breadth of any mathematician of his time, integrating pure and applied sciences and making major contributions to many fields, including mathematics, physics, economics, computing, and statistics. He was a pioneer in building the mathematical framework of quantum physics, in the development of functional analysis, and in game theory, introducing or codifying concepts including cellular automata, the universal constructor and the digital computer. His analysis of the structure of self-replication preceded the discovery of the structure of DNA.",
+ "aboutSource": "https://en.wikipedia.org/wiki/John_von_Neumann",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Born in Budapest",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1911,
+   "kind": "study",
+   "title": "Studied at Fasori Gimnázium (1911–1921)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1921,
+   "kind": "study",
+   "title": "Studied at Frederick William University Berlin (1921–1923)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1923,
+   "kind": "study",
+   "title": "Studied at ETH Zurich (1923–1925)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at Eötvös Loránd University (1926–1926)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at University of Göttingen (1926–1927)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1926,
+   "kind": "business",
+   "title": "Worked at Frederick William University Berlin (1926–1929)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1929,
+   "kind": "business",
+   "title": "Worked at University of Hamburg (1929–1930)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1930,
+   "kind": "business",
+   "title": "Worked at Princeton University (1930–1933)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Married Mariette Kövesi",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1933,
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study (1933–1957)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Award: Bôcher Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Married Klara Dan von Neumann",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Worked at Ballistic Research Laboratory (1940–1941)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1941,
+   "kind": "business",
+   "title": "Worked at Naval Ordnance Laboratory (1941–1955)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1943,
+   "kind": "business",
+   "title": "Worked at Los Alamos National Laboratory (1943–1955)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Fellow of the Institute of Mathematical Statistics",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Josiah Willard Gibbs Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Medal for Merit",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Fellow of the Econometric Society",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1950,
+   "kind": "business",
+   "title": "Worked at Armed Forces Special Weapons Project (1950–1955)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1951,
+   "kind": "business",
+   "title": "Role: chairperson (1951–1952)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Worked at United States Atomic Energy Commission (1955–1957)",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Silliman Memorial Lectures",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Carl-Gustaf Rossby Research Medal",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Enrico Fermi Award",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Albert Einstein Award",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Max von Neumann",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Margaret Neumann",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "kind": "study",
+   "title": "Student of László Rátz",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Gábor Szegő",
+   "source": "https://www.wikidata.org/wiki/Q17455"
+  }
+ ]
+}

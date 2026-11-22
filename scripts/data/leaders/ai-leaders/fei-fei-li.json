@@ -1,0 +1,108 @@
+{
+ "name": "Fei-Fei Li",
+ "role": "Computer vision researcher, Stanford",
+ "country": "USA",
+ "wikidata": "Q18686107",
+ "wikipedia": "Fei-Fei Li",
+ "about": "Fei-Fei Li is a Chinese-born American computer scientist best known for establishing ImageNet, the dataset that enabled rapid advances in computer vision in the 2010s. She is a professor of computer science at Stanford University, with research expertise in artificial intelligence, machine learning, deep learning, computer vision, and cognitive neuroscience. Li has been called the \"godmother of AI\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Fei-Fei_Li",
+ "handles": {
+  "website": "http://vision.stanford.edu/feifeili",
+  "x": "drfeifei",
+  "linkedin": "fei-fei-li-4541247"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 1995,
+   "kind": "study",
+   "title": "Studied at Princeton University (1995–1999)",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2000,
+   "kind": "study",
+   "title": "Studied at California Institute of Technology (2000–2001)",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2001,
+   "kind": "study",
+   "title": "Studied at California Institute of Technology (2001–2005)",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Worked at Stanford University (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: J. K. Aggarwal Prize",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2023,
+   "kind": "business",
+   "title": "Worked at Radical Ventures (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Parsippany High School",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Chengdu No.7 High School",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Illinois Urbana-Champaign",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Thousand Talents Program",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Silvio Savarese",
+   "source": "https://www.wikidata.org/wiki/Q18686107"
+  }
+ ]
+}

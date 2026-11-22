@@ -1,0 +1,69 @@
+{
+ "name": "Kristalina Georgieva",
+ "role": "IMF managing director, climate finance",
+ "country": "Bulgaria",
+ "wikidata": "Q265277",
+ "wikipedia": "Kristalina Georgieva",
+ "about": "Kristalina Ivanova Georgieva-Kinova is a Bulgarian economist who has served as the 12th managing director of the International Monetary Fund since 2019. She is the first person from an emerging market economy to lead the institution.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kristalina_Georgieva",
+ "handles": {
+  "x": "KGeorgieva",
+  "instagram": "kristalina.georgieva",
+  "facebook": "KristalinaGeorgieva"
+ },
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Sofia",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Role: European Commissioner for Preparedness and Crisis Management (2010–2014)",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: European Commissioner for Financial Programming and the Budget (2014–2016)",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: chief executive officer (2017–2019)",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: Managing Director of the International Monetary Fund (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: acting president (2019–2019)",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of National and World Economy",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Sofia University",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  },
+  {
+   "kind": "business",
+   "title": "Role: UN board member",
+   "source": "https://www.wikidata.org/wiki/Q265277"
+  }
+ ]
+}

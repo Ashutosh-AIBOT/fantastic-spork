@@ -1,0 +1,46 @@
+{
+ "name": "Dario Amodei",
+ "role": "CEO of Anthropic",
+ "country": "USA",
+ "wikidata": "Q103335665",
+ "wikipedia": "Dario Amodei",
+ "about": "Dario Gabriele Amodei is an American artificial intelligence (AI) entrepreneur and researcher. In 2021, he and his sister Daniela Amodei founded Anthropic, the company behind the large language model series Claude. Before that, he was the vice president of research at OpenAI. At over US$1.5 trillion as of November 2026, Anthropic is one of the most valuable AI pure play companies, rivaled by OpenAI.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dario_Amodei",
+ "handles": {
+  "website": "https://darioamodei.com/",
+  "linkedin": "dario-amodei-3934934"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Born in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q103335665"
+  },
+  {
+   "year": 2020,
+   "kind": "business",
+   "title": "Worked at OpenAI (until 2020)",
+   "source": "https://www.wikidata.org/wiki/Q103335665"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Married Cami Clark",
+   "source": "https://www.wikidata.org/wiki/Q103335665"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q103335665"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q103335665"
+  }
+ ]
+}

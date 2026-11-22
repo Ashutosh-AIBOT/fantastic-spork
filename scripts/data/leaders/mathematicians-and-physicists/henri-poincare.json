@@ -1,0 +1,173 @@
+{
+ "name": "Henri Poincaré",
+ "role": "Topology and dynamical systems",
+ "country": "France",
+ "wikidata": "Q81082",
+ "wikipedia": "Henri Poincaré",
+ "about": "Jules Henri Poincaré was a French mathematician, theoretical physicist, engineer, and philosopher of science. He is often described as a polymath, and in mathematics as \"The Last Universalist\", since he excelled in all fields of the discipline as it existed during his lifetime. He has further been called \"the Gauss of modern mathematics\". Due to his success in science, along with his influence in philosophy, he has also been called \"the philosopher par excellence of modern science\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Henri_Poincar%C3%A9",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1854,
+   "kind": "life",
+   "title": "Born in Nancy",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1862,
+   "kind": "study",
+   "title": "Studied at lycée Henri-Poincaré (1862–1873)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1873,
+   "kind": "study",
+   "title": "Studied at École polytechnique (1873–1875)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1873,
+   "kind": "life",
+   "title": "Award: Concours général",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1875,
+   "kind": "study",
+   "title": "Studied at Mines ParisTech",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1877,
+   "kind": "business",
+   "title": "Worked at Corps des mines (1877–1879)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1879,
+   "kind": "study",
+   "title": "Studied at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1879,
+   "kind": "business",
+   "title": "Worked at University of Caen Normandy (1879–1881)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1881,
+   "kind": "business",
+   "title": "Worked at University of Paris (1881–1912)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1885,
+   "kind": "life",
+   "title": "Award: Poncelet Prize",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1886,
+   "kind": "business",
+   "title": "Worked at École polytechnique (1886–1912)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1886,
+   "kind": "business",
+   "title": "Role: president of the Mathematical Society of France (1886–1886)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1894,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1896,
+   "kind": "life",
+   "title": "Award: Jean Reynaud Prize",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1900,
+   "kind": "business",
+   "title": "Role: president of the Mathematical Society of France (1900–1900)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1900,
+   "kind": "life",
+   "title": "Award: Gold Medal of the Royal Astronomical Society",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1901,
+   "kind": "life",
+   "title": "Award: Sylvester Medal",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1905,
+   "kind": "life",
+   "title": "Award: Bolyai Prize",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1905,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1905,
+   "kind": "life",
+   "title": "Award: Royal Order of the Polar Star",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1906,
+   "kind": "business",
+   "title": "Role: president of the French Academy of Sciences (1906–1906)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1908,
+   "kind": "business",
+   "title": "Role: Member of the Académie française (1908–1912)",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "year": 1911,
+   "kind": "life",
+   "title": "Award: Bruce Medal",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Spouse: Jeanne-Louise Poulain d'Andecy",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Émile-Léon Poincaré",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in France",
+   "source": "https://www.wikidata.org/wiki/Q81082"
+  }
+ ]
+}

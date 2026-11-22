@@ -1,0 +1,367 @@
+{
+ "name": "Stephen Hawking",
+ "role": "Theoretical physicist, black holes",
+ "country": "UK",
+ "wikidata": "Q17714",
+ "wikipedia": "Stephen Hawking",
+ "about": "Stephen William Hawking was an English theoretical astrophysicist, cosmologist, and author who was director of research at the Centre for Theoretical Cosmology at the University of Cambridge. Between 1979 and 2009, he was the Lucasian Professor of Mathematics at Cambridge, widely viewed as one of the most prestigious academic posts in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Stephen_Hawking",
+ "handles": {
+  "website": "https://hawking.org.uk",
+  "youtubeChannelId": "UCPyd4mR0p8zHd8Z0HvHc0fw",
+  "facebook": "stephenhawking"
+ },
+ "timeline": [
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Born in Oxford",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1952,
+   "kind": "study",
+   "title": "Studied at St Albans School",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1959,
+   "kind": "study",
+   "title": "Studied at University College, Oxford (1959–1962)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1962,
+   "kind": "study",
+   "title": "Studied at Trinity Hall (1962–1966)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1962,
+   "kind": "business",
+   "title": "Worked at Faculty of Mathematics, University of Cambridge (1962–1965)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1965,
+   "kind": "business",
+   "title": "Worked at Gonville and Caius College (1965–1969)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Married Jane Hawking",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Adams Prize",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Worked at California Institute of Technology (1970–1975)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Eddington Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Pius XI Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Hughes Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Maxwell Medal and Prize",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Dannie Heineman Prize for Mathematical Physics",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Albert Einstein Award",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: Lucasian Professor of Mathematics (1979–2009)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Albert Einstein Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Gold Medal of the Royal Astronomical Society",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: IOP Dirac Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Concord",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Gold medal of the Spanish National Research Council",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Marcel Grossmann Award",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Married Elaine Mason",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Andrew Gemant Award",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Naylor Prize and Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Lilienfeld Prize",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Royal Society Science Books Prize",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Oskar Klein Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Michelson–Morley Award",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: The James Smithson Bicentennial Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Worked at Perimeter Institute for Theoretical Physics (2008–2018)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Fonseca Prize",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: NSS Robert A. Heinlein Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Special Breakthrough Prize in Fundamental Physics",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Bodley Medal",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Worked at University of Cambridge (until 2018)",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St Albans High School for Girls",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Byron House School",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Arts",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of Honour",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Frank Hawking",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Isobel Eileen Hawking",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in England",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Dennis W. Sciama",
+   "source": "https://www.wikidata.org/wiki/Q17714"
+  }
+ ]
+}

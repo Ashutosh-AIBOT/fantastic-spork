@@ -1,0 +1,104 @@
+{
+ "name": "Kurt Gödel",
+ "role": "Incompleteness theorems",
+ "country": "Austria",
+ "wikidata": "Q41390",
+ "wikipedia": "Kurt Gödel",
+ "about": "Kurt Friedrich Gödel was a logician, mathematician, cosmologist, and philosopher. Considered along with Aristotle and Gottlob Frege to be one of the most significant logicians in history, Gödel profoundly influenced scientific and philosophical thinking in the 20th century, building on earlier work by Frege, Richard Dedekind, and Georg Cantor.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1906,
+   "kind": "life",
+   "title": "Born in Brno",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1923,
+   "kind": "study",
+   "title": "Studied at University of Vienna (1923–1929)",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1930,
+   "kind": "business",
+   "title": "Worked at University of Vienna (1930–1938)",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1938,
+   "kind": "business",
+   "title": "Worked at Princeton University (1938–1939)",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1938,
+   "kind": "business",
+   "title": "Worked at University of Notre Dame (1938–1939)",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study (1940–1978)",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Josiah Willard Gibbs Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Albert Einstein Award",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Vienna",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Adele Gödel",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Marianne Gödel",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Austria",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Philipp Furtwängler",
+   "source": "https://www.wikidata.org/wiki/Q41390"
+  }
+ ]
+}

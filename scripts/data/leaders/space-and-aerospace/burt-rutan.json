@@ -1,0 +1,73 @@
+{
+ "name": "Burt Rutan",
+ "role": "Aerospace designer, SpaceShipOne",
+ "country": "USA",
+ "wikidata": "Q453046",
+ "wikipedia": "Burt Rutan",
+ "about": "Elbert Leander \"Burt\" Rutan is an American retired aerospace engineer and entrepreneur noted for his originality in designing light, strong, unusual-looking, and energy-efficient air and space craft. He designed the record-breaking Voyager, which in 1986 was the first plane to fly around the world without stopping or refueling. He also designed the Virgin Atlantic GlobalFlyer, which in 2006 set the world record for the fastest and longest nonstop non-refueled circumnavigation flight in history. In 2004, Rutan's sub-orbital spaceplane design SpaceShipOne became the first privately funded spacecraft to enter the realm of space, winning the Ansari X-Prize that year for achieving the feat twice within a two-week period.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Burt_Rutan",
+ "handles": {
+  "website": "http://www.burtrutan.com/"
+ },
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in Estacada",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: J. C. Hunsaker Award in Aeronautical Engineering",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Vrije Universiteit Brussel",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NSS Wernher Von Braun Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Daniel Guggenheim Medal",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Wright Brothers Memorial Trophy",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at California Polytechnic State University",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Presidential Citizens Medal",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Coeur d'Alene",
+   "source": "https://www.wikidata.org/wiki/Q453046"
+  }
+ ]
+}

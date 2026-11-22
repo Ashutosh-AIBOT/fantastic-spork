@@ -1,0 +1,578 @@
+{
+ "name": "Winston Churchill",
+ "role": "Prime Minister of the United Kingdom in WWII",
+ "country": "UK",
+ "wikidata": "Q8016",
+ "wikipedia": "Winston Churchill",
+ "about": "Sir Winston Leonard Spencer Churchill was a British statesman, military officer, and writer who was Prime Minister of the United Kingdom from 1940 to 1945, during the Second World War, and again from 1951 to 1955. For some 62 of the years between 1900 and 1964, he was a member of Parliament (MP) and represented a total of five constituencies over that time. Ideologically an adherent to economic liberalism and imperialism, he was for most of his career a member of the Conservative Party, which he led from 1940 to 1955. He was a member of the Liberal Party from 1904 to 1924.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Winston_Churchill",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1874,
+   "kind": "life",
+   "title": "Born in Blenheim Palace",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1889,
+   "kind": "life",
+   "title": "Award: Queen's Sudan Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1895,
+   "kind": "life",
+   "title": "Award: Cross of Military Merit with Red Decoration",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1900,
+   "kind": "business",
+   "title": "Role: member of the 27th Parliament of the United Kingdom (1900–1904)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1901,
+   "kind": "life",
+   "title": "Award: Queen's South Africa Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1904,
+   "kind": "business",
+   "title": "Role: member of the 27th Parliament of the United Kingdom (1904–1906)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1906,
+   "kind": "business",
+   "title": "Role: member of the 28th Parliament of the United Kingdom (1906–1908)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1908,
+   "kind": "business",
+   "title": "Role: member of the 28th Parliament of the United Kingdom (1908–1910)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1908,
+   "kind": "life",
+   "title": "Married Clementine Churchill",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1910,
+   "kind": "business",
+   "title": "Role: Home Secretary (1910–1911)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1910,
+   "kind": "business",
+   "title": "Role: member of the 30th Parliament of the United Kingdom (1910–1918)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1910,
+   "kind": "business",
+   "title": "Role: member of the 29th Parliament of the United Kingdom (1910–1910)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1911,
+   "kind": "business",
+   "title": "Role: First Lord of the Admiralty (1911–1915)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1914,
+   "kind": "business",
+   "title": "Role: rector (1914–1918)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1915,
+   "kind": "business",
+   "title": "Role: Chancellor of the Duchy of Lancaster (1915–1915)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1917,
+   "kind": "business",
+   "title": "Role: Minister of Munitions (1917–1919)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1918,
+   "kind": "business",
+   "title": "Role: member of the 31st Parliament of the United Kingdom (1918–1922)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1919,
+   "kind": "business",
+   "title": "Role: Secretary of State for Air (1919–1921)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1919,
+   "kind": "business",
+   "title": "Role: Secretary of State for War (1919–1921)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1919,
+   "kind": "life",
+   "title": "Award: Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1921,
+   "kind": "business",
+   "title": "Role: Secretary of State for the Colonies (1921–1922)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1922,
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1924,
+   "kind": "business",
+   "title": "Role: Chancellor of the Exchequer (1924–1929)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1924,
+   "kind": "business",
+   "title": "Role: member of the 34th Parliament of the United Kingdom (1924–1929)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1924,
+   "kind": "life",
+   "title": "Award: Territorial Decoration",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1925,
+   "kind": "life",
+   "title": "Award: Cross of Liberty 1st Division, 1st Class",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1929,
+   "kind": "business",
+   "title": "Role: member of the 35th Parliament of the United Kingdom (1929–1931)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1929,
+   "kind": "business",
+   "title": "Role: Chancellor of the University of Bristol (1929–1965)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1931,
+   "kind": "business",
+   "title": "Role: member of the 36th Parliament of the United Kingdom (1931–1935)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1935,
+   "kind": "business",
+   "title": "Role: member of the 37th Parliament of the United Kingdom (1935–1945)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1939,
+   "kind": "business",
+   "title": "Role: First Lord of the Admiralty (1939–1940)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Role: Prime Minister of the United Kingdom (1940–1945)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Role: Secretary of State for Defence (1940–1945)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Role: Leader of the Conservative Party (1940–1955)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Role: colonel (from 1940)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Role: Leader of the House of Commons (1940–1942)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1941,
+   "kind": "business",
+   "title": "Role: Lord Warden of the Cinque Ports (1941–1965)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal College of Surgeons",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1945,
+   "kind": "business",
+   "title": "Role: Leader of the Opposition (1945–1951)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1945,
+   "kind": "business",
+   "title": "Role: member of the 38th Parliament of the United Kingdom (1945–1950)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: honorary citizen of Brussels",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross in the Order of the Netherlands Lion",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Military Medal of Luxembourg",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Honorary doctor of Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Miami",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Lyon",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of St. Olav‎",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1949,
+   "kind": "business",
+   "title": "Role: Representative of the Parliamentary Assembly of the Council of Europe (1949–1951)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1950,
+   "kind": "business",
+   "title": "Role: member of the 39th Parliament of the United Kingdom (1950–1951)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: Sonning Prize",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1951,
+   "kind": "business",
+   "title": "Role: Prime Minister of the United Kingdom (1951–1955)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1951,
+   "kind": "business",
+   "title": "Role: Secretary of State for Defence (1951–1952)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1951,
+   "kind": "business",
+   "title": "Role: member of the 40th Parliament of the United Kingdom (1951–1955)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Knight of the Garter",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Role: member of the 41st Parliament of the United Kingdom (1955–1959)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Charlemagne Prize",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Companion of the Liberation",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Freedom Award",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Order of Liberation",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1959,
+   "kind": "business",
+   "title": "Role: member of the 42nd Parliament of the United Kingdom (1959–1964)",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: honorary citizen of the United States",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Grand cross of the Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harrow School",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Royal Military College, Sandhurst",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St George's School, Ascot",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stoke Brunswick School",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Salisbury Cathedral School",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Member of the Privy Council of the United Kingdom",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of parliament",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the Oak Crown",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross with Collar of the Order of Saint Olav‎",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cordon of the Order of Leopold",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Médaille militaire",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Inter-Allied Victory Medals",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 1939–45 Star",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Africa Star",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: France and Germany Star",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: King George VI Coronation Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Queen Elizabeth II Coronation Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 1914–15 Star",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: British War Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: King George V Silver Jubilee Medal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Elephant",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Croix de Guerre",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Oak Crown",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cross of Military Merit",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Star of Nepal",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cross of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Mons",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Lord Randolph Churchill",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jeanette Jerome",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Dublin",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Blenheim Palace",
+   "source": "https://www.wikidata.org/wiki/Q8016"
+  }
+ ]
+}

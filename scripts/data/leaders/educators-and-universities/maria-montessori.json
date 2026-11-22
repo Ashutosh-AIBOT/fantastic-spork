@@ -1,0 +1,47 @@
+{
+ "name": "Maria Montessori",
+ "role": "Founder of the Montessori method",
+ "country": "Italy",
+ "wikidata": "Q131117",
+ "wikipedia": "Maria Montessori",
+ "about": "Maria Tecla Artemisia Montessori was an Italian physician and educator best known for her philosophy of education and her writing on scientific pedagogy. At an early age, Montessori enrolled in classes at an all-boys technical school, with hopes of becoming an engineer. She soon had a change of heart and began medical school at the Sapienza University of Rome, becoming one of the first women to attend medical school in Italy; she graduated with honors in 1896. Her educational method is in use globally in many public and private schools.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Maria_Montessori",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1870,
+   "kind": "life",
+   "title": "Born in Chiaravalle",
+   "source": "https://www.wikidata.org/wiki/Q131117"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q131117"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Amsterdam",
+   "source": "https://www.wikidata.org/wiki/Q131117"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Sapienza University of Rome",
+   "source": "https://www.wikidata.org/wiki/Q131117"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Sapienza University of Rome",
+   "source": "https://www.wikidata.org/wiki/Q131117"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Order of Orange-Nassau",
+   "source": "https://www.wikidata.org/wiki/Q131117"
+  }
+ ]
+}

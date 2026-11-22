@@ -1,0 +1,229 @@
+{
+ "name": "Buzz Aldrin",
+ "role": "Second person on the Moon",
+ "country": "USA",
+ "wikidata": "Q2252",
+ "wikipedia": "Buzz Aldrin",
+ "about": "Buzz Aldrin is an American former astronaut, aeronautical engineer, and fighter pilot. He was the second person to walk on the Moon after mission commander Neil Armstrong. He made three spacewalks as pilot of NASA’s 1966 Gemini 12 mission, and was the Lunar Module Eagle pilot on the 1969 Apollo 11 mission. Following the deaths of Armstrong in 2012 and pilot Michael Collins in 2021, Aldrin is the last surviving Apollo 11 crew member, and the oldest living astronaut.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Buzz_Aldrin",
+ "handles": {
+  "website": "https://buzzaldrin.com/",
+  "x": "TheRealBuzz",
+  "instagram": "drbuzzaldrin",
+  "facebook": "buzzaldrin"
+ },
+ "timeline": [
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Born in Glen Ridge",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Married Joan Ann Archer",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: NASA Exceptional Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Order of Culture",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Cullum Geographical Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Grande Médaille d'Or des Explorations",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Hubbard Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Married Beverly Van Zile",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Married Lois Driggs Cannon",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Langley Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Horatio Alger Award",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: New Jersey Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Ellis Island Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Living Legends of Aviation",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Married Anca Faur",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at United States Military Academy",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Severn School",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Montclair High School",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Distinguished Flying Cross",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legionnaire of Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Air Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Air Force Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Harmon Trophy",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Steiger Award",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: United States Astronaut Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Aviation Hall of Fame and Museum of New Jersey",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Edwin Eugene Aldrin Sr.",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Marion Gladys Moon",
+   "source": "https://www.wikidata.org/wiki/Q2252"
+  }
+ ]
+}

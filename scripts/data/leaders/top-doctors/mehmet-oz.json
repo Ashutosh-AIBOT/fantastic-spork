@@ -1,0 +1,89 @@
+{
+ "name": "Mehmet Oz",
+ "role": "Cardiothoracic surgeon and television host",
+ "country": "USA",
+ "wikidata": "Q2537149",
+ "wikipedia": "Mehmet Oz",
+ "about": "Mehmet Cengiz Oz, better known as Dr. Oz, is an American television presenter, physician, author, educator, and government official serving as the 17th administrator of the Centers for Medicare & Medicaid Services (CMS) since 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mehmet_Oz",
+ "handles": {
+  "website": "http://www.DoctorOz.com/",
+  "x": "DrOz",
+  "tiktok": "dr_oz"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Cleveland",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Married Lisa Oz",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "year": 2022,
+   "kind": "money",
+   "title": "Net worth estimate: 100.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2537149",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Worked at Centers for Medicare and Medicaid Services (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Role: Administrator for the Centers for Medicare and Medicaid Services (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Wharton School",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Perelman School of Medicine at the University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Tower Hill School",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Mustafa Öz",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Cliffside Park",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palm Beach",
+   "source": "https://www.wikidata.org/wiki/Q2537149"
+  }
+ ]
+}

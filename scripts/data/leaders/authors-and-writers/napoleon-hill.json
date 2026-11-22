@@ -1,0 +1,38 @@
+{
+ "name": "Napoleon Hill",
+ "role": "Author of Think and Grow Rich",
+ "country": "USA",
+ "wikidata": "Q311644",
+ "wikipedia": "Napoleon Hill",
+ "about": "Oliver Napoleon Hill was an American self-help author and con man who is best known for his book Think and Grow Rich (1937), which is among the best-selling self-help books of all time. Hill's works insisted that fervid expectations are essential to improving one's life. Most of his books are promoted as expounding principles to achieve \"success\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Napoleon_Hill",
+ "handles": {
+  "website": "https://naphill.org",
+  "youtubeChannelId": "UCOOx2c3cRwyONQb3KB5Kzlg"
+ },
+ "timeline": [
+  {
+   "year": 1883,
+   "kind": "life",
+   "title": "Born in Pound",
+   "source": "https://www.wikidata.org/wiki/Q311644"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Spouse: Rosa Lee Billland",
+   "source": "https://www.wikidata.org/wiki/Q311644"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Annie Lou Norman",
+   "source": "https://www.wikidata.org/wiki/Q311644"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Florence Elizabeth Horner",
+   "source": "https://www.wikidata.org/wiki/Q311644"
+  }
+ ]
+}

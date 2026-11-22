@@ -1,0 +1,30 @@
+{
+ "name": "Archimedes",
+ "role": "Mathematics and physics",
+ "country": "Greece",
+ "wikidata": "Q8739",
+ "wikipedia": "Archimedes",
+ "about": "Archimedes of Syracuse was an Ancient Greek mathematician, physicist, engineer, astronomer, and inventor from the city of Syracuse in Sicily. Although few details of his life are known, based on his surviving work, he is considered one of the leading scientists in classical antiquity, and one of the greatest mathematicians of all time. Archimedes anticipated modern calculus and analysis by applying the concept of the infinitesimals and the method of exhaustion to derive and rigorously prove many geometrical theorems, including the area of a circle, the surface area and volume of a sphere, the area of an ellipse, the area under a parabola, the volume of a segment of a paraboloid of revolution, the volume of a segment of a hyperboloid of revolution, and the area of a spiral.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Archimedes",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 287,
+   "kind": "life",
+   "title": "Born in Syracuse",
+   "source": "https://www.wikidata.org/wiki/Q8739"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Phidias",
+   "source": "https://www.wikidata.org/wiki/Q8739"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Syracuse",
+   "source": "https://www.wikidata.org/wiki/Q8739"
+  }
+ ]
+}

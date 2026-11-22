@@ -1,0 +1,99 @@
+{
+ "name": "John Dewey",
+ "role": "Philosopher and education reformer",
+ "country": "USA",
+ "wikidata": "Q131805",
+ "wikipedia": "John Dewey",
+ "about": "John Dewey was an American philosopher, psychologist, and educational reformer. He was one of the most prominent American scholars in the first half of the twentieth century.",
+ "aboutSource": "https://en.wikipedia.org/wiki/John_Dewey",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1859,
+   "kind": "life",
+   "title": "Born in Burlington",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "year": 1899,
+   "kind": "business",
+   "title": "Role: President of the American Psychological Association (1899–1899)",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "year": 1925,
+   "kind": "life",
+   "title": "Award: Carus Lectures",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Honorary Doctorate from the National Autonomous University of Mexico",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Johns Hopkins University",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Vermont",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Burlington High School",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Michigan",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Teachers College",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Minnesota",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Alice Chipman Dewey",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Estelle Roberta Lowitz Grant",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Capt. Archibald Sprague Dewey",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q131805"
+  }
+ ]
+}

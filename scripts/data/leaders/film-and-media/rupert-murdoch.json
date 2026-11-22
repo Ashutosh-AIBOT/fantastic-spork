@@ -1,0 +1,163 @@
+{
+ "name": "Rupert Murdoch",
+ "role": "Media owner",
+ "country": "Australia",
+ "wikidata": "Q53944",
+ "wikipedia": "Rupert Murdoch",
+ "about": "Keith Rupert Murdoch is an Australian-born American business magnate, investor and media mogul. Through his company News Corp, he is the owner of hundreds of local, national and international publishing outlets around the world—including in the United Kingdom, in Australia and in the United States —book publisher HarperCollins and the television broadcasting channels Sky News Australia and Fox News. He was also the owner of Sky, 21st Century Fox and the now-defunct News of the World. With a net worth of US$21.7 billion as of 2 March 2022, Murdoch is the 31st-richest person in the United States and the 71st richest in the world, according to Forbes magazine. Due to his extensive wealth and influence over media and politics, he has been described as an oligarch.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Rupert_Murdoch",
+ "handles": {
+  "x": "rupertmurdoch"
+ },
+ "timeline": [
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Born in Melbourne",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1953,
+   "kind": "study",
+   "title": "Studied at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Married Patricia Booker",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Married Anna Murdoch Mann",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Companion of the Order of Australia",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Commander First Class of the Order of the White Rose of Finland",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Married Wendi Murdoch",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Centenary Medal",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Bodley Medal",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Married Jerry Hall",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 7.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53944",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 19.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53944",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Married Elena Zhukova",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Worcester College",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Geelong Grammar School",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of St. Gregory the Great",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Keith Murdoch",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Elisabeth Murdoch",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Adelaide",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Melbourne",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Yass",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q53944"
+  }
+ ]
+}

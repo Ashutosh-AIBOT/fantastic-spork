@@ -1,0 +1,95 @@
+{
+ "name": "Morgan Freeman",
+ "role": "Actor",
+ "country": "USA",
+ "wikidata": "Q48337",
+ "wikipedia": "Morgan Freeman",
+ "about": "Morgan Freeman is an American actor, producer, and narrator. In a career spanning six decades, he has received numerous accolades, including an Academy Award and a Golden Globe Award, as well as a nomination for a Grammy Award and a Tony Award. He was honored with the Kennedy Center Honor in 2008, an AFI Life Achievement Award in 2011, the Cecil B. DeMille Award in 2012, and Screen Actors Guild Life Achievement Award in 2018. In a 2022 readers' poll by Empire, he was voted one of the 50 greatest actors of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Morgan_Freeman",
+ "handles": {
+  "x": "morgan_freeman",
+  "instagram": "morganfreeman",
+  "facebook": "MorganFreeman"
+ },
+ "timeline": [
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Born in Memphis",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Worked at United States Armed Forces (1955–1959)",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Supporting Actor",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: AFI Life Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: National Medal of Arts",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 120.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q48337",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Greenwood Public School District",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Los Angeles City College",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Silver Bear",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Clarence Derwent Awards",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Screen Actors Guild Award for Outstanding Performance by a Male Actor in a Supporting Role",
+   "source": "https://www.wikidata.org/wiki/Q48337"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "name": "R. K. Narayan",
+ "role": "Author of Malgudi Days",
+ "country": "India",
+ "wikidata": "Q334252",
+ "wikipedia": "R. K. Narayan",
+ "about": "Rasipuram Krishnaswami Narayanaswami, better known as R. K. Narayan, was an Indian writer and novelist known for his work set in the fictional South Indian town of Malgudi. He was a leading author of early Indian literature in English along with Mulk Raj Anand and Raja Rao. In 1980, he received the AC Benson Medal from the Royal Society of Literature, and in 1981 he was made an Honorary Member of the American Academy and Institute of Arts and Letters.",
+ "aboutSource": "https://en.wikipedia.org/wiki/R._K._Narayan",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1906,
+   "kind": "life",
+   "title": "Born in Chennai",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at Maharaja's College, Mysore (1926–1930)",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Award: Sahitya Akademi Award in English",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Literature & Education",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Story",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: honorary degree of the University of Leeds",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Benson Medal",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1986,
+   "kind": "business",
+   "title": "Role: member of Rajya Sabha (1986–1992)",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Rajyotsava Prashasti",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Fellow of the Sahitya Akademi",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Literature & Education",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Mysore",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Madras Christian College Higher Secondary School",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chennai",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mysore",
+   "source": "https://www.wikidata.org/wiki/Q334252"
+  }
+ ]
+}

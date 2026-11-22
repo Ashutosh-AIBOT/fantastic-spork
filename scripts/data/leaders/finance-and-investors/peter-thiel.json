@@ -1,0 +1,101 @@
+{
+ "name": "Peter Thiel",
+ "role": "Venture investor",
+ "country": "Germany",
+ "wikidata": "Q705525",
+ "wikipedia": "Peter Thiel",
+ "about": "Peter Andreas Thiel is a German-American entrepreneur, venture capitalist, and political activist. A co-founder of PayPal, Palantir Technologies and Founders Fund, he was also the first outside investor in Facebook. As of October 2026, Forbes estimated Thiel's net worth at US$37.7 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peter_Thiel",
+ "handles": {
+  "x": "peterthiel",
+  "facebook": "sittingbournerugbyclub",
+  "linkedin": "peterthiel"
+ },
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Born in Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Role: board of directors member (from 2003)",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: board of directors member (2005–2022)",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Married Matt Danzeisen",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Frank Schirrmacher Award",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 23.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q705525",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Axel Springer Award",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford Law School",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at San Mateo High School",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Klaus Friedrich Thiel",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Cleveland",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Foster City",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in South-West Africa",
+   "source": "https://www.wikidata.org/wiki/Q705525"
+  }
+ ]
+}

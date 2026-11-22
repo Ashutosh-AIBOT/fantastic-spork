@@ -1,0 +1,76 @@
+{
+ "name": "Bill McKibben",
+ "role": "Environmentalist, 350.org founder",
+ "country": "USA",
+ "wikidata": "Q503815",
+ "wikipedia": "Bill McKibben",
+ "about": "William Ernest McKibben is an American environmentalist, author, and journalist who has written extensively on the impact of global warming. He is the Schumann Distinguished Scholar of environmental studies at Middlebury College and leader of the climate campaign groups 350.org and the Third Act Movement. He has authored a dozen books about the environment, including his first, The End of Nature (1989), about climate change, Falter: Has the Human Game Begun to Play Itself Out? (2019), and Here Comes the Sun (2025) about the state of the environmental challenges facing humanity and future prospects.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bill_McKibben",
+ "handles": {
+  "website": "http://www.billmckibben.com/",
+  "x": "billmckibben",
+  "bluesky": "billmckibben.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 1975,
+   "kind": "study",
+   "title": "Studied at Lexington High School (1975–1978)",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 1978,
+   "kind": "study",
+   "title": "Studied at Harvard University (1978–1982)",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: John Muir Award",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Rose-Walters Prize",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Sophie Prize",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Gandhi Peace Award",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Right Livelihood Award",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Sue Halpern",
+   "source": "https://www.wikidata.org/wiki/Q503815"
+  }
+ ]
+}

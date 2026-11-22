@@ -1,0 +1,35 @@
+{
+ "name": "Confucius",
+ "role": "Ethics and social philosophy",
+ "country": "China",
+ "wikidata": "Q4604",
+ "wikipedia": "Confucius",
+ "about": "Confucius, born Kong Qiu, was a Chinese philosopher of the Spring and Autumn period who is traditionally considered the paragon of Chinese sages. Much of the shared cultural heritage of the Sinosphere originates in the philosophy and teachings of Confucius. His philosophical teachings, called Confucianism, emphasized personal and governmental morality, harmonious social relationships, righteousness, kindness, sincerity, and a ruler's responsibilities to lead by virtue.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Confucius",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 552,
+   "kind": "life",
+   "title": "Born in Qufu",
+   "source": "https://www.wikidata.org/wiki/Q4604"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Spouse: Qiguan Shi",
+   "source": "https://www.wikidata.org/wiki/Q4604"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Shuliang He",
+   "source": "https://www.wikidata.org/wiki/Q4604"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Yan Zhengzai",
+   "source": "https://www.wikidata.org/wiki/Q4604"
+  }
+ ]
+}

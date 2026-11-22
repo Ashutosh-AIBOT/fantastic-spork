@@ -1,0 +1,103 @@
+{
+ "name": "Katharine Hayhoe",
+ "role": "Climate scientist and communicator",
+ "country": "Canada",
+ "wikidata": "Q15429497",
+ "wikipedia": "Katharine Hayhoe",
+ "about": "Katharine Anne Scott Hayhoe is a Canadian atmospheric scientist. She is a Paul Whitfield Horn Distinguished Professor and an Endowed Chair in Public Policy and Public Law at the Texas Tech University Department of Political Science. In 2021, Hayhoe joined the Nature Conservancy as Chief Scientist.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Katharine_Hayhoe",
+ "handles": {
+  "website": "https://katharinehayhoe.com/",
+  "youtubeChannelId": "UCHfrbsW-baFAN9jhM_3YWag",
+  "x": "KHayhoe",
+  "instagram": "katharinehayhoe",
+  "facebook": "katharine.hayhoe",
+  "linkedin": "katharine-hayhoe",
+  "bluesky": "katharinehayhoe.com",
+  "mastodon": "kathhayhoe@climatejustice.rocks"
+ },
+ "timeline": [
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Born in Toronto",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 1994,
+   "kind": "study",
+   "title": "Studied at University of Toronto",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2010,
+   "kind": "study",
+   "title": "Studied at University of Illinois Urbana-Champaign",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Climate Communication Prize",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Friend of the Planet Award",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Stephen H. Schneider Award",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Worked at The Nature Conservancy (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Ambassador Award",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Rose-Walters Prize",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Texas Tech University",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Colgate University",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Andrew Farley",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lubbock",
+   "source": "https://www.wikidata.org/wiki/Q15429497"
+  }
+ ]
+}

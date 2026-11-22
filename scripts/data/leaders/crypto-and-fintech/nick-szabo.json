@@ -1,0 +1,28 @@
+{
+ "name": "Nick Szabo",
+ "role": "Computer scientist, smart contracts concept",
+ "country": "USA",
+ "wikidata": "Q15410426",
+ "wikipedia": "Nick Szabo",
+ "about": "Nicholas Szabo is an American computer scientist, legal scholar, and cryptographer known for his research in smart contracts and digital currency.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nick_Szabo",
+ "handles": {
+  "website": "http://szabo.best.vwh.net/",
+  "x": "nickszabo4"
+ },
+ "timeline": [
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q15410426"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at George Washington University Law School",
+   "source": "https://www.wikidata.org/wiki/Q15410426"
+  }
+ ]
+}

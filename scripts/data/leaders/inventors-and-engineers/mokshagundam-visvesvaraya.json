@@ -1,0 +1,57 @@
+{
+ "name": "Mokshagundam Visvesvaraya",
+ "role": "Civil engineer",
+ "country": "India",
+ "wikidata": "Q741700",
+ "wikipedia": "M. Visvesvaraya",
+ "about": "Sir Mokshagundam Visvesvaraya, also referred to by his initials, MV, was an Indian civil engineer, administrator, and statesman, who served as the 19th Dewan of Mysore from 1912 to 1918.",
+ "aboutSource": "https://en.wikipedia.org/wiki/M._Visvesvaraya",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1860,
+   "kind": "life",
+   "title": "Born in Muddenahalli",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  },
+  {
+   "year": 1915,
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the Indian Empire",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at COEP Technological University",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Madras",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at United Mission School",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bangalore University",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Central College of Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q741700"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "name": "David Bowie",
+ "role": "Singer",
+ "country": "UK",
+ "wikidata": "Q5383",
+ "wikipedia": "David Bowie",
+ "about": "David Robert Jones, known as David Bowie, was an English singer, songwriter and actor. Regarded as among the most influential musicians of the 20th century, he was known for his frequent reinvention and visual presentation, and is often referred to as the \"chameleon of rock\". His music, stagecraft and fashion have had a significant impact on popular culture.",
+ "aboutSource": "https://en.wikipedia.org/wiki/David_Bowie",
+ "handles": {
+  "website": "https://davidbowie.com",
+  "youtubeChannelId": "UC8YgWcDKi1rLbQ1OtrOHeDw",
+  "x": "DavidBowieReal",
+  "instagram": "davidbowie",
+  "facebook": "davidbowie",
+  "tiktok": "davidbowie"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Brixton",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Married Angela Bowie",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Married Iman",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Grammy Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Great Britons",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Rolling Stone's 100 Greatest Artists of All Time",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Webby Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Science Fiction and Fantasy Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Ravensbourne University London",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Ravens Wood School",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at City Literary Institute",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Berklee College of Music",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ordre des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q5383"
+  }
+ ]
+}

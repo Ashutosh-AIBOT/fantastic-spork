@@ -1,0 +1,69 @@
+{
+ "name": "Vikram Sarabhai",
+ "role": "Founder of the Indian space programme",
+ "country": "India",
+ "wikidata": "Q325470",
+ "wikipedia": "Vikram Sarabhai",
+ "about": "Vikram Ambalal Sarabhai was an Indian physicist and astronomer who initiated space research and helped to develop nuclear power in India. Often regarded as the \"Father of Indian space program\", Sarabhai was honored with Padma Bhushan in 1966 and the Padma Vibhushan (posthumously) in 1972.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vikram_Sarabhai",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1919,
+   "kind": "life",
+   "title": "Born in Ahmedabad",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Shanti Swarup Bhatnagar Prize for Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "year": 1963,
+   "kind": "business",
+   "title": "Role: Chairperson of the Indian Space Research Organization (1963–1971)",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Science & Engineering",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Science & Engineering",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St John's College",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Gujarat College",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Mrinalini Sarabhai",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Ambalal Sarabhai",
+   "source": "https://www.wikidata.org/wiki/Q325470"
+  }
+ ]
+}

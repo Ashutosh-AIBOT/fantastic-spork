@@ -1,0 +1,191 @@
+{
+ "name": "Enrico Fermi",
+ "role": "Nuclear physics",
+ "country": "Italy",
+ "wikidata": "Q8753",
+ "wikipedia": "Enrico Fermi",
+ "about": "Enrico Fermi was an Italian and naturalized-American physicist, renowned for being the creator of the world's first artificial nuclear reactor, Chicago Pile-1, and a member of the Manhattan Project. He won the 1938 Nobel Prize in Physics \"for his demonstrations of the existence of new radioactive elements produced by neutron irradiation, and for his related discovery of nuclear reactions brought about by slow neutrons\". He has been called the \"architect of the nuclear age\" and the \"architect of the atomic bomb\". He was one of very few physicists to excel in both theoretical and experimental physics. With his colleagues, Fermi filed several patents related to the use of nuclear power, all of which were taken over by the US government. He made significant contributions to the development of statistical mechanics, quantum theory, and nuclear and particle physics.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Enrico_Fermi",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1901,
+   "kind": "life",
+   "title": "Born in Rome",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1918,
+   "kind": "study",
+   "title": "Studied at Scuola Normale Superiore. Classe di Scienze (1918–1922)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1923,
+   "kind": "study",
+   "title": "Studied at Leiden University (1923–1924)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1923,
+   "kind": "study",
+   "title": "Studied at University of Göttingen (1923–1923)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1924,
+   "kind": "business",
+   "title": "Worked at University of Florence (1924–1926)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1926,
+   "kind": "business",
+   "title": "Worked at Sapienza University of Rome (1926–1938)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1928,
+   "kind": "life",
+   "title": "Married Laura Fermi",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1939,
+   "kind": "business",
+   "title": "Worked at Columbia University (1939–1942)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1939,
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1942,
+   "kind": "business",
+   "title": "Worked at University of Chicago (1942–1954)",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Award: Hughes Medal",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Silliman Memorial Lectures",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: Barnard Medal for Meritorious Service to Science",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Award: Richtmyer Memorial Lecture Award",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Rumford Prize",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Henry Norris Russell Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Pisa",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Enrico Fermi Institute",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rome",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Italy",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Max Born",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Paul Ehrenfest",
+   "source": "https://www.wikidata.org/wiki/Q8753"
+  }
+ ]
+}

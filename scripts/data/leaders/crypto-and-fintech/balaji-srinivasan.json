@@ -1,0 +1,56 @@
+{
+ "name": "Balaji Srinivasan",
+ "role": "Technologist and investor",
+ "country": "USA",
+ "wikidata": "Q87684934",
+ "wikipedia": "Balaji Srinivasan",
+ "about": "Balaji S. Srinivasan is an American-born Singaporean entrepreneur and investor. He is the author of The Network State: How to Start a New Country and the founder of the Network School, a retreat for entrepreneurs and technicians in Kazakhstan.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Balaji_Srinivasan",
+ "handles": {
+  "website": "https://balajis.com/",
+  "github": "balajis",
+  "x": "balajis",
+  "linkedin": "balajissrinivasan"
+ },
+ "timeline": [
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Born in Long Island",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Innovators Under 35 - MENA",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Coinbase",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Andreessen Horowitz",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Plainview",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Singapore",
+   "source": "https://www.wikidata.org/wiki/Q87684934"
+  }
+ ]
+}

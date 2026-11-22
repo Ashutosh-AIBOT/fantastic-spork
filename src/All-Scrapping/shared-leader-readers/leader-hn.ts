@@ -1,12 +1,12 @@
 import { contentHash, type PoliteHttp, type ScrapeItem } from '../tester-website-scrapers/shared-website-scraper'
 import { parseLeaderSite } from './leader-facts'
-import { loadLeaders, type LeadersFile } from './leader-data'
+import { dataOf, type LeadersFile } from './leader-data'
 
 interface Hit { objectID: string; title?: string | null; url?: string | null; created_at?: string; points?: number | null; num_comments?: number | null; author?: string }
 
 /** The newest Hacker News stories that name the person (the public Algolia API of Hacker News): what the technology world is discussing about them. Many people are not discussed there: then it is quiet. */
-export async function scrape(http: PoliteHttp, siteId: string, sourceId = siteId, now: () => number = Date.now, data: LeadersFile = loadLeaders()): Promise<ScrapeItem[] | { items: ScrapeItem[]; blocked?: string }> {
-  const id = parseLeaderSite(siteId); const p = id && data.people[id.slug]; if (!p) return []
+export async function scrape(http: PoliteHttp, siteId: string, sourceId = siteId, now: () => number = Date.now, data?: LeadersFile): Promise<ScrapeItem[] | { items: ScrapeItem[]; blocked?: string }> {
+  const id = parseLeaderSite(siteId); const p = id && (data ?? dataOf(id.prefix)).people[id.slug]; if (!p) return []
   const res = await http.get(`https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(`"${p.name}"`)}&tags=story&hitsPerPage=15`, { timeoutMs: 20_000 })
   if (res.status === 403 || res.status === 429) return { items: [], blocked: `Hacker News search answered ${res.status}.` }
   if (res.status >= 400) return []

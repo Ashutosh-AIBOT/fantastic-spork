@@ -1,0 +1,93 @@
+{
+ "name": "Marc Andreessen",
+ "role": "Co-founder of Netscape",
+ "country": "USA",
+ "wikidata": "Q62882",
+ "wikipedia": "Marc Andreessen",
+ "about": "Marc Lowell Andreessen is an American businessman, venture capitalist, and former software engineer. He is the co-author of Mosaic, the first web browser to display inline images; co-founder of Netscape; and co-founder and general partner of Silicon Valley venture capital firm Andreessen Horowitz.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+ "handles": {
+  "x": "pmarca",
+  "facebook": "pmarca",
+  "linkedin": "pmarca"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in Cedar Falls",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 1993,
+   "kind": "study",
+   "title": "Studied at University of Illinois Urbana-Champaign",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Worked at Netscape (1994–1999)",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: ACM Software System Award",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: W. Wallace McDowell Award",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Married Laura Arrillaga-Andreessen",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: board of directors member (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Worked at Andreessen Horowitz (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Internet Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at New Lisbon High School",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New Lisbon",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Atherton",
+   "source": "https://www.wikidata.org/wiki/Q62882"
+  }
+ ]
+}

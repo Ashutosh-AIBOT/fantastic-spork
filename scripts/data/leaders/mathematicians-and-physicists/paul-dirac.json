@@ -1,0 +1,153 @@
+{
+ "name": "Paul Dirac",
+ "role": "Quantum mechanics",
+ "country": "UK",
+ "wikidata": "Q47480",
+ "wikipedia": "Paul Dirac",
+ "about": "Paul Adrien Maurice Dirac was an English theoretical physicist who was one of the founders of quantum mechanics. Dirac laid the foundations for quantum electrodynamics and quantum field theory. He was Lucasian Professor of Mathematics at the University of Cambridge from 1932 to 1969, and a professor of physics at Florida State University from 1970 to 1984. Dirac shared the 1933 Nobel Prize in Physics with Erwin Schrödinger \"for the discovery of new productive forms of atomic theory.\"",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paul_Dirac",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1902,
+   "kind": "life",
+   "title": "Born in Bristol",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1918,
+   "kind": "study",
+   "title": "Studied at University of Bristol (1918–1923)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1923,
+   "kind": "study",
+   "title": "Studied at University of Cambridge (1923–1926)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1927,
+   "kind": "business",
+   "title": "Worked at St John's College (1927–1932)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1932,
+   "kind": "business",
+   "title": "Worked at University of Cambridge (1932–1969)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1932,
+   "kind": "business",
+   "title": "Role: Lucasian Professor of Mathematics (1932–1969)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1933,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Married Margit Dirac",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1939,
+   "kind": "life",
+   "title": "Award: Royal Medal",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1941,
+   "kind": "life",
+   "title": "Award: Royal Society Bakerian Medal",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Helmholtz Medal",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1969,
+   "kind": "business",
+   "title": "Worked at University of Miami (1969–1972)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1969,
+   "kind": "business",
+   "title": "Worked at Florida State University (1969–1984)",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: J. Robert Oppenheimer Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Cotham School",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Royal Society Bakerian Medal",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Charles Dirac",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United Kingdom",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Ralph H. Fowler",
+   "source": "https://www.wikidata.org/wiki/Q47480"
+  }
+ ]
+}

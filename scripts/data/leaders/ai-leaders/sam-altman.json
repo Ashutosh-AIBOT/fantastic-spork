@@ -1,0 +1,80 @@
+{
+ "name": "Sam Altman",
+ "role": "CEO of OpenAI",
+ "country": "USA",
+ "wikidata": "Q7407093",
+ "wikipedia": "Sam Altman",
+ "about": "Samuel Harris Altman is an American entrepreneur and investor who has been the chief executive officer (CEO) of the artificial intelligence company OpenAI since 2019.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sam_Altman",
+ "handles": {
+  "website": "https://blog.samaltman.com/",
+  "x": "sama",
+  "instagram": "sama",
+  "facebook": "samhaltman"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Worked at OpenAI (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "year": 2023,
+   "kind": "business",
+   "title": "Role: président-directeur général (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Married Oliver Mulherin",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Axel Springer Award",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at John Burroughs School",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Reddit Inc.",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Loopt",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q7407093"
+  }
+ ]
+}

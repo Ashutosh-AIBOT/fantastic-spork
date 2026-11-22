@@ -1,0 +1,86 @@
+{
+ "name": "Agatha Christie",
+ "role": "Detective fiction author",
+ "country": "UK",
+ "wikidata": "Q35064",
+ "wikipedia": "Agatha Christie",
+ "about": "Dame Agatha Mary Clarissa Mallowan, Lady Mallowan, usually known by her first married name, Agatha Christie, was an English author known for her 66 detective novels and 14 short-story collections, particularly those revolving around fictional detectives Hercule Poirot, Tommy and Tuppence, and Miss Marple. She is widely regarded as one of the greatest writers of all time, particularly in the mystery genre.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Agatha_Christie",
+ "handles": {
+  "website": "https://agathachristie.com",
+  "x": "agathachristie",
+  "instagram": "officialagathachristie",
+  "facebook": "OfficialAgathaChristie"
+ },
+ "timeline": [
+  {
+   "year": 1890,
+   "kind": "life",
+   "title": "Born in Torquay",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "year": 1914,
+   "kind": "life",
+   "title": "Married Archie Christie",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Married Max Mallowan",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: The Grand Master",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Award: Dame Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Anthony Award",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at private education",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Literature",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Frederick Alvah Miller",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Clarisa Margaret Boehmer",
+   "source": "https://www.wikidata.org/wiki/Q35064"
+  }
+ ]
+}

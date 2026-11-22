@@ -1,0 +1,106 @@
+{
+ "name": "Christopher Nolan",
+ "role": "Film director",
+ "country": "UK",
+ "wikidata": "Q25191",
+ "wikipedia": "Christopher Nolan",
+ "about": "Sir Christopher Edward Nolan is a British and American filmmaker. Known for his Hollywood blockbusters with complex storytelling, Nolan is considered a leading filmmaker of the 21st century. His films have earned over $8 billion worldwide, making him the third-highest-grossing film director of all time. Nolan's accolades include two Academy Awards, a Golden Globe Award, and two British Academy Film Awards. He was also appointed a Commander of the British Empire (CBE) in 2019 and was knighted in 2024 for his contributions to film.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Born in City of Westminster",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Married Emma Thomas",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: The Waldo Salt Screenwriting Award",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Edgar Awards",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Indiana Film Journalists Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation, Long Form",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Picture",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Direction",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Haileybury and Imperial Service College",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Bradbury Award",
+   "source": "https://www.wikidata.org/wiki/Q25191"
+  }
+ ]
+}

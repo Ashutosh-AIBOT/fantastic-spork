@@ -1,0 +1,79 @@
+{
+ "name": "George Church",
+ "role": "Genetics and synthetic biology pioneer",
+ "country": "USA",
+ "wikidata": "Q3298995",
+ "wikipedia": "George Church (geneticist)",
+ "about": "George McDonald Church is an American geneticist, molecular engineer, chemist, serial entrepreneur, and pioneer in personal genomics and synthetic biology. He is the Robert Winthrop Professor of Genetics at Harvard Medical School, Professor of Health Sciences and Technology at Harvard University and Massachusetts Institute of Technology, and a founding member of the Wyss Institute for Biologically Inspired Engineering at Harvard University.",
+ "aboutSource": "https://en.wikipedia.org/wiki/George_Church_(geneticist)",
+ "handles": {
+  "website": "http://arep.med.harvard.edu/gmc/",
+  "x": "geochurch"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in MacDill Air Force Base",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "year": 1972,
+   "kind": "study",
+   "title": "Studied at Phillips Academy",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "year": 1974,
+   "kind": "study",
+   "title": "Studied at Duke University",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "year": 1977,
+   "kind": "study",
+   "title": "Studied at Harvard University (1977–1984)",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "year": 1986,
+   "kind": "business",
+   "title": "Worked at Harvard Medical School (from 1986)",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Bower Award and Prize for Achievement in Science",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Ting Wu",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brookline",
+   "source": "https://www.wikidata.org/wiki/Q3298995"
+  }
+ ]
+}

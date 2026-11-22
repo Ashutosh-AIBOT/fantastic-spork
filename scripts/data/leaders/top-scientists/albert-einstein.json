@@ -1,0 +1,329 @@
+{
+ "name": "Albert Einstein",
+ "role": "Theory of relativity",
+ "country": "Germany",
+ "wikidata": "Q937",
+ "wikipedia": "Albert Einstein",
+ "about": "Albert Einstein was a German-born theoretical physicist best known for developing the theory of relativity. Einstein also made important contributions to quantum theory. His mass–energy equivalence formula E = mc2, which arises from special relativity, has been called \"the world's most famous equation\". He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Albert_Einstein",
+ "handles": {
+  "website": "https://alberteinstein.com",
+  "instagram": "alberteinstein",
+  "facebook": "AlbertEinstein"
+ },
+ "timeline": [
+  {
+   "year": 1879,
+   "kind": "life",
+   "title": "Born in Ulm",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1888,
+   "kind": "study",
+   "title": "Studied at Luitpold-Gymnasium (1888–1894)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1895,
+   "kind": "study",
+   "title": "Studied at Old Kantonsschule (Albert Einstein House) (1895–1896)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1896,
+   "kind": "study",
+   "title": "Studied at ETH Zurich (1896–1900)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1902,
+   "kind": "business",
+   "title": "Worked at Swiss Federal Institute of Intellectual Property (1902–1909)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Married Mileva Marić",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1905,
+   "kind": "study",
+   "title": "Studied at University of Zurich",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1908,
+   "kind": "business",
+   "title": "Worked at University of Bern (1908–1909)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1909,
+   "kind": "business",
+   "title": "Worked at University of Zurich (1909–1911)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1911,
+   "kind": "business",
+   "title": "Worked at German University in Prague (1911–1912)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1911,
+   "kind": "business",
+   "title": "Role: professor (from 1911)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1912,
+   "kind": "business",
+   "title": "Worked at ETH Zurich (1912–1914)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1914,
+   "kind": "business",
+   "title": "Worked at Humboldt-Universität zu Berlin (1914–1933)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1914,
+   "kind": "business",
+   "title": "Worked at Royal Prussian Academy of Sciences (1914–1933)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1916,
+   "kind": "business",
+   "title": "Worked at Deutsche Physikalische Gesellschaft (1916–1918)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1917,
+   "kind": "business",
+   "title": "Worked at Kaiser Wilhelm Society (1917–1933)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1919,
+   "kind": "life",
+   "title": "Married Elsa Einstein",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1920,
+   "kind": "business",
+   "title": "Worked at Leiden University (1920–1946)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Award: Barnard Medal for Meritorious Service to Science",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: honorary member of the Physics Association (Frankfurt am Main, Germany)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1923,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1923,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1925,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Award: Gold Medal of the Royal Astronomical Society",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1928,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Award: Prix Jules Janssen",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1933,
+   "kind": "business",
+   "title": "Worked at Princeton University (1933–1955)",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Award: Josiah Willard Gibbs Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1935,
+   "kind": "life",
+   "title": "Award: Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: New Jersey Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Charles University",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Bern",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctorate from the University of Geneva",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Society Te Apārangi",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Father: angel iguaz",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Pauline Koch",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Einsteinhaus Caputh",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Einsteinhaus",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Munich",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Princeton",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Smíchov",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Schaffhausen",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Heinrich Friedrich Weber",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Hermann Minkowski",
+   "source": "https://www.wikidata.org/wiki/Q937"
+  }
+ ]
+}

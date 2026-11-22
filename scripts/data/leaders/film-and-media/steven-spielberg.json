@@ -1,0 +1,485 @@
+{
+ "name": "Steven Spielberg",
+ "role": "Film director",
+ "country": "USA",
+ "wikidata": "Q8877",
+ "wikipedia": "Steven Spielberg",
+ "about": "Steven Allan Spielberg is an American filmmaker. A major figure of the New Hollywood era and pioneer of the modern blockbuster, Spielberg is widely regarded as one of the greatest and most influential filmmakers in the history of cinema and is the highest-grossing film director of all time, with his films having earned almost $11 billion worldwide. Among other accolades, he has received three Academy Awards, four Golden Globe Awards, four BAFTA Awards, twelve Emmy Awards, a Tony Award, and a Grammy Award, as well as the AFI Life Achievement Award in 1995, an honorary knighthood in 2001, the Kennedy Center Honor in 2006, the Cecil B. DeMille Award in 2009, the Presidential Medal of Freedom in 2015, and the National Medal of Arts in 2023. According to Forbes, he is one of the world's wealthiest celebrities, with a net worth of at least $5.3 billion. He is one of 22 people to achieve EGOT status.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Steven_Spielberg",
+ "handles": {
+  "website": "http://www.spielbergfilms.com/"
+ },
+ "timeline": [
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Born in Cincinnati",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at Saratoga High School",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Best Screenplay Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: National Society of Film Critics Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: United Nations Peace Medal",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Boston Society of Film Critics Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Married Amy Irving",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Irving G. Thalberg Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Married Kate Capshaw",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: New York Film Critics Circle Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: National Society of Film Critics Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Dallas-Fort Worth Film Critics Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Golden Lion for Lifetime Achievement",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Picture",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: London Film Critics Circle Award for Director of the Year",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: London Film Critics Circle Award for Film of the Year",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Direction",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: AFI Life Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: César Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Daytime Emmy Award for Outstanding Children's Animated Program",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Knight Commander's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: New York Film Critics Circle Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: London Film Critics Circle Award for Film of the Year",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Dallas-Fort Worth Film Critics Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: National Humanities Medal",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Honorary Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2002,
+   "kind": "study",
+   "title": "Studied at California State University, Long Beach",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Critics' Choice Movie Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Science Fiction and Fantasy Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Inkpot Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Tony Awards",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Golden Bear",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 7.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q8877",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Grammy Awards",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Arcadia High School",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "business",
+   "title": "Role: President of the Jury at the Cannes Festival",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the Crown",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Daytime Emmy Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Directors Guild of America Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: New York Film Critics Circle Award for Best Animated Film",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary César",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Smile",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Board of Review Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Eagle Scout",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Distinguished Eagle Scout Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Jagiellonian University of Krakow",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Jupiter Awards",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: David di Donatello for Best International Film",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: David di Donatello for best foreign production",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: David di Donatello for Best Foreign Director",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: David di Donatello Award for Lifetime Achievement",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Medal of Arts",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ordre des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Crown",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Presidential Medal of Distinction",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Emmy Award",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Arnold Spielberg",
+   "source": "https://www.wikidata.org/wiki/Q8877"
+  }
+ ]
+}

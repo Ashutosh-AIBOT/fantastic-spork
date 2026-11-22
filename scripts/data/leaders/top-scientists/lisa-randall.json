@@ -1,0 +1,122 @@
+{
+ "name": "Lisa Randall",
+ "role": "Theoretical physicist",
+ "country": "USA",
+ "wikidata": "Q450404",
+ "wikipedia": "Lisa Randall",
+ "about": "Lisa Joy Randall is an American theoretical physicist and Frank B. Baird, Jr. Professor of Science at Harvard University. Her research includes the fundamental forces of nature and dimensions of space. She studies the Standard Model, supersymmetry, possible solutions to the hierarchy problem concerning the relative weakness of gravity, cosmology of dimensions, baryogenesis, cosmological inflation, and dark matter. She co-developed the Randall–Sundrum model, first published in 1999 with Raman Sundrum.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lisa_Randall",
+ "handles": {
+  "x": "lirarandall"
+ },
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Born in Queens",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Presidential Young Investigator Award",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Lilienfeld Prize",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Antwerp",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Erna Hamburger Prize",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Andrew Gemant Award",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Julius Wess Prize",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Sakurai Prize",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stuyvesant High School",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Lawrence Berkeley National Laboratory",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Massachusetts",
+   "source": "https://www.wikidata.org/wiki/Q450404"
+  }
+ ]
+}

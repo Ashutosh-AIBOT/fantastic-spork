@@ -1,0 +1,56 @@
+{
+ "name": "Plato",
+ "role": "Founder of the Academy, student of Socrates",
+ "country": "Greece",
+ "wikidata": "Q859",
+ "wikipedia": "Plato",
+ "about": "Plato was an ancient Greek philosopher of Classical Athens who is most commonly considered the foundational thinker of the Western philosophical tradition. An innovator of the literary dialogue and dialectic forms, Plato influenced all the major areas of theoretical philosophy and practical philosophy, and was the founder of the Academy, a philosophical school in Athens where Plato taught the collection of philosophical theories that would later become known as Platonism.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Plato",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 387,
+   "kind": "business",
+   "title": "Role: scholarch of the Platonic Academy (387–347)",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  },
+  {
+   "year": 427,
+   "kind": "life",
+   "title": "Born in Athens",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Ariston of Athens",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Perictione",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Socrates",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Theodoros of Cyrene",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Hermogenes",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Dionysius",
+   "source": "https://www.wikidata.org/wiki/Q859"
+  }
+ ]
+}

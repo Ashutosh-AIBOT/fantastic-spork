@@ -1,0 +1,244 @@
+{
+ "name": "George Soros",
+ "role": "Investor and philanthropist",
+ "country": "Hungary",
+ "wikidata": "Q12908",
+ "wikipedia": "George Soros",
+ "about": "George Soros is a Hungarian and American investor and philanthropist. As of September 2026, he had a net worth of US$8.6 billion. Soros has donated more than $32 billion to the Open Society Foundations. In 2020, Forbes called Soros the \"most generous giver\" in terms of percentage of net worth.",
+ "aboutSource": "https://en.wikipedia.org/wiki/George_Soros",
+ "handles": {
+  "website": "https://www.georgesoros.com",
+  "x": "georgesoros"
+ },
+ "timeline": [
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Born in Budapest",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1954,
+   "kind": "study",
+   "title": "Studied at London School of Economics and Political Science",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Married Annaliese Witschak",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Married Susan Weber Soros",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Commander's Grand Cross of the Order of the Lithuanian Grand Duke Gediminas",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: James Madison Award",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Order of the Cross of Terra Mariana",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Pushkin Medal",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: honorary citizen of Budapest",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Hungarian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Adam Smith Award",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Freedom Award",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Married Tamiko Bolton",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Order of Freedom of the Republic of Slovenia",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 24.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q12908",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 8.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q12908",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 8.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q12908",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "money",
+   "title": "Net worth estimate: 8.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q12908",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Open Society Foundations",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Soros Fund Management",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Kaupthing Singer & Friedlander",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Three Stars",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of African Redemption",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the British Academy",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander with Star of the Order of Merit of the Republic of Poland",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Manas, 3rd class",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Lithuanian Grand Duke Gediminas",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Republic of Poland",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Stara Planina",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Tivadar Soros",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Elizabeth Soros",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Budapest",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in England",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Harold Laski",
+   "source": "https://www.wikidata.org/wiki/Q12908"
+  }
+ ]
+}

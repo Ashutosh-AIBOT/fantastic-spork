@@ -1,0 +1,66 @@
+{
+ "name": "Anil Kakodkar",
+ "role": "Nuclear scientist",
+ "country": "India",
+ "wikidata": "Q2722282",
+ "wikipedia": "Anil Kakodkar",
+ "about": "Anil Kakodkar is an Indian nuclear physicist and mechanical engineer. He was the chairman of the Atomic Energy Commission of India and the Secretary to the Government of India, he was the Director of the Bhabha Atomic Research Centre, Trombay from 1996 to 2000. He was awarded the Padma Vibhushan, India's second highest civilian honour, on 26 January 2009.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Anil_Kakodkar",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in Barwani",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: H K Firodia awards",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Nottingham",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Ruparel College",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Maharashtra Bhushan Award",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Shri in Science & Engineering",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Science & Engineering",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Science & Engineering",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q2722282"
+  }
+ ]
+}

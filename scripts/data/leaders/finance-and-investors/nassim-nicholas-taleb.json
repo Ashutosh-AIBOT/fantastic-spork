@@ -1,0 +1,65 @@
+{
+ "name": "Nassim Nicholas Taleb",
+ "role": "Risk analyst and author",
+ "country": "Lebanon",
+ "wikidata": "Q333521",
+ "wikipedia": "Nassim Nicholas Taleb",
+ "about": "Nassim Nicholas Taleb is a Lebanese-American university professor, essayist, mathematical statistician, former option trader, risk analyst, and aphorist. His work concerns problems of randomness, probability, complexity, and uncertainty.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nassim_Nicholas_Taleb",
+ "handles": {
+  "website": "https://fooledbyrandomness.com",
+  "youtubeChannelId": "UC8uY6yLP9BS4BUc9BSc0Jww",
+  "x": "nntaleb",
+  "facebook": "nntaleb"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Amioun",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Paris Dauphine University",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Wharton School",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Grand Lycée Franco-Libanais",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at New York University",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Massachusetts Amherst",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at New York University Tandon School of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Najib Taleb",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Minerva Ghosn",
+   "source": "https://www.wikidata.org/wiki/Q333521"
+  }
+ ]
+}

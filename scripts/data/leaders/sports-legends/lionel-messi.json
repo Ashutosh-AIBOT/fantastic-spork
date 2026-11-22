@@ -1,0 +1,479 @@
+{
+ "name": "Lionel Messi",
+ "role": "Footballer",
+ "country": "Argentina",
+ "wikidata": "Q615",
+ "wikipedia": "Lionel Messi",
+ "about": "Lionel Andrés \"Leo\" Messi is an Argentine professional footballer who plays as a forward for and captains the Major League Soccer club Inter Miami. Widely regarded as one of the greatest players in history, he played for the Argentina national team for 21 years. During his career, he has set numerous records for individual accolades won, including eight Ballons d'Or, six European Golden Shoes, and being named the world's best player by FIFA eight times. Messi was named the Laureus World Sportsman of the Year in 2020 and 2023, and was named the All Time Men's World Best Player by the IFFHS in 2025. He was among Time's 100 most influential people in the world in 2011, 2012, and 2023.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lionel_Messi",
+ "handles": {
+  "website": "http://www.leomessi.com",
+  "youtubeChannelId": "UCmkNr8WQC7zAC5TnYDI0wQw",
+  "x": "fundacionmessi",
+  "instagram": "leomessi",
+  "facebook": "LeoMessi"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Born in Rosario",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Worked at FC Barcelona (2005–2021)",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Footballer of the Year of Argentina",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Golden Boy",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: FIFA U-20 World Cup awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: FIFA U-20 World Cup awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: FIFPRO",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Bravo Award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Don Balón Award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Trofeo EFE",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: FIFA FIFPro World XI",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Premios Protagonistas",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Ballon d'Or",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: FIFA World Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Onze d'Or",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Trofeo Alfredo Di Stéfano",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: UEFA Club Footballer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Marca Leyenda",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: list of UEFA Champions League top scorers",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: LFP Awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: LFP Awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: World Soccer Award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: UEFA Club Football Awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: El País King of European Soccer",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: FIFA Ballon d'Or",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: European Golden Shoe",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Pichichi Trophy",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Player",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Player",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: IFFHS World Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: IFFHS World Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Playmaker",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Top Division Goal Scorer",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Trofeo Gol Televisión",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Trofeo Aldo Rovira",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: UEFA Men's Player of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best International Goal Scorer",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Olimpia Award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Best International Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: The Guardian 100 Best Footballers in the World",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Top Division Goal Scorer",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Top Goal Scorer",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: World Cup Golden Ball",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Mastercard All-Star Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Globe Soccer Awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: UEFA Club Football Awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Playmaker",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: La Liga Player of the Month",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Premi Barça Jugadors",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: IFFHS World Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Married Antonela Roccuzzo",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Saint George's Cross",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: The Best FIFA Men's Player",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Ballon d'Or Dream Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: diamond Konex award",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: UEFA Club Football Awards",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Worked at Paris Saint-Germain FC (2021–2023)",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Player",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Playmaker",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2023,
+   "kind": "business",
+   "title": "Worked at Inter Miami CF (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Sports",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Honorary Doctorate of University of Buenos Aires",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at UNICEF",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IFFHS World Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IFFHS World Team",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IFFHS World's Best Playmaker",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Celia Cuccittini",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rosario",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Barcelona",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Miami",
+   "source": "https://www.wikidata.org/wiki/Q615"
+  }
+ ]
+}

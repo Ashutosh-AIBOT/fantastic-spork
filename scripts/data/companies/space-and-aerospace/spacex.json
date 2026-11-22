@@ -1,0 +1,305 @@
+{
+ "name": "SpaceX",
+ "role": "Rockets, Starlink and Starship",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q193701",
+ "wikipedia": "SpaceX",
+ "about": "Space Exploration Technologies Corp., doing business as SpaceX, is an American conglomerate which is a aerospace manufacturer and provider of space transportation, telecommunications, and artificial intelligence (AI) services, headquartered at the Starbase development site in Starbase, Texas. The company operates three primary segments: Space, which develops and flies the Falcon 9, Falcon Heavy, and Starship launch vehicles, as well as the Dragon spacecraft, and conducts more orbital launches annually than any other launch provider ; Connectivity, which operates the Starlink satellite constellation and satellite-based high-speed broadband internet service; and AI, conducted through its wholly owned subsidiary SpaceX Super Intelligence, which develops the Grok family of large language models (LLMs) and related products, operates the social network X, and builds and runs large-scale data centers.",
+ "aboutSource": "https://en.wikipedia.org/wiki/SpaceX",
+ "handles": {
+  "website": "https://spacex.com",
+  "x": "SpaceX",
+  "instagram": "spacex",
+  "facebook": "SpaceX",
+  "linkedin": "spacex",
+  "youtubeChannelId": "UCtI0Hodo5o5dUb67FeUjDeA"
+ },
+ "timeline": [
+  {
+   "year": 2002,
+   "kind": "overview",
+   "title": "Founded in Hawthorne",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Elon Musk (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2005,
+   "kind": "growth",
+   "title": "Employees: 160",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Employees: 500",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Employees: 1,100",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Employees: 1,800",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 3,800",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 3,500",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2015,
+   "kind": "funding",
+   "title": "Investment: Google and Fidelity invested $1 billion",
+   "source": "https://en.wikipedia.org/wiki/SpaceX",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 5,000",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 6,000",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 7,000",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 7,000",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 12,000",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 10.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: -4,628,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Tender offer: At about a $150 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/SpaceX",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 14.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 791.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 57.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Tender offer: At about a $350 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/SpaceX",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 18.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: -4,937,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Total assets: 92.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (SPCX)",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 22,000",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 1.68 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 1.89 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 1.74 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q193701",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Elon Musk",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: autonomous spaceport drone ship",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: SpaceX Draco",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Dragon",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Falcon",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Kestrel",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Merlin",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Octagrabber",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Raptor",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Starhopper",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: SuperDraco",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Elon Musk",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gwynne Shotwell",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bret Johnsen",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ira Ehrenpreis",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Antonio Gracias",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Steve Jurvetson",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Luke Nosek",
+   "source": "https://www.wikidata.org/wiki/Q193701"
+  }
+ ]
+}

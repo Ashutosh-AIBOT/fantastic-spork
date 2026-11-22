@@ -1,0 +1,133 @@
+{
+ "name": "Amitav Ghosh",
+ "role": "Novelist",
+ "country": "India",
+ "wikidata": "Q336125",
+ "wikipedia": "Amitav Ghosh",
+ "about": "Amitav Ghosh is an Indian-American writer. He won the 54th Jnanpith award in 2018, India's highest literary honour. Ghosh's ambitious novels use complex narrative strategies to probe the nature of national and personal identity, particularly of the people of India and South Asia. He has written historical fiction and non-fiction works discussing topics such as colonialism and climate change.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Amitav_Ghosh",
+ "handles": {
+  "website": "http://www.amitavghosh.com",
+  "bluesky": "amitav.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in Kolkata",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Sahitya Akademi Award in English",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Ananda Puraskar",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Prix Médicis étranger",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Arthur C. Clarke Award",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Asian American Literary Awards",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Literature",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the Paris-Sorbonne University",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Erasmus Prize",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at The Doon School",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Stephen's College",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Delhi",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St Edmund Hall",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Delhi School of Economics",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at City University of New York",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Shri in Literature & Education",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Deborah Baker",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kolkata",
+   "source": "https://www.wikidata.org/wiki/Q336125"
+  }
+ ]
+}

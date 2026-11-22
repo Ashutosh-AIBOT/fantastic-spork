@@ -1,0 +1,43 @@
+{
+ "name": "James Hansen",
+ "role": "Climate scientist, NASA",
+ "country": "USA",
+ "wikidata": "Q58205689",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "study",
+   "title": "Studied at University of Hawaiʻi System (1985–1989)",
+   "source": "https://www.wikidata.org/wiki/Q58205689"
+  },
+  {
+   "year": 1992,
+   "kind": "study",
+   "title": "Studied at University of Florida (1992–1996)",
+   "source": "https://www.wikidata.org/wiki/Q58205689"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Worked at Columbia University International Research Institute for Climate and Society (from 1999)",
+   "source": "https://www.wikidata.org/wiki/Q58205689"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Stephen H. Schneider Award",
+   "source": "https://www.wikidata.org/wiki/Q58205689"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Goddard Institute for Space Studies",
+   "source": "https://www.wikidata.org/wiki/Q58205689"
+  }
+ ]
+}

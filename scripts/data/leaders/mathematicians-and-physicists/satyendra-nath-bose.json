@@ -1,0 +1,91 @@
+{
+ "name": "Satyendra Nath Bose",
+ "role": "Bose-Einstein statistics",
+ "country": "India",
+ "wikidata": "Q45789",
+ "wikipedia": "Satyendra Nath Bose",
+ "about": "Satyendra Nath Bose was an Indian theoretical physicist and mathematician. He is best known for his work on quantum mechanics in the early 1920s, in developing the foundation for Bose–Einstein statistics, and the theory of the Bose–Einstein condensate. A Fellow of the Royal Society, he was awarded India's second highest civilian award, the Padma Vibhushan, in 1954 by the Government of India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1894,
+   "kind": "life",
+   "title": "Born in Kolkata",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "year": 1909,
+   "kind": "study",
+   "title": "Studied at Presidency University (1909–1915)",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "year": 1917,
+   "kind": "study",
+   "title": "Studied at University College of Science, Technology & Agriculture (1917–1921)",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "year": 1921,
+   "kind": "business",
+   "title": "Worked at University of Dhaka (1921–1947)",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "year": 1947,
+   "kind": "business",
+   "title": "Worked at University of Calcutta (1947–1956)",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Literature & Education",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hindu School",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Ushabala Bose",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Surendranath Bose",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Amodini Devi",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in India",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Jagadish Chandra Bose",
+   "source": "https://www.wikidata.org/wiki/Q45789"
+  }
+ ]
+}

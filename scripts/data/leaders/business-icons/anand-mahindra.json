@@ -1,0 +1,79 @@
+{
+ "name": "Anand Mahindra",
+ "role": "Chair of Mahindra Group",
+ "country": "India",
+ "wikidata": "Q2121029",
+ "wikipedia": "Anand Mahindra",
+ "about": "Anand Gopal Mahindra is an Indian billionaire businessman, and the chairman of Mahindra Group, a Mumbai-based business conglomerate. The group operates in aerospace, agribusiness, aftermarket, automotive, components, construction equipment, defence, energy, farm equipment, finance and insurance, industrial equipment, information technology, leisure and hospitality, logistics, real estate and retail. Mahindra is the grandson of Jagdish Chandra Mahindra, co-founder of Mahindra & Mahindra.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Anand_Mahindra",
+ "handles": {
+  "website": "https://www.mahindra.com",
+  "x": "anandmahindra"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Entrepreneur of the Year",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Global Leadership Awards",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Harvard Centennial Medal",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "year": 2015,
+   "kind": "money",
+   "title": "Net worth estimate: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2121029",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lawrence School, Lovedale",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cathedral and John Connon School",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Mahindra Group",
+   "source": "https://www.wikidata.org/wiki/Q2121029"
+  }
+ ]
+}

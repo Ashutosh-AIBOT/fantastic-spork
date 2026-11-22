@@ -1,0 +1,82 @@
+{
+ "name": "Stephen Schwarzman",
+ "role": "Co-founder of Blackstone",
+ "country": "USA",
+ "wikidata": "Q552465",
+ "wikipedia": "Stephen A. Schwarzman",
+ "about": "Stephen Allen Schwarzman is an American businessman. He is the chairman and CEO of the private equity firm Blackstone Inc., which he established in 1985 with Peter G. Peterson. Schwarzman was chairman of President Donald Trump's Strategic and Policy Forum, and a major Republican party donor during the 2024 election cycle.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Philadelphia",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Role: president (2004–2010)",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 12.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q552465",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 13.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q552465",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale College",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Abington Senior High School",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Davenport College",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q552465"
+  }
+ ]
+}

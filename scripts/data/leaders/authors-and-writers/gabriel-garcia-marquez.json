@@ -1,0 +1,97 @@
+{
+ "name": "Gabriel García Márquez",
+ "role": "Author of One Hundred Years of Solitude",
+ "country": "Colombia",
+ "wikidata": "Q5878",
+ "wikipedia": "Gabriel García Márquez",
+ "about": "Gabriel José García Márquez was a Colombian writer and journalist, known affectionately as Gabo or Gabito throughout Latin America. Considered one of the most significant authors of the 20th century, particularly in the Spanish language, he was awarded the 1972 Neustadt International Prize for Literature and the 1982 Nobel Prize in Literature. He pursued a self-directed education that resulted in leaving law school for a career in journalism. From early on he showed no inhibitions in his criticism of Colombian and foreign politics. In 1958, he married Mercedes Barcha Pardo; they had two sons, Rodrigo and Gonzalo.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez",
+ "handles": {
+  "facebook": "GabrielGarciaMarquezAuthor"
+ },
+ "timeline": [
+  {
+   "year": 1927,
+   "kind": "life",
+   "title": "Born in Aracataca",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Married Mercedes Barcha",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Award: Neustadt International Prize for Literature",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Rómulo Gallegos Prize",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Common Wealth Award of Distinguished Service",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Order of the Aztec Eagle",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Orden al Mérito Docente y Cultural Gabriela Mistral",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Order of Honour",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at National University of Colombia",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Simón Bolívar award",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Gabriel Eligio García",
+   "source": "https://www.wikidata.org/wiki/Q5878"
+  }
+ ]
+}

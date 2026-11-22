@@ -1,0 +1,114 @@
+{
+ "name": "Kalpana Chawla",
+ "role": "Astronaut and aerospace engineer",
+ "country": "India",
+ "wikidata": "Q237879",
+ "wikipedia": "Kalpana Chawla",
+ "about": "Kalpana Chawla was an Indian-born American astronaut, aerospace engineer, and pilot who was the first woman of Indian heritage to fly into space. Chawla participated in two spaceflights, STS-87 and STS-107, in 1997 and 2003, respectively. On both of these flights, she conducted scientific experiments researching the effects of microgravity on various physical processes. When the crew members in STS-107 descended back to Earth, the Space Shuttle Columbia disintegrated due to damage it sustained from liftoff. This killed all seven astronauts on board, including Chawla.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kalpana_Chawla",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Born in Karnal",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1976,
+   "kind": "study",
+   "title": "Studied at Tagore Baal Niketan Sr. Sec. School, Karnal",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1978,
+   "kind": "study",
+   "title": "Studied at Punjab Engineering College (1978–1982)",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1982,
+   "kind": "study",
+   "title": "Studied at University of Texas at Arlington (1982–1984)",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1986,
+   "kind": "study",
+   "title": "Studied at University of Colorado Boulder",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at University of Colorado Boulder",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1988,
+   "kind": "business",
+   "title": "Worked at Ames Research Center (1988–1993)",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Worked at Overset Methods, Inc. (from 1993)",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration (from 1995)",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Order of Merit (Ukraine), 3rd class",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Doctor of Science (honorary)",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Congressional Space Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Pravasi Bharatiya Samman",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: CQ Amateur Radio Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Houston",
+   "source": "https://www.wikidata.org/wiki/Q237879"
+  }
+ ]
+}

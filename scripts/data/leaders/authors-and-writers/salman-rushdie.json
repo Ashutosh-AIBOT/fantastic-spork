@@ -1,0 +1,273 @@
+{
+ "name": "Salman Rushdie",
+ "role": "Author of Midnight's Children",
+ "country": "India",
+ "wikidata": "Q44306",
+ "wikipedia": "Salman Rushdie",
+ "about": "Sir Ahmed Salman Rushdie is an Indian-born British and American novelist. His work often combines magical realism with historical fiction and primarily deals with connections, disruptions, and migrations between Eastern and Western civilizations. His novels are typically set on the Indian subcontinent, feature an Indian protagonist, and/or portray Indian familial relationships. Rushdie's second novel, Midnight's Children (1981), won the Booker Prize in 1981 and was deemed to be \"the best novel of all winners\" on two occasions that marked the 25th and the 40th anniversary of the prize.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Salman_Rushdie",
+ "handles": {
+  "website": "https://salmanrushdie.com",
+  "x": "salmanrushdie",
+  "facebook": "salmanrushdieauthor"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Married Clarissa Luard",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: James Tait Black Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Booker Prize",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Literature",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Costa Book Awards",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Married Marianne Wiggins",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Kurt Tucholsky Prize",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Mythopoeic Awards",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Austrian State Prize for European Literature",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Mythopoeic Fantasy Award for Children's Literature",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Costa Book Awards",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: The British Book Awards",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Aristeion Prize",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Married Elizabeth West",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Liège",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Paris-VII",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Married Padma Lakshmi",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Crossword Book Award",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: James Joyce Awards",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: St. Louis Literary Award",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: National Arts Awards",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Carl Sandburg Literary Award",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Common Wealth Award of Distinguished Service",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Golden PEN Award",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: PEN Pinter Prize",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Hans Christian Andersen Literature Award",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Gold Medal of the Círculo de Bellas Artes",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Norman Mailer Prize",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Emperor Has No Clothes Award",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Humanist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Married Rachel Eliza Griffiths",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Rugby School",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at King's College",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cathedral and John Connon School",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Emory University",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Tromso",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of Honour",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ordre des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Anis Ahmed Rushdie",
+   "source": "https://www.wikidata.org/wiki/Q44306"
+  }
+ ]
+}

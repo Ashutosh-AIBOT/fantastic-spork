@@ -1,0 +1,108 @@
+{
+ "name": "Leonhard Euler",
+ "role": "Analysis and graph theory",
+ "country": "Switzerland",
+ "wikidata": "Q7604",
+ "wikipedia": "Leonhard Euler",
+ "about": "Leonhard Euler was a Swiss polymath who was active as a mathematician, physicist, astronomer, logician, geographer, music theorist and engineer. He founded the studies of graph theory and topology and made influential discoveries in many other branches of mathematics, such as analytic number theory, complex analysis, and infinitesimal calculus. He also introduced much of modern mathematical terminology and notation, including the notion of a mathematical function. He is known for his work in mechanics, fluid dynamics, optics, astronomy, and music theory. Euler has been called a \"universal genius\" who \"was fully equipped with almost unlimited powers of imagination, intellectual gifts and extraordinary memory\". He spent most of his adult life in Saint Petersburg, Russia, and in Berlin, then the capital of Prussia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1707,
+   "kind": "life",
+   "title": "Born in Basel",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1720,
+   "kind": "study",
+   "title": "Studied at University of Basel",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1727,
+   "kind": "business",
+   "title": "Worked at Saint Petersburg Academy of Sciences (1727–1741)",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1727,
+   "kind": "business",
+   "title": "Role: adjunct (1727–1730)",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1731,
+   "kind": "business",
+   "title": "Role: professor (1731–1741)",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1734,
+   "kind": "life",
+   "title": "Married Katharina Euler",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1766,
+   "kind": "business",
+   "title": "Worked at Saint Petersburg Academy of Sciences (from 1766)",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1766,
+   "kind": "business",
+   "title": "Role: professor (from 1766)",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "year": 1776,
+   "kind": "life",
+   "title": "Married Salomea Abigail Euler",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Royal Prussian Academy of Sciences",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Saint Petersburg State University",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Paul III Euler",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Marguerite Brucker",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Basel",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saint Petersburg",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saint Petersburg",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q7604"
+  }
+ ]
+}

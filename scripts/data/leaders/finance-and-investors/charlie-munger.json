@@ -1,0 +1,63 @@
+{
+ "name": "Charlie Munger",
+ "role": "Vice chairman of Berkshire Hathaway",
+ "country": "USA",
+ "wikidata": "Q918630",
+ "wikipedia": "Charlie Munger",
+ "about": "Charles Thomas Munger was an American businessman, investor, and philanthropist. He was the vice chairman of Berkshire Hathaway, the conglomerate controlled by Warren Buffett, from 1978 until his death in 2023. Buffett described Munger as his closest partner and right-hand man, and credited him with being the \"architect\" of modern Berkshire Hathaway's business philosophy.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Charlie_Munger",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1924,
+   "kind": "life",
+   "title": "Born in Omaha",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "year": 1948,
+   "kind": "study",
+   "title": "Studied at Harvard Law School",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "year": 1978,
+   "kind": "business",
+   "title": "Role: board of directors member (1978–2023)",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "year": 1997,
+   "kind": "business",
+   "title": "Role: board of directors member (1997–2023)",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan College of Literature, Science, and the Arts",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at California Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Omaha Central High School",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Berkshire Hathaway",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Alfred Case Munger",
+   "source": "https://www.wikidata.org/wiki/Q918630"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "name": "Mukesh Ambani",
+ "role": "Chair of Reliance, new energy",
+ "country": "India",
+ "wikidata": "Q298547",
+ "wikipedia": "Mukesh Ambani",
+ "about": "Mukesh Dhirubhai Ambani is an Indian businessman. He is the chairman and managing director of Reliance Industries, the largest public company in India by market capitalisation in 2025. As of June 2026, he is the richest person in Asia and the 22nd richest in the world, with a net worth of US$91.8 billion. He has attracted fame due to his growth and wealth, and criticism for being a plutocrat, and reports of market manipulation, political corruption, cronyism, and exploitation.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
+ "handles": {
+  "website": "https://www.ril.com/about/chairman-managing-director"
+ },
+ "timeline": [
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Born in Aden",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Othmer Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "year": 2023,
+   "kind": "money",
+   "title": "Net worth estimate: 83.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q298547",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford Graduate School of Business",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Institute of Chemical Technology",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hill Grange High School",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Nita Ambani",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Dhirubhai Ambani",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Kokilaben Ambani",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in India",
+   "source": "https://www.wikidata.org/wiki/Q298547"
+  }
+ ]
+}

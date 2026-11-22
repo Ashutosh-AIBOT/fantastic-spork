@@ -1,0 +1,80 @@
+{
+ "name": "Ingvar Kamprad",
+ "role": "Founder of IKEA",
+ "country": "Sweden",
+ "wikidata": "Q216932",
+ "wikipedia": "Ingvar Kamprad",
+ "about": "Feodor Ingvar Kamprad was a Swedish billionaire businessman who founded IKEA in 1943 and grew it into a multinational retail company that became the world's largest furniture seller in 2008.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ingvar_Kamprad",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Born in Pjätteryd",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Married Kerstin Wadling",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Married Margaretha Stennert",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Global Economy Prize",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 58.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q216932",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: International Swede of the Year",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight 1st class of the Order of Vasa",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Friendship",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of Lund University",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Franz Feodor Kamprad",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Berta Linnéa Matilda Kamprad",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Epalinges",
+   "source": "https://www.wikidata.org/wiki/Q216932"
+  }
+ ]
+}

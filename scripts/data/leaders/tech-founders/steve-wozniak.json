@@ -1,0 +1,142 @@
+{
+ "name": "Steve Wozniak",
+ "role": "Co-founder of Apple",
+ "country": "USA",
+ "wikidata": "Q483382",
+ "wikipedia": "Steve Wozniak",
+ "about": "Stephen Gary Wozniak, also known by his nickname Woz, is an American technology entrepreneur, electrical engineer, computer programmer, and inventor. Wozniak co-founded Apple Computer Company in 1976 with his early business partner Steve Jobs. Through his work at Apple in the 1970s and 1980s, he became widely recognized as one of the most prominent pioneers of the personal computer revolution.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Steve_Wozniak",
+ "handles": {
+  "website": "http://woz.org/",
+  "x": "stevewoz",
+  "bluesky": "stevewoz.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1968,
+   "kind": "study",
+   "title": "Studied at Homestead High School",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1971,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Married Alice Robertson",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Grace Murray Hopper Award",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Married Candice Clark",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Married Suzanne Mulker",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Computer History Museum Fellow",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Heinz Award",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Married Janet Hill",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Hoover Medal",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: IEEE Masaru Ibuka Consumer Electronics Award",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at De Anza College",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Colorado",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Colorado Boulder",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Apple Inc.",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Technology Sydney",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Hewlett-Packard",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Atari, Inc.",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Isaac Asimov Science Award",
+   "source": "https://www.wikidata.org/wiki/Q483382"
+  }
+ ]
+}

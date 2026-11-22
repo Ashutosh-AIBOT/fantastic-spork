@@ -1,0 +1,127 @@
+{
+ "name": "Carl Friedrich Gauss",
+ "role": "Number theory and statistics",
+ "country": "Germany",
+ "wikidata": "Q6722",
+ "wikipedia": "Carl Friedrich Gauss",
+ "about": "Johann Carl Friedrich Gauss was a German polymath active as a mathematician, astronomer, geodesist, and physicist, who contributed to many fields in mathematics and science. His mathematical contributions spanned the branches of number theory, algebra, analysis, geometry, statistics, and probability. Gauss was director of the Göttingen Observatory in Germany and professor of astronomy from 1807 until his death in 1855.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1777,
+   "kind": "life",
+   "title": "Born in Brunswick",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1792,
+   "kind": "study",
+   "title": "Studied at Collegium Carolinum (1792–1795)",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1795,
+   "kind": "study",
+   "title": "Studied at University of Göttingen (1795–1798)",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1799,
+   "kind": "study",
+   "title": "Studied at University of Helmstedt",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1804,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1805,
+   "kind": "life",
+   "title": "Married Johanna Osthoff",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1809,
+   "kind": "life",
+   "title": "Award: Lalande Prize",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1810,
+   "kind": "life",
+   "title": "Married Friederica Wilhelmine Waldeck",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1822,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1838,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1839,
+   "kind": "life",
+   "title": "Award: honorary member of the Physics Association (Frankfurt am Main, Germany)",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1842,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "year": 1853,
+   "kind": "life",
+   "title": "Award: Bavarian Maximilian Order for Science and Art",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Gebhard Dietrich Gauss",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Dorthea Benze",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kingdom of Hanover",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brunswick",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Christian Martin Bartels",
+   "source": "https://www.wikidata.org/wiki/Q6722"
+  }
+ ]
+}

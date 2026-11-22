@@ -1,0 +1,260 @@
+{
+ "name": "Tiger Woods",
+ "role": "Golfer",
+ "country": "USA",
+ "wikidata": "Q10993",
+ "wikipedia": "Tiger Woods",
+ "about": "Eldrick Tont \"Tiger\" Woods is an American professional golfer. He is widely regarded as one of the greatest golfers of all time and as one of the most famous athletes in modern history. Woods is tied for first in PGA Tour wins, ranks second in men's major championships, holds numerous golf records, and is an inductee of the World Golf Hall of Fame.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tiger_Woods",
+ "handles": {
+  "website": "https://tigerwoods.com/",
+  "x": "tigerwoods"
+ },
+ "timeline": [
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Born in Cypress",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Sports Illustrated Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Best Breakthrough Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Showstopper of the Year ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Sports Illustrated Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: BBC World Sport Star of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Best Male Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Best Championship Performance ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Best Male Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Best Male Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Best Record-Breaking Performance ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Best Male Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Married Elin Nordegren",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Best Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Best Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Best Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Best Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Best Male Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Best Male Golfer ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Western High School",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Earl Woods",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Kultida Woods",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Windermere",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Jupiter Island",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Orange County",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Albany, New Providence",
+   "source": "https://www.wikidata.org/wiki/Q10993"
+  }
+ ]
+}

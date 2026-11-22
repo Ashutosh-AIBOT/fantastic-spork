@@ -1,0 +1,182 @@
+{
+ "name": "Sunita Williams",
+ "role": "Astronaut",
+ "country": "USA",
+ "wikidata": "Q55177",
+ "wikipedia": "Sunita Williams",
+ "about": "Sunita Lyn Williams is an American retired Navy captain and NASA astronaut. Williams served aboard the International Space Station as a flight engineer for Expedition 14, Expedition 15, Expedition 32, and Expedition 71 and commander of Expedition 33 and Expedition 72. A member of NASA's Commercial Crew program, she became the first woman to fly on a flight test of an orbital spacecraft during the 2024 Boeing Crew Flight Test and had her stay extended by technical problems aboard the ISS for more than nine months. She is one of the most experienced spacewalkers: her nine spacewalks are second-most by a woman, and her total spacewalk time of 62 hours and 6 minutes is fourth overall and the most by a woman.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sunita_Williams",
+ "handles": {
+  "x": "Astro_Suni"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Euclid",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 1983,
+   "kind": "study",
+   "title": "Studied at Needham High School",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at United States Naval Academy",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 1993,
+   "kind": "study",
+   "title": "Studied at United States Naval Test Pilot School (1993–1993)",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 1995,
+   "kind": "study",
+   "title": "Studied at Florida Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration (1998–2025)",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Medal \"For Merit in Space Exploration\"",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2012–2012)",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: medal of merit",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Women in Space Science Award",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Worked at United States Navy (until 2017)",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2024–2025)",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Doctor of Humane Letters",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Michael Collins Trophy",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Navy & Marine Corps Achievement Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Navy and Marine Corps Commendation Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Humanitarian Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Defense Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Defense Superior Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Deepak Pandya",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Needham",
+   "source": "https://www.wikidata.org/wiki/Q55177"
+  }
+ ]
+}

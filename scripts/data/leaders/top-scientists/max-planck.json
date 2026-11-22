@@ -1,0 +1,218 @@
+{
+ "name": "Max Planck",
+ "role": "Founder of quantum theory",
+ "country": "Germany",
+ "wikidata": "Q9021",
+ "wikipedia": "Max Planck",
+ "about": "Max Karl Ernst Ludwig Planck was a German theoretical physicist. Planck made many contributions to theoretical physics, primarily in his role as the originator of quantum theory and one of the founders of modern physics, which revolutionized understanding of atomic and subatomic processes. He is known for the Planck constant,, which is of foundational importance for quantum physics, and which he used to derive a set of units, now called Planck units, expressed in terms of physical constants. The Planck relation,, states that the energy of a photon is proportional to its frequency.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Max_Planck",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1858,
+   "kind": "life",
+   "title": "Born in Kiel",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1874,
+   "kind": "study",
+   "title": "Studied at LMU Munich",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1880,
+   "kind": "business",
+   "title": "Worked at LMU Munich (1880–1885)",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1885,
+   "kind": "business",
+   "title": "Worked at Kiel University (1885–1889)",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1885,
+   "kind": "business",
+   "title": "Role: professor (from 1885)",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1887,
+   "kind": "life",
+   "title": "Married Marie Merck",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1889,
+   "kind": "business",
+   "title": "Worked at Frederick William University Berlin (1889–1927)",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1908,
+   "kind": "business",
+   "title": "Role: Geheimrat (from 1908)",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1914,
+   "kind": "life",
+   "title": "Award: Helmholtz Medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1915,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Award: honorary member of the Physics Association (Frankfurt am Main, Germany)",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Liebig Medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1925,
+   "kind": "life",
+   "title": "Award: Bavarian Maximilian Order for Science and Art",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1927,
+   "kind": "life",
+   "title": "Award: Lorentz Medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1927,
+   "kind": "life",
+   "title": "Award: Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1928,
+   "kind": "life",
+   "title": "Award: Adlerschild des Deutschen Reiches",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Guthrie Lecture",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Goethe Medal for Art and Science",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1933,
+   "kind": "life",
+   "title": "Award: Harnack medal",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Goethe Prize of the City of Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Frederick William University Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Humboldt-Universität zu Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Athens",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Glasgow",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Technical University of Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Wilhelm von Planck",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Emma Karoline Patzig",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kiel",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Munich",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Philipp Ludwig von Seidel",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Gustav Bauer",
+   "source": "https://www.wikidata.org/wiki/Q9021"
+  }
+ ]
+}

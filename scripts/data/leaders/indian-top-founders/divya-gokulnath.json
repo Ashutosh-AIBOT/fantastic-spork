@@ -1,0 +1,34 @@
+{
+ "name": "Divya Gokulnath",
+ "role": "Co-founder of BYJU'S",
+ "country": "India",
+ "wikidata": "Q106122307",
+ "wikipedia": "Divya Gokulnath",
+ "about": "Divya Gokulnath is an Indian entrepreneur and educator who is the co-founder of Byju's, an educational technology company founded in 2011 in Bangalore, India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Divya_Gokulnath",
+ "handles": {
+  "x": "tweetdivya",
+  "instagram": "divyagokulnath",
+  "linkedin": "divya-gokulnath"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q106122307"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at The Frank Anthony Public School, Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q106122307"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Byju Raveendran",
+   "source": "https://www.wikidata.org/wiki/Q106122307"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "name": "Mahatma Gandhi",
+ "role": "Leader of India's independence movement",
+ "country": "India",
+ "wikidata": "Q1001",
+ "wikipedia": "Mahatma Gandhi",
+ "about": "Mohandas Karamchand Gandhi was an Indian lawyer, anti-colonial nationalist, and political ethicist who employed nonviolent resistance to lead the successful campaign for India's independence from British rule, and whose legacy would later inspire movements for civil rights and freedom across the world. The honorific Mahātmā, first applied to him in 1914 in South Africa, is now used throughout the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1869,
+   "kind": "life",
+   "title": "Born in Porbandar",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "year": 1877,
+   "kind": "study",
+   "title": "Studied at Mahatma Gandhi Museum",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "year": 1883,
+   "kind": "life",
+   "title": "Married Kasturba Gandhi",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "year": 1888,
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Inner Temple",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Samaldas Arts College",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of O. R. Tambo",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Queen's South Africa Medal",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Natal Native Rebellion Medal",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Kaisar-i-Hind Medal",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Karamchand Uttamchand Gandhi",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Putlibai Karamchand Gandhi",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in London",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in India",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in South Africa",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Shrimad Rajchandra",
+   "source": "https://www.wikidata.org/wiki/Q1001"
+  }
+ ]
+}

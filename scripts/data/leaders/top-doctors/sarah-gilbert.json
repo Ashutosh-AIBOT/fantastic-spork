@@ -1,0 +1,87 @@
+{
+ "name": "Sarah Gilbert",
+ "role": "Vaccinologist, Oxford COVID-19 vaccine",
+ "country": "UK",
+ "wikidata": "Q30513802",
+ "wikipedia": "Sarah Gilbert",
+ "about": "Dame Sarah Catherine Gilbert is an English vaccinologist who is a Professor of Vaccinology at the University of Oxford and co-founder of Vaccitech. She specialises in the development of vaccines against influenza and emerging viral pathogens. She led the development and testing of the universal flu vaccine, which underwent clinical trials in 2011.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sarah_Gilbert",
+ "handles": {
+  "website": "https://www.jenner.ac.uk/team/sarah-gilbert",
+  "linkedin": "sarah-gilbert-2815b015"
+ },
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Born in Kettering",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 1986,
+   "kind": "study",
+   "title": "Studied at University of Hull",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Dame Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Erna Hamburger Prize",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Fellow of the Academy of Medical Sciences",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Freedom of the City of London",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of East Anglia",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q30513802"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "name": "Andrew Ng",
+ "role": "Co-founder of Coursera",
+ "country": "USA",
+ "wikidata": "Q2846695",
+ "wikipedia": "Andrew Ng",
+ "about": "Andrew Yan-Tak Ng is a British-American computer scientist and technology entrepreneur focusing on machine learning and artificial intelligence (AI). Ng was a cofounder and head of Google Brain and was the former Chief Scientist at Baidu.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Andrew_Ng",
+ "handles": {
+  "website": "http://www.andrewng.org/",
+  "x": "AndrewYNg",
+  "facebook": "andrew.ng.96",
+  "linkedin": "andrewyng"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in London",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "year": 1993,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Worked at Stanford University (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: IJCAI Computers and Thought Award",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Worked at Google (2011–2012)",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Worked at Baidu (2014–2017)",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Married Carol Reiley",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Carnegie Mellon University",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Raffles Institution",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Coursera",
+   "source": "https://www.wikidata.org/wiki/Q2846695"
+  }
+ ]
+}

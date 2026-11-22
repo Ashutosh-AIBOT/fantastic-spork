@@ -1,0 +1,29 @@
+{
+ "name": "Andreas Antonopoulos",
+ "role": "Bitcoin author and educator",
+ "country": "Greece",
+ "wikidata": "Q18352176",
+ "wikipedia": "Andreas Antonopoulos",
+ "about": "Andreas Markos Antonopoulos is a British-Greek early bitcoin advocate, tech entrepreneur, and author. He is a host on the Speaking of Bitcoin podcast and a teaching fellow for the M.Sc. Digital Currencies at the University of Nicosia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Andreas_Antonopoulos",
+ "handles": {
+  "website": "https://antonopoulos.com/",
+  "x": "aantonop",
+  "mastodon": "aantonop@mastodon.cloud"
+ },
+ "timeline": [
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q18352176"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q18352176"
+  }
+ ]
+}

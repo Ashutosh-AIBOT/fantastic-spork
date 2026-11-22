@@ -1,0 +1,35 @@
+{
+ "name": "Peter Lynch",
+ "role": "Former manager of the Magellan Fund",
+ "country": "USA",
+ "wikidata": "Q1156395",
+ "wikipedia": "Peter Lynch",
+ "about": "Peter Lynch is an American investor, mutual fund manager, author and philanthropist. As the manager of the Magellan Fund at Fidelity Investments between 1977 and 1990, Lynch averaged a 29.2% annual return, consistently outperforming S&P 500 stock market index and making it the best-performing mutual fund in the world. During his 13-year tenure, assets under management increased from US$18 million to $14 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peter_Lynch",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Born in Newton",
+   "source": "https://www.wikidata.org/wiki/Q1156395"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at The Wharton School",
+   "source": "https://www.wikidata.org/wiki/Q1156395"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Boston College",
+   "source": "https://www.wikidata.org/wiki/Q1156395"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Fidelity Investments",
+   "source": "https://www.wikidata.org/wiki/Q1156395"
+  }
+ ]
+}

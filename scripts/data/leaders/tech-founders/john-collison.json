@@ -1,0 +1,42 @@
+{
+ "name": "John Collison",
+ "role": "Co-founder of Stripe",
+ "country": "Ireland",
+ "wikidata": "Q16233063",
+ "wikipedia": "John Collison",
+ "about": "John Collison is an Irish entrepreneur. He is the president of Stripe, which he co-founded in 2010 with his brother Patrick. Collison was the youngest self-made billionaire in 2016. As of 2026, according to Bloomberg Billionaires Index, his net worth is estimated at US$9.3 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/John_Collison",
+ "handles": {
+  "website": "http://www.johncollison.ie/",
+  "x": "collision",
+  "instagram": "johncollison",
+  "facebook": "John Collison",
+  "linkedin": "johnbcollison"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Born in Limerick",
+   "source": "https://www.wikidata.org/wiki/Q16233063"
+  },
+  {
+   "year": 2009,
+   "kind": "study",
+   "title": "Studied at Harvard University (2009–2010)",
+   "source": "https://www.wikidata.org/wiki/Q16233063"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Denis Collison",
+   "source": "https://www.wikidata.org/wiki/Q16233063"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q16233063"
+  }
+ ]
+}

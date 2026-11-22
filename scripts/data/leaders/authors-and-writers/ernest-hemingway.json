@@ -1,0 +1,131 @@
+{
+ "name": "Ernest Hemingway",
+ "role": "Author of The Old Man and the Sea",
+ "country": "USA",
+ "wikidata": "Q23434",
+ "wikipedia": "Ernest Hemingway",
+ "about": "Ernest Miller Hemingway was an American novelist, short-story writer, and journalist. Known for an economical, understated style that influenced later 20th-century writers, he has been romanticized for his adventurous lifestyle and outspoken, blunt public image. Some of his seven novels, six short-story collections and two non-fiction works have become classics of American literature, and he was awarded the 1954 Nobel Prize in Literature.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ernest_Hemingway",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1899,
+   "kind": "life",
+   "title": "Born in Oak Park",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1917,
+   "kind": "life",
+   "title": "Award: Medal of Military Valour",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Married Hadley Richardson",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1927,
+   "kind": "life",
+   "title": "Married Pauline Pfeiffer",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Married Martha Gellhorn",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Married Mary Welsh Hemingway",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Bronze Star Medal",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Pulitzer Prize for Fiction",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Bancarella Literary Prize",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: National Order of Merit Carlos Manuel de Céspedes",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Florida Artists Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Oak Park and River Forest High School",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at James F. Byrnes High School",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commemorative Medal for the Italo-Austrian War 1915-1918",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Clarence Hemingway",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Grace Hall Hemingway",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Key West",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Ketchum",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Ernest Hemingway House",
+   "source": "https://www.wikidata.org/wiki/Q23434"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "name": "Ravi Shankar",
+ "role": "Sitar player",
+ "country": "India",
+ "wikidata": "Q103774",
+ "wikipedia": "Ravi Shankar",
+ "about": "Pandit Ravi Shankar was an Indian sitarist and composer. Ravi Shankar was born in Banaras. A sitar virtuoso, he was, together with sarod virtuoso Ali Akbar Khan, among the most prominent exponents of Hindustani classical music in the second half of the 20th century, and played a major role in bringing Indian classical music to international audiences. Shankar influenced many musicians in India and throughout the world. He was awarded India's highest civilian honour, the Bharat Ratna, in 1999. He is also the father of American singer Norah Jones and British-American musician and sitar player Anoushka Shankar.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ravi_Shankar",
+ "handles": {
+  "website": "http://www.ravishankar.org"
+ },
+ "timeline": [
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Born in Varanasi",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1941,
+   "kind": "life",
+   "title": "Married Annapurna Devi",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Sangeet Natak Akademi Award",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Art",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Chamber Music Performance",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Fukuoka Asian Culture Prize",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Ramon Magsaysay Award",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Praemium Imperiale",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Polar Music Prize",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Global Music Album",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Tagore Award",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Role: member of Rajya Sabha",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Banga Bibhushan",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: James Parks Morton Interfaith Award",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Global Music Album",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Sangeet Natak Akademi",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Varanasi",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Encinitas",
+   "source": "https://www.wikidata.org/wiki/Q103774"
+  }
+ ]
+}

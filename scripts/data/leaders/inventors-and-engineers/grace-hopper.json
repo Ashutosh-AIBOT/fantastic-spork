@@ -1,0 +1,243 @@
+{
+ "name": "Grace Hopper",
+ "role": "Compiler pioneer",
+ "country": "USA",
+ "wikidata": "Q11641",
+ "wikipedia": "Grace Hopper",
+ "about": "Grace Brewster Hopper was an American computer scientist, mathematician, and United States Navy rear admiral. She was a pioneer of computer programming. Hopper was the first to devise the theory of machine-independent programming languages, and used this theory to develop the FLOW-MATIC programming language, which was a major influence on COBOL, an early high-level programming language still in use today. She was also one of the first programmers on the Harvard Mark I computer. She is credited with writing the first computer manual, \"A Manual of Operation for the Automatic Sequence Controlled Calculator\", and is often credited with creating the first compiler.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Grace_Hopper",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1906,
+   "kind": "life",
+   "title": "Born in New York City",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1923,
+   "kind": "study",
+   "title": "Studied at Wardlaw-Hartridge School (1923–1924)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1924,
+   "kind": "study",
+   "title": "Studied at Vassar College (1924–1928)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1928,
+   "kind": "study",
+   "title": "Studied at Yale University (1928–1930)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Married Vincent Foster Hopper",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1931,
+   "kind": "business",
+   "title": "Worked at Vassar College (1931–1943)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1934,
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1943,
+   "kind": "business",
+   "title": "Worked at Bureau of Ships (1943–1949)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1949,
+   "kind": "business",
+   "title": "Worked at Eckert–Mauchly Computer Corporation (1949–1971)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1950,
+   "kind": "business",
+   "title": "Worked at Remington Rand (1950–1955)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Worked at Sperry Corporation (1955–1966)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Society of Women Engineers Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1966,
+   "kind": "business",
+   "title": "Worked at Naval Sea Systems Command (1966–1986)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Harry H. Goode Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Wilbur Cross Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Legionnaire of Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Distinguished Fellow of the British Computer Society",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Fellow of the British Computer Society",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: W. Wallace McDowell Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: ACM Distinguished Service Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Ada Lovelace Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Defense Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1986,
+   "kind": "business",
+   "title": "Worked at Digital Equipment Corporation (1986–1990)",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Computer History Museum Fellow",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Washington Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: IEEE Emanuel R. Piore Award",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: National Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: American Campaign Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Award: World War II Victory Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Meritorious Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Defense Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Armed Forces Reserve Medal",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Walter Fletcher Murray",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mary Campbell van Horne",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Howard Engstrom",
+   "source": "https://www.wikidata.org/wiki/Q11641"
+  }
+ ]
+}

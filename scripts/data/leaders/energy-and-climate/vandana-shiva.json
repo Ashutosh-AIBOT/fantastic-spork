@@ -1,0 +1,130 @@
+{
+ "name": "Vandana Shiva",
+ "role": "Environmental activist",
+ "country": "India",
+ "wikidata": "Q235451",
+ "wikipedia": "Vandana Shiva",
+ "about": "Vandana Shiva is an Indian scholar, environmental activist, food sovereignty advocate, ecofeminist and anti-globalization author. Based in Delhi, Shiva has written more than 20 books. She is often referred to as \"Gandhi of grain\" for her activism associated with the anti-GMO movement.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vandana_Shiva",
+ "handles": {
+  "website": "http://www.vandanashiva.com",
+  "youtubeChannelId": "UCtIFurmp3Wo20cyKe_Ol16w",
+  "x": "drvandanashiva"
+ },
+ "timeline": [
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Born in Dehradun",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Right Livelihood Award",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Blue Planet Award",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: LennonOno Grant for Peace",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Sydney Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Paris Nanterre University",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Thomas Merton Award",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Fukuoka Asian Culture Prize",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: The Glass of Reason",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MIDORI Prize for Biodiversity",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Pompeu Fabra University",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Western Ontario",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Panjab University",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Guelph",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Mary's Convent High School",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Indian Institute of Science, Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Indian Institute of Management Amritsar",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctorate from University of Toronto",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctorate from university of Florence",
+   "source": "https://www.wikidata.org/wiki/Q235451"
+  }
+ ]
+}

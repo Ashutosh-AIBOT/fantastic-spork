@@ -1,0 +1,95 @@
+{
+ "name": "Grigori Perelman",
+ "role": "Proved the Poincaré conjecture",
+ "country": "Russia",
+ "wikidata": "Q117346",
+ "wikipedia": "Grigori Perelman",
+ "about": "Grigori Yakovlevich Perelman is a Russian mathematician and geometer who is known for his contributions to the fields of geometric analysis, Riemannian geometry, and geometric topology. In 2005, Perelman resigned from his research post in Steklov Institute of Mathematics. In 2006, he said that he had quit professional mathematics because he was disappointed in the ethical standards in the field. He lives in seclusion in Saint Petersburg and has declined requests for interviews since 2006.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Grigori_Perelman",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Born in Saint Petersburg",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "year": 1982,
+   "kind": "study",
+   "title": "Studied at Mathematics and Mechanics Faculty, St. Petersburg State University (1982–1987)",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: EMS Prize",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Worked at St. Petersburg Department of Steklov Institute of Mathematics of Russian Academy of Sciences (until 2005)",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Fields medal",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Millennium Problems",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Saint Petersburg Lyceum 239",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Saint Petersburg State University",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Courant Institute School of Mathematics, Computing, and Data Science",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stony Brook University",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Yakov Perelman",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lyubov Steingolts",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kupchino",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Aleksandr Aleksandrov",
+   "source": "https://www.wikidata.org/wiki/Q117346"
+  }
+ ]
+}

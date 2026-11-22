@@ -1,0 +1,144 @@
+{
+ "name": "Mark Zuckerberg",
+ "role": "Co-founder and CEO of Meta",
+ "country": "USA",
+ "wikidata": "Q36215",
+ "wikipedia": "Mark Zuckerberg",
+ "about": "Mark Elliot Zuckerberg is an American businessman, webmaster, and programmer who co-founded the social media service Facebook and its parent company Meta Platforms. He is its chairman, chief executive officer (CEO), and controlling shareholder.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+ "handles": {
+  "youtubeChannelId": "UCTGbeZAPPifbLC8JKAZvlYA",
+  "x": "finkd",
+  "instagram": "zuck",
+  "facebook": "zuck"
+ },
+ "timeline": [
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Born in White Plains",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2002,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Worked at Meta Platforms (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: BigBrotherAwards",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Married Priscilla Chan",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Axel Springer Award",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 69.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q36215",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 62.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q36215",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Phillips Exeter Academy",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Ardsley High School",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Johns Hopkins Center for Talented Youth",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Mercy University",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at New York Medical College",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Innovators Under 35",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Edwardes Zuckerberg",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Karen Kempner",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q36215"
+  }
+ ]
+}

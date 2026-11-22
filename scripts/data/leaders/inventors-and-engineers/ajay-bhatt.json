@@ -1,0 +1,41 @@
+{
+ "name": "Ajay Bhatt",
+ "role": "Co-inventor of USB",
+ "country": "India",
+ "wikidata": "Q2671553",
+ "wikipedia": "Ajay Bhatt",
+ "about": "Ajay V. Bhatt is an Indian-American computer architect who produced several widely used technologies, including USB, Platform Power Management architecture, and various other chipsets.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ajay_Bhatt",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Born in Vadodara",
+   "source": "https://www.wikidata.org/wiki/Q2671553"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: European Inventor Award",
+   "source": "https://www.wikidata.org/wiki/Q2671553"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Maharaja Sayajirao University of Baroda",
+   "source": "https://www.wikidata.org/wiki/Q2671553"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at City University of New York",
+   "source": "https://www.wikidata.org/wiki/Q2671553"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Oregon",
+   "source": "https://www.wikidata.org/wiki/Q2671553"
+  }
+ ]
+}

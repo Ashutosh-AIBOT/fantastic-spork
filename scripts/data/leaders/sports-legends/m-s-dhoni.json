@@ -1,0 +1,70 @@
+{
+ "name": "M. S. Dhoni",
+ "role": "Cricketer and former India captain",
+ "country": "India",
+ "wikidata": "Q470774",
+ "wikipedia": "MS Dhoni",
+ "about": "Mahendra Singh Dhoni is an Indian former cricketer who played as a right-handed batter and a wicket-keeper. Widely regarded as one of the most prolific wicket-keeper batsmen and captains, he represented the Indian cricket team and was the captain of the team in limited overs formats from 2007 to 2017 and in Test cricket from 2008 to 2014. Dhoni has captained the most number of international matches and is the most successful Indian captain. He has led India to victory in the 2007 ICC World Twenty20, the 2011 Cricket World Cup, and the 2013 ICC Champions Trophy, being the only captain to win three different limited overs ICC tournaments. He also led the teams that won the Asia Cup in 2010 and 2016, and was a member of the title-winning squad in 2018.",
+ "aboutSource": "https://en.wikipedia.org/wiki/MS_Dhoni",
+ "handles": {
+  "website": "http://www.dhoniworld.com",
+  "x": "MSDhoni",
+  "instagram": "mahi7781",
+  "facebook": "MSDhoni"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Ranchi",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Major Dhyan Chand Khel Ratna Award in Sports and Games",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Married Sakshi Dhoni",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: CNN-News18 Indian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: ICC World ODI XI",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Jawahar Vidya Mandir",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Shri in Sports",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Jharkhand",
+   "source": "https://www.wikidata.org/wiki/Q470774"
+  }
+ ]
+}

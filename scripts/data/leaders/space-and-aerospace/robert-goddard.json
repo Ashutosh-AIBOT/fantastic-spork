@@ -1,0 +1,27 @@
+{
+ "name": "Robert Goddard",
+ "role": "Father of modern rocketry",
+ "country": "USA",
+ "wikidata": "Q749498",
+ "wikipedia": "Robert Goddard (novelist)",
+ "about": "Robert William Goddard is an English novelist.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robert_Goddard_(novelist)",
+ "handles": {
+  "website": "http://www.robertgoddardbooks.co.uk"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Fareham",
+   "source": "https://www.wikidata.org/wiki/Q749498"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Peterhouse",
+   "source": "https://www.wikidata.org/wiki/Q749498"
+  }
+ ]
+}

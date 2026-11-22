@@ -1,0 +1,52 @@
+{
+ "name": "Arthur Mensch",
+ "role": "CEO of Mistral AI",
+ "country": "France",
+ "wikidata": "Q123758735",
+ "wikipedia": "Arthur Mensch",
+ "about": "Arthur Mensch is a French artificial intelligence researcher and entrepreneur, best known as the co-founder and CEO of the Paris-based AI company Mistral AI. He is one of the most prominent figures in Europe's AI ecosystem and is often cited in debates on AI policy, sovereign technology, and open models.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Arthur_Mensch",
+ "handles": {
+  "github": "arthurmensch",
+  "x": "arthurmensch",
+  "linkedin": "arthur-mensch"
+ },
+ "timeline": [
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Born in Sèvres",
+   "source": "https://www.wikidata.org/wiki/Q123758735"
+  },
+  {
+   "year": 2016,
+   "kind": "study",
+   "title": "Studied at Télécom Paris",
+   "source": "https://www.wikidata.org/wiki/Q123758735"
+  },
+  {
+   "year": 2018,
+   "kind": "study",
+   "title": "Studied at Paris-Saclay University",
+   "source": "https://www.wikidata.org/wiki/Q123758735"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Knight of the National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q123758735"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at École polytechnique",
+   "source": "https://www.wikidata.org/wiki/Q123758735"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Mistral AI",
+   "source": "https://www.wikidata.org/wiki/Q123758735"
+  }
+ ]
+}

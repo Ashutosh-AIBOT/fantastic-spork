@@ -1,0 +1,46 @@
+{
+ "name": "Chetan Bhagat",
+ "role": "Novelist",
+ "country": "India",
+ "wikidata": "Q46926",
+ "wikipedia": "Chetan Bhagat",
+ "about": "Chetan Prakash Bhagat is an Indian author, columnist, screenwriter, and YouTuber. He was included in Time magazine's list of the 100 Most Influential People in the World in 2010. Several of his novels have been adapted into films, including One Night at the Call Center, Half Girlfriend, 2 states, 3 Idiots.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Chetan_Bhagat",
+ "handles": {
+  "website": "http://www.chetanbhagat.com",
+  "x": "chetan_bhagat"
+ },
+ "timeline": [
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Born in Delhi",
+   "source": "https://www.wikidata.org/wiki/Q46926"
+  },
+  {
+   "year": 1995,
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Delhi",
+   "source": "https://www.wikidata.org/wiki/Q46926"
+  },
+  {
+   "year": 1997,
+   "kind": "study",
+   "title": "Studied at Indian Institute of Management Ahmedabad",
+   "source": "https://www.wikidata.org/wiki/Q46926"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: CNN-News18 Indian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q46926"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Goldman Sachs",
+   "source": "https://www.wikidata.org/wiki/Q46926"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "name": "Satya Nadella",
+ "role": "Cloud computing leader",
+ "country": "India",
+ "wikidata": "Q7426870",
+ "wikipedia": "Satya Nadella",
+ "about": "Satya Narayana Nadella is an Indian-American business executive. He is the chairman and chief executive officer (CEO) of Microsoft, succeeding Steve Ballmer in 2014 as CEO and John W. Thompson in 2021 as chairman. Before becoming CEO, he was the executive vice president of Microsoft's cloud and enterprise group, responsible for building and running the company's computing platforms.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Satya_Nadella",
+ "handles": {
+  "website": "https://news.microsoft.com/exec/satya-nadella/",
+  "x": "satyanadella",
+  "linkedin": "satya-nadella-3145136"
+ },
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Born in Hyderabad",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 1992,
+   "kind": "business",
+   "title": "Worked at Microsoft (from 1992)",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: CNN-News18 Indian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Pravasi Bharatiya Samman",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Trade & Industry",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Axel Springer Award",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Manipal Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Wisconsin–Milwaukee",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Booth School of Business",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Mangalore University",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Manipal Academy of Higher Education",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Sun Microsystems",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Bukkapuram Nadella Yugandhar",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bellevue",
+   "source": "https://www.wikidata.org/wiki/Q7426870"
+  }
+ ]
+}

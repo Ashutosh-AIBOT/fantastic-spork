@@ -1,0 +1,266 @@
+{
+ "name": "Hayao Miyazaki",
+ "role": "Animator and director",
+ "country": "Japan",
+ "wikidata": "Q55400",
+ "wikipedia": "Hayao Miyazaki",
+ "about": "Hayao Miyazaki  is a Japanese animator, filmmaker, and manga artist. He co-founded Studio Ghibli and serves as its honorary chairman. Throughout his career, Miyazaki has attained international acclaim as a masterful storyteller and creator of Japanese animated feature films, and is widely regarded as one of the greatest and most accomplished filmmakers in the history of animation.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hayao_Miyazaki",
+ "handles": {
+  "website": "https://www.ghibli.jp"
+ },
+ "timeline": [
+  {
+   "year": 1941,
+   "kind": "life",
+   "title": "Born in Bunkyō-ku",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1963,
+   "kind": "study",
+   "title": "Studied at Gakushuin University",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1963,
+   "kind": "business",
+   "title": "Worked at Toei Animation (1963–1971)",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Married Akemi Ōta",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1971,
+   "kind": "business",
+   "title": "Worked at Shin-Ei Animation (1971–1970)",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1973,
+   "kind": "business",
+   "title": "Worked at Nippon Animation (1973–1978)",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Worked at TMS Entertainment (1979–1984)",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1984,
+   "kind": "business",
+   "title": "Worked at Nibariki (1984–2016)",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Worked at Studio Ghibli (from 1985)",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Seiun Award for Best Comic",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Winsor McCay Award",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Nikkan Sports Film Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Japan Academy Prize for Picture of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Shiba Ryotaro Prize",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Kikuchi Kan Prize",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Asahi Prize",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Los Angeles Film Critics Association Award for Best Animated Film",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Golden Bear",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Annie Award for Directing in a Feature Production",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Annie Award for Writing in a Feature Production",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Japan Academy Prize for Picture of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Feature",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Golden Lion for Lifetime Achievement",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Nebula Award for Best Script",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: The Jim Henson Creativity Honor",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Japan Academy Prize for Animation of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Inkpot Award",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Person of Cultural Merit",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Japan Academy Prize for Animation of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Academy Honorary Award",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Science Fiction and Fantasy Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Will Eisner Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Animated Feature Film",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: British Academy Film Awards",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Feature",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Toyotama High School, Tokyo",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Suginami Ward Omiya Junior High School",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Tokuma Memorial Cultural Foundation for Animation",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ghibli Museum",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Chevalier des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Katsuji Miyazaki",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tokorozawa",
+   "source": "https://www.wikidata.org/wiki/Q55400"
+  }
+ ]
+}

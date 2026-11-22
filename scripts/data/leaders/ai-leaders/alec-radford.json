@@ -1,0 +1,55 @@
+{
+ "name": "Alec Radford",
+ "role": "Researcher behind GPT and CLIP",
+ "country": "USA",
+ "wikidata": "Q29180956",
+ "wikipedia": "Alec Radford",
+ "about": "Alec Radford is an American artificial intelligence researcher. He worked at OpenAI from 2016 to 2024.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alec_Radford",
+ "handles": {
+  "website": "https://newmu.github.io/",
+  "youtubeChannelId": "UC9fDDsyBR1KT4VKwfog6Dkg",
+  "github": "Newmu",
+  "x": "AlecRad",
+  "facebook": "Alec.Radford",
+  "linkedin": "alecradford"
+ },
+ "timeline": [
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q29180956"
+  },
+  {
+   "year": 2007,
+   "kind": "study",
+   "title": "Studied at Cistercian Preparatory School (2007–2011)",
+   "source": "https://www.wikidata.org/wiki/Q29180956"
+  },
+  {
+   "year": 2011,
+   "kind": "study",
+   "title": "Studied at Franklin W. Olin College of Engineering (2011–2016)",
+   "source": "https://www.wikidata.org/wiki/Q29180956"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Worked at OpenAI (2016–2024)",
+   "source": "https://www.wikidata.org/wiki/Q29180956"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Eagle Scout",
+   "source": "https://www.wikidata.org/wiki/Q29180956"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Coppell",
+   "source": "https://www.wikidata.org/wiki/Q29180956"
+  }
+ ]
+}

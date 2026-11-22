@@ -1,0 +1,58 @@
+{
+ "name": "Nandan Nilekani",
+ "role": "Aadhaar and UPI architect",
+ "country": "India",
+ "wikidata": "Q1391255",
+ "wikipedia": "Nandan Nilekani",
+ "about": "Nandan Mohanrao Nilekani is an Indian entrepreneur. He co-founded Infosys and is the non-executive chairman of Infosys replacing R Seshasayee and Ravi Venkatesan, who were the co-chairs of the board, on 24 August 2017. After the exit of Vishal Sikka, Nilekani was appointed non-executive chairman of the board effective 24 August 2017.\nHe was the chairman of the Unique Identification Authority of India (UIDAI). After a successful career at Infosys, he headed the Government of India's technology committee, TAGUP. He is a member of Indian National Congress but not active in politics as of 2019. As of October 2025, he is the 100th richest person in India with a net worth of US$3.2 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nandan_Nilekani",
+ "handles": {
+  "website": "http://www.nandannilekani.in",
+  "x": "NandanNilekani"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Vanivilas Women and Children Hospital",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Bombay",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bishop Cotton Boys' School",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at IGATE Patni",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Infosys limited",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Science & Engineering",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Rohini Nilekani",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q1391255"
+  }
+ ]
+}

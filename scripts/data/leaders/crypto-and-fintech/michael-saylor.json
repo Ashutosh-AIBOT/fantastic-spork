@@ -1,0 +1,74 @@
+{
+ "name": "Michael Saylor",
+ "role": "Executive chairman of Strategy, Bitcoin advocate",
+ "country": "USA",
+ "wikidata": "Q6831501",
+ "wikipedia": "Michael J. Saylor",
+ "about": "Michael Jerry Saylor is an American entrepreneur and billionaire business executive. He is the executive chairman and co-founder of Strategy Inc., formerly known as MicroStrategy, a company that provides business intelligence, mobile software, and cloud-based services.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_J._Saylor",
+ "handles": {
+  "website": "https://michael.com",
+  "youtubeChannelId": "UCv5RVn8Zse4SHEg1yvAsJMg",
+  "x": "saylor",
+  "instagram": "michael_saylor",
+  "facebook": "michaelp.saylor",
+  "linkedin": "mjsaylor",
+  "tiktok": "michaelsaylor"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Lincoln",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Worked at Strategy (from 1989)",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Role: chief executive officer (1989–2022)",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Role: chairperson (from 1989)",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: executive chairperson (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 8.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q6831501",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at MIT Sloan School of Management",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Fairborn High School",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Entrepreneur of the Year",
+   "source": "https://www.wikidata.org/wiki/Q6831501"
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "name": "David Attenborough",
+ "role": "Natural history broadcaster",
+ "country": "UK",
+ "wikidata": "Q183337",
+ "wikipedia": "David Attenborough",
+ "about": "Sir David Frederick Attenborough is an English broadcaster, naturalist and writer. His presenting career began as host of Zoo Quest in 1954, and has spanned seven decades; it includes the nine documentary series forming The Life Collection, Natural World, Wildlife on One, the Planet Earth franchise, The Blue Planet and Frozen Planet. He is the only person to have won BAFTA Awards in black-and-white, colour, high-definition, 3D and 4K resolution. Over his life, he has collected dozens of honorary degrees and awards, including three Primetime Emmy Awards for Outstanding Narrator and one Daytime Emmy Award for Outstanding Daytime Personality – Non-Daily.",
+ "aboutSource": "https://en.wikipedia.org/wiki/David_Attenborough",
+ "handles": {
+  "youtubeChannelId": "UC3p3WtGCfeVRvt3ytWNHQAg",
+  "x": "SirDavidBBC",
+  "instagram": "davidattenborough"
+ },
+ "timeline": [
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Born in Isleworth",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Married Jane Elizabeth Ebsworth Oriel",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1951,
+   "kind": "business",
+   "title": "Worked at British Broadcasting Corporation (from 1951)",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Cherry Kearton Medal and Award",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Kalinga Prize",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Founder’s Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Commander of the Royal Victorian Order",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Antwerp",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Natural World Book Prize",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Fellow of the Zoological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Edinburgh Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Fellow of the Linnean Society of London",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: International Cosmos Prize",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Biology",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Michael Faraday Prize",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Caird Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: CIEEM Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Linnean Tercentenary Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Fellow of the Society of Antiquaries",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Corresponding Member of the Australian Academy of Science",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Social Sciences",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Fonseca Prize",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Bodley Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Entomological Society",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Narrator",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Narrator",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Crystal Award",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Narrator",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Champions of the Earth",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Clare College",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Wyggeston Grammar School for Boys",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary member of the British Ecological Society",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Scottish Geographical Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Livingstone Medal",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Emmy Award",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Zoological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Silver Medal of the Zoological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Michael and Saint George",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of Honour",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Royal Victorian Order",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Frederick Attenborough",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mary Clegg",
+   "source": "https://www.wikidata.org/wiki/Q183337"
+  }
+ ]
+}

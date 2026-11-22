@@ -1,0 +1,105 @@
+{
+ "name": "Mike Tyson",
+ "role": "Boxer",
+ "country": "USA",
+ "wikidata": "Q79031",
+ "wikipedia": "Mike Tyson",
+ "about": "Michael Gerard Tyson is an American former professional boxer who competed between 1985 and 2024. Nicknamed \"Iron Mike\" and \"Kid Dynamite\" in his early career, and later known as \"the Baddest Man on the Planet\", Tyson is widely regarded as one of the greatest heavyweight boxers of all time, and one of the most intimidating men in boxing history. He reigned as the undisputed world heavyweight champion from 1987 to 1990.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mike_Tyson",
+ "handles": {
+  "website": "http://www.miketyson.com/",
+  "youtubeChannelId": "UCdtNjOwfQpgVK0FyOeLyzrg",
+  "x": "MikeTyson",
+  "instagram": "miketyson",
+  "facebook": "miketyson",
+  "tiktok": "miketyson"
+ },
+ "timeline": [
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: The Ring magazine Prospect of the Year",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Sugar Ray Robinson Award",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Sugar Ray Robinson Award",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Married Robin Givens",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: International Boxing Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: WWE Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: WBC World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBC World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IBF World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBA World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBA World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: The Ring World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q79031"
+  }
+ ]
+}

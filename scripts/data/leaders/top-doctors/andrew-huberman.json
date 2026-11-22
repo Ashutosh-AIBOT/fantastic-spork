@@ -1,0 +1,61 @@
+{
+ "name": "Andrew Huberman",
+ "role": "Neuroscientist and health educator",
+ "country": "USA",
+ "wikidata": "Q26250970",
+ "wikipedia": "Andrew Huberman",
+ "about": "Andrew David Huberman is an American neuroscientist, author, and podcaster. He is an associate professor of neurobiology and ophthalmology at the Stanford University School of Medicine. He has been the host of the health and science-focused podcast Huberman Lab since 2021, and has a Google H-index of 46 with over 14,742 citations. Huberman has drawn criticism from scientists for promoting dietary supplements and for making poorly evidenced health claims.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Andrew_Huberman",
+ "handles": {
+  "website": "https://med.stanford.edu/profiles/andrew-huberman",
+  "x": "hubermanlab",
+  "linkedin": "andrew-huberman"
+ },
+ "timeline": [
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Born in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  },
+  {
+   "year": 2004,
+   "kind": "study",
+   "title": "Studied at University of California, Davis",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Worked at University of California, San Diego (2011–2015)",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Gunn High School",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Santa Barbara",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q26250970"
+  }
+ ]
+}

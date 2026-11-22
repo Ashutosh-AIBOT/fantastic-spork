@@ -12,9 +12,9 @@ describe('My Companies', () => {
     render(<NavModeButton />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
     const items = screen.getAllByRole('menuitemradio').map((b) => b.textContent!)
-    expect(items).toHaveLength(3); expect(items[0]).toContain('Home'); expect(items[1]).toContain('Working Space'); expect(items[2]).toContain('My Companies')
+    expect(items).toHaveLength(3); expect(items[0]).toContain('Home'); expect(items[1]).toContain('Working Space'); expect(items[2]).toContain('User Company')
     fireEvent.click(screen.getByTestId('nav-mode-companies'))
-    expect(useNavMode.getState().mode).toBe('companies'); expect(screen.getByTestId('nav-mode-btn').textContent).toContain('My Companies')
+    expect(useNavMode.getState().mode).toBe('companies'); expect(screen.getByTestId('nav-mode-btn').textContent).toContain('User Company')
   })
   it('in My Companies the company dropdown says Company, not Working Space', () => {
     useNavMode.setState({ mode: 'companies' })

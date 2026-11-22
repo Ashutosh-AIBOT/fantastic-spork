@@ -1,7 +1,7 @@
 import { parseLeaderSite } from './leader-facts'
 
 export type { LeadersFile, LeaderPerson, LeaderField } from './leader-data'
-export { loadLeaders } from './leader-data'
+export { loadCompanies, loadLeaders } from './leader-data'
 export { parseLeaderSite } from './leader-facts'
 
 /** A website of a leader's personal cards that has a reader of its own (the researched facts, the page views); the others are feeds read by the generic reader. */

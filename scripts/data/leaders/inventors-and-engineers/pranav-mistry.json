@@ -1,0 +1,52 @@
+{
+ "name": "Pranav Mistry",
+ "role": "Inventor of SixthSense",
+ "country": "India",
+ "wikidata": "Q2722796",
+ "wikipedia": "Pranav Mistry",
+ "about": "Pranav Mistry is an Indian computer scientist and inventor. He is the former president and CEO of STAR Labs. He is currently the founder and CEO of TWO, an Artificial Reality startup. He is best known for his work on SixthSense, Samsung Galaxy Gear and Project Beyond.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Pranav_Mistry",
+ "handles": {
+  "website": "https://www.pranavmistry.com/",
+  "youtubeChannelId": "UCjzMJaeneab9zI4AeUFuhzw",
+  "x": "pranavmistry",
+  "instagram": "pranavmistry",
+  "facebook": "prommet81",
+  "linkedin": "pranavmistry"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Palanpur",
+   "source": "https://www.wikidata.org/wiki/Q2722796"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Nirma University",
+   "source": "https://www.wikidata.org/wiki/Q2722796"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Bombay",
+   "source": "https://www.wikidata.org/wiki/Q2722796"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at MIT Media Lab",
+   "source": "https://www.wikidata.org/wiki/Q2722796"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Gujarat University",
+   "source": "https://www.wikidata.org/wiki/Q2722796"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Samsung Electronics",
+   "source": "https://www.wikidata.org/wiki/Q2722796"
+  }
+ ]
+}

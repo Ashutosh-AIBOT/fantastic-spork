@@ -1,0 +1,166 @@
+{
+ "name": "Leonardo DiCaprio",
+ "role": "Actor",
+ "country": "USA",
+ "wikidata": "Q38111",
+ "wikipedia": "Leonardo DiCaprio",
+ "about": "Leonardo Wilhelm DiCaprio is an American actor and film producer. Regarded as one of Hollywood’s defining leading men, his work spans character-driven cinema and major blockbusters across genres, exploring themes of ambition, corruption, and moral decline. He is the recipient of numerous accolades, including an Academy Award, an Actor Award, a BAFTA Award, an Emmy Award, a Silver Bear and three Golden Globes. With his starring films grossing $7 billion worldwide, he has placed eight times in annual rankings of the world's highest-paid actors.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio",
+ "handles": {
+  "youtubeChannelId": "UChlkJxkgWqVc11Cwuz1GSbg",
+  "x": "LeoDiCaprio",
+  "instagram": "leonardodicaprio",
+  "facebook": "LeonardoDiCaprio"
+ },
+ "timeline": [
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Born in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Silver Bear for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Silver Bear",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actor – Motion Picture Drama",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Chevalier des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Horatio Alger Award",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: AACTA Award for Best Actor in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: MTV Movie Award for Best Jaw Dropping Moment",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Alliance of Women Film Journalists Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2015,
+   "kind": "money",
+   "title": "Net worth estimate: 235.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q38111",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actor – Motion Picture Drama",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Actor in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Crystal Award",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at John Marshall High School",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Los Angeles Center for Enriched Studies",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at UCLA Lab School",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Young Actors Space",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "life",
+   "title": "Award: MTV Movie Award for Best Male Performance",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Screen Actors Guild Award for Outstanding Performance by a Male Actor in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "life",
+   "title": "Father: George DiCaprio",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Irmelin Indenbirken",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Battery Park City",
+   "source": "https://www.wikidata.org/wiki/Q38111"
+  }
+ ]
+}

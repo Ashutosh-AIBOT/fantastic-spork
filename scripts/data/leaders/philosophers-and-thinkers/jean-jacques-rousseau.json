@@ -1,0 +1,46 @@
+{
+ "name": "Jean-Jacques Rousseau",
+ "role": "Social contract, education",
+ "country": "Switzerland",
+ "wikidata": "Q6527",
+ "wikipedia": "Jean-Jacques Rousseau",
+ "about": "Jean-Jacques Rousseau was a Genevan philosophe, writer, and composer. His political philosophy was influential during the Age of Enlightenment, as well as during the French Revolution.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jean-Jacques_Rousseau",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1712,
+   "kind": "life",
+   "title": "Born in Geneva",
+   "source": "https://www.wikidata.org/wiki/Q6527"
+  },
+  {
+   "year": 1768,
+   "kind": "life",
+   "title": "Married Thérèse Levasseur",
+   "source": "https://www.wikidata.org/wiki/Q6527"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Isaac Rousseau",
+   "source": "https://www.wikidata.org/wiki/Q6527"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Suzanne Rousseau",
+   "source": "https://www.wikidata.org/wiki/Q6527"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Turin",
+   "source": "https://www.wikidata.org/wiki/Q6527"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Staffordshire",
+   "source": "https://www.wikidata.org/wiki/Q6527"
+  }
+ ]
+}

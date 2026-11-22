@@ -1,0 +1,130 @@
+{
+ "name": "Tasuku Honjo",
+ "role": "Cancer immunotherapy, Nobel laureate",
+ "country": "Japan",
+ "wikidata": "Q2395341",
+ "wikipedia": "Tasuku Honjo",
+ "about": "Tasuku Honjo  is a Japanese physician-scientist and immunologist. He won the 2018 Nobel Prize in Physiology or Medicine and is best known for his identification of programmed cell death protein 1 (PD-1). He is also known for his molecular identification of cytokines IL-4 and IL-5, as well as the discovery of activation-induced cytidine deaminase (AID) that is essential for class switch recombination and somatic hypermutation.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tasuku_Honjo",
+ "handles": {
+  "x": "HonjoTasuku"
+ },
+ "timeline": [
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Born in Kyoto",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Asahi Prize",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Imperial Prize of Japan Academy",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Person of Cultural Merit",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Robert Koch Prize",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Order of Culture",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Tang Prize",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: William B. Coley Award",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Keio Medical Science Prize",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Kyoto Prize in Basic Sciences",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Aix-Marseille University",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Kyoto University",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yamaguchi Prefectural Ube High School",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Tokyo",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Kyoto University",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Osaka",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Hirosaki University",
+   "source": "https://www.wikidata.org/wiki/Q2395341"
+  }
+ ]
+}

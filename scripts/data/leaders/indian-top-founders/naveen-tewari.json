@@ -1,0 +1,35 @@
+{
+ "name": "Naveen Tewari",
+ "role": "Founder of InMobi",
+ "country": "India",
+ "wikidata": "Q17078411",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "linkedin": "naveentewari"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q17078411"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Kanpur",
+   "source": "https://www.wikidata.org/wiki/Q17078411"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Kendriya Vidyalaya Sangathan",
+   "source": "https://www.wikidata.org/wiki/Q17078411"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q17078411"
+  }
+ ]
+}

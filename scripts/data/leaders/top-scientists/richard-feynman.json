@@ -1,0 +1,152 @@
+{
+ "name": "Richard Feynman",
+ "role": "Quantum electrodynamics, physics teacher",
+ "country": "USA",
+ "wikidata": "Q39246",
+ "wikipedia": "Richard Feynman",
+ "about": "Richard Phillips Feynman was an American theoretical physicist. He shared the 1965 Nobel Prize in Physics with Julian Schwinger and Shin'ichirō Tomonaga \"for their fundamental work in quantum electrodynamics (QED), with deep-ploughing consequences for the physics of elementary particles\".\nHe is also known for his work in the path integral formulation of quantum mechanics, the theory of the physics of the superfluidity of supercooled liquid helium, and the parton model. Feynman developed a pictorial representation scheme for the mathematical expressions describing the behavior of subatomic particles, which later became known as Feynman diagrams and remains widely used.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Richard_Feynman",
+ "handles": {
+  "website": "http://richardfeynman.com/"
+ },
+ "timeline": [
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Born in Queens",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1931,
+   "kind": "study",
+   "title": "Studied at Far Rockaway High School (1931–1935)",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1935,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology (1935–1939)",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1939,
+   "kind": "study",
+   "title": "Studied at Princeton University (1939–1942)",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1939,
+   "kind": "life",
+   "title": "Award: Putnam Fellow",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1941,
+   "kind": "business",
+   "title": "Worked at Manhattan Project (1941–1945)",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Married Arline Feynman",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1945,
+   "kind": "business",
+   "title": "Worked at Cornell University (1945–1950)",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1950,
+   "kind": "business",
+   "title": "Worked at California Institute of Technology (1950–1988)",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Albert Einstein Award",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Ernest Orlando Lawrence Award",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Oersted Medal",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Niels Bohr International Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Melville Arthur Feynman",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lucille Feynman",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Far Rockaway",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Alamos",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Altadena",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Abram Bader",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  },
+  {
+   "kind": "study",
+   "title": "Student of John Archibald Wheeler",
+   "source": "https://www.wikidata.org/wiki/Q39246"
+  }
+ ]
+}

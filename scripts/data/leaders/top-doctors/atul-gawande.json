@@ -1,0 +1,96 @@
+{
+ "name": "Atul Gawande",
+ "role": "Surgeon and author",
+ "country": "USA",
+ "wikidata": "Q2751383",
+ "wikipedia": "Atul Gawande",
+ "about": "Atul Atmaram Gawande is an American surgeon, writer, and public health researcher. He practices general and endocrine surgery at Brigham and Women's Hospital in Boston, Massachusetts. He is a professor in the Department of Health Policy and Management at the Harvard T.H. Chan School of Public Health and the Samuel O. Thier Professor of Surgery at Harvard Medical School.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Atul_Gawande",
+ "handles": {
+  "website": "http://atulgawande.com/",
+  "x": "Atul_Gawande",
+  "instagram": "atul.gawande",
+  "facebook": "AtulGawandeOfficial"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Rhodes Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "year": 1989,
+   "kind": "study",
+   "title": "Studied at Balliol College",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Henry Ingersoll Bowditch Award for Excellence in Public Health",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Worked at Haven (2018–2020)",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Medical School",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard T.H. Chan School of Public Health",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Athens High School",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Boston",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Athens",
+   "source": "https://www.wikidata.org/wiki/Q2751383"
+  }
+ ]
+}

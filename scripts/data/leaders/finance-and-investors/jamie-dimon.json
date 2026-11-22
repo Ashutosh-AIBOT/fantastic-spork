@@ -1,0 +1,85 @@
+{
+ "name": "Jamie Dimon",
+ "role": "CEO of JPMorgan Chase",
+ "country": "USA",
+ "wikidata": "Q922169",
+ "wikipedia": "Jamie Dimon",
+ "about": "James Dimon is an American banker and manager who has been the chief executive officer (CEO) of the banking institution JPMorgan Chase since 2005 and its chairman since 2006.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jamie_Dimon",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in New York City",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "year": 1982,
+   "kind": "business",
+   "title": "Worked at American Express (1982–1985)",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Worked at Bank One Corporation (2000–2004)",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Worked at JPMorgan Chase (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2005)",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Commander of the Order of Merit of the Grand Duchy of Luxembourg",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Tufts University",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Browning School",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Goldman Sachs",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Boston Consulting Group",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q922169"
+  }
+ ]
+}

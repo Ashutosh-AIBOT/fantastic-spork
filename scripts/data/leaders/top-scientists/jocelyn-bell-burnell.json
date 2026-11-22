@@ -1,0 +1,301 @@
+{
+ "name": "Jocelyn Bell Burnell",
+ "role": "Discovered pulsars",
+ "country": "UK",
+ "wikidata": "Q233974",
+ "wikipedia": "Jocelyn Bell Burnell",
+ "about": "Dame Susan Jocelyn Bell Burnell is a Northern Irish astrophysicist and radio astronomer who, while conducting research for her doctorate in 1967, discovered the first known pulsar. This discovery was recognized by the Nobel Prize in Physics in 1974, though she was not among its recipients.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in Belfast",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1954,
+   "kind": "study",
+   "title": "Studied at The Mount School (York)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1960,
+   "kind": "study",
+   "title": "Studied at University of Glasgow (1960–1965)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at Murray Edwards College (1965–1969)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Albert A. Michelson Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: J. Robert Oppenheimer Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Beatrice M. Tinsley Prize",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Herschel Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Swarthmore Lecture",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Karl G. Jansky Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Sussex",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Edinburgh Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Magellanic Premium",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: honorary degree of the University of Leeds",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Role: President of the Royal Astronomical Society (2002–2004)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Dame Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of Durham University",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Michael Faraday Prize",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Sven Berggren prize",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: President of the Royal Society of Edinburgh (2014–2018)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Royal Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Gold medal of the Spanish National Research Council",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the McGill University",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Alberta",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Valencia",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: President's Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: chancellor (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Grand Prize of the French Academy of Science",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Special Breakthrough Prize in Fundamental Physics",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Willamette University",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Learned Society of Wales",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Karl Schwarzschild Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Esther Hoffman Beller Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: acting president (2022–2022)",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Prix Jules Janssen",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Richtmyer Memorial Lecture Award",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at The Open University",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Southampton",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University College London",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Bath",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Institute of Physics",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Martin Burnell",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in sub-Saharan Africa",
+   "source": "https://www.wikidata.org/wiki/Q233974"
+  }
+ ]
+}

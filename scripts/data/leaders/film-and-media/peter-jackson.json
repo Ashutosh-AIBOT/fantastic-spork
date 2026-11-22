@@ -1,0 +1,241 @@
+{
+ "name": "Peter Jackson",
+ "role": "Director of The Lord of the Rings",
+ "country": "New Zealand",
+ "wikidata": "Q4465",
+ "wikipedia": "Peter Jackson",
+ "about": "Sir Peter Robert Jackson is a New Zealand filmmaker. He is best known as the director, screen-writer, and producer of the Lord of the Rings trilogy (2001–2003) and the Hobbit trilogy (2012–2014), both of which are adapted from the novels of the same name by J. R. R. Tolkien. Jackson's other notable films include the comedy horror films Braindead (1992) and The Frighteners (1996), the drama Heavenly Creatures (1994), the monster remake King Kong (2005), and the World War I documentary They Shall Not Grow Old (2018). Jackson also directed and produced the documentary mini-series The Beatles: Get Back (2021). Jackson's films have grossed over $6.5 billion worldwide, making him the fifth-highest-grossing film director of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peter_Jackson",
+ "handles": {
+  "x": "ReaPeterJackson",
+  "facebook": "PeterJacksonNZ"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born in Wellington",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Married Fran Walsh",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Silver Lion",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Companion of the New Zealand Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Direction",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Australian Film Institute Award for Best Foreign Film",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Dallas-Fort Worth Film Critics Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Australian Film Institute Award for Best Foreign Film",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Motion Picture – Drama",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation, Long Form",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Dallas-Fort Worth Film Critics Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Producers Guild of America Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Directors Guild of America Award",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Writing, Adapted Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Picture",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Australian Film Institute Award for Best Foreign Film",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation, Long Form",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Knight Companion of the New Zealand Order of Merit‎",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Arts Foundation of New Zealand Whakamana Hiranga Icon Award",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Order of New Zealand",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Producers Guild of America Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Producers Guild of America Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Producers Guild of America Awards",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Honorary Palme d'Or",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Kāpiti College",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Adapted Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Critics' Choice Movie Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Directors Guild of America Award for Outstanding Directing – Feature Film",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Saturn Award for Best Writing",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of Arts and Letters",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q4465"
+  }
+ ]
+}

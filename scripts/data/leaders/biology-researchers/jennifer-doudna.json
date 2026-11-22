@@ -1,0 +1,349 @@
+{
+ "name": "Jennifer Doudna",
+ "role": "Co-inventor of CRISPR gene editing, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q56068",
+ "wikipedia": "Jennifer Doudna",
+ "about": "Jennifer Anne Doudna is an American biochemist who has pioneered work in CRISPR gene editing, and made other fundamental contributions in biochemistry and genetics. She received the 2020 Nobel Prize in Chemistry, with Emmanuelle Charpentier, \"for the development of a method for genome editing.\" She is the Li Ka Shing Chancellor's Chair Professor at the University of California, Berkeley. She has been an investigator with the Howard Hughes Medical Institute since 1997.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jennifer_Doudna",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Born in Washington, D.C.",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 1985,
+   "kind": "study",
+   "title": "Studied at Pomona College",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 1989,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Worked at Yale University (1994–2002)",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Beckman Young Investigators Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Packard Fellowship for Science and Engineering",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: William O. Baker Award for Initiatives in Research",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Alan T. Waterman Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Eli Lilly Award in Biological Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Mildred Cohn Award in Biological Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Dr. Paul Janssen Award for Biomedical Research",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Gabbay Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Lurie Prize in Biomedical Sciences",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Gruber Prize in Genetics",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Massry Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Paul Ehrlich and Ludwig Darmstaedter Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Dr H.P. Heineken Prize for Biochemistry and Biophysics",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Tang Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: L'Oréal-UNESCO Award For Women in Science",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Murray Goodman Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Fellow of the AACR Academy",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: F. A. Cotton Medal",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: board of directors member (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Kavli Prize in Nanoscience",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Croonian Medal and Lecture",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Pearl Meister Greengard Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: NAS Award in Chemical Sciences",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Vanderbilt Prize in Biomedical Science",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Alma Dea Morani Award",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hilo High School",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Howard Hughes Medical Institute",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Carl Sagan Prize for Science Popularization",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Jamie H. D. Cate",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hilo",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Jack Szostak",
+   "source": "https://www.wikidata.org/wiki/Q56068"
+  }
+ ]
+}

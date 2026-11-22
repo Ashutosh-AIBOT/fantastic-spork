@@ -1,0 +1,25 @@
+{
+ "name": "Girish Mathrubootham",
+ "role": "Founder of Freshworks",
+ "country": "India",
+ "wikidata": "Q24896627",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Born in Tiruchirappalli",
+   "source": "https://www.wikidata.org/wiki/Q24896627"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at SASTRA University",
+   "source": "https://www.wikidata.org/wiki/Q24896627"
+  }
+ ]
+}

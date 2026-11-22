@@ -1,0 +1,214 @@
+{
+ "name": "Bob Dylan",
+ "role": "Singer and songwriter, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q392",
+ "wikipedia": "Bob Dylan",
+ "about": "Bob Dylan is an American singer-songwriter. Described as one of the greatest songwriters of all time, Dylan has been a major figure in popular culture over his 69-year career. Dylan added increasingly sophisticated lyrical techniques to the folk music of the early 1960s, infusing it \"with the intellectualism of classic literature and poetry\". His lyrics incorporated political, social, and philosophical influences, defying pop music conventions and appealing to the burgeoning counterculture.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bob_Dylan",
+ "handles": {
+  "website": "https://www.bobdylan.com/",
+  "youtubeChannelId": "UCnRI0ay61tY-fKYzzB3fCnw",
+  "x": "bobdylan",
+  "instagram": "bobdylan",
+  "facebook": "bobdylan",
+  "tiktok": "bobdylan"
+ },
+ "timeline": [
+  {
+   "year": 1941,
+   "kind": "life",
+   "title": "Born in Duluth",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Married Sara Dylan",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Male Rock Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Married Carolyn Dennis",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Rock Performance by a Duo or Group with Vocal",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Traditional Folk Album",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Contemporary Folk Album",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Male Rock Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Original Song",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Contemporary Folk Album",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for the Arts",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Solo Rock Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Americana Album",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Pulitzer Prize Special Citations and Awards",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: National Medal of Arts",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Terence Donovan Award",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Minnesota System",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hibbing High School",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Sidwell Friends School",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of St Andrews",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Polar Music Prize",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Abram Zimmerman",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Beatrice Stone",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Malibu",
+   "source": "https://www.wikidata.org/wiki/Q392"
+  }
+ ]
+}

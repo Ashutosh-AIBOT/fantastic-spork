@@ -1,0 +1,68 @@
+{
+ "name": "Ben Horowitz",
+ "role": "Co-founder of Andreessen Horowitz",
+ "country": "UK",
+ "wikidata": "Q4885859",
+ "wikipedia": "Ben Horowitz",
+ "about": "Benjamin Abraham Horowitz is an American businessman, investor, blogger, and author. He is a technology entrepreneur and co-founder of the venture capital firm Andreessen Horowitz along with Marc Andreessen. He previously co-founded and served as president and chief executive officer of the enterprise software company Opsware, which Hewlett-Packard acquired in 2007. Horowitz is the author of The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers, a book about startups, and What You Do Is Who You Are: How to Create Your Business Culture.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ben_Horowitz",
+ "handles": {
+  "x": "bhorowitz"
+ },
+ "timeline": [
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Born in London",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "year": 1990,
+   "kind": "business",
+   "title": "Worked at Silicon Graphics (1990–1995)",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Berkeley High School",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Andreessen Horowitz",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "life",
+   "title": "Award: John Jay Award",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "life",
+   "title": "Father: David Horowitz",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Elissa Krauthamer",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Silicon Valley",
+   "source": "https://www.wikidata.org/wiki/Q4885859"
+  }
+ ]
+}

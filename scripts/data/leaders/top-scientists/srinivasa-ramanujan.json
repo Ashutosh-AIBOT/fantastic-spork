@@ -1,0 +1,98 @@
+{
+ "name": "Srinivasa Ramanujan",
+ "role": "Self-taught mathematician",
+ "country": "India",
+ "wikidata": "Q83163",
+ "wikipedia": "Srinivasa Ramanujan",
+ "about": "Srinivasa Ramanujan Iyengar was an Indian mathematician who worked during the early 20th century. He made substantial contributions to mathematical analysis, number theory, infinite series, and continued fractions, including solutions to mathematical problems then considered unsolvable.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1887,
+   "kind": "life",
+   "title": "Born in Erode",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1898,
+   "kind": "study",
+   "title": "Studied at Town Higher Secondary School (1898–1904)",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1904,
+   "kind": "study",
+   "title": "Studied at Government Arts College, Kumbakonam (1904–1905)",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1906,
+   "kind": "study",
+   "title": "Studied at Pachaiyappa's College (1906–1907)",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1912,
+   "kind": "business",
+   "title": "Worked at Chennai Port (1912–1914)",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1914,
+   "kind": "study",
+   "title": "Studied at Trinity College (1914–1916)",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1916,
+   "kind": "business",
+   "title": "Worked at Trinity College (1916–1919)",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Award: Fellow of Trinity College",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Janakiammal",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in George Town",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Triplicane",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Karur district",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  },
+  {
+   "kind": "study",
+   "title": "Student of John Edensor Littlewood",
+   "source": "https://www.wikidata.org/wiki/Q83163"
+  }
+ ]
+}

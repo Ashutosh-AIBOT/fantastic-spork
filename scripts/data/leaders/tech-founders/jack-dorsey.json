@@ -1,0 +1,91 @@
+{
+ "name": "Jack Dorsey",
+ "role": "Co-founder of Twitter and Block",
+ "country": "USA",
+ "wikidata": "Q335552",
+ "wikipedia": "Jack Dorsey",
+ "about": "Jack Patrick Dorsey is an American businessman who co-founded Twitter, Inc., which operated social media service Twitter, and financial technology company Block, Inc., which owns and operates Square, Cash App, Afterpay, Bitkey, and Tidal.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jack_Dorsey",
+ "handles": {
+  "x": "jack",
+  "instagram": "jack"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in St. Louis",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Role: chief executive officer (2006–2008)",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: chairperson (2008–2015)",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: chief executive officer (2015–2021)",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 10.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q335552",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2022,
+   "kind": "money",
+   "title": "Net worth estimate: 6.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q335552",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at New York University",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Missouri University of Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bishop DuBourg High School",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Block, Inc.",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Timothy Dorsey",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Sea Cliff",
+   "source": "https://www.wikidata.org/wiki/Q335552"
+  }
+ ]
+}

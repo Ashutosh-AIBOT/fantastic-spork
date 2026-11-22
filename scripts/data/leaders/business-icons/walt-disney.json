@@ -1,0 +1,350 @@
+{
+ "name": "Walt Disney",
+ "role": "Founder of The Walt Disney Company",
+ "country": "USA",
+ "wikidata": "Q8704",
+ "wikipedia": "Walt Disney",
+ "about": "Walter Elias Disney was an American animator, film producer, voice actor, and entrepreneur. A pioneer of the American animation industry, he introduced several developments in the production of cartoons. As a film producer, he holds the record for most Academy Awards won by (22) and nominated for (59) an individual. He was presented with two Golden Globe Special Achievement Awards and an Emmy Award, among other honors. Several of his films are included in the National Film Registry by the Library of Congress and have also been named as some of the greatest films ever by the American Film Institute.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Walt_Disney",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1901,
+   "kind": "life",
+   "title": "Born in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1910,
+   "kind": "study",
+   "title": "Studied at Kansas City Art Institute (1910–1910)",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1923,
+   "kind": "business",
+   "title": "Worked at Screen Gems (1923–1928)",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1925,
+   "kind": "life",
+   "title": "Married Lillian Disney",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Academy Honorary Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Special Achievement Academy Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1935,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1935,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1939,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1939,
+   "kind": "life",
+   "title": "Award: Special Achievement Academy Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Short Subject, Two-reel",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Short Subject, Two-reel",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Golden Bear",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Short Subject, Two-reel",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Short Subject, Two-reel",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Golden Globe Cecil B. DeMille Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Short Subject, Two-reel",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Documentary (Short Subject)",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Documentary Feature Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Documentary Feature Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Audubon Medal",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Officer's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Documentary (Short Subject)",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Best Producer for a Film Series",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Live Action Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Grand Decoration of Honour for Services to the Republic of Austria",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Winsor McCay Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Grammy Trustees Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at McKinley High School",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Central High School",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary César",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Irving G. Thalberg Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: American Choreography Awards",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Progress Medal (SMPTE)",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Aztec Eagle",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Crown of Thailand",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Southern Cross",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Elias Disney",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Flora Call Disney",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kansas City",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Marceline",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Walt Disney House",
+   "source": "https://www.wikidata.org/wiki/Q8704"
+  }
+ ]
+}

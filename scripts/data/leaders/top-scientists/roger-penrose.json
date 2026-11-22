@@ -1,0 +1,297 @@
+{
+ "name": "Roger Penrose",
+ "role": "Black hole theory, Nobel laureate",
+ "country": "UK",
+ "wikidata": "Q193803",
+ "wikipedia": "Roger Penrose",
+ "about": "Sir Roger Penrose is an English mathematical physicist. He is Emeritus Rouse Ball Professor of Mathematics at the University of Oxford, an emeritus fellow of Wadham College, Oxford, and an honorary fellow of St John's College, Cambridge, and University College London. He shared the 1988 Wolf Prize in Physics with Stephen Hawking for the Penrose–Hawking singularity theorems, and the 2020 Nobel Prize in Physics \"for the discovery that black hole formation is a robust prediction of the general theory of relativity\". He proposed the Penrose triangle and corresponded with M. C. Escher, influencing his Waterfall and Ascending and Descending. Penrose's eponymous aperiodic tiling presaged Dan Shechtman's discovery of quasicrystals.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Roger_Penrose",
+ "handles": {
+  "x": "RogerPenrosePhy"
+ },
+ "timeline": [
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Born in Colchester",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1945,
+   "kind": "study",
+   "title": "Studied at University College School",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1955,
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1955,
+   "kind": "study",
+   "title": "Studied at University of Cambridge (1955–1958)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Married Joan Isabel Wedge",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1964,
+   "kind": "business",
+   "title": "Worked at Birkbeck, University of London (1964–1973)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Adams Prize",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Award: Dannie Heineman Prize for Mathematical Physics",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1973,
+   "kind": "business",
+   "title": "Worked at University of Oxford (1973–1998)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1973,
+   "kind": "business",
+   "title": "Role: Rouse Ball Professor of Mathematics (1973–1999)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Eddington Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Royal Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Married Vanessa Thomas",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: IOP Dirac Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Albert Einstein Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Royal Society Science Books Prize",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Naylor Prize and Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Forder Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at Gresham College (from 1998)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Helmholtz Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Karl Schwarzschild Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Marcel Grossmann Award",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Josiah Willard Gibbs Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: De Morgan Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Amaldi Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Catholic University of Louvain",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Dalton Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Dirac Medal for the Advancement of Physics",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Worked at Leiden University (2011–2011)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Worked at Leiden University (from 2011)",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Fonseca Prize",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Pomeranchuk Prize",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Cross of the Order of Merit of the Republic of Poland",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Lionel Penrose",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Margaret Leathes",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "kind": "study",
+   "title": "Student of W. V. D. Hodge",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Hermann Bondi",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Paul Dirac",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Dennis W. Sciama",
+   "source": "https://www.wikidata.org/wiki/Q193803"
+  }
+ ]
+}

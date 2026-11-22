@@ -1,0 +1,146 @@
+{
+ "name": "Michael DeBakey",
+ "role": "Heart surgery pioneer",
+ "country": "USA",
+ "wikidata": "Q335003",
+ "wikipedia": "Michael DeBakey",
+ "about": "Michael Ellis DeBakey was an American Lebanese surgeon, scientist and medical educator who became Chairman of the Department of Surgery, President, and Chancellor of Baylor College of Medicine at the Texas Medical Center in Houston, Texas. His career spanned nearly eight decades.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_DeBakey",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1908,
+   "kind": "life",
+   "title": "Born in Lake Charles",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Lyon",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: Lasker-DeBakey Clinical Medical Research Award",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Horatio Alger Award",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal College of Surgeons",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: honorary doctor of Louis Pasteur University",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Maxwell Finland Award",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: William Procter Prize for Scientific Achievement",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Mendel Medal",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Lomonosov Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Tulane University",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Heidelberg University",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Tulane University School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Strasbourg",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legionnaire of Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the Sun of Peru‎",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Ottawa",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Military Order of Saint James of the Sword",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Karl Landsteiner Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Vladimir Demikhov",
+   "source": "https://www.wikidata.org/wiki/Q335003"
+  }
+ ]
+}

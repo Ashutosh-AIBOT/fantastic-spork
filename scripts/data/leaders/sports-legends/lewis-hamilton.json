@@ -1,0 +1,87 @@
+{
+ "name": "Lewis Hamilton",
+ "role": "Formula One driver",
+ "country": "UK",
+ "wikidata": "Q9673",
+ "wikipedia": "Lewis Hamilton",
+ "about": "Sir Lewis Carl Davidson Hamilton is a British racing driver who competes in Formula One for Ferrari. Hamilton has won a joint-record seven Formula One World Drivers' Championship titles—tied with Michael Schumacher—and holds the records for most wins (106), pole positions (105), and podium finishes (209), among others.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+ "handles": {
+  "website": "https://www.lewishamilton.com/",
+  "youtubeChannelId": "UCHl4MB8UalGLUydbWdBzG1Q",
+  "x": "LewisHamilton",
+  "instagram": "lewishamilton",
+  "facebook": "LewisHamilton"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Stevenage",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Segrave Trophy",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Breakthrough of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: BBC Sports Personality of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at The John Henry Newman School",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Formula One World Champion",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Member of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Anthony Hamilton",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Fontvieille",
+   "source": "https://www.wikidata.org/wiki/Q9673"
+  }
+ ]
+}

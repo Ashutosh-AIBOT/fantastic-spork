@@ -1,0 +1,301 @@
+{
+ "name": "Volodymyr Zelensky",
+ "role": "President of Ukraine",
+ "country": "Ukraine",
+ "wikidata": "Q3874799",
+ "wikipedia": "Volodymyr Zelenskyy",
+ "about": "Volodymyr Oleksandrovych Zelenskyy is a Ukrainian politician and former entertainer who has served as the sixth president of Ukraine since 2019. He took office five years after the start of the Russo-Ukrainian war with Russia's annexation of Crimea and invasion of the Donbas, and has continued to serve during the full-scale Russian invasion of Ukraine, which has been ongoing since February 2022. As well as visiting Ukrainian troops on the frontlines, Zelenskyy has often met world leaders, urging the international community to support Ukraine's resistance and its efforts to end Russia's war. Zelenskyy has called for a ceasefire and peace negotiations.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy",
+ "handles": {
+  "website": "https://president.gov.ua",
+  "youtubeChannelId": "UCp2zBKrqP0ZQF6RN4RJtF2Q",
+  "x": "ZelenskyyUa",
+  "instagram": "zelenskiy_official",
+  "facebook": "zelenskyy.official",
+  "tiktok": "ze__president"
+ },
+ "timeline": [
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Born in Kryvyi Rih",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 1985,
+   "kind": "study",
+   "title": "Studied at Kryvyi Rih Lyceum 95 (1985–1995)",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 1995,
+   "kind": "study",
+   "title": "Studied at Kryvyi Rih Institute of Economics (1995–2000)",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Honorary Diploma of the Cabinet of Ministers of Ukraine",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Married Olena Zelenska",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: President of Ukraine (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: Supreme Commander of the Armed Forces of Ukraine (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Ronald Reagan Freedom Award",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Grand cross of the Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Grand Cross with collar of the Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: State Award of Alexander Dubček",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Coat of Arms of Tallinn",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Order of the White Eagle",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Profile in Courage Award",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Grand Cross with collar of the Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Order of Viesturs, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Award \"For Freedom of Mass Media\"",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: The City of Athens Democracy Award",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Axel Springer Award",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Charlemagne Prize",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Global Citizen Awards",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Grand Collar of the Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the White Double Cross‎",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Grand Cross with Collar of the Order of the White Rose of Finland",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Distinguished Member of the European Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: The Cross of Good Neighbourliness",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Order of the Republic",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Kvartal 95",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Inter",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at 1+1",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Office of the President of Ukraine",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Teletriumph",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Viesturs",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Boris Nemtsov Prize",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Sakharov Prize",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: weapon of honor",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Double Cross",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Rose of Finland",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Oleksandr Zelenskyj",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Rimma Zelenska",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mariinskyi Palace",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Erdenet",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kryvyi Rih",
+   "source": "https://www.wikidata.org/wiki/Q3874799"
+  }
+ ]
+}

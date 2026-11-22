@@ -1,0 +1,84 @@
+{
+ "name": "Akio Morita",
+ "role": "Co-founder of Sony",
+ "country": "Japan",
+ "wikidata": "Q310845",
+ "wikipedia": "Akio Morita",
+ "about": "Akio Morita  was a Japanese entrepreneur and co-founder of Sony along with Masaru Ibuka.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Akio_Morita",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Born in Nagoya",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Civil Merit",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Order of the Sacred Treasure, 1st Class",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: IEEE Founders Medal",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Saint George's Cross",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Order of the Rising Sun, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Osaka",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  },
+  {
+   "kind": "life",
+   "title": "Award: International Emmy Directorate Award",
+   "source": "https://www.wikidata.org/wiki/Q310845"
+  }
+ ]
+}

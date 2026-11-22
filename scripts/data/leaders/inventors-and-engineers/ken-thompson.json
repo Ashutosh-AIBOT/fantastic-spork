@@ -1,0 +1,118 @@
+{
+ "name": "Ken Thompson",
+ "role": "Co-creator of Unix",
+ "country": "USA",
+ "wikidata": "Q1107006",
+ "wikipedia": "Ken Thompson",
+ "about": "Kenneth Lane Thompson is an American pioneer of computer science. Thompson worked at Bell Labs for most of his career where he designed and implemented the original Unix operating system. He also invented the B programming language, the direct predecessor to the C language, and was one of the creators and early developers of the Plan 9 operating system. Other notable contributions included his work on regular expressions and early computer text editors QED and ed, the definition of the UTF-8 encoding, and his work on computer chess that included the creation of endgame tablebases and the chess machine Belle.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ken_Thompson",
+ "handles": {
+  "website": "https://9p.io/cm/cs/who/ken/",
+  "github": "ken"
+ },
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in New Orleans",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1966,
+   "kind": "business",
+   "title": "Worked at Bell Labs (1966–2000)",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: IEEE Emanuel R. Piore Award",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: ACM Software System Award",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: IEEE Richard W. Hamming Medal",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Computer History Museum Fellow",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Tsutomu Kanai Award",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Harold Pender Award",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Worked at Google (from 2006)",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q1107006"
+  }
+ ],
+ "facts": []
+}

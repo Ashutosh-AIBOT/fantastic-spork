@@ -1,0 +1,426 @@
+{
+ "name": "Michael Jordan",
+ "role": "Basketball player",
+ "country": "USA",
+ "wikidata": "Q41421",
+ "wikipedia": "Michael Jordan",
+ "about": "Michael Jeffrey Jordan, also known by his initials MJ, is an American businessman, former professional basketball player, and former baseball player. He played 15 seasons in the National Basketball Association (NBA) between 1984 and 2003, winning six NBA championships with the Chicago Bulls. Jordan is widely considered to be one of the greatest basketball players of all time, and is regarded as one of the most influential sports figures in history. Throughout the 1980s and 1990s, he was pivotal in popularizing basketball and the NBA internationally.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_Jordan",
+ "handles": {
+  "x": "jumpman23",
+  "instagram": "jumpman23",
+  "facebook": "MichaelJordan"
+ },
+ "timeline": [
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at University of North Carolina at Chapel Hill (1981–1986)",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Atlantic Coast Conference Men's Basketball Rookie of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Atlantic Coast Conference Men's Basketball Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Oscar Robertson Trophy",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Naismith College Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: John R. Wooden Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: ACC Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: NBA Rookie of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: NBA All-Rookie Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: NBA Defensive Player of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Married Juanita Vanoy",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Sports Illustrated Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: 50 Greatest Players in NBA History",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Best Comeback Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: North Carolina Sports Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Married Yvette Prieto",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: FIBA Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 3.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q41421",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Emsley A. Laney High School",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of North Carolina at Chapel Hill",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "kind": "life",
+   "title": "Father: James R. Jordan, Sr.",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Deloris Jordan",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Wilmington",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Highland Park",
+   "source": "https://www.wikidata.org/wiki/Q41421"
+  }
+ ]
+}

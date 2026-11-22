@@ -1,0 +1,72 @@
+{
+ "name": "Steve Chen",
+ "role": "Co-founder of YouTube",
+ "country": "Taiwan",
+ "wikidata": "Q379396",
+ "wikipedia": "Steve Chen",
+ "about": "Steve Chen is a Taiwanese-American software engineer and Internet entrepreneur who is a co-founder and ex-CTO of YouTube. After he co-founded AVOS Systems, Inc. and built MixBit, he joined Google Ventures in 2014.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Steve_Chen",
+ "handles": {
+  "youtubeChannelId": "UCeAS7YuMOKpz39PD07O2p_w",
+  "instagram": "steve_s_chen",
+  "facebook": "YouTubeSteve",
+  "linkedin": "stevechen2"
+ },
+ "timeline": [
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Born in Taipei",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Married Jamie Chen",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Asia's Most Influential Taiwan",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Illinois Urbana-Champaign",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at John Hersey High School",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Illinois Mathematics and Science Academy",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at PayPal",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Taiwan",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Royal Tunbridge Wells",
+   "source": "https://www.wikidata.org/wiki/Q379396"
+  }
+ ]
+}

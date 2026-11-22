@@ -1,0 +1,141 @@
+{
+ "name": "Charles Darwin",
+ "role": "Theory of evolution by natural selection",
+ "country": "UK",
+ "wikidata": "Q1035",
+ "wikipedia": "Charles Darwin",
+ "about": "Charles Robert Darwin was an English naturalist, geologist, and biologist, widely known for his contributions to evolutionary biology. His proposition that all species have descended from a common ancestor is now accepted and considered a fundamental scientific concept. In a joint presentation with Alfred Russel Wallace, he proposed that this branching pattern of evolution resulted from a process he called natural selection, in which the struggle for existence has a similar effect to the artificial selection involved in selective breeding. Darwin has been described as one of the most influential figures in human history and was honoured by burial in Westminster Abbey.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Charles_Darwin",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1818,
+   "kind": "study",
+   "title": "Studied at Shrewsbury School (1818–1825)",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1825,
+   "kind": "study",
+   "title": "Studied at University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1828,
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1839,
+   "kind": "life",
+   "title": "Married Emma Darwin",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1853,
+   "kind": "life",
+   "title": "Award: Royal Medal",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1859,
+   "kind": "life",
+   "title": "Award: Wollaston Medal",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1864,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1868,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1868,
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1875,
+   "kind": "life",
+   "title": "Award: Bressa Prize",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1875,
+   "kind": "life",
+   "title": "Award: Honorary doctor of Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "year": 1879,
+   "kind": "life",
+   "title": "Award: Baly Medal",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Christ's College",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Edinburgh Medical School",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Royal Geographical Society",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Linnean Society of London",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Geographical Society",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Geological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Society Te Apārangi",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Robert Darwin",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Susannah Wedgwood",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Adam Sedgwick",
+   "source": "https://www.wikidata.org/wiki/Q1035"
+  }
+ ]
+}

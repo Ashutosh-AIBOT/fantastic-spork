@@ -1,0 +1,62 @@
+{
+ "name": "Leana Wen",
+ "role": "Emergency physician and public health expert",
+ "country": "China",
+ "wikidata": "Q6509479",
+ "wikipedia": "Leana Wen",
+ "about": "Leana Sheryle Wen is an American physician, author, professor, speaker, consultant, columnist, and television commentator. She is former health commissioner for the city of Baltimore and former president of Planned Parenthood.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Leana_Wen",
+ "handles": {
+  "website": "http://www.drleanawen.com",
+  "x": "DrLeanaWen",
+  "linkedin": "leanawen"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Born in Shanghai",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Rhodes Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Women Leaders in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: president (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Washington University in St. Louis",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Merton College",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at California State University, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Planned Parenthood",
+   "source": "https://www.wikidata.org/wiki/Q6509479"
+  }
+ ]
+}

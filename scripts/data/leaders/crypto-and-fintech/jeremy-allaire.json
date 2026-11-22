@@ -1,0 +1,38 @@
+{
+ "name": "Jeremy Allaire",
+ "role": "Co-founder of Circle",
+ "country": "USA",
+ "wikidata": "Q6181059",
+ "wikipedia": "Jeremy Allaire",
+ "about": "Jeremy D. Allaire is an American technologist and Internet entrepreneur. He is CEO and founder of the digital currency company Circle and chairman of the board of Brightcove. With his brother JJ Allaire, he co-founded the Allaire Corporation in 1995, which had an initial public offering (IPO) in January 1999 and was acquired by Macromedia in 2001. Allaire was chief technology officer (CTO) of Macromedia after the acquisition and helped develop the Macromedia MX platform.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jeremy_Allaire",
+ "handles": {
+  "x": "jerallaire",
+  "linkedin": "jeremyallaire"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in United States",
+   "source": "https://www.wikidata.org/wiki/Q6181059"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Macalester College",
+   "source": "https://www.wikidata.org/wiki/Q6181059"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Circle",
+   "source": "https://www.wikidata.org/wiki/Q6181059"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Brightcove",
+   "source": "https://www.wikidata.org/wiki/Q6181059"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "name": "Yoshua Bengio",
+ "role": "Deep learning pioneer, Turing Award winner",
+ "country": "Canada",
+ "wikidata": "Q3572699",
+ "wikipedia": "Yoshua Bengio",
+ "about": "Yoshua Bengio is a Canadian computer scientist, and a pioneer of artificial neural networks and deep learning.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Yoshua_Bengio",
+ "handles": {
+  "website": "http://www.iro.umontreal.ca/~bengioy/yoshua_en/index.html"
+ },
+ "timeline": [
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Born in Paris",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at McGill University",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at McGill University (1988–1991)",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Worked at Université de Montréal (from 1993)",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Acfas Urgel-Archambeault Award",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Officer of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Prix Marie-Victorin",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Canada",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Lifetime Achievement Award of the Canadian Artificial Intelligence Association",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: IEEE Neural Networks Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: AAAI Fellow",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: VinFuture Prize",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at McGill University",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the National Order of Quebec",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Montreal",
+   "source": "https://www.wikidata.org/wiki/Q3572699"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "name": "Palmer Luckey",
+ "role": "Founder of Oculus and Anduril",
+ "country": "USA",
+ "wikidata": "Q16269109",
+ "wikipedia": "Palmer Luckey",
+ "about": "Palmer Freeman Luckey is an American entrepreneur and co-founder of military technology company Anduril Industries. He was the founder of Oculus VR and designer of the Oculus Rift, a virtual reality headset that is widely credited with reviving the virtual reality industry.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Palmer_Luckey",
+ "handles": {
+  "x": "palmerluckey",
+  "facebook": "palmer.luckey"
+ },
+ "timeline": [
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Born in Long Beach",
+   "source": "https://www.wikidata.org/wiki/Q16269109"
+  },
+  {
+   "year": 2015,
+   "kind": "money",
+   "title": "Net worth estimate: 700.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16269109",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Worked at Meta Platforms (until 2017)",
+   "source": "https://www.wikidata.org/wiki/Q16269109"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at California State University, Long Beach",
+   "source": "https://www.wikidata.org/wiki/Q16269109"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Reality Labs",
+   "source": "https://www.wikidata.org/wiki/Q16269109"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Erebor Bank",
+   "source": "https://www.wikidata.org/wiki/Q16269109"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Progress Medal",
+   "source": "https://www.wikidata.org/wiki/Q16269109"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "Drew Houston",
+ "role": "Co-founder of Dropbox",
+ "country": "USA",
+ "wikidata": "Q5307199",
+ "wikipedia": "Drew Houston",
+ "about": "Andrew W. Houston is an American Internet entrepreneur best known as the co-founder and CEO of Dropbox, an online backup and storage service. According to Forbes, his net worth is about $2 billion. Houston held 24.4% of voting power in Dropbox before the company filed for IPO in February 2018. He has sat on the board of Meta Platforms since February 2020.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Drew_Houston",
+ "handles": {
+  "x": "drewhouston",
+  "instagram": "drewhouston",
+  "facebook": "houston",
+  "linkedin": "drewhouston"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Born in Acton",
+   "source": "https://www.wikidata.org/wiki/Q5307199"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5307199",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "business",
+   "title": "Role: board of directors member (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q5307199"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q5307199"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Acton-Boxborough Regional High School",
+   "source": "https://www.wikidata.org/wiki/Q5307199"
+  }
+ ]
+}

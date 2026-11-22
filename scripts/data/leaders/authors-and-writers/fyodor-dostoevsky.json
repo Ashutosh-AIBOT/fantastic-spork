@@ -1,0 +1,54 @@
+{
+ "name": "Fyodor Dostoevsky",
+ "role": "Author of Crime and Punishment",
+ "country": "Russia",
+ "wikidata": "Q991",
+ "wikipedia": "Fyodor Dostoevsky",
+ "about": "Fyodor Mikhailovich Dostoevsky was a Russian philosopher, novelist, short-story writer, essayist, and journalist. He is regarded as one of the greatest novelists in both Russian and world literature, and many of his works are considered highly influential masterpieces. Dostoevsky's literary works explore the human condition in the troubled political, social and spiritual atmospheres of 19th-century Russia, and engage with a variety of philosophical and religious themes. His most acclaimed novels include Crime and Punishment (1866), The Idiot (1869), Demons (1872), The Adolescent (1875) and The Brothers Karamazov (1880). His Notes from Underground, a novella published in 1864, is considered one of the first works of existentialist literature.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Fyodor_Dostoevsky",
+ "handles": {
+  "facebook": "FyodorDostoevskyAuthor"
+ },
+ "timeline": [
+  {
+   "year": 1821,
+   "kind": "life",
+   "title": "Born in Mariinsky Hospital for the Poor",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  },
+  {
+   "year": 1857,
+   "kind": "life",
+   "title": "Married Maria Dostoevskaya",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  },
+  {
+   "year": 1867,
+   "kind": "life",
+   "title": "Married Anna Dostoyevskaya",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Military Engineering-Technical University",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Nikolay engineering school",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Mikhail Andreyevich Dostoevsky",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Dostoyevskaya",
+   "source": "https://www.wikidata.org/wiki/Q991"
+  }
+ ]
+}

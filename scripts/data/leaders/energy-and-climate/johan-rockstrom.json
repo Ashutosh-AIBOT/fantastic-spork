@@ -1,0 +1,61 @@
+{
+ "name": "Johan Rockström",
+ "role": "Earth system scientist",
+ "country": "Sweden",
+ "wikidata": "Q6075610",
+ "wikipedia": "Johan Rockström",
+ "about": "Johan Rockström is a Swedish scientist, internationally recognized for his work on global sustainability issues. He is joint director of the Potsdam Institute for Climate Impact Research (PIK) in Germany, together with economist Ottmar Edenhofer. Rockström is also chief scientist at Conservation International. He is Professor in Earth System Science at the University of Potsdam and Professor in Water Systems and Global Sustainability, Stockholm University.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Johan_Rockstr%C3%B6m",
+ "handles": {
+  "x": "jrockstrom"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Finspång",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: German Environmental Prize",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: International Cosmos Prize",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Tyler Prize for Environmental Achievement",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Vega Medal",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stockholm University",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Swedish University of Agricultural Sciences",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Potsdam Institute for Climate Impact Research",
+   "source": "https://www.wikidata.org/wiki/Q6075610"
+  }
+ ]
+}

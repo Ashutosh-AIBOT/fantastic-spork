@@ -1,0 +1,45 @@
+{
+ "name": "Changpeng Zhao",
+ "role": "Founder of Binance",
+ "country": "China",
+ "wikidata": "Q52714313",
+ "wikipedia": "Changpeng Zhao",
+ "about": "Changpeng Zhao, commonly known as CZ, is a Chinese-born Canadian businessman who is known for co-founding the cryptocurrency company Binance. He has also served as CTO of OKCoin and CEO of Binance. According to Forbes, Zhao is the richest Canadian and the 17th-richest person in the world, with a net worth estimated at $111.1 billion as of April 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Changpeng_Zhao",
+ "handles": {
+  "x": "cz_binance",
+  "linkedin": "cpzhao"
+ },
+ "timeline": [
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Born in Jiangsu",
+   "source": "https://www.wikidata.org/wiki/Q52714313"
+  },
+  {
+   "year": 2026,
+   "kind": "money",
+   "title": "Net worth estimate: 78.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q52714313",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at McGill University",
+   "source": "https://www.wikidata.org/wiki/Q52714313"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at McGill University School of Computer Science",
+   "source": "https://www.wikidata.org/wiki/Q52714313"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Binance",
+   "source": "https://www.wikidata.org/wiki/Q52714313"
+  }
+ ]
+}

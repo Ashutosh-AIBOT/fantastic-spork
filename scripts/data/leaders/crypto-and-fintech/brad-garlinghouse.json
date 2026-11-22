@@ -1,0 +1,47 @@
+{
+ "name": "Brad Garlinghouse",
+ "role": "CEO of Ripple",
+ "country": "USA",
+ "wikidata": "Q4953945",
+ "wikipedia": "Brad Garlinghouse",
+ "about": "Bradley Kent Garlinghouse is an American businessman and the CEO of Ripple Labs, a financial technology company specializing in blockchain and cryptocurrency solutions. Previously, he was CEO and chairman of Hightail and earlier in his career, he held executive roles at AOL and Yahoo.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Brad_Garlinghouse",
+ "handles": {
+  "linkedin": "bradgarlinghouse"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in Topeka",
+   "source": "https://www.wikidata.org/wiki/Q4953945"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Kansas",
+   "source": "https://www.wikidata.org/wiki/Q4953945"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q4953945"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q4953945"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ripple",
+   "source": "https://www.wikidata.org/wiki/Q4953945"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Atherton",
+   "source": "https://www.wikidata.org/wiki/Q4953945"
+  }
+ ]
+}

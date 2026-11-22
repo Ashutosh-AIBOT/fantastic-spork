@@ -1,0 +1,146 @@
+{
+ "name": "Steve Jobs",
+ "role": "Co-founder of Apple",
+ "country": "USA",
+ "wikidata": "Q19837",
+ "wikipedia": "Steve Jobs",
+ "about": "Steven Paul Jobs was an American businessman, inventor, and investor. A pioneer of the personal computer revolution of the 1970s and 1980s, Jobs co-founded Apple Computer Company in 1976 with his early business partner Steve Wozniak. After the company's board of directors fired him in 1985, he founded NeXT in the same year and purchased Pixar in 1986, becoming its chairman and majority shareholder until 2007. Jobs returned to Apple in 1997 as CEO, where he was closely involved with the creation and promotion of many of the company's most influential products until his resignation in 2011.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Steve_Jobs",
+ "handles": {
+  "website": "https://www.apple.com/stevejobs"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1972,
+   "kind": "study",
+   "title": "Studied at Reed College (1972–1974)",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1972,
+   "kind": "study",
+   "title": "Studied at Homestead High School",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1977,
+   "kind": "business",
+   "title": "Role: chief executive officer (1977–1985)",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Role: chief executive officer (1985–1997)",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Married Laurene Powell Jobs",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Role: chief executive officer (1995–1997)",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 1997,
+   "kind": "business",
+   "title": "Role: chief executive officer (1997–2011)",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Grammy Trustees Award",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Disney Legends",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at De Anza College",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Apple Inc.",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Pixar",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at NeXT",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Atari, Inc.",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Abdulfattah Jandali",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Joanne Carole Schieble Simpson",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mountain View",
+   "source": "https://www.wikidata.org/wiki/Q19837"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "name": "Sanjay Gupta",
+ "role": "Neurosurgeon and medical journalist",
+ "country": "USA",
+ "wikidata": "Q510034",
+ "wikipedia": "Sanjay Gupta",
+ "about": "Sanjay Gupta is an American neurosurgeon, medical reporter, and writer. He serves as an associate chief of the neurosurgery service at Grady Memorial Hospital in Atlanta, Georgia, an associate professor of neurosurgery at the Emory University School of Medicine, a member of the National Academy of Medicine, a member of the American Academy of Arts and Sciences, and the chief medical correspondent for CNN.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sanjay_Gupta",
+ "handles": {
+  "x": "sanjayguptaCNN",
+  "instagram": "drsanjaygupta",
+  "facebook": "SanjayGuptaMD"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Novi",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Married Rebecca Olson Gupta",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Urbino Press Award",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Michigan Medicine",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan Medical School",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Novi High School",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Emory University",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at CNN",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "life",
+   "title": "Award: White House Fellows",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Atlanta",
+   "source": "https://www.wikidata.org/wiki/Q510034"
+  }
+ ]
+}

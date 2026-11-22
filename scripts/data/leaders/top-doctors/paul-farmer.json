@@ -1,0 +1,136 @@
+{
+ "name": "Paul Farmer",
+ "role": "Physician and global health pioneer",
+ "country": "USA",
+ "wikidata": "Q2263705",
+ "wikipedia": "Paul Farmer",
+ "about": "Paul Edward Farmer was an American medical anthropologist and physician. Farmer held an MD and PhD from Harvard University, where he was a University Professor and the chair of the Department of Global Health and Social Medicine at Harvard Medical School. He was the co-founder and chief strategist of Partners In Health (PIH), an international non-profit organization that since 1987 has provided direct health care services and undertaken research and advocacy activities on behalf of those who are sick and living in poverty. He was professor of medicine and chief of the Division of Global Health Equity at Brigham and Women's Hospital.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paul_Farmer",
+ "handles": {
+  "website": "https://www.pih.org/paul-farmer"
+ },
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in North Adams",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Heinz Award",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Mendel Medal",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctorate from Emory University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctorate from Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Miami",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Northwestern University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Washburn Award",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Bronislaw Malinowski Award",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: NAS Public Welfare Medal",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the McGill University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Berggruen Prize",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Medical School",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Duke University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hernando High School",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard Medical School",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Wingdie Didi Bertrand Farmer",
+   "source": "https://www.wikidata.org/wiki/Q2263705"
+  }
+ ]
+}

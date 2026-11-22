@@ -1,0 +1,67 @@
+{
+ "name": "Mark Twain",
+ "role": "Author of Tom Sawyer",
+ "country": "USA",
+ "wikidata": "Q7245",
+ "wikipedia": "Mark Twain",
+ "about": "Samuel Langhorne Clemens, known by the pen name Mark Twain, was an American writer, humorist, and essayist. He has been praised as the \"greatest humorist the United States has produced\", with William Faulkner calling him \"the father of American literature\". Twain's novels include The Adventures of Tom Sawyer (1876) and its sequel, Adventures of Huckleberry Finn (1884), with the latter often called the \"Great American Novel\". He also wrote A Connecticut Yankee in King Arthur's Court (1889) and Pudd'nhead Wilson (1894) and cowrote The Gilded Age: A Tale of Today (1873) with Charles Dudley Warner.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mark_Twain",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1835,
+   "kind": "life",
+   "title": "Born in Florida",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "year": 1870,
+   "kind": "life",
+   "title": "Married Olivia Langdon Clemens",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: member of the Nevada Writers Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Cascadilla School",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Yale University",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "kind": "life",
+   "title": "Award: member of the Nevada Newspaper Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "kind": "life",
+   "title": "Father: John Marshall Clemens",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jane Lampton Clemens",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mark Twain House",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mark Twain Birthplace State Historic Site",
+   "source": "https://www.wikidata.org/wiki/Q7245"
+  }
+ ]
+}

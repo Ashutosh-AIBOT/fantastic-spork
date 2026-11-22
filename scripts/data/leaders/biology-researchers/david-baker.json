@@ -1,0 +1,85 @@
+{
+ "name": "David Baker",
+ "role": "Protein design, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q3814528",
+ "wikipedia": "David Baker (biochemist)",
+ "about": "David Baker is an American biochemist and computational biologist who has pioneered methods to design proteins and predict their three-dimensional structures. He is the Henrietta and Aubrey Davis Endowed Professor in Biochemistry, an investigator with the Howard Hughes Medical Institute, and an adjunct professor of genome sciences, bioengineering, chemical engineering, computer science, and physics at the University of Washington. He was awarded the shared 2024 Nobel Prize in Chemistry for his work on computational protein design.",
+ "aboutSource": "https://en.wikipedia.org/wiki/David_Baker_(biochemist)",
+ "handles": {
+  "website": "https://sites.uw.edu/biochemistry/faculty/david-baker/"
+ },
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Born in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 1989,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Packard Fellowship for Science and Engineering",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Overton Prize",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Feynman Prize in Nanotechnology",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Worked at University of Washington School of Medicine (from 2005)",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Hannele Ruohola-Baker",
+   "source": "https://www.wikidata.org/wiki/Q3814528"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "name": "Jeff Dean",
+ "role": "Chief scientist of Google DeepMind and Google Research",
+ "country": "USA",
+ "wikidata": "Q6173703",
+ "wikipedia": "Jeff Dean",
+ "about": "Jeffrey Adgate Dean is an American computer scientist and software engineer. He is best known for his work at Google, which he joined in 1999. He led Google AI from 2018 to 2023 and was Google's chief scientist from 2023 to 2026. Dean co-founded the AI research start-up Discovery Loop in 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jeff_Dean",
+ "handles": {
+  "website": "https://research.google/people/jeff/",
+  "x": "jeffdean",
+  "linkedin": "jeff-dean-8b212555"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Hawaii",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 1986,
+   "kind": "study",
+   "title": "Studied at The Paideia School",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 1990,
+   "kind": "study",
+   "title": "Studied at University of Minnesota",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Worked at Google (1999–2026)",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: ACM Prize in Computing",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary member",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "year": 2026,
+   "kind": "business",
+   "title": "Worked at Discovery Loop (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Digital Equipment Corporation",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Compaq",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Mark Weiser Award",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Craig Chambers",
+   "source": "https://www.wikidata.org/wiki/Q6173703"
+  }
+ ]
+}

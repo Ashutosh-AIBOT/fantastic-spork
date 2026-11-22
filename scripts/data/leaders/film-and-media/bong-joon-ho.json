@@ -1,0 +1,76 @@
+{
+ "name": "Bong Joon-ho",
+ "role": "Film director",
+ "country": "South Korea",
+ "wikidata": "Q495980",
+ "wikipedia": "Bong Joon Ho",
+ "about": "Bong Joon Ho is a South Korean filmmaker. His work is characterized by emphasis on social and class themes, genre-mixing, dark comedy, and sudden tone shifts. He is the recipient of numerous accolades including three Academy Awards, two British Academy Film Awards, and five Asian Film Awards, as well as nominations for two Golden Globe Awards. In 2017, he was included on Metacritic's list of the 25 best film directors of the 21st century, and in 2020, he was listed as one of the 100 most influential people in the world by Time and among the Bloomberg 50.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bong_Joon_Ho",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Daegu",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at Yonsei University (1988–1995)",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Officer of Arts and Letters",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Palme d'Or",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Picture",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Writing, Original Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Ho-Am Prize in the Arts",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Bell Awards",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Bong Sangkyun",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Park Soyeong",
+   "source": "https://www.wikidata.org/wiki/Q495980"
+  }
+ ]
+}

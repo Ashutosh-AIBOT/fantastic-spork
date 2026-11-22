@@ -1,0 +1,119 @@
+{
+ "name": "Johann Sebastian Bach",
+ "role": "Composer",
+ "country": "Germany",
+ "wikidata": "Q1339",
+ "wikipedia": "Johann Sebastian Bach",
+ "about": "Johann Sebastian Bach was a German composer and musician of the late Baroque period. He is known for his prolific output across a variety of instruments and forms, including the orchestral Brandenburg Concertos; solo instrumental works such as the Cello Suites and Sonatas and Partitas for Solo Violin; keyboard works such as the Goldberg Variations and The Well-Tempered Clavier; organ works such as the Schübler Chorales and the Toccata and Fugue in D minor; and choral works such as the St Matthew Passion and the Mass in B minor. He is known for his mastery of counterpoint, as heard in The Musical Offering and The Art of Fugue. Felix Mendelssohn precipitated the Bach Revival with a performance of the St Matthew Passion in 1829. Ever since, Bach has been acclaimed as one of the greatest composers in the history of Western music.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+ "handles": {
+  "youtubeChannelId": "UCFtSXTlIMFFkyJbHO3V5b7A"
+ },
+ "timeline": [
+  {
+   "year": 1685,
+   "kind": "life",
+   "title": "Born in Eisenach",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1702,
+   "kind": "study",
+   "title": "Studied at St. Michael's School",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1703,
+   "kind": "business",
+   "title": "Worked at Johann Ernst III, Duke of Saxe-Weimar (1703–1703)",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1703,
+   "kind": "business",
+   "title": "Worked at Bachkirche Arnstadt (1703–1707)",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1707,
+   "kind": "life",
+   "title": "Married Maria Barbara Bach",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1717,
+   "kind": "business",
+   "title": "Role: chapelmaster (1717–1723)",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1721,
+   "kind": "life",
+   "title": "Married Anna Magdalena Bach",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "year": 1723,
+   "kind": "business",
+   "title": "Role: Thomaskantor (1723–1750)",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Saint Blaise",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Leopold, Prince of Anhalt-Köthen",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Thomasschule zu Leipzig",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Collegium Musicum",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Johann Ambrosius Bach",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Elisabeth Lämmerhirt",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Ambrosius Bach",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Christoph Bach III",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Ludwig Bach",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Christoph Bach II",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Dietrich Buxtehude",
+   "source": "https://www.wikidata.org/wiki/Q1339"
+  }
+ ]
+}

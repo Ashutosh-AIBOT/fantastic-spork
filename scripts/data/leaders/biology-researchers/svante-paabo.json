@@ -1,0 +1,253 @@
+{
+ "name": "Svante Pääbo",
+ "role": "Founder of paleogenomics, Nobel laureate",
+ "country": "Sweden",
+ "wikidata": "Q170342",
+ "wikipedia": "Svante Pääbo",
+ "about": "Svante Pääbo is a Swedish geneticist and Nobel Laureate who specialises in the field of evolutionary genetics. As one of the founders of paleogenetics, he has worked extensively on the Neanderthal genome. In 1997, he became founding director of the Department of Genetics at the Max Planck Institute for Evolutionary Anthropology in Leipzig, Germany. Since 1999, he has been an honorary professor at Leipzig University; he currently teaches molecular evolutionary biology at the university. He is also an adjunct professor at Okinawa Institute of Science and Technology, Japan.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Svante_P%C3%A4%C3%A4bo",
+ "handles": {
+  "website": "http://email.eva.mpg.de/~paabo/"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Hedvig Eleonora and Oscar Parish",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Gottfried Wilhelm Leibniz Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Zurich",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Max Delbrück Medal",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Carus medal",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: doctor honoris causa of the University of Helsinki",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Ernst Schering Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Leipziger Science Award",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Louis-Jeantet Prize for Medicine",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of Royal Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Knight Commander's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Kistler Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Newcomb Cleveland Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Honorary Doctor at Karolinska Institutet",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: H. M. The King's Medal",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Gruber Prize in Genetics",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Sven Berggren prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Lomonosov Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: ESHG Award",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Keio Medical Science Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Darwin–Wallace Medal",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Massry Prize",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Commanders Grand Cross of the Order of the Polar Star",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Liège",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Uppsala University",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at LMU Munich",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Max Planck Institute for Evolutionary Anthropology",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Okinawa Institute of Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Linda Vigilant",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Sune Bergström",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Karin Bergström",
+   "source": "https://www.wikidata.org/wiki/Q170342"
+  }
+ ]
+}

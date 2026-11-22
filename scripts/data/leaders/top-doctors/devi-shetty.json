@@ -1,0 +1,65 @@
+{
+ "name": "Devi Shetty",
+ "role": "Cardiac surgeon, founder of Narayana Health",
+ "country": "India",
+ "wikidata": "Q5266968",
+ "wikipedia": "Devi Shetty",
+ "about": "Devi Prasad Shetty is an Indian cardiac surgeon who is the chairman and founder of Narayana Health, a chain of 24 medical centers in India. He has performed more than 15,000 heart operations. In 2004 he was awarded the Padma Shri, the fourth highest civilian award, followed by the Padma Bhushan in 2012, the third highest civilian award by the Government of India for his contribution to the field of affordable healthcare.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Devi_Shetty",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Mangaluru",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Karnataka Ratna",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Rajyotsava Prashasti",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Padma Shri in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: CNN-News18 Indian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Manipal Academy of Higher Education",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Aloysius University",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Mangalore University",
+   "source": "https://www.wikidata.org/wiki/Q5266968"
+  }
+ ]
+}

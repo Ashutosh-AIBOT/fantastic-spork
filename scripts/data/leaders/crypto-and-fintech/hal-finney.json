@@ -1,0 +1,27 @@
+{
+ "name": "Hal Finney",
+ "role": "Cypherpunk, early Bitcoin contributor",
+ "country": "USA",
+ "wikidata": "Q5640761",
+ "wikipedia": "Hal Finney (computer scientist)",
+ "about": "Harold Thomas Finney II was an American software developer. In his early career, he was credited as lead developer on several console games. He later worked for PGP Corporation. He was an early Bitcoin contributor, and received the first Bitcoin transaction from the currency's creator Satoshi Nakamoto.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hal_Finney_(computer_scientist)",
+ "handles": {
+  "x": "halfin"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in Coalinga",
+   "source": "https://www.wikidata.org/wiki/Q5640761"
+  },
+  {
+   "year": 1979,
+   "kind": "study",
+   "title": "Studied at California Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q5640761"
+  }
+ ],
+ "facts": []
+}

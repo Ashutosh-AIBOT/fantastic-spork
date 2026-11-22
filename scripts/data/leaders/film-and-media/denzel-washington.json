@@ -1,0 +1,150 @@
+{
+ "name": "Denzel Washington",
+ "role": "Actor",
+ "country": "USA",
+ "wikidata": "Q42101",
+ "wikipedia": "Denzel Washington",
+ "about": "Denzel Hayes Washington Jr. is an American actor and film producer. Known for his dramatic roles on stage and screen, he has received numerous accolades including two Academy Awards, an Actor Award, two Golden Globes, two Silver Bears and a Tony Award, as well as nominations for a Grammy Award and two Primetime Emmy Awards. In 2020, The New York Times named Washington the greatest actor of the 21st century. He has also been honored with the Cecil B. DeMille Award (2016), AFI Life Achievement Award (2019) the Honorary Palme d'Or (2025), and the Presidential Medal of Freedom (2025). Films in which he has appeared have grossed over $5.1 billion worldwide.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Denzel_Washington",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Mount Vernon",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 1968,
+   "kind": "study",
+   "title": "Studied at Pennington-Grimes Elementary School",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Married Pauletta Pearson Washington",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Supporting Actor",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Supporting Actor – Motion Picture",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Silver Bear for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actor – Motion Picture Drama",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Silver Bear for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Jane Fonda Humanitarian Award",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Actor",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: MTV Movie Award for Best Villain",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Horatio Alger Award",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Tony Award for Best Actor in a Play",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Donostia Award",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Fordham University",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Oakland Military Academy",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Mainland High School",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Mount Vernon High School",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Center for Early Education",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Palme d'Or",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Beverly",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Wynn Handman",
+   "source": "https://www.wikidata.org/wiki/Q42101"
+  }
+ ]
+}

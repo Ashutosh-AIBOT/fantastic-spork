@@ -1,0 +1,72 @@
+{
+ "name": "Don Bradman",
+ "role": "Cricketer",
+ "country": "Australia",
+ "wikidata": "Q313591",
+ "wikipedia": "Don Bradman",
+ "about": "Sir Donald George Bradman, nicknamed \"the Don\", was an Australian international cricketer, widely acknowledged as the greatest batsman of all time. His cricketing successes have been claimed by Shane Warne, among others, to make Bradman the \"greatest sportsperson\" in history. Bradman's career Test batting average of 99.94 is considered by some to be the greatest achievement by any sportsman in any major sport.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Don_Bradman",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1908,
+   "kind": "life",
+   "title": "Born in Cootamundra",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Award: Wisden Cricketer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Companion of the Order of Australia",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Athlete Member of the Sport Australia Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Legend of Australian Sport",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Australian Sports Medal",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: South Australian Sport Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Bowral High School",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Australian National Living Treasure",
+   "source": "https://www.wikidata.org/wiki/Q313591"
+  }
+ ]
+}

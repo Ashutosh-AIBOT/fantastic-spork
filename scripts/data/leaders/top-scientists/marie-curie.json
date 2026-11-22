@@ -1,0 +1,188 @@
+{
+ "name": "Marie Curie",
+ "role": "Radioactivity, two Nobel Prizes",
+ "country": "Poland",
+ "wikidata": "Q7186",
+ "wikipedia": "Marie Curie",
+ "about": "Maria Salomea Skłodowska Curie, better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Marie_Curie",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1867,
+   "kind": "life",
+   "title": "Born in Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1891,
+   "kind": "study",
+   "title": "Studied at University of Paris (1891–1893)",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1894,
+   "kind": "study",
+   "title": "Studied at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1898,
+   "kind": "life",
+   "title": "Award: prix Gegner",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Award: Davy Medal",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1904,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1907,
+   "kind": "life",
+   "title": "Award: Actonian Prize",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1909,
+   "kind": "life",
+   "title": "Award: Elliott Cresson Medal",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1910,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1911,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Willard Gibbs Award",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Science Faculty of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Flying University",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at 10th Secondary School named after Queen Jadwiga in Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Sorbonne",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Curie Institute",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "business",
+   "title": "Role: professor",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Jagiellonian University of Krakow",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Eagle",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cameron Prize of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Society Te Apārangi",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 72 scientist women names on the Eiffel tower",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Władysław Skłodowski",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Bronisława Skłodowska",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q7186"
+  }
+ ]
+}

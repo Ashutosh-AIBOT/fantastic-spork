@@ -1,0 +1,205 @@
+{
+ "name": "Robert Kahn",
+ "role": "Co-designer of internet protocols",
+ "country": "USA",
+ "wikidata": "Q62843",
+ "wikipedia": "Robert Kahn (computer scientist)",
+ "about": "Robert Elliot Kahn is an American electrical engineer who, along with Vint Cerf, first proposed the Transmission Control Protocol (TCP) and the Internet Protocol (IP), the fundamental communication protocols at the heart of the Internet.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robert_Kahn_(computer_scientist)",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Born in New York City",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1960,
+   "kind": "study",
+   "title": "Studied at City College of New York",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1962,
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1964,
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Harry H. Goode Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: AAAI Fellow",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: ACM Software System Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: EFF Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: IEEE Koji Kobayashi Computers and Communications Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: SIGCOMM Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Marconi Prize",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: IEEE Alexander Graham Bell Medal",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Charles Stark Draper Prize",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Webby Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Harold Pender Award",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Internet Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: James Madison Medal",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Computer History Museum Fellow",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of ETH Zürich",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IEEE Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q62843"
+  }
+ ]
+}

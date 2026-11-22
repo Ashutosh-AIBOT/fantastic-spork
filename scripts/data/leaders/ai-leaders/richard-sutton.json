@@ -1,0 +1,70 @@
+{
+ "name": "Richard Sutton",
+ "role": "Reinforcement learning pioneer, Turing Award winner",
+ "country": "Canada",
+ "wikidata": "Q19563443",
+ "wikipedia": "Richard Sutton (British Army officer)",
+ "about": "\n\nRichard Sutton, of Scofton, Nottinghamshire, was a British Army officer who fought in the War of Spanish Succession, and a politician who sat in the House of Commons between 1708 and 1737. He was primarily a Whig, but on occasion voted as a Tory.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Richard_Sutton_(British_Army_officer)",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1674,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Role: member of the 2nd Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the 3rd Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the 4th Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the 5th Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the 6th Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the 7th Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the 8th Parliament of Great Britain",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Catherine de Tolmer",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Robert Sutton",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Katherine Shirborne",
+   "source": "https://www.wikidata.org/wiki/Q19563443"
+  }
+ ]
+}

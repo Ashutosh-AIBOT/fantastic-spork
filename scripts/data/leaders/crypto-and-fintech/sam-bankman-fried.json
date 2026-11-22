@@ -1,0 +1,101 @@
+{
+ "name": "Sam Bankman-Fried",
+ "role": "Founder of FTX (convicted of fraud in 2023)",
+ "country": "USA",
+ "wikidata": "Q106543540",
+ "wikipedia": "Sam Bankman-Fried",
+ "about": "Samuel Benjamin Bankman-Fried, commonly known as SBF, is an American entrepreneur convicted of fraud. Bankman-Fried founded the FTX cryptocurrency exchange and was celebrated as a \"poster boy\" for crypto, with FTX having a global reach with more than 130 international affiliates. At the peak of his net worth, he was ranked the 41st-richest American in the Forbes 400.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sam_Bankman-Fried",
+ "handles": {
+  "x": "SBF_FTX",
+  "instagram": "sbf_ftx",
+  "facebook": "sbf.ftx",
+  "linkedin": "sam-bankman-fried-8367a346"
+ },
+ "timeline": [
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Born in Stanford",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "year": 2010,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology (2010–2014)",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Worked at Jane Street Capital (2013–2017)",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Worked at FTX (2019–2022)",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Tatler Most Influential Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: chief executive officer (until 2022)",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Crystal Springs Uplands School",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Alameda Research",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Centre for Effective Altruism",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Joseph Bankman",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Barbara Fried",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in The Bahamas",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q106543540"
+  }
+ ]
+}

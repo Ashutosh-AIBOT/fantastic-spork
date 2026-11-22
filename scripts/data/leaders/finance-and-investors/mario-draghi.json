@@ -1,0 +1,175 @@
+{
+ "name": "Mario Draghi",
+ "role": "Former ECB president and Italian prime minister",
+ "country": "Italy",
+ "wikidata": "Q294460",
+ "wikipedia": "Mario Draghi",
+ "about": "Mario Draghi is an Italian politician, economist, academic, banker, statesman, and civil servant, who served as the prime minister of Italy from 13 February 2021 to 22 October 2022. Prior to his appointment as prime minister, he served as the president of the European Central Bank (ECB) between 2011 and 2019. Draghi was also the chair of the Financial Stability Board between 2009 and 2011, and governor of the Bank of Italy between 2006 and 2011.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mario_Draghi",
+ "handles": {
+  "instagram": "mario_draghi_official",
+  "facebook": "MarioDraghiPremierItalia"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Rome",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at Sapienza University of Rome",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 1977,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 1981,
+   "kind": "business",
+   "title": "Worked at University of Florence (1981–1994)",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Worked at Goldman Sachs (2002–2005)",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Role: Governor of the Banca d'Italia (2006–2011)",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Role: President of the European Central Bank (2011–2019)",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: M100 Media Award",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Global Citizen Awards",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Grand Collar of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Grand Cross 1st class of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: Prime Minister of Italy (2021–2022)",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Order of Prince Yaroslav the Wise, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for International Cooperation",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Liceo Classico Massimiliano Massimo",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at John F. Kennedy School of Government",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at World Bank",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Turin",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Padua",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Trento",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Tel Aviv University",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Padua",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Bologna",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary degree",
+   "source": "https://www.wikidata.org/wiki/Q294460"
+  }
+ ]
+}

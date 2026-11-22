@@ -7,3 +7,4 @@ export const TREE_FILE: string
 export function treeText(): string
 export function isDomainGroup(p: string[]): boolean
 export function websitesByDomain(): Map<number, unknown[]>
+export function renderCompanies(domains: Array<{ key: string; title: string; about: string; companies: Array<{ name: string; about: string; country: string; stage: string }> }>): Record<string, string>

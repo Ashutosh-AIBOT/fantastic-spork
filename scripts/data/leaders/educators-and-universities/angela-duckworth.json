@@ -1,0 +1,85 @@
+{
+ "name": "Angela Duckworth",
+ "role": "Author of Grit",
+ "country": "USA",
+ "wikidata": "Q16198258",
+ "wikipedia": "Angela Duckworth",
+ "about": "Angela Lee Duckworth is an American academic, psychologist, and popular science author. She is the Rosa Lee and Egbert Chang Professor of Psychology at the University of Pennsylvania, where she studies grit and self-control. She is also the founder and former CEO of Character Lab, a not-for-profit whose mission is to advance the science and practice of character development.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Angela_Duckworth",
+ "handles": {
+  "website": "https://angeladuckworth.com/",
+  "x": "angeladuckw",
+  "facebook": "angeladuckworthgrit",
+  "linkedin": "angeladuckworth"
+ },
+ "timeline": [
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Born in Cherry Hill",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at Harvard University (1988–1992)",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "year": 1994,
+   "kind": "study",
+   "title": "Studied at University of Oxford (1994–1996)",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "year": 2002,
+   "kind": "study",
+   "title": "Studied at University of Pennsylvania (2002–2006)",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania (from 2006)",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Converse University",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cherry Hill High School East",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Mastery Charter Schools",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Marshall Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q16198258"
+  }
+ ]
+}

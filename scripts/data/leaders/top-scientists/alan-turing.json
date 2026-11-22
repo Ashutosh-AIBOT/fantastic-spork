@@ -1,0 +1,118 @@
+{
+ "name": "Alan Turing",
+ "role": "Founder of computer science",
+ "country": "UK",
+ "wikidata": "Q7251",
+ "wikipedia": "Alan Turing",
+ "about": "Alan Mathison Turing was an English mathematician and logician widely regarded as the father of theoretical computer science. He formalised the concepts of algorithm and computation with the Turing machine, a model of a general-purpose computer, and his contributions to cryptanalysis helped the Allies of World War II decipher messages encrypted by the German Enigma machine. He also contributed the Turing test to philosophy of artificial intelligence and the Turing pattern concept to mathematical and theoretical biology.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alan_Turing",
+ "handles": {
+  "website": "http://www.turingarchive.org/"
+ },
+ "timeline": [
+  {
+   "year": 1912,
+   "kind": "life",
+   "title": "Born in Maida Vale",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at Hazlehurst Community Primary School",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at Sherborne School (1926–1931)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1931,
+   "kind": "study",
+   "title": "Studied at King's College (1931–1934)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1934,
+   "kind": "business",
+   "title": "Worked at University of Cambridge (1934–1937)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Award: Smith's Prize",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1937,
+   "kind": "study",
+   "title": "Studied at Princeton University (1937–1938)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1938,
+   "kind": "business",
+   "title": "Worked at Government Communications Headquarters (1938–1945)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1945,
+   "kind": "business",
+   "title": "Worked at National Physical Laboratory (1945–1947)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Officer of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1948,
+   "kind": "business",
+   "title": "Worked at Victoria University of Manchester (1948–1952)",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Julius Mathison Turing",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Ethel Sara Stoney",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Maida Vale",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Guildford",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Alonzo Church",
+   "source": "https://www.wikidata.org/wiki/Q7251"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "name": "Sally Ride",
+ "role": "First American woman in space",
+ "country": "USA",
+ "wikidata": "Q49285",
+ "wikipedia": "Sally Ride",
+ "about": "Sally Kristen Ride was an American astronaut and physicist. Born in Southern California, she joined NASA in 1978, and in 1983, became the first American woman and the third woman to fly in space. She was the youngest American astronaut to have flown in space, having done so at the age of 32.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sally_Ride",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Born in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 1978,
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration (1978–1987)",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Married Steven Hawley",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Worked at Center for International Security and Cooperation (1987–1989)",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: National Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Theodore Roosevelt Award",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: California Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Los Angeles Unified School District",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Birmingham High School",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard-Westlake School",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Swarthmore College",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard-Westlake School",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, San Diego",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Sally Ride Science",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Harmon Trophy",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Texas Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Women in Aviation International",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: United States Astronaut Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Science Writing Award",
+   "source": "https://www.wikidata.org/wiki/Q49285"
+  }
+ ]
+}

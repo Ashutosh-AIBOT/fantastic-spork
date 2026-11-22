@@ -1,0 +1,53 @@
+{
+ "name": "Vaclav Smil",
+ "role": "Energy and environment scientist",
+ "country": "Czechia",
+ "wikidata": "Q528111",
+ "wikipedia": "Vaclav Smil",
+ "about": "Vaclav Smil is a Czech-Canadian scientist and policy analyst. He is Distinguished Professor Emeritus in the Faculty of Environment at the University of Manitoba in Winnipeg, Manitoba, Canada. His interdisciplinary research interests encompass energy, environmental, food, population, economic, historical and public policy studies. He has also applied these approaches to energy, food and environmental affairs of China.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vaclav_Smil",
+ "handles": {
+  "website": "https://vaclavsmil.com"
+ },
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in Plzeň",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Gratias Agit",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Pennsylvania State University",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Charles University",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Manitoba",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Canada",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Member of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q528111"
+  }
+ ]
+}

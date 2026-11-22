@@ -1,0 +1,294 @@
+{
+ "name": "Jane Goodall",
+ "role": "Primatologist and conservationist",
+ "country": "UK",
+ "wikidata": "Q184746",
+ "wikipedia": "Jane Goodall",
+ "about": "Dame Valerie Jane Morris-Goodall was an English primatologist and anthropologist. Regarded as a pioneer in primate ethology, and described by many publications as \"the world's preeminent chimpanzee expert\", she was best known for more than six decades of field research on the social and family life of wild chimpanzees in the Kasakela chimpanzee community at Gombe Stream National Park in Tanzania. Beginning in 1960, under the mentorship of the palaeontologist Louis Leakey, Goodall's research demonstrated that chimpanzees share many key traits with humans, such as using tools, having complex emotions, forming lasting social bonds, engaging in organised warfare, and passing on knowledge across generations, which redefined the traditional view that humans are uniquely different from other animals.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jane_Goodall",
+ "handles": {
+  "website": "https://janegoodall.org/",
+  "youtubeChannelId": "UCK9AF6Q1IiDSj9A65k0UCKw",
+  "x": "JaneGoodallInst",
+  "instagram": "janegoodallinst",
+  "facebook": "janegoodall",
+  "tiktok": "janegoodallinst"
+ },
+ "timeline": [
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Born in Hampstead",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Married Hugo van Lawick",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Married Derek Bryceson",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: J. Paul Getty Award for Conservation Leadership",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Gregor Mendel Medal",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Kyoto Prize in Basic Sciences",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Gold Medal of the Society of Woman Geographers",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Edinburgh Medal",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Miami",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Hubbard Medal",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: William Procter Prize for Scientific Achievement",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Tyler Prize for Environmental Achievement",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Huxley Memorial Medal",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Dame Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: honorary doctor of Syracuse University",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Honorary doctorate from University of Toronto",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: President's Medal",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Catalonia International Prize",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: International Cosmos Prize",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: John Muir Award",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Zurich",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Hasselt University",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Templeton Prize",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Officer of the Order of Orange-Nassau",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: honorary degree",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Newnham College",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Jane Goodall Institute",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Genesis Award",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Alicante",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of Haifa University",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Silver Medal of the Zoological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Austrian Decoration for Science and Art",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Golden Ark",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Mortimer Morris-Goodall",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Margaret Myfanwe Joseph",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Robert Aubrey Hinde",
+   "source": "https://www.wikidata.org/wiki/Q184746"
+  }
+ ]
+}

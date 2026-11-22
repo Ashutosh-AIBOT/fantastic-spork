@@ -1,0 +1,328 @@
+{
+ "name": "Robert Langer",
+ "role": "Biomedical engineer, drug delivery",
+ "country": "USA",
+ "wikidata": "Q669597",
+ "wikipedia": "Robert S. Langer",
+ "about": "Robert Samuel Langer Jr. FREng is an American biotechnologist, businessman, chemical engineer, chemist, and inventor. He is one of the 12 Institute Professors at the Massachusetts Institute of Technology.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robert_S._Langer",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Born in Albany",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at Cornell University",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 1974,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Fellow of the American Institute for Medical and Biological Engineering",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Lemelson–MIT Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Charles Stark Draper Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Othmer Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: John Fritz Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Heinz Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Kettering Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Von Hippel Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Washington Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Herman Mark Award in Polymer Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Max Planck Research Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Millennium Technology Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Perkin Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Wilhelm Exner Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Priestley Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: IRI Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: IEEE Medal for Innovations in Healthcare Technology",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Kyoto Prize in Advanced Technology",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Biotechnology Heritage Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Chemical Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Scheele Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Hoover Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: European Inventor Award",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Dr. Paul Janssen Award for Biomedical Research",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Kavli Prize in Neuroscience",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Cornell University College of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Milne School",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Uppsala",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Catholic University of Louvain",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of Technion",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Biomedical Engineering Society",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate at the Laval University",
+   "source": "https://www.wikidata.org/wiki/Q669597"
+  }
+ ]
+}

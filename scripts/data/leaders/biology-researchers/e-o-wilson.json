@@ -1,0 +1,286 @@
+{
+ "name": "E. O. Wilson",
+ "role": "Biodiversity and ecology, ant researcher",
+ "country": "USA",
+ "wikidata": "Q211029",
+ "wikipedia": "E. O. Wilson",
+ "about": "Edward Osborne Wilson was an American biologist, naturalist, ecologist, and entomologist who developed the field of sociobiology.",
+ "aboutSource": "https://en.wikipedia.org/wiki/E._O._Wilson",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Born in Birmingham",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1950,
+   "kind": "study",
+   "title": "Studied at University of Alabama",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Newcomb Cleveland Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Pulitzer Prize for General Nonfiction",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Leidy Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Tyler Prize for Environmental Achievement",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: ECI Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Golden Plate Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Crafoord Prize in Biosciences",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Pulitzer Prize for General Nonfiction",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: International Prize for Biology",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Natural World Book Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Carl Sagan Award for Public Understanding of Science",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Eminent Ecologist Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Audubon Medal",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Phi Beta Kappa Award in Science",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: William Procter Prize for Scientific Achievement",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Humanist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Harvard Centennial Medal",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: King Faisal Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Kistler Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Lewis Thomas Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Global Environmental Citizen Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Natural World Book Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Distinguished Eagle Scout Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: TED Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Catalonia International Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Linnean Tercentenary Medal",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Addison Emery Verrill Medal",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Thomas Jefferson Medal in Architecture",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: International Cosmos Prize",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Fellow of the Ecological Society of America",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Hubbard Medal",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Kew International Medal",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Harper Lee Award",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Committee for Skeptical Inquiry",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Zoological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q211029"
+  }
+ ]
+}

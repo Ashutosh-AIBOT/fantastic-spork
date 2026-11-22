@@ -35,11 +35,11 @@ export async function getJson(url, fetcher = fetch) {
   const json = await res.json(); writeFileSync(file, JSON.stringify(json)); return json
 }
 
-const WD = 'https://www.wikidata.org/w/api.php'
-const year = (t) => { const m = /^[+-]?(\d{4})/.exec(t ?? ''); return m ? Number(m[1]) : null }
-const val = (c) => c?.mainsnak?.datavalue?.value
-const qual = (c, p) => val({ mainsnak: c.qualifiers?.[p]?.[0] })
-const ids = (claims, p) => (claims[p] ?? []).map((c) => val(c)?.id).filter(Boolean)
+export const WD = 'https://www.wikidata.org/w/api.php'
+export const year = (t) => { const m = /^[+-]?(\d{4})/.exec(t ?? ''); return m ? Number(m[1]) : null }
+export const val = (c) => c?.mainsnak?.datavalue?.value
+export const qual = (c, p) => val({ mainsnak: c.qualifiers?.[p]?.[0] })
+export const ids = (claims, p) => (claims[p] ?? []).map((c) => val(c)?.id).filter(Boolean)
 
 /** Find the Wikidata item of a person: the first human among the best matches whose description fits the role words. */
 export async function resolve(name, role, get = getJson) {
@@ -51,11 +51,11 @@ export async function resolve(name, role, get = getJson) {
   return humans.find((id) => words.some((w) => (ents[id].descriptions?.en?.value ?? '').toLowerCase().includes(w))) ?? humans[0] ?? null
 }
 
-const label = (labels, id) => labels[id] ?? id
+export const label = (labels, id) => labels[id] ?? id
 /** The currency of a quantity: Wikidata gives it as an entity address in the value ("http://www.wikidata.org/entity/Q4917"). */
-const unitId = (v) => { const m = /\/(Q\d+)$/.exec(v?.unit ?? ''); return m ? m[1] : null }
+export const unitId = (v) => { const m = /\/(Q\d+)$/.exec(v?.unit ?? ''); return m ? m[1] : null }
 /** " (2002–2018)", " (from 2002)", " (until 2018)": a missing end year means unknown, not "now". */
-const span = (s, e) => (s && e ? ` (${s}–${e})` : s ? ` (from ${s})` : e ? ` (until ${e})` : '')
+export const span = (s, e) => (s && e ? ` (${s}–${e})` : s ? ` (from ${s})` : e ? ` (until ${e})` : '')
 
 /** The facts, timeline and handles of one item (Wikidata claims), with every referenced item named. */
 export async function research(person, get = getJson) {

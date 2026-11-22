@@ -1,0 +1,30 @@
+{
+ "name": "Hannah Ritchie",
+ "role": "Environmental data scientist",
+ "country": "UK",
+ "wikidata": "Q96139192",
+ "wikipedia": "Hannah Ritchie",
+ "about": "Hannah Ritchie is a Scottish data scientist who is a senior researcher at the University of Oxford in the Oxford Martin School, and deputy editor at Our World in Data. Her work focuses on sustainability, in relation to climate change, energy, food and agriculture, biodiversity, air pollution, deforestation, and public health.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hannah_Ritchie",
+ "handles": {
+  "website": "https://hannahritchie.com/",
+  "x": "_HannahRitchie",
+  "facebook": "hritchie3",
+  "bluesky": "hannahritchie.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Born in Falkirk",
+   "source": "https://www.wikidata.org/wiki/Q96139192"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at University of Oxford University College Oxford",
+   "source": "https://www.wikidata.org/wiki/Q96139192"
+  }
+ ]
+}

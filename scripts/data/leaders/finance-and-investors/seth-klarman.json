@@ -1,0 +1,53 @@
+{
+ "name": "Seth Klarman",
+ "role": "Founder of Baupost Group",
+ "country": "USA",
+ "wikidata": "Q14948734",
+ "wikipedia": "Seth Klarman",
+ "about": "Seth Andrew Klarman is an American billionaire investor, hedge fund manager, and author. He is a proponent of value investing. He is the chief executive and portfolio manager of the Baupost Group, a Boston-based private investment partnership he founded in 1982.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Seth_Klarman",
+ "handles": {
+  "website": "https://www.baupost.com/leadership/seth-klarman/"
+ },
+ "timeline": [
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Born in New York City",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  },
+  {
+   "year": 1982,
+   "kind": "business",
+   "title": "Worked at The Baupost Group (from 1982)",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cornell University",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chestnut Hill",
+   "source": "https://www.wikidata.org/wiki/Q14948734"
+  }
+ ]
+}

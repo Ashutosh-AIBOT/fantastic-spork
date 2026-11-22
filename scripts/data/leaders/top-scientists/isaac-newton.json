@@ -1,0 +1,115 @@
+{
+ "name": "Isaac Newton",
+ "role": "Laws of motion and gravitation",
+ "country": "UK",
+ "wikidata": "Q935",
+ "wikipedia": "Isaac Newton",
+ "about": "Sir Isaac Newton was an English polymath who was a mathematician, physicist, astronomer, alchemist, theologian, historian and inventor. He was a key figure in the Scientific Revolution and the Enlightenment that followed. His book Philosophiæ Naturalis Principia Mathematica, first published in 1687, achieved the first great unification in physics and established classical mechanics. Newton also made seminal contributions to optics, and shares credit with the German mathematician Gottfried Wilhelm Leibniz for formulating infinitesimal calculus, although he developed calculus years before Leibniz. Newton contributed to and refined the scientific method, and his work is considered the most influential in bringing forth modern science.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Isaac_Newton",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1642,
+   "kind": "life",
+   "title": "Born in Woolsthorpe Manor",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1655,
+   "kind": "study",
+   "title": "Studied at The King's School, Grantham (1655–1659)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1661,
+   "kind": "study",
+   "title": "Studied at Trinity College (1661–1665)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1667,
+   "kind": "study",
+   "title": "Studied at Trinity College (1667–1668)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1669,
+   "kind": "business",
+   "title": "Role: Lucasian Professor of Mathematics (1669–1702)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1689,
+   "kind": "business",
+   "title": "Role: Member of the 1689-90 Parliament (1689–1690)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1696,
+   "kind": "business",
+   "title": "Role: Warden of the Mint (1696–1700)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1700,
+   "kind": "business",
+   "title": "Role: Master of the Mint (1700–1727)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1701,
+   "kind": "business",
+   "title": "Role: Member of the 1701-02 Parliament (1701–1702)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1703,
+   "kind": "business",
+   "title": "Role: President of the Royal Society (1703–1727)",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "year": 1705,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Isaac Newton Sr.",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Hannah Ayscough",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in England",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Isaac Barrow",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Benjamin Pulleyn",
+   "source": "https://www.wikidata.org/wiki/Q935"
+  }
+ ]
+}

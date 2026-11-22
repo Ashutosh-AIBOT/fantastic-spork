@@ -1,0 +1,121 @@
+{
+ "name": "Warren Buffett",
+ "role": "Chairman of Berkshire Hathaway",
+ "country": "USA",
+ "wikidata": "Q47213",
+ "wikipedia": "Warren Buffett",
+ "about": "Warren Edward Buffett is an American investor and philanthropist who is the chairman emeritus and former CEO of the conglomerate Berkshire Hathaway. As a result of his success, Buffett is one of the best-known investors in the world. According to Forbes, as of January 2026, Buffett's estimated net worth stood at US$148.9 billion, making him the ninth-richest person in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Warren_Buffett",
+ "handles": {
+  "x": "WarrenBuffett"
+ },
+ "timeline": [
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Born in Omaha",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 1947,
+   "kind": "study",
+   "title": "Studied at The Wharton School",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 1947,
+   "kind": "study",
+   "title": "Studied at Jackson-Reed High School",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 1950,
+   "kind": "study",
+   "title": "Studied at University of Nebraska–Lincoln",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 1951,
+   "kind": "study",
+   "title": "Studied at Columbia Business School",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Married Susan Buffett",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Role: chief executive officer (1970–2026)",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Married Astrid Menks",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 82.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q47213",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "money",
+   "title": "Net worth estimate: 102.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q47213",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2023,
+   "kind": "money",
+   "title": "Net worth estimate: 117.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q47213",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at New York Institute of Finance",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Howard Homan Buffett",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Leila Stahl Buffett",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Omaha",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Benjamin Graham",
+   "source": "https://www.wikidata.org/wiki/Q47213"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "name": "Anthony Albanese",
+ "role": "Prime Minister of Australia",
+ "country": "Australia",
+ "wikidata": "Q335697",
+ "wikipedia": "Anthony Albanese",
+ "about": "Anthony Norman Albanese is an Australian politician who has served as the 31st prime minister of Australia since 2022. He has been the leader of the Labor Party since 2019 and the member of Parliament (MP) for the New South Wales division of Grayndler since 1996.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Anthony_Albanese",
+ "handles": {
+  "website": "https://anthonyalbanese.com.au/",
+  "youtubeChannelId": "UC0dzQM_l3pCKc0xBNjOt2QQ",
+  "x": "AlboMP",
+  "instagram": "albomp",
+  "facebook": "AlboMP",
+  "linkedin": "albomp",
+  "bluesky": "albomp.bsky.social",
+  "tiktok": "albomp"
+ },
+ "timeline": [
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Born in Darlinghurst",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 1996,
+   "kind": "business",
+   "title": "Role: member of the Australian House of Representatives (from 1996)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Married Carmel Tebbutt",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Role: Manager of Opposition Business in the House (2006–2007)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: Minister for Infrastructure and Transport (2007–2013)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: Leader of the House (2007–2013)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Deputy Prime Minister of Australia (2013–2013)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Minister for Communications, Urban Infrastructure, Cities and the Arts (2013–2013)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Minister for Infrastructure and Transport (2013–2013)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: Leader of the Opposition of Australia (2019–2022)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: Prime Minister of Australia (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Married Jodie Haydon",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Order of Timor-Leste",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: honorary companion of the Order of Fiji",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Sydney",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St Mary's Cathedral College",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Sydney Business School",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in The Lodge",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kirribilli House",
+   "source": "https://www.wikidata.org/wiki/Q335697"
+  }
+ ]
+}

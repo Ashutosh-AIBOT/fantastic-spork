@@ -1,0 +1,199 @@
+{
+ "name": "Geoffrey Hinton",
+ "role": "Deep learning pioneer, Nobel laureate",
+ "country": "UK",
+ "wikidata": "Q92894",
+ "wikipedia": "Geoffrey Hinton",
+ "about": "Geoffrey Everest Hinton is a British-Canadian computer scientist, cognitive scientist, cognitive psychologist and Nobel Prize laureate known for his work on artificial neural networks, which earned him the title \"the Godfather of AI\". He is University Professor Emeritus at the University of Toronto.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+ "handles": {
+  "website": "https://www.cs.toronto.edu/~hinton",
+  "x": "geoffreyhinton"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Wimbledon",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at King's College",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 1978,
+   "kind": "study",
+   "title": "Studied at University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: AAAI Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Canada",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: IEEE Neural Networks Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Rumelhart Prize",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Fellow of the Cognitive Science Society",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: IJCAI Award for Research Excellence",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Gerhard Herzberg Canada Gold Medal for Science and Engineering",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Sussex",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Worked at Google (2013–2023)",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Sherbrooke",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: IEEE Frank Rosenblatt Award",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: IEEE Maxwell Award",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Companion of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Lifetime Achievement Award of the Canadian Artificial Intelligence Association",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Honda Prize",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at University of Toronto",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Carnegie Mellon University",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Howard Everest Hinton",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Canada",
+   "source": "https://www.wikidata.org/wiki/Q92894"
+  }
+ ]
+}

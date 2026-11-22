@@ -1,0 +1,454 @@
+{
+ "name": "Mikhail Gorbachev",
+ "role": "Last leader of the Soviet Union",
+ "country": "Russia",
+ "wikidata": "Q30487",
+ "wikipedia": "Mikhail Gorbachev",
+ "about": "Mikhail Sergeyevich Gorbachev was a Soviet and Russian politician who was the last leader of the Soviet Union from 1985 until the country's dissolution in 1991. He served as General Secretary of the Communist Party from 1985, and additionally as head of state from 1988. Ideologically, he initially adhered to Marxism–Leninism, but moved towards social democracy by the early 1990s.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mikhail_Gorbachev",
+ "handles": {
+  "website": "http://www.gorby.ru",
+  "x": "mgorbachev"
+ },
+ "timeline": [
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Born in Privolnoye",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Order of the Red Banner of Labour",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Married Raisa Gorbacheva",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1955,
+   "kind": "study",
+   "title": "Studied at Moscow State University, Faculty of Law",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Medal \"For Labour Valour\"",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Order of the Badge of Honour",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1967,
+   "kind": "study",
+   "title": "Studied at Stavropol State Agrarian University",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1978,
+   "kind": "business",
+   "title": "Role: Secretary of the Communist Party of the Soviet Union (1978–1985)",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Order of the October Revolution",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Medal \"For Strengthening of Brotherhood in Arms\"",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Medal \"In Commemoration of the 1500th Anniversary of Kyiv\"",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Role: General Secretary of the Communist Party of the Soviet Union (1985–1991)",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Jubilee Medal \"Forty Years of Victory in the Great Patriotic War 1941–1945\"",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Indira Gandhi Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1988,
+   "kind": "business",
+   "title": "Role: Chairman of the Presidium of the Supreme Soviet of the Soviet Union (1988–1989)",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Role: Chairman of the Supreme Soviet of the USSR (1989–1990)",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for International Cooperation",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Otto Hahn Peace Medal",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Golden Doves for Peace",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1990,
+   "kind": "business",
+   "title": "Role: President of the Soviet Union (1990–1991)",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Albert Einstein Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Four Freedoms Award – Freedom Medal",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: honorary citizen of Berlin",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Grawemeyer Awards",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Grawemeyer Award for Ideas Improving World Order",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Grand Cross Special Class of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Grand cross of the Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Order of Honour",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Paris 1 Pantheon-Sorbonne",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Spoken Word Album for Children",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Point Alpha Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Osgar",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Augsburg Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Champions of the Earth",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Dr. Friedrich Joseph Haass-Preis",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Free Your Mind",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Osgar",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: German Environmental Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Order of St. Andrew the Apostle the First-Called",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Franz Josef Strauss Award",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Global Economy Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary citizen of Košice",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Lomonosov Moscow State University",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at All-Union Leninist Young Communist League",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at The Gorbachev Foundation",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Collar of the Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: North–South Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Alexander Men Prize",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ronald Reagan Freedom Award",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Delta Prize for Global Understanding",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Golden Plate Award",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Christopher Columbus",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Agatha",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Liège",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Münster",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Tromso",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ordre des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grammy Awards",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Acqui Award of History",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Marion Dönhoff Award",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Sergey Gorbachev",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Gorbacheva",
+   "source": "https://www.wikidata.org/wiki/Q30487"
+  }
+ ]
+}

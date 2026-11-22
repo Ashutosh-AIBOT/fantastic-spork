@@ -1,0 +1,85 @@
+{
+ "name": "Masayoshi Son",
+ "role": "Founder of SoftBank, technology investor",
+ "country": "Japan",
+ "wikidata": "Q717038",
+ "wikipedia": "Masayoshi Son",
+ "about": "Masayoshi Son is a Japanese entrepreneur, investor, and philanthropist. A Zainichi Korean, he is the founder, chairman and chief executive of SoftBank Group (SBG), a technology-focused investment holding company, as well as chairman of UK-based Arm Holdings and US-based Stargate LLC.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Masayoshi_Son",
+ "handles": {
+  "x": "masason",
+  "facebook": "masayosison"
+ },
+ "timeline": [
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Born in Tosu",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 17.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q717038",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2017,
+   "kind": "money",
+   "title": "Net worth estimate: 22.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q717038",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 21.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q717038",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Holy Names University",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tokyo",
+   "source": "https://www.wikidata.org/wiki/Q717038"
+  }
+ ]
+}

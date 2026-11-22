@@ -1,0 +1,121 @@
+{
+ "name": "Raghuram Rajan",
+ "role": "Economist, former RBI governor",
+ "country": "India",
+ "wikidata": "Q981496",
+ "wikipedia": "Raghuram Rajan",
+ "about": "Raghuram Govind Rajan is an Indian economist and former central banker. He has been the Katherine Dusak Miller Distinguished Service Professor of Finance at the University of Chicago's Booth School of Business since 2016. He was previously with the university's economics department from 1991 to 2013. Rajan served as the Chief Economist of the International Monetary Fund (IMF) from 2003 to 2006. He oversaw Indian monetary policy as the 23rd Governor of the Reserve Bank of India from 2013 to 2016. During this period, he was appointed Vice-Chairman of the Bank for International Settlements in 2015.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Raghuram_Rajan",
+ "handles": {
+  "linkedin": "raghuram-rajan"
+ },
+ "timeline": [
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Born in Bhopal",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Amundi Smith Breeden Prize",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2001,
+   "kind": "business",
+   "title": "Role: chief economist (2001–2003)",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Fischer Black Prize",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Financial Times Business Book of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Bernhard Harms Prize",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Infosys Prize",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Governor of the Reserve Bank of India (2013–2016)",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Deutsche Bank Prize in Financial Economics",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Delhi",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Management Ahmedabad",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at MIT Sloan School of Management",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at MIT Sloan School of Management",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Reserve Bank of India",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q981496"
+  }
+ ]
+}

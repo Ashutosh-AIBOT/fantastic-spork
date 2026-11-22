@@ -1,0 +1,55 @@
+{
+ "name": "Satoshi Nakamoto",
+ "role": "Pseudonymous creator of Bitcoin",
+ "country": "Unknown",
+ "wikidata": "Q140906910",
+ "wikipedia": "Dorian Nakamoto",
+ "about": "Satoshi Nakamoto is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. As part of the implementation, Nakamoto also devised the first blockchain database. Nakamoto was active in the development of bitcoin until December 2010.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dorian_Nakamoto",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Born in Beppu",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at California State Polytechnic University, Pomona",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Federal Aviation Administration",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Radio Corporation of America",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Hughes Aircraft Company",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Quotron",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Nortel",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Temple City",
+   "source": "https://www.wikidata.org/wiki/Q140906910"
+  }
+ ]
+}

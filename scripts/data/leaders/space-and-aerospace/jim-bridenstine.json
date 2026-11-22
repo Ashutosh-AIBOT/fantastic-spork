@@ -1,0 +1,102 @@
+{
+ "name": "Jim Bridenstine",
+ "role": "Former NASA Administrator",
+ "country": "USA",
+ "wikidata": "Q3601035",
+ "wikipedia": "Jim Bridenstine",
+ "about": "James Frederick Bridenstine is an American politician and military pilot who served as the 13th administrator of the National Aeronautics and Space Administration (NASA). Bridenstine was the United States representative for Oklahoma's 1st congressional district, based in Tulsa from January 3, 2013, to April 23, 2018. He is a member of the Republican Party. Bridenstine currently works in the private sector and holds positions at Voyager Space Holdings, Viasat, Acorn Growth Companies and Firefly Aerospace.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jim_Bridenstine",
+ "handles": {
+  "website": "http://bridenstine.house.gov",
+  "youtubeChannelId": "UC4uUpWvIK-fiOfTG_D3rX8g",
+  "x": "RepJBridenstine",
+  "instagram": "repjbridenstine",
+  "facebook": "CongressmanJimBridenstine"
+ },
+ "timeline": [
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Born in Ann Arbor",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 1993,
+   "kind": "study",
+   "title": "Studied at Jenks High School",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 1998,
+   "kind": "study",
+   "title": "Studied at Rice University",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at United States Navy (1998–2007)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Worked at Wyle Laboratories (2007–2008)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Worked at Tulsa Air and Space Museum & Planetarium (2008–2010)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2009,
+   "kind": "study",
+   "title": "Studied at Cornell University",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: United States representative (2013–2015)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: United States representative (2015–2017)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: United States representative (2017–2018)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration (2018–2021)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: Administrator of NASA (2018–2021)",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Samuel Curtis Johnson Graduate School of Management",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Eagle Scout",
+   "source": "https://www.wikidata.org/wiki/Q3601035"
+  }
+ ]
+}

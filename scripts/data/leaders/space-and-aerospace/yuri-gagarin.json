@@ -1,0 +1,245 @@
+{
+ "name": "Yuri Gagarin",
+ "role": "First human in space",
+ "country": "Russia",
+ "wikidata": "Q7327",
+ "wikipedia": "Yuri Gagarin",
+ "about": "Yuri Alekseyevich Gagarin was a Soviet pilot and cosmonaut who became the first person to journey into outer space during the first successful crewed spaceflight. He was launched from the Baikonur Cosmodrome in the Kazakh SSR. Travelling on Vostok 1, Gagarin completed one orbit of Earth on 12 April 1961. The flight took 108 minutes. By achieving this major milestone for the Soviet Union amidst the Space Race, he became an international celebrity and earned numerous accolades, including his country's highest distinction: Hero of the Soviet Union.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Born in Klushino",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1951,
+   "kind": "study",
+   "title": "Studied at Saratov Pedagogical College",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1955,
+   "kind": "study",
+   "title": "Studied at Orenburg Military Aviation Piloting High School (1955–1957)",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Jubilee Medal \"40 Years of the Armed Forces of the USSR\"",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "study",
+   "title": "Studied at Zhukovsky Air Force Engineering Academy (1961–1968)",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Hero of the Soviet Union",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Gold Star medal",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Pilot-Cosmonaut of the USSR",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Hero of Socialist Labour of Czechoslovakia",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Hero of Socialist Labour of Bulgaria",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Order of Georgi Dimitrov",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Order of the Cross of Grunwald, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Order of the Flag of the People's Republic of Hungary",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Star of the Republic of Indonesia",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Order of Playa Girón",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Order of the Southern Cross",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Medal \"For the Development of Virgin Lands\"",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Order of the Nile",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Hero of Labour",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Order of the Star of Africa",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: Order of Karl Marx",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Jubilee Medal \"Twenty Years of Victory in the Great Patriotic War 1941–1945\"",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Medal \"For Impeccable Service\", 3rd class",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Award: Jubilee Medal \"50 Years of the Armed Forces of the USSR\"",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Lyubertsy technical school",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Yuri Gagarin Cosmonaut Training Center",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Supreme Soviet of the Soviet Union",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Central Committee of the AULYCL",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Klement Gottwald",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Aeronautical Merit",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Cross of Grunwald",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honoured Master of Sports of the USSR",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: aircraft pilot qualification (class)",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Supreme Soviet of the Soviet Union",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Sevastopol",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Valentina Ivanovna Gagarina",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Aleksey Gagarin",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Anna Gagarina",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Soviet Union",
+   "source": "https://www.wikidata.org/wiki/Q7327"
+  }
+ ]
+}

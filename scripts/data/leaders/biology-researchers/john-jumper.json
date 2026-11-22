@@ -1,0 +1,103 @@
+{
+ "name": "John Jumper",
+ "role": "AlphaFold protein structure prediction, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q89620738",
+ "wikipedia": "John M. Jumper",
+ "about": "John Michael Jumper is an American chemist and computer scientist. Jumper and Demis Hassabis were awarded the 2024 Nobel Prize in Chemistry for protein structure prediction along with David Baker for computational protein design.",
+ "aboutSource": "https://en.wikipedia.org/wiki/John_M._Jumper",
+ "handles": {
+  "linkedin": "john-jumper-2ab9429b"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Little Rock",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Worked at Google DeepMind (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Nature's 10",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Wiley Prize",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: VinFuture Prize",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Albert Lasker Award for Basic Medical Research",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Vanderbilt University",
+   "source": "https://www.wikidata.org/wiki/Q89620738"
+  }
+ ]
+}

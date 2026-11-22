@@ -1,0 +1,74 @@
+{
+ "name": "Michael Phelps",
+ "role": "Swimmer with the most Olympic gold medals",
+ "country": "USA",
+ "wikidata": "Q39562",
+ "wikipedia": "Michael Phelps",
+ "about": "Michael Fred Phelps II is an American former competitive swimmer. He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games. Phelps also holds the all-time records for Olympic gold medals (23), Olympic gold medals in individual events (13), and Olympic medals in individual events (16). At the 2004 Summer Olympics in Athens, Phelps tied the record of eight medals of any color at a single Games, held by gymnast Alexander Dityatin, by winning six gold and two bronze medals. Four years later, when he won eight gold medals at the 2008 Beijing Games, he broke fellow American swimmer Mark Spitz's 1972 record of seven first-place finishes at any single Olympic Games. At the 2012 Summer Olympics in London, Phelps won four gold and two silver medals, and at the 2016 Summer Olympics in Rio de Janeiro, he won five gold medals and one silver. This made him the most successful athlete of the Games for the fourth Olympics in a row.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_Phelps",
+ "handles": {
+  "website": "http://www.michaelphelps.com",
+  "x": "MichaelPhelps",
+  "instagram": "m_phelps00",
+  "facebook": "michaelphelps"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Baltimore",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "year": 2003,
+   "kind": "study",
+   "title": "Studied at Towson High School",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Married Nicole Johnson",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Dumbarton Middle School",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Sheldon High School",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Michael Fred Phelps",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Deborah Sue Davisson",
+   "source": "https://www.wikidata.org/wiki/Q39562"
+  }
+ ]
+}

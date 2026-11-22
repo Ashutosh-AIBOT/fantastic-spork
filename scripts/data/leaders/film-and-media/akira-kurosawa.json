@@ -1,0 +1,363 @@
+{
+ "name": "Akira Kurosawa",
+ "role": "Film director",
+ "country": "Japan",
+ "wikidata": "Q8006",
+ "wikipedia": "Akira Kurosawa",
+ "about": "Akira Kurosawa  was a Japanese filmmaker who directed 30 feature films in a career spanning six decades. With a bold and dynamic style strongly influenced by Western cinema yet distinct from it, he is widely regarded as one of the greatest and most influential filmmakers in the history of cinema. Known as a hands-on filmmaker, he was heavily involved with all aspects of production as a director, writer, producer, and editor.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Akira_Kurosawa",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1910,
+   "kind": "life",
+   "title": "Born in Ōi",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Married Yōko Yaguchi",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Kinema Junpo Award for Best Film of the Year",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: National Board of Review Awards 1951",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Golden Lion",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Award: Academy Awards",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Kinema Junpo Award",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Silver Lion",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: FIPRESCI Prize of the Festival de Cannes",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Silver Bear for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Silver Bear",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Ramon Magsaysay Award",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Asahi Prize",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Person of Cultural Merit",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Award: Nastro d'argento for best non-Italian film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Award: David di Donatello for Best Foreign Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Prize of the French Critics' Union/Best Australian Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Hōchi Film Award for Best Picture",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Palme d'Or",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: César Award for Best Foreign Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Direction",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Nastro d'argento for best non-Italian film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: David di Donatello for Best Foreign Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: César Award",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Order of Culture",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Blue Ribbon Awards for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Mainichi Film Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Amanda Award for Best Foreign Feature Film",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: David di Donatello for Best Foreign Director",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Film Not in the English Language",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Academy Honorary Award",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Fukuoka Asian Culture Prize",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Praemium Imperiale",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Kyoto Prize in Arts and Philosophy",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: People's Honour Award",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Order of Friendship of Peoples",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ordre des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Japan",
+   "source": "https://www.wikidata.org/wiki/Q8006"
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "name": "Meryl Streep",
+ "role": "Actress",
+ "country": "USA",
+ "wikidata": "Q873",
+ "wikipedia": "Meryl Streep",
+ "about": "Mary Louise \"Meryl\" Streep is an American actress. Widely regarded by peers and critics as the greatest actress of her generation, and by many with the affectionate epitaph \"Greatest of All Time\", she is recognized as one of the most versatile performers in cinema, noted for her technical precision, nuanced emotional depth, command of dialects, and professional longevity. Streep is an alumna of Vassar College and the Yale School of Drama, holding a Bachelor of Arts and a Master of Fine Arts. Her artistic process often includes refining her characters' dialogue so that their motivations possess a psychological depth and agency that transcend traditional archetypes. Beyond her creative work, she is a prominent advocate for gender parity, labor protections, and challenging the influence of the male gaze in film criticism and production.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Meryl_Streep",
+ "handles": {
+  "youtubeChannelId": "UC7qxysyrDvD5-tVDcim8fTA"
+ },
+ "timeline": [
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Born in Summit",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1971,
+   "kind": "study",
+   "title": "Studied at Vassar College",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1975,
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Theatre World Award",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Lead Actress in a Miniseries or a Movie",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Married Don Gummer",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Supporting Actress",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Supporting Actress – Motion Picture",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Hasty Pudding Woman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Actress in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actress – Motion Picture Drama",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Actress",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actress – Motion Picture Drama",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: AACTA Award for Best Actress in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Cannes Film Festival Award for Best Actress",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Rungstedlund Award",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Crystal Award",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Honorary César",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Silver Bear for Best Actress",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Supporting Actress – Motion Picture",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actress – Miniseries or Television Film",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: AFI Life Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Lead Actress in a Miniseries or a Movie",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Satellite Award for Best Actress – Motion Picture Musical or Comedy",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: London Film Critics Circle Award for Actress of the Year",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Donostia Award",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Screen Actors Guild Award for Outstanding Performance by a Female Actor in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Actress",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Actress in a Leading Role",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Actress – Motion Picture Drama",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: MTV Movie Award for Best Villain",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Golden Globe Cecil B. DeMille Award",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Narrator",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for the Arts",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: New Jersey Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Yale School of Drama",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bernards High School",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Medal of Arts",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Screen Actors Guild Award for Outstanding Performance by a Female Actor in a Miniseries or Television Movie",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mary Wilkinson Streep",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Connecticut",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brentwood",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Connecticut",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bernardsville",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Jean Arthur",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Carmen De Lavallade",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Robert Lewis",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Estelle Liebling",
+   "source": "https://www.wikidata.org/wiki/Q873"
+  }
+ ]
+}

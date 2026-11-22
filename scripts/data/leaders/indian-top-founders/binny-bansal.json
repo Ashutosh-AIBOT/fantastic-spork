@@ -1,0 +1,44 @@
+{
+ "name": "Binny Bansal",
+ "role": "Co-founder of Flipkart",
+ "country": "India",
+ "wikidata": "Q17486463",
+ "wikipedia": "Binny Bansal",
+ "about": "Binny Bansal is an Indian billionaire Internet entrepreneur. As of February 2024, his net worth was estimated at US$1.4 billion. In 2007, he co-founded the e-commerce platform Flipkart. He was the chief operating officer (COO) until January 2016, when he was promoted to chief executive officer (CEO). He was promoted to group CEO in January 2017 but resigned in November 2018 following allegations of personal misconduct at Flipkart. He is an anchor investor in the venture firm 021 Capital. In 2019, Bansal invested in the endowment fund of the Indian Institute of Technology (IIT) Delhi.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Binny_Bansal",
+ "handles": {
+  "linkedin": "binnybansal"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Born in Chandigarh",
+   "source": "https://www.wikidata.org/wiki/Q17486463"
+  },
+  {
+   "year": 2001,
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Delhi (2001–2005)",
+   "source": "https://www.wikidata.org/wiki/Q17486463"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Asia's Most Influential Singapore",
+   "source": "https://www.wikidata.org/wiki/Q17486463"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q17486463"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Anne's Convent School",
+   "source": "https://www.wikidata.org/wiki/Q17486463"
+  }
+ ]
+}

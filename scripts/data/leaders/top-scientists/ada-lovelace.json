@@ -1,0 +1,56 @@
+{
+ "name": "Ada Lovelace",
+ "role": "First computer programmer",
+ "country": "UK",
+ "wikidata": "Q7259",
+ "wikipedia": "Ada Lovelace",
+ "about": "Augusta Ada King, Countess of Lovelace, also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1815,
+   "kind": "life",
+   "title": "Born in London",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  },
+  {
+   "year": 1835,
+   "kind": "life",
+   "title": "Married William King-Noel, 1st Earl of Lovelace",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Lord Byron",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Anne Isabella Byron",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Mary Somerville",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Augustus De Morgan",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  },
+  {
+   "kind": "study",
+   "title": "Student of William Frend",
+   "source": "https://www.wikidata.org/wiki/Q7259"
+  }
+ ]
+}

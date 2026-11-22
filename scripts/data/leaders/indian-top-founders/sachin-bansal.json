@@ -1,0 +1,66 @@
+{
+ "name": "Sachin Bansal",
+ "role": "Co-founder of Flipkart",
+ "country": "India",
+ "wikidata": "Q16215695",
+ "wikipedia": "Sachin Bansal",
+ "about": "Sachin Bansal is an Indian entrepreneur. He is best known as the founder of Flipkart. During his over 11 year career at Flipkart, Bansal was CEO and chairman. In 2018, Bansal exited Flipkart following the Walmart deal.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sachin_Bansal",
+ "handles": {
+  "x": "_sachinbansal"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Chandigarh",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 650.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16215695",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 41.5 billion Indian rupee",
+   "source": "https://www.wikidata.org/wiki/Q16215695",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Delhi",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Anne's Convent School",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Flipkart",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  },
+  {
+   "kind": "business",
+   "title": "Role: co-founder",
+   "source": "https://www.wikidata.org/wiki/Q16215695"
+  }
+ ]
+}

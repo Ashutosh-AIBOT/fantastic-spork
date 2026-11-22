@@ -1,0 +1,41 @@
+{
+ "name": "Aravind Srinivas",
+ "role": "CEO of Perplexity",
+ "country": "India",
+ "wikidata": "Q120492201",
+ "wikipedia": "Aravind Srinivas",
+ "about": "Perplexity AI, Inc., or simply Perplexity, is an American privately held software company offering a web search engine that processes user queries and synthesizes responses. Perplexity products use large language models and include web search capabilities which provide responses based on current Internet content, citing sources used. A free public version is available, while a paid Pro subscription offers access to more advanced language models and additional features.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
+ "handles": {
+  "github": "aravindsrinivas",
+  "x": "AravSrinivas",
+  "linkedin": "aravind-srinivas-16051987"
+ },
+ "timeline": [
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Born in Chennai",
+   "source": "https://www.wikidata.org/wiki/Q120492201"
+  },
+  {
+   "year": 2012,
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Madras (2012–2017)",
+   "source": "https://www.wikidata.org/wiki/Q120492201"
+  },
+  {
+   "year": 2017,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley (2017–2021)",
+   "source": "https://www.wikidata.org/wiki/Q120492201"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Perplexity AI",
+   "source": "https://www.wikidata.org/wiki/Q120492201"
+  }
+ ]
+}

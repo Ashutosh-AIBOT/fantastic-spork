@@ -1,0 +1,109 @@
+{
+ "name": "Sachin Tendulkar",
+ "role": "Cricketer",
+ "country": "India",
+ "wikidata": "Q9488",
+ "wikipedia": "Sachin Tendulkar",
+ "about": "Sachin Ramesh Tendulkar is an Indian former international cricketer who captained the Indian national team. Tendulkar is widely regarded as one of the greatest cricketers in the history of cricket. He holds several world records, including being the all-time highest run-scorer in international cricket, receiving the most player of the match awards in international cricket, and being the only batsman to score 100 international centuries. Tendulkar was a Member of Parliament, Rajya Sabha by presidential nomination from 2012 to 2018.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+ "handles": {
+  "website": "https://www.sachintendulkar.com/",
+  "youtubeChannelId": "UCCmuOqG7RtGc_F_n7GimyVQ",
+  "x": "sachin_rt",
+  "instagram": "sachintendulkar",
+  "facebook": "SachinTendulkar"
+ },
+ "timeline": [
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Arjuna Award",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Wisden Cricketer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Padma Shri in Sports",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: People's Choice Awards",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: member of Rajya Sabha (2012–2018)",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Honorary Member of the Order of Australia",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Kirti M.Doongursee College",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Maharashtra Bhushan Award",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Major Dhyan Chand Khel Ratna Award in Sports and Games",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Outstanding Achievement Medal",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Sir Garfield Sobers Trophy",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Anjali Tendulkar",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Ramesh Tendulkar",
+   "source": "https://www.wikidata.org/wiki/Q9488"
+  }
+ ]
+}

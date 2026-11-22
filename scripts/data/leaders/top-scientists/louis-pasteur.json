@@ -1,0 +1,219 @@
+{
+ "name": "Louis Pasteur",
+ "role": "Germ theory and vaccination",
+ "country": "France",
+ "wikidata": "Q529",
+ "wikipedia": "Louis Pasteur",
+ "about": "Louis Pasteur was a French chemist, pharmacist, and microbiologist renowned for his discoveries of the principles of vaccination, microbial fermentation, and pasteurization, the last of which was named after him. His research in chemistry led to remarkable breakthroughs in the understanding of the causes and prevention of diseases, which laid down the foundations of hygiene, public health and much of modern medicine. Pasteur's works are credited with saving millions of lives through the development of vaccines for rabies and anthrax. He is regarded as one of the founders of modern bacteriology and has been honored as the \"father of bacteriology\" and the \"father of microbiology\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Louis_Pasteur",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1822,
+   "kind": "life",
+   "title": "Born in Dole",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1844,
+   "kind": "study",
+   "title": "Studied at École Normale Supérieure (1844–1845)",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1848,
+   "kind": "business",
+   "title": "Worked at University of Strasbourg (from 1848)",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1849,
+   "kind": "life",
+   "title": "Married Marie Pasteur",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1853,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1854,
+   "kind": "business",
+   "title": "Worked at University of Lille (1854–1857)",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1856,
+   "kind": "life",
+   "title": "Award: Rumford Medal",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1857,
+   "kind": "business",
+   "title": "Worked at École Normale Supérieure (from 1857)",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1861,
+   "kind": "life",
+   "title": "Award: Jecker Prize",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1863,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1868,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1868,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1869,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1873,
+   "kind": "life",
+   "title": "Award: Imperial Order of the Rose",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1874,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1878,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1881,
+   "kind": "business",
+   "title": "Role: Member of the Académie française (1881–1895)",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1882,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1883,
+   "kind": "life",
+   "title": "Award: Knight of the Order of Agricultural Merit",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1883,
+   "kind": "life",
+   "title": "Award: Bressa Prize",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1886,
+   "kind": "life",
+   "title": "Award: Order of the Medjidie",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1886,
+   "kind": "life",
+   "title": "Award: Jean Reynaud Prize",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1893,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Liège",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1895,
+   "kind": "life",
+   "title": "Award: Leeuwenhoek Medal",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Lycée Saint-Louis",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Conservatoire national des Arts et Métiers",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at École Centrale de Lille",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Pasteur Institute",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Anna, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Concours général",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Anna, 1st class with diamonds",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cameron Prize of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Jean-Joseph Pasteur",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Jean-Baptiste Dumas",
+   "source": "https://www.wikidata.org/wiki/Q529"
+  }
+ ]
+}

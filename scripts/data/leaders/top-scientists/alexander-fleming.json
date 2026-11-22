@@ -1,0 +1,188 @@
+{
+ "name": "Alexander Fleming",
+ "role": "Discovered penicillin",
+ "country": "UK",
+ "wikidata": "Q37064",
+ "wikipedia": "Alexander Fleming",
+ "about": "Sir Alexander Fleming was a Scottish physician and microbiologist. He shared the 1945 Nobel Prize in Physiology or Medicine with Howard Florey and Ernst Chain \"for the discovery of penicillin and its curative effect in various infectious diseases\".\nThis was the first antibiotic substance discovered. His discovery in 1928 of what was later named benzylpenicillin from the mould Penicillium rubens has been described as the \"single greatest victory ever achieved over disease\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1881,
+   "kind": "life",
+   "title": "Born in Lochfield",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1915,
+   "kind": "life",
+   "title": "Married Sarah Marion McElroy",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Civil Order of Alfonso X the Wise",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Actonian Prize",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Married Amalia Fleming",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Bordeaux",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Imperial College London",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Westminster",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Kilmarnock Academy",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Imperial College School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St Mary's Hospital Medical School",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Imperial College London",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of London",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Rector of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Graz",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Liège",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Society of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal College of Physicians of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal College of Physicians of London",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Moxon Medal",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cameron Prize of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Society Te Apārangi",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Hugh Fleming",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Grace Morton",
+   "source": "https://www.wikidata.org/wiki/Q37064"
+  }
+ ]
+}

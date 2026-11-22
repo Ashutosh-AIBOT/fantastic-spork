@@ -1,0 +1,177 @@
+{
+ "name": "Sergei Korolev",
+ "role": "Chief designer of the Soviet space programme",
+ "country": "Ukraine",
+ "wikidata": "Q170842",
+ "wikipedia": "Sergei Korolev",
+ "about": "Sergei Pavlovich Korolev was a Soviet rocket engineer and spacecraft designer who led the development of the Soviet space program during the early years of the Space Race.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sergei_Korolev",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1906,
+   "kind": "life",
+   "title": "Born in Zhytomyr",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1924,
+   "kind": "study",
+   "title": "Studied at Igor Sikorsky Kyiv Polytechnic Institute (1924–1926)",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at Bauman Moscow State Technical University",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1933,
+   "kind": "business",
+   "title": "Worked at Reactive Scientific Research Institute (from 1933)",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Order of the Badge of Honour",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Medal \"For Valiant Labour in the Great Patriotic War 1941–1945\"",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Worked at S.P. Korolev Rocket and Space Corporation Energia (from 1946)",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Role: director (from 1946)",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Medal \"In Commemoration of the 800th Anniversary of Moscow\"",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: \"Hammer and Sickle\" gold medal",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Hero of Socialist Labour",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Lenin Prize",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: \"Hammer and Sickle\" gold medal",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Hero of Socialist Labour",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Group for the Study of Reactive Motion",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Nordhausen (Institut)",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal \"For Labour Valour\"",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Jubilee Medal \"40 Years of the Armed Forces of the USSR\"",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Kseniia Vintsentini",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Pavel Korolev",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Moskalenko",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Odesa",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Nizhyn",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Moscow",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lyadov Street",
+   "source": "https://www.wikidata.org/wiki/Q170842"
+  }
+ ]
+}

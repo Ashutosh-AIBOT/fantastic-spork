@@ -1,0 +1,52 @@
+{
+ "name": "Yuval Noah Harari",
+ "role": "Author of Sapiens",
+ "country": "Israel",
+ "wikidata": "Q2484404",
+ "wikipedia": "Yuval Noah Harari",
+ "about": "Yuval Noah Harari is an Israeli medievalist, military historian, public intellectual, and popular science writer. He is a professor of history at the Hebrew University of Jerusalem. His first bestselling book, Sapiens: A Brief History of Humankind (2011) is based on his lectures to an undergraduate world history class. His other works include the bestsellers Homo Deus: A Brief History of Tomorrow (2016), 21 Lessons for the 21st Century (2018), and Nexus: A Brief History of Information Networks from the Stone Age to AI (2024). His published work examines themes of free will, consciousness, intelligence, happiness, suffering and the role of storytelling in human evolution.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Yuval_Noah_Harari",
+ "handles": {
+  "website": "https://www.ynharari.com",
+  "youtubeChannelId": "UC2m77KGMIKZCD0Kw35-4shQ",
+  "x": "harari_yuval",
+  "instagram": "yuval_noah_harari",
+  "facebook": "Prof.Yuval.Noah.Harari"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Kiryat Ata",
+   "source": "https://www.wikidata.org/wiki/Q2484404"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Vrije Universiteit Brussel",
+   "source": "https://www.wikidata.org/wiki/Q2484404"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Jesus College",
+   "source": "https://www.wikidata.org/wiki/Q2484404"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q2484404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q2484404"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Karmei Yosef",
+   "source": "https://www.wikidata.org/wiki/Q2484404"
+  }
+ ]
+}

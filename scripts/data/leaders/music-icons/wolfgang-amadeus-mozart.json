@@ -1,0 +1,79 @@
+{
+ "name": "Wolfgang Amadeus Mozart",
+ "role": "Composer",
+ "country": "Austria",
+ "wikidata": "Q254",
+ "wikipedia": "Wolfgang Amadeus Mozart",
+ "about": "Wolfgang Amadeus Mozart was a Classical composer and musician. He completed more than 800 works in his life—including outstanding examples of most of the genres of his time: symphonies, concertos, chamber music, opera and choral music. He is regarded as one of the greatest composers in the history of Western music.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+ "handles": {
+  "youtubeChannelId": "UCmeFxYk5BSbJGWN9OgTAIhw"
+ },
+ "timeline": [
+  {
+   "year": 1756,
+   "kind": "life",
+   "title": "Born in Salzburg",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "year": 1770,
+   "kind": "life",
+   "title": "Award: Order of the Golden Spur",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "year": 1782,
+   "kind": "life",
+   "title": "Married Constanze Mozart",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Count Hieronymus von Colloredo",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Joseph II, Holy Roman Emperor",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Leopold Mozart",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Anna Maria Mozart",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mozart's birthplace",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Schobert",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Christian Bach",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Leopold Mozart",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Giovanni Battista Martini",
+   "source": "https://www.wikidata.org/wiki/Q254"
+  }
+ ]
+}

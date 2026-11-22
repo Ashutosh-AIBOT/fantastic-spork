@@ -1,0 +1,290 @@
+{
+ "name": "Anthony Fauci",
+ "role": "Infectious disease expert, former NIAID director",
+ "country": "USA",
+ "wikidata": "Q573246",
+ "wikipedia": "Anthony Fauci",
+ "about": "Anthony Stephen Fauci is an American physician and immunologist who served as the fifth director of the National Institute of Allergy and Infectious Diseases (NIAID) from 1984 to 2022, and as the second chief medical advisor to President Joe Biden from 2021 to 2022, during the COVID-19 pandemic. He was one of the most cited scientists across all scientific journals from 1983 to 2002.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Anthony_Fauci",
+ "handles": {
+  "website": "https://www.niaid.nih.gov/about/director"
+ },
+ "timeline": [
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1958,
+   "kind": "study",
+   "title": "Studied at College of the Holy Cross (1958–1962)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1958,
+   "kind": "study",
+   "title": "Studied at Regis High School",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1962,
+   "kind": "study",
+   "title": "Studied at Weill Cornell Medicine (1962–1966)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1966,
+   "kind": "business",
+   "title": "Worked at United States Public Health Service (1966–1970)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1968,
+   "kind": "business",
+   "title": "Worked at United States National Institutes of Health (from 1968)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Worked at NewYork–Presbyterian Hospital (1970–1971)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Arthur S. Flemming Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1984,
+   "kind": "business",
+   "title": "Worked at National Institute of Allergy and Infectious Diseases (1984–2022)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1984,
+   "kind": "business",
+   "title": "Role: director (1984–2022)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Married Christine Grady",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: George M. Kober Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Maxwell Finland Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Dr. Nathan Davis Award for Members of the Executive Branch in Career Public Service",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Ernst Jung Prize for Medicine",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Howard Taylor Ricketts Prize",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Robert J. and Claire Pasarow Foundation Award for Distinguished Contributions to Cancer Research",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Alexander Fleming Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: American Association of Immunologists Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Lasker-Bloomberg Public Service Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: George M. Kober Medal",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Dr. Paul Janssen Award for Biomedical Research",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Miami",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Robert Koch Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Prince Mahidol Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctor of George Washington University",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Canada Gairdner Global Health Award",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Mendel Medal",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: John Maddox Prize",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Nature's 10",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Prix International de l’INSERM",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: Chief Medical Advisor to the President (2021–2022)",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: NAS Public Welfare Medal",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Philip Hauge Abelson Prize",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the New York Academy of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Johns Hopkins University",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Pennsylvania State University",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Emory University",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Stephen Antonio Fauci",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Eugenia Lillian Fauci",
+   "source": "https://www.wikidata.org/wiki/Q573246"
+  }
+ ]
+}

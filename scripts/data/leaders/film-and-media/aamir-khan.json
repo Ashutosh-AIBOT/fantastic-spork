@@ -1,0 +1,90 @@
+{
+ "name": "Aamir Khan",
+ "role": "Actor and producer",
+ "country": "India",
+ "wikidata": "Q9557",
+ "wikipedia": "Aamir Khan",
+ "about": "Aamir Hussain Khan is an Indian actor, filmmaker, and television personality who works in Hindi films. Referred to as \"Mr. Perfectionist\" in the media, through his career spanning over 30 years, Khan has established himself as one of the most notable actors of Indian cinema. Khan is the recipient of numerous awards, including nine Filmfare Awards, four National Film Awards, and an AACTA Award. He was honoured by the Government of India with the Padma Shri in 2003 and the Padma Bhushan in 2010, and received an honorary title from the Government of China in 2017.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Aamir_Khan",
+ "handles": {
+  "x": "aamir_khan",
+  "instagram": "_aamirkhan",
+  "facebook": "aamirkhan.com"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Married Reena Dutta",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Padma Shri in Art",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Married Kiran Rao",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: CNN-News18 Indian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Bombay Scottish School",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Anne's High School, Bandra",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Narsee Monjee College of Commerce and Economics",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Tahir Hussain",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Zeenat Hussain",
+   "source": "https://www.wikidata.org/wiki/Q9557"
+  }
+ ]
+}

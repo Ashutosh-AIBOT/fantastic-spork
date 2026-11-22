@@ -1,0 +1,122 @@
+{
+ "name": "Scott Kelly",
+ "role": "Astronaut, year-long ISS mission",
+ "country": "USA",
+ "wikidata": "Q362190",
+ "wikipedia": "Scott Kelly (astronaut)",
+ "about": "Scott Joseph Kelly is an American engineer, retired astronaut, and naval aviator. A veteran of four space flights, Kelly commanded the International Space Station (ISS) on Expeditions 26, 45, and 46.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Scott_Kelly_(astronaut)",
+ "handles": {
+  "x": "stationCDRkelly",
+  "instagram": "stationcdrkelly",
+  "facebook": "NASA-Astronaut-Scott-Kelly-131376260352637"
+ },
+ "timeline": [
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Born in Orange",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2010–2012)",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2015–2016)",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: New Jersey Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Tennessee",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at State University of New York",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at United States Naval Test Pilot School",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at State University of New York Maritime College",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at West Orange High School",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Distinguished Flying Cross",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal \"For Merit in Space Exploration\"",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Defense Superior Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Southwest Asia Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Defense Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Kuwait Liberation Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Exceptional Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Outstanding Leadership Medal",
+   "source": "https://www.wikidata.org/wiki/Q362190"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "name": "Ray Dalio",
+ "role": "Founder of Bridgewater Associates",
+ "country": "USA",
+ "wikidata": "Q7297378",
+ "wikipedia": "Ray Dalio",
+ "about": "Raymond Thomas Dalio is an American billionaire investor and founder of Bridgewater Associates, one of the world's largest hedge funds.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ray_Dalio",
+ "handles": {
+  "x": "raydalio",
+  "linkedin": "RayDalio"
+ },
+ "timeline": [
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Born in Jackson Heights",
+   "source": "https://www.wikidata.org/wiki/Q7297378"
+  },
+  {
+   "year": 1973,
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q7297378"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 18.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7297378",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 18.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7297378",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 14.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7297378",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at LIU Post",
+   "source": "https://www.wikidata.org/wiki/Q7297378"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Herricks High School",
+   "source": "https://www.wikidata.org/wiki/Q7297378"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Westport",
+   "source": "https://www.wikidata.org/wiki/Q7297378"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Greenwich",
+   "source": "https://www.wikidata.org/wiki/Q7297378"
+  }
+ ]
+}

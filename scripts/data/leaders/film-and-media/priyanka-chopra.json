@@ -1,0 +1,81 @@
+{
+ "name": "Priyanka Chopra",
+ "role": "Actress and producer",
+ "country": "India",
+ "wikidata": "Q158957",
+ "wikipedia": "Priyanka Chopra",
+ "about": "Priyanka Chopra Jonas is an Indian actress, film producer and singer. The winner of the Miss World 2000 pageant, she is India's highest-paid actress and her accolades include two National Film Awards and five Filmfare Awards. In 2016, the Government of India honoured her with the Padma Shri, and Time named her one of the 100 most influential people in the world. Forbes listed her among the World's 100 Most Powerful Women, and in 2022, she was named in the BBC 100 Women list.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Priyanka_Chopra",
+ "handles": {
+  "youtubeChannelId": "UCYHfntv8p9G4c5ihe2NQM2w",
+  "x": "priyankachopra",
+  "instagram": "priyankachopra",
+  "facebook": "priyankachopra"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Born in Jamshedpur",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: National Film Award for Best Actress",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Padma Shri in Art",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: People's Choice Award for Favorite Actress in a New TV Series",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Married Nick Jonas",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at La Martiniere Lucknow",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at John F. Kennedy High School",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at North Central High School",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q158957"
+  }
+ ]
+}

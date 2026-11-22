@@ -1,0 +1,94 @@
+{
+ "name": "James Gosling",
+ "role": "Creator of Java",
+ "country": "Canada",
+ "wikidata": "Q92622",
+ "wikipedia": "James Gosling",
+ "about": "James Arthur Gosling is a Canadian computer scientist, best known as the founder and lead designer behind the Java programming language.",
+ "aboutSource": "https://en.wikipedia.org/wiki/James_Gosling",
+ "handles": {
+  "x": "errcraft",
+  "facebook": "james.gosling.96",
+  "mastodon": "jamesgosling@universeodon.com"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Calgary",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: ACM Software System Award",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Tsutomu Kanai Award",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: IEEE John von Neumann Medal",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Carnegie Mellon University",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Calgary",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at William Aberhart High School",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Sun Microsystems",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Amazon Web Services",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in San Francisco Bay Area",
+   "source": "https://www.wikidata.org/wiki/Q92622"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "name": "David Hilbert",
+ "role": "Foundations of mathematics",
+ "country": "Germany",
+ "wikidata": "Q41585",
+ "wikipedia": "David Hilbert",
+ "about": "David Hilbert was a German mathematician and philosopher of mathematics. He is one of the most influential mathematicians of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/David_Hilbert",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1862,
+   "kind": "life",
+   "title": "Born in Znamensk",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1870,
+   "kind": "study",
+   "title": "Studied at Collegium Fridericianum (1870–1879)",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1879,
+   "kind": "study",
+   "title": "Studied at Wilhelmsgymnasium (1879–1880)",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1880,
+   "kind": "study",
+   "title": "Studied at University of Königsberg (1880–1885)",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1881,
+   "kind": "study",
+   "title": "Studied at Heidelberg University (1881–1881)",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Award: Poncelet Prize",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Award: Lobachevsky Prize",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1906,
+   "kind": "life",
+   "title": "Award: Cothenius Medal",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1907,
+   "kind": "life",
+   "title": "Award: Bavarian Maximilian Order for Science and Art",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1910,
+   "kind": "life",
+   "title": "Award: Bolyai Prize",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1928,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Award: Goethe Medal for Art and Science",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Käthe Hilbert",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Otto Hilbert",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Germany",
+   "source": "https://www.wikidata.org/wiki/Q41585"
+  }
+ ]
+}

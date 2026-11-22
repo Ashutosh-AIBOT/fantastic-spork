@@ -1,0 +1,137 @@
+{
+ "name": "Alexander Graham Bell",
+ "role": "Telephone",
+ "country": "UK",
+ "wikidata": "Q34286",
+ "wikipedia": "Alexander Graham Bell",
+ "about": "Alexander Graham Bell was a Scottish-born Canadian-American inventor, scientist, and engineer who is credited with patenting the first practical telephone. He also co-founded the American Telephone and Telegraph Company (AT&T) in 1885.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1847,
+   "kind": "life",
+   "title": "Born in Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1877,
+   "kind": "life",
+   "title": "Married Mabel Gardiner Hubbard",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1879,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1898,
+   "kind": "business",
+   "title": "Role: board member (1898–1922)",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1902,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1907,
+   "kind": "life",
+   "title": "Award: John Fritz Medal",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1912,
+   "kind": "life",
+   "title": "Award: Elliott Cresson Medal",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1913,
+   "kind": "life",
+   "title": "Award: Hughes Medal",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1914,
+   "kind": "life",
+   "title": "Award: Edison Medal",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Award: Person of National Historic Significance",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Canada's Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Royal High School, Bath",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Royal High School",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Smithsonian Institution",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "business",
+   "title": "Role: professor",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Alexander Melville Bell",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Eliza Bell",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brodhead-Bell-Morton Mansion",
+   "source": "https://www.wikidata.org/wiki/Q34286"
+  }
+ ]
+}

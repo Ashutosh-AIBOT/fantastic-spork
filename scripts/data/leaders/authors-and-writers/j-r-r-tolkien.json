@@ -1,0 +1,187 @@
+{
+ "name": "J. R. R. Tolkien",
+ "role": "Author of The Lord of the Rings",
+ "country": "UK",
+ "wikidata": "Q892",
+ "wikipedia": "J. R. R. Tolkien",
+ "about": "John Ronald Reuel Tolkien was an English writer and academic philologist. He was the author of the high fantasy works The Hobbit (1937) and The Lord of the Rings (1954–1955).",
+ "aboutSource": "https://en.wikipedia.org/wiki/J._R._R._Tolkien",
+ "handles": {
+  "website": "https://tolkienestate.com",
+  "facebook": "officialtolkien"
+ },
+ "timeline": [
+  {
+   "year": 1892,
+   "kind": "life",
+   "title": "Born in Bloemfontein",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1911,
+   "kind": "study",
+   "title": "Studied at University of Oxford (1911–1915)",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1915,
+   "kind": "study",
+   "title": "Studied at Exeter College",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1916,
+   "kind": "life",
+   "title": "Married Edith Tolkien",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1919,
+   "kind": "business",
+   "title": "Worked at Oxford English Dictionary (1919–1920)",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1920,
+   "kind": "business",
+   "title": "Worked at University of Leeds (1920–1925)",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1925,
+   "kind": "business",
+   "title": "Worked at University of Oxford (1925–1959)",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1925,
+   "kind": "business",
+   "title": "Role: Rawlinson and Bosworth Professor of Anglo-Saxon (1925–1945)",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Literature",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: International Fantasy Award for Best Fiction",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1973,
+   "kind": "money",
+   "title": "Net worth estimate: 190577 pound sterling",
+   "source": "https://www.wikidata.org/wiki/Q892",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Locus Award for Best Fantasy Novel",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Ditmar Award",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Mythopoeic Awards",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Mythopoeic Fantasy Award",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Nebula Award for Best Script",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Nebula Award for Best Script",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation, Long Form",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Nebula Award for Best Script",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation, Long Form",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Prometheus Award - Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Science Fiction and Fantasy Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at King Edward's School",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Philip's School",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Arthur Reuel Tolkien",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mabel Suffield",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Birmingham",
+   "source": "https://www.wikidata.org/wiki/Q892"
+  }
+ ]
+}

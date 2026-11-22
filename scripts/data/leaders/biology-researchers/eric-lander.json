@@ -1,0 +1,185 @@
+{
+ "name": "Eric Lander",
+ "role": "Genomics pioneer, Broad Institute founder",
+ "country": "USA",
+ "wikidata": "Q970550",
+ "wikipedia": "Eric Lander",
+ "about": "Eric Steven Lander is an American mathematician and geneticist who is a professor of biology at the Massachusetts Institute of Technology (MIT), and a professor of systems biology at Harvard Medical School.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Eric_Lander",
+ "handles": {
+  "website": "https://www.broadinstitute.org/bios/eric-s-lander",
+  "x": "eric_lander"
+ },
+ "timeline": [
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Rhodes Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Robert J. and Claire Pasarow Foundation Award for Distinguished Contributions to Cancer Research",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Max Delbrück Medal",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: J. Allyn Taylor International Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Josiah Willard Gibbs Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Mendel Medal",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Philip Hauge Abelson Prize",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Fellow of the AACR Academy",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Catholic University of Louvain",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: Science Advisor to the President (2021–2022)",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stuyvesant High School",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Tel Aviv University",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of Lund University",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the New York Academy of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Newcomb Cleveland Prize",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: AACR Award for Outstanding Achievement in Cancer Research",
+   "source": "https://www.wikidata.org/wiki/Q970550"
+  }
+ ]
+}

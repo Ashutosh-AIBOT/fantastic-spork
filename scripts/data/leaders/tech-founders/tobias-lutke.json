@@ -1,0 +1,40 @@
+{
+ "name": "Tobias Lütke",
+ "role": "Founder of Shopify",
+ "country": "Germany",
+ "wikidata": "Q20684647",
+ "wikipedia": "Tobias Lütke",
+ "about": "Tobias Lütke is a German Canadian entrepreneur and racing driver who is the co-founder and CEO of Shopify, an e-commerce company based in Ottawa, Ontario, Canada. He competes in the 2025 IMSA SportsCar Championship driving in LMP2 for Era Motorsport.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tobias_L%C3%BCtke",
+ "handles": {
+  "website": "http://tobi.lutke.com",
+  "x": "tobi",
+  "instagram": "tobi",
+  "facebook": "tobias.lutke"
+ },
+ "timeline": [
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Born in Koblenz",
+   "source": "https://www.wikidata.org/wiki/Q20684647"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Amazon",
+   "source": "https://www.wikidata.org/wiki/Q20684647"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Shopify",
+   "source": "https://www.wikidata.org/wiki/Q20684647"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Ottawa",
+   "source": "https://www.wikidata.org/wiki/Q20684647"
+  }
+ ]
+}

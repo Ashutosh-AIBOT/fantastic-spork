@@ -1,0 +1,78 @@
+{
+ "name": "Sebastian Thrun",
+ "role": "Co-founder of Udacity",
+ "country": "Germany",
+ "wikidata": "Q62901",
+ "wikipedia": "Sebastian Thrun",
+ "about": "Sebastian Thrun is a German-American computer scientist, entrepreneur, and educator. He is an adjunct professor at Stanford University and is known for his work in self-driving cars, robotics, artificial intelligence, and online education. He is the co-founder of Google X, co-founder of Udacity, and former chief executive officer of Kitty Hawk Corporation.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sebastian_Thrun",
+ "handles": {
+  "x": "SebastianThrun",
+  "linkedin": "sebastian-thrun-59a0b273"
+ },
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Born in Solingen",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: AAAI Fellow",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Braunschweiger Forschungspreis",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Max Planck Research Award",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Worked at Udacity (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: The James Smithson Bicentennial Medal",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Bonn",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Hildesheim",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Carnegie Mellon University",
+   "source": "https://www.wikidata.org/wiki/Q62901"
+  }
+ ]
+}

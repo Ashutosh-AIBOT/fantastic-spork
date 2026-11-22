@@ -1,0 +1,52 @@
+{
+ "name": "Marc Siegel",
+ "role": "Physician and medical analyst",
+ "country": "USA",
+ "wikidata": "Q16210416",
+ "wikipedia": "Marc Siegel",
+ "about": "Marc K. Siegel is an American physician, clinical professor of medicine at NYU Langone Medical Center, author, and contributor to The Hill, The Wall Street Journal, Slate, Fox News, and member of the board of contributors at USA Today. He is the medical director of NYU's Doctor Radio on SiriusXM.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Marc_Siegel",
+ "handles": {
+  "website": "http://www.doctorsiegel.com"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in New York",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at East Meadow High School",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Brown University",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University at Buffalo",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at NYU Langone Health",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Fox News",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Manhattan",
+   "source": "https://www.wikidata.org/wiki/Q16210416"
+  }
+ ]
+}

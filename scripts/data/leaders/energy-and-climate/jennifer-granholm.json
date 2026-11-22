@@ -1,0 +1,91 @@
+{
+ "name": "Jennifer Granholm",
+ "role": "Former US Secretary of Energy",
+ "country": "USA",
+ "wikidata": "Q234994",
+ "wikipedia": "Jennifer Granholm",
+ "about": "Jennifer Mulhern Granholm is a Canadian-born American politician who was the 16th United States secretary of energy from 2021 to 2025. A member of the Democratic Party, she previously served as the 47th governor of Michigan from 2003 to 2011 and as the 51st attorney general of Michigan from 1999 to 2003, the first woman to hold either office.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jennifer_Granholm",
+ "handles": {
+  "website": "http://jennifergranholm.com/",
+  "x": "JenGranholm",
+  "facebook": "SecGranholm"
+ },
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Vancouver",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Michigan Attorney General (1999–2003)",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Role: Governor of Michigan (2003–2011)",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Michigan Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Royal Order of the Polar Star",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: United States Secretary of Energy (2021–2025)",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Order of Princess Olga, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Law School",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Del Mar High School",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at San Carlos High School",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at College of San Mateo",
+   "source": "https://www.wikidata.org/wiki/Q234994"
+  }
+ ]
+}

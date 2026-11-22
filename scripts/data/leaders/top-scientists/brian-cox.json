@@ -1,0 +1,103 @@
+{
+ "name": "Brian Cox",
+ "role": "Particle physicist and broadcaster",
+ "country": "UK",
+ "wikidata": "Q463581",
+ "wikipedia": "Brian Cox (physicist)",
+ "about": "Brian Edward Cox is an English physicist and musician. He is a professor of particle physics in the Department of Physics and Astronomy at the University of Manchester and the Royal Society professor for public engagement in science. He is best known to the public as the presenter of science programmes, especially BBC Radio 4's The Infinite Monkey Cage and the Wonders of... series and for popular science books, including Why Does E=mc2? (2009) and The Quantum Universe (2011).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Brian_Cox_(physicist)",
+ "handles": {
+  "website": "https://briancoxlive.co.uk/",
+  "x": "ProfBrianCox",
+  "instagram": "profbriancox",
+  "facebook": "ProfessorBrianCox",
+  "mastodon": "profbriancox@universeodon.com"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Oldham",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Married Gia Milinovich",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Royal Society University Research Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Kelvin Prize",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Michael Faraday Prize",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: President's Medal",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Manchester",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hulme Grammar School",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Manchester Institute of Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Manchester",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Battersea",
+   "source": "https://www.wikidata.org/wiki/Q463581"
+  }
+ ]
+}

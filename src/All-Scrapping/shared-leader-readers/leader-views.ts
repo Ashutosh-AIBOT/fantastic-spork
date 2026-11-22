@@ -1,13 +1,13 @@
 import { contentHash, type PoliteHttp, type ScrapeItem } from '../tester-website-scrapers/shared-website-scraper'
 import { parseLeaderSite } from './leader-facts'
-import { loadLeaders, type LeadersFile } from './leader-data'
+import { dataOf, type LeadersFile } from './leader-data'
 
 const ymd = (t: number): string => new Date(t).toISOString().slice(0, 10).replace(/-/g, '')
 const compact = (n: number): string => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n))
 
 /** How many people opened the person's Wikipedia article each of the last days (the official Wikimedia API): a measure of how much the world looked at them. */
-export async function scrape(http: PoliteHttp, siteId: string, sourceId = siteId, now: () => number = Date.now, data: LeadersFile = loadLeaders()): Promise<ScrapeItem[] | { items: ScrapeItem[]; blocked?: string }> {
-  const id = parseLeaderSite(siteId); const p = id && data.people[id.slug]; if (!p?.wikipedia) return []
+export async function scrape(http: PoliteHttp, siteId: string, sourceId = siteId, now: () => number = Date.now, data?: LeadersFile): Promise<ScrapeItem[] | { items: ScrapeItem[]; blocked?: string }> {
+  const id = parseLeaderSite(siteId); const p = id && (data ?? dataOf(id.prefix)).people[id.slug]; if (!p?.wikipedia) return []
   const title = encodeURIComponent(p.wikipedia.replace(/ /g, '_'))
   const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${title}/daily/${ymd(now() - 8 * 86_400_000)}/${ymd(now() - 86_400_000)}`
   const res = await http.get(url, { timeoutMs: 20_000 })

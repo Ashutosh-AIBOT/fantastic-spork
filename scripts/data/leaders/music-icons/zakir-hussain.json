@@ -1,0 +1,88 @@
+{
+ "name": "Zakir Hussain",
+ "role": "Tabla player",
+ "country": "India",
+ "wikidata": "Q144719",
+ "wikipedia": "Zakir Hussain (musician)",
+ "about": "Ustad Zakir Hussain Qureshi was an Indian tabla player, composer, arranger, percussionist, music producer and film actor who was based for much of his career in the San Francisco Bay Area. The eldest son of esteemed tabla player Alla Rakha, Zakir Hussain was widely regarded as the greatest tabla player of his generation and one of its finest percussionists. He produced music across multiple genres and contributed to popularizing Indian classical music to a global audience.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zakir_Hussain_(musician)",
+ "handles": {
+  "website": "http://www.zakirhussain.com/",
+  "instagram": "zakirhq9",
+  "facebook": "Zakir-Hussain-22955051480"
+ },
+ "timeline": [
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Padma Shri in Art",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Sangeet Natak Akademi Award",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: National Heritage Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Kalidas Samman",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Contemporary World Music Album",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Kyoto Prize in Arts and Philosophy",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Sangeet Natak Akademi Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Art",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St. Xavier's College",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Alla Rakha",
+   "source": "https://www.wikidata.org/wiki/Q144719"
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "name": "Barack Obama",
+ "role": "Former President of the United States",
+ "country": "USA",
+ "wikidata": "Q76",
+ "wikipedia": "Barack Obama",
+ "about": "Barack Hussein Obama II is an American retired politician who was the 44th president of the United States from 2009 to 2017. A member of the Democratic Party, he was the first African American to serve as president. Obama represented Illinois in the United States Senate from 2005 to 2008 and served as an Illinois state senator from 1997 to 2004.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Barack_Obama",
+ "handles": {
+  "website": "https://barackobama.com",
+  "youtubeChannelId": "UCdn86UYrf54lXfVli9CB6Aw",
+  "x": "BarackObama",
+  "instagram": "barackobama",
+  "facebook": "barackobama",
+  "linkedin": "barackobama",
+  "bluesky": "barackobama.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born in Kapiolani Medical Center for Women and Children",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at Noelani Elementary School (1966–1967)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at State Elementary School Menteng 01 (1970–1971)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1971,
+   "kind": "study",
+   "title": "Studied at Punahou School (1971–1979)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1979,
+   "kind": "study",
+   "title": "Studied at Occidental College (1979–1981)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at Columbia University (1981–1983)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1983,
+   "kind": "business",
+   "title": "Worked at Business International Corporation (1983–1984)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Worked at New York Public Interest Research Group (1985–1985)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at Harvard Law School (1988–1991)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1988,
+   "kind": "study",
+   "title": "Studied at Harvard University (1988–1991)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1991,
+   "kind": "business",
+   "title": "Worked at Sidley Austin (1991–1991)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Married Michelle Obama",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 1997,
+   "kind": "business",
+   "title": "Role: member of the State Senate of Illinois (1997–2004)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: United States senator (2005–2007)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Audio Book, Narration & Storytelling Recording",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: NAACP Image Award – Chairman's Award",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Audio Book, Narration & Storytelling Recording",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: United States senator (2007–2008)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NAACP Image Award for Outstanding Literary Work, Nonfiction",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: President-elect of the United States (2008–2009)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Phoenix Award",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: President of the United States (2009–2017)",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: King Abdulaziz Medal",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Distinction",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Order of Sikatuna",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: German Media Award",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Profile in Courage Award",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Narrator",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Audie Award for Narration by the Author or Authors",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Centaurus High School",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Nelson High School",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at King College Prep High School",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Gamaliel Foundation",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Notre Dame",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Northwestern University",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Johannesburg",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Rajamitrabhorn",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Romy",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Award: King Abdulaziz Medal",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Barack Obama Sr.",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Stanley Ann Dunham",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in White House",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tebet",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Menteng",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Honolulu",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Jakarta",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kalorama",
+   "source": "https://www.wikidata.org/wiki/Q76"
+  }
+ ]
+}

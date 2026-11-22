@@ -1,0 +1,157 @@
+{
+ "name": "Justin Trudeau",
+ "role": "Former Prime Minister of Canada",
+ "country": "Canada",
+ "wikidata": "Q3099714",
+ "wikipedia": "Justin Trudeau",
+ "about": "Justin Pierre James Trudeau is a Canadian politician who served as the 23rd prime minister of Canada from 2015 to 2025. He led the Liberal Party from 2013 until his resignation in 2025 and was the member of Parliament (MP) for Papineau from 2008 until 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Justin_Trudeau",
+ "handles": {
+  "x": "JustinTrudeau",
+  "instagram": "justinpjtrudeau",
+  "facebook": "JustinPJTrudeau"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in Ottawa",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 1994,
+   "kind": "study",
+   "title": "Studied at McGill University",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 1998,
+   "kind": "study",
+   "title": "Studied at University of British Columbia",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Married Sophie Grégoire Trudeau",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: member of the House of Commons of Canada (2008–2011)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Role: member of the House of Commons of Canada (2011–2015)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth II Diamond Jubilee Medal",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Leader of the Liberal Party of Canada (2013–2025)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: Prime Minister of Canada (2015–2025)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: Minister of Intergovernmental Affairs (2015–2018)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: member of the House of Commons of Canada (2015–2019)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Canadian Newsmaker of the Year",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Global Citizen Awards",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: member of the House of Commons of Canada (2019–2021)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Order of La Pléiade",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: member of the House of Commons of Canada (2021–2025)",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: King Charles III Coronation Medal",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Collège Jean-de-Brébeuf",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Pierre Trudeau",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Margaret Trudeau",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rideau Cottage",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Ottawa",
+   "source": "https://www.wikidata.org/wiki/Q3099714"
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "Andrew Wiles",
+ "role": "Proved Fermat's Last Theorem",
+ "country": "UK",
+ "wikidata": "Q184433",
+ "wikipedia": "Andrew Wiles",
+ "about": "Sir Andrew John Wiles is an English mathematician and a Royal Society research professor at the University of Oxford, specialising in number theory. He is best known for proving Fermat's Last Theorem, for which he was awarded the 2016 Abel Prize and the 2017 Copley Medal and for which he was appointed a Knight Commander of the Order of the British Empire in 2000. In 2018, Wiles was appointed the first Regius Professor of Mathematics at Oxford. Wiles is also a 1997 MacArthur Fellow.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Andrew_Wiles",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1971,
+   "kind": "study",
+   "title": "Studied at Merton College (1971–1974)",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Worked at University of Cambridge (1975–1981)",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1977,
+   "kind": "business",
+   "title": "Worked at Harvard University (1977–1980)",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1980,
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Whitehead Prize",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Fermat Prize",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Rolf Schock Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Ostrowski Prize",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Royal Medal",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Maryam Mirzakhani Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Cole Prize in Number Theory",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: King Faisal Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Clay Research Award",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: The Shaw Prize in Mathematical Sciences",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Abel Prize",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Regius Professor of Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: De Morgan Medal",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Clare College",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at King's College School",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Leys School",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Wolf Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Maurice Wiles",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Paddy Mowll",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United Kingdom",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Princeton",
+   "source": "https://www.wikidata.org/wiki/Q184433"
+  }
+ ]
+}

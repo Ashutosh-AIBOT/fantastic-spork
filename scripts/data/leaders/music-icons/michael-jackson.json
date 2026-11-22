@@ -1,0 +1,214 @@
+{
+ "name": "Michael Jackson",
+ "role": "Singer",
+ "country": "USA",
+ "wikidata": "Q2831",
+ "wikipedia": "Michael Jackson",
+ "about": "Michael Joseph Jackson was an American singer, songwriter, dancer, and philanthropist. Dubbed the \"King of Pop\", he is widely regarded as one of the most significant cultural figures of the 20th century. His musical achievements broke American racial barriers and made him a dominant figure worldwide. Through his songs, music videos, concerts, and fashion, he transformed visual performance in popular music, popularizing street dance moves such as the moonwalk, the robot, and the anti-gravity lean. Jackson is often deemed the greatest entertainer of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_Jackson",
+ "handles": {
+  "website": "https://www.michaeljackson.com",
+  "youtubeChannelId": "UC5OrDvL9DscpcAstz7JnQGA",
+  "x": "michaeljackson",
+  "instagram": "michaeljackson",
+  "facebook": "michaeljackson",
+  "tiktok": "michaeljackson"
+ },
+ "timeline": [
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Born in Gary",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Male R&B Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Album of the Year",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Male Pop Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Record of the Year",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Male Rock Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Album for Children",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Producer of the Year, Non-Classical",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Song",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Male R&B Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Music Film",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Grammy Award for Song of the Year",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Medal of the City of Paris",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Music Video",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Officer of the National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Grammy Legend Award",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Echo Pop Award for the Best International Rock/Pop Male Artist",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Married Lisa Marie Presley",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Music Video",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Married Debbie Rowe",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Johnny Mercer Award",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Montclair College Preparatory School",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Award: International Artist Award of Excellence",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Genesis Award",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Award: American Choreography Awards",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Joe Jackson",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Katherine Jackson",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Michael Jackson Childhood Home",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hayvenhurst",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Neverland Ranch",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Holmby Hills",
+   "source": "https://www.wikidata.org/wiki/Q2831"
+  }
+ ]
+}

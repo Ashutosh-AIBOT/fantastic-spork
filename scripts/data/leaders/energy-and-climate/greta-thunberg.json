@@ -1,0 +1,135 @@
+{
+ "name": "Greta Thunberg",
+ "role": "Climate activist",
+ "country": "Sweden",
+ "wikidata": "Q56434717",
+ "wikipedia": "Greta Thunberg",
+ "about": "Greta Tintin Eleonora Ernman Thunberg is a Swedish activist known for pressuring governments to address climate change and social issues. She gained global attention in 2018, at age 15, after starting a solo school strike outside the Swedish parliament, which inspired the worldwide Fridays for Future movement.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Greta_Thunberg",
+ "handles": {
+  "youtubeChannelId": "UCAgIfWgzZ6QtvB_Oj1SBNnA",
+  "x": "GretaThunberg",
+  "instagram": "gretathunberg",
+  "facebook": "gretathunbergsweden",
+  "mastodon": "gretathunberg@mastodon.nu"
+ },
+ "timeline": [
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Born in Stockholm",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Goldene Kamera",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Fritt Ord Award",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Rachel Carson Prize",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: About You Awards",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Ambassador of Conscience Award",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Scottish Geographical Society",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Geddes Environment Medal",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Right Livelihood Award",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Mons",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Nature's 10",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Prix Liberté",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Human Act Award",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of British Columbia",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "kind": "life",
+   "title": "Award: doctor honoris causa of the University of Helsinki",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Svante Thunberg",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Malena Ernman",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Stockholm",
+   "source": "https://www.wikidata.org/wiki/Q56434717"
+  }
+ ]
+}

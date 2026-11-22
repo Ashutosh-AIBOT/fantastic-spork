@@ -1,0 +1,121 @@
+{
+ "name": "Ben Carson",
+ "role": "Neurosurgeon, first to separate twins joined at the head",
+ "country": "USA",
+ "wikidata": "Q816459",
+ "wikipedia": "Ben Carson",
+ "about": "Benjamin Solomon Carson Sr. is an American retired neurosurgeon, academic, author, and government official serving as the National Nutrition Advisor at the Department of Agriculture since 2025. A member of the Republican Party, he served as the 17th United States Secretary of Housing and Urban Development from 2017 to 2021.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ben_Carson",
+ "handles": {
+  "website": "http://www.bencarson.com",
+  "x": "RealBenCarson",
+  "instagram": "realbencarson",
+  "facebook": "realbencarson",
+  "linkedin": "realbencarson"
+ },
+ "timeline": [
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Born in Detroit",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Married Candy Carson",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary degree from Spelman College",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Spingarn Medal",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: United States Secretary of Housing and Urban Development (2017–2021)",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan Medical School",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Southwestern High School",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Davenport College",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Johns Hopkins University",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at The Washington Times",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Johns Hopkins Hospital",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Horatio Alger Award",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Robert Solomon Carson",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Sonya Carson",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in West Friendship",
+   "source": "https://www.wikidata.org/wiki/Q816459"
+  }
+ ]
+}

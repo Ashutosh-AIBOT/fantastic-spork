@@ -1,0 +1,25 @@
+{
+ "name": "Epictetus",
+ "role": "Stoic philosopher",
+ "country": "Greece",
+ "wikidata": "Q183144",
+ "wikipedia": "Epictetus",
+ "about": "Epictetus was a Greek Stoic philosopher. He was born into slavery at Hierapolis, Phrygia and lived in Rome until his banishment, after which he spent the rest of his life in Nicopolis in northwestern Greece.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Epictetus",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 50,
+   "kind": "life",
+   "title": "Born in Hierapolis",
+   "source": "https://www.wikidata.org/wiki/Q183144"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Student of Gaius Musonius Rufus",
+   "source": "https://www.wikidata.org/wiki/Q183144"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "Uday Kotak",
+ "role": "Founder of Kotak Mahindra Bank",
+ "country": "India",
+ "wikidata": "Q7876966",
+ "wikipedia": "Uday Kotak",
+ "about": "Uday Suresh Kotak is an Indian banker and founder of Kotak Mahindra Bank, where he is a non-executive director. He resigned from his CEO position in September 2023. His son, Jay Kotak, is the co-head of the bank's digital banking app, 811.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Uday_Kotak",
+ "handles": {
+  "x": "udaykotak"
+ },
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q7876966"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 11.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7876966",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Jamnalal Bajaj Institute of Management Studies",
+   "source": "https://www.wikidata.org/wiki/Q7876966"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Sydenham College",
+   "source": "https://www.wikidata.org/wiki/Q7876966"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q7876966"
+  }
+ ]
+}

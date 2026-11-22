@@ -1,0 +1,98 @@
+{
+ "name": "Leo Tolstoy",
+ "role": "Author of War and Peace",
+ "country": "Russia",
+ "wikidata": "Q7243",
+ "wikipedia": "Leo Tolstoy",
+ "about": "Count Lev Nikolayevich Tolstoy, usually referred to in English as Leo Tolstoy, was a Russian writer. He is regarded as one of the greatest and most influential authors of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Leo_Tolstoy",
+ "handles": {
+  "website": "https://tolstoy.ru"
+ },
+ "timeline": [
+  {
+   "year": 1828,
+   "kind": "life",
+   "title": "Born in Yasnaya Polyana",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "year": 1862,
+   "kind": "life",
+   "title": "Married Sophia Tolstaya",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Kazan Imperial University",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Saint Petersburg Academy of Sciences",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Anna, 4th class",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal For defence of Sebastopol",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal In memory of Crimean War",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal In memory of 50th anniversary of defence of Sevastopol",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Nikolay Tolstoy",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mariya Volkonskaya",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Yapeeva Street",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Dzerzhinsky Street, 11/2",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tolstoy Urama, 25/68",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Pyatnitskaya Street",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lev Tolstoy Street",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Denezhnyy Lane",
+   "source": "https://www.wikidata.org/wiki/Q7243"
+  }
+ ]
+}

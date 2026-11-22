@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LEADERS_IDS, seedSystem } from '../../../src/main/system/seed'
-import { buildLeadersData } from '../../../src/main/system/leaders-tree'
+import { COMPANIES_IDS, LEADERS_IDS, seedSystem } from '../../../src/main/system/seed'
+import { buildCompaniesData, buildLeadersData } from '../../../src/main/system/leaders-tree'
 import { asSystemUser, setSpace, setSystemUser, setWorld, systemUserOf, inWorld } from '../../../src/main/world'
 import type { LeadersFile } from '../../../src/All-Scrapping/shared-leader-readers'
 
@@ -31,5 +31,24 @@ describe('World Leaders tree', () => {
     expect(items.map((i) => systemUserOf(i))).toEqual(['domains-lord', 'domains-lord', 'domains-lord', 'world-leaders', 'world-leaders', 'world-leaders', 'world-leaders'])
     setWorld('system'); setSpace('workspace'); setSystemUser('world-leaders'); expect(inWorld(items).map((i) => i.id)).toEqual(['sys-co-wl-01', 'sys-pr-wl-1000', 'sys-1000-life-story', 'sys-ob-wl-01'])
     setSystemUser('domains-lord'); expect(inWorld(items).map((i) => i.id)).toEqual(['sys-co-01', 'sys-pr-01-001', 'sys-001-youtube-and-video']); expect(asSystemUser('nope')).toBe('domains-lord'); setWorld('earth')
+  })
+  it('only the chosen one of the three system users is shown, and the User Company space of the system world is blank', () => {
+    const items = [{ id: 'sys-co-01' }, { id: 'sys-001-news' }, { id: 'sys-co-wl-01' }, { id: 'sys-1000-life-story' }, { id: 'sys-co-wc-01' }, { id: 'sys-pr-wc-2000' }, { id: 'sys-2000-company-overview' }, { id: 'sys-ob-wc-01' }]
+    expect(items.map((i) => systemUserOf(i))).toEqual(['domains-lord', 'domains-lord', 'world-leaders', 'world-leaders', 'world-companies', 'world-companies', 'world-companies', 'world-companies'])
+    setWorld('system'); setSpace('workspace'); setSystemUser('world-companies'); expect(inWorld(items).map((i) => i.id)).toEqual(['sys-co-wc-01', 'sys-pr-wc-2000', 'sys-2000-company-overview', 'sys-ob-wc-01'])
+    for (const u of ['domains-lord', 'world-leaders', 'world-companies'] as const) { setSystemUser(u); setSpace('companies'); expect(inWorld(items)).toEqual([]); setSpace('workspace') } // User Company: nothing of the system is shown there
+    expect(asSystemUser('world-companies')).toBe('world-companies'); setSystemUser('domains-lord'); setWorld('earth')
+  })
+})
+
+describe('World Companies tree', () => {
+  const companies: LeadersFile = { people: {}, fields: [{ key: 'space', title: 'Space and Aerospace', about: '', people: [{ slug: 'spacex', name: 'SpaceX', role: '', country: '', domain: 2000 }, { slug: 'blue-origin', name: 'Blue Origin', role: '', country: '', domain: 2001 }] }] }
+  const crows: Record<string, Array<{ id: string; section: string }>> = { 'wc-spacex-overview': [{ id: 'wc-spacex-overview-2000-1', section: '1. Company overview' }], 'wc-spacex-funding': [{ id: 'wc-spacex-funding-2000-2', section: '2. Funding and growth' }], 'wc-blue-origin-overview': [{ id: 'wc-blue-origin-overview-2001-1', section: '1. Company overview' }], 'wl-ada-life': [{ id: 'wl-ada-life-1000-1', section: '1. Life story' }] }
+  const cdata = buildCompaniesData(companies, (id) => crows[id] ?? [], Object.keys(crows).map((id) => ({ id, kind: 'source' })))
+  it('has a workspace for each industry, a profile for each company and its cards, and never touches the websites of leaders', async () => {
+    expect(cdata.tree.workspaces.map((w) => [w.id, w.name, w.cards.map((c) => c.name)])).toEqual([['ws-wc-01', 'Space and Aerospace', ['SpaceX · Company overview', 'SpaceX · Funding and growth', 'Blue Origin · Company overview']]]); expect(cdata.tree.user.id).toBe('world-companies'); expect(cdata.cards.has('sys-2000-funding-and-growth')).toBe(true)
+    const got: { companies: Array<{ id: string }>; profiles: Array<{ id: string; name: string; observer?: boolean }> } = { companies: [], profiles: [] }
+    await seedSystem(cdata, { companyStore: { ensureSystem: async (i) => { got.companies = i } }, profileStore: { ensureSystem: async (i) => { got.profiles = i } }, monitorStore: { ensureSystemProjects: async () => undefined } }, undefined, COMPANIES_IDS)
+    expect(got.companies.map((c) => c.id)).toEqual(['sys-co-wc-01']); expect(got.profiles.filter((p) => !p.observer).map((p) => [p.id, p.name])).toEqual([['sys-pr-wc-2000', 'SpaceX'], ['sys-pr-wc-2001', 'Blue Origin']])
   })
 })

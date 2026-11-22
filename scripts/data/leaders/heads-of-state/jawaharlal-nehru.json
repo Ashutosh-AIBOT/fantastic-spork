@@ -1,0 +1,130 @@
+{
+ "name": "Jawaharlal Nehru",
+ "role": "First Prime Minister of India",
+ "country": "India",
+ "wikidata": "Q1047",
+ "wikipedia": "Jawaharlal Nehru",
+ "about": "Jawaharlal Nehru was an Indian lawyer, anti-colonial nationalist, secular humanist, social democrat, and statesman who was a central figure in India during the middle of the 20th century. Nehru was a principal leader of the Indian nationalist movement in the 1930s and 1940s. Upon India's independence in 1947, he served as the country's first prime minister, holding office for 16 years and 286 days. Nehru promoted parliamentary democracy, secularism, and science and technology during the 1950s, powerfully influencing India's arc as a modern nation. In international affairs, he steered India clear of the two blocs of the Cold War. A well-regarded author, he wrote books such as Letters from a Father to His Daughter (1929), An Autobiography (1936) and The Discovery of India (1946), that have been read around the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1889,
+   "kind": "life",
+   "title": "Born in Prayagraj",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1905,
+   "kind": "study",
+   "title": "Studied at Harrow School",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1910,
+   "kind": "study",
+   "title": "Studied at Trinity College",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Role: Member of the Constituent Assembly of India (1946–1950)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Role: member of the Negotiating Committee of the Constituent Assembly of India (from 1946)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1947,
+   "kind": "business",
+   "title": "Role: Prime Minister of India (1947–1964)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1947,
+   "kind": "business",
+   "title": "Role: Minister of External Affairs (1947–1964)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1947,
+   "kind": "business",
+   "title": "Role: member of the Committee on Subjects Assigned to the Union Centre (from 1947)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1956,
+   "kind": "business",
+   "title": "Role: Minister of Finance (1956–1956)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "year": 1962,
+   "kind": "business",
+   "title": "Role: Minister of Defence (1962–1962)",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at City Law School",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Member of the Lok Sabha",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Bintang Jasa",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Award: doctor honoris causa of Keiō University",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary citizen of Belgrade",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Kamala Nehru",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Motilal Nehru",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Swarup Rani Nehru",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Prayagraj",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q1047"
+  }
+ ]
+}

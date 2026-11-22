@@ -1,0 +1,51 @@
+{
+ "name": "Robert Kiyosaki",
+ "role": "Author of Rich Dad Poor Dad",
+ "country": "USA",
+ "wikidata": "Q311147",
+ "wikipedia": "Robert Kiyosaki",
+ "about": "Robert Toru Kiyosaki is an American businessman, entrepreneur, and author, known for the Rich Dad Poor Dad series of personal finance books. He founded the Rich Dad Company, which provides personal finance and business education through books and videos, and Rich Global LLC, which filed for bankruptcy in 2012.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robert_Kiyosaki",
+ "handles": {
+  "website": "http://www.richdad.com",
+  "youtubeChannelId": "UCuifm5ns5SRG8LZJ6gCfKyw",
+  "x": "theRealKiyosaki",
+  "instagram": "therealkiyosaki",
+  "facebook": "TheRichDadCompany"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Hilo",
+   "source": "https://www.wikidata.org/wiki/Q311147"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Hawaiʻi at Hilo",
+   "source": "https://www.wikidata.org/wiki/Q311147"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at United States Merchant Marine Academy",
+   "source": "https://www.wikidata.org/wiki/Q311147"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hilo High School",
+   "source": "https://www.wikidata.org/wiki/Q311147"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Air Medal",
+   "source": "https://www.wikidata.org/wiki/Q311147"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Kim Kiyosaki",
+   "source": "https://www.wikidata.org/wiki/Q311147"
+  }
+ ]
+}

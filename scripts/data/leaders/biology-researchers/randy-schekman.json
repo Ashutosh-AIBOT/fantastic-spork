@@ -1,0 +1,142 @@
+{
+ "name": "Randy Schekman",
+ "role": "Cell biology, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q740638",
+ "wikipedia": "Randy Schekman",
+ "about": "Randy Wayne Schekman is an American cell biologist at the University of California, Berkeley, former editor-in-chief of Proceedings of the National Academy of Sciences and former editor of Annual Review of Cell and Developmental Biology. In 2011, he was announced as the editor of eLife, a new high-profile open-access journal published by the Howard Hughes Medical Institute, the Max Planck Society and the Wellcome Trust, launching in 2012. He was elected to the National Academy of Sciences in 1992. Schekman shared the 2013 Nobel Prize for Physiology or Medicine with James Rothman and Thomas C. Südhof for their ground-breaking work on cell membrane vesicle trafficking.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Randy_Schekman",
+ "handles": {
+  "website": "http://mcb.berkeley.edu/labs/schekman"
+ },
+ "timeline": [
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Born in Saint Paul",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 1975,
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Rosenstiel Award",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Albert Lasker Award for Basic Medical Research",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Louisa Gross Horwitz Prize",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Keith R. Porter Lecture",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Van Deenen Medal",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Massry Prize",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: E. B. Wilson Medal",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Otto Warburg Medal",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Western High School",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Arthur Kornberg",
+   "source": "https://www.wikidata.org/wiki/Q740638"
+  }
+ ]
+}

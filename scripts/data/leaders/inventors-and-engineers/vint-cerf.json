@@ -1,0 +1,259 @@
+{
+ "name": "Vint Cerf",
+ "role": "Co-designer of internet protocols",
+ "country": "USA",
+ "wikidata": "Q92743",
+ "wikipedia": "Vint Cerf",
+ "about": "Vinton Gray Cerf is an American Internet pioneer and is recognized as one of \"the fathers of the Internet\", sharing this title with TCP/IP co-developer Robert Kahn.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vint_Cerf",
+ "handles": {
+  "x": "vgcerf"
+ },
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in New Haven",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1972,
+   "kind": "study",
+   "title": "Studied at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: ACM Software System Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: IEEE Koji Kobayashi Computers and Communications Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: EFF Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: IEEE Alexander Graham Bell Medal",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Marconi Prize",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctor of ETH Zürich",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of the Balearic Islands",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctor of Luleå University of Technology",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Rovira i Virgili University",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Charles Stark Draper Prize",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Paul Evan Peters Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Order of Saints Cyril and Methodius",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Harold Pender Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Moscow State Institute of International Relations",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: OII Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Internet Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Catalonia International Prize",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: IEEE Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Van Nuys High School",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at IBM",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Defense Advanced Research Projects Agency",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IEEE Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Connecticut",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Leonard Kleinrock",
+   "source": "https://www.wikidata.org/wiki/Q92743"
+  }
+ ]
+}

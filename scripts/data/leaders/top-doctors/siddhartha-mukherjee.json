@@ -1,0 +1,100 @@
+{
+ "name": "Siddhartha Mukherjee",
+ "role": "Oncologist and author",
+ "country": "India",
+ "wikidata": "Q983450",
+ "wikipedia": "Siddhartha Mukherjee",
+ "about": "Siddhartha Mukherjee is an Indian physician, biologist, and author. His first book, The Emperor of All Maladies: A Biography of Cancer (2010), won the 2011 Pulitzer Prize for General Nonfiction, and Guardian First Book Award, among other awards. It was listed in the \"All-Time 100 Nonfiction Books\" by Time magazine in 2011. He followed it with The Gene: An Intimate History (2016), which was among The New York Times 100 best books of 2016, and a finalist for the Wellcome Trust Prize and the Royal Society Prize for Science Books. He won the 2019 Lewis Thomas Prize.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Siddhartha_Mukherjee",
+ "handles": {
+  "website": "http://siddharthamukherjee.com",
+  "x": "DrSidMukherjee",
+  "facebook": "DrSidMukherjee"
+ },
+ "timeline": [
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Born in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Rhodes Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Pulitzer Prize for General Nonfiction",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: PEN/E. O. Wilson Literary Science Writing Award",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Guardian First Book Award",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Padma Shri in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Enlightener Prize",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Magdalen College",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Medical School",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Columbia University Irving Medical Center",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Sarah Sze",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q983450"
+  }
+ ]
+}

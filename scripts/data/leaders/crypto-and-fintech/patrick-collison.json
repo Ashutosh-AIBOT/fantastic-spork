@@ -1,0 +1,53 @@
+{
+ "name": "Patrick Collison",
+ "role": "Co-founder of Stripe",
+ "country": "Ireland",
+ "wikidata": "Q7146257",
+ "wikipedia": "Patrick Collison",
+ "about": "Patrick Collison is an Irish entrepreneur, investor, and philanthropist. He is the chief executive officer of Stripe, which he co-founded with his younger brother, John, in 2010. A billionaire since 2016, his net worth as of August 2026 is estimated at $17.5 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Patrick_Collison",
+ "handles": {
+  "website": "https://patrickcollison.com/",
+  "x": "patrickc",
+  "instagram": "patrickcollison",
+  "facebook": "patrickcollison",
+  "linkedin": "patrickcollison"
+ },
+ "timeline": [
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Born in Limerick",
+   "source": "https://www.wikidata.org/wiki/Q7146257"
+  },
+  {
+   "year": 2006,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology (2006–2010)",
+   "source": "https://www.wikidata.org/wiki/Q7146257"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Married Silvana Konermann",
+   "source": "https://www.wikidata.org/wiki/Q7146257"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Castletroy College",
+   "source": "https://www.wikidata.org/wiki/Q7146257"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Denis Collison",
+   "source": "https://www.wikidata.org/wiki/Q7146257"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q7146257"
+  }
+ ]
+}

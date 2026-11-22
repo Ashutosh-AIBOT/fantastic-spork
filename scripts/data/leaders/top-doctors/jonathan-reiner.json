@@ -1,0 +1,36 @@
+{
+ "name": "Jonathan Reiner",
+ "role": "Interventional cardiologist",
+ "country": "USA",
+ "wikidata": "Q139964703",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "x": "JReinerMD",
+  "linkedin": "jonathan-reiner-b3694547"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Georgetown University",
+   "source": "https://www.wikidata.org/wiki/Q139964703"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Weill Cornell Medicine",
+   "source": "https://www.wikidata.org/wiki/Q139964703"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at George Washington University Medical School",
+   "source": "https://www.wikidata.org/wiki/Q139964703"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at North Shore University Hospital",
+   "source": "https://www.wikidata.org/wiki/Q139964703"
+  }
+ ]
+}

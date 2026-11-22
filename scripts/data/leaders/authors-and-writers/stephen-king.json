@@ -1,0 +1,329 @@
+{
+ "name": "Stephen King",
+ "role": "Horror and suspense author",
+ "country": "USA",
+ "wikidata": "Q39829",
+ "wikipedia": "Stephen King",
+ "about": "Stephen Edwin King is an American author. Dubbed the \"King of Horror\", he is widely known for his horror fiction and has also explored other genres, among them suspense, crime, science-fiction, fantasy, and mystery. In a career spanning six decades, he has written approximately 200 short stories, most of which have been published in collections.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Stephen_King",
+ "handles": {
+  "website": "https://stephenking.com/",
+  "x": "StephenKing",
+  "instagram": "stephenking",
+  "bluesky": "stephenking.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Portland",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at Lisbon High School",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at University of Maine (1966–1971)",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1971,
+   "kind": "business",
+   "title": "Worked at Hampden Academy (from 1971)",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Married Tabitha King",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: World Fantasy Convention Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Related Work",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: August Derleth Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: World Fantasy Award for Best Short Fiction",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: British Fantasy Award for Best Short Fiction",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Locus Award for Best Collection",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: August Derleth Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Best Fiction Collection",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: World Horror Convention Grand Master Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: World Fantasy Award for Best Short Fiction",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: O. Henry Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Grand Prix de l'Imaginaire for Best Essay",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Locus Award for Best Horror Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Locus Award for Best Horror Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: August Derleth Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Bram Stoker Awards",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Best Non-Fiction",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Special Award of the Grand Prix de l'Imaginaire",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Lifetime Achievement",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: National Book Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: August Derleth Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Edgar Awards",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Best Fiction Collection",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Shirley Jackson Award",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Best Fiction Collection",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Bram Stoker Awards",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: British Fantasy Award for Best Collection",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Short Fiction",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Bram Stoker Award for Novel",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: National Medal of Arts",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Hammett Prize",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Edgar Awards",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Shirley Jackson Award for Single-Author Collection",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Edgar Awards",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Goodreads Choice Awards",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hampden Academy",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lisbon Falls High School",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Donald Edwin King",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Nellie Pillsbury",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Portland",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bangor",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Fort Wayne",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Stratford",
+   "source": "https://www.wikidata.org/wiki/Q39829"
+  }
+ ]
+}

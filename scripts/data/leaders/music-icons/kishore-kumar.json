@@ -1,0 +1,53 @@
+{
+ "name": "Kishore Kumar",
+ "role": "Playback singer",
+ "country": "India",
+ "wikidata": "Q471542",
+ "wikipedia": "Kishore Kumar",
+ "about": "Kishore Kumar was an Indian playback singer, musician and actor. He is widely regarded as one of the greatest, most influential and dynamic singers in the history of Indian music. Kumar was one of the most popular singers in the Indian subcontinent, notable for his yodelling and ability to sing songs in different voices. He used to sing in different genres but some of his rare compositions, considered classics, were lost in time. In 2013, Kumar was voted \"The Most Popular Male Playback Singer\" in a poll conducted by the Filmfare magazine.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kishore_Kumar",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Born in Khandwa",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Married Ruma Guha Thakurta",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Married Yogeeta Bali",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Married Leena Chandavarkar",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Male Playback Singer",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Kunjalal Ganguly",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Gouri Devi",
+   "source": "https://www.wikidata.org/wiki/Q471542"
+  }
+ ]
+}

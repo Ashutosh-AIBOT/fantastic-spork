@@ -1,0 +1,73 @@
+{
+ "name": "Lei Jun",
+ "role": "Founder of Xiaomi",
+ "country": "China",
+ "wikidata": "Q9000717",
+ "wikipedia": "Lei Jun",
+ "about": "Lei Jun is a Chinese billionaire entrepreneur and computer engineer. He is known for being the founder, chairman, and CEO of the consumer electronics company Xiaomi. He also is the chairman of Kingsoft and Shunwei Capital. Lei has been a deputy to the National People's Congress of the People's Republic of China since 2013.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lei_Jun",
+ "handles": {
+  "website": "http://leijun.blog.techweb.com.cn/",
+  "x": "leijun"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Xiantao",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: chief executive officer (1998–2011)",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Worked at Kingsoft (1999–2011)",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Worked at Xiaomi (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 9.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q9000717",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Wuhan University",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "kind": "business",
+   "title": "Role: National People's Congress deputy",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "kind": "business",
+   "title": "Role: general director",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 100 Outstanding Private Entrepreneurs in the 40 Years of Reform and Opening-up",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q9000717"
+  }
+ ]
+}

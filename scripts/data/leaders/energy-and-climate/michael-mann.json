@@ -1,0 +1,137 @@
+{
+ "name": "Michael Mann",
+ "role": "Climate scientist",
+ "country": "USA",
+ "wikidata": "Q633081",
+ "wikipedia": "Michael E. Mann",
+ "about": "Michael Evan Mann is an American climatologist and geophysicist. He is a professor at the University of Pennsylvania, having stepped down from his administrative role as the director of the Center for Science, Sustainability & the Media in 2025. Mann has contributed to the scientific understanding of historic climate change based on the temperature record of the past thousand years. He has pioneered techniques to find patterns in past climate change and to isolate climate signals from noisy data.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_E._Mann",
+ "handles": {
+  "website": "https://michaelmann.net/",
+  "x": "MichaelEMann",
+  "instagram": "michaelmannscientist",
+  "facebook": "MichaelMannScientist",
+  "bluesky": "michaelemann.bsky.social",
+  "mastodon": "MichaelEMann@fediscience.org"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Amherst",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Hans Oeschger Medal",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Fellow of the American Geophysical Union",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Fellow of the American Meteorological Society",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: National Conservation Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Stephen H. Schneider Award",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Fellow of the Committee for Skeptical Inquiry",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Climate Communication Prize",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Tyler Prize for Environmental Achievement",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Amherst Regional High School",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Pennsylvania State University",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Massachusetts Amherst",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Virginia",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Lawrence N. Mann",
+   "source": "https://www.wikidata.org/wiki/Q633081"
+  }
+ ]
+}

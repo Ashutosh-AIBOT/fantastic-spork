@@ -1,0 +1,84 @@
+{
+ "name": "Sara Blakely",
+ "role": "Founder of Spanx",
+ "country": "USA",
+ "wikidata": "Q782637",
+ "wikipedia": "Sara Blakely",
+ "about": "Sara Blakely is an American businesswoman and philanthropist. She founded Spanx, an intimate apparel company with pants and leggings, in Atlanta, Georgia. In 2024, Blakely created the footwear brand, Sneex.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sara_Blakely",
+ "handles": {
+  "x": "sarablakely",
+  "instagram": "sarablakely",
+  "facebook": "Sara Blakely",
+  "tiktok": "sarablakely"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in Clearwater",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Married Jesse Itzler",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "year": 2017,
+   "kind": "money",
+   "title": "Net worth estimate: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q782637",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Florida State University",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Clearwater High School",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Walt Disney World Resort",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Danka",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Clearwater",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Orlando",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Atlanta",
+   "source": "https://www.wikidata.org/wiki/Q782637"
+  }
+ ]
+}

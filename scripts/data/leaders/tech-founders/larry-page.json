@@ -1,0 +1,143 @@
+{
+ "name": "Larry Page",
+ "role": "Co-founder of Google",
+ "country": "USA",
+ "wikidata": "Q4934",
+ "wikipedia": "Larry Page",
+ "about": "Lawrence Edward Page is an American businessman and computer scientist who co-founded Google with Sergey Brin. Page is a centibillionaire and among the richest people in the world. As of 2026, the Bloomberg Billionaires Index and Forbes estimated his net worth at US$334.1 billion, positioning him as the second-wealthiest individual in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Larry_Page",
+ "handles": {
+  "instagram": "larry_page"
+ },
+ "timeline": [
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Born in East Lansing",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at East Lansing High School (1987–1993)",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: board of directors member (from 1998)",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: chief executive officer (2000–2001)",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Marconi Prize",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Married Lucinda Southworth",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Role: chief executive officer (2011–2015)",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: chief executive officer (2015–2019)",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Seoul Test of Time Award",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 30.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4934",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 34.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4934",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 50.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4934",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Michigan",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Interlochen Center for the Arts",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Carl Victor Page",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Gloria Page",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q4934"
+  }
+ ]
+}

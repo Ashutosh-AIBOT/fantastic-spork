@@ -1,0 +1,172 @@
+{
+ "name": "Peggy Whitson",
+ "role": "Astronaut with the most days in space by an American",
+ "country": "USA",
+ "wikidata": "Q235523",
+ "wikipedia": "Peggy Whitson",
+ "about": "Peggy Annette Whitson is an American biochemistry researcher, and astronaut working for Axiom Space. She retired from NASA in 2018, after serving as the 13th chief of the Astronaut Office. Over all her missions, Whitson has accumulated a total of 695 days in space, more than any other American or woman.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peggy_Whitson",
+ "handles": {
+  "x": "AstroPeggy",
+  "instagram": "astro_peggy",
+  "facebook": "NASAastronautPeggyWhitson"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Mount Ayr",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at Iowa Wesleyan University",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at Rice University (1981–1985)",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: NASA Exceptional Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: NASA Certificate of Appreciation",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: NASA Exceptional Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: NASA Outstanding Leadership Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2007–2008)",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: Chief of the Astronaut Office (2009–2012)",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Medal \"For Merit in Space Exploration\"",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NASA Outstanding Leadership Medal",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: ISS Expedition commander (2017–2017)",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: lifetime achievement award",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Space Flight Award",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: International Air & Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Iowa Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Women in Space Science Award",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Axiom Space",
+   "source": "https://www.wikidata.org/wiki/Q235523"
+  }
+ ]
+}

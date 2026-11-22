@@ -1,0 +1,49 @@
+{
+ "name": "Michael Levin",
+ "role": "Bioelectricity and regeneration researcher",
+ "country": "USA",
+ "wikidata": "Q61828101",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {},
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "study",
+   "title": "Studied at University of Pennsylvania (2007–2011)",
+   "source": "https://www.wikidata.org/wiki/Q61828101"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania (2008–2011)",
+   "source": "https://www.wikidata.org/wiki/Q61828101"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Worked at National Heart, Lung, and Blood Institute (2011–2012)",
+   "source": "https://www.wikidata.org/wiki/Q61828101"
+  },
+  {
+   "year": 2012,
+   "kind": "study",
+   "title": "Studied at New Jersey Medical School (2012–2016)",
+   "source": "https://www.wikidata.org/wiki/Q61828101"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Worked at Hospital of the University of Pennsylvania (2016–2017)",
+   "source": "https://www.wikidata.org/wiki/Q61828101"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Worked at Hospital of the University of Pennsylvania (2017–2019)",
+   "source": "https://www.wikidata.org/wiki/Q61828101"
+  }
+ ],
+ "facts": []
+}

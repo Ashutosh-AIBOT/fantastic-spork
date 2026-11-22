@@ -1,0 +1,115 @@
+{
+ "name": "Dean Kamen",
+ "role": "Inventor of the Segway",
+ "country": "USA",
+ "wikidata": "Q720457",
+ "wikipedia": "Dean Kamen",
+ "about": "Dean Lawrence Kamen is an American engineer, inventor, and businessman. He is known for his invention of the Segway and iBOT, as well as founding the non-profit organization FIRST with Woodie Flowers. Kamen holds over 1,000 patents.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dean_Kamen",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Born in Long Island",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Hoover Medal",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Edwin F. Church Medal",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Heinz Award",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Lemelson–MIT Prize",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: ASME Medal",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Washington Award",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: IRI Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Worcester Polytechnic Institute",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Georgia Tech",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at South Side High School",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Institute for Medical and Biological Engineering",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Jack Kamen",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bedford",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in North Dumpling Island",
+   "source": "https://www.wikidata.org/wiki/Q720457"
+  }
+ ]
+}

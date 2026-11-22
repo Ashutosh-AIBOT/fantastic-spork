@@ -1,0 +1,60 @@
+{
+ "name": "Bill Ackman",
+ "role": "Founder of Pershing Square",
+ "country": "USA",
+ "wikidata": "Q1586871",
+ "wikipedia": "Bill Ackman",
+ "about": "William Albert Ackman is an American billionaire hedge fund manager who is the founder and chief executive of Pershing Square Capital Management, an investment management company. He has been described as an activist investor. As of April 2026, Ackman's net worth was estimated at $8 billion by Bloomberg.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bill_Ackman",
+ "handles": {
+  "website": "https://www.pershingsquareholdings.com",
+  "x": "BillAckman"
+ },
+ "timeline": [
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Born in Chappaqua",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 9.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1586871",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard Business School",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Horace Greeley High School",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Neri Oxman",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Lawrence D. Ackman",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q1586871"
+  }
+ ]
+}

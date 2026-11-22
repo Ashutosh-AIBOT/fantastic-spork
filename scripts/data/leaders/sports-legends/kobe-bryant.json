@@ -1,0 +1,271 @@
+{
+ "name": "Kobe Bryant",
+ "role": "Basketball player",
+ "country": "USA",
+ "wikidata": "Q25369",
+ "wikipedia": "Kobe Bryant",
+ "about": "Kobe Bean Bryant was an American professional basketball player. Nicknamed \"the Black Mamba\", he played his entire 20-year career with the Los Angeles Lakers in the National Basketball Association (NBA). Bryant was a five-time NBA champion, a two-time NBA Finals MVP, the 2008 NBA MVP, and a two-time gold medal recipient on the 2008 and 2012 U.S. Olympic teams. Bryant is widely regarded as one of the greatest basketball players of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+ "handles": {
+  "website": "http://kobebryant.com",
+  "x": "kobebryant",
+  "instagram": "kobebryant",
+  "facebook": "Kobe"
+ },
+ "timeline": [
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Born in Philadelphia",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 1996,
+   "kind": "study",
+   "title": "Studied at Lower Merion High School",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Married Vanessa Bryant",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Under Armour Undeniable Performance ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Animated Short Film",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at School of the Woods – Montessori",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Joe Bryant",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Pam Bryant",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lower Merion Township",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Newport Beach",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Reggio Calabria",
+   "source": "https://www.wikidata.org/wiki/Q25369"
+  }
+ ]
+}

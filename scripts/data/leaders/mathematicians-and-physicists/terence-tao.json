@@ -1,0 +1,238 @@
+{
+ "name": "Terence Tao",
+ "role": "Analysis and number theory",
+ "country": "Australia",
+ "wikidata": "Q295981",
+ "wikipedia": "Terence Tao",
+ "about": "Terence Chi-Shen Tao is an Australian-American mathematician known for his contributions to partial differential equations, combinatorics, harmonic analysis and additive number theory. He was awarded the Fields Medal in 2006 for his contributions to mathematical analysis, discrete mathematics and pure mathematics. He is regarded by many as \"the finest mathematician of his generation\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Terence_Tao",
+ "handles": {
+  "website": "http://www.math.ucla.edu/~tao/",
+  "github": "teorth",
+  "linkedin": "terence-tao-6291246",
+  "bluesky": "teorth.bsky.social",
+  "mastodon": "tao@mathstodon.xyz"
+ },
+ "timeline": [
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Born in Adelaide",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1983,
+   "kind": "study",
+   "title": "Studied at Blackwood High School (1983–1988)",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1989,
+   "kind": "study",
+   "title": "Studied at Flinders University (1989–1992)",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1989,
+   "kind": "study",
+   "title": "Studied at Research Science Institute (1989–1989)",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1992,
+   "kind": "study",
+   "title": "Studied at Princeton University (1992–1996)",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Fulbright Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1996,
+   "kind": "business",
+   "title": "Worked at University of California, Los Angeles (from 1996)",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Packard Fellowship for Science and Engineering",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Salem Prize",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Bôcher Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Clay Research Award",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Levi L. Conant Prize",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Australian Mathematical Society Medal",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Fields medal",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: SASTRA Ramanujan Prize",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Corresponding Member of the Australian Academy of Science",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Ostrowski Prize",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Alan T. Waterman Award",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Onsager Medal",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: George Pólya Prize",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Nemmers Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: King Faisal Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Crafoord Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Fellow of the American Mathematical Society",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Royal Medal",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: IEEE Jack S. Kilby Signal Processing Medal",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Grand Prize of the French Academy of Science",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Companion of the Order of Australia",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Johns Hopkins Center for Talented Youth",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Adelaide",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Paul Erdős",
+   "source": "https://www.wikidata.org/wiki/Q295981"
+  }
+ ]
+}

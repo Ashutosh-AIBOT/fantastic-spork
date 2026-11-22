@@ -1,0 +1,60 @@
+{
+ "name": "Seneca",
+ "role": "Stoic philosopher",
+ "country": "Rome",
+ "wikidata": "Q2054",
+ "wikipedia": "Seneca the Younger",
+ "about": "Lucius Annaeus Seneca the Younger, usually known mononymously as Seneca, was a Stoic philosopher of Ancient Rome, a statesman, a dramatist, and in one work (Apocolocyntosis) a satirist from the post-Augustan age of Latin literature.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Seneca_the_Younger",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 4,
+   "kind": "life",
+   "title": "Born in Corduba",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Role: ancient Roman senator",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Pompeia Paulina",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Seneca the Elder",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Helvia",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Corsica",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rome",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Sotion",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Papirius Fabianus",
+   "source": "https://www.wikidata.org/wiki/Q2054"
+  }
+ ]
+}

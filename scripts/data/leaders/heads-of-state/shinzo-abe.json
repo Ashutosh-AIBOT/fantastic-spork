@@ -1,0 +1,383 @@
+{
+ "name": "Shinzo Abe",
+ "role": "Former Prime Minister of Japan",
+ "country": "Japan",
+ "wikidata": "Q132345",
+ "wikipedia": "Shinzo Abe",
+ "about": "Shinzo Abe was a Japanese statesman and politician who served as Prime Minister of Japan and President of the Liberal Democratic Party (LDP) from 2006 to 2007 and again from 2012 to 2020. He was the longest-serving prime minister in Japanese history, serving for nearly nine years in total.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shinzo_Abe",
+ "handles": {
+  "website": "https://www.s-abe.or.jp/",
+  "youtubeChannelId": "UCvTUlYhJ6p_O0SpvNSyEgKQ",
+  "x": "AbeShinzo",
+  "instagram": "shinzoabe",
+  "facebook": "abeshinzo",
+  "linkedin": "shinzoabe"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Shinjuku",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Married Akie Abe",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Best Dressed Award Political and Economic Category",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: Chief Cabinet Secretary (2005–2006)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Role: Prime Minister of Japan (2006–2007)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Role: President of the Liberal Democratic Party (2006–2007)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: Prime Minister of Japan (2012–2014)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: President of the Liberal Democratic Party (2012–2020)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Order of Al-Khalifa",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Best Dressed Award Political and Economic Category",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Asian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Herman Kahn Award",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: member of the House of Representatives of Japan (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: Prime Minister of Japan (2014–2017)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Jawaharlal Nehru University",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Turkmen State University",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Global Citizen Awards",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: member of the House of Representatives of Japan (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: Prime Minister of Japan (2017–2020)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Isabella the Catholic",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Medal of the Oriental Republic of Uruguay",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Chief Commander of the Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Gold Olympic Order",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: member of the House of Representatives of Japan (2021–2022)",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Public Affairs",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Junior First Rank",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Grand Cordon of the Supreme Order of the Chrysanthemum",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Collar of the Supreme Order of the Chrysanthemum",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Seikei University",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at USC Sol Price School of Public Policy",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Seikei Elementary School",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Seikei Junior & Senior High School",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Kobe Steel",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Kakogawa Steel Works",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Honour",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Ivorian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Orange-Nassau",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Officer of the Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Sikatuna",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legion of Merit",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Vibhushan",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Bahrain",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Royal Norwegian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Honour",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Isabella the Catholic‎",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Liberator General San Martín",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the Oak Crown",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Republic of Serbia",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Southern Cross",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Chrysanthemum",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Paulownia Flowers",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Elephant",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Australia",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Propitious Clouds",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Sun of Peru",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Friendship",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Orange-Nassau",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Collar of the Order of Abdul Aziz Al Saud",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Shintarō Abe",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Yōko Kishi",
+   "source": "https://www.wikidata.org/wiki/Q132345"
+  }
+ ]
+}

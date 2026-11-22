@@ -1,0 +1,178 @@
+{
+ "name": "Erwin Schrödinger",
+ "role": "Wave mechanics",
+ "country": "Austria",
+ "wikidata": "Q9130",
+ "wikipedia": "Erwin Schrödinger",
+ "about": "Erwin Rudolf Josef Alexander Schrödinger was an Austrian theoretical physicist who developed fundamental results in quantum theory. In particular, he is recognized for devising the Schrödinger equation, an equation that provides a way to calculate the wave function of a system and how it changes dynamically in time. He coined the term \"quantum entanglement\" in 1935. Schrödinger shared the 1933 Nobel Prize in Physics with Paul Dirac \"for the discovery of new productive forms of atomic theory\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1887,
+   "kind": "life",
+   "title": "Born in Vienna",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Award: Haitinger Prize",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1927,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1933,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Erwin Schrödinger Prize",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Award: Prize of the City of Vienna for Natural Sciences",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Austrian Decoration for Science and Art",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Vienna",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Akademisches Gymnasium",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Vienna",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Stuttgart",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Jena",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Zurich",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Graz",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Frederick William University Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Wrocław",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Humboldt-Universität zu Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ghent University",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Dublin Institute for Advanced Studies",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Annemarie Schrödinger",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Rudolf Schrödinger",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Dublin",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Dublin",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Vienna",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Friedrich Hasenöhrl",
+   "source": "https://www.wikidata.org/wiki/Q9130"
+  }
+ ]
+}

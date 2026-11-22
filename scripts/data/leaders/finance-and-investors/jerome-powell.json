@@ -1,0 +1,54 @@
+{
+ "name": "Jerome Powell",
+ "role": "Chair of the US Federal Reserve",
+ "country": "USA",
+ "wikidata": "Q6182718",
+ "wikipedia": "Jerome Powell",
+ "about": "Jerome Hayden \"Jay\" Powell is an American central banker, lawyer, and investment banker who served as the governor of the Federal Reserve. He was the 16th chair of the Federal Reserve from 2018 to 2026. After his term as chair ended on May 22, 2026, Powell remained a member of the Federal Reserve Board of Governors. His term as a governor runs through January 31, 2028. He was previously both a lawyer and investment banker in the private sector before entering public service.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jerome_Powell",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Washington, D.C.",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  },
+  {
+   "year": 1971,
+   "kind": "study",
+   "title": "Studied at Princeton University (1971–1975)",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  },
+  {
+   "year": 1976,
+   "kind": "study",
+   "title": "Studied at Georgetown University Law Center (1976–1979)",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: Chair of the Federal Reserve (2018–2026)",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Profile in Courage Award",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Georgetown Preparatory School",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chevy Chase Village",
+   "source": "https://www.wikidata.org/wiki/Q6182718"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "name": "Vitalik Buterin",
+ "role": "Co-founder of Ethereum",
+ "country": "Russia",
+ "wikidata": "Q16197959",
+ "wikipedia": "Vitalik Buterin",
+ "about": "Vitaly Dmitrievich Buterin, better known as Vitalik Buterin, is a Russian-Canadian computer programmer best known for co-founding Ethereum. Buterin became involved with cryptocurrency early in its inception, co-founding Bitcoin Magazine in 2011. In 2015, Buterin deployed the Ethereum blockchain with Gavin Wood, Charles Hoskinson, Anthony Di Iorio, and Joseph Lubin.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vitalik_Buterin",
+ "handles": {
+  "website": "https://vitalik.ca/",
+  "github": "vbuterin",
+  "x": "VitalikButerin",
+  "linkedin": "vitalik-buterin-267a7450"
+ },
+ "timeline": [
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Born in Kolomna",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Waterloo",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Abelard School",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  },
+  {
+   "kind": "business",
+   "title": "Role: board member",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Thiel Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Zug",
+   "source": "https://www.wikidata.org/wiki/Q16197959"
+  }
+ ]
+}

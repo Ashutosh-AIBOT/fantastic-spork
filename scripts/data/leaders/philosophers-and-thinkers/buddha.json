@@ -1,0 +1,55 @@
+{
+ "name": "Buddha",
+ "role": "Founder of Buddhism",
+ "country": "Nepal",
+ "wikidata": "Q9441",
+ "wikipedia": "The Buddha",
+ "about": "Siddhartha Gautama, most commonly referred to as the Buddha, was a wandering religious teacher who lived in the eastern Indo-Gangetic Plains during the 6th or 5th century BCE and founded Buddhism. According to Buddhist legends, he was born in Lumbini, in what is now Nepal, to royal parents of the Shakya clan, but renounced his home life to live as a wandering ascetic. After leading a life of mendicancy, asceticism, and meditation, he attained nirvana at Bodh Gaya in what is now Bihar, India. The Buddha then wandered through the lower Indo-Gangetic Plain, teaching and building a monastic order (sangha). Buddhist tradition holds he died in Kushinagar and reached parinirvana.",
+ "aboutSource": "https://en.wikipedia.org/wiki/The_Buddha",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 563,
+   "kind": "life",
+   "title": "Born in Lumbini",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Spouse: Yaśodharā",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Śuddhodana",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maya",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in India",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Nepal",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Alara Kalama",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Mah maudgalyana",
+   "source": "https://www.wikidata.org/wiki/Q9441"
+  }
+ ]
+}

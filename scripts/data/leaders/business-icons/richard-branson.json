@@ -1,0 +1,98 @@
+{
+ "name": "Richard Branson",
+ "role": "Founder of Virgin Group",
+ "country": "UK",
+ "wikidata": "Q194419",
+ "wikipedia": "Richard Branson",
+ "about": "Sir Richard Charles Nicholas Branson is an English business magnate who co-founded the Virgin Group in 1970, and, as of 2016, controlled five companies.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Richard_Branson",
+ "handles": {
+  "website": "https://www.virgin.com/richard-branson",
+  "x": "richardbranson",
+  "instagram": "richardbranson",
+  "facebook": "Richard Branson",
+  "linkedin": "rbranson",
+  "bluesky": "richardbranson.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in Blackheath",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Segrave Trophy",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Married Joan Branson",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Tony Jannus Award",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Berliner Bär",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Sergio Vieira de Mello Citizen of the World",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Giuseppe Motta Medal",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stowe School",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Scaitcliffe",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Edward James Branson",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Eve Branson",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Necker Island",
+   "source": "https://www.wikidata.org/wiki/Q194419"
+  }
+ ]
+}

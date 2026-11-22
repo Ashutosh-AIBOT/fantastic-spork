@@ -1,0 +1,368 @@
+{
+ "name": "Cristiano Ronaldo",
+ "role": "Footballer",
+ "country": "Portugal",
+ "wikidata": "Q11571",
+ "wikipedia": "Cristiano Ronaldo",
+ "about": "Cristiano Ronaldo dos Santos Aveiro is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. He represented the Portugal national team for 23 years, which he also captained for 19 years. Nicknamed CR7, he is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+ "handles": {
+  "website": "https://cristianoronaldo.com",
+  "youtubeChannelId": "UCtxD0x6AuNNqdXO9Wp5GHew",
+  "x": "Cristiano",
+  "instagram": "cristiano",
+  "facebook": "Cristiano"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Funchal",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Bravo Award",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: PFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Premier League Player of the Month",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Premier League Player of the Month",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: PFA Players' Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Sir Matt Busby Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: PFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Footballer of the Year in England",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: PFA Young Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Premier League Player of the Season",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: FWA Footballer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: UEFA Club Footballer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Premier League Player of the Season",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: FWA Footballer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Sir Matt Busby Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: PFA Players' Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: PFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Premier League Golden Boot",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Footballer of the Year in England",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Ballon d'Or",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: European Golden Shoe",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: PFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Onze d'Or",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: FIFA World Player of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Premier League Player of the Month",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Premier League Player of the Month",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: FIFA Puskás Award",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Prémio Arco-íris",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Pichichi Trophy",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: European Golden Shoe",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Trofeo Alfredo Di Stéfano",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: UEFA Team of the Year",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: FIFA Ballon d'Or",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: La Liga Player of the Month",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: FIFA Ballon d'Or",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Best International Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Pichichi Trophy",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: UEFA Men's Player of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: UEFA Men's Player of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: UEFA Men's Player of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Married Georgina Rodríguez",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of Merit of Portugal",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal of Merit of the Order of the Immaculate Conception of Vila Viçosa",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Father: José Dinis Aveiro",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Dolores dos Santos Aveiro",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Funchal",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Turin",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lisbon",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Manchester",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Madrid",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Manchester",
+   "source": "https://www.wikidata.org/wiki/Q11571"
+  }
+ ]
+}

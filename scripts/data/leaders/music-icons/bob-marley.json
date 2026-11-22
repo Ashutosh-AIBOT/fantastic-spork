@@ -1,0 +1,69 @@
+{
+ "name": "Bob Marley",
+ "role": "Reggae singer",
+ "country": "Jamaica",
+ "wikidata": "Q409",
+ "wikipedia": "Bob Marley",
+ "about": "Robert Nesta Marley was a Jamaican reggae singer, songwriter, and guitarist. Considered one of the pioneers of the genre, he was renowned for his distinctive vocal and songwriting style. Marley increased the visibility of Jamaican music worldwide and became a global figure in popular culture. He became known as a Rastafarian icon, and he infused his music with a sense of spirituality. Marley is also considered a global symbol of Jamaican music, culture and identity and was controversial in his outspoken support for democratic social reforms. Marley also supported the legalisation of cannabis and advocated for pan-Africanism.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bob_Marley",
+ "handles": {
+  "website": "http://bobmarley.com",
+  "youtubeChannelId": "UCAlTDckOOQ2jREOvuCShGbw",
+  "x": "bobmarley",
+  "facebook": "BobMarley"
+ },
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Born in Nine Mile",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Married Rita Marley",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stepney Primary and Junior High School",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Norval Marley",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Cedella Booker",
+   "source": "https://www.wikidata.org/wiki/Q409"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "Nick Lane",
+ "role": "Biochemist, origin of life researcher",
+ "country": "UK",
+ "wikidata": "Q7027454",
+ "wikipedia": "Nick Lane",
+ "about": "Nick Lane is a British biochemist and writer. He is a professor of evolutionary biochemistry at University College London. His books have won several awards.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nick_Lane",
+ "handles": {
+  "website": "http://www.nick-lane.net/"
+ },
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q7027454"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Michael Faraday Prize",
+   "source": "https://www.wikidata.org/wiki/Q7027454"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Imperial College London",
+   "source": "https://www.wikidata.org/wiki/Q7027454"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at UCL Medical School",
+   "source": "https://www.wikidata.org/wiki/Q7027454"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University College London",
+   "source": "https://www.wikidata.org/wiki/Q7027454"
+  },
+  {
+   "kind": "life",
+   "title": "Award: EMBO Membership",
+   "source": "https://www.wikidata.org/wiki/Q7027454"
+  }
+ ]
+}

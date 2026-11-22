@@ -1,0 +1,185 @@
+{
+ "name": "Carl Sagan",
+ "role": "Astronomer and science communicator",
+ "country": "USA",
+ "wikidata": "Q410",
+ "wikipedia": "Carl Sagan",
+ "about": "Carl Edward Sagan was an American astronomer, planetary scientist and science communicator. Initially an assistant professor at Harvard, Sagan later moved to Cornell, where he was the David Duncan Professor of Astronomy and Space Sciences and directed the Laboratory for Planetary Studies. He played an active role in the Mariner, Viking and Voyager programs. He published more than 600 scientific papers and articles and several popular science books, starting with The Cosmic Connection. He won the Pulitzer Prize for General Nonfiction for The Dragons of Eden.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Carl_Sagan",
+ "handles": {
+  "website": "https://carlsagan.com",
+  "youtubeChannelId": "UCsqs2kEdAJjP_1DdIqU09BA"
+ },
+ "timeline": [
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1955,
+   "kind": "study",
+   "title": "Studied at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1956,
+   "kind": "study",
+   "title": "Studied at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Married Lynn Margulis",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1960,
+   "kind": "study",
+   "title": "Studied at University of Chicago",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Married Linda Salzman Sagan",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Klumpke-Roberts Award",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Pulitzer Prize for General Nonfiction",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Humanist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Related Work",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Married Ann Druyan",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: The Hillman Prize for Magazine Journalism",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Leo Szilard Lectureship Award",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Locus Award for Best First Novel",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Oersted Medal",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Masursky Award",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Carl Sagan Award for Public Understanding of Science",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: NAS Public Welfare Medal",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Gerard P. Kuiper Prize",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Dramatic Presentation",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: New Jersey Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Solstice Award",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Rahway High School",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Cornell University",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "kind": "life",
+   "title": "Award: James Parks Morton Interfaith Award",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Committee for Skeptical Inquiry",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Exceptional Achievement Medal",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Distinguished Public Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q410"
+  }
+ ]
+}

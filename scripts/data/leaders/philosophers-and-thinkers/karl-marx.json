@@ -1,0 +1,114 @@
+{
+ "name": "Karl Marx",
+ "role": "Critique of political economy",
+ "country": "Germany",
+ "wikidata": "Q9061",
+ "wikipedia": "Karl Marx",
+ "about": "Karl Marx was a German philosopher, social and political theorist, journalist, and revolutionary socialist. He developed the theory of historical materialism to analyse societal development, focusing on class struggle under capitalism and predicting the system's ultimate replacement by communism. Marx co-authored The Communist Manifesto (1848) with Friedrich Engels, and undertook a critique of political economy in his magnum opus, Das Kapital (1867–1894). His ideas and their later development, collectively known as Marxism, have had enormous influence on intellectual, political, and social history, and have inspired revolutionary movements in many countries.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Karl_Marx",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1818,
+   "kind": "life",
+   "title": "Born in Trier",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "year": 1830,
+   "kind": "study",
+   "title": "Studied at Gymnasium Friedrich Wilhelm in Trier",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "year": 1835,
+   "kind": "study",
+   "title": "Studied at University of Bonn (1835–1836)",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "year": 1836,
+   "kind": "study",
+   "title": "Studied at Humboldt-Universität zu Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "year": 1843,
+   "kind": "life",
+   "title": "Married Jenny von Westphalen",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Jena",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Neue Rheinische Zeitung",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Rheinische Zeitung",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Arts",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Heinrich Marx",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Henriette Presburg",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in London",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Trier",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in The Swan",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Friedrich Gottlieb Welcker",
+   "source": "https://www.wikidata.org/wiki/Q9061"
+  }
+ ]
+}

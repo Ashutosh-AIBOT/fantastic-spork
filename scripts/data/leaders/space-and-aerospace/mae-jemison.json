@@ -1,0 +1,106 @@
+{
+ "name": "Mae Jemison",
+ "role": "First African American woman in space",
+ "country": "USA",
+ "wikidata": "Q34091",
+ "wikipedia": "Mae Jemison",
+ "about": "Mae Carol Jemison is an American engineer, physician, and former NASA astronaut. She became the first African-American woman to travel into space when she served as a mission specialist aboard the Space Shuttle Endeavour in 1992. Jemison joined NASA's astronaut corps in 1987 and was selected for the STS-47 mission, during which the Endeavour orbited the Earth for nearly eight days on September 12–20, 1992.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mae_Jemison",
+ "handles": {
+  "website": "http://www.drmae.com/",
+  "x": "maejemison"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in Decatur",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 1977,
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at Weill Cornell Medicine",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: National Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Rachel Carson Award",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Elizabeth Blackwell Medal",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Morgan Park High School",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University School of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Texas Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Space Flight Medal",
+   "source": "https://www.wikidata.org/wiki/Q34091"
+  }
+ ]
+}

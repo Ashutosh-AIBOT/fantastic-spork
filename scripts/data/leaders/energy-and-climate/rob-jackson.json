@@ -1,0 +1,79 @@
+{
+ "name": "Rob Jackson",
+ "role": "Earth system scientist",
+ "country": "USA",
+ "wikidata": "Q59750404",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://profiles.stanford.edu/jackson"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Presidential Early Career Award for Scientists and Engineers",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Fellow of the American Geophysical Union",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Fellow of the Ecological Society of America",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Worked at Stanford University (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Rice University",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Utah State University",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Duke University",
+   "source": "https://www.wikidata.org/wiki/Q59750404"
+  }
+ ]
+}

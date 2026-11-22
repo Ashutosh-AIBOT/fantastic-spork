@@ -1,0 +1,66 @@
+{
+ "name": "Usain Bolt",
+ "role": "Sprinter",
+ "country": "Jamaica",
+ "wikidata": "Q1189",
+ "wikipedia": "Usain Bolt",
+ "about": "Usain St. Leo Bolt is a Jamaican retired sprinter. Widely regarded as the greatest sprinter of all time, he is an eight-time Olympic gold medalist and the world record holder in the 100 metres, 200 metres, and 4 × 100 metres relay.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Usain_Bolt",
+ "handles": {
+  "website": "https://usainbolt.com/",
+  "x": "usainbolt",
+  "instagram": "usainbolt",
+  "facebook": "usainbolt"
+ },
+ "timeline": [
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Born in Sherwood Content",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Commander of the Order of Distinction",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Member of the Order of Jamaica",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Bislett medal",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Best International Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kingston",
+   "source": "https://www.wikidata.org/wiki/Q1189"
+  }
+ ]
+}

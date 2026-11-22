@@ -1,0 +1,69 @@
+{
+ "name": "Michio Kaku",
+ "role": "Theoretical physicist and author",
+ "country": "USA",
+ "wikidata": "Q486882",
+ "wikipedia": "Michio Kaku",
+ "about": "Michio Kaku is an American theoretical physicist, science communicator, futurologist, and writer of popular science. He is a professor of theoretical physics at the City College of New York and the CUNY Graduate Center. Kaku is the author of several books about physics and related topics and has made frequent appearances on radio, television, and film. He is also a regular contributor to his own blog, as well as other popular media outlets. For his efforts to bridge science and science fiction, he is a 2021 Sir Arthur Clarke Lifetime Achievement Awardee.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michio_Kaku",
+ "handles": {
+  "website": "https://mkaku.org",
+  "x": "michiokaku",
+  "facebook": "michiokaku"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Ellwood P. Cubberley High School",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at City University of New York",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at City College of New York",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Stanley Mandelstam",
+   "source": "https://www.wikidata.org/wiki/Q486882"
+  }
+ ]
+}

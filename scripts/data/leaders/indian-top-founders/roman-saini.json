@@ -1,0 +1,32 @@
+{
+ "name": "Roman Saini",
+ "role": "Co-founder of Unacademy",
+ "country": "India",
+ "wikidata": "Q19666357",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "x": "RomanSaini"
+ },
+ "timeline": [
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Born in Jaipur",
+   "source": "https://www.wikidata.org/wiki/Q19666357"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at All India Institutes of Medical Sciences",
+   "source": "https://www.wikidata.org/wiki/Q19666357"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Indian Administrative Service",
+   "source": "https://www.wikidata.org/wiki/Q19666357"
+  }
+ ]
+}

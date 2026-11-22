@@ -1,0 +1,69 @@
+{
+ "name": "Osho",
+ "role": "Spiritual teacher and speaker",
+ "country": "India",
+ "wikidata": "Q148285",
+ "wikipedia": "Osho",
+ "about": "Osho, also known as Bhagwan Shree Rajneesh, Acharya Rajneesh, and simply Rajneesh, was an Indian godman, and founder of the new religious movement, the Rajneesh movement. He rejected institutional religions, insisting that spiritual experience could not be organized into any one system of religious dogma. As a guru, he advocated meditation and taught a unique form called dynamic meditation. Rejecting traditional ascetic practices, he encouraged his followers to embrace life fully while remaining unattached to worldly desires.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Osho",
+ "handles": {
+  "website": "https://www.osho.com"
+ },
+ "timeline": [
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Born in Udaipura",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "year": 1957,
+   "kind": "study",
+   "title": "Studied at Dr. Hari Singh Gour University",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "year": 1958,
+   "kind": "business",
+   "title": "Worked at Rani Durgavati University, Jabalpur (1958–1966)",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Lives or lived in Raisen district",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Gadarwara",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Jabalpur",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Koregaon Park",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rajneeshpuram",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Koregaon Park",
+   "source": "https://www.wikidata.org/wiki/Q148285"
+  }
+ ]
+}

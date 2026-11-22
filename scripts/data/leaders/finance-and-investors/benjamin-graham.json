@@ -1,0 +1,35 @@
+{
+ "name": "Benjamin Graham",
+ "role": "Father of value investing",
+ "country": "UK",
+ "wikidata": "Q290560",
+ "wikipedia": "Benjamin Graham",
+ "about": "Benjamin Graham was an English-American financial analyst, economist, accountant, investor and professor. He is widely known as the \"father of value investing\", and wrote two of the discipline's founding texts: Security Analysis (1934) with David Dodd, and The Intelligent Investor (1949). His investment philosophy stressed independent thinking, emotional detachment, and careful security analysis, emphasizing the importance of distinguishing the price of a stock from the value of its underlying business.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Benjamin_Graham",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1894,
+   "kind": "life",
+   "title": "Born in London",
+   "source": "https://www.wikidata.org/wiki/Q290560"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q290560"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Boys High School",
+   "source": "https://www.wikidata.org/wiki/Q290560"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q290560"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "name": "Pythagoras",
+ "role": "Geometry",
+ "country": "Greece",
+ "wikidata": "Q10261",
+ "wikipedia": "Pythagoras",
+ "about": "Pythagoras of Samos was an ancient Ionian Greek philosopher, polymath, and the eponymous founder of Pythagoreanism. His political and religious teachings were well known in Magna Graecia and influenced the philosophies of Plato, Aristotle, and, through them, Western philosophy. Modern scholars disagree regarding Pythagoras's education and influences, but most agree that he travelled to Croton in southern Italy around 530 BC, where he founded a school in which initiates were allegedly sworn to secrecy and lived a communal, ascetic lifestyle.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Pythagoras",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 550,
+   "kind": "life",
+   "title": "Born in Samos",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Spouse: Theano",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Mnesarchus",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Crotone",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Anaximander",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Themistoclea",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Hermodamas",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Pherecydes of Syros",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Thales",
+   "source": "https://www.wikidata.org/wiki/Q10261"
+  }
+ ]
+}

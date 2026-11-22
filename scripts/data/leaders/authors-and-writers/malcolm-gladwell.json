@@ -1,0 +1,45 @@
+{
+ "name": "Malcolm Gladwell",
+ "role": "Non-fiction author",
+ "country": "UK",
+ "wikidata": "Q318429",
+ "wikipedia": "Malcolm Gladwell",
+ "about": "Malcolm Timothy Gladwell is a British-Canadian journalist, author, and public speaker. He has been a staff writer for The New Yorker since 1996. He has published eight books. He is also the host of the podcast Revisionist History and co-founder of the podcast company Pushkin Industries.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Malcolm_Gladwell",
+ "handles": {
+  "website": "https://www.gladwellbooks.com/",
+  "x": "Gladwell",
+  "instagram": "malcolmgladwell",
+  "facebook": "MalcolmGladwellBooks"
+ },
+ "timeline": [
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Born in Fareham",
+   "source": "https://www.wikidata.org/wiki/Q318429"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Trinity College",
+   "source": "https://www.wikidata.org/wiki/Q318429"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Elmira District Secondary School",
+   "source": "https://www.wikidata.org/wiki/Q318429"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Member of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q318429"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Graham Gladwell",
+   "source": "https://www.wikidata.org/wiki/Q318429"
+  }
+ ]
+}

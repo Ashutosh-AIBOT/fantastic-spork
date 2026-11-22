@@ -1,0 +1,216 @@
+{
+ "name": "Francis Collins",
+ "role": "Led the Human Genome Project",
+ "country": "USA",
+ "wikidata": "Q336658",
+ "wikipedia": "Francis Collins",
+ "about": "Francis Sellers Collins is an American physician-scientist who discovered the genes associated with a number of diseases and led the Human Genome Project. He served as director of the National Institutes of Health (NIH) in Bethesda, Maryland, from 17 August 2009 to 19 December 2021, serving under three presidents. Collins announced his retirement publicly from the NIH on March 1, 2025, after 32 years of service.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Francis_Collins",
+ "handles": {
+  "website": "http://www.nih.gov/about/director/index.htm",
+  "x": "NIHDirector",
+  "linkedin": "francis-collins-59847a7a"
+ },
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in Staunton",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 1984,
+   "kind": "business",
+   "title": "Worked at University of Michigan (1984–1993)",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: E. Mead Johnson Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Worked at United States National Institutes of Health (1993–2025)",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Mendel Medal",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Wilbur Cross Medal",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: George M. Kober Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: AMA Scientific Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Biotechnology Heritage Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: ASHG Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Stanley J. Korsmeyer Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Miami",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: director (2009–2021)",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Philip Hauge Abelson Prize",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Nevada Medal",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: George M. Kober Medal",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Templeton Prize",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: North Carolina Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: Science Advisor to the President (2022–2022)",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Virginia",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of North Carolina at Chapel Hill",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Staunton High School",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of North Carolina School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Arthur S. Flemming Award",
+   "source": "https://www.wikidata.org/wiki/Q336658"
+  }
+ ]
+}

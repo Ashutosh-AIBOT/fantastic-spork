@@ -1,0 +1,64 @@
+{
+ "name": "Evan Spiegel",
+ "role": "Co-founder of Snap",
+ "country": "USA",
+ "wikidata": "Q15439301",
+ "wikipedia": "Evan Spiegel",
+ "about": "Evan Thomas Spiegel is an American businessman who is the co-founder and CEO of Snap Inc. Spiegel was the youngest billionaire in the world in 2015. As of August 2025, he had a personal net worth of $2.5 billion according to Forbes.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Evan_Spiegel",
+ "handles": {
+  "x": "evanspiegel",
+  "instagram": "offical_evanspiegel"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Born in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Married Miranda Kerr",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Crossroads School for Arts & Sciences",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Otis College of Art and Design",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Art Center College of Design",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "kind": "business",
+   "title": "Role: director general",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Chevalier des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q15439301"
+  }
+ ]
+}

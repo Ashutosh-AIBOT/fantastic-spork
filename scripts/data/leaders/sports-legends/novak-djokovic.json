@@ -1,0 +1,90 @@
+{
+ "name": "Novak Djokovic",
+ "role": "Tennis player",
+ "country": "Serbia",
+ "wikidata": "Q5812",
+ "wikipedia": "Novak Djokovic",
+ "about": "Novak Djokovic is a Serbian professional tennis player. He has been ranked as the world No. 1 in men's singles by the Association of Tennis Professionals (ATP) for a record 428 weeks, finished as the year-end No. 1 a record eight times, and has been ranked No. 1 at least once in a year for a record 13 different years. Djokovic has won 102 ATP Tour–level singles titles, including a record 24 majors, a record 40 Masters titles, a record seven year-end championships, and an Olympic gold medal. Djokovic is the only man in tennis history to be the reigning champion of all four majors at once across three different surfaces. In singles, he is the only man to achieve a triple Career Grand Slam, and the first player to complete a Career Golden Masters, and the only player to accomplish it twice. Djokovic is the only player in singles to have won all of the Big Titles over the course of his career.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+ "handles": {
+  "website": "https://novakdjokovic.com",
+  "x": "DjokerNole",
+  "instagram": "djokernole",
+  "facebook": "djokovic.official"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Born in Belgrade",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Order of St. Sava",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Order of the Star of Karađorđe",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Order of the Republika Srpska",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Married Jelena Djokovic",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at UNICEF",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Srdjan Djokovic",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Dijana Djokovic",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Monte Carlo",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Belgrade",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Marbella",
+   "source": "https://www.wikidata.org/wiki/Q5812"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "name": "Magnus Carlsen",
+ "role": "Chess grandmaster",
+ "country": "Norway",
+ "wikidata": "Q106807",
+ "wikipedia": "Magnus Carlsen",
+ "about": "Sven Magnus Øen Carlsen is a Norwegian chess grandmaster. Carlsen is a five-time World Chess Champion, reigning six-time World Rapid Chess Champion, reigning nine-time World Blitz Chess Champion and the reigning FIDE Freestyle Chess World Champion. Carlsen has held the No. 1 position in the FIDE rankings since 1 July 2011, the longest consecutive period, and trails only Garry Kasparov in time spent as the highest-rated player in the world. His peak Elo rating of 2882 is the highest rating achieved since FIDE adopted the system in 1970. He also holds the record for the longest unbeaten streak at the elite level in classical chess at 125 games.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Magnus_Carlsen",
+ "handles": {
+  "website": "https://magnuscarlsen.com",
+  "youtubeChannelId": "UCbdcpQ5uPPymv7Ea0nnFfOw",
+  "x": "MagnusCarlsen",
+  "instagram": "magnus_carlsen",
+  "facebook": "magnuschess",
+  "tiktok": "magnuscarlsen"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Born in Tønsberg",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Chess Oscar",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: People sport prize",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Chess Oscar",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Peer Gynt Literary Award",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Chess Oscar",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Chess Oscar",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: People sport prize",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Aftenposten Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Norwegian Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Chess Oscar",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: People sport prize",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: People sport prize",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: world chess champion",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tønsberg",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bærum Municipality",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brussels",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Garry Kasparov",
+   "source": "https://www.wikidata.org/wiki/Q106807"
+  }
+ ]
+}

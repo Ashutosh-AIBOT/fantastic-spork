@@ -1,0 +1,85 @@
+{
+ "name": "Stewart Butterfield",
+ "role": "Co-founder of Slack",
+ "country": "Canada",
+ "wikidata": "Q1561837",
+ "wikipedia": "Stewart Butterfield",
+ "about": "Daniel Stewart Butterfield is a Canadian billionaire businessman, best known for co-founding the photo-sharing website Flickr and the team-messaging application Slack.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Stewart_Butterfield",
+ "handles": {
+  "x": "stewart",
+  "instagram": "stewart"
+ },
+ "timeline": [
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Born in Lund",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Married Caterina Fake",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Worked at Flickr (2004–2008)",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Role: chief executive officer (2004–2008)",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Worked at Slack Technologies (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1561837",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Victoria",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Clare College",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Michaels University School",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Jennifer Rubio",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Aspen",
+   "source": "https://www.wikidata.org/wiki/Q1561837"
+  }
+ ]
+}

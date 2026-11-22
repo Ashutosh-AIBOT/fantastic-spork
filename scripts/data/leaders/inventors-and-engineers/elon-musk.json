@@ -1,0 +1,387 @@
+{
+ "name": "Elon Musk",
+ "role": "Reusable rockets and electric cars",
+ "country": "USA",
+ "wikidata": "Q317521",
+ "wikipedia": "Elon Musk",
+ "about": "Elon Reeve Musk is an industrialist, futurist, and former public official. He is the chief executive officer and largest shareholder of Tesla and SpaceX and has been the wealthiest person in the world since 2025, becoming the only trillionaire in history in 2026; as of November 2026, Forbes estimates his net worth to be $849.7 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Elon_Musk",
+ "handles": {
+  "x": "elonmusk",
+  "instagram": "elonmusk"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in Pretoria",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 1989,
+   "kind": "study",
+   "title": "Studied at Pretoria Boys High School",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 1990,
+   "kind": "study",
+   "title": "Studied at Smith School of Business (1990–1992)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 1991,
+   "kind": "study",
+   "title": "Studied at University of Pennsylvania (1991–1995)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 1992,
+   "kind": "study",
+   "title": "Studied at The Wharton School (1992–1995)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at PayPal (from 1998)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Married Justine Musk",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Worked at SpaceX (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Worked at Tesla (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: chairperson (2008–2018)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: NSS Wernher Von Braun Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Living Legends of Aviation",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Married Talulah Riley",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Heinlein Prize for Advances in Space Commercialization",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Gold Medal of the Royal Aeronautical Society",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Married Talulah Riley",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Edison Awards",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Worked at OpenAI (2015–2019)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctor of Yale University",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Worked at The Boring Company (from 2016)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Worked at Neuralink (from 2016)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Role: co-president (from 2016)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 11.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q317521",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Stephen Hawking Medal For Science Communication",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 22.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q317521",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Axel Springer Award",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: John Fritz Medal",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2021,
+   "kind": "money",
+   "title": "Net worth estimate: 151.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q317521",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "money",
+   "title": "Net worth estimate: 162.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q317521",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Role: chief executive officer (2022–2023)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Order of Defence Merit",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Member of the National Academy of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2022,
+   "kind": "money",
+   "title": "Net worth estimate: 270.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q317521",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: World Space Award",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Rusty Razor Award",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Worked at Department of Government Efficiency (2025–2025)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Role: Senior Advisor to the President of the United States (2025–2025)",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "year": 2026,
+   "kind": "money",
+   "title": "Net worth estimate: 790.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q317521",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Waterkloof House Preparatory School",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Queen's University",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bryanston High School",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Pretoria",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at SolarCity",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary degree",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Errol Musk",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maye Musk",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bel Air",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saskatchewan",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Kingston",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Boca Chica",
+   "source": "https://www.wikidata.org/wiki/Q317521"
+  }
+ ]
+}

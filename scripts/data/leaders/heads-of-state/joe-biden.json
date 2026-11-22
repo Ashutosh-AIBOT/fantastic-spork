@@ -1,0 +1,362 @@
+{
+ "name": "Joe Biden",
+ "role": "Former President of the United States",
+ "country": "USA",
+ "wikidata": "Q6279",
+ "wikipedia": "Joe Biden",
+ "about": "Joseph Robinette Biden Jr. is an American retired politician who was the 46th president of the United States from 2021 to 2025. A member of the Democratic Party, he represented Delaware in the United States Senate from 1973 to 2009 and also served as the 47th vice president under President Barack Obama from 2009 to 2017.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Joe_Biden",
+ "handles": {
+  "website": "https://www.bidenfoundation.org",
+  "youtubeChannelId": "UCWNpXitY8eJ-ku6M-v25MKw",
+  "x": "JoeBiden",
+  "instagram": "joebiden",
+  "facebook": "joebiden"
+ },
+ "timeline": [
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Born in St. Mary's Hospital",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1961,
+   "kind": "study",
+   "title": "Studied at University of Delaware (1961–1965)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1961,
+   "kind": "study",
+   "title": "Studied at Archmere Academy",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at Syracuse University (1965–1968)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Married Neilia Hunter",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Role: council member (1970–1972)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1973,
+   "kind": "business",
+   "title": "Role: United States senator (1973–1975)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Role: United States senator (1975–1977)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1977,
+   "kind": "business",
+   "title": "Role: United States senator (1977–1979)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Married Jill Biden",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: United States senator (1979–1981)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1981,
+   "kind": "business",
+   "title": "Role: United States senator (1981–1983)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1983,
+   "kind": "business",
+   "title": "Role: United States senator (1983–1985)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Role: United States senator (1985–1987)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Role: United States senator (1987–1989)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Role: United States senator (1989–1991)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1991,
+   "kind": "business",
+   "title": "Worked at Widener University (1991–2008)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1991,
+   "kind": "business",
+   "title": "Role: United States senator (1991–1993)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Ellis Island Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Role: United States senator (1993–1995)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Role: United States senator (1995–1997)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1997,
+   "kind": "business",
+   "title": "Role: United States senator (1997–1999)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: United States senator (1999–2001)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2001,
+   "kind": "business",
+   "title": "Role: United States senator (2001–2003)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Role: United States senator (2003–2005)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Order of the Cross of Terra Mariana, 1st Class",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: United States senator (2005–2007)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: United States senator (2007–2009)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: Vice President of the United States (2009–2017)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: United States senator (2009–2009)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: St. George's Order of Victory",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Hilal-e-Pakistan",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Boyacá",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Laetare Medal",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 9.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q6279",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "business",
+   "title": "Role: President-elect of the United States (2020–2021)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: President of the United States (2021–2025)",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Cross of Military Merit",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Walk of the Brave plaque",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Grand Cross with collar of the Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Grand Cross Special Class of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Garden City Collegiate",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Three Stars, 2nd Class",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Nishan-e-Pakistan",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Three Stars",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Presidential Medal of Distinction",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Iraq Commitment Medal",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Joseph Robinette Biden Sr.",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jean Biden",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Claymont",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Wilmington",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Arden",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Wilmington",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in White House",
+   "source": "https://www.wikidata.org/wiki/Q6279"
+  }
+ ]
+}

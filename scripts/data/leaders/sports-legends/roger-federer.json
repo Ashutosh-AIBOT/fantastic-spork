@@ -1,0 +1,104 @@
+{
+ "name": "Roger Federer",
+ "role": "Tennis player",
+ "country": "Switzerland",
+ "wikidata": "Q1426",
+ "wikipedia": "Roger Federer",
+ "about": "Roger Federer is a Swiss former professional tennis player. He was ranked as the world No. 1 in men's singles by the Association of Tennis Professionals (ATP) for 310 weeks, including a record 237 consecutive weeks, and finished as the year-end No. 1 five times. Federer won 103 singles titles on the ATP Tour, the second most since the start of the Open Era in 1968, including 20 major men's singles titles, 28 Masters and six year-end championships.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Roger_Federer",
+ "handles": {
+  "website": "https://www.rogerfederer.com/",
+  "x": "rogerfederer",
+  "instagram": "rogerfederer",
+  "facebook": "Federer"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Basel",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Swiss Sports Personality of the Year",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: BBC World Sport Star of the Year",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: ITF World Champions",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2006,
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador (2006–2022)",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Best International Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Married Mirka Federer",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: tennis hall of fame",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at UNICEF",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Basel",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Robert Federer",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lynette Federer",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bottmingen",
+   "source": "https://www.wikidata.org/wiki/Q1426"
+  }
+ ]
+}

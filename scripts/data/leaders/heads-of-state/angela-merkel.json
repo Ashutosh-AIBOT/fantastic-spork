@@ -1,0 +1,670 @@
+{
+ "name": "Angela Merkel",
+ "role": "Former Chancellor of Germany",
+ "country": "Germany",
+ "wikidata": "Q567",
+ "wikipedia": "Angela Merkel",
+ "about": "Angela Dorothea Merkel is a German stateswoman and retired politician who served as Chancellor of Germany from 2005 to 2021. She is the only woman and only former East German to have held the office. She was Leader of the Opposition from 2002 to 2005 and Leader of the Christian Democratic Union (CDU) from 2000 to 2018.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Angela_Merkel",
+ "handles": {
+  "website": "https://www.angela-merkel.de",
+  "x": "CDUMerkel",
+  "instagram": "bundeskanzlerinmerkel",
+  "facebook": "AngelaMerkel"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Elim hospital",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1961,
+   "kind": "study",
+   "title": "Studied at Polytechnic Secondary School Templin",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1973,
+   "kind": "study",
+   "title": "Studied at Extended Secondary School Templin",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1973,
+   "kind": "study",
+   "title": "Studied at Leipzig University (1973–1978)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Married Ulrich Merkel",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1978,
+   "kind": "business",
+   "title": "Worked at Zentralinstitut für Physikalische Chemie (1978–1990)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1990,
+   "kind": "business",
+   "title": "Worked at Press and Information Office of the Federal Government of Germany (1990–1990)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1990,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (1990–1994)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1991,
+   "kind": "business",
+   "title": "Role: Federal Minister for Education, Family Affairs, Senior Citizens, Women and Youth (1991–1994)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Role: Party Chairman of the CDU Mecklenburg-Western Pomerania (1993–2000)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (1994–1998)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Role: Federal Minister for the Environment, Climate Action, Nature Conservation and Nuclear Safety (1994–1998)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Commander's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (1998–2002)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: Secretary General of the CDU (1998–2000)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Married Joachim Sauer",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Role: leader of the Christian Democratic Union (2000–2018)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2002–2005)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Role: Chairman of the CDU/CSU Bundestag fraction (2002–2005)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: Federal Chancellor of Germany (2005–2021)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2005–2009)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: President-in-Office of the European Council (2007–2007)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: German Leo Baeck Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Robert Schuman Medal",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Grand Cross of Royal Norwegian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Charlemagne Prize",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the Sun of Peru‎",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Grand Cross 1st class of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Leipzig University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of Wrocław University of Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2009–2013)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Eric M. Warburg Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: German Media Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Jawaharlal Nehru Award for International Understanding",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Honorary doctor at the University of Bern",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Lucius D. Clay Medal",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Leo-Baeck-Medal",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctor of Babeș-Bolyai University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: honorary doctor of Tel Aviv University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Heinz-Galinski-Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2013–2017)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Indira Gandhi Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: honorary doctor of Comenius University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Distinction",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Ehrenplakette des Bundes der Vertriebenen",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Wilhelm Leuschner Medal",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Abraham Geiger Prize",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Order of the Republic",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Grand Cross of Honor for Services to the Republic of Austria",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Honorary doctor at the Nanjing University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Four Freedoms Award – Freedom Medal",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2017–2021)",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Katholieke Universiteit Leuven",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Honorary doctors of Ghent University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Order of Vytautas the Great",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Eugen Bolz Prize",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the White Double Cross‎",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: honorary citizen of Templin",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Order of the Three Stars",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Henry A. Kissinger Prize",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Buber Rosenzweig Medal",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Order of the Cross of Terra Mariana, 1st Class",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: honorary doctor of Johns Hopkins University",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Supreme Order of the Renaissance",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Grand Cordon of the Order of Leopold",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross in the Order of the Netherlands Lion",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Grand Collar of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: European Civil Rights Prize of the Sinti and Roma",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Decoration for Exceptional Merits",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Félix Houphouët-Boigny Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Nansen Refugee Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Grand Cross special issue of the Order of Merit of the Federal Republic of Germany, special issue",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: State Prize of North Rhine-Westphalia",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Bavarian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: honorary doctorate from Sciences Po",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Weizmann Institute of Science",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Distinguished Member of the European Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at German Academy of Sciences at Berlin",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Stara Planina",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Zayed",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the D. Mendeleev University of Chemical Technology of Russia",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Collar of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Merit of the Grand Duchy of Luxembourg",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Vision for Europe Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Charles V European Award",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Decoration of Honour for Services to the Republic of Austria",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Royal Norwegian Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Cross of Terra Mariana",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Double Cross",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Netherlands Lion",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Sun of Peru",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Collar of the Order of Abdul Aziz Al Saud",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Horst Kasner",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Herlind Kasner",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hamburg",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Quitzow",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Templin",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Leipzig",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Giessen",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Reinhold Haberlandt",
+   "source": "https://www.wikidata.org/wiki/Q567"
+  }
+ ]
+}

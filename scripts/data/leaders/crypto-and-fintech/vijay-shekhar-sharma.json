@@ -1,0 +1,38 @@
+{
+ "name": "Vijay Shekhar Sharma",
+ "role": "Founder of Paytm",
+ "country": "India",
+ "wikidata": "Q23761601",
+ "wikipedia": "Vijay Shekhar Sharma",
+ "about": "Vijay Shekhar Sharma is an Indian technology entrepreneur known as the founder and chief executive officer of One97 Communications and its consumer brand Paytm.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vijay_Shekhar_Sharma",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Born in Aligarh",
+   "source": "https://www.wikidata.org/wiki/Q23761601"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q23761601"
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 2.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q23761601",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Delhi Technological University",
+   "source": "https://www.wikidata.org/wiki/Q23761601"
+  }
+ ]
+}

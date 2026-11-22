@@ -1,0 +1,361 @@
+{
+ "name": "Xi Jinping",
+ "role": "President of China",
+ "country": "China",
+ "wikidata": "Q15031",
+ "wikipedia": "Xi Jinping",
+ "about": "Xi Jinping is a Chinese politician who is the paramount leader of China. He has served as the general secretary of the Chinese Communist Party (CCP) and chairman of the Party Central Military Commission (CMC) since 2012, and as the president of China and chairman of the State Central Military Commission since 2013.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Xi_Jinping",
+ "handles": {
+  "facebook": "习近平-Xi-Jinping"
+ },
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 1960,
+   "kind": "study",
+   "title": "Studied at Beijing Bayi School",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 1975,
+   "kind": "study",
+   "title": "Studied at Tsinghua University (1975–1979)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Married Ke Lingling",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Married Peng Liyuan",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 1998,
+   "kind": "study",
+   "title": "Studied at Tsinghua University (1998–2002)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: Governor of Fujian (1999–2002)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Role: Party Secretary of Zhejiang (2002–2007)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Role: Secretary of the CPC Zhejiang Committee (2002–2007)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: member of the Politburo of the Chinese Communist Party (from 2007)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: First Secretary of the Chinese Communist Party (2007–2012)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: President of the Central Party School of the Chinese Communist Party (2007–2013)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: member of the Politburo Standing Committee of the Chinese Communist Party (from 2007)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: Secretary of the Shanghai Committee of the Chinese Communist Party (2007–2007)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2007,
+   "kind": "business",
+   "title": "Role: Party Secretary of Shanghai (2007–2007)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Role: Vice President of the People's Republic of China (2008–2013)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: General Secretary of the Chinese Communist Party (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Role: Chairman of the Central Military Commission of the Chinese Communist Party (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: President of the People's Republic of China (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Chairman of the Central Military Commission of the People's Republic of China (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Gold Olympic Order",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Gold Olympic Order",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Grand Cordon of the Order of Leopold",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Order of José Martí",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Order of the Liberator",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Grand Cordon of the Order of Leopold",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Nishan-e-Pakistan",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Order of the Republic of Serbia",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: King Abdulaziz Medal",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Order for strengthening Peace and Friendship",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Medal of Honor of the Congress of the Republic of Peru",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Order of St. Andrew the Apostle the First-Called",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Order of the Liberator General San Martín",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Golden Key of Madrid",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Order of Zayed",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: National Order of the Lion of Senegal",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Order of Manas, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Order of South Africa",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Beijing 101 Middle School",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at National People's Congress",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "business",
+   "title": "Role: National People's Congress deputy",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "business",
+   "title": "Role: deputy mayor",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Crown",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Golden Eagle",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Manas",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Palestine",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Star of Palestine",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Friendship",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Leopold",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of King Abdulaziz al Saud",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Xi Zhongxun",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Qi Xin",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q15031"
+  }
+ ]
+}

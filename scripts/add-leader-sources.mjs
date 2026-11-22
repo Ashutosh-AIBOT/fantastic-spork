@@ -14,8 +14,8 @@ const KIT = join(ROOT, 'src/All-Scrapping/tester-website-scrapers/shared-website
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 export const BASE = 1000
 export const SECTIONS = { life: '1. Life story', business: '2. Business and technology', study: '3. Studies and learning', social: '4. Social media and live activity', news: '5. News and trending now' }
-const hostOf = (u) => new URL(u).hostname.toLowerCase().replace(/^www\./, '')
-const NOT_READ = { x: ['X', 'x.com', (h) => `https://x.com/${h.replace(/^@/, '')}`], instagram: ['Instagram', 'instagram.com', (h) => `https://www.instagram.com/${h}/`], facebook: ['Facebook', 'facebook.com', (h) => `https://www.facebook.com/${h}`], linkedin: ['LinkedIn', 'linkedin.com', (h) => `https://www.linkedin.com/in/${h}/`], tiktok: ['TikTok', 'tiktok.com', (h) => `https://www.tiktok.com/@${h.replace(/^@/, '')}`] }
+export const hostOf = (u) => new URL(u).hostname.toLowerCase().replace(/^www\./, '')
+export const NOT_READ = { x: ['X', 'x.com', (h) => `https://x.com/${h.replace(/^@/, '')}`], instagram: ['Instagram', 'instagram.com', (h) => `https://www.instagram.com/${h}/`], facebook: ['Facebook', 'facebook.com', (h) => `https://www.facebook.com/${h}`], linkedin: ['LinkedIn', 'linkedin.com', (h) => `https://www.linkedin.com/in/${h}/`], tiktok: ['TikTok', 'tiktok.com', (h) => `https://www.tiktok.com/@${h.replace(/^@/, '')}`] }
 
 /** The websites one researched person needs: { id, name, url, use, section, host, status, hint } (hint: feedUrl / schedule / reason). */
 export function sitesOf(p, slugName) {

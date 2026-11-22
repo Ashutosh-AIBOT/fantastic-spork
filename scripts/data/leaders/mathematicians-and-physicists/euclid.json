@@ -1,0 +1,25 @@
+{
+ "name": "Euclid",
+ "role": "Geometry",
+ "country": "Greece",
+ "wikidata": "Q8747",
+ "wikipedia": "Euclid",
+ "about": "Euclid was an ancient Greek mathematician active as a geometer and logician. Considered the \"father of geometry\", he is chiefly known for the Elements treatise, which established the foundations of geometry that largely dominated the field until the early 19th century. His system, now referred to as Euclidean geometry, involved innovations in combination with a synthesis of theories from earlier Greek mathematicians, including Eudoxus of Cnidus, Hippocrates of Chios, Thales and Theaetetus. With Archimedes and Apollonius of Perga, Euclid is generally considered among the greatest mathematicians of antiquity, and one of the most influential in the history of mathematics.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Euclid",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 333,
+   "kind": "life",
+   "title": "Born in undefined",
+   "source": "https://www.wikidata.org/wiki/Q8747"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Lives or lived in Alexandria",
+   "source": "https://www.wikidata.org/wiki/Q8747"
+  }
+ ]
+}

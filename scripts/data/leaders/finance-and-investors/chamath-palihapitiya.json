@@ -1,0 +1,43 @@
+{
+ "name": "Chamath Palihapitiya",
+ "role": "Venture investor",
+ "country": "Sri Lanka",
+ "wikidata": "Q16734050",
+ "wikipedia": "Chamath Palihapitiya",
+ "about": "Chamath Palihapitiya is a Sri Lankan-born Canadian venture capitalist and entrepreneur. He founded and leads Social Capital, which he launched in 2011 after serving as a senior executive at Facebook from 2007 to 2011.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Chamath_Palihapitiya",
+ "handles": {
+  "x": "chamath",
+  "linkedin": "chamath"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Colombo",
+   "source": "https://www.wikidata.org/wiki/Q16734050"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Waterloo",
+   "source": "https://www.wikidata.org/wiki/Q16734050"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lisgar Collegiate Institute",
+   "source": "https://www.wikidata.org/wiki/Q16734050"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Facebook",
+   "source": "https://www.wikidata.org/wiki/Q16734050"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Social Capital",
+   "source": "https://www.wikidata.org/wiki/Q16734050"
+  }
+ ]
+}

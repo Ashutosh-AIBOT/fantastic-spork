@@ -1,0 +1,95 @@
+{
+ "name": "Maryam Mirzakhani",
+ "role": "Fields Medal, geometry",
+ "country": "Iran",
+ "wikidata": "Q1771279",
+ "wikipedia": "Maryam Mirzakhani",
+ "about": "Maryam Mirzakhani was an Iranian mathematician and a professor of mathematics at Stanford University. Her research focused on hyperbolic geometry, dynamical systems, complex analysis, and topology. In 2014, she was awarded the Fields Medal for her work in \"the dynamics and geometry of Riemann surfaces and their moduli spaces\", becoming the first woman and the first Iranian citizen to win the prize. Along with the Fields Medal, her work earned numerous honors, including the Blumenthal Award, the Satter Prize, and the Clay Research Award.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Maryam_Mirzakhani",
+ "handles": {
+  "website": "http://mmirzakhani.com"
+ },
+ "timeline": [
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Born in Tehran",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 1999,
+   "kind": "study",
+   "title": "Studied at Sharif University of Technology",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2004,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Worked at Stanford University (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Blumenthal Award",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Ruth Lyttle Satter Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Clay Research Award",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Fields medal",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Nature's 10",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Farzanegan School",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Jan Vondrák",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Ebadollah S. Mahmoodian",
+   "source": "https://www.wikidata.org/wiki/Q1771279"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "name": "Bjarne Stroustrup",
+ "role": "Creator of C++",
+ "country": "Denmark",
+ "wikidata": "Q92620",
+ "wikipedia": "Bjarne Stroustrup",
+ "about": "Bjarne Stroustrup is a Danish computer scientist, known for the development of the C++ programming language. He led the Large-scale Programming Research department at Bell Labs, served as a professor of computer science at Texas A&M University, and spent over a decade at Morgan Stanley while also being a visiting professor at Columbia University. Since 2022 he has been a full professor at Columbia. In 2026, he additionally joined the quantitative trading firm Susquehanna International Group as a part-time technical fellow.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bjarne_Stroustrup",
+ "handles": {
+  "website": "https://stroustrup.com",
+  "github": "BjarneStroustrup"
+ },
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in Aarhus",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 1969,
+   "kind": "study",
+   "title": "Studied at Aarhus University (1969–1975)",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Worked at Bell Labs (1979–2002)",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Grace Murray Hopper Award",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2002,
+   "kind": "business",
+   "title": "Worked at Texas A&M University (2002–2014)",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: William Procter Prize for Scientific Achievement",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Rigmor and Carl Holst-Knudsen Award for Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Worked at Morgan Stanley (2014–2022)",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Dahl–Nygaard Prize",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Faraday Medal",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Charles Stark Draper Prize",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "year": 2022,
+   "kind": "business",
+   "title": "Worked at Columbia University (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Churchill College",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at AT&T",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Computer History Museum Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IEEE Fellow",
+   "source": "https://www.wikidata.org/wiki/Q92620"
+  }
+ ]
+}

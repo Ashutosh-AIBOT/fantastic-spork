@@ -1,0 +1,66 @@
+{
+ "name": "Ren Zhengfei",
+ "role": "Founder of Huawei",
+ "country": "China",
+ "wikidata": "Q712802",
+ "wikipedia": "Ren Zhengfei",
+ "about": "Ren Zhengfei is a Chinese entrepreneur and engineer who is the founder and CEO of Huawei Technologies, which is located in Shenzhen, China, and is one of the world's largest manufacturers of telecommunications equipment and smartphones.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ren_Zhengfei",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Born in Zhenning Buyei and Miao Autonomous County",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 1987)",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Chongqing Jianzhu University",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Huawei",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 100 Outstanding Private Entrepreneurs in the 40 Years of Reform and Opening-up",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Meng Jun",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Yao Ling",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Ren Musheng",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Cheng Yuanzhao",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Shenzhen",
+   "source": "https://www.wikidata.org/wiki/Q712802"
+  }
+ ]
+}

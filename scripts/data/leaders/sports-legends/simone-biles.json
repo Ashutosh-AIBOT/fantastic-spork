@@ -1,0 +1,88 @@
+{
+ "name": "Simone Biles",
+ "role": "Gymnast",
+ "country": "USA",
+ "wikidata": "Q7520267",
+ "wikipedia": "Simone Biles",
+ "about": "Simone Arianne Biles Owens is an American artistic gymnast. Her 11 Olympic medals and 30 World Championship medals make her the most decorated gymnast in history. She is widely regarded as one of the greatest gymnasts of all time, and one of the greatest female athletes in history. With 11 Olympic medals, she is tied with Věra Čáslavská as the second-most decorated female Olympic gymnast behind Larisa Latynina, and has the most Olympic medals earned by a U.S. gymnast.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Simone_Biles",
+ "handles": {
+  "website": "http://www.simonebiles.com",
+  "x": "Simone_Biles",
+  "instagram": "simonebiles",
+  "facebook": "simonebiles"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Born in Columbus",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Married Jonathan Owens",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Olympic gold medal",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Spring",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Laurent Landi",
+   "source": "https://www.wikidata.org/wiki/Q7520267"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "name": "Oriol Vinyals",
+ "role": "Deep learning researcher at DeepMind",
+ "country": "Spain",
+ "wikidata": "Q47030267",
+ "wikipedia": "Oriol Vinyals",
+ "about": "Oriol Vinyals is a Spanish machine learning researcher. He has developed most of his career at DeepMind. He is a co-founder of Discovery Loop, and was technical lead on Gemini until August 2026, along with Jeff Dean.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Oriol_Vinyals",
+ "handles": {
+  "website": "https://research.google.com/pubs/OriolVinyals.html",
+  "github": "OriolVinyals",
+  "x": "oriolvinyalsml",
+  "linkedin": "oriol-vinyals-00b3366"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Born in Sabadell",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  },
+  {
+   "year": 2026,
+   "kind": "business",
+   "title": "Worked at Google (until 2026)",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  },
+  {
+   "year": 2026,
+   "kind": "business",
+   "title": "Worked at Discovery Loop (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of California, San Diego",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Polytechnic University of Catalonia",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Carnegie Mellon University",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Escola Sant Nicolau",
+   "source": "https://www.wikidata.org/wiki/Q47030267"
+  }
+ ]
+}

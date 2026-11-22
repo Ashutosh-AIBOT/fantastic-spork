@@ -1,0 +1,47 @@
+{
+ "name": "Jan Koum",
+ "role": "Co-founder of WhatsApp",
+ "country": "Ukraine",
+ "wikidata": "Q15737800",
+ "wikipedia": "Jan Koum",
+ "about": "Jan Borysovych Koum is an American billionaire businessman and computer programmer. He is the co-founder and former CEO of WhatsApp, a mobile messaging app which was acquired by Facebook in 2014 for US$19.3 billion. According to Forbes, he has an estimated net worth of US$15.2 billion as of October 2023, making him one of the richest people in the world. Koum was ranked 44th on the Forbes' list of richest Americans in 2023 with a net worth of $15.1 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jan_Koum",
+ "handles": {
+  "x": "jankoum",
+  "instagram": "jkoum",
+  "facebook": "jan.koum"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in Kyiv",
+   "source": "https://www.wikidata.org/wiki/Q15737800"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Worked at Yahoo (1999–2009)",
+   "source": "https://www.wikidata.org/wiki/Q15737800"
+  },
+  {
+   "year": 2024,
+   "kind": "money",
+   "title": "Net worth estimate: 16.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q15737800",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at San José State University",
+   "source": "https://www.wikidata.org/wiki/Q15737800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q15737800"
+  }
+ ]
+}

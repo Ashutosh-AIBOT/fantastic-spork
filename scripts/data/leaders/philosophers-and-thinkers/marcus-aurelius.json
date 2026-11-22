@@ -1,0 +1,91 @@
+{
+ "name": "Marcus Aurelius",
+ "role": "Stoic emperor, Meditations",
+ "country": "Rome",
+ "wikidata": "Q1430",
+ "wikipedia": "Marcus Aurelius",
+ "about": "Marcus Aurelius Antoninus was Roman emperor from 161 to 180 and a Stoic philosopher. He was a member of the Nerva–Antonine dynasty, the last of the rulers later known as the Five Good Emperors and the last emperor of the Pax Romana, an age of relative peace, calm, and stability for the Roman Empire lasting from 27 BC to 180 AD. He served as Roman consul in 140, 145, and 161.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Marcus_Aurelius",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 121,
+   "kind": "life",
+   "title": "Born in Rome",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "year": 161,
+   "kind": "business",
+   "title": "Role: Roman emperor (161–180)",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Role: ancient Roman senator",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Roman consul",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "business",
+   "title": "Role: quaestor",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Faustina the Younger",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Marcus Annius Verus",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Antoninus Pius",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Calvisia Domitia Lucilla",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rome",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Alexander of Cotiaeum",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Herodes Atticus",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Marcus Cornelius Fronto",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Junius Rusticus",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Gnaeus Claudius Severus Arabianus",
+   "source": "https://www.wikidata.org/wiki/Q1430"
+  }
+ ]
+}

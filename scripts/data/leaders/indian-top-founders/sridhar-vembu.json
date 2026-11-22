@@ -1,0 +1,42 @@
+{
+ "name": "Sridhar Vembu",
+ "role": "Co-founder of Zoho",
+ "country": "India",
+ "wikidata": "Q104864971",
+ "wikipedia": "Sridhar Vembu",
+ "about": "Sridhar Vembu is an Indian billionaire business magnate and the founder and former chief executive officer of the Zoho Corporation. As per the Forbes list of India's 100 richest tycoons, dated October 8, 2025, Vembu and siblings are ranked 51st, with a net worth of US$6 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sridhar_Vembu",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Thanjavur",
+   "source": "https://www.wikidata.org/wiki/Q104864971"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q104864971"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Padma Shri in Trade & Industry",
+   "source": "https://www.wikidata.org/wiki/Q104864971"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Technology Madras",
+   "source": "https://www.wikidata.org/wiki/Q104864971"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q104864971"
+  }
+ ]
+}

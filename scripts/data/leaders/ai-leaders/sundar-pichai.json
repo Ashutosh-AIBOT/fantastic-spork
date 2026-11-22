@@ -1,0 +1,121 @@
+{
+ "name": "Sundar Pichai",
+ "role": "CEO of Google and Alphabet",
+ "country": "India",
+ "wikidata": "Q3503829",
+ "wikipedia": "Sundar Pichai",
+ "about": "Pichai Sundararajan, better known as Sundar Pichai, is an Indian–American business executive who has been the CEO of Google since 2015 and the CEO of its parent company Alphabet Inc. since 2019.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+ "handles": {
+  "x": "sundarpichai",
+  "instagram": "sundarpichai",
+  "linkedin": "sundarpichai"
+ },
+ "timeline": [
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Born in Madurai",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "year": 2004,
+   "kind": "business",
+   "title": "Worked at Google (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Worked at Alphabet Inc. (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 933.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q3503829",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 675.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q3503829",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2021,
+   "kind": "money",
+   "title": "Net worth estimate: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q3503829",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Trade & Industry",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Global Citizen Awards",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Wharton School",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Prince Matriculation Higher Secondary School",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Vanavani Matriculation Higher Secondary School",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Anjali Pichai",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Regunatha Pichai",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lakshmi",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q3503829"
+  }
+ ]
+}

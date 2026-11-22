@@ -1,0 +1,40 @@
+{
+ "name": "Brian Armstrong",
+ "role": "Co-founder of Coinbase",
+ "country": "USA",
+ "wikidata": "Q64705310",
+ "wikipedia": "Brian Armstrong (businessman)",
+ "about": "Brian Armstrong is an American businessman and investor who is CEO of cryptocurrency platform Coinbase, which he co-founded with Fred Ehrsam. He received media attention for his policy of keeping the workplace free of political activism. He is also co-founder of NewLimit, an anti-aging startup.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)",
+ "handles": {
+  "website": "https://www.brianarmstrong.org",
+  "linkedin": "barmstrong"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Born in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q64705310"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 12.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q64705310",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Bellarmine College Preparatory",
+   "source": "https://www.wikidata.org/wiki/Q64705310"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Coinbase",
+   "source": "https://www.wikidata.org/wiki/Q64705310"
+  }
+ ]
+}

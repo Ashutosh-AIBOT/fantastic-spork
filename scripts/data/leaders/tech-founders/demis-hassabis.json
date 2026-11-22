@@ -1,0 +1,159 @@
+{
+ "name": "Demis Hassabis",
+ "role": "Co-founder of DeepMind",
+ "country": "UK",
+ "wikidata": "Q3022141",
+ "wikipedia": "Demis Hassabis",
+ "about": "Sir Demis Hassabis is a British artificial intelligence (AI) researcher and entrepreneur. He is the chairman and co-founder of Google DeepMind and the chief scientist of Alphabet, as well as the chief executive officer and co-founder of Isomorphic Labs. Hassabis is also a UK Government AI Adviser. In 2024, Hassabis and John M. Jumper were jointly awarded the Nobel Prize in Chemistry for their AI research contributions to protein structure prediction.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Demis_Hassabis",
+ "handles": {
+  "x": "demishassabis"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Born in London",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Arts",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Mullard Award",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Nature's 10",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Academy of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary degree",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Albert Lasker Award for Basic Medical Research",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Lovelace Medal",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Queens' College",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Christ's College, Finchley",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University College London",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google DeepMind",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q3022141"
+  }
+ ]
+}

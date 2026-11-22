@@ -1,0 +1,57 @@
+{
+ "name": "Rabindranath Tagore",
+ "role": "Poet, Nobel laureate",
+ "country": "India",
+ "wikidata": "Q7241",
+ "wikipedia": "Rabindranath Tagore",
+ "about": "Rabindranath Tagore was a Bengali polymath - who worked as a poet, author, playwright, musician, composer, philosopher, social reformer, painter, and was one of the foremost figures of the Bengal Renaissance. In 1913, Tagore became the first Indian and non-European to win a Nobel Prize in any category, and also the first lyricist to win the Nobel Prize in Literature. A significant moulder of culture within Bengal and the Indian subcontinent, he wrote and composed the national anthems of India and Bangladesh.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Rabindranath_Tagore",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1861,
+   "kind": "life",
+   "title": "Born in Kolkata",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  },
+  {
+   "year": 1883,
+   "kind": "life",
+   "title": "Married Mrinalini Devi",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  },
+  {
+   "year": 1913,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Xavier's Collegiate School",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Debendranath Tagore",
+   "source": "https://www.wikidata.org/wiki/Q7241"
+  }
+ ]
+}

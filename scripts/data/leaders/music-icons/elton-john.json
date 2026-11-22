@@ -1,0 +1,247 @@
+{
+ "name": "Elton John",
+ "role": "Singer and pianist",
+ "country": "UK",
+ "wikidata": "Q2808",
+ "wikipedia": "Elton John",
+ "about": "Sir Elton Hercules John is a British singer, composer and pianist. An influential figure in popular culture, he is known for his flamboyant fashion, showmanship and songwriting partnership with the lyricist Bernie Taupin. With over 300 million records sold worldwide, he is one of the best-selling music artists of all time. An EGOT winner, John's accolades include five Grammy Awards, two Academy Awards, a Primetime Emmy Award, a Tony Award, two Golden Globe Awards, a Laurence Olivier Award and the Kennedy Center Honors.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Elton_John",
+ "handles": {
+  "website": "https://www.eltonjohn.com",
+  "youtubeChannelId": "UCcd0tBtip8YzdTCUw3OVv_Q",
+  "x": "eltonofficial",
+  "instagram": "eltonjohn",
+  "facebook": "EltonJohn",
+  "tiktok": "eltonjohn"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Pinner",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Married Renate Blauel",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Grammy Awards",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Officer of Arts and Letters",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Original Song",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Original Song",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Academy Awards",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Grammy Legend Award",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: MusiCares Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Tony Award for Best Original Score",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Tony Awards",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Disney Legends",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Johnny Mercer Award",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Married David Furnish",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Crystal Award",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 320.0 million pound sterling",
+   "source": "https://www.wikidata.org/wiki/Q2808",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Original Song",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: National Humanities Medal",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Gershwin Prize",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Royal Academy of Music",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of London",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Thomas Aquinas High School",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of Arts and Letters",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Silver Clef Award",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of Honour",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Drama League Award",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Ordre des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Stanley Dwight",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Sheila Eileen Farebrother",
+   "source": "https://www.wikidata.org/wiki/Q2808"
+  }
+ ]
+}

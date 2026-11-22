@@ -1,0 +1,273 @@
+{
+ "name": "Katalin Karikó",
+ "role": "mRNA technology researcher, Nobel laureate",
+ "country": "Hungary",
+ "wikidata": "Q88608397",
+ "wikipedia": "Katalin Karikó",
+ "about": "Katalin \"Kati\" Karikó is a Hungarian and American biochemist who specializes in ribonucleic acid (RNA)-mediated mechanisms, particularly in vitro-transcribed messenger RNA (mRNA) for protein replacement therapy. Karikó laid the scientific groundwork for mRNA vaccines, overcoming major obstacles and skepticism in the scientific community. Karikó received the Nobel Prize in Physiology or Medicine in 2023 for her work, along with American immunologist Drew Weissman.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Katalin_Karik%C3%B3",
+ "handles": {
+  "website": "https://www.pennmedicine.org/providers/profile/katalin-kariko",
+  "x": "kkariko"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Szolnok",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 1973,
+   "kind": "study",
+   "title": "Studied at University of Szeged (1973–1978)",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 1978,
+   "kind": "study",
+   "title": "Studied at University of Szeged (1978–1982)",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 1978,
+   "kind": "business",
+   "title": "Worked at Biological Research Centre (from 1978)",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania (from 1987)",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Worked at BioNTech (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Rosenstiel Award",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Széchenyi Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: For Human Dignity Award",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Wilhelm Exner Medal",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Keio Medical Science Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Louisa Gross Horwitz Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Grand Prize of the French Academy of Science",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Lasker-DeBakey Clinical Medical Research Award",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Dr. Paul Janssen Award for Biomedical Research",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: William B. Coley Award",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Paul Ehrlich and Ludwig Darmstaedter Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Pearl Meister Greengard Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Jessie Stevenson Kovalenko Medal",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Louis-Jeantet Prize for Medicine",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Honorary doctorate from the University of Geneva",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Helmholtz Medal",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Ernest Solvay Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Hungarian Order of Saint Stephen",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Móricz Zsigmond Gimnázium és Közgazdasági Szakközépiskola",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Temple University",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Uniformed Services University of the Health Sciences",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "life",
+   "title": "Award: EMBO Membership",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cameron Prize of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Debrecen Award for Molecular Medicine",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Philadelphia",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Abington Township",
+   "source": "https://www.wikidata.org/wiki/Q88608397"
+  }
+ ]
+}

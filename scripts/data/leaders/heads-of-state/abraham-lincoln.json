@@ -1,0 +1,90 @@
+{
+ "name": "Abraham Lincoln",
+ "role": "16th President of the United States",
+ "country": "USA",
+ "wikidata": "Q91",
+ "wikipedia": "Abraham Lincoln",
+ "about": "Abraham Lincoln was the 16th president of the United States, from 1861 until his assassination in 1865. He led the United States through the American Civil War, defeating the Confederacy and playing a major role in the abolition of slavery.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Abraham_Lincoln",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1809,
+   "kind": "life",
+   "title": "Born in Sinking Spring Farm",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "year": 1834,
+   "kind": "business",
+   "title": "Role: member of the Illinois House of Representatives (1834–1842)",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "year": 1842,
+   "kind": "life",
+   "title": "Married Mary Todd Lincoln",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "year": 1847,
+   "kind": "business",
+   "title": "Role: United States representative (1847–1849)",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "year": 1860,
+   "kind": "business",
+   "title": "Role: President-elect of the United States (1860–1861)",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "year": 1861,
+   "kind": "business",
+   "title": "Role: President of the United States (1861–1865)",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Role: president",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Thomas Lincoln",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Nancy Hanks Lincoln",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Springfield",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Washington, D.C.",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Perry County",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hodgenville",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lincoln's New Salem",
+   "source": "https://www.wikidata.org/wiki/Q91"
+  }
+ ]
+}

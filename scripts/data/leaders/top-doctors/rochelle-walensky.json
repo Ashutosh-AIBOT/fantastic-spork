@@ -1,0 +1,104 @@
+{
+ "name": "Rochelle Walensky",
+ "role": "Physician, former CDC director",
+ "country": "USA",
+ "wikidata": "Q34445539",
+ "wikipedia": "Rochelle Walensky",
+ "about": "Rochelle Paula Walensky is an American physician-scientist who served as the 19th director of the U.S. Centers for Disease Control and Prevention (CDC) from 2021 to 2023 and also administered the Agency for Toxic Substances and Disease Registry in her capacity as CDC director. On May 5, 2023, she announced her resignation, effective June 30, 2023. Prior to her appointment at the CDC, she had served as the chief of the Division of Infectious Diseases at Massachusetts General Hospital and a professor of medicine at Harvard Medical School. Walensky is an expert on HIV/AIDS.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Rochelle_Walensky",
+ "handles": {
+  "x": "RWalensky",
+  "linkedin": "rochelle-w-920261139"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Peabody",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at Washington University in St. Louis (1987–1991)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 1991,
+   "kind": "study",
+   "title": "Studied at Johns Hopkins School of Medicine (1991–1995)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Worked at Johns Hopkins Medicine (1995–1998)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 1999,
+   "kind": "study",
+   "title": "Studied at Harvard T.H. Chan School of Public Health (1999–2001)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Worked at Harvard T.H. Chan School of Public Health (2000–2001)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2001,
+   "kind": "business",
+   "title": "Worked at Brigham and Women's Hospital (from 2001)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Worked at Massachusetts General Hospital (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Worked at Harvard Medical School (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: Director of the Centers for Disease Control and Prevention (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Anthony Fauci Courage in Leadership Award",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Winston Churchill High School",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Loren D. Walensky",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Edward H. Bersoff",
+   "source": "https://www.wikidata.org/wiki/Q34445539"
+  }
+ ]
+}

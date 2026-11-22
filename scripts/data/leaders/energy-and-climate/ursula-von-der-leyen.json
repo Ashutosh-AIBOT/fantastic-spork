@@ -1,0 +1,216 @@
+{
+ "name": "Ursula von der Leyen",
+ "role": "European Commission president, Green Deal",
+ "country": "Germany",
+ "wikidata": "Q60772",
+ "wikipedia": "Ursula von der Leyen",
+ "about": "Ursula Gertrud von der Leyen is a German politician and physician who has served as President of the European Commission since 2019. She served in the German federal government between 2005 and 2019, holding positions in Angela Merkel's cabinet, most recently as Federal Minister for Defence. She is a member of the centre-right Christian Democratic Union (CDU) and its affiliated European political party, the European People's Party (EPP). On 7 March 2024, the EPP elected her as its Spitzenkandidat to lead the campaign for the 2024 European Parliament elections. She was re-elected to head the Commission in July 2024.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ursula_von_der_Leyen",
+ "handles": {
+  "x": "vonderleyen",
+  "instagram": "ursulavonderleyen",
+  "bluesky": "vonderleyen.at.ec.europa.eu"
+ },
+ "timeline": [
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Married Heiko von der Leyen",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 1988,
+   "kind": "business",
+   "title": "Worked at Hannover Medical School (1988–1992)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at Hannover Medical School (1998–2002)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Role: member of the Landtag of Lower Saxony (2003–2005)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Role: minister of social affairs (2003–2005)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: Federal Minister for Education, Family Affairs, Senior Citizens, Women and Youth (2005–2009)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: Federal Minister of Labour and Social Affairs (2009–2013)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2009,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2009–2013)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: BigBrotherAwards",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: Federal Minister of Defence (2013–2019)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2013–2017)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: language adulterator award",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: member of the German Bundestag (2017–2019)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: BigBrotherAwards",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: President of the European Commission (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: language adulterator award",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Order of Prince Yaroslav the Wise, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Toulouse",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Order of Saint Panteleimon",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Charlemagne Prize",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Order of Europe",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hannover Medical School",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Leibniz University Hannover",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Münster",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at London School of Economics and Political Science",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at European School, Brussels I",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order for Merits to Lithuania",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Order of Mali",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Ernst Albrecht",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Adele Albrecht",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Beinhorn",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlaymont building",
+   "source": "https://www.wikidata.org/wiki/Q60772"
+  }
+ ]
+}

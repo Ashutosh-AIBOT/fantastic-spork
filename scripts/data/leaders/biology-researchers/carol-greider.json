@@ -1,0 +1,157 @@
+{
+ "name": "Carol Greider",
+ "role": "Telomerase discoverer, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q26322",
+ "wikipedia": "Carol W. Greider",
+ "about": "Carolyn Widney Greider is an American molecular biologist and Nobel laureate. She is a Distinguished Professor of Molecular, Cell, and Developmental Biology at the University of California, Santa Cruz.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Carol_W._Greider",
+ "handles": {
+  "website": "https://greiderlab.org/"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born in San Diego",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Married Nathaniel C. Comfort",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 1997,
+   "kind": "business",
+   "title": "Worked at Johns Hopkins University (from 1997)",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Rosenstiel Award",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Richard Lounsbery Award",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Albert Lasker Award for Basic Medical Research",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Louisa Gross Horwitz Prize",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Pearl Meister Greengard Prize",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Paul Ehrlich and Ludwig Darmstaedter Prize",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Maryland Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "year": 2020,
+   "kind": "business",
+   "title": "Worked at University of California, Santa Cruz (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Santa Barbara",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Cold Spring Harbor Laboratory",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Johns Hopkins School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "life",
+   "title": "Award: AACR Award for Outstanding Achievement in Cancer Research",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Davis",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Beatrice Marcy Sweeney",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Elizabeth Blackburn",
+   "source": "https://www.wikidata.org/wiki/Q26322"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "name": "Konosuke Matsushita",
+ "role": "Founder of Panasonic",
+ "country": "Japan",
+ "wikidata": "Q252785",
+ "wikipedia": "Kōnosuke Matsushita",
+ "about": "Kōnosuke Matsushita  was a Japanese industrialist who founded Panasonic, the largest Japanese consumer electronics company. Matsushita is referred to as the \"God of Management\" in Japan.",
+ "aboutSource": "https://en.wikipedia.org/wiki/K%C5%8Dnosuke_Matsushita",
+ "handles": {
+  "website": "https://konosuke-matsushita.com/"
+ },
+ "timeline": [
+  {
+   "year": 1894,
+   "kind": "life",
+   "title": "Born in Wakayama",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: China Reform Friendship Medal",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Order of the Rising Sun with Paulownia Flowers, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Award: doctor honoris causa of Keiō University",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Sacred Treasure, 8th Class",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Defender of the Realm",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Sacred Treasure, 1st Class",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal with Dark Blue Ribbon",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Medal with Blue Ribbon",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Mumeno Matsushita",
+   "source": "https://www.wikidata.org/wiki/Q252785"
+  }
+ ]
+}

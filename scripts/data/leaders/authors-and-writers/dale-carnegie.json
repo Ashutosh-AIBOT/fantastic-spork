@@ -1,0 +1,45 @@
+{
+ "name": "Dale Carnegie",
+ "role": "Author of How to Win Friends and Influence People",
+ "country": "USA",
+ "wikidata": "Q230762",
+ "wikipedia": "Dale Carnegie",
+ "about": "Dale Carnegie was an American writer and teacher of courses in self-improvement, salesmanship, corporate training, public speaking, and interpersonal skills. Born into poverty on a farm in Missouri, he was the author of How to Win Friends and Influence People (1936), a bestseller that remains popular today. He also wrote How to Stop Worrying and Start Living (1948), Lincoln the Unknown (1932), and several other books.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dale_Carnegie",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1888,
+   "kind": "life",
+   "title": "Born in Maryville",
+   "source": "https://www.wikidata.org/wiki/Q230762"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at American Academy of Dramatic Arts",
+   "source": "https://www.wikidata.org/wiki/Q230762"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Maryville High School",
+   "source": "https://www.wikidata.org/wiki/Q230762"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Lolita Baucaire",
+   "source": "https://www.wikidata.org/wiki/Q230762"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Dorothy Carnegie",
+   "source": "https://www.wikidata.org/wiki/Q230762"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Amanda Elizabeth Harbison",
+   "source": "https://www.wikidata.org/wiki/Q230762"
+  }
+ ]
+}

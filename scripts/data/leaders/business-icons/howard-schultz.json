@@ -1,0 +1,65 @@
+{
+ "name": "Howard Schultz",
+ "role": "Former CEO of Starbucks",
+ "country": "USA",
+ "wikidata": "Q472330",
+ "wikipedia": "Howard Schultz",
+ "about": "Howard D. Schultz is an American businessman, entrepreneur, and author who was the chairman and CEO of Starbucks from 1986 to 2000, and from 2008 to 2017, and interim CEO from 2022 to 2023. Schultz owned the Seattle SuperSonics basketball team from 2001 to 2006.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Howard_Schultz",
+ "handles": {
+  "website": "https://www.howardschultz.com/",
+  "x": "howardschultz",
+  "instagram": "howard.schultz",
+  "facebook": "howardschultz"
+ },
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Brooklyn",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Worked at Xerox (1975–1979)",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Worked at Hammarplast (1979–1981)",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  },
+  {
+   "year": 1982,
+   "kind": "business",
+   "title": "Worked at Starbucks (1982–2018)",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q472330",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Northern Michigan University",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Canarsie High School",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q472330"
+  }
+ ]
+}

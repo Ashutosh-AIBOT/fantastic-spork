@@ -1,0 +1,150 @@
+{
+ "name": "Yann LeCun",
+ "role": "Deep learning pioneer, Meta chief AI scientist",
+ "country": "France",
+ "wikidata": "Q3571662",
+ "wikipedia": "Yann LeCun",
+ "about": "Yann André Le Cun is a French-American computer scientist working in the fields of artificial intelligence, machine learning, computer vision, robotics and image compression. He is the Jacob T. Schwartz Professor of Computer Science at the Courant Institute of Mathematical Sciences at New York University (NYU). He served as Chief AI Scientist at Meta Platforms before co-founding Advanced Machine Intelligence Labs in December 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Yann_LeCun",
+ "handles": {
+  "website": "http://yann.lecun.com",
+  "x": "ylecun",
+  "facebook": "yann.lecun",
+  "linkedin": "yann-lecun-0b999"
+ },
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Paris",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 1983,
+   "kind": "study",
+   "title": "Studied at Pierre and Marie Curie University (1983–1987)",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Worked at New York University (from 2003)",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Worked at Meta Platforms (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Role: chief artificial intelligence officer (2013–2025)",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: PAMI Distinguished Researcher Award",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Harold Pender Award",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary doctor of the École polytechnique fédérale de Lausanne",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: AAAI Fellow",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University Côte d'Azur",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Queen Elizabeth Prize for Engineering",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at ESIEE Paris",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Toronto",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Sorbonne University",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Bell Labs",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Collège de France",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at New York University Tandon School of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IEEE Neural Networks Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q3571662"
+  }
+ ]
+}

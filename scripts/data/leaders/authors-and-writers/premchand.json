@@ -1,0 +1,30 @@
+{
+ "name": "Premchand",
+ "role": "Hindi and Urdu author",
+ "country": "India",
+ "wikidata": "Q174152",
+ "wikipedia": "Premchand",
+ "about": "Dhanpat Rai Srivastava, better known as Munshi Premchand based on his pen name Premchand, was an Indian writer famous for his modern Hindustani literature.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Premchand",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1880,
+   "kind": "life",
+   "title": "Born in Varanasi",
+   "source": "https://www.wikidata.org/wiki/Q174152"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Allahabad",
+   "source": "https://www.wikidata.org/wiki/Q174152"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Shivarani Devi",
+   "source": "https://www.wikidata.org/wiki/Q174152"
+  }
+ ]
+}

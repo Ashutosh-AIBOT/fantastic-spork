@@ -1,0 +1,59 @@
+{
+ "name": "Peter Attia",
+ "role": "Longevity physician",
+ "country": "Canada",
+ "wikidata": "Q23712954",
+ "wikipedia": "Peter Attia",
+ "about": "Peter Attia is a Canadian-American author, licensed physician and former researcher known for his work in longevity medicine. He is the author of Outlive: The Science and Art of Longevity.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peter_Attia",
+ "handles": {
+  "website": "https://peterattiamd.com/",
+  "youtubeChannelId": "UC8kGsMa0LygSX9nkBcBH1Sg",
+  "x": "PeterAttiaMD",
+  "instagram": "peterattiamd",
+  "facebook": "peterattiamd",
+  "linkedin": "peterattiamd"
+ },
+ "timeline": [
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Born in Toronto",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  },
+  {
+   "year": 1992,
+   "kind": "study",
+   "title": "Studied at Queen's University (1992–1996)",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  },
+  {
+   "year": 1997,
+   "kind": "study",
+   "title": "Studied at Stanford University School of Medicine (1997–2001)",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Johns Hopkins Hospital",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at McKinsey & Company",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Austin",
+   "source": "https://www.wikidata.org/wiki/Q23712954"
+  }
+ ]
+}

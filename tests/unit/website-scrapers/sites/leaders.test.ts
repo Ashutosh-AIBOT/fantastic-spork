@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { leaderLoader, parseLeaderSite, type LeadersFile } from '../../../../src/All-Scrapping/shared-leader-readers'
+import { leaderLoader, parseLeaderSite, type LeaderPerson, type LeadersFile } from '../../../../src/All-Scrapping/shared-leader-readers'
 import facts from '../../../../src/All-Scrapping/shared-leader-readers/leader-facts'
 import views from '../../../../src/All-Scrapping/shared-leader-readers/leader-views'
 import hn from '../../../../src/All-Scrapping/shared-leader-readers/leader-hn'
@@ -14,7 +14,7 @@ const run = async (id: string): Promise<ScrapeItem[]> => (await facts(noHttp, id
 
 describe('leader sites', () => {
   it('knows which websites it reads and gives each its reader', () => {
-    expect(parseLeaderSite('wl-elon-musk-life')).toEqual({ slug: 'elon-musk', kind: 'life' }); expect(parseLeaderSite('wl-elon-musk-edits')).toBeNull(); expect(parseLeaderSite('wl-elon-musk-news')).toBeNull(); expect(parseLeaderSite('bbc-co-uk')).toBeNull()
+    expect(parseLeaderSite('wl-elon-musk-life')).toMatchObject({ slug: 'elon-musk', kind: 'life', prefix: 'wl' }); expect(parseLeaderSite('wl-elon-musk-edits')).toBeNull(); expect(parseLeaderSite('wl-elon-musk-news')).toBeNull(); expect(parseLeaderSite('bbc-co-uk')).toBeNull()
     expect(leaderLoader('wl-elon-musk-study')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-views')).toBeTypeOf('function'); expect(leaderLoader('wl-elon-musk-hn')).toBeTypeOf('function'); expect(leaderLoader('arxiv-org')).toBeUndefined()
   })
   it('the life card has the about text, the born entry and the dated money estimates, each with its source', async () => {
@@ -49,5 +49,13 @@ describe('leader sites', () => {
     const out = (await hn(answer(fx('elon-musk-hn.json')), 'wl-elon-musk-hn', 'x', () => T, data)) as ScrapeItem[]
     expect(out.length).toBeGreaterThan(5); expect(out[0]).toMatchObject({ tag: 'Hacker News', metric: { label: 'points' } }); expect(out.every((i) => /^https?:\/\//.test(i.url))).toBe(true); expect(new Set(out.map((i) => i.hash)).size).toBe(out.length)
     expect(await hn(answer('', 500), 'wl-elon-musk-hn', 'x', () => T, data)).toEqual([]); expect(await hn(answer('{"hits":[]}'), 'wl-nobody-hn', 'x', () => T, data)).toEqual([])
+  })
+  it('the company cards (wc-) show their own kinds: overview, funding and growth, team; the rounds link their source and say to check it', async () => {
+    const acme: LeaderPerson = { name: 'Acme', role: 'Rockets', country: 'USA', wikidata: 'Q1', wikipedia: 'Acme', about: 'Makes rockets.', aboutSource: 'https://en.wikipedia.org/wiki/Acme', handles: {}, facts: [{ kind: 'team', title: 'Founder: Ada', source: 'https://www.wikidata.org/wiki/Q1' }],
+      timeline: [{ year: 2002, kind: 'overview', title: 'Founded in Texas', source: 'https://www.wikidata.org/wiki/Q1' }, { year: 2015, kind: 'funding', title: 'Series A: $1 billion', source: 'https://en.wikipedia.org/wiki/Acme', note: 'Curated from public reporting; check the source.' }, { year: 2016, kind: 'growth', title: 'Employees: 5,000', source: 'https://www.wikidata.org/wiki/Q1' }, { year: 2002, kind: 'team', title: 'Chief executive: Ada (from 2002)', source: 'https://www.wikidata.org/wiki/Q1' }] }
+    const cdata: LeadersFile = { fields: [], people: { acme } }; const go = async (id: string): Promise<ScrapeItem[]> => (await facts(noHttp, id, id, () => T, cdata)) as ScrapeItem[]
+    expect((await go('wc-acme-overview')).map((i) => [i.tag, i.title])).toEqual([['About', 'About Acme'], ['Overview', 'Founded in Texas']])
+    const funding = await go('wc-acme-funding'); expect(funding.map((i) => [i.metric?.value, i.tag])).toEqual([['2015', 'Funding'], ['2016', 'Growth (estimate)']]); expect(funding[0]!.snippet).toContain('check the source')
+    expect((await go('wc-acme-team')).map((i) => i.title)).toEqual(['Chief executive: Ada (from 2002)', 'Founder: Ada']); expect(parseLeaderSite('wc-acme-funding')).toMatchObject({ prefix: 'wc', slug: 'acme', kind: 'funding' })
   })
 })

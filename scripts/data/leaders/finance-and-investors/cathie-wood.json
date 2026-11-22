@@ -1,0 +1,34 @@
+{
+ "name": "Cathie Wood",
+ "role": "Founder of ARK Invest",
+ "country": "USA",
+ "wikidata": "Q104587868",
+ "wikipedia": "Cathie Wood",
+ "about": "Catherine Duddy Wood is an American investor who is the cofounder and chief executive officer (CEO) of Ark Invest, an investment management firm. Her funds have had mixed results over the years, and have been called rollercoaster rides.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cathie_Wood",
+ "handles": {
+  "x": "CathieDWood",
+  "instagram": "_catherine_wood_",
+  "linkedin": "catherinedwood"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q104587868"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Southern California",
+   "source": "https://www.wikidata.org/wiki/Q104587868"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ark Invest",
+   "source": "https://www.wikidata.org/wiki/Q104587868"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "name": "Neil Armstrong",
+ "role": "First person on the Moon",
+ "country": "USA",
+ "wikidata": "Q1615",
+ "wikipedia": "Neil Armstrong",
+ "about": "Neil Alden Armstrong was an American astronaut and aeronautical engineer who, as the commander of the 1969 Apollo 11 mission, became the first person to walk on the Moon. He was also a naval aviator, test pilot and university professor.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Born in Wapakoneta",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1955,
+   "kind": "study",
+   "title": "Studied at Purdue University",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Married Janet Shearon",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1962,
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration (1962–1971)",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Order of Culture",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Cullum Geographical Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1970,
+   "kind": "study",
+   "title": "Studied at University of Southern California",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Grande Médaille d'Or des Explorations",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Hubbard Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1971,
+   "kind": "business",
+   "title": "Worked at University of Cincinnati (1971–1979)",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Congressional Space Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Washington Award",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Married Carol Held Knight",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Langley Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at USC Viterbi School of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Blume High School",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Wapakoneta High School",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Tallahassee",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Air Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Korean Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Distinguished Eagle Scout Award",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Silver Buffalo Award",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Collier Trophy",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Sylvanus Thayer Award",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Eagle Scout",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Arthur S. Flemming Award",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Yugoslav Star",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: United States Astronaut Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Defense Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: United Nations Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Elephant",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Livingstone Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Award: United Nations Korea Medal",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Stephen Koenig Armstrong",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Viola Louise Engel",
+   "source": "https://www.wikidata.org/wiki/Q1615"
+  }
+ ]
+}

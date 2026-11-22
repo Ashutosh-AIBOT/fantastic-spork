@@ -1,0 +1,237 @@
+{
+ "name": "Richard Dawkins",
+ "role": "Evolutionary biologist and author",
+ "country": "UK",
+ "wikidata": "Q44461",
+ "wikipedia": "Richard Dawkins",
+ "about": "Richard Dawkins is a British evolutionary biologist, zoologist, science communicator, atheist activist, and author. He is an emeritus fellow of New College, Oxford. In 1995 he was named the first Simonyi Professor for the Public Understanding of Science, a position he held until 2008, and is on the advisory board of the University of Austin. Dawkins has won several academic and writing awards, among them the 2005 Shakespeare Prize and the 2006 Lewis Thomas Prize.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Richard_Dawkins",
+ "handles": {
+  "website": "https://www.richarddawkins.net",
+  "x": "RichardDawkins",
+  "facebook": "RichardDawkinsBooks"
+ },
+ "timeline": [
+  {
+   "year": 1941,
+   "kind": "life",
+   "title": "Born in Nairobi",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1954,
+   "kind": "study",
+   "title": "Studied at Oundle School (1954–1959)",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1962,
+   "kind": "study",
+   "title": "Studied at Balliol College",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at University of Oxford",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1967,
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley (1967–1969)",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Married Marian Stamp Dawkins",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1970,
+   "kind": "business",
+   "title": "Worked at University of Oxford (1970–1995)",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Married Eve Barham",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Heinemann Award",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Silver Medal of the Zoological Society of London",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Michael Faraday Prize",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Married Lalla Ward",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Worked at University of Oxford (1995–2008)",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Humanist of the Year",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: International Cosmos Prize",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Literature",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Tinbergen Lecture",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Kistler Prize",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Medal of Representation of the President of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Emperor Has No Clothes Award",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Shakespeare Prize",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Vrije Universiteit Brussel",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Lewis Thomas Prize",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Valencia",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Antwerp",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "year": 2011,
+   "kind": "business",
+   "title": "Worked at Northeastern University London (from 2011)",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Chafyn Grove School",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "business",
+   "title": "Role: professor",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Durham University",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Committee for Skeptical Inquiry",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Clinton John Dawkins",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jean Mary Vyvyan Ladner",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Nairobi",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Oxford",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Nikolaas Tinbergen",
+   "source": "https://www.wikidata.org/wiki/Q44461"
+  }
+ ]
+}

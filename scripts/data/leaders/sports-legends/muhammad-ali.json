@@ -1,0 +1,243 @@
+{
+ "name": "Muhammad Ali",
+ "role": "Boxer",
+ "country": "USA",
+ "wikidata": "Q36107",
+ "wikipedia": "Muhammad Ali",
+ "about": "Muhammad Ali was an American professional boxer and activist. A global cultural icon, widely known by the nickname \"the Greatest\", he is often regarded as the greatest heavyweight boxer of all time. He held the Ring magazine heavyweight title from 1964 to 1970, was the undisputed champion from 1974 to 1978, and was the WBA and Ring heavyweight champion from 1978 to 1979. In 1999, he was named Sportsman of the Century by Sports Illustrated and the Sports Personality of the Century by the BBC.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+ "handles": {
+  "website": "http://ali.com",
+  "x": "MuhammadAli"
+ },
+ "timeline": [
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Born in Louisville",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Married Sonji Roi",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Sugar Ray Robinson Award",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Married Khalilah Ali",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Sugar Ray Robinson Award",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Sugar Ray Robinson Award",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Married Veronica Porché Ali",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: The Ring magazine Fighter of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Barney Nagler Award",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Married Yolanda Williams",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: International Boxing Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Presidential Citizens Medal",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Otto Hahn Peace Medal",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Santa Monica College",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Central High School",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Arthur Ashe Courage Award",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBC World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBC World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBA World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBA World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBA World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: WBA World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: The Ring World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: The Ring World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Award: The Ring World Heavyweight Champion",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Cassius Marcellus Clay Sr.",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Odessa Grady Clay",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Scottsdale",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Cherry Hill",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Jhoon Rhee",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  },
+  {
+   "kind": "study",
+   "title": "Student of George Dillman",
+   "source": "https://www.wikidata.org/wiki/Q36107"
+  }
+ ]
+}

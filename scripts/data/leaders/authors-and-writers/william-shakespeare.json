@@ -1,0 +1,46 @@
+{
+ "name": "William Shakespeare",
+ "role": "Playwright and poet",
+ "country": "UK",
+ "wikidata": "Q692",
+ "wikipedia": "William Shakespeare",
+ "about": "William Shakespeare was an English playwright, poet and actor. He is widely regarded as the greatest writer in the English language and the world's pre-eminent dramatist. He is often called England's national poet and the \"Bard of Avon\" or simply \"the Bard\". His extant works, including collaborations, consist of some 39 plays, 154 sonnets, 3 long narrative poems and a few other verses, some of uncertain authorship. His plays have been translated into every major living language and are performed more often than those of any other playwright. Shakespeare remains arguably the most influential writer in the English language, and his works continue to be studied and reinterpreted.",
+ "aboutSource": "https://en.wikipedia.org/wiki/William_Shakespeare",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1564,
+   "kind": "life",
+   "title": "Born in Stratford-upon-Avon",
+   "source": "https://www.wikidata.org/wiki/Q692"
+  },
+  {
+   "year": 1582,
+   "kind": "life",
+   "title": "Married Anne Hathaway",
+   "source": "https://www.wikidata.org/wiki/Q692"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at King Edward VI School, Stratford-upon-Avon",
+   "source": "https://www.wikidata.org/wiki/Q692"
+  },
+  {
+   "kind": "life",
+   "title": "Father: John Shakespeare",
+   "source": "https://www.wikidata.org/wiki/Q692"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mary Shakespeare",
+   "source": "https://www.wikidata.org/wiki/Q692"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Stratford-upon-Avon",
+   "source": "https://www.wikidata.org/wiki/Q692"
+  }
+ ]
+}

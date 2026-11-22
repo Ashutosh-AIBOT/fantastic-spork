@@ -1,0 +1,33 @@
+{
+ "name": "Ashish Vaswani",
+ "role": "Lead author of the Transformer paper",
+ "country": "India",
+ "wikidata": "Q44749723",
+ "wikipedia": "Ashish Vaswani",
+ "about": "Ashish Vaswani is an Indian computer scientist and entrepreneur. He conducted research at Google Brain, co-founded Adept AI, and was co-founder and chief executive officer of Essential AI. As of June 2026, Vaswani, along with Essential AI, was acqui-hired by Nvidia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ashish_Vaswani",
+ "handles": {
+  "x": "ashVaswani"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in India",
+   "source": "https://www.wikidata.org/wiki/Q44749723"
+  },
+  {
+   "year": 2014,
+   "kind": "study",
+   "title": "Studied at University of Southern California",
+   "source": "https://www.wikidata.org/wiki/Q44749723"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Google",
+   "source": "https://www.wikidata.org/wiki/Q44749723"
+  }
+ ]
+}

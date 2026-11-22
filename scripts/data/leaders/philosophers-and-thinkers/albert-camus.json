@@ -1,0 +1,86 @@
+{
+ "name": "Albert Camus",
+ "role": "Absurdism",
+ "country": "France",
+ "wikidata": "Q34670",
+ "wikipedia": "Albert Camus",
+ "about": "Albert Camus was a French philosopher, writer, and political activist. He was the recipient of the 1957 Nobel Prize in Literature at the age of 44, the second-youngest recipient in history, and the first laureate in literature born in Africa. His works include The Stranger, The Plague, The Myth of Sisyphus, The Fall and The Rebel.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Albert_Camus",
+ "handles": {
+  "facebook": "AlbertCamusAuthor"
+ },
+ "timeline": [
+  {
+   "year": 1913,
+   "kind": "life",
+   "title": "Born in Dréan",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Married Simone Hié",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1935,
+   "kind": "study",
+   "title": "Studied at University of Algiers 1 (1935–1936)",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1938,
+   "kind": "business",
+   "title": "Worked at Alger républicain (1938–1939)",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1939,
+   "kind": "business",
+   "title": "Worked at Le Soir républicain (1939–1940)",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Worked at Paris-Soir (1940–1941)",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Married Francine Faure",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1943,
+   "kind": "business",
+   "title": "Worked at Combat (1943–1947)",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Worked at L'Express (1955–1956)",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Lucien Auguste Camus",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in France",
+   "source": "https://www.wikidata.org/wiki/Q34670"
+  }
+ ]
+}

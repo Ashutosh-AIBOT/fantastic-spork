@@ -1,0 +1,27 @@
+{
+ "name": "Diego Maradona",
+ "role": "Footballer",
+ "country": "Argentina",
+ "wikidata": "Q1199119",
+ "wikipedia": "Diego Maradona Jr.",
+ "about": "Diego Armando Maradona Jr. is an Argentine-Italian football coach, former player, and professional beach soccer player, currently in charge of Eccellenza amateurs Portici. He is the son of Cristiana Sinagra and Argentine national footballer Diego Maradona.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Diego_Maradona_Jr.",
+ "handles": {
+  "instagram": "diegomaradonajunior"
+ },
+ "timeline": [
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Born in Naples",
+   "source": "https://www.wikidata.org/wiki/Q1199119"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Diego Maradona",
+   "source": "https://www.wikidata.org/wiki/Q1199119"
+  }
+ ]
+}

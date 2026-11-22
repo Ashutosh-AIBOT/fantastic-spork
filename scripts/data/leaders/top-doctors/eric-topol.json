@@ -1,0 +1,67 @@
+{
+ "name": "Eric Topol",
+ "role": "Cardiologist and digital medicine author",
+ "country": "USA",
+ "wikidata": "Q5387640",
+ "wikipedia": "Eric Topol",
+ "about": "Eric Jeffrey Topol is an American cardiologist, scientist, and author. He is the founder and director of the Scripps Research Translational Institute, a professor of Molecular Medicine and Executive Vice-President at Scripps Research Institute, and a senior consultant at the Division of Cardiovascular Diseases at Scripps Clinic in La Jolla, California.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Eric_Topol",
+ "handles": {
+  "website": "https://drerictopol.com/",
+  "x": "EricTopol",
+  "mastodon": "erictopol@mstdn.social"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Rochester",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "year": 1975,
+   "kind": "study",
+   "title": "Studied at University of Virginia",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "year": 1979,
+   "kind": "study",
+   "title": "Studied at University of Rochester",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Worked at University of Michigan (1985–1991)",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Johns Hopkins School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at URochester Medicine",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Cleveland Clinic",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Case Western Reserve University",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Scripps Research",
+   "source": "https://www.wikidata.org/wiki/Q5387640"
+  }
+ ]
+}

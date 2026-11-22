@@ -1,0 +1,165 @@
+{
+ "name": "Neil deGrasse Tyson",
+ "role": "Astrophysicist and science communicator",
+ "country": "USA",
+ "wikidata": "Q310903",
+ "wikipedia": "Neil deGrasse Tyson",
+ "about": "Neil deGrasse Tyson is an American astrophysicist, author, and science communicator. Tyson studied at Harvard University, the University of Texas at Austin, and Columbia University. From 1991 to 1994, he was a postdoctoral research associate at Princeton University. In 1994, he joined the Hayden Planetarium as a staff scientist and the Princeton faculty as a visiting research scientist and lecturer. In 1996, he became director of the planetarium and oversaw its $210 million reconstruction project, which was completed in 2000. Since 1996, he has been the director of the Hayden Planetarium at the Rose Center for Earth and Space in New York City. The center is part of the American Museum of Natural History, where Tyson founded the Department of Astrophysics in 1997 and has been a research associate in the department since 2003.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Neil_deGrasse_Tyson",
+ "handles": {
+  "website": "http://www.haydenplanetarium.org/tyson",
+  "x": "neiltyson",
+  "instagram": "neildegrassetyson",
+  "facebook": "neiltyson",
+  "bluesky": "neildegrassetyson.com"
+ },
+ "timeline": [
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Born in Manhattan",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 1991,
+   "kind": "study",
+   "title": "Studied at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 1991,
+   "kind": "business",
+   "title": "Worked at Princeton University (1991–1994)",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Isaac Asimov Science Award",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Knight Innovation Award",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: NAS Public Welfare Medal",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Hubbard Medal",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Stephen Hawking Medal For Science Communication",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Dwight Nicholson Medal for Outreach",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Carl Sandburg Literary Award",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Texas at Austin",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bronx High School of Science",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Columbia Graduate School of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Riverdale Kingsbridge Academy",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Hayden Planetarium",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Maryland",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at PBS",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at The Planetary Society",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Distinguished Public Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Committee for Skeptical Inquiry",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Science Writing Award",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Alice Young",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Cyril deGrasse Tyson",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Sunchita Tyson Feliciano",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tribeca",
+   "source": "https://www.wikidata.org/wiki/Q310903"
+  }
+ ]
+}

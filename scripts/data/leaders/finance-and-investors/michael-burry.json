@@ -1,0 +1,42 @@
+{
+ "name": "Michael Burry",
+ "role": "Investor, predicted the 2008 housing crash",
+ "country": "USA",
+ "wikidata": "Q6828961",
+ "wikipedia": "Michael Burry",
+ "about": "Michael James Burry is an American investor, hedge fund manager, and licensed physician. He founded the hedge fund Scion Capital, which later went by the name Scion Asset Management. In November 2025, Burry announced he was shutting down Scion Asset Management; he then launched the Substack newsletter Cassandra Unchained on November 23.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_Burry",
+ "handles": {
+  "x": "michaeljburry"
+ },
+ "timeline": [
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Born in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q6828961"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q6828961"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Vanderbilt University",
+   "source": "https://www.wikidata.org/wiki/Q6828961"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Santa Teresa High School",
+   "source": "https://www.wikidata.org/wiki/Q6828961"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Saratoga",
+   "source": "https://www.wikidata.org/wiki/Q6828961"
+  }
+ ]
+}

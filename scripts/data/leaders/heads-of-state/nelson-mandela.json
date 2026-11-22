@@ -1,0 +1,604 @@
+{
+ "name": "Nelson Mandela",
+ "role": "Former President of South Africa",
+ "country": "South Africa",
+ "wikidata": "Q8023",
+ "wikipedia": "Nelson Mandela",
+ "about": "Nelson Rolihlahla Mandela was a South African anti-apartheid revolutionary, politician, and philanthropist, who served as President of South Africa from 1994 to 1999. He was the country's first black head of state and the first elected in a fully representative democratic election. His government focused on dismantling the legacy of apartheid by tackling institutionalised racism and fostering racial reconciliation. Ideologically an African nationalist and socialist, he served as President of the African National Congress (ANC) party from 1991 to 1997.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+ "handles": {
+  "website": "https://www.nelsonmandela.org",
+  "x": "NelsonMandela"
+ },
+ "timeline": [
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Born in Mvezo",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Married Evelyn Mase",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Married Winnie Madikizela-Mandela",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Award: Jawaharlal Nehru Award for International Understanding",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: International Simón Bolívar Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Freedom of the London Borough of Greenwich",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Ludovic-Trarieux International Human Rights Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Sakharov Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: United Nations Prize in the Field of Human Rights",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Grand Star of People's Friendship",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Order of Friendship",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Order of Eduardo Mondlane, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Lenin Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Order of Lenin",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: honorary degree from Spelman College",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Cape Town",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Félix Houphouët-Boigny Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Order of José Martí",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of the Witwatersrand",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for International Cooperation",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Peking University",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Atatürk International Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Fort Hare",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: J. William Fulbright Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Vrije Universiteit Brussel",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Role: President of South Africa (1994–1999)",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Gold Olympic Order",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Grand Collar of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Alan Paton Award",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Order of the Elephant",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Paris 1 Pantheon-Sorbonne",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Royal Order of the Seraphim",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Grand Cross with Collar of the Order of the White Rose of Finland",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Order of the Nile",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Role: Secretary General of the Non-Aligned Movement (1998–1999)",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of St. Olav‎",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Honorary Companion of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Married Graça Machel",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Honorary doctor of Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Collar of the Order of Isabella the Catholic‎",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Order of the Gold Lion of the House of Nassau",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Order of Prince Yaroslav the Wise, 1st class",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Honorary Companion of the Order of Australia",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Gandhi Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Honorary King's Counsel",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Four Freedoms Award – Freedom Medal",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Order of the Lion",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Order of Mapungubwe in Platinum",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Bailiff Grand Cross of the Order of Saint John",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Order of Saint John",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Antwerp",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Honorary Doctor at Karolinska Institutet",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: honorary doctor of Paris 8 University",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Ahimsa Award",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Giuseppe Motta Medal",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Ambassador of Conscience Award",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Mo Ibrahim Prize for Achievement in African Leadership",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the Aztec Eagle",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Las Palmas, Gran Canaria",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Freedom of the Royal Borough of Greenwich",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary citizen of Paris",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: World Rugby Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of the Witwatersrand",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Fort Hare",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of South Africa",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of London",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "business",
+   "title": "Role: member of the National Assembly of South Africa",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grandmaster of the Order of Good Hope",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the National Order of Mali",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Augusto César Sandino",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Bruno Kreisky Award for Services to Human Rights",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary Canadian citizenship",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Arthur Ashe Courage Award",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Al-Gaddafi International Prize for Human Rights",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Delta Prize for Global Understanding",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Friendship",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Isitwalandwe Medal",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of O. R. Tambo",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Queen Elizabeth II Golden Jubilee Medal",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Stara Planina",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Nishan-e-Pakistan",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Playa Girón",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Jamaica",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Star of Ghana",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Smile",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Agostinho Neto",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Autonomous University of Barcelona",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Pretoria",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Howard University",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Cross of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Gadla Henry Mphakanyiswa",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Nosekeni Fanny",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Houghton Estate",
+   "source": "https://www.wikidata.org/wiki/Q8023"
+  }
+ ]
+}

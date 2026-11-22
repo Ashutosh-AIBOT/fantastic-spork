@@ -1,0 +1,97 @@
+{
+ "name": "Kary Mullis",
+ "role": "Inventor of PCR, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q157224",
+ "wikipedia": "Kary Mullis",
+ "about": "Kary Banks Mullis was an American biochemist. In recognition of his role in the invention of the polymerase chain reaction (PCR) technique, he shared the 1993 Nobel Prize in Chemistry with Michael Smith and was awarded the Japan Prize in the same year. PCR became a central technique in biochemistry and molecular biology, described by The New York Times as \"highly original and significant, virtually dividing biology into the two epochs of before PCR and after PCR.\"",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kary_Mullis",
+ "handles": {
+  "website": "https://karymullis.com"
+ },
+ "timeline": [
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Born in Lenoir",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1966,
+   "kind": "study",
+   "title": "Studied at Georgia Tech",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1973,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: ASHG Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Robert Koch Prize",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Masaryk University",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Dreher High School",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Karl Landsteiner Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Cecil Banks Mullis",
+   "source": "https://www.wikidata.org/wiki/Q157224"
+  }
+ ]
+}

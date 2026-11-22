@@ -1,0 +1,110 @@
+{
+ "name": "Sean Carroll",
+ "role": "Evolutionary developmental biologist",
+ "country": "USA",
+ "wikidata": "Q4356612",
+ "wikipedia": "Sean B. Carroll",
+ "about": "Sean Brendan Carroll is an American evolutionary developmental biologist, author, educator and executive producer. He is a distinguished university professor at the University of Maryland and professor emeritus of molecular biology and genetics at the University of Wisconsin–Madison.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sean_B._Carroll",
+ "handles": {
+  "website": "https://www.seanbcarroll.com/"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Toledo",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 1977,
+   "kind": "study",
+   "title": "Studied at Washington University in St. Louis (1977–1979)",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 1979,
+   "kind": "study",
+   "title": "Studied at Tufts University School of Medicine (1979–1983)",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Worked at University of Wisconsin–Madison (1987–2018)",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: A.O. Kovalevsky Medal",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Worked at Howard Hughes Medical Institute (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Worked at University of Maryland (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Washington University in St. Louis",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Tufts University",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Francis de Sales High School",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Wisconsin–Madison",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Howard Hughes Medical Institute",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Committee for Skeptical Inquiry",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Madison",
+   "source": "https://www.wikidata.org/wiki/Q4356612"
+  }
+ ]
+}

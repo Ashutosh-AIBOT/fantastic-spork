@@ -1,0 +1,65 @@
+{
+ "name": "Cameron Winklevoss",
+ "role": "Co-founder of Gemini",
+ "country": "USA",
+ "wikidata": "Q3066455",
+ "wikipedia": "Cameron Winklevoss",
+ "about": "Cameron Howard Winklevoss is an American cryptocurrency investor, former Olympic rower, and cofounder of Winklevoss Capital Management and Gemini cryptocurrency exchange. He competed in the men's pair rowing event at the 2008 Summer Olympics with his rowing partner and identical twin brother, Tyler Winklevoss. Winklevoss and his brother are known for co-founding HarvardConnection along with Harvard classmate Divya Narendra. In 2004, the Winklevoss twins sued Facebook founder Mark Zuckerberg, claiming he stole their ConnectU idea to create the social networking site Facebook. In addition to ConnectU, Winklevoss also co-founded the social media website Guest of a Guest with Rachelle Hruska.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cameron_Winklevoss",
+ "handles": {
+  "x": "winklevoss",
+  "linkedin": "winklevoss"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Southampton",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q3066455",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Christ Church",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Brunswick School",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Saïd Business School",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Greenwich Country Day School",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Howard Winklevoss",
+   "source": "https://www.wikidata.org/wiki/Q3066455"
+  }
+ ]
+}

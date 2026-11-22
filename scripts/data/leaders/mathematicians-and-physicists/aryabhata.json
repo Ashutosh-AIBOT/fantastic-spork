@@ -1,0 +1,19 @@
+{
+ "name": "Aryabhata",
+ "role": "Astronomer and mathematician",
+ "country": "India",
+ "wikidata": "Q11359",
+ "wikipedia": "Aryabhata",
+ "about": "Aryabhata or Aryabhata I was the first of the major mathematician-astronomers and early physicist from the classical age of Indian mathematics and Indian astronomy. His works include the Āryabhaṭīya and the Arya-siddhanta.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Aryabhata",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 476,
+   "kind": "life",
+   "title": "Born in Pataliputra",
+   "source": "https://www.wikidata.org/wiki/Q11359"
+  }
+ ],
+ "facts": []
+}

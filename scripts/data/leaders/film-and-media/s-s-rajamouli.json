@@ -1,0 +1,75 @@
+{
+ "name": "S. S. Rajamouli",
+ "role": "Film director",
+ "country": "India",
+ "wikidata": "Q3521531",
+ "wikipedia": "S. S. Rajamouli",
+ "about": "Koduri Srisaila Sri Rajamouli, is an Indian film director and screenwriter who works in Telugu cinema. Known for his epic, action drama, and fantasy genre films, he is one of the most prolific and the highest-paid directors in Indian cinema. Rajamouli is a recipient of various national and international honours including a New York Film Critics Circle award, a Critics' Choice Movie Award, two Saturn Awards, four National Film Awards, five Nandi Awards, and five Filmfare Awards. In 2016, the Government of India honoured him with the Padma Shri, for his contributions in the field of art. In 2023, he was included on the Time's list of the 100 most influential people in the world. In 2026, his name was permanently added to the Mur des Cinéastes at the prestigious Institut Lumière in Lyon, France, known as the birthplace of cinema.",
+ "aboutSource": "https://en.wikipedia.org/wiki/S._S._Rajamouli",
+ "handles": {
+  "x": "ssrajamouli",
+  "facebook": "SSRajamouli"
+ },
+ "timeline": [
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Born in Manvi",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Nandi Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Director – Telugu",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Nandi Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Director – Telugu",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: CNN-News18 Indian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Director – Telugu",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Padma Shri in Art",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: K. V. Vijayendra Prasad",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hyderabad",
+   "source": "https://www.wikidata.org/wiki/Q3521531"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "name": "Wernher von Braun",
+ "role": "Rocket engineer, Saturn V",
+ "country": "Germany",
+ "wikidata": "Q57384",
+ "wikipedia": "Wernher von Braun",
+ "about": "Wernher Magnus Maximilian Freiherr von Braun was a German-American aerospace engineer and space architect. He led the development of German rocket technology in World War II, during which time he became a member of the Nazi Party and later the Allgemeine SS. Following the war, he relocated to the United States, developing missiles for the US Army and later designing rockets for NASA's Apollo program.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Wernher_von_Braun",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1912,
+   "kind": "life",
+   "title": "Born in Wyrzysk",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1930,
+   "kind": "study",
+   "title": "Studied at ETH Zurich",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1930,
+   "kind": "study",
+   "title": "Studied at Technische Universität Berlin (1930–1932)",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1930,
+   "kind": "study",
+   "title": "Studied at Hermann Lietz-Schule Spiekeroog",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1934,
+   "kind": "study",
+   "title": "Studied at Humboldt-Universität zu Berlin",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Award: Knight's Cross of the War Merit Cross with Swords",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Dr. Robert H. Goddard Memorial Trophy",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Commander's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Elliott Cresson Medal",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Langley Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Wilhelm Exner Medal",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Knight Commander's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Maxwell Lecture",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Werner von Siemens Ring",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Französisches Gymnasium Berlin",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at United States Army",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Fairchild",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Wehrmacht",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Waffenamt",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Rudolf-Diesel-Medaille",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Technical University of Berlin",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Maria von Braun",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Magnus von Braun",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Emmy von Braun",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Washington, D.C.",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Huntsville",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Peenemünde",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Alexandria",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Hermann Oberth",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Paul Hindemith",
+   "source": "https://www.wikidata.org/wiki/Q57384"
+  }
+ ]
+}

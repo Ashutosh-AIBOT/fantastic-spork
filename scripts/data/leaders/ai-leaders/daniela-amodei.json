@@ -1,0 +1,48 @@
+{
+ "name": "Daniela Amodei",
+ "role": "President and co-founder of Anthropic",
+ "country": "USA",
+ "wikidata": "Q119721378",
+ "wikipedia": "Daniela Amodei",
+ "about": "Daniela Amodei is an American entrepreneur and the president of Anthropic, an artificial intelligence (AI) company known for its Claude series of large language models. She co-founded Anthropic in 2021 with her brother Dario Amodei. Prior to her work at Anthropic, Amodei was the vice president of safety and policy at OpenAI.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Daniela_Amodei",
+ "handles": {
+  "linkedin": "daniela-amodei-790bb22a"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Born in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q119721378"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Married Holden Karnofsky",
+   "source": "https://www.wikidata.org/wiki/Q119721378"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, Santa Cruz",
+   "source": "https://www.wikidata.org/wiki/Q119721378"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Anthropic",
+   "source": "https://www.wikidata.org/wiki/Q119721378"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at OpenAI",
+   "source": "https://www.wikidata.org/wiki/Q119721378"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stripe",
+   "source": "https://www.wikidata.org/wiki/Q119721378"
+  }
+ ]
+}

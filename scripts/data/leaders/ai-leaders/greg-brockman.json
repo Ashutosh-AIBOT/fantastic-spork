@@ -1,0 +1,66 @@
+{
+ "name": "Greg Brockman",
+ "role": "Co-founder of OpenAI",
+ "country": "USA",
+ "wikidata": "Q100604534",
+ "wikipedia": "Greg Brockman",
+ "about": "Gregory Brockman is an American entrepreneur and software engineer. He is co-founder and president of OpenAI. He began his career at Stripe in 2010, upon leaving MIT, and became CTO in 2013. He left Stripe in 2015 to co-found OpenAI, where he also served as CTO.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Greg_Brockman",
+ "handles": {
+  "website": "https://gregbrockman.com/",
+  "github": "gdb",
+  "x": "gdb",
+  "instagram": "greg.brockman",
+  "facebook": "gdbgdb",
+  "linkedin": "thegdb"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Born in Thompson",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  },
+  {
+   "year": 2008,
+   "kind": "study",
+   "title": "Studied at Harvard University (2008–2009)",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  },
+  {
+   "year": 2009,
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology (2009–2010)",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  },
+  {
+   "year": 2010,
+   "kind": "business",
+   "title": "Worked at Stripe (2010–2015)",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Worked at OpenAI (2015–2023)",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Red River High School",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of North Dakota",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Forbes 30 Under 30",
+   "source": "https://www.wikidata.org/wiki/Q100604534"
+  }
+ ]
+}

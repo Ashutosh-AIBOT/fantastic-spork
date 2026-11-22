@@ -1,0 +1,107 @@
+{
+ "name": "Hans Zimmer",
+ "role": "Film composer",
+ "country": "Germany",
+ "wikidata": "Q76364",
+ "wikipedia": "Hans Zimmer",
+ "about": "Hans Florian Zimmer is a German film composer and music producer. He has received numerous accolades including two Academy Awards, a BAFTA Award, three Golden Globe Awards, and five Grammy Awards, as well as nominations for seven Primetime Emmy Awards. Zimmer was also named one of the Top 100 Living Geniuses by The Daily Telegraph in 2007.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hans_Zimmer",
+ "handles": {
+  "website": "https://hans-zimmer.com/",
+  "youtubeChannelId": "UCJeBQabyLa_FvMxb6G67lkw",
+  "x": "HansZimmer",
+  "instagram": "hanszimmer",
+  "facebook": "100044293396354",
+  "tiktok": "hanszimmer"
+ },
+ "timeline": [
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Born in Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Original Score",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Arrangement, Instrumental and Vocals",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Stephen Hawking Medal For Science Communication",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Officer's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Disney Legends",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Gold Medal of Merit in the Fine Arts",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Goethe Plaque of the City of Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Original Score",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Original Score",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hurtwood House",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Saturn Awards",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Classic Brit Awards",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Vicki Carolin",
+   "source": "https://www.wikidata.org/wiki/Q76364"
+  }
+ ]
+}

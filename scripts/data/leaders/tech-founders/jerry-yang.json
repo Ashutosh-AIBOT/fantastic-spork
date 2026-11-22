@@ -1,0 +1,53 @@
+{
+ "name": "Jerry Yang",
+ "role": "Co-founder of Yahoo",
+ "country": "Taiwan",
+ "wikidata": "Q215284",
+ "wikipedia": "Jerry Yang",
+ "about": "Jerry Chih-Yuan Yang is a Taiwanese-born American billionaire computer programmer, internet entrepreneur, and venture capitalist. He is the co-founder and former CEO of Yahoo! Inc. and founding partner of AME Cloud Ventures. As of May 2025, Yang has a net worth of $3.1 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jerry_Yang",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Taipei",
+   "source": "https://www.wikidata.org/wiki/Q215284"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q215284"
+  },
+  {
+   "year": 2015,
+   "kind": "money",
+   "title": "Net worth estimate: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q215284",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q215284"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Piedmont Hills High School",
+   "source": "https://www.wikidata.org/wiki/Q215284"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Akiko Yamazaki",
+   "source": "https://www.wikidata.org/wiki/Q215284"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Altos Hills",
+   "source": "https://www.wikidata.org/wiki/Q215284"
+  }
+ ]
+}

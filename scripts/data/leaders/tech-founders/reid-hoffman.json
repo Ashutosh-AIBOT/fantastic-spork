@@ -1,0 +1,66 @@
+{
+ "name": "Reid Hoffman",
+ "role": "Co-founder of LinkedIn",
+ "country": "USA",
+ "wikidata": "Q211098",
+ "wikipedia": "Reid Hoffman",
+ "about": "Reid Garrett Hoffman is an American Internet entrepreneur, venture capitalist, podcaster, and author. Hoffman is the co-founder and former executive chairman of LinkedIn, a business-oriented social network used primarily for professional networking. He is also chairman of venture capital firm Village Global, a co-founder of Inflection AI, a co-founder of Manas AI, and a board member at Arc Institute.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Reid_Hoffman",
+ "handles": {
+  "website": "http://reidhoffman.org/",
+  "x": "reidhoffman",
+  "instagram": "reidhoffman",
+  "linkedin": "reidhoffman",
+  "bluesky": "reidhoffman.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Born in Stanford",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Wolfson College",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Putney School",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at PayPal",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Chaosium",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at LinkedIn Corporation",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Marshall Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q211098"
+  }
+ ]
+}

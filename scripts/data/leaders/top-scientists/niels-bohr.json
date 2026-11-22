@@ -1,0 +1,308 @@
+{
+ "name": "Niels Bohr",
+ "role": "Atomic structure and quantum theory",
+ "country": "Denmark",
+ "wikidata": "Q7085",
+ "wikipedia": "Niels Bohr",
+ "about": "Niels Henrik David Bohr was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Niels_Bohr",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1885,
+   "kind": "life",
+   "title": "Born in Copenhagen",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1903,
+   "kind": "study",
+   "title": "Studied at University of Copenhagen (1903–1911)",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1911,
+   "kind": "business",
+   "title": "Worked at University of Cambridge (1911–1912)",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1914,
+   "kind": "business",
+   "title": "Worked at Victoria University of Manchester (from 1914)",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1916,
+   "kind": "business",
+   "title": "Role: professor (from 1916)",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Award: Knight of the Order of the Dannebrog",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Award: Hughes Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1922,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1922,
+   "kind": "life",
+   "title": "Award: Guthrie Lecture",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1923,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1923,
+   "kind": "life",
+   "title": "Award: Silliman Memorial Lectures",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Award: Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1926,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Technical University of Denmark",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Award: Faraday Lectureship Prize",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1930,
+   "kind": "life",
+   "title": "Award: Max Planck Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Award: Decoration of the Cross of Honour of the Dannebrog",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Award: commander of the Order of the Dannebrog",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1938,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Award: Knight Grand Officer of the Order of the Dannebrog",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: Order of the Elephant",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of the Falcon",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Niels Bohr International Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the Dannebrog",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Atoms for Peace Award",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Helmholtz Medal",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Sonning Prize",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Trinity College",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Copenhagen",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Copenhagen Niels Bohr Institute",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Zagreb",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of Technion",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Dannebrog",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Falcon",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight First Class of the Order of St. Olav‎",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Royal Society Te Apārangi",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Margrethe Bohr",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Christian Bohr",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Ellen Bohr",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Denmark",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Sweden",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in England",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Copenhagen",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mexico",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Ernest Rutherford",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Isaac Ramos",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Joseph John Thomson",
+   "source": "https://www.wikidata.org/wiki/Q7085"
+  }
+ ]
+}

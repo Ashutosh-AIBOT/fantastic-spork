@@ -1,0 +1,81 @@
+{
+ "name": "Michael Dell",
+ "role": "Founder of Dell Technologies",
+ "country": "USA",
+ "wikidata": "Q218630",
+ "wikipedia": "Michael Dell",
+ "about": "Michael Saul Dell is an American billionaire, businessman, investor, and philanthropist. He is the founder, chairman, and CEO of Dell Technologies, one of the world's largest technology infrastructure companies; of which he owns a 40% stake as of 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_Dell",
+ "handles": {
+  "website": "https://dell.com",
+  "x": "MichaelDell",
+  "linkedin": "mdell"
+ },
+ "timeline": [
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Born in Houston",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "year": 1984,
+   "kind": "business",
+   "title": "Role: chief executive officer (1984–2004)",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Married Susan Dell",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Bower Award for Business Leadership",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "year": 2020,
+   "kind": "money",
+   "title": "Net worth estimate: 37.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q218630",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Texas at Austin",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Memorial High School",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Lorraine Charlotte Dell",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Austin",
+   "source": "https://www.wikidata.org/wiki/Q218630"
+  }
+ ]
+}

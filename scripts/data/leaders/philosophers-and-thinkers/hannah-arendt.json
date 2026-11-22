@@ -1,0 +1,211 @@
+{
+ "name": "Hannah Arendt",
+ "role": "Political philosophy",
+ "country": "Germany",
+ "wikidata": "Q60025",
+ "wikipedia": "Hannah Arendt",
+ "about": "Hannah Arendt was a German and American philosopher, political theorist, and public historian. She was one of the most influential political theorists of the twentieth century.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hannah_Arendt",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1906,
+   "kind": "life",
+   "title": "Born in Lindener Marktplatz 2, Hannover",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1922,
+   "kind": "study",
+   "title": "Studied at Humboldt-Universität zu Berlin (1922–1923)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1924,
+   "kind": "study",
+   "title": "Studied at University of Marburg (1924–1926)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1928,
+   "kind": "study",
+   "title": "Studied at Heidelberg University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Married Günther Anders",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Married Heinrich Blücher",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1944,
+   "kind": "business",
+   "title": "Worked at Conference on Jewish Social Studies (1944–1946)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Worked at Schocken Books (1946–1948)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1949,
+   "kind": "business",
+   "title": "Worked at Jewish Cultural Reconstruction, Inc. (1949–1952)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1963,
+   "kind": "business",
+   "title": "Worked at University of Chicago (1963–1967)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1967,
+   "kind": "business",
+   "title": "Worked at The New School for Social Research (from 1967)",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Award: Sigmund Freud Prize",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Emerson-Thoreau Medal",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Sonning Prize",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Benjamin E. Lippincott Award",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Freiburg",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Northwestern University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Wesleyan University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Yale University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at The New Yorker",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Brooklyn College",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hanover",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Marburg",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Heidelberg",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Königsberg",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lindener Marktplatz 2, Hannover",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Martin Heidegger",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Karl Jaspers",
+   "source": "https://www.wikidata.org/wiki/Q60025"
+  }
+ ]
+}

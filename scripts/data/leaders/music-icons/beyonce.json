@@ -1,0 +1,442 @@
+{
+ "name": "Beyoncé",
+ "role": "Singer",
+ "country": "USA",
+ "wikidata": "Q36153",
+ "wikipedia": "Beyoncé",
+ "about": "Beyoncé Giselle Knowles-Carter is an American singer, songwriter, actress, and businesswoman. Known for her vocal ability, artistic reinventions, and live performances, she is widely regarded as one of the most culturally significant figures of the 21st century. Credited with shaping popular music, Beyoncé is often deemed one of the greatest entertainers of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Beyonc%C3%A9",
+ "handles": {
+  "website": "https://beyonce.com",
+  "youtubeChannelId": "UCuHzBCaKmtaLcRAOoazhCPA",
+  "x": "Beyonce",
+  "instagram": "beyonce",
+  "facebook": "beyonce",
+  "tiktok": "beyonce"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Houston",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Performance by a Duo or Group with Vocals",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Song",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Performance by a Duo or Group with Vocals",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Female Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best R&B Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Song",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Melodic Rap Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Contemporary R&B Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Performance by a Duo or Group with Vocals",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Female R&B Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Female Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Performance by a Duo or Group with Vocals",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best R&B Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Contemporary R&B Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: American Music Awards",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Collaboration",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Married Jay-Z",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Favorite Soul/R&B Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Video of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Editing",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Choreography",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: MTV Movie Award for Best Fight",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Contemporary R&B Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Female Pop Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Song of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Song",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Female R&B Vocal Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Traditional R&B Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Favorite Soul/R&B Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Choreography",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Favorite Soul/R&B Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Editing",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Traditional R&B Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Favorite Soul/R&B Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: American Music Award for Favorite Soul/R&B Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Collaboration",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Cinematography",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Video with a Social Message",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Michael Jackson Video Vanguard Award",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Immersive Audio Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Performance",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best R&B Song",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Editing",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: American Music Award for Tour of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Video of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Pop Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Direction",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Cinematography",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Editing",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Choreography",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Female Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Long Form Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 350.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q36153",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Progressive R&B Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Music Video",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: American Music Award for Tour of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Cinematography",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: MTV Video Music Award for Best Art Direction",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 355.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q36153",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Progressive R&B Album",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Favorite Soul/R&B Female Artist",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: GLAAD Vanguard Award",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at High School for the Performing and Visual Arts",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Alief Elsik High School",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Billboard Millennium Award",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Mathew Knowles",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Tina Knowles",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bel Air",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Ivana Chubbuck",
+   "source": "https://www.wikidata.org/wiki/Q36153"
+  }
+ ]
+}

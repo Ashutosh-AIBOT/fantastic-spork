@@ -1,0 +1,100 @@
+{
+ "name": "Daphne Koller",
+ "role": "Co-founder of Coursera",
+ "country": "Israel",
+ "wikidata": "Q11755",
+ "wikipedia": "Daphne Koller",
+ "about": "Daphne Koller is an Israeli-American computer scientist. She was a professor in the department of computer science at Stanford University and a MacArthur Foundation fellowship recipient. She is one of the founders of Coursera, an online education platform. Her general research area is artificial intelligence and its applications in the biomedical sciences. Koller was featured in a 2004 article by MIT Technology Review titled \"10 Emerging Technologies That Will Change Your World\" concerning the topic of Bayesian machine learning.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Daphne_Koller",
+ "handles": {
+  "website": "http://ai.stanford.edu/~koller/",
+  "x": "DaphneKoller"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: IJCAI Computers and Thought Award",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: AAAI Fellow",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Continuing Bass University Fellow in Undergraduate Education",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: ACM Prize in Computing",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: ISCB Fellow",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: ACM-AAAI Allen Newell Award",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "kind": "business",
+   "title": "Role: professor",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Dov Koller",
+   "source": "https://www.wikidata.org/wiki/Q11755"
+  }
+ ]
+}

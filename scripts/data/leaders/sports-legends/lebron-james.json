@@ -1,0 +1,396 @@
+{
+ "name": "LeBron James",
+ "role": "Basketball player",
+ "country": "USA",
+ "wikidata": "Q36159",
+ "wikipedia": "LeBron James",
+ "about": "LeBron Raymone James is an American professional basketball player who plays as a forward for the Philadelphia 76ers of the National Basketball Association (NBA). Nicknamed \"King James\", he is the NBA's all-time leading scorer and has won four NBA championships from 10 NBA Finals appearances, including eight consecutive appearances between 2011 and 2018. He has won three Olympic gold medals as a member of the U.S. national team. James is widely regarded as one of the greatest basketball players of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/LeBron_James",
+ "handles": {
+  "website": "https://www.lebronjames.com/",
+  "x": "KingJames",
+  "instagram": "kingjames",
+  "facebook": "LeBron"
+ },
+ "timeline": [
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Born in Akron",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 1999,
+   "kind": "study",
+   "title": "Studied at St. Vincent–St. Mary High School (1999–2003)",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Ohio Mr. Basketball",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Ohio Mr. Basketball",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Naismith Prep Player of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Ohio Mr. Basketball",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: NBA Rookie of the Year Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: NBA All-Rookie Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Best Breakthrough Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Sports Illustrated Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Best Championship Performance ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NBA Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NBA All-Defensive Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: BET Award for Athlete of the Century",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Best Championship Performance ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Best Male Athlete ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Bill Russell NBA Finals Most Valuable Player Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Best NBA Player ESPY Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Married Savannah Brinson",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: All-NBA Team",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Sports Illustrated Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: J. Walter Kennedy Citizenship Award",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Sports Illustrated Sportsperson of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Associated Press Athlete of the Year",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Golden Raspberry Award for Worst Actor",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Buchtel High School",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Anthony McClelland",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Gloria James",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Akron",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Coconut Grove",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brentwood",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Beverly Hills",
+   "source": "https://www.wikidata.org/wiki/Q36159"
+  }
+ ]
+}

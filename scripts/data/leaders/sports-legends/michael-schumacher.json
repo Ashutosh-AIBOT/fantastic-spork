@@ -1,0 +1,113 @@
+{
+ "name": "Michael Schumacher",
+ "role": "Formula One driver",
+ "country": "Germany",
+ "wikidata": "Q9671",
+ "wikipedia": "Michael Schumacher",
+ "about": "Michael Schumacher is a German former racing driver who competed in Formula One from 1991 to 2006 and from 2010 to 2012. Schumacher won a record-setting seven Formula One World Drivers' Championship titles, tied by Lewis Hamilton in 2020, and—at the time of his retirement—held the records for most wins (91), pole positions (68), and podium finishes (155), while he maintains the record for most fastest laps (77), among others.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Michael_Schumacher",
+ "handles": {
+  "website": "https://michael-schumacher.de",
+  "youtubeChannelId": "UCXzRe4ayusF4IOSqEV-WGcA",
+  "x": "schumacher",
+  "instagram": "michaelschumacher",
+  "facebook": "michaelschumacherofficial"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Born in Hürth",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: German Sportspersonality of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Married Corinna Schumacher",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Silbernes Lorbeerblatt",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Commander of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: L'Équipe Champion of Champions",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: German Sportspersonality of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Laureus World Sports Award for Sportsman of the Year",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Sports",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: honorary citizen of Sarajevo",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: State Prize of North Rhine-Westphalia",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at UNICEF",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "kind": "business",
+   "title": "Role: UNICEF Goodwill Ambassador",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Germany's Sports Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q9671"
+  }
+ ]
+}

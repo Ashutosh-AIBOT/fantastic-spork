@@ -1,0 +1,91 @@
+{
+ "name": "Ken Robinson",
+ "role": "Education speaker",
+ "country": "UK",
+ "wikidata": "Q718012",
+ "wikipedia": "Ken Robinson (educationalist)",
+ "about": "Sir Kenneth Robinson was a British author, speaker and professor of education sciences. He served as director of Arts in Schools project from 1985 to 1989, then professor of arts education at the University of Warwick until 2001, and as professor emeritus after leaving the university. In 2003, he was knighted for services to the arts.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ken_Robinson_(educationalist)",
+ "handles": {
+  "website": "https://sirkenrobinson.com",
+  "x": "sirkenrobinson"
+ },
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in Liverpool",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary doctorate",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: George Peabody Medal",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Leeds",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of London",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Liverpool Collegiate School",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Wade Deacon High School",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bretton Hall College",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Warwick",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Hong Kong Academy for Performing Arts",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Government of Singapore",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q718012"
+  }
+ ]
+}

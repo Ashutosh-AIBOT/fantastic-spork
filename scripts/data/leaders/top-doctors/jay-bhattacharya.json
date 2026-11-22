@@ -1,0 +1,47 @@
+{
+ "name": "Jay Bhattacharya",
+ "role": "Physician and health economist",
+ "country": "India",
+ "wikidata": "Q59748007",
+ "wikipedia": "Jay Bhattacharya",
+ "about": "Jayanta Bhattacharya is an American health economist, trained as a physician, who has served as the 18th director of the National Institutes of Health since 2025. Bhattacharya additionally served as the acting director of the Centers for Disease Control and Prevention in 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jay_Bhattacharya",
+ "handles": {
+  "website": "http://www.stanford.edu/~jay",
+  "x": "DrJBhattacharya",
+  "linkedin": "jbhattacharya"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Kolkata",
+   "source": "https://www.wikidata.org/wiki/Q59748007"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at RAND Corporation (1998–2001)",
+   "source": "https://www.wikidata.org/wiki/Q59748007"
+  },
+  {
+   "year": 2001,
+   "kind": "business",
+   "title": "Worked at Stanford University (from 2001)",
+   "source": "https://www.wikidata.org/wiki/Q59748007"
+  },
+  {
+   "year": 2025,
+   "kind": "business",
+   "title": "Role: Director of the National Institutes of Health (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q59748007"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q59748007"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "name": "Craig Venter",
+ "role": "Genome sequencing pioneer",
+ "country": "USA",
+ "wikidata": "Q311003",
+ "wikipedia": "J. Craig Venter",
+ "about": "John Craig Venter was an American geneticist and businessman. He is known for having led one of the first draft sequences of the human genome and led the first team to transfect a cell with a synthetic chromosome. Venter founded Celera Genomics, the Institute for Genomic Research (TIGR) and the J. Craig Venter Institute (JCVI). He was the co-founder of Human Longevity Inc., and Synthetic Genomics.",
+ "aboutSource": "https://en.wikipedia.org/wiki/J._Craig_Venter",
+ "handles": {
+  "x": "jcventer",
+  "bluesky": "jcv.bsky.social"
+ },
+ "timeline": [
+  {
+   "year": 1946,
+   "kind": "life",
+   "title": "Born in Salt Lake City",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Married Barbara Rae-Venter",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 1975,
+   "kind": "study",
+   "title": "Studied at University of California, San Diego",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Newcomb Cleveland Prize",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: King Faisal Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Gabbay Award",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Biotechnology Heritage Award",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: J. Allyn Taylor International Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Paul Ehrlich and Ludwig Darmstaedter Prize",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: honorary doctor of Royal Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: NAS Award for the Industrial Application of Science",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Debrecen Award for Molecular Medicine",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Nierenberg Prize",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Golden Eurydice Award",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Kistler Prize",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Leeuwenhoek Medal",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Mills High School",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at College of San Mateo",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University at Buffalo",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Claire M. Fraser",
+   "source": "https://www.wikidata.org/wiki/Q311003"
+  }
+ ]
+}

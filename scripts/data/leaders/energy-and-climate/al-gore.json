@@ -1,0 +1,255 @@
+{
+ "name": "Al Gore",
+ "role": "Climate campaigner, Nobel Peace Prize",
+ "country": "USA",
+ "wikidata": "Q19673",
+ "wikipedia": "Al Gore",
+ "about": "",
+ "aboutSource": "https://en.wikipedia.org/wiki/Al_Gore",
+ "handles": {
+  "website": "https://algore.com",
+  "youtubeChannelId": "UCdRi75xAXZMjpu7ZhZGvz8A",
+  "x": "algore",
+  "instagram": "algore",
+  "facebook": "algore"
+ },
+ "timeline": [
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Born in Washington, D.C.",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Married Tipper Gore",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1977,
+   "kind": "business",
+   "title": "Role: United States representative (1977–1979)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Role: United States representative (1979–1981)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1981,
+   "kind": "business",
+   "title": "Role: United States representative (1981–1983)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1983,
+   "kind": "business",
+   "title": "Role: United States representative (1983–1985)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Role: United States senator (1985–1987)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1987,
+   "kind": "business",
+   "title": "Role: United States senator (1987–1989)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1989,
+   "kind": "business",
+   "title": "Role: United States senator (1989–1991)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1991,
+   "kind": "business",
+   "title": "Role: United States senator (1991–1993)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1993,
+   "kind": "business",
+   "title": "Role: Vice President of the United States (1993–2001)",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: James Madison Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Webby Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Umweltmedienpreis",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for International Cooperation",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Champions of the Earth",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: John Muir Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: International Emmy Founders Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Dan David Prize",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Adam Mickiewicz University in Poznań",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Giuseppe Motta Medal",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Roger Revelle Prize",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Internet Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Vanderbilt University",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Defense Information School",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Albans School",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Vanderbilt University Divinity School",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "business",
+   "title": "Role: board member",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: James Parks Morton Interfaith Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NAACP Image Award – Chairman's Award",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Bar-Ilan University",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hebrew University of Jerusalem",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Defense Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the École polytechnique fédérale de Lausanne",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Albert Gore Sr.",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Pauline LaFon Gore",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rancho Mirage",
+   "source": "https://www.wikidata.org/wiki/Q19673"
+  }
+ ]
+}

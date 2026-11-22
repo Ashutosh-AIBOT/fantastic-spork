@@ -1,0 +1,51 @@
+{
+ "name": "Charles Dickens",
+ "role": "Author of Oliver Twist",
+ "country": "UK",
+ "wikidata": "Q5686",
+ "wikipedia": "Charles Dickens",
+ "about": "Charles John Huffam Dickens was an English writer and journalist. He created some of literature's best-known fictional characters, and is regarded by many as the greatest novelist of the Victorian era. His works enjoyed unprecedented popularity during his lifetime and, by the 20th century, critics and scholars had recognised him as a literary genius. His novels and short stories are widely read today.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Charles_Dickens",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1812,
+   "kind": "life",
+   "title": "Born in Landport",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  },
+  {
+   "year": 1836,
+   "kind": "life",
+   "title": "Married Catherine Dickens",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Arts",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  },
+  {
+   "kind": "life",
+   "title": "Father: John Dickens",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Elizabeth Dickens",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Charles Dickens Museum",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Tavistock House",
+   "source": "https://www.wikidata.org/wiki/Q5686"
+  }
+ ]
+}

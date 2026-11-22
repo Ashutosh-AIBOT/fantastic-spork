@@ -1,0 +1,64 @@
+{
+ "name": "Shreya Ghoshal",
+ "role": "Playback singer",
+ "country": "India",
+ "wikidata": "Q2050788",
+ "wikipedia": "Shreya Ghoshal",
+ "about": "Shreya Ghoshal is an Indian playback singer. Noted for her wide vocal range and versatility, she is cited as one of the most prolific and influential singers of India. She has recorded songs for films and albums in various Indian languages, receiving numerous accolades, including five National Film Awards, four Kerala State Film Awards, two Tamil Nadu State Film Awards, two BFJA Awards, seven Filmfare Awards and ten Filmfare Awards South.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shreya_Ghoshal",
+ "handles": {
+  "website": "http://www.shreyaghoshal.com",
+  "youtubeChannelId": "UCcL78rRNuUQ8t7Dx4CLmRqA",
+  "x": "shreyaghoshal",
+  "instagram": "shreyaghoshal",
+  "facebook": "shreyaghoshal",
+  "tiktok": "shreyaghoshal_"
+ },
+ "timeline": [
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Born in Durgapur",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: National Film Award for Best Female Playback Singer",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: National Film Award for Best Female Playback Singer",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at SIES College of Arts, Science, and Commerce",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Atomic Energy Central School",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Filmfare Awards South",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Filmfare RD Burman Award for New Music Talent",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q2050788"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "name": "Eugene Cernan",
+ "role": "Last person on the Moon",
+ "country": "USA",
+ "wikidata": "Q158486",
+ "wikipedia": "Gene Cernan",
+ "about": "Eugene Andrew Cernan was an American astronaut, naval aviator, electrical engineer, aeronautical engineer, and fighter pilot. As of 2026, he is the last person to walk on the Moon.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Gene_Cernan",
+ "handles": {
+  "website": "http://www.genecernan.com"
+ },
+ "timeline": [
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Born in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 1973,
+   "kind": "life",
+   "title": "Award: NASA Distinguished Service Medal",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of the White Double Cross",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: honorary doctor of Comenius University",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: National Aviation Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Washington Award",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Slovak University of Technology in Bratislava",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Wright Brothers Memorial Trophy",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Purdue University",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Naval Postgraduate School",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at National Aeronautics and Space Administration",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Distinguished Flying Cross",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  },
+  {
+   "kind": "life",
+   "title": "Award: United States Astronaut Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q158486"
+  }
+ ]
+}

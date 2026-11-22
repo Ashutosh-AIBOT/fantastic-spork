@@ -1,0 +1,72 @@
+{
+ "name": "Shiv Nadar",
+ "role": "Founder of HCL",
+ "country": "India",
+ "wikidata": "Q3522726",
+ "wikipedia": "Shiv Nadar",
+ "about": "Shiv Nadar is an Indian billionaire businessman and philanthropist. He is the founder and chairman of HCL Technologies, and is chairman of the Shiv Nadar Foundation. Nadar founded HCL in 1976 and transformed the IT hardware company into an IT enterprise over the next three decades.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shiv_Nadar",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Born in Thoothukudi",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 14.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q3522726",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at PSG College of Technology",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at American College, Madurai",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Town Higher Secondary School",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Madurai Kamaraj University",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Kiran Nadar",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Sivasubramaniya Nadar",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Vamasundari Devi",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q3522726"
+  }
+ ]
+}

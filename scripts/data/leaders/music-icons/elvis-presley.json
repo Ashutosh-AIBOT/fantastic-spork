@@ -1,0 +1,92 @@
+{
+ "name": "Elvis Presley",
+ "role": "Singer",
+ "country": "USA",
+ "wikidata": "Q303",
+ "wikipedia": "Elvis Presley",
+ "about": "Elvis Aaron Presley was an American singer and actor. Referred to as the \"King of Rock and Roll\", he is widely regarded as one of the most culturally significant figures of the 20th century. Presley's energetic and sexually provocative performance style, combined with a mixture of influences across color lines during a transformative era in race relations, brought both great success and initial controversy.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Elvis_Presley",
+ "handles": {
+  "website": "https://elvisthemusic.com",
+  "youtubeChannelId": "UChgxarBUCnPJV871-46bJ2g",
+  "x": "ElvisPresley",
+  "instagram": "elvis",
+  "facebook": "elvis"
+ },
+ "timeline": [
+  {
+   "year": 1935,
+   "kind": "life",
+   "title": "Born in Tupelo",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "year": 1953,
+   "kind": "study",
+   "title": "Studied at Humes Preparatory Academy Middle School",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Married Priscilla Presley",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "year": 1971,
+   "kind": "life",
+   "title": "Award: Grammy Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: honorary citizen of Budapest",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Gospel Music Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grammy Awards",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Vernon Presley",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Gladys Presley",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Graceland",
+   "source": "https://www.wikidata.org/wiki/Q303"
+  }
+ ]
+}

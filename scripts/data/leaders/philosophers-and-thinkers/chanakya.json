@@ -1,0 +1,25 @@
+{
+ "name": "Chanakya",
+ "role": "Author of the Arthashastra",
+ "country": "India",
+ "wikidata": "Q9045",
+ "wikipedia": "Chanakya",
+ "about": "Chanakya, according to legendary narratives preserved in various traditions dating from the 4th to 11th century CE, was a Brahmin who assisted the first Mauryan emperor Chandragupta in his rise to power and the establishment of the Maurya Empire. According to these narratives, Chanakya served as the chief adviser and prime minister to both emperors Chandragupta Maurya and his son Bindusara.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Chanakya",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 375,
+   "kind": "life",
+   "title": "Born in Taxila",
+   "source": "https://www.wikidata.org/wiki/Q9045"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Role: professor",
+   "source": "https://www.wikidata.org/wiki/Q9045"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "name": "Larry Ellison",
+ "role": "Co-founder of Oracle",
+ "country": "USA",
+ "wikidata": "Q92759",
+ "wikipedia": "Larry Ellison",
+ "about": "Lawrence Joseph Ellison is an American businessman. He co-founded the technology company Oracle Corporation, serving as its CEO from 1977 to 2014, and as its CTO and executive chairman since 2014. He remains the single largest shareholder of Oracle and of the mass media and entertainment conglomerate Skydance, which is managed by his son David Ellison. According to Forbes, as of early 2026, Ellison's estimated net worth is $201–203 billion, making him the world's sixth-richest person.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Larry_Ellison",
+ "handles": {
+  "website": "https://www.oracle.com/corporate/executives/larry-ellison/",
+  "x": "larryellison"
+ },
+ "timeline": [
+  {
+   "year": 1944,
+   "kind": "life",
+   "title": "Born in The Bronx",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 1962,
+   "kind": "study",
+   "title": "Studied at University of Illinois Urbana-Champaign (1962–1964)",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 1964,
+   "kind": "study",
+   "title": "Studied at University of Chicago (1964–1966)",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 1967,
+   "kind": "life",
+   "title": "Married Adda Quinn",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 1977,
+   "kind": "business",
+   "title": "Role: chief executive officer (1977–2014)",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Married Nancy Wheeler Jenkins",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Married Barbara Boothe",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Married Melanie Craft",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: board member (2018–2022)",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 62.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q92759",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at South Shore High School",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Amdahl Corporation",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ampex",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief technology officer",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chairperson",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Florence Spellman",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Malibu",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Woodside",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in South Shore",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lanai",
+   "source": "https://www.wikidata.org/wiki/Q92759"
+  }
+ ]
+}

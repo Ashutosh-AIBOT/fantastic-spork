@@ -1,0 +1,52 @@
+{
+ "name": "Brian Chesky",
+ "role": "Co-founder and CEO of Airbnb",
+ "country": "USA",
+ "wikidata": "Q4963341",
+ "wikipedia": "Brian Chesky",
+ "about": "Brian Joseph Chesky is an American businessman, industrial designer, and the co-founder and CEO of Airbnb. Chesky is the 290th richest person in the world according to Forbes, with a net worth of $9.2 billion, largely due to his 10 percent ownership stake in Airbnb.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Brian_Chesky",
+ "handles": {
+  "x": "bchesky",
+  "instagram": "bchesky",
+  "facebook": "Brian Chesky"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Born in Niskayuna",
+   "source": "https://www.wikidata.org/wiki/Q4963341"
+  },
+  {
+   "year": 2008,
+   "kind": "business",
+   "title": "Worked at Airbnb (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q4963341"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 9.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4963341",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Rhode Island School of Design",
+   "source": "https://www.wikidata.org/wiki/Q4963341"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Niskayuna High School",
+   "source": "https://www.wikidata.org/wiki/Q4963341"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q4963341"
+  }
+ ]
+}

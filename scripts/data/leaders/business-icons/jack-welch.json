@@ -1,0 +1,59 @@
+{
+ "name": "Jack Welch",
+ "role": "Former CEO of General Electric",
+ "country": "USA",
+ "wikidata": "Q355314",
+ "wikipedia": "Jack Welch",
+ "about": "John \"Jack\" Francis Welch Jr. was an American business executive. He was chairman and CEO of General Electric (GE) between 1981 and 2001. During his 20-year tenure, GE's market value grew from $14 billion to $600 billion, and he has frequently been cited as one of the greatest chief executives of the twentieth century.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jack_Welch",
+ "handles": {
+  "website": "http://www.welchway.com/",
+  "x": "jack_welch"
+ },
+ "timeline": [
+  {
+   "year": 1935,
+   "kind": "life",
+   "title": "Born in Peabody",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Married Suzy Welch",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Illinois Urbana-Champaign",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Massachusetts Amherst",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Salem High School",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at MIT Sloan School of Management",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Boston",
+   "source": "https://www.wikidata.org/wiki/Q355314"
+  }
+ ]
+}

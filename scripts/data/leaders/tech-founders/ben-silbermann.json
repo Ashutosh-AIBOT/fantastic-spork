@@ -1,0 +1,39 @@
+{
+ "name": "Ben Silbermann",
+ "role": "Co-founder of Pinterest",
+ "country": "USA",
+ "wikidata": "Q4273954",
+ "wikipedia": "Ben Silbermann",
+ "about": "Ben Silbermann is an American Internet entrepreneur. He is the co-founder and executive chairman of Pinterest, a visual discovery engine which lets users organize images, links, recipes and other things.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ben_Silbermann",
+ "handles": {
+  "x": "8en",
+  "instagram": "bens",
+  "facebook": "Ben Silbermann"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Born in Des Moines",
+   "source": "https://www.wikidata.org/wiki/Q4273954"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Yale College",
+   "source": "https://www.wikidata.org/wiki/Q4273954"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Theodore Roosevelt High School",
+   "source": "https://www.wikidata.org/wiki/Q4273954"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Morse College",
+   "source": "https://www.wikidata.org/wiki/Q4273954"
+  }
+ ]
+}

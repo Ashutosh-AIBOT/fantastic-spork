@@ -1,0 +1,63 @@
+{
+ "name": "Brendan Eich",
+ "role": "Creator of JavaScript",
+ "country": "USA",
+ "wikidata": "Q92648",
+ "wikipedia": "Brendan Eich",
+ "about": "Brendan Eich is an American computer programmer and technology executive. He created the JavaScript programming language and co-founded the Mozilla project, the Mozilla Foundation, and the Mozilla Corporation. He served as the Mozilla Corporation's chief technical officer before he was appointed chief executive officer, but resigned shortly after his appointment due to pressure over his opposition to same-sex marriage. He subsequently became the cofounder and CEO of Brave browser.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Brendan_Eich",
+ "handles": {
+  "website": "https://brendaneich.com/",
+  "github": "BrendanEich",
+  "x": "BrendanEich",
+  "mastodon": "BrendanEich@mastodon.social"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born in Pittsburgh",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Role: chief technology officer (2005–2014)",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: chief executive officer (2014–2014)",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Illinois Urbana-Champaign",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Santa Clara University",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Ellwood P. Cubberley High School",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Mozilla Corporation",
+   "source": "https://www.wikidata.org/wiki/Q92648"
+  }
+ ]
+}

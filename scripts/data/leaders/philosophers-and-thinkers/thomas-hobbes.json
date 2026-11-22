@@ -1,0 +1,55 @@
+{
+ "name": "Thomas Hobbes",
+ "role": "Social contract theory",
+ "country": "UK",
+ "wikidata": "Q37621",
+ "wikipedia": "Thomas Hobbes",
+ "about": "Thomas Hobbes was an English philosopher and political theorist, best known for his 1651 book Leviathan, in which he expounds an influential formulation of social contract theory. He is considered to be one of the founders of modern political philosophy.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Thomas_Hobbes",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1588,
+   "kind": "life",
+   "title": "Born in Westport",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  },
+  {
+   "year": 1603,
+   "kind": "study",
+   "title": "Studied at University of Oxford (1603–1608)",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  },
+  {
+   "year": 1608,
+   "kind": "study",
+   "title": "Studied at Magdalen College",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  },
+  {
+   "year": 1608,
+   "kind": "business",
+   "title": "Worked at William Cavendish, 1st Duke of Newcastle (1608–1628)",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  },
+  {
+   "year": 1628,
+   "kind": "business",
+   "title": "Worked at Sir Gervase Clifton, 1st Baronet (1628–1631)",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  },
+  {
+   "year": 1631,
+   "kind": "business",
+   "title": "Worked at William Cavendish, 3rd Earl of Devonshire (1631–1642)",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  },
+  {
+   "year": 1653,
+   "kind": "business",
+   "title": "Worked at William Cavendish, 3rd Earl of Devonshire (1653–1679)",
+   "source": "https://www.wikidata.org/wiki/Q37621"
+  }
+ ],
+ "facts": []
+}

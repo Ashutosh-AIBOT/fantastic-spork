@@ -1,0 +1,45 @@
+{
+ "name": "Chris Larsen",
+ "role": "Co-founder of Ripple",
+ "country": "USA",
+ "wikidata": "Q19864583",
+ "wikipedia": "Chris Larsen",
+ "about": "Christian Larsen is an American business executive and angel investor best known for co-founding several Silicon Valley technology startups, including one based on peer to peer lending. In 1996, he co-founded the online mortgage lender E-Loan, and during his tenure as CEO E-Loan became the first company to freely provide consumers' FICO credit scores. By 2000, E-Loan's market value was estimated at $1 billion In 2005, Larsen left the company when it was sold to Banco Popular. In 2006, he co-founded Prosper Marketplace and was CEO until 2012. Later in 2012, he co-founded the company Ripple Labs, Inc., which developed Ripple, software that enables the instant and direct transfer of money between two parties.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Chris_Larsen",
+ "handles": {
+  "x": "chrislarsensf",
+  "instagram": "lmsjetman"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q19864583"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 11.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19864583",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford Graduate School of Business",
+   "source": "https://www.wikidata.org/wiki/Q19864583"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at San Francisco State University",
+   "source": "https://www.wikidata.org/wiki/Q19864583"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ripple",
+   "source": "https://www.wikidata.org/wiki/Q19864583"
+  }
+ ]
+}

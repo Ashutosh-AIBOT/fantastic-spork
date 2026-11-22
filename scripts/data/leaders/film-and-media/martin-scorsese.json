@@ -1,0 +1,305 @@
+{
+ "name": "Martin Scorsese",
+ "role": "Film director",
+ "country": "USA",
+ "wikidata": "Q41148",
+ "wikipedia": "Martin Scorsese",
+ "about": "Martin Charles Scorsese is an American filmmaker. One of the major figures of the New Hollywood era, he is widely considered one of the greatest and most influential directors in the history of cinema. He has received numerous accolades including an Academy Award, four British Academy Film Awards, three Emmy Awards, a Grammy Award, and three Golden Globes. Scorsese has also been honored with the AFI Life Achievement Award in 1997, the Film Society of Lincoln Center tribute in 1998, the Kennedy Center Honor in 2007, the Golden Globe Cecil B. DeMille Award in 2010, and the BAFTA Fellowship in 2012. Five of his films have been inducted into the National Film Registry by the Library of Congress as \"culturally, historically or aesthetically significant\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Martin_Scorsese",
+ "handles": {
+  "instagram": "martinscorsese_",
+  "facebook": "scorsese"
+ },
+ "timeline": [
+  {
+   "year": 1942,
+   "kind": "life",
+   "title": "Born in Queens",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Married Laraine Marie Brennan",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Award: Palme d'Or",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1976,
+   "kind": "life",
+   "title": "Married Julia Cameron",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1979,
+   "kind": "life",
+   "title": "Married Isabella Rossellini",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Married Barbara De Fina",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Cannes Best Director Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Silver Lion",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Adapted Screenplay",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: BAFTA Award for Best Direction",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Britannia Awards",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Golden Bear",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: AFI Life Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Light of Truth Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Married Helen Schermerhorn Morris",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Honorary César",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Dallas-Fort Worth Film Critics Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Grammy Award for Best Music Film",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Dallas-Fort Worth Film Critics Association Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Academy Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Golden Globe Cecil B. DeMille Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Golden Globe Award for Best Director",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Directing for a Drama Series",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: BAFTA Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Praemium Imperiale",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for the Arts",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Honorary Golden Bear",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at New York University Tisch School of the Arts",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cardinal Hayes High School",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at New York University",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "business",
+   "title": "Role: President of the Jury at the Cannes Festival",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Directors Guild of America Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Library of Congress Living Legend",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate from Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: National Board of Review Award for Best Film",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: star on Hollywood Walk of Fame",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Evelyn F. Burkey Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: The George Pal Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Award: David di Donatello Award for Lifetime Achievement",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Charles Scorsese",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Catherine Scorsese",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Haig P. Manoogian",
+   "source": "https://www.wikidata.org/wiki/Q41148"
+  }
+ ]
+}

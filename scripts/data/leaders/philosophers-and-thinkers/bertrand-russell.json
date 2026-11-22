@@ -1,0 +1,172 @@
+{
+ "name": "Bertrand Russell",
+ "role": "Logic, analytic philosophy",
+ "country": "UK",
+ "wikidata": "Q33760",
+ "wikipedia": "Bertrand Russell",
+ "about": "Bertrand Arthur William Russell, 3rd Earl Russell, was an English mathematician, philosopher, and social critic.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bertrand_Russell",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1872,
+   "kind": "life",
+   "title": "Born in Trellech",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1890,
+   "kind": "study",
+   "title": "Studied at Trinity College (1890–1894)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1894,
+   "kind": "life",
+   "title": "Married Alys Pearsall Smith",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1895,
+   "kind": "study",
+   "title": "Studied at Frederick William University Berlin (1895–1895)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1896,
+   "kind": "business",
+   "title": "Worked at London School of Economics and Political Science (1896–1899)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1899,
+   "kind": "business",
+   "title": "Worked at Trinity College (1899–1916)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1908,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1921,
+   "kind": "life",
+   "title": "Married Dora Russell",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1931,
+   "kind": "business",
+   "title": "Role: member of the House of Lords (1931–1970)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: De Morgan Medal",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Award: Sylvester Medal",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Married Patricia Russell, Countess Russell",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1938,
+   "kind": "business",
+   "title": "Worked at University of Chicago (1938–1939)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1939,
+   "kind": "business",
+   "title": "Worked at University of California, Los Angeles (1939–1940)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1941,
+   "kind": "business",
+   "title": "Worked at Barnes Foundation (1941–1942)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1944,
+   "kind": "business",
+   "title": "Worked at Trinity College (1944–1970)",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Aix-Marseille",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1952,
+   "kind": "life",
+   "title": "Married Edith Finch Russell",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Kalinga Prize",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Award: Sonning Prize",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: Jerusalem Prize",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Medal Carl von Ossietzky",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "kind": "life",
+   "title": "Father: John Russell, Viscount Amberley",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Katharine Russell, Viscountess Amberley",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  },
+  {
+   "kind": "study",
+   "title": "Student of George Frederick Stout",
+   "source": "https://www.wikidata.org/wiki/Q33760"
+  }
+ ]
+}

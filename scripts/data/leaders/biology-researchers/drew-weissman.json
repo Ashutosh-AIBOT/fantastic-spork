@@ -1,0 +1,142 @@
+{
+ "name": "Drew Weissman",
+ "role": "mRNA technology researcher, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q88608402",
+ "wikipedia": "Drew Weissman",
+ "about": "Drew Weissman is a Nobel Prize winning American physician and immunologist known for his contributions to RNA biology.\nWeissman is the inaugural Roberts Family Professor in Vaccine Research, director of the Penn Institute for RNA Innovation, and professor of medicine at the Perelman School of Medicine at the University of Pennsylvania (Penn).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Drew_Weissman",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Lexington",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at Brandeis University",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at Boston University",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Rosenstiel Award",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Louisa Gross Horwitz Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Lasker-DeBakey Clinical Medical Research Award",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Dr. Paul Janssen Award for Biomedical Research",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: William B. Coley Award",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Jessie Stevenson Kovalenko Medal",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Perelman School of Medicine at the University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Cameron Prize of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q88608402"
+  }
+ ]
+}

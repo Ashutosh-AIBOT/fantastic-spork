@@ -1,0 +1,35 @@
+{
+ "name": "Margaret Hamilton",
+ "role": "Apollo flight software lead",
+ "country": "USA",
+ "wikidata": "Q257756",
+ "wikipedia": "Margaret Hamilton (actress)",
+ "about": "Margaret Brainard Hamilton was an American actress, vaudevillian and educator, whose fifty-year career in entertainment spanned theater, film, radio and television. She often played villains and is best known to modern audiences for her portrayal of the Wicked Witch of the West and her Kansas counterpart Almira Gulch in the 1939 MGM film The Wizard of Oz.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Margaret_Hamilton_(actress)",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1902,
+   "kind": "life",
+   "title": "Born in Cleveland",
+   "source": "https://www.wikidata.org/wiki/Q257756"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Wheelock College",
+   "source": "https://www.wikidata.org/wiki/Q257756"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Walter James Jones Hamilton",
+   "source": "https://www.wikidata.org/wiki/Q257756"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Margaret Hamilton House",
+   "source": "https://www.wikidata.org/wiki/Q257756"
+  }
+ ]
+}

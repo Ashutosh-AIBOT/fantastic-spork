@@ -1,0 +1,57 @@
+{
+ "name": "Vivek Murthy",
+ "role": "Physician, US Surgeon General",
+ "country": "UK",
+ "wikidata": "Q15177638",
+ "wikipedia": "Vivek Murthy",
+ "about": "Vivek Hallegere Murthy is an American physician and a former vice admiral in the United States Public Health Service Commissioned Corps, who served as the 19th and 21st surgeon general of the United States from 2015 to 2017 and again from 2021 to 2025, under Presidents Barack Obama, Donald Trump, and Joe Biden. Murthy is the first surgeon general of Indian descent, and during his first term as surgeon general was the youngest active duty flag officer in federal uniformed service.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vivek_Murthy",
+ "handles": {
+  "website": "https://www.vivekmurthy.com/",
+  "x": "vivek_murthy",
+  "instagram": "drvivekmurthy",
+  "facebook": "DrVivekMurthy"
+ },
+ "timeline": [
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Born in Huddersfield",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  },
+  {
+   "year": 2014,
+   "kind": "business",
+   "title": "Role: Surgeon General of the United States (2014–2017)",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Married Alice Chen",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale School of Management",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yale School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Miami Palmetto High School",
+   "source": "https://www.wikidata.org/wiki/Q15177638"
+  }
+ ]
+}

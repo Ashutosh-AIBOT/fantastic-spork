@@ -1,0 +1,49 @@
+{
+ "name": "Sunita Narain",
+ "role": "Environmentalist, Centre for Science and Environment",
+ "country": "India",
+ "wikidata": "Q2722841",
+ "wikipedia": "Sunita Narain",
+ "about": "Sunita Narain is an Indian environmentalist and political activist known for her work on sustainable development and environmental policy. She is the director general of the India-based research organisation Centre for Science and Environment, director of the Society for Environmental Communications, and editor of the magazine Down To Earth.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sunita_Narain",
+ "handles": {
+  "x": "sunitanar"
+ },
+ "timeline": [
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Born in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q2722841"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Chameli Devi Jain Award for Outstanding Women Mediaperson",
+   "source": "https://www.wikidata.org/wiki/Q2722841"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Edinburgh Medal",
+   "source": "https://www.wikidata.org/wiki/Q2722841"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Delhi",
+   "source": "https://www.wikidata.org/wiki/Q2722841"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Shri",
+   "source": "https://www.wikidata.org/wiki/Q2722841"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q2722841"
+  }
+ ]
+}

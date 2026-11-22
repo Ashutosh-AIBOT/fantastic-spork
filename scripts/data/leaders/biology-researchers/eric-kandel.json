@@ -1,0 +1,233 @@
+{
+ "name": "Eric Kandel",
+ "role": "Neuroscientist, memory research, Nobel laureate",
+ "country": "Austria",
+ "wikidata": "Q155529",
+ "wikipedia": "Eric Kandel",
+ "about": "Eric Richard Kandel is an Austrian-born American medical doctor who specialized in psychiatry. He was also a neuroscientist and a professor of biochemistry and biophysics at the College of Physicians and Surgeons at Columbia University. He was a recipient of the 2000 Nobel Prize in Physiology or Medicine for his research on the physiological basis of memory storage in neurons. He shared the prize with Arvid Carlsson and Paul Greengard.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Eric_Kandel",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Born in Vienna",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Karl Spencer Lashley Award",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Albert Lasker Award for Basic Medical Research",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Rosenstiel Award",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Howard Crosby Warren Medal",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: NAS Award for Scientific Reviewing",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: National Medal of Science",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Robert J. and Claire Pasarow Foundation Award for Distinguished Contributions to Neuropsychiatric Research",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Bristol-Myers Squibb Award for Distinguished Achievement in Neuroscience Research",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: Jean-Louis Signoret Prize",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Ralph W. Gerard Prize",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physiology or Medicine",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Dr A.H. Heineken Prize for Medicine",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Thomas William Salmon Medal",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Austrian Decoration for Science and Art",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Viktor Frankl Award",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Vienna",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Great Immigrants Award",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of Honour for Services to the Republic of Austria",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Basel",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Grand Cross of Honor for Services to the Republic of Austria",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Erasmus Hall High School",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Grossman School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Yeshivah of Flatbush",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Denise Kandel",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q155529"
+  }
+ ]
+}

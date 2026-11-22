@@ -1,0 +1,90 @@
+{
+ "name": "Ray Kurzweil",
+ "role": "Inventor and futurist",
+ "country": "USA",
+ "wikidata": "Q298341",
+ "wikipedia": "Ray Kurzweil",
+ "about": "Raymond Kurzweil is an American computer scientist, author, entrepreneur, futurist, and inventor. He is involved in fields such as optical character recognition (OCR), text-to-speech synthesis, speech recognition technology and electronic keyboard instruments. He has written books on health technology, artificial intelligence (AI), transhumanism, the technological singularity, and futurism. Kurzweil is a prominent transhumanist who gives lectures about his optimistic outlook on the possibility of life extension via nanotechnology, robotics, and biotechnology.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ray_Kurzweil",
+ "handles": {
+  "website": "https://www.thekurzweillibrary.com/"
+ },
+ "timeline": [
+  {
+   "year": 1948,
+   "kind": "life",
+   "title": "Born in Queens",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Grace Murray Hopper Award",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: ACM Fellow",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Dickson Prize in Science",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Lemelson–MIT Prize",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Migel Medal",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Worked at Google (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Martin Van Buren High School",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Dickson Prize",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q298341"
+  }
+ ]
+}

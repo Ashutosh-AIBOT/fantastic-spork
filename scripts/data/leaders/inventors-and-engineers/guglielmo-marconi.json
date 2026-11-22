@@ -1,0 +1,211 @@
+{
+ "name": "Guglielmo Marconi",
+ "role": "Radio",
+ "country": "Italy",
+ "wikidata": "Q36488",
+ "wikipedia": "Guglielmo Marconi",
+ "about": "Guglielmo Giovanni Maria Marconi, 1st Marquess, was an Italian radio-frequency engineer, inventor, and politician known for his invention of a practical radio wave-based wireless telegraph system. This led to his being largely credited as the inventor of radio and sharing the 1909 Nobel Prize in Physics with Ferdinand Braun \"in recognition of their contributions to the development of wireless telegraphy.\"\nHis work laid the foundation for the development of radio, television, and all modern wireless communication systems.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Guglielmo_Marconi",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1874,
+   "kind": "life",
+   "title": "Born in Bologna",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1899,
+   "kind": "life",
+   "title": "Award: Vallauri Prize",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1901,
+   "kind": "life",
+   "title": "Award: Matteucci Medal",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1905,
+   "kind": "life",
+   "title": "Married Beatrice Marconi",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1909,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1912,
+   "kind": "life",
+   "title": "Award: Grand cross of the Civil Order of Alfonso XII",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1914,
+   "kind": "business",
+   "title": "Role: senator of the Kingdom of Italy (1914–1937)",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1914,
+   "kind": "life",
+   "title": "Award: Albert Medal",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1918,
+   "kind": "life",
+   "title": "Award: Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Award: IEEE Medal of Honor",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1923,
+   "kind": "life",
+   "title": "Award: John Fritz Medal",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1927,
+   "kind": "life",
+   "title": "Married Maria Cristina Bezzi-Scali",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1928,
+   "kind": "life",
+   "title": "Award: Medalla Plus Ultra",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1931,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Award: Wilhelm Exner Medal",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: New Jersey Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Bologna",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of St Andrews",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Royal Victorian Order",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Anna, 2nd class",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Arts",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Edison Medal",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Goethe Medal for Art and Science",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grand Officer of the Order of Saints Maurice and Lazarus",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Civil Order of Savoy",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight grand cross of the order of the crown of Italy",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit for Labour",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Inter-Allied Victory Medals",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Pius IX",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Sovereign Military Order of Malta",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Military Order of Saint James of the Sword",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Prince Danilo I",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Saint Anna",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Giuseppe Marconi",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Annie Jameson",
+   "source": "https://www.wikidata.org/wiki/Q36488"
+  }
+ ]
+}

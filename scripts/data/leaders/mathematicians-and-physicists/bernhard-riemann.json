@@ -1,0 +1,85 @@
+{
+ "name": "Bernhard Riemann",
+ "role": "Geometry and number theory",
+ "country": "Germany",
+ "wikidata": "Q42299",
+ "wikipedia": "Bernhard Riemann",
+ "about": "Georg Friedrich Bernhard Riemann was a German mathematician who made profound contributions to analysis, number theory, and differential geometry. In the field of real analysis, he is mostly known for the first rigorous formulation of the integral, the Riemann integral, and his work on Fourier series. His contributions to complex analysis include most notably the introduction of Riemann surfaces, breaking new ground in a natural, geometric treatment of complex analysis. His 1859 paper on the prime-counting function, containing the original statement of the Riemann hypothesis, is regarded as a foundational paper of analytic number theory. Through his pioneering contributions to differential geometry, Riemann laid the foundations of the mathematics of general relativity. He is considered by many to be one of the greatest mathematicians of all time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bernhard_Riemann",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1826,
+   "kind": "life",
+   "title": "Born in Jameln",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "year": 1840,
+   "kind": "study",
+   "title": "Studied at Kaiser-Wilhelm-Gymnasium (1840–1842)",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "year": 1842,
+   "kind": "study",
+   "title": "Studied at Johanneum Lüneburg (1842–1846)",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "year": 1846,
+   "kind": "study",
+   "title": "Studied at University of Göttingen (1846–1851)",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "year": 1847,
+   "kind": "study",
+   "title": "Studied at Frederick William University Berlin (1847–1849)",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "year": 1866,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Elise Koch",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Friedrich Bernhard Riemann",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Charlotte Ebell",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Gotthold Eisenstein",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Moritz Abraham Stern",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Carl Wolfgang Benjamin Goldschmidt",
+   "source": "https://www.wikidata.org/wiki/Q42299"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "name": "Denton Cooley",
+ "role": "Heart surgeon, first artificial heart implant",
+ "country": "USA",
+ "wikidata": "Q724164",
+ "wikipedia": "Denton Cooley",
+ "about": "Denton Arthur Cooley was an American cardiothoracic surgeon famous for performing the first implantation of a total artificial heart. Cooley was also the founder and surgeon in-chief of The Texas Heart Institute, chief of Cardiovascular Surgery at clinical partner Baylor St. Luke's Medical Center, consultant in Cardiovascular Surgery at Texas Children's Hospital and a clinical professor of Surgery at McGovern Medical School at the University of Texas Health Science Center at Houston.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Denton_Cooley",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Born in Houston",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "year": 1941,
+   "kind": "study",
+   "title": "Studied at University of Texas at Austin",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Civil Order of Alfonso X the Wise",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Theodore Roosevelt Award",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Texas Medical Branch",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Johns Hopkins School of Medicine",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Heights High School",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at San Jacinto High School",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Commander of the Order of the Sun of Peru‎",
+   "source": "https://www.wikidata.org/wiki/Q724164"
+  }
+ ]
+}

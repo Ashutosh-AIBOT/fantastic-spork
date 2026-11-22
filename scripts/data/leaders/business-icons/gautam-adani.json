@@ -1,0 +1,63 @@
+{
+ "name": "Gautam Adani",
+ "role": "Chair of Adani Group",
+ "country": "India",
+ "wikidata": "Q5527865",
+ "wikipedia": "Gautam Adani",
+ "about": "Gautam Shantilal Adani is an Indian billionaire businessman who is the founder and chairman of the Adani Group, a multinational conglomerate involved in port development and operations in India. As of June 2026, Adani is ranked as the second richest person in India and 24th in the world, with a net worth of $89.6 billion. In 2022, Time magazine included him in the 100 most influential people in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Gautam_Adani",
+ "handles": {
+  "website": "https://www.adani.com/gautam-adani",
+  "x": "gautam_adani"
+ },
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Born in Ahmedabad",
+   "source": "https://www.wikidata.org/wiki/Q5527865"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q5527865"
+  },
+  {
+   "year": 2022,
+   "kind": "money",
+   "title": "Net worth estimate: 148.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5527865",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2023,
+   "kind": "money",
+   "title": "Net worth estimate: 47.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5527865",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Sheth Chimanlal Nagindas Vidyalaya",
+   "source": "https://www.wikidata.org/wiki/Q5527865"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Priti Adani",
+   "source": "https://www.wikidata.org/wiki/Q5527865"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Shantilal Adani",
+   "source": "https://www.wikidata.org/wiki/Q5527865"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Shantaben Adani",
+   "source": "https://www.wikidata.org/wiki/Q5527865"
+  }
+ ]
+}

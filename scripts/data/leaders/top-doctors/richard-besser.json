@@ -1,0 +1,41 @@
+{
+ "name": "Richard Besser",
+ "role": "Physician and public health leader",
+ "country": "USA",
+ "wikidata": "Q7325348",
+ "wikipedia": "Richard E. Besser",
+ "about": "Richard E. Besser is an American doctor and executive who has served as president and CEO of the Robert Wood Johnson Foundation since April 2017. Besser served as the acting director of the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) from January to June 2009. He was ABC News' former chief health and medical editor. Besser is a brother-in-law to Scottish singer Annie Lennox.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Richard_E._Besser",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q7325348"
+  },
+  {
+   "year": 2017,
+   "kind": "business",
+   "title": "Role: chief executive officer (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q7325348"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Williams College",
+   "source": "https://www.wikidata.org/wiki/Q7325348"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Perelman School of Medicine at the University of Pennsylvania",
+   "source": "https://www.wikidata.org/wiki/Q7325348"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Princeton High School",
+   "source": "https://www.wikidata.org/wiki/Q7325348"
+  }
+ ]
+}

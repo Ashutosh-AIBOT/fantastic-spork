@@ -1,0 +1,30 @@
+{
+ "name": "Arthur Hayes",
+ "role": "Co-founder of BitMEX",
+ "country": "",
+ "wikidata": "Q107607701",
+ "wikipedia": "Arthur Hayes (banker)",
+ "about": "Arthur Hayes is an American businessman and derivatives trader who co-founded cryptocurrency exchange BitMEX. In 2022, he pleaded guilty to a violation of the Bank Secrecy Act and was sentenced to six months of home detention, two years of probation, and a $10 million fine; in 2025, he was pardoned by President Donald Trump.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Arthur_Hayes_(banker)",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Detroit",
+   "source": "https://www.wikidata.org/wiki/Q107607701"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at The Wharton School",
+   "source": "https://www.wikidata.org/wiki/Q107607701"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Nichols School",
+   "source": "https://www.wikidata.org/wiki/Q107607701"
+  }
+ ]
+}

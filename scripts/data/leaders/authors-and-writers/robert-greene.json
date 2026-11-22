@@ -1,0 +1,35 @@
+{
+ "name": "Robert Greene",
+ "role": "Author of The 48 Laws of Power",
+ "country": "USA",
+ "wikidata": "Q433651",
+ "wikipedia": "Robert Greene (dramatist)",
+ "about": "Robert Greene (1558–1592) was a popular Elizabethan dramatist and pamphleteer. He is said to have been born in Norwich. He attended Cambridge where he received a BA in 1580, and an M.A. in 1583 before moving to London, where he arguably became the first professional author in England. He was prolific and published in many genres including romances, plays and autobiography.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robert_Greene_(dramatist)",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1558,
+   "kind": "life",
+   "title": "Born in Norwich",
+   "source": "https://www.wikidata.org/wiki/Q433651"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Corpus Christi College",
+   "source": "https://www.wikidata.org/wiki/Q433651"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Norwich School",
+   "source": "https://www.wikidata.org/wiki/Q433651"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q433651"
+  }
+ ]
+}

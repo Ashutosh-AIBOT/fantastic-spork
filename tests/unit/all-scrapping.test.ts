@@ -77,8 +77,8 @@ describe('the folder tree the Add Power page shows', () => {
   it('is the disk as it is now (run node scripts/gen-all-scrapping.mjs)', () => {
     expect(readFileSync(join(__dirname, '../..', TREE_FILE), 'utf8')).toBe(treeText())
   })
-  it('starts with the four folders of All-Scrapping in the order people use them', () => {
-    expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders'])
+  it('starts with the six folders of All-Scrapping in the order people use them', () => {
+    expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
     expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control', 'jobportals-scrapper', 'leads-scrapper'])
   })
   it('every folder says what it is for; every power it carries is a real suite, domain or field (129: 5 suites, 101 domains, 23 fields)', () => {

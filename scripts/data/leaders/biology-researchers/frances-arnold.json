@@ -1,0 +1,191 @@
+{
+ "name": "Frances Arnold",
+ "role": "Directed evolution of enzymes, Nobel laureate",
+ "country": "USA",
+ "wikidata": "Q4273363",
+ "wikipedia": "Frances Arnold",
+ "about": "Frances Hamilton Arnold is an American chemical engineer and Nobel Laureate. She is the Linus Pauling Professor of Chemical Engineering, Bioengineering and Biochemistry at the California Institute of Technology (Caltech). In 2018, she was awarded the Nobel Prize in Chemistry for pioneering the use of directed evolution to engineer enzymes.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Frances_Arnold",
+ "handles": {
+  "website": "http://www.che.caltech.edu/faculty/arnold_f/index.html",
+  "x": "francesarnold"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in Pittsburgh",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 1979,
+   "kind": "study",
+   "title": "Studied at Princeton University",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 1979,
+   "kind": "business",
+   "title": "Worked at National Institute of Solar Energy (1979–1980)",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 1985,
+   "kind": "study",
+   "title": "Studied at University of California, Berkeley",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 1985,
+   "kind": "business",
+   "title": "Worked at University of California, Berkeley (1985–1986)",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Packard Fellowship for Science and Engineering",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Garvan–Olin Medal",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: FASEB Excellence in Science Award",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Charles Stark Draper Prize",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctor of ETH Zürich",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Millennium Technology Prize",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Raymond and Beverly Sackler Prize in Convergence Research",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Society of Women Engineers Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2019,
+   "kind": "business",
+   "title": "Role: board of directors member (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Bower Award and Prize for Achievement in Science",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Benjamin Franklin Medal",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Perkin Medal",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Taylor Allderdice High School",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at California Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Academy of Engineering",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Institute for Medical and Biological Engineering",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Jay Bailey",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  },
+  {
+   "kind": "life",
+   "title": "Father: William Howard Arnold",
+   "source": "https://www.wikidata.org/wiki/Q4273363"
+  }
+ ]
+}

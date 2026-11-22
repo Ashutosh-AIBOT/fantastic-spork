@@ -1,0 +1,111 @@
+{
+ "name": "George Orwell",
+ "role": "Author of 1984",
+ "country": "UK",
+ "wikidata": "Q3335",
+ "wikipedia": "George Orwell",
+ "about": "Eric Arthur Blair was an English novelist, poet, essayist, journalist, and critic who wrote under the pen name of George Orwell. His work is characterised by lucid prose, social criticism, opposition to all totalitarianism, and support of democratic socialism.",
+ "aboutSource": "https://en.wikipedia.org/wiki/George_Orwell",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1903,
+   "kind": "life",
+   "title": "Born in Motihari",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "year": 1917,
+   "kind": "study",
+   "title": "Studied at St Cyprian's School",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "year": 1921,
+   "kind": "study",
+   "title": "Studied at Eton College",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Married Eileen O'Shaughnessy",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "year": 1949,
+   "kind": "life",
+   "title": "Married Sonia Orwell",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Hugo Award for Best Novella",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Retro Hugo Award for Best Novella",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Wellington College",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at British Broadcasting Corporation",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Prometheus Award - Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Richard Walmesley Blair",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Ida Mabel Limouzin",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Barnhill",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in London",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in France",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in British rule in Myanmar",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Motihari",
+   "source": "https://www.wikidata.org/wiki/Q3335"
+  }
+ ]
+}

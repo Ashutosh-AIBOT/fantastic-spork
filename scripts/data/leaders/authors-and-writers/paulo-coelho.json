@@ -1,0 +1,86 @@
+{
+ "name": "Paulo Coelho",
+ "role": "Author of The Alchemist",
+ "country": "Brazil",
+ "wikidata": "Q12881",
+ "wikipedia": "Paulo Coelho",
+ "about": "Paulo Coelho de Souza is a Brazilian lyricist and novelist. He has been a member of the Brazilian Academy of Letters since 2002. His 1988 novel The Alchemist is an international best-seller.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paulo_Coelho",
+ "handles": {
+  "website": "https://paulocoelhoblog.com/",
+  "youtubeChannelId": "UC1kMqwpDLDHk2YRoae-THSg",
+  "x": "paulocoelho",
+  "instagram": "paulocoelho",
+  "facebook": "paulocoelho"
+ },
+ "timeline": [
+  {
+   "year": 1947,
+   "kind": "life",
+   "title": "Born in Rio de Janeiro",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Married Christina Oiticica",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Grand prix des lectrices de Elle for novels",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Gold medal of Galicia",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Golden Feather",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Hans Christian Andersen Literature Award",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St. Ignatius College",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at United Nations",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of Arts and Letters",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Chevalier des Arts et des Lettres",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Flaiano Literary Prize",
+   "source": "https://www.wikidata.org/wiki/Q12881"
+  }
+ ]
+}

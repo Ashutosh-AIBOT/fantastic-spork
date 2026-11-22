@@ -1,0 +1,50 @@
+{
+ "name": "René Descartes",
+ "role": "I think, therefore I am",
+ "country": "France",
+ "wikidata": "Q9191",
+ "wikipedia": "René Descartes",
+ "about": "René Descartes was a French philosopher, mathematician, and scientist whose work was foundational to mathematics and modern philosophy, and influenced the development of early modern science. He connected the previously separate fields of geometry and algebra into analytic geometry, introduced a systematic method of inquiry that became influential in early modern philosophy, and made major contributions to epistemology and philosophy of mind as well as metaphysics.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1596,
+   "kind": "life",
+   "title": "Born in Descartes",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at collège Henri-IV de La Flèche",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Utrecht University",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  },
+  {
+   "kind": "business",
+   "title": "Role: professor",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Joachim Descartes",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Jeanne Brochard",
+   "source": "https://www.wikidata.org/wiki/Q9191"
+  }
+ ]
+}

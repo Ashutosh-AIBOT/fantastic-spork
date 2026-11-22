@@ -1,0 +1,71 @@
+{
+ "name": "Reed Hastings",
+ "role": "Co-founder of Netflix",
+ "country": "USA",
+ "wikidata": "Q7306657",
+ "wikipedia": "Reed Hastings",
+ "about": "Wilmot Reed Hastings Jr. is an American billionaire businessman. He is the co-founder of Netflix, which provides the eponymous streaming service. Hastings serves on a number of boards and works with various non-profit organizations. A former president of the California State Board of Education, Hastings is also an advocate for charter schools.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Reed_Hastings",
+ "handles": {
+  "x": "reedhastings",
+  "facebook": "reed1960",
+  "linkedin": "reedhastings"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Boston",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 6.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7306657",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Bowdoin College",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Stanford Graduate School of Education",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Buckingham Browne & Nichols School",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "business",
+   "title": "Role: chief executive officer",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Wilmot Reed Hastings",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Joan Amory Loomis",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q7306657"
+  }
+ ]
+}

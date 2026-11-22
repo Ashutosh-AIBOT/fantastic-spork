@@ -1,0 +1,61 @@
+{
+ "name": "Jürgen Schmidhuber",
+ "role": "Co-inventor of LSTM networks",
+ "country": "Germany",
+ "wikidata": "Q92735",
+ "wikipedia": "Jürgen Schmidhuber",
+ "about": "Jürgen Schmidhuber is a German computer scientist in the field of artificial intelligence, specifically artificial neural networks. He is a scientific director of the Dalle Molle Institute for Artificial Intelligence Research in Switzerland. He is also director of the Artificial Intelligence Initiative and professor of the Computer Science program in the Computer, Electrical, and Mathematical Sciences and Engineering (CEMSE) division at the King Abdullah University of Science and Technology (KAUST) in Saudi Arabia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/J%C3%BCrgen_Schmidhuber",
+ "handles": {
+  "x": "SchmidhuberAI"
+ },
+ "timeline": [
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Born in Munich",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  },
+  {
+   "year": 1991,
+   "kind": "study",
+   "title": "Studied at Technical University of Munich",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  },
+  {
+   "year": 1995,
+   "kind": "business",
+   "title": "Worked at Dalle Molle Institute for Artificial Intelligence Research (from 1995)",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: IEEE Neural Networks Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  },
+  {
+   "year": 2021,
+   "kind": "business",
+   "title": "Role: adjunct professor (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Technical University of Munich",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Università della Svizzera italiana",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at King Abdullah University of Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q92735"
+  }
+ ]
+}

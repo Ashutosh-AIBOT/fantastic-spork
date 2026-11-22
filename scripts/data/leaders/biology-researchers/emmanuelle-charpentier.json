@@ -1,0 +1,385 @@
+{
+ "name": "Emmanuelle Charpentier",
+ "role": "Co-inventor of CRISPR gene editing, Nobel laureate",
+ "country": "France",
+ "wikidata": "Q17280087",
+ "wikipedia": "Emmanuelle Charpentier",
+ "about": "Emmanuelle Marie Charpentier is a French academic, microbiologist, geneticist, and biochemist. She has served as a director at the Max Planck Institute for Infection Biology in Berlin since 2015. Three years later, she founded an independent research institute, the Max Planck Unit for the Science of Pathogens. In 2020, Charpentier and American biochemist Jennifer Doudna of the University of California, Berkeley, were awarded the Nobel Prize in Chemistry \"for the development of a method for genome editing\". This was the first science Nobel Prize ever won exclusively by two women.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Emmanuelle_Charpentier",
+ "handles": {
+  "website": "https://www.emmanuelle-charpentier-pr.org/",
+  "x": "e__charpentier",
+  "linkedin": "emmanuelle-charpentier"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Juvisy-sur-Orge",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 1995,
+   "kind": "study",
+   "title": "Studied at Pierre and Marie Curie University",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 1995,
+   "kind": "study",
+   "title": "Studied at Pasteur Institute",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Eric K. Fernströms Svenska Pris",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Dr. Paul Janssen Award for Biomedical Research",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Alexander von Humboldt Professorship",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Gabbay Award",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Göran Gustafsson Prize for molecular biology",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hong Kong University of Science and Technology",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Breakthrough Prize in Life Sciences",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Massry Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Louis-Jeantet Prize for Medicine",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Gruber Prize in Genetics",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Hansen Family Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Carus medal",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Ernst Jung Prize for Medicine",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Science Award of Lower Saxony",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: L'Oréal-UNESCO Award For Women in Science",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Otto Warburg Medal",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Gottfried Wilhelm Leibniz Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Paul Ehrlich and Ludwig Darmstaedter Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Canada Gairdner International Award",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Tang Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: BBVA Foundation Frontiers of Knowledge Award",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Meyenburg Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Warren Alpert Foundation Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Katholieke Universiteit Leuven",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary doctor of the École polytechnique fédérale de Lausanne",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Wilhelm Exner Medal",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Honorary doctorate of Umeå University",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Fellow of the AACR Academy",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Albany Medical Center Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Worked at Max Planck Unit for the Science of Pathogens (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Kavli Prize in Nanoscience",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Catholic University of Louvain",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Aachener Ingenieurpreis",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Harvey Prize",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Bijvoet Medal",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Manchester",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Knight Commander's Cross of the Order of Merit of the Federal Republic of Germany",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the McGill University",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Officer of the National Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: Scheele Award",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Medicine",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Chemistry",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Carl Friedrich Gauss Medal",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Liège",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "year": 2024,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Hannover Medical School",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Umeå University",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Max Planck Institute for Infection Biology",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Vienna",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  },
+  {
+   "kind": "life",
+   "title": "Award: EMBO Membership",
+   "source": "https://www.wikidata.org/wiki/Q17280087"
+  }
+ ]
+}

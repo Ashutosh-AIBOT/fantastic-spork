@@ -1,0 +1,273 @@
+{
+ "name": "Peter Higgs",
+ "role": "Predicted the Higgs boson, Nobel laureate",
+ "country": "UK",
+ "wikidata": "Q192112",
+ "wikipedia": "Peter Higgs",
+ "about": "Peter Ware Higgs was a British theoretical physicist, professor at the University of Edinburgh, and Nobel laureate in Physics for his work on the mass of subatomic particles.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peter_Higgs",
+ "handles": {
+  "website": "https://www.ph.ed.ac.uk/higgs"
+ },
+ "timeline": [
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Born in Newcastle upon Tyne",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1941,
+   "kind": "study",
+   "title": "Studied at Cotham School (1941–1946)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1946,
+   "kind": "study",
+   "title": "Studied at City of London School (1946–1947)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1947,
+   "kind": "study",
+   "title": "Studied at King's College London (1947–1950)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1950,
+   "kind": "study",
+   "title": "Studied at King's College London (1950–1951)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1951,
+   "kind": "study",
+   "title": "Studied at King's College London (1951–1954)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1953,
+   "kind": "business",
+   "title": "Worked at Royal Commission for the Exhibition of 1851 (1953–1955)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1955,
+   "kind": "business",
+   "title": "Worked at University of Edinburgh (1955–1956)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1956,
+   "kind": "business",
+   "title": "Worked at University of London (1956–1958)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1959,
+   "kind": "business",
+   "title": "Worked at University College London (1959–1960)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1960,
+   "kind": "business",
+   "title": "Worked at University of Edinburgh (1960–1996)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Hughes Medal",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Rutherford Medal and Prize",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: Fellow of the Institute of Physics",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: James Scott Prize Lectureship",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1996,
+   "kind": "business",
+   "title": "Role: professor emeritus (1996–2024)",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: High Energy and Particle Physics Prize",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: IOP Dirac Medal",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Bristol",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Honorary Fellow of the Institute of Physics",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the University of Glasgow",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Oskar Klein Medal",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Sakurai Prize",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctor of University College London",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Award: honorary doctor of Heriot-Watt University",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Companion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Clarivate Citation Laureates",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Edinburgh Medal",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Technical and Scientific Research",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Physics",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctor of Durham University",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Manchester",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: citizen of Edinburgh",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of St Andrews",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the Vrije Universiteit Brussel",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Copley Medal",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary doctor of Queen's University Belfast",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Trinity College, Dublin",
+   "source": "https://www.wikidata.org/wiki/Q192112"
+  }
+ ],
+ "facts": []
+}

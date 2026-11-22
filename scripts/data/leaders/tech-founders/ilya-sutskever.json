@@ -1,0 +1,66 @@
+{
+ "name": "Ilya Sutskever",
+ "role": "Co-founder of OpenAI and Safe Superintelligence",
+ "country": "Canada",
+ "wikidata": "Q21712134",
+ "wikipedia": "Ilya Sutskever",
+ "about": "Ilya Sutskever is a Soviet-born Israeli-Canadian computer scientist who specializes in artificial intelligence, particularly machine learning. He has made several major contributions to the field of deep learning, including sequence-to-sequence learning, reasoning models, GPT models, and contributions to CLIP, DALL-E, and AlphaGo. With Alex Krizhevsky and Geoffrey Hinton, he co-created AlexNet, a convolutional neural network. Sutskever was one of the co-founders of OpenAI, where he served as chief scientist, overseeing the research breakthroughs that led to large language models and the launch of ChatGPT. He also led the research that led to reasoning models such as o1.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ilya_Sutskever",
+ "handles": {
+  "x": "ilyasut",
+  "linkedin": "ilya-sutskever-45978618"
+ },
+ "timeline": [
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Born in Nizhny Novgorod",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "year": 2000,
+   "kind": "study",
+   "title": "Studied at Open University of Israel (2000–2002)",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Worked at OpenAI (2016–2024)",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Toronto",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Google Brain",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Safe Superintelligence Inc.",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mountain View",
+   "source": "https://www.wikidata.org/wiki/Q21712134"
+  }
+ ]
+}

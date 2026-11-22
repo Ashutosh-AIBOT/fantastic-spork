@@ -1,0 +1,44 @@
+{
+ "name": "Thomas Zurbuchen",
+ "role": "Former NASA science chief",
+ "country": "Switzerland",
+ "wikidata": "Q27899872",
+ "wikipedia": "Thomas Zurbuchen",
+ "about": "Thomas Hansueli Zurbuchen is a Swiss-American astrophysicist. From October 2016 until the end of 2022, he was the longest continually running Associate Administrator for the Science Mission Directorate at NASA. Prior to this, he was Professor of Space Science and Aerospace Engineering at the University of Michigan, where he helped found the Center for Entrepreneurship.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Thomas_Zurbuchen",
+ "handles": {
+  "website": "http://www.thomaszurbuchen.com/"
+ },
+ "timeline": [
+  {
+   "year": 1968,
+   "kind": "life",
+   "title": "Born in Heiligenschwendi",
+   "source": "https://www.wikidata.org/wiki/Q27899872"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Role: NASA's Associate Administrator for the Science Mission Directorate (2016–2022)",
+   "source": "https://www.wikidata.org/wiki/Q27899872"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: honorary doctor of ETH Zürich",
+   "source": "https://www.wikidata.org/wiki/Q27899872"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Bern",
+   "source": "https://www.wikidata.org/wiki/Q27899872"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Michigan",
+   "source": "https://www.wikidata.org/wiki/Q27899872"
+  }
+ ]
+}
