@@ -34,3 +34,15 @@ describe('the nine system users, from their real data', () => {
     setSystemUser('domains-lord'); setWorld('earth')
   })
 })
+
+describe('no card is lost between the data files and the tree', () => {
+  it('every (profile, section) of a board user with rows in the sources is a card (ids that cut to the same 40 letters would silently drop one)', async () => {
+    const { readFileSync } = await import('node:fs'); const { join } = await import('node:path')
+    const rows = (JSON.parse(readFileSync(join(process.cwd(), 'resources/website-scraper-sources.json'), 'utf8')) as { sites: Record<string, Array<{ id: string; section: string }>> }).sites
+    for (const b of BOARD_USERS) {
+      const want = new Set<string>()
+      for (const [id, list] of Object.entries(rows)) if (id.startsWith(`${b.prefix}-`)) for (const r of list) want.add(`${/-(\d+)-\d+$/.exec(r.id)?.[1]}|${r.section}`)
+      expect(buildBoardData(b).tree.cards, b.id).toBe(want.size)
+    }
+  })
+})

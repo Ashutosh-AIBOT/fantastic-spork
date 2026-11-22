@@ -153,7 +153,7 @@ Hugging Face Events | https://huggingface.co/events
 Product Hunt Hackathons | https://www.producthunt.com/
 `), ...NEWS(['hackathon', 'AI hackathon', 'hackathon winners', 'Smart India Hackathon', 'ETHGlobal', 'Devpost hackathon'])])))
 const research = profile('Research venues and deadlines', 'Where research is presented and when papers are due: calendars that are read and venue sites.', cards([
-  ...sized('Developer and research conference calendars', [...CONFS(['data', 'devops', 'security', 'python', 'javascript', 'golang', 'rust', 'general', 'ux', 'product', 'networking', 'typescript', 'java', 'android', 'ios', 'php', 'dotnet', 'ruby', 'scala', 'kotlin', 'graphql', 'tech-comm', 'cpp', 'elixir', 'css']), ...E(`
+  ...sized('Conference calendars and venues', [...CONFS(['data', 'devops', 'security', 'python', 'javascript', 'golang', 'rust', 'general', 'ux', 'product', 'networking', 'typescript', 'java', 'android', 'ios', 'php', 'dotnet', 'ruby', 'scala', 'kotlin', 'graphql', 'tech-comm', 'cpp', 'elixir', 'css']), ...E(`
 AI Deadlines | https://aideadlin.es/
 WikiCFP | http://www.wikicfp.com/cfp/
 CCF Deadlines | https://ccfddl.com/

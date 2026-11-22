@@ -7,8 +7,8 @@ export function item(c: Ctx, key: unknown[], f: { title: string; url: string; pu
   return { title: f.title.slice(0, 240), url: f.url, publishedAt: f.publishedAt ?? null, snippet: (f.snippet ?? '').slice(0, 300), sourceId: c.sourceId, siteId: c.siteId, hash: contentHash([c.siteId, ...key.map(String)]), fetchedAt: new Date(c.now()).toISOString(), ...(f.metric ? { metric: f.metric } : {}), ...(f.tag ? { tag: f.tag } : {}), ...(f.rank !== undefined ? { rank: f.rank } : {}) }
 }
 /** A JSON answer, or the reason it is not one ("blocked" for 403/429, nothing for other errors). */
-export async function getJson(c: Ctx, url: string, maxBytes = 2_000_000): Promise<{ json: unknown } | { blocked: string } | null> {
-  const res = await c.http.get(url, { timeoutMs: 25_000, maxBytes })
+export async function getJson(c: Ctx, url: string, maxBytes = 2_000_000, timeoutMs = 60_000): Promise<{ json: unknown } | { blocked: string } | null> {
+  const res = await c.http.get(url, { timeoutMs, maxBytes })
   if (res.status === 403 || res.status === 429) return { blocked: `${new URL(url).hostname} answered ${res.status}.` }
   if (res.status >= 400) return null
   try { return { json: JSON.parse(res.body) } } catch { return null }
@@ -16,6 +16,7 @@ export async function getJson(c: Ctx, url: string, maxBytes = 2_000_000): Promis
 export const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null)
 /** 59953.1 -> "59,953.10"; 0.00001234 -> "0.00001234"; big numbers get a unit (1.2 trillion). */
 export function fmt(v: number): string {
+  if (!Number.isFinite(v)) return 'n/a'
   const a = Math.abs(v)
   if (a >= 1e12) return `${(v / 1e12).toFixed(2)} trillion`; if (a >= 1e9) return `${(v / 1e9).toFixed(2)} billion`; if (a >= 1e6) return `${(v / 1e6).toFixed(2)} million`
   if (a >= 1) return v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }); if (a === 0) return '0'

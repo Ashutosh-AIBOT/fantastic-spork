@@ -68,7 +68,7 @@ export function createRobots(http: PoliteHttp, now: () => number = Date.now, use
       }
       let res
       try {
-        res = await http.get(`${origin}/robots.txt`, { timeoutMs: 8000 })
+        res = await http.get(`${origin}/robots.txt`, { timeoutMs: 20000 })
       } catch {
         cache.set(origin, { at: now(), text: '', unavailable: true })
         return unavailable('robots.txt unavailable (network error)')

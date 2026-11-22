@@ -40539,1964 +40539,6 @@
     "tr-buzzsumo": {
       "reason": "Link only: login"
     },
-    "es-world-economic-forum-davos": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-summer-davos-annual-meeting-of-new-champions": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-fortune-global-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-forbes-global-ceo-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-milken-institute-global-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aspen-ideas-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-selectusa-investment-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-boao-forum-for-asia": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-future-investment-initiative-fii": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bloomberg-new-economy-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-time100-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cnbc-delivering-alpha": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-reuters-next": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ft-weekend-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-vibrant-gujarat-global-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-investors-summit-madhya-pradesh": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-rising-rajasthan-global-investment-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-up-global-investors-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-india-economic-conclave": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hurun-india-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-economic-times-world-leaders-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cii-annual-session": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ficci-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-g20-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-b20-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-raisina-dialogue": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-st-petersburg-international-economic-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-summer-davos-tianjin": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-government-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-saudi-business-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-qatar-economic-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-economic-forum-latest-news": {
-      "note": "English news articles about \"World Economic Forum\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-davos-latest-news": {
-      "note": "English news articles about \"Davos\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-fortune-global-forum-latest-news": {
-      "note": "English news articles about \"Fortune Global Forum\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-global-investors-summit-latest-news": {
-      "note": "English news articles about \"Global Investors Summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ceo-summit-latest-news": {
-      "note": "English news articles about \"CEO summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-business-summit-latest-news": {
-      "note": "English news articles about \"business summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-g20-summit-latest-news": {
-      "note": "English news articles about \"G20 summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-investment-summit-latest-news": {
-      "note": "English news articles about \"investment summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-economic-forum-latest-news": {
-      "note": "English news articles about \"economic forum\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-web-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-slush": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-techcrunch-disrupt": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-collision": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-saastr-annual": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-founders-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-startup-grind-global-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-tie-global-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-station-f-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-y-combinator-demo-day": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-techstars-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-startup-india-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nasscom-product-conclave": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-yourstory-techsparks": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-inc42-founder-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-startup-mahakumbh": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-fintech-fest": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-dreamforce": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-money20-20": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-collision-at-web-summit-vancouver": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-rise-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-vivatech": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gitex-global": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-leap": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-sxsw": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-mobile-world-congress": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ces": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ifa-berlin": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-computex": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-startup-world-cup": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-web-summit-latest-news": {
-      "note": "English news articles about \"Web Summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-slush-latest-news": {
-      "note": "English news articles about \"Slush\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-techcrunch-disrupt-latest-news": {
-      "note": "English news articles about \"TechCrunch Disrupt\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-vivatech-latest-news": {
-      "note": "English news articles about \"VivaTech\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-gitex-latest-news": {
-      "note": "English news articles about \"GITEX\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ces-latest-news": {
-      "note": "English news articles about \"CES\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-mobile-world-congress-latest-news": {
-      "note": "English news articles about \"Mobile World Congress\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-startup-conference-latest-news": {
-      "note": "English news articles about \"startup conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-sxsw-latest-news": {
-      "note": "English news articles about \"SXSW\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-neurips": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-icml": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-iclr": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cvpr": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-eccv": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-iccv": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-acl": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-emnlp": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aaai": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ijcai": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-kdd": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-recsys": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-interspeech": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-corl-robot-learning": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-icra": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-rss-robotics": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nvidia-gtc": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-google-i-o": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-google-cloud-next": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-microsoft-build": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-microsoft-ignite": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aws-re-invent": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-meta-connect": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-apple-wwdc": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-openai-devday": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-databricks-data-ai-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-snowflake-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ai4": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-summit-ai": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ai-engineer-world-s-fair": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-odsc": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ai-summit-london": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ai-everything-gitex": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-ai-summit-riyadh": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-india-ai-impact-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ai-action-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-neurips-latest-news": {
-      "note": "English news articles about \"NeurIPS\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-icml-latest-news": {
-      "note": "English news articles about \"ICML\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-google-i-o-latest-news": {
-      "note": "English news articles about \"Google I/O\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-nvidia-gtc-latest-news": {
-      "note": "English news articles about \"NVIDIA GTC\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-microsoft-build-latest-news": {
-      "note": "English news articles about \"Microsoft Build\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-openai-devday-latest-news": {
-      "note": "English news articles about \"OpenAI DevDay\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-aws-re-invent-latest-news": {
-      "note": "English news articles about \"AWS re:Invent\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ai-summit-latest-news": {
-      "note": "English news articles about \"AI summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ai-conference-latest-news": {
-      "note": "English news articles about \"AI conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-devpost": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-mlh-major-league-hacking": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ethglobal": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-devfolio": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-kaggle-competitions": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hackerearth": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-unstop-hackathons": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-lablab-ai": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-dorahacks": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hackathon-com": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-smart-india-hackathon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-google-solution-challenge": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-microsoft-imagine-cup": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nasa-space-apps-challenge": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-treehacks": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hackmit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-pennapps": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-calhacks": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hackthenorth": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hackzurich": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-junction-helsinki": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hack-the-box-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-codeforces-contests": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-leetcode-contests": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-codechef-contests": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-atcoder": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-google-code-jam-archive": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-facebook-hacker-cup": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-topcoder-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-zindi-competitions": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-drivendata": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aicrowd": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hugging-face-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-product-hunt-hackathons": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hackathon-latest-news": {
-      "note": "English news articles about \"hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ai-hackathon-latest-news": {
-      "note": "English news articles about \"AI hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-hackathon-winners-latest-news": {
-      "note": "English news articles about \"hackathon winners\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-smart-india-hackathon-latest-news": {
-      "note": "English news articles about \"Smart India Hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ethglobal-latest-news": {
-      "note": "English news articles about \"ETHGlobal\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-devpost-hackathon-latest-news": {
-      "note": "English news articles about \"Devpost hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-data": {
-      "note": "Upcoming data conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-devops": {
-      "note": "Upcoming devops conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-security": {
-      "note": "Upcoming security conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-python": {
-      "note": "Upcoming python conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-javascript": {
-      "note": "Upcoming javascript conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-golang": {
-      "note": "Upcoming golang conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-rust": {
-      "note": "Upcoming rust conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-general": {
-      "note": "Upcoming general conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-ux": {
-      "note": "Upcoming ux conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-product": {
-      "note": "Upcoming product conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-networking": {
-      "note": "Upcoming networking conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-typescript": {
-      "note": "Upcoming typescript conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-java": {
-      "note": "Upcoming java conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-android": {
-      "note": "Upcoming android conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-ios": {
-      "note": "Upcoming ios conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-php": {
-      "note": "Upcoming php conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-dotnet": {
-      "note": "Upcoming dotnet conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-ruby": {
-      "note": "Upcoming ruby conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-scala": {
-      "note": "Upcoming scala conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-kotlin": {
-      "note": "Upcoming kotlin conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-graphql": {
-      "note": "Upcoming graphql conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-tech-comm": {
-      "note": "Upcoming tech-comm conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-cpp": {
-      "note": "Upcoming cpp conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-elixir": {
-      "note": "Upcoming elixir conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-conference-calendar-css": {
-      "note": "Upcoming css conferences with dates, city and call for papers (public tech-conferences data)",
-      "schedule": {
-        "timesPerDay": 2,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ai-deadlines": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-wikicfp": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ccf-deadlines": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-conference-index": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-researchgate-conferences": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ieee-conferences": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-acm-conferences": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-springer-conferences": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-arxiv": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-openreview": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-papers-with-code": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-semantic-scholar": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-google-scholar-metrics": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-allen-ai": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bio-international-convention": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-j-p-morgan-healthcare-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-asco-annual-meeting": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-esmo-congress": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ash-annual-meeting": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aacr-annual-meeting": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-asgct-annual-meeting": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ismb": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-eshg": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ashg": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-rsna": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hlth": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-himss": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-medica": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-arab-health": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bioasia": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-biotech-showcase": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bio-europe": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-health-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-health-assembly": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-alzheimer-s-association-international-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aha-scientific-sessions": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-esc-congress": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-digital-health-summit-ces": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-healthcare-innovation-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-synbiobeta": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bio-digital": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nature-conferences": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cold-spring-harbor-meetings": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gordon-research-conferences": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bio-international-convention-latest-news": {
-      "note": "English news articles about \"BIO International Convention\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-jp-morgan-healthcare-conference-latest-news": {
-      "note": "English news articles about \"JP Morgan Healthcare Conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-asco-latest-news": {
-      "note": "English news articles about \"ASCO\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-biotech-conference-latest-news": {
-      "note": "English news articles about \"biotech conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-medical-conference-latest-news": {
-      "note": "English news articles about \"medical conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-esmo-latest-news": {
-      "note": "English news articles about \"ESMO\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-digital-health-summit-latest-news": {
-      "note": "English news articles about \"digital health summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-mit-hacking-medicine": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hack4health": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-healthhack": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-biohackathon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-igem": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-open-targets-hackathon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-himss-hackathon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hl7-fhir-connectathon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hack-for-health-africa": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-health-hackathon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-biohackathon-europe": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-covid-19-hackathons-devpost": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nih-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-xprize": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-kaggle-health-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-dream-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-casp": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-grand-challenge-medical-imaging": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-healthtech-hackathon-india": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bio-hackathon-devfolio": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-biotech-hackathon-latest-news": {
-      "note": "English news articles about \"biotech hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-health-hackathon-latest-news": {
-      "note": "English news articles about \"health hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-igem-latest-news": {
-      "note": "English news articles about \"iGEM\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-medical-innovation-challenge-latest-news": {
-      "note": "English news articles about \"medical innovation challenge\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-xprize-latest-news": {
-      "note": "English news articles about \"XPRIZE\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-money20-20-usa": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-money20-20-europe": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-singapore-fintech-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-fintech-fest-india": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-finovate": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-sibos": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bitcoin-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-consensus": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-token2049": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ethdenver": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-devcon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-permissionless": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-messari-mainnet": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-korea-blockchain-week": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-solana-breakpoint": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ethcc": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-binance-blockchain-week": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-webx-tokyo": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-blockchain-futures": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-paris-blockchain-week": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-dubai-ai-and-web3-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-fintech-meetup": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-lendit-fintech": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-money-expo": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-fed-jackson-hole-symposium": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-imf-world-bank-annual-meetings": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bis-annual-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ecb-forum-on-central-banking": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-rbi-global-fintech-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-npci-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bitcoin-conference-latest-news": {
-      "note": "English news articles about \"Bitcoin conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-consensus-crypto-latest-news": {
-      "note": "English news articles about \"Consensus crypto\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-token2049-latest-news": {
-      "note": "English news articles about \"TOKEN2049\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-money20-20-latest-news": {
-      "note": "English news articles about \"Money20/20\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-fintech-festival-latest-news": {
-      "note": "English news articles about \"fintech festival\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-ethdenver-latest-news": {
-      "note": "English news articles about \"ETHDenver\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-jackson-hole-latest-news": {
-      "note": "English news articles about \"Jackson Hole\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-imf-annual-meetings-latest-news": {
-      "note": "English news articles about \"IMF annual meetings\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-blockchain-week-latest-news": {
-      "note": "English news articles about \"blockchain week\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-gamescom": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-game-developers-conference-gdc": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-tokyo-game-show": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-pax-west": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-pax-east": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-summer-game-fest": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-the-game-awards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-blizzcon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-evo": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-esports-world-cup": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-esl-intel-extreme-masters": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-pgl-majors": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-the-international-dota-2": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-league-of-legends-worlds": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-vct-champions-valorant": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bgmi-esports": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-indiecade": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-steam-next-fest": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-day-of-the-devs": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-game-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ludum-dare": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gmtk-game-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-itch-io-jams": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-india-game-developer-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nasscom-game-developer-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-dreamhack": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-chinajoy": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-develop-brighton": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-pocket-gamer-connects": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gaming-in-india-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gamescom-latest-news": {
-      "note": "English news articles about \"Gamescom\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-game-awards-latest-news": {
-      "note": "English news articles about \"Game Awards\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-summer-game-fest-latest-news": {
-      "note": "English news articles about \"Summer Game Fest\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-tokyo-game-show-latest-news": {
-      "note": "English news articles about \"Tokyo Game Show\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-esports-world-cup-latest-news": {
-      "note": "English news articles about \"Esports World Cup\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-evo-tournament-latest-news": {
-      "note": "English news articles about \"EVO tournament\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-game-jam-latest-news": {
-      "note": "English news articles about \"game jam\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-gdc-latest-news": {
-      "note": "English news articles about \"GDC\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-esports-tournament-latest-news": {
-      "note": "English news articles about \"esports tournament\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-gmtk-game-jam-all-jams": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-brackeys-game-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-mini-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-7dfps": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cyberpunk-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-godot-wild-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-unity-game-jams": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-unreal-engine-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-epic-megajam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-game-off-github": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-devpost-game-hackathons": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-reality-hackathons": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-xbox-game-dev-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-playstation-partners": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-roblox-developers-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-minecraft-marketplace-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-steam-game-festivals": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gaming-hackathon-latest-news": {
-      "note": "English news articles about \"gaming hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-global-game-jam-latest-news": {
-      "note": "English news articles about \"Global Game Jam\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-indie-game-festival-latest-news": {
-      "note": "English news articles about \"indie game festival\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-game-developers-conference-latest-news": {
-      "note": "English news articles about \"game developers conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-vidcon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cannes-lions": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-creator-economy-expo": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-twitchcon": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-youtube-brandcast": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-content-marketing-world": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-social-media-marketing-world": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-podcast-movement": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-adobe-max": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nab-show": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ibc-show": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-sundance-film-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cannes-film-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-venice-film-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-berlin-film-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-tiff": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-iffi-goa": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-san-diego-comic-con": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-new-york-comic-con": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-comic-con-india": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-coachella": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-sunburn-festival": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-grammy-awards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-oscars": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-filmfare-awards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-webby-awards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-streamy-awards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-social-media-week": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-digital-marketing-world-forum": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-canva-create": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-figma-config": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-behind-the-scenes-creators": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-vidcon-latest-news": {
-      "note": "English news articles about \"VidCon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-cannes-lions-latest-news": {
-      "note": "English news articles about \"Cannes Lions\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-sundance-latest-news": {
-      "note": "English news articles about \"Sundance\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-comic-con-latest-news": {
-      "note": "English news articles about \"Comic-Con\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-oscars-latest-news": {
-      "note": "English news articles about \"Oscars\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-film-festival-latest-news": {
-      "note": "English news articles about \"film festival\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-music-festival-latest-news": {
-      "note": "English news articles about \"music festival\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-creator-conference-latest-news": {
-      "note": "English news articles about \"creator conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-twitchcon-latest-news": {
-      "note": "English news articles about \"TwitchCon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-adobe-creative-jam": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-behance-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-dribbble-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-figma-community-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-canva-design-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-48-hour-film-project": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-sundance-ignite": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-youtube-creator-programs": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-tiktok-creator-challenges": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-spotify-open-mic": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-music-hackathon-music-tech-fest": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-hack-the-music": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-design-hackathons": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-awwwards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-red-dot-design-award": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-core77-design-awards": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-webflow-conf": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-devpost-design-hackathons": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-writing-contests-reedsy": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-short-film-challenges-film-freeway": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-design-hackathon-latest-news": {
-      "note": "English news articles about \"design hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-film-challenge-latest-news": {
-      "note": "English news articles about \"film challenge\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-creative-competition-latest-news": {
-      "note": "English news articles about \"creative competition\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-music-hackathon-latest-news": {
-      "note": "English news articles about \"music hackathon\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-international-astronautical-congress": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-space-symposium": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-paris-air-show": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-farnborough-international-airshow": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-aero-india": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-agu-fall-meeting": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-egu-general-assembly": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cop-climate-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-london-climate-action-week": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-ceraweek": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-hydrogen-summit": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-intersolar": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-re-invest-india": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-india-energy-week": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-gastech": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-offshore-technology-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-climate-week-nyc": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-bonn-climate-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-spacex-launch-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-isro-launch-schedule": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-nasa-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-esa-events": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-global-space-exploration-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-smallsat": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-mobile-satellite-users-conference": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-spacecom": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-electric-vehicle-symposium": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-battery-show": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-solar-and-storage-live": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-world-nuclear-exhibition": {
-      "reason": "Link only: official event site: open it for dates, venue and tickets"
-    },
-    "es-cop-climate-summit-latest-news": {
-      "note": "English news articles about \"COP climate summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-international-astronautical-congress-latest-news": {
-      "note": "English news articles about \"International Astronautical Congress\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-paris-air-show-latest-news": {
-      "note": "English news articles about \"Paris Air Show\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-india-energy-week-latest-news": {
-      "note": "English news articles about \"India Energy Week\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-space-conference-latest-news": {
-      "note": "English news articles about \"space conference\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-climate-week-latest-news": {
-      "note": "English news articles about \"climate week\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "es-hydrogen-summit-latest-news": {
-      "note": "English news articles about \"hydrogen summit\", newest first (GDELT)",
-      "schedule": {
-        "timesPerDay": 3,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "mk-tether-price-and-market-data": {
       "note": "Tether: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)",
       "schedule": {
@@ -106428,6 +104470,1964 @@
     },
     "cn-netherlands-wikipedia-defence-and-foreign-affairs": {
       "reason": "Link only: read by hand"
+    },
+    "es-world-economic-forum-davos": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-summer-davos-annual-meeting-of-new-champions": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-fortune-global-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-forbes-global-ceo-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-milken-institute-global-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aspen-ideas-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-selectusa-investment-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-boao-forum-for-asia": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-future-investment-initiative-fii": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bloomberg-new-economy-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-time100-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cnbc-delivering-alpha": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-reuters-next": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ft-weekend-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-vibrant-gujarat-global-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-investors-summit-madhya-pradesh": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-rising-rajasthan-global-investment-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-up-global-investors-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-india-economic-conclave": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hurun-india-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-economic-times-world-leaders-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cii-annual-session": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ficci-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-g20-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-b20-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-raisina-dialogue": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-st-petersburg-international-economic-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-summer-davos-tianjin": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-government-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-saudi-business-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-qatar-economic-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-economic-forum-latest-news": {
+      "note": "English news articles about \"World Economic Forum\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-davos-latest-news": {
+      "note": "English news articles about \"Davos\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-fortune-global-forum-latest-news": {
+      "note": "English news articles about \"Fortune Global Forum\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-global-investors-summit-latest-news": {
+      "note": "English news articles about \"Global Investors Summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ceo-summit-latest-news": {
+      "note": "English news articles about \"CEO summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-business-summit-latest-news": {
+      "note": "English news articles about \"business summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-g20-summit-latest-news": {
+      "note": "English news articles about \"G20 summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-investment-summit-latest-news": {
+      "note": "English news articles about \"investment summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-economic-forum-latest-news": {
+      "note": "English news articles about \"economic forum\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-web-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-slush": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-techcrunch-disrupt": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-collision": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-saastr-annual": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-founders-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-startup-grind-global-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-tie-global-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-station-f-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-y-combinator-demo-day": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-techstars-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-startup-india-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nasscom-product-conclave": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-yourstory-techsparks": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-inc42-founder-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-startup-mahakumbh": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-fintech-fest": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-dreamforce": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-money20-20": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-collision-at-web-summit-vancouver": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-rise-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-vivatech": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gitex-global": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-leap": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-sxsw": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-mobile-world-congress": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ces": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ifa-berlin": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-computex": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-startup-world-cup": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-web-summit-latest-news": {
+      "note": "English news articles about \"Web Summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-slush-latest-news": {
+      "note": "English news articles about \"Slush\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-techcrunch-disrupt-latest-news": {
+      "note": "English news articles about \"TechCrunch Disrupt\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-vivatech-latest-news": {
+      "note": "English news articles about \"VivaTech\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-gitex-latest-news": {
+      "note": "English news articles about \"GITEX\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ces-latest-news": {
+      "note": "English news articles about \"CES\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-mobile-world-congress-latest-news": {
+      "note": "English news articles about \"Mobile World Congress\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-startup-conference-latest-news": {
+      "note": "English news articles about \"startup conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-sxsw-latest-news": {
+      "note": "English news articles about \"SXSW\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-neurips": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-icml": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-iclr": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cvpr": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-eccv": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-iccv": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-acl": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-emnlp": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aaai": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ijcai": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-kdd": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-recsys": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-interspeech": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-corl-robot-learning": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-icra": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-rss-robotics": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nvidia-gtc": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-google-i-o": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-google-cloud-next": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-microsoft-build": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-microsoft-ignite": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aws-re-invent": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-meta-connect": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-apple-wwdc": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-openai-devday": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-databricks-data-ai-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-snowflake-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ai4": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-summit-ai": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ai-engineer-world-s-fair": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-odsc": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ai-summit-london": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ai-everything-gitex": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-ai-summit-riyadh": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-india-ai-impact-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ai-action-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-neurips-latest-news": {
+      "note": "English news articles about \"NeurIPS\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-icml-latest-news": {
+      "note": "English news articles about \"ICML\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-google-i-o-latest-news": {
+      "note": "English news articles about \"Google I/O\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-nvidia-gtc-latest-news": {
+      "note": "English news articles about \"NVIDIA GTC\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-microsoft-build-latest-news": {
+      "note": "English news articles about \"Microsoft Build\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-openai-devday-latest-news": {
+      "note": "English news articles about \"OpenAI DevDay\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-aws-re-invent-latest-news": {
+      "note": "English news articles about \"AWS re:Invent\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ai-summit-latest-news": {
+      "note": "English news articles about \"AI summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ai-conference-latest-news": {
+      "note": "English news articles about \"AI conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-devpost": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-mlh-major-league-hacking": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ethglobal": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-devfolio": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-kaggle-competitions": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hackerearth": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-unstop-hackathons": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-lablab-ai": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-dorahacks": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hackathon-com": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-smart-india-hackathon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-google-solution-challenge": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-microsoft-imagine-cup": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nasa-space-apps-challenge": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-treehacks": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hackmit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-pennapps": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-calhacks": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hackthenorth": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hackzurich": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-junction-helsinki": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hack-the-box-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-codeforces-contests": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-leetcode-contests": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-codechef-contests": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-atcoder": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-google-code-jam-archive": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-facebook-hacker-cup": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-topcoder-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-zindi-competitions": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-drivendata": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aicrowd": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hugging-face-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-product-hunt-hackathons": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hackathon-latest-news": {
+      "note": "English news articles about \"hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ai-hackathon-latest-news": {
+      "note": "English news articles about \"AI hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-hackathon-winners-latest-news": {
+      "note": "English news articles about \"hackathon winners\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-smart-india-hackathon-latest-news": {
+      "note": "English news articles about \"Smart India Hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ethglobal-latest-news": {
+      "note": "English news articles about \"ETHGlobal\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-devpost-hackathon-latest-news": {
+      "note": "English news articles about \"Devpost hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-data": {
+      "note": "Upcoming data conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-devops": {
+      "note": "Upcoming devops conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-security": {
+      "note": "Upcoming security conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-python": {
+      "note": "Upcoming python conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-javascript": {
+      "note": "Upcoming javascript conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-golang": {
+      "note": "Upcoming golang conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-rust": {
+      "note": "Upcoming rust conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-general": {
+      "note": "Upcoming general conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-ux": {
+      "note": "Upcoming ux conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-product": {
+      "note": "Upcoming product conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-networking": {
+      "note": "Upcoming networking conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-typescript": {
+      "note": "Upcoming typescript conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-java": {
+      "note": "Upcoming java conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-android": {
+      "note": "Upcoming android conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-ios": {
+      "note": "Upcoming ios conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-php": {
+      "note": "Upcoming php conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-dotnet": {
+      "note": "Upcoming dotnet conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-ruby": {
+      "note": "Upcoming ruby conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-scala": {
+      "note": "Upcoming scala conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-kotlin": {
+      "note": "Upcoming kotlin conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-graphql": {
+      "note": "Upcoming graphql conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-tech-comm": {
+      "note": "Upcoming tech-comm conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-cpp": {
+      "note": "Upcoming cpp conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-elixir": {
+      "note": "Upcoming elixir conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-conference-calendar-css": {
+      "note": "Upcoming css conferences with dates, city and call for papers (public tech-conferences data)",
+      "schedule": {
+        "timesPerDay": 2,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ai-deadlines": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-wikicfp": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ccf-deadlines": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-conference-index": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-researchgate-conferences": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ieee-conferences": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-acm-conferences": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-springer-conferences": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-arxiv": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-openreview": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-papers-with-code": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-semantic-scholar": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-google-scholar-metrics": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-allen-ai": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bio-international-convention": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-j-p-morgan-healthcare-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-asco-annual-meeting": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-esmo-congress": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ash-annual-meeting": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aacr-annual-meeting": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-asgct-annual-meeting": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ismb": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-eshg": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ashg": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-rsna": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hlth": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-himss": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-medica": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-arab-health": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bioasia": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-biotech-showcase": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bio-europe": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-health-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-health-assembly": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-alzheimer-s-association-international-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aha-scientific-sessions": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-esc-congress": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-digital-health-summit-ces": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-healthcare-innovation-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-synbiobeta": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bio-digital": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nature-conferences": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cold-spring-harbor-meetings": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gordon-research-conferences": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bio-international-convention-latest-news": {
+      "note": "English news articles about \"BIO International Convention\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-jp-morgan-healthcare-conference-latest-news": {
+      "note": "English news articles about \"JP Morgan Healthcare Conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-asco-latest-news": {
+      "note": "English news articles about \"ASCO\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-biotech-conference-latest-news": {
+      "note": "English news articles about \"biotech conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-medical-conference-latest-news": {
+      "note": "English news articles about \"medical conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-esmo-latest-news": {
+      "note": "English news articles about \"ESMO\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-digital-health-summit-latest-news": {
+      "note": "English news articles about \"digital health summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-mit-hacking-medicine": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hack4health": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-healthhack": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-biohackathon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-igem": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-open-targets-hackathon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-himss-hackathon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hl7-fhir-connectathon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hack-for-health-africa": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-health-hackathon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-biohackathon-europe": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-covid-19-hackathons-devpost": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nih-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-xprize": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-kaggle-health-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-dream-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-casp": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-grand-challenge-medical-imaging": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-healthtech-hackathon-india": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bio-hackathon-devfolio": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-biotech-hackathon-latest-news": {
+      "note": "English news articles about \"biotech hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-health-hackathon-latest-news": {
+      "note": "English news articles about \"health hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-igem-latest-news": {
+      "note": "English news articles about \"iGEM\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-medical-innovation-challenge-latest-news": {
+      "note": "English news articles about \"medical innovation challenge\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-xprize-latest-news": {
+      "note": "English news articles about \"XPRIZE\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-money20-20-usa": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-money20-20-europe": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-singapore-fintech-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-fintech-fest-india": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-finovate": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-sibos": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bitcoin-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-consensus": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-token2049": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ethdenver": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-devcon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-permissionless": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-messari-mainnet": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-korea-blockchain-week": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-solana-breakpoint": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ethcc": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-binance-blockchain-week": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-webx-tokyo": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-blockchain-futures": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-paris-blockchain-week": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-dubai-ai-and-web3-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-fintech-meetup": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-lendit-fintech": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-money-expo": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-fed-jackson-hole-symposium": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-imf-world-bank-annual-meetings": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bis-annual-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ecb-forum-on-central-banking": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-rbi-global-fintech-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-npci-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bitcoin-conference-latest-news": {
+      "note": "English news articles about \"Bitcoin conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-consensus-crypto-latest-news": {
+      "note": "English news articles about \"Consensus crypto\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-token2049-latest-news": {
+      "note": "English news articles about \"TOKEN2049\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-money20-20-latest-news": {
+      "note": "English news articles about \"Money20/20\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-fintech-festival-latest-news": {
+      "note": "English news articles about \"fintech festival\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-ethdenver-latest-news": {
+      "note": "English news articles about \"ETHDenver\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-jackson-hole-latest-news": {
+      "note": "English news articles about \"Jackson Hole\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-imf-annual-meetings-latest-news": {
+      "note": "English news articles about \"IMF annual meetings\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-blockchain-week-latest-news": {
+      "note": "English news articles about \"blockchain week\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-gamescom": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-game-developers-conference-gdc": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-tokyo-game-show": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-pax-west": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-pax-east": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-summer-game-fest": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-the-game-awards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-blizzcon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-evo": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-esports-world-cup": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-esl-intel-extreme-masters": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-pgl-majors": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-the-international-dota-2": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-league-of-legends-worlds": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-vct-champions-valorant": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bgmi-esports": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-indiecade": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-steam-next-fest": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-day-of-the-devs": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-game-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ludum-dare": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gmtk-game-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-itch-io-jams": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-india-game-developer-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nasscom-game-developer-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-dreamhack": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-chinajoy": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-develop-brighton": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-pocket-gamer-connects": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gaming-in-india-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gamescom-latest-news": {
+      "note": "English news articles about \"Gamescom\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-game-awards-latest-news": {
+      "note": "English news articles about \"Game Awards\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-summer-game-fest-latest-news": {
+      "note": "English news articles about \"Summer Game Fest\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-tokyo-game-show-latest-news": {
+      "note": "English news articles about \"Tokyo Game Show\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-esports-world-cup-latest-news": {
+      "note": "English news articles about \"Esports World Cup\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-evo-tournament-latest-news": {
+      "note": "English news articles about \"EVO tournament\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-game-jam-latest-news": {
+      "note": "English news articles about \"game jam\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-gdc-latest-news": {
+      "note": "English news articles about \"GDC\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-esports-tournament-latest-news": {
+      "note": "English news articles about \"esports tournament\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-gmtk-game-jam-all-jams": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-brackeys-game-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-mini-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-7dfps": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cyberpunk-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-godot-wild-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-unity-game-jams": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-unreal-engine-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-epic-megajam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-game-off-github": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-devpost-game-hackathons": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-reality-hackathons": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-xbox-game-dev-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-playstation-partners": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-roblox-developers-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-minecraft-marketplace-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-steam-game-festivals": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gaming-hackathon-latest-news": {
+      "note": "English news articles about \"gaming hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-global-game-jam-latest-news": {
+      "note": "English news articles about \"Global Game Jam\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-indie-game-festival-latest-news": {
+      "note": "English news articles about \"indie game festival\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-game-developers-conference-latest-news": {
+      "note": "English news articles about \"game developers conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-vidcon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cannes-lions": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-creator-economy-expo": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-twitchcon": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-youtube-brandcast": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-content-marketing-world": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-social-media-marketing-world": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-podcast-movement": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-adobe-max": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nab-show": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ibc-show": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-sundance-film-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cannes-film-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-venice-film-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-berlin-film-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-tiff": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-iffi-goa": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-san-diego-comic-con": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-new-york-comic-con": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-comic-con-india": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-coachella": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-sunburn-festival": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-grammy-awards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-oscars": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-filmfare-awards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-webby-awards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-streamy-awards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-social-media-week": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-digital-marketing-world-forum": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-canva-create": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-figma-config": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-behind-the-scenes-creators": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-vidcon-latest-news": {
+      "note": "English news articles about \"VidCon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-cannes-lions-latest-news": {
+      "note": "English news articles about \"Cannes Lions\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-sundance-latest-news": {
+      "note": "English news articles about \"Sundance\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-comic-con-latest-news": {
+      "note": "English news articles about \"Comic-Con\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-oscars-latest-news": {
+      "note": "English news articles about \"Oscars\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-film-festival-latest-news": {
+      "note": "English news articles about \"film festival\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-music-festival-latest-news": {
+      "note": "English news articles about \"music festival\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-creator-conference-latest-news": {
+      "note": "English news articles about \"creator conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-twitchcon-latest-news": {
+      "note": "English news articles about \"TwitchCon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-adobe-creative-jam": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-behance-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-dribbble-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-figma-community-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-canva-design-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-48-hour-film-project": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-sundance-ignite": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-youtube-creator-programs": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-tiktok-creator-challenges": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-spotify-open-mic": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-music-hackathon-music-tech-fest": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-hack-the-music": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-design-hackathons": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-awwwards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-red-dot-design-award": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-core77-design-awards": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-webflow-conf": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-devpost-design-hackathons": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-writing-contests-reedsy": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-short-film-challenges-film-freeway": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-design-hackathon-latest-news": {
+      "note": "English news articles about \"design hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-film-challenge-latest-news": {
+      "note": "English news articles about \"film challenge\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-creative-competition-latest-news": {
+      "note": "English news articles about \"creative competition\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-music-hackathon-latest-news": {
+      "note": "English news articles about \"music hackathon\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-international-astronautical-congress": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-space-symposium": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-paris-air-show": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-farnborough-international-airshow": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-aero-india": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-agu-fall-meeting": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-egu-general-assembly": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cop-climate-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-london-climate-action-week": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-ceraweek": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-hydrogen-summit": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-intersolar": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-re-invest-india": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-india-energy-week": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-gastech": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-offshore-technology-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-climate-week-nyc": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-bonn-climate-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-spacex-launch-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-isro-launch-schedule": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-nasa-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-esa-events": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-global-space-exploration-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-smallsat": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-mobile-satellite-users-conference": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-spacecom": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-electric-vehicle-symposium": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-battery-show": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-solar-and-storage-live": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-world-nuclear-exhibition": {
+      "reason": "Link only: official event site: open it for dates, venue and tickets"
+    },
+    "es-cop-climate-summit-latest-news": {
+      "note": "English news articles about \"COP climate summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-international-astronautical-congress-latest-news": {
+      "note": "English news articles about \"International Astronautical Congress\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-paris-air-show-latest-news": {
+      "note": "English news articles about \"Paris Air Show\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-india-energy-week-latest-news": {
+      "note": "English news articles about \"India Energy Week\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-space-conference-latest-news": {
+      "note": "English news articles about \"space conference\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-climate-week-latest-news": {
+      "note": "English news articles about \"climate week\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "es-hydrogen-summit-latest-news": {
+      "note": "English news articles about \"hydrogen summit\", newest first (GDELT)",
+      "schedule": {
+        "timesPerDay": 3,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
     }
   }
 }

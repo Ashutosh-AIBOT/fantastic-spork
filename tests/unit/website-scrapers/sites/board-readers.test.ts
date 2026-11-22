@@ -23,6 +23,7 @@ describe('board readers', () => {
   it('crypto: price with its changes, about, spot and fear and greed', async () => {
     const tick = { name: 'Bitcoin', symbol: 'BTC', rank: 1, circulating_supply: 20115716, max_supply: 21000000, last_updated: '2026-11-22T11:59:00Z', quotes: { USD: { price: 59953.1, percent_change_24h: 3.6, percent_change_1h: 0.1, percent_change_7d: -2, percent_change_30d: 5, percent_change_1y: 40, volume_24h: 3e10, market_cap: 1.2e12, ath_price: 126000, percent_from_price_ath: -52 } } }
     const [p] = await run('coin:btc-bitcoin', tick); expect(p!.title).toBe('Bitcoin (BTC): $59,953.10 · 24h +3.60%'); expect(p!.metric!.value).toBe('$59,953.10')
+    const noSupply = await run('coin:btc-bitcoin', { ...tick, circulating_supply: undefined, max_supply: undefined }); expect(noSupply[0]!.title).toContain('$59,953.10') // a missing field is left out, never an error
     const info = await run('coin-info:btc-bitcoin', { name: 'Bitcoin', symbol: 'BTC', description: 'Peer to peer cash', started_at: '2009-01-03T00:00:00Z', team: [{}, {}], whitepaper: { link: 'https://w.test/p.pdf' } })
     expect(info.map((i) => i.title)).toEqual(['About Bitcoin (BTC): since 2009-01-03 · 2 team members listed', 'Bitcoin whitepaper'])
     expect((await run('spot:BTC', { data: { amount: '59931.595' } }))[0]!.title).toBe('BTC on Coinbase: $59,931.60')
