@@ -2,5 +2,7 @@
   "name": "David Baker",
   "role": "Protein design, Nobel laureate",
   "country": "USA",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "David Baker is an American biochemist and computational biologist who has pioneered methods to design proteins and predict their three-dimensional structures. He is the Henrietta and Aubrey Davis Endowed Professor in Biochemistry, an investigator with the Howard Hughes Medical Institute, and an adjunct professor of genome sciences, bioengineering, chemical engineering, computer science, and physics at the University of Washington. He was awarded the shared 2024 Nobel Prize in Chemistry for his work on computational protein design.",
+  "aboutSource": "https://en.wikipedia.org/wiki/David_Baker_(biochemist)"
 }

@@ -2,5 +2,7 @@
   "name": "Don Bradman",
   "role": "Cricketer",
   "country": "Australia",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Sir Donald George Bradman, nicknamed \"the Don\", was an Australian international cricketer, widely acknowledged as the greatest batsman of all time. His cricketing successes have been claimed by Shane Warne, among others, to make Bradman the \"greatest sportsperson\" in history. Bradman's career Test batting average of 99.94 is considered by some to be the greatest achievement by any sportsman in any major sport.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Don_Bradman"
 }

@@ -2,5 +2,7 @@
   "name": "Eugene Cernan",
   "role": "Last person on the Moon",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Eugene Andrew Cernan was an American astronaut, naval aviator, electrical engineer, aeronautical engineer, and fighter pilot. As of 2026, he is the last person to walk on the Moon.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Gene_Cernan"
 }

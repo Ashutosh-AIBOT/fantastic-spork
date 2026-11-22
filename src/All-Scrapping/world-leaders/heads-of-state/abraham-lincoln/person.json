@@ -2,5 +2,7 @@
   "name": "Abraham Lincoln",
   "role": "16th President of the United States",
   "country": "USA",
-  "field": "heads-of-state"
+  "field": "heads-of-state",
+  "about": "Abraham Lincoln was the 16th president of the United States, from 1861 until his assassination in 1865. He led the United States through the American Civil War, defeating the Confederacy and playing a major role in the abolition of slavery.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
 }

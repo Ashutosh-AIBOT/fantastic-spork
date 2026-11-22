@@ -2,5 +2,7 @@
   "name": "Neil deGrasse Tyson",
   "role": "Astrophysicist and science communicator",
   "country": "USA",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Neil deGrasse Tyson is an American astrophysicist, author, and science communicator. Tyson studied at Harvard University, the University of Texas at Austin, and Columbia University. From 1991 to 1994, he was a postdoctoral research associate at Princeton University. In 1994, he joined the Hayden Planetarium as a staff scientist and the Princeton faculty as a visiting research scientist and lecturer. Since 1996, he has been the director of the Hayden Planetarium at the Rose Center for Earth and Space in New York City. The center is part of the American Museum of Natural History, where Tyson founded the Department of Astrophysics in 1997 and has been a research associate in the department since 2003.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Neil_deGrasse_Tyson"
 }

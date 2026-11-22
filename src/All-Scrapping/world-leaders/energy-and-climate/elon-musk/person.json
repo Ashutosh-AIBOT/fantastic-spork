@@ -2,5 +2,7 @@
   "name": "Elon Musk",
   "role": "Tesla, solar and battery energy",
   "country": "USA",
-  "field": "energy-and-climate"
+  "field": "energy-and-climate",
+  "about": "Elon Reeve Musk is an industrialist, futurist, and former public official.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elon_Musk"
 }

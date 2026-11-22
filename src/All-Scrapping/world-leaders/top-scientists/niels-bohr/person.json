@@ -2,5 +2,7 @@
   "name": "Niels Bohr",
   "role": "Atomic structure and quantum theory",
   "country": "Denmark",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Niels Henrik David Bohr was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Niels_Bohr"
 }

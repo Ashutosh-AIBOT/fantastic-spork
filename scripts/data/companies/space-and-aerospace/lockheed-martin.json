@@ -1,0 +1,455 @@
+{
+ "name": "Lockheed Martin",
+ "role": "Defence and space systems",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q7240",
+ "wikipedia": "Lockheed Martin",
+ "about": "The Lockheed Martin Corporation is an American defense and aerospace manufacturer. It is headquartered in North Bethesda, Maryland, United States. The company was formed by the merger of the Lockheed Corporation with Martin Marietta on March 15, 1995.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lockheed_Martin",
+ "handles": {
+  "website": "https://lockheedmartin.com",
+  "x": "lockheedmartin",
+  "instagram": "lockheedmartin",
+  "facebook": "lockheedmartin",
+  "youtubeChannelId": "UCJWcF0ex7_doPdIQGbVpDsQ"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (LMT)",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 1995,
+   "kind": "overview",
+   "title": "Founded in Bethesda",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 41.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 41.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 43.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 45.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 46.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 47.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 115,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 45.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Employees: 112,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 39.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 126,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 97,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 47.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 100,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 50.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 105,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 53.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 5.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 53.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: James D. Taiclet (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 110,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 114,000",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 65.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 6.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 50.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 67.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 107.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 104.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 6.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 66.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 67.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 71.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 111.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 137.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace industry",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information security",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: arms industry",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: zinc–bromine battery",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: James D. Taiclet",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Patricia Yarrington",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Vincent R. Stewart",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Debra Reed",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jeh C. Johnson",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Vicki Hollub",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ilene S. Gordon",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Thomas J. Falk",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: James Oren Ellis, Jr.",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Joseph F. Dunford, Jr.",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John Donovan",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bruce A. Carlson",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David Burritt",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Daniel Akerson",
+   "source": "https://www.wikidata.org/wiki/Q7240"
+  }
+ ]
+}

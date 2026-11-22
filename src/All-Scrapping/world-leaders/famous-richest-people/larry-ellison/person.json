@@ -2,5 +2,7 @@
   "name": "Larry Ellison",
   "role": "Co-founder of Oracle; among the world's richest",
   "country": "USA",
-  "field": "famous-richest-people"
+  "field": "famous-richest-people",
+  "about": "Lawrence Joseph Ellison is an American businessman. He co-founded the technology company Oracle Corporation, serving as its CEO from 1977 to 2014, and as its CTO and executive chairman since 2014. He remains the single largest shareholder of Oracle and of the mass media and entertainment conglomerate Skydance, which is managed by his son David Ellison.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Larry_Ellison"
 }

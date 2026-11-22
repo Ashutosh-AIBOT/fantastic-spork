@@ -1,6 +1,6 @@
 # biotech-and-health
 
-**Purpose:** Biotech and Health: Medicines, gene tools, longevity and medical technology. 18 companies, one folder each, from the most grown to the youngest.
+**Purpose:** Biotech and Health: Medicines, gene tools, longevity and medical technology. 30 companies, one folder each, from the most grown to the youngest.
 
 **Rules:**
 - Only public, well-known companies and public facts.

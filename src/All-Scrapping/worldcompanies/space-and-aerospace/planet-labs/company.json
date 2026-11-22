@@ -3,5 +3,7 @@
   "about": "Earth imaging satellites",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Planet Labs PBC, known as \"Planet.\", is a publicly traded American Earth imaging company based in San Francisco, California. Their goal is to image the entirety of the Earth daily to monitor changes and pinpoint trends.",
+  "summarySource": "https://en.wikipedia.org/wiki/Planet_Labs"
 }

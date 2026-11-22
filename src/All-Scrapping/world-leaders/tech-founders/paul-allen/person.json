@@ -2,5 +2,7 @@
   "name": "Paul Allen",
   "role": "Co-founder of Microsoft",
   "country": "USA",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Paul Gardner Allen was an American businessman, computer programmer, and investor. He co-founded Microsoft Corporation with his childhood friend Bill Gates in 1975, which was followed by the microcomputer revolution of the 1970s and 1980s.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Paul_Allen"
 }

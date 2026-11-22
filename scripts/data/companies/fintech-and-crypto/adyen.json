@@ -1,0 +1,52 @@
+{
+ "name": "Adyen",
+ "role": "Payments platform",
+ "country": "Netherlands",
+ "stage": "Public",
+ "wikidata": "Q4686934",
+ "wikipedia": "Adyen",
+ "about": "Adyen is a Dutch payment company with the status of an acquiring bank that allows businesses to accept e-commerce, mobile, and point-of-sale payments. It is listed on the stock exchange Euronext Amsterdam.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Adyen",
+ "handles": {
+  "website": "https://www.adyen.com/",
+  "x": "adyen",
+  "facebook": "AdyenPayments",
+  "linkedin": "adyen"
+ },
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded in Amsterdam",
+   "source": "https://www.wikidata.org/wiki/Q4686934"
+  },
+  {
+   "year": 2018,
+   "kind": "funding",
+   "title": "Listed on Amsterdam Stock Exchange (ADYEN)",
+   "source": "https://www.wikidata.org/wiki/Q4686934"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Arnout Schuijff",
+   "source": "https://www.wikidata.org/wiki/Q4686934"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Pieter van der Does",
+   "source": "https://www.wikidata.org/wiki/Q4686934"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mobile payment industry",
+   "source": "https://www.wikidata.org/wiki/Q4686934"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Pieter van der Does",
+   "source": "https://www.wikidata.org/wiki/Q4686934"
+  }
+ ]
+}

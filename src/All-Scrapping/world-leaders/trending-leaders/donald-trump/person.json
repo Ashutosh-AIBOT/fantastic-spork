@@ -2,5 +2,7 @@
   "name": "Donald Trump",
   "role": "President of the United States",
   "country": "USA",
-  "field": "trending-leaders"
+  "field": "trending-leaders",
+  "about": "Donald John Trump is an American politician, media personality, and businessman who is the 47th president of the United States. A member of the Republican Party, he served as the 45th president from 2017 to 2021.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Donald_Trump"
 }

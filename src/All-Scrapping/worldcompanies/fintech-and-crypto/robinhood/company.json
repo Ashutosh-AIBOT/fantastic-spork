@@ -3,5 +3,7 @@
   "about": "Commission-free trading app",
   "country": "USA",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Robinhood Markets, Inc. is an American financial services company based in Menlo Park, California. It provides an electronic trading platform that facilitates trades of stocks, exchange-traded funds (ETFs), options, index options, futures contracts, event contracts on prediction markets, and cryptocurrency. It also offers cryptocurrency wallets, wealth management, credit cards and other banking services, some in partnership with banks insured by the FDIC, and operates a venture capital arm as well as an independent media subsidiary, Sherwood.News.",
+  "summarySource": "https://en.wikipedia.org/wiki/Robinhood_(company)"
 }

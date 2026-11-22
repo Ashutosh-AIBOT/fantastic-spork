@@ -1,0 +1,513 @@
+{
+ "name": "Boeing",
+ "role": "Aircraft, space and defence",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q66",
+ "wikipedia": "Boeing",
+ "about": "The Boeing Company is an American multinational corporation that designs and manufactures airplanes, rotorcraft, rockets, satellites, and missiles worldwide. The company also provides leasing and product support services. Boeing is among the largest global aerospace manufacturers; it is the fourth-largest defense contractor in the world based on 2022 revenue and is the largest exporter in the United States by dollar value. Boeing was founded in 1916 by William E. Boeing in Seattle, Washington. The present corporation is the result of the Boeing acquisition of McDonnell Douglas on August 1, 1997.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Boeing",
+ "handles": {
+  "website": "https://boeing.com/",
+  "x": "Boeing",
+  "instagram": "boeing",
+  "facebook": "boeing",
+  "linkedin": "boeing",
+  "youtubeChannelId": "UC9IEkprr46ScglWU79HF5qQ"
+ },
+ "timeline": [
+  {
+   "year": 1916,
+   "kind": "overview",
+   "title": "Founded in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 1944,
+   "kind": "team",
+   "title": "Chief executive: Claire Egtvedt (1944–1945)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 1945,
+   "kind": "team",
+   "title": "Chief executive: William McPherson Allen (1945–1968)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 1969,
+   "kind": "team",
+   "title": "Chief executive: Thornton Wilson (1969–1986)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 1986,
+   "kind": "team",
+   "title": "Chief executive: Frank Shrontz (1986–1996)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 1996,
+   "kind": "team",
+   "title": "Chief executive: Philip M. Condit (1996–2003)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2003,
+   "kind": "team",
+   "title": "Chief executive: Harry Stonecipher (2003–2005)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chief executive: James McNerney (2005–2005)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chief executive: James A. Bell (2005–2005)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Employees: 165,500",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 90.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 5.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 92.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Dennis Muilenburg (2015–2019)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 161,400",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 96.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 94.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 158,750",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 150,500",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 93.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Market value: 97.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 5.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 109.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 140,800",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 94.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 8.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 112.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 153,000",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 101.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Market value: 193.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 10.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 117.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 76.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: Dave Calhoun (2020–2024)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 58.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 62.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 66.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 171,000",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 77.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: -2,240,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 137.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Kelly Ortberg (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 66.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 180.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q66",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: William Boeing",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace industry",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aircraft industry",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space-based economy",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: arms industry",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aircraft construction",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 747",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 777",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 737",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 757",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 787 Dreamliner",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 767",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: McDonnell Douglas F/A-18 Hornet",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: McDonnell Douglas F-15 Eagle",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing C-17 Globemaster III",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing CH-47 Chinook",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Hughes AH-64 Apache",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing P-8 Poseidon",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 707",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 717",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 727",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: space technology",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Boeing 720",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (BA)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (7661)",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Robert A. Bradway",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dave Calhoun",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Lynne Doughtie",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Edmund Giambastiani",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Lynn Good",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Stayce Harris",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Akhil Johri",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David Joyce",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Larry Kellner",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Steve Mollenkopf",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John M. Richardson",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ron Williams",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dave Gitlin",
+   "source": "https://www.wikidata.org/wiki/Q66"
+  }
+ ]
+}

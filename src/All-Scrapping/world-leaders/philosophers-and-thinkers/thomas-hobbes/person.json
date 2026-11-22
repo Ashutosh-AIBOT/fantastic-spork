@@ -2,5 +2,7 @@
   "name": "Thomas Hobbes",
   "role": "Social contract theory",
   "country": "UK",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "Thomas Hobbes was an English philosopher and political theorist, best known for his 1651 book Leviathan, in which he expounds an influential formulation of social contract theory. He is considered to be one of the founders of modern political philosophy.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Thomas_Hobbes"
 }

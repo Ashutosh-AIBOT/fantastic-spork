@@ -1,0 +1,550 @@
+{
+ "name": "Meta Platforms",
+ "role": "Facebook, Instagram and WhatsApp",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q380",
+ "wikipedia": "Meta Platforms",
+ "about": "Meta Platforms, Inc., headquartered in Menlo Park, California, is an American multinational technology company and is one of the Big Tech companies. Meta owns and operates several prominent social media platforms and communication services, including Facebook, Instagram, WhatsApp, Messenger, and Threads. The company also operates an advertising network for its own sites and third parties; as of 2023, advertising accounted for 97.8% of its total revenue.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Meta_Platforms",
+ "handles": {
+  "website": "https://www.meta.com/",
+  "github": "facebook",
+  "x": "Facebook",
+  "instagram": "facebook",
+  "facebook": "Facebook",
+  "linkedin": "facebook",
+  "youtubeChannelId": "UC04FyDIvYXNecpbG8gyOw4A"
+ },
+ "timeline": [
+  {
+   "year": 2004,
+   "kind": "overview",
+   "title": "Founded in Menlo Park",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2004,
+   "kind": "team",
+   "title": "Chief executive: Mark Zuckerberg (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2004,
+   "kind": "team",
+   "title": "Chair: Mark Zuckerberg (from 2004)",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: -56,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 229.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 606.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Employees: 2,431",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 3.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (FB)",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Employees: 3,539",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 5.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 53.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 7.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 1.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Employees: 9,199",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 12.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 10,082",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 11,996",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 17.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 3.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 17,048",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 27.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 10.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 65.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 20,658",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 23,165",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 18,770",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 40.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 15.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 84.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 35,587",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 55.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 22.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 97.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 44,942",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 70.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 18.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 133.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 58,604",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 86.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 29.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 159.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 117.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 39.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (META)",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 116.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 23.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 134.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 39.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 164.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 62.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 201.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 1.45 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 60.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Mark Zuckerberg",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Eduardo Saverin",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Dustin Moskovitz",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Chris Hughes",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Andrew McCollum",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Sheryl Sandberg",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Peter Thiel",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Tracey Travis",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Peggy Alford",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Drew Houston",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Marc Andreessen",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Messenger",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Facebook",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Meta pixel",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Facebook Custom Audience",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Zuckerberg",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Sheryl Sandberg",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Peggy Alford",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Marc Andreessen",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Drew Houston",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nancy Killefer",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Robert M. Kimmitt",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Peter Thiel",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tracey Travis",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tony Xu",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John D. Arnold",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tan Hock Eng",
+   "source": "https://www.wikidata.org/wiki/Q380"
+  }
+ ]
+}

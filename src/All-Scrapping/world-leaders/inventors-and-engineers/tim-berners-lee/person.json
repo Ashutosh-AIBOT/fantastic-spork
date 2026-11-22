@@ -2,5 +2,7 @@
   "name": "Tim Berners-Lee",
   "role": "Inventor of the World Wide Web",
   "country": "UK",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Sir Timothy John Berners-Lee, also known as TimBL, is an English computer scientist best known as the inventor of the World Wide Web, HTML, the URL system, and HTTP. He is a professorial research fellow at the University of Oxford and a professor emeritus at the Massachusetts Institute of Technology (MIT).",
+  "aboutSource": "https://en.wikipedia.org/wiki/Tim_Berners-Lee"
 }

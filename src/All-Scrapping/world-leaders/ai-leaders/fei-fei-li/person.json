@@ -2,5 +2,7 @@
   "name": "Fei-Fei Li",
   "role": "Computer vision researcher, Stanford",
   "country": "USA",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Fei-Fei Li is a Chinese-born American computer scientist best known for establishing ImageNet, the dataset that enabled rapid advances in computer vision in the 2010s. She is a professor of computer science at Stanford University, with research expertise in artificial intelligence, machine learning, deep learning, computer vision, and cognitive neuroscience. Li has been called the \"godmother of AI\".",
+  "aboutSource": "https://en.wikipedia.org/wiki/Fei-Fei_Li"
 }

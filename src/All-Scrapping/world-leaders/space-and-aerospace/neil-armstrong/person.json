@@ -2,5 +2,7 @@
   "name": "Neil Armstrong",
   "role": "First person on the Moon",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Neil Alden Armstrong was an American astronaut and aeronautical engineer who, as the commander of the 1969 Apollo 11 mission, became the first person to walk on the Moon. He was also a naval aviator, test pilot and university professor.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Neil_Armstrong"
 }

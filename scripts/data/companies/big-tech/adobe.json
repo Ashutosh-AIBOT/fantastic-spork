@@ -1,0 +1,543 @@
+{
+ "name": "Adobe",
+ "role": "Creative and document software",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q11463",
+ "wikipedia": "Adobe Inc.",
+ "about": "Adobe Inc., formerly Adobe Systems Incorporated, is an American multinational computer software company based in San Jose, California. It offers a wide range of programs from web design tools, photo manipulation, and vector creation to video and audio editing, mobile app development, print layout and animation software.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Adobe_Inc.",
+ "handles": {
+  "website": "https://www.adobe.com/",
+  "github": "adobe",
+  "x": "Adobe",
+  "instagram": "adobe",
+  "facebook": "Adobe",
+  "linkedin": "adobe",
+  "bluesky": "adobe.com",
+  "youtubeChannelId": "UC5_SBQbLA9Kg7Jh5GpXoP3g"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "overview",
+   "title": "Founded in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 1984,
+   "kind": "team",
+   "title": "Chief executive: John Warnock (1984–2000)",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 1986,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ADBE)",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2000,
+   "kind": "team",
+   "title": "Chief executive: Bruce Chizen (2000–2007)",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2007,
+   "kind": "team",
+   "title": "Chief executive: Shantanu Narayen (from 2007)",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 723.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 871.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 386.5 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 3.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 774.7 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 832.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Employees: 11,144",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 832.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 11,847",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 290.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 268.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 629.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 5.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 7.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 9.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 22,569",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 22,634",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 11.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 22,516",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 12.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 25,988",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 15.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 27.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 17.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 252.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q11463",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Charles Geschke",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: John Warnock",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software development",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Premiere Pro",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Sign",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: acrobat.com",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe for Business",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Aero",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Capture",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Fonts",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Color",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe InCopy",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Dimensions",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: list of Adobe software",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe XD",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Express",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Photoshop Lightroom",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe InDesign",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Illustrator",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Encore",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Speedgrade",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Prelude",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe After Effects",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Audition",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Media Encoder",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Adobe Character Animator",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (ABS)",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Cristiano Amon",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Amy Banse",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Brett Biggs",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Melanie Boulden",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Frank Calderoni",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Laura Desmond",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Shantanu Narayen",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Spencer Neumann",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kathleen Oberg",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dheeraj Pandey",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David A. Ricks",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dan Rosensweig",
+   "source": "https://www.wikidata.org/wiki/Q11463"
+  }
+ ]
+}

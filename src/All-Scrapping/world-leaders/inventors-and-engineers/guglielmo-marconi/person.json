@@ -2,5 +2,7 @@
   "name": "Guglielmo Marconi",
   "role": "Radio",
   "country": "Italy",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Guglielmo Giovanni Maria Marconi, 1st Marquess, was an Italian radio-frequency engineer, inventor, and politician known for his invention of a practical radio wave-based wireless telegraph system. This led to his being largely credited as the inventor of radio and sharing the 1909 Nobel Prize in Physics with Ferdinand Braun \"in recognition of their contributions to the development of wireless telegraphy.\"\nHis work laid the foundation for the development of radio, television, and all modern wireless communication systems.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Guglielmo_Marconi"
 }

@@ -2,5 +2,7 @@
   "name": "Leo Tolstoy",
   "role": "Author of War and Peace",
   "country": "Russia",
-  "field": "authors-and-writers"
+  "field": "authors-and-writers",
+  "about": "Count Lev Nikolayevich Tolstoy, usually referred to in English as Leo Tolstoy, was a Russian writer. He is regarded as one of the greatest and most influential authors of all time.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Leo_Tolstoy"
 }

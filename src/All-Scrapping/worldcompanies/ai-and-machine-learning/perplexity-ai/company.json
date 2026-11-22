@@ -3,5 +3,7 @@
   "about": "AI answer engine",
   "country": "USA",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Perplexity AI, Inc., or simply Perplexity, is an American privately held software company offering a web search engine that processes user queries and synthesizes responses. Perplexity products use large language models and include web search capabilities which provide responses based on current Internet content, citing sources used. A free public version is available, while a paid Pro subscription offers access to more advanced language models and additional features.",
+  "summarySource": "https://en.wikipedia.org/wiki/Perplexity_AI"
 }

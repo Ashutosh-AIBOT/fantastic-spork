@@ -2,5 +2,7 @@
   "name": "Madonna",
   "role": "Singer",
   "country": "USA",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Madonna Louise Ciccone is an American singer, songwriter, record producer, and actress. Dubbed the \"Queen of Pop\", she is known for her continual reinvention and versatility in music production, songwriting, and visual presentation. Her works, which concern social, political, sexual, and religious themes, have drawn acclaim and controversy. Regarded as one of the most influential musicians in history, Madonna broke gender barriers in popular music and has had a significant socio-cultural impact across her career.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Madonna"
 }

@@ -1,0 +1,50 @@
+{
+ "name": "Paytm",
+ "role": "Indian payments and financial services",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q19757718",
+ "wikipedia": "Paytm",
+ "about": "PayTM is an Indian multinational financial technology company, that specializes in digital payments and financial services, based in Noida. PayTM was founded in 2010 by Vijay Shekhar Sharma under One97 Communications. The company offers mobile payment services to consumers and enables merchants to receive payments through QR code payment, Soundbox, Android-based-payment terminal, and online payment gateway. In partnership with financial institutions, PayTM also offers financial services such as microcredit and buy now, pay later to its consumers and merchants.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paytm",
+ "handles": {
+  "website": "https://www.paytm.com",
+  "x": "Paytm",
+  "instagram": "paytm",
+  "facebook": "Paytm",
+  "linkedin": "paytm",
+  "youtubeChannelId": "UCXDY2FHLmmMQ2dacN9Jb8mA"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Noida",
+   "source": "https://www.wikidata.org/wiki/Q19757718"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "IPO: Listed in India, raising about ₹18,300 crore, then India's largest IPO",
+   "source": "https://en.wikipedia.org/wiki/Paytm",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Vijay Shekhar Sharma",
+   "source": "https://www.wikidata.org/wiki/Q19757718"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: economics of banking",
+   "source": "https://www.wikidata.org/wiki/Q19757718"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: One97 Communications",
+   "source": "https://www.wikidata.org/wiki/Q19757718"
+  }
+ ]
+}

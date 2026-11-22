@@ -2,5 +2,7 @@
   "name": "Richard Branson",
   "role": "Founder of Virgin Galactic",
   "country": "UK",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Sir Richard Charles Nicholas Branson is an English business magnate who co-founded the Virgin Group in 1970, and, as of 2016, controlled five companies.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Richard_Branson"
 }

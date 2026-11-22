@@ -1,0 +1,469 @@
+{
+ "name": "Oracle",
+ "role": "Databases and cloud",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q19900",
+ "wikipedia": "Oracle Corporation",
+ "about": "Oracle Corporation is an American multinational technology company headquartered in Austin, Texas. Co-founded in Santa Clara, California, in 1977 by Bob Miner, Ed Oates, and current chairman of the board and chief technology officer Larry Ellison, Oracle is among the 50 largest companies in the world by market cap, and ranked 52nd on the Forbes Global 2000 as of 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+ "handles": {
+  "website": "https://www.oracle.com/",
+  "github": "oracle",
+  "x": "Oracle",
+  "instagram": "oracle",
+  "facebook": "Oracle",
+  "linkedin": "oracle",
+  "youtubeChannelId": "UCHCThmyZ-2yWkv0UVeBDdnQ"
+ },
+ "timeline": [
+  {
+   "year": 1977,
+   "kind": "overview",
+   "title": "Founded in Redwood Shores",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 22.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 5.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 23.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 26.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 35.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 8.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 37.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 10.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 37.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 10.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 38.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 11.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 38.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Market value: 177.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 9.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 37.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 8.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 98.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 37.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 9.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 39.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 3.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 39.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 11.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 39.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 10.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 135,000",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 40.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 13.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 132,000",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 42.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 6.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 131.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 50.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 216.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 8.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 53.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 10.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 57.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 12.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 162,000",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 390.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q19900",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Larry Ellison",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Bob Miner",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Ed Oates",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology consulting",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software development",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: API management",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: relational database management system",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: database management system",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (ORCL)",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ORCL)",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: Larry Ellison",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Larry Ellison",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Safra Catz",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jeffrey O. Henley",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Awo Ablo",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jeff Berg",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Michael Boskin",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bruce Chizen",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: George Conrades",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Rona Fairhead",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Renée James",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Charles Moorman",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Leon Panetta",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: William G. Parrett",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Naomi O. Seligman",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Vishal Sikka",
+   "source": "https://www.wikidata.org/wiki/Q19900"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Mobile chips",
   "country": "USA",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Qualcomm Incorporated is an American multinational technology corporation headquartered in San Diego, California. The company develops and designs technologies for global communications and computing, including next-generation mobile networks, smart devices, and semiconductors — such as mobile processors and artificial intelligence chips. The company holds essential patents for global mobile communication standards including 5G, 4G, CDMA2000, TD-SCDMA and WCDMA.",
+  "summarySource": "https://en.wikipedia.org/wiki/Qualcomm"
 }

@@ -2,5 +2,7 @@
   "name": "Narendra Modi",
   "role": "Prime Minister of India",
   "country": "India",
-  "field": "trending-leaders"
+  "field": "trending-leaders",
+  "about": "Narendra Damodardas Modi is an Indian politician who has served as the prime minister of India since 26 May 2014. Modi was the chief minister of Gujarat from 2001 to 2014 and is the Member of Parliament (MP) for Varanasi. He is a member of the Bharatiya Janata Party (BJP) and of the Rashtriya Swayamsevak Sangh (RSS), a right-wing Hindutva paramilitary volunteer organisation. He is India's third-longest-serving prime minister, and the longest-serving prime minister outside the Indian National Congress.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Narendra_Modi"
 }

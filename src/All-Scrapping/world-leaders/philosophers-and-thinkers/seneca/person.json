@@ -2,5 +2,7 @@
   "name": "Seneca",
   "role": "Stoic philosopher",
   "country": "Rome",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "Lucius Annaeus Seneca the Younger, usually known mononymously as Seneca, was a Stoic philosopher of Ancient Rome, a statesman, a dramatist, and in one work (Apocolocyntosis) a satirist from the post-Augustan age of Latin literature.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Seneca_the_Younger"
 }

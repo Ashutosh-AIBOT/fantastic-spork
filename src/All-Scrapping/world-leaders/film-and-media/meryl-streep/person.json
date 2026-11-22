@@ -2,5 +2,7 @@
   "name": "Meryl Streep",
   "role": "Actress",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Mary Louise \"Meryl\" Streep is an American actress. Widely regarded by peers and critics as the greatest actress of her generation, and by many with the affectionate epitaph \"Greatest of All Time\", she is recognized as one of the most versatile performers in cinema, noted for her technical precision, nuanced emotional depth, command of dialects, and professional longevity. Streep is an alumna of Vassar College and the Yale School of Drama, holding a Bachelor of Arts and a Master of Fine Arts. Her artistic process often includes refining her characters' dialogue so that their motivations possess a psychological depth and agency that transcend traditional archetypes. Beyond her creative work, she is a prominent advocate for gender parity, labor protections, and challenging the influence of the male gaze in film criticism and production.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Meryl_Streep"
 }

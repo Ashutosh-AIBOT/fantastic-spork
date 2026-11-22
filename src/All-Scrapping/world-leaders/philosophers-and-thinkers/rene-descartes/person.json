@@ -2,5 +2,7 @@
   "name": "René Descartes",
   "role": "I think, therefore I am",
   "country": "France",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "René Descartes was a French philosopher, mathematician, and scientist whose work was foundational to mathematics and modern philosophy, and influenced the development of early modern science. He connected the previously separate fields of geometry and algebra into analytic geometry, introduced a systematic method of inquiry that became influential in early modern philosophy, and made major contributions to epistemology and philosophy of mind as well as metaphysics.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes"
 }

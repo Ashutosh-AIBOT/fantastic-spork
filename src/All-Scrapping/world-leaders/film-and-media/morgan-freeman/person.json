@@ -2,5 +2,7 @@
   "name": "Morgan Freeman",
   "role": "Actor",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Morgan Freeman is an American actor, producer, and narrator. In a career spanning six decades, he has received numerous accolades, including an Academy Award and a Golden Globe Award, as well as a nomination for a Grammy Award and a Tony Award. He was honored with the Kennedy Center Honor in 2008, an AFI Life Achievement Award in 2011, the Cecil B. DeMille Award in 2012, and Screen Actors Guild Life Achievement Award in 2018. In a 2022 readers' poll by Empire, he was voted one of the 50 greatest actors of all time.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Morgan_Freeman"
 }

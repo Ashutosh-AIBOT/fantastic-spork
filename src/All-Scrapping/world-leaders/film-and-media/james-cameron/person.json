@@ -2,5 +2,7 @@
   "name": "James Cameron",
   "role": "Film director",
   "country": "Canada",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "James Francis Cameron is a Canadian filmmaker and explorer. A major figure in the post-New Hollywood era, Cameron has received numerous accolades including three Academy Awards, two Primetime Emmy Awards, and four Golden Globe Awards, as well as nominations for six British Academy Film Awards.",
+  "aboutSource": "https://en.wikipedia.org/wiki/James_Cameron"
 }

@@ -2,5 +2,7 @@
   "name": "Bill Gates",
   "role": "Breakthrough Energy, climate investor",
   "country": "USA",
-  "field": "energy-and-climate"
+  "field": "energy-and-climate",
+  "about": "William Henry Gates III is an American businessman and philanthropist. A pioneer of the microcomputer revolution of the 1970s and 1980s, he co-founded the software company Microsoft in 1975 with his childhood friend Paul Allen.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bill_Gates"
 }

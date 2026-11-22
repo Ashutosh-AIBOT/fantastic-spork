@@ -1,0 +1,156 @@
+{
+ "name": "Coinbase",
+ "role": "Crypto exchange",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q16972754",
+ "wikipedia": "Coinbase",
+ "about": "Coinbase Global, Inc. is an American cryptocurrency exchange. It was founded in 2012 by Brian Armstrong and Fred Ehrsam. Coinbase has over 100 million users, and is the largest U.S. based cryptocurrency exchange as well as the world's biggest bitcoin custodian, as of 2024. The company operates in more than 100 countries and holds nearly US$516 billion in assets, including nearly 12 percent of all bitcoin in existence and 11 percent of all staked Ether.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Coinbase",
+ "handles": {
+  "website": "https://www.coinbase.com",
+  "x": "coinbase",
+  "instagram": "coinbase",
+  "facebook": "Coinbase",
+  "linkedin": "coinbase",
+  "youtubeChannelId": "UCofTOFX4QuhT8OY-3-fFRFw"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 1,123",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 533.7 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: -30,387,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 1,249",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 322.3 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 5.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (COIN)",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 7.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: -2,624,949,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q16972754",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Brian Armstrong",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Fred Ehrsam",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Bitcoin",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: cryptocurrency industry",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: fintech",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: cryptocurrency exchange",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: cryptocurrency",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Brian Armstrong",
+   "source": "https://www.wikidata.org/wiki/Q16972754"
+  }
+ ]
+}

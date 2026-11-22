@@ -3,5 +3,7 @@
   "about": "Payments platform",
   "country": "Netherlands",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Adyen is a Dutch payment company with the status of an acquiring bank that allows businesses to accept e-commerce, mobile, and point-of-sale payments. It is listed on the stock exchange Euronext Amsterdam.",
+  "summarySource": "https://en.wikipedia.org/wiki/Adyen"
 }

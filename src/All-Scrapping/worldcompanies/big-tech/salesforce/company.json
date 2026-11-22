@@ -3,5 +3,7 @@
   "about": "Business software in the cloud",
   "country": "USA",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Salesforce, Inc. is an American software company headquartered in San Francisco, California. Its main product is customer relationship management (CRM) software, which it sells through a subscription-based software as a service (SaaS) business model. The company also develops software for sales, customer service, marketing automation, e-commerce, data analytics, and application development, along with artificial intelligence products. The company is a component of the Dow Jones Industrial Average and the S&P 500.",
+  "summarySource": "https://en.wikipedia.org/wiki/Salesforce"
 }

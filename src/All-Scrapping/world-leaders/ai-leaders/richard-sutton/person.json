@@ -2,5 +2,7 @@
   "name": "Richard Sutton",
   "role": "Reinforcement learning pioneer, Turing Award winner",
   "country": "Canada",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "\n\nRichard Sutton, of Scofton, Nottinghamshire, was a British Army officer who fought in the War of Spanish Succession, and a politician who sat in the House of Commons between 1708 and 1737. He was primarily a Whig, but on occasion voted as a Tory.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Richard_Sutton_(British_Army_officer)"
 }

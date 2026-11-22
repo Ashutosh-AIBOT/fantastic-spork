@@ -3,5 +3,7 @@
   "about": "Indian payments and financial services",
   "country": "India",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "PayTM is an Indian multinational financial technology company, that specializes in digital payments and financial services, based in Noida. PayTM was founded in 2010 by Vijay Shekhar Sharma under One97 Communications. The company offers mobile payment services to consumers and enables merchants to receive payments through QR code payment, Soundbox, Android-based-payment terminal, and online payment gateway. In partnership with financial institutions, PayTM also offers financial services such as microcredit and buy now, pay later to its consumers and merchants.",
+  "summarySource": "https://en.wikipedia.org/wiki/Paytm"
 }

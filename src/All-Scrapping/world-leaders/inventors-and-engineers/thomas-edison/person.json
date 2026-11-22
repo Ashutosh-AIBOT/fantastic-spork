@@ -2,5 +2,7 @@
   "name": "Thomas Edison",
   "role": "Electric light and phonograph",
   "country": "USA",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Thomas Alva Edison was an American inventor and businessman known for his work on the incandescent light bulb, the phonograph, electric power distribution and early motion pictures. The merger of the Edison General Electric Company and the competitor Thomson-Houston Electric Company resulted in the formation of General Electric. Edison registered 1,093 patents in the United States.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Thomas_Edison"
 }

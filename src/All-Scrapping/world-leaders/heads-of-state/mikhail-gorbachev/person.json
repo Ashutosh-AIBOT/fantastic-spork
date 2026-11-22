@@ -2,5 +2,7 @@
   "name": "Mikhail Gorbachev",
   "role": "Last leader of the Soviet Union",
   "country": "Russia",
-  "field": "heads-of-state"
+  "field": "heads-of-state",
+  "about": "Mikhail Sergeyevich Gorbachev was a Soviet and Russian politician who was the last leader of the Soviet Union from 1985 until the country's dissolution in 1991. He served as General Secretary of the Communist Party from 1985, and additionally as head of state from 1988. Ideologically, he initially adhered to Marxism–Leninism, but moved towards social democracy by the early 1990s.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Mikhail_Gorbachev"
 }

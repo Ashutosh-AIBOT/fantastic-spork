@@ -2,5 +2,7 @@
   "name": "Dean Kamen",
   "role": "Inventor of the Segway",
   "country": "USA",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Dean Lawrence Kamen is an American engineer, inventor, and businessman. He is known for his invention of the Segway and iBOT, as well as founding the non-profit organization FIRST with Woodie Flowers. Kamen holds over 1,000 patents.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Dean_Kamen"
 }

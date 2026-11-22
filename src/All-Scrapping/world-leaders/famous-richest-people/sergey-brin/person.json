@@ -2,5 +2,7 @@
   "name": "Sergey Brin",
   "role": "Co-founder of Google; among the world's richest",
   "country": "USA",
-  "field": "famous-richest-people"
+  "field": "famous-richest-people",
+  "about": "Sergey Mikhailovich Brin is an American computer scientist and businessman who co-founded Google with Larry Page. He was the president of Google's parent company, Alphabet Inc., until stepping down from the role in 2019. He and Page remain at Alphabet as co-founders, controlling shareholders, and board members.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Sergey_Brin"
 }

@@ -58,11 +58,12 @@ describe('world leaders', () => {
     for (const f of fields) { const n = dirs(join(root, f)).length; expect(n, f).toBeGreaterThanOrEqual(20); expect(n, f).toBeLessThanOrEqual(50) }
     expect(fields).toEqual(expect.arrayContaining(['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'ai-leaders', 'biology-researchers', 'top-doctors', 'top-scientists', 'tech-founders']))
   })
-  it('every person folder has a doc and a public card with only name, role, country and field (no money, nothing private)', () => {
+  it('every person folder has a doc and a public card with name, role, country, field and, once researched, the short about text with its source (no money, nothing private)', () => {
     for (const f of fields) for (const p of dirs(join(root, f))) {
       expect(existsSync(join(root, f, p, 'AGENTS.md')), `${f}/${p}`).toBe(true)
       const card = json<Record<string, string>>(join(root, f, p, 'person.json'))
-      expect(Object.keys(card).sort(), `${f}/${p}`).toEqual(['country', 'field', 'name', 'role'])
+      expect(Object.keys(card).sort(), `${f}/${p}`).toEqual(expect.arrayContaining(['country', 'field', 'name', 'role'])); expect(Object.keys(card).filter((k) => !['country', 'field', 'name', 'role', 'about', 'aboutSource'].includes(k)), `${f}/${p}`).toEqual([])
+      if (card.about) { expect(card.about, `${f}/${p}`).not.toMatch(/\$\s?\d|billion|million|net worth/i); expect(card.aboutSource).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//) }
       expect(card.field).toBe(f); expect(card.name.length).toBeGreaterThan(2); expect(card.role.length).toBeGreaterThan(3)
     }
   })

@@ -2,5 +2,7 @@
   "name": "Daphne Koller",
   "role": "Co-founder of Coursera",
   "country": "Israel",
-  "field": "educators-and-universities"
+  "field": "educators-and-universities",
+  "about": "Daphne Koller is an Israeli-American computer scientist. She was a professor in the department of computer science at Stanford University and a MacArthur Foundation fellowship recipient. She is one of the founders of Coursera, an online education platform. Her general research area is artificial intelligence and its applications in the biomedical sciences. Koller was featured in a 2004 article by MIT Technology Review titled \"10 Emerging Technologies That Will Change Your World\" concerning the topic of Bayesian machine learning.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Daphne_Koller"
 }

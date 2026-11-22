@@ -3,5 +3,7 @@
   "about": "Private space station",
   "country": "USA",
   "stage": "Growth",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Axiom Space, Inc., is an American privately funded space infrastructure developer headquartered in Houston, Texas.",
+  "summarySource": "https://en.wikipedia.org/wiki/Axiom_Space"
 }

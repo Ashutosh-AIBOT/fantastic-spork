@@ -2,5 +2,7 @@
   "name": "Elon Musk",
   "role": "CEO of Tesla and SpaceX",
   "country": "USA",
-  "field": "business-icons"
+  "field": "business-icons",
+  "about": "Elon Reeve Musk is an industrialist, futurist, and former public official.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elon_Musk"
 }

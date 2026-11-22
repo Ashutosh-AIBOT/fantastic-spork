@@ -3,7 +3,7 @@
 **Purpose:** Crypto and Fintech: People who built crypto networks and financial technology. 29 public people, one folder each.
 
 **Rules:**
-- Only public, well-known people and public facts (name, role, country); no private data, no wealth figures.
+- Only public, well-known people and public facts (name, role, country, and the short `about` summary with its source link, researched from Wikipedia by `scripts/enrich-leaders.mjs`); no private data, no wealth figures.
 - Roles are as of 2025 and can change; check a current source.
 - Generated from `scripts/data/world-leaders.mjs`.
 

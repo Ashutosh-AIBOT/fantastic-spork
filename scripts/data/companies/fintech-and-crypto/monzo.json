@@ -1,0 +1,63 @@
+{
+ "name": "Monzo",
+ "role": "UK digital bank",
+ "country": "UK",
+ "stage": "Growth",
+ "wikidata": "Q25206290",
+ "wikipedia": "Monzo",
+ "about": "Monzo Bank Limited, trading as Monzo, is a British online bank based in London, England. Monzo launched as part of a number of app-based challenger banks entering the UK market.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Monzo",
+ "handles": {
+  "website": "https://monzo.com",
+  "x": "monzo",
+  "instagram": "monzo",
+  "facebook": "monzo",
+  "linkedin": "monzo",
+  "youtubeChannelId": "UCNDTPIw62jC_qxtgje-b28g"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in United Kingdom",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Tom Blomfield",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Jason Bates",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Paul Rippon",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Gary Dolman",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Jonas Huckestein",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q25206290"
+  }
+ ]
+}

@@ -2,5 +2,7 @@
   "name": "Sebastian Thrun",
   "role": "Co-founder of Udacity",
   "country": "Germany",
-  "field": "educators-and-universities"
+  "field": "educators-and-universities",
+  "about": "Sebastian Thrun is a German-American computer scientist, entrepreneur, and educator. He is an adjunct professor at Stanford University and is known for his work in self-driving cars, robotics, artificial intelligence, and online education. He is the co-founder of Google X, co-founder of Udacity, and former chief executive officer of Kitty Hawk Corporation.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Sebastian_Thrun"
 }

@@ -1,0 +1,48 @@
+{
+ "name": "Nubank",
+ "role": "Digital bank for Latin America",
+ "country": "Brazil",
+ "stage": "Public",
+ "wikidata": "Q25422888",
+ "wikipedia": "Nubank",
+ "about": "Nubank, doing business outside of Brazil as Nu, is a Brazilian neobank headquartered in São Paulo, Brazil. Although it is not formally part of Brazil’s National Financial System, Nubank operates as a financial and payment institution regulated and supervised by the Central Bank of Brazil. It is the largest fintech bank in Latin America. As of September 2026, it had 143 million customers across Brazil, Mexico and Colombia. Its revenue was $16 billion in 2025. At its initial public offering in December 2021, Nubank was valued at $45 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nubank",
+ "handles": {
+  "website": "https://nubank.com.br",
+  "x": "nubank",
+  "instagram": "nubank",
+  "facebook": "nubank",
+  "youtubeChannelId": "UCgsDX3hTwiPdtGHJjMFfDxg"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in São Paulo",
+   "source": "https://www.wikidata.org/wiki/Q25422888"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NU)",
+   "source": "https://www.wikidata.org/wiki/Q25422888"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q25422888"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Nu Holdings Ltd.",
+   "source": "https://www.wikidata.org/wiki/Q25422888"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on São Paulo Stock Exchange (ROXO34)",
+   "source": "https://www.wikidata.org/wiki/Q25422888"
+  }
+ ]
+}

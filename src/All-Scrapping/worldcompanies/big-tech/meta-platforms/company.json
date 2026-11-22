@@ -3,5 +3,7 @@
   "about": "Facebook, Instagram and WhatsApp",
   "country": "USA",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Meta Platforms, Inc., headquartered in Menlo Park, California, is an American multinational technology company and is one of the Big Tech companies. Meta owns and operates several prominent social media platforms and communication services, including Facebook, Instagram, WhatsApp, Messenger, and Threads. The company also operates an advertising network for its own sites and third parties; as of 2023, advertising accounted for 97.8% of its total revenue.",
+  "summarySource": "https://en.wikipedia.org/wiki/Meta_Platforms"
 }

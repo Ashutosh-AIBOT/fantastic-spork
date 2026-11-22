@@ -1,0 +1,45 @@
+{
+ "name": "Razorpay",
+ "role": "Indian payments gateway",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q109985545",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://razorpay.com",
+  "github": "razorpay",
+  "x": "razorpay",
+  "instagram": "razorpay",
+  "facebook": "Razorpay",
+  "linkedin": "razorpay"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q109985545"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series F: $375 million at a $7.5 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Razorpay",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q109985545"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: payment system",
+   "source": "https://www.wikidata.org/wiki/Q109985545"
+  }
+ ]
+}

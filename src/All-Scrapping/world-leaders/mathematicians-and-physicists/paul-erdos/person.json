@@ -2,5 +2,7 @@
   "name": "Paul Erdős",
   "role": "Combinatorics and number theory",
   "country": "Hungary",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Paul Erdős was a Hungarian mathematician. He is regarded as one of the most prolific mathematicians and producers of mathematical conjectures in history. Erdős proposed and pursued problems in discrete mathematics, graph theory, number theory, mathematical analysis, approximation theory, set theory, and probability theory. Much of his work centered on discrete mathematics, cracking many previously unsolved problems in the field. He championed and contributed to Ramsey theory, which studies the conditions in which order necessarily appears. Overall, his work leaned towards solving previously open problems, rather than developing or exploring new areas of mathematics.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Paul_Erd%C5%91s"
 }

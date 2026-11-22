@@ -2,5 +2,7 @@
   "name": "Kary Mullis",
   "role": "Inventor of PCR, Nobel laureate",
   "country": "USA",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "Kary Banks Mullis was an American biochemist. In recognition of his role in the invention of the polymerase chain reaction (PCR) technique, he shared the 1993 Nobel Prize in Chemistry with Michael Smith and was awarded the Japan Prize in the same year. PCR became a central technique in biochemistry and molecular biology, described by The New York Times as \"highly original and significant, virtually dividing biology into the two epochs of before PCR and after PCR.\"",
+  "aboutSource": "https://en.wikipedia.org/wiki/Kary_Mullis"
 }

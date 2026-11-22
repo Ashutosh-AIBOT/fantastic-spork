@@ -2,5 +2,7 @@
   "name": "Tiger Woods",
   "role": "Golfer",
   "country": "USA",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Eldrick Tont \"Tiger\" Woods is an American professional golfer. He is widely regarded as one of the greatest golfers of all time and as one of the most famous athletes in modern history. Woods is tied for first in PGA Tour wins, ranks second in men's major championships, holds numerous golf records, and is an inductee of the World Golf Hall of Fame.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Tiger_Woods"
 }

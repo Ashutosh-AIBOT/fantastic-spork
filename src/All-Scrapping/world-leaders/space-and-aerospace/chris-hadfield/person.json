@@ -2,5 +2,7 @@
   "name": "Chris Hadfield",
   "role": "Astronaut and commander of the ISS",
   "country": "Canada",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Chris Austin Hadfield is a retired Royal Canadian Air Force colonel, test pilot, and CSA astronaut. As the first Canadian to perform extravehicular activity in outer space, he has flown two Space Shuttle missions and also served as commander of the International Space Station (ISS). Prior to his career as an astronaut, he served in the Canadian Armed Forces for 25 years as an Air Command fighter pilot.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Chris_Hadfield"
 }

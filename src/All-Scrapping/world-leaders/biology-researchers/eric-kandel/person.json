@@ -2,5 +2,7 @@
   "name": "Eric Kandel",
   "role": "Neuroscientist, memory research, Nobel laureate",
   "country": "Austria",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "Eric Richard Kandel is an Austrian-born American medical doctor who specialized in psychiatry. He was also a neuroscientist and a professor of biochemistry and biophysics at the College of Physicians and Surgeons at Columbia University. He was a recipient of the 2000 Nobel Prize in Physiology or Medicine for his research on the physiological basis of memory storage in neurons. He shared the prize with Arvid Carlsson and Paul Greengard.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Eric_Kandel"
 }

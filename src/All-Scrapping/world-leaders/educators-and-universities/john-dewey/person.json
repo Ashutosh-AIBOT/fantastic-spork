@@ -2,5 +2,7 @@
   "name": "John Dewey",
   "role": "Philosopher and education reformer",
   "country": "USA",
-  "field": "educators-and-universities"
+  "field": "educators-and-universities",
+  "about": "John Dewey was an American philosopher, psychologist, and educational reformer. He was one of the most prominent American scholars in the first half of the twentieth century.",
+  "aboutSource": "https://en.wikipedia.org/wiki/John_Dewey"
 }

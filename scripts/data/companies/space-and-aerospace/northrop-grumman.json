@@ -1,0 +1,436 @@
+{
+ "name": "Northrop Grumman",
+ "role": "Defence and space systems",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q329953",
+ "wikipedia": "Northrop Grumman",
+ "about": "Northrop Grumman Corporation is an American aerospace and defense company that designs and manufactures systems for aeronautics, defense, missions, and space. Headquartered in West Falls Church, Virginia, the company is the fifth-largest contractor of the U.S. federal government; it receives over 2% of all federal government spending on contractors.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Northrop_Grumman",
+ "handles": {
+  "website": "https://www.northropgrumman.com/",
+  "x": "NorthropGrumman",
+  "instagram": "northropgrumman",
+  "facebook": "NorthropGrumman",
+  "linkedin": "northrop-grumman-corporation",
+  "youtubeChannelId": "UCiTTe3mBodoZVGVhQDpEFjg"
+ },
+ "timeline": [
+  {
+   "year": 1994,
+   "kind": "overview",
+   "title": "Founded in Los Angeles",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 32.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: -1,262,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 33.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 34.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 26.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 25.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 24.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 24.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 65,600",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 23.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 24.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 24.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 2.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 26.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chief executive: Wesley Bush (until 2018)",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 30.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Kathy J. Warden (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 33.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 2.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 36.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 35.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 7.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 36.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 76.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 4.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 39.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 6.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 41.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 8.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 100.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 78.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q329953",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jack Northrop",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Leroy Grumman",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: shipbuilding",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aircraft industry",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: arms industry",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace industry",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NOC)",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kathy J. Warden",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Marianne C. Brown",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Donald E. Felsinger",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ann M. Fudge",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bruce S. Gordon",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gary Roughead",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Thomas Schoewe",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jim Turley",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Welsh",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David Abney",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: William Hernandez",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Madeleine Kleiner",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Karl J. Krapek",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Graham Robinson",
+   "source": "https://www.wikidata.org/wiki/Q329953"
+  }
+ ]
+}

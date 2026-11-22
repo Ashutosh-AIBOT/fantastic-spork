@@ -2,5 +2,7 @@
   "name": "Demis Hassabis",
   "role": "CEO of Google DeepMind",
   "country": "UK",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Sir Demis Hassabis is a British artificial intelligence (AI) researcher and entrepreneur. He is the chairman and co-founder of Google DeepMind and the chief scientist of Alphabet, as well as the chief executive officer and co-founder of Isomorphic Labs. Hassabis is also a UK Government AI Adviser. In 2024, Hassabis and John M. Jumper were jointly awarded the Nobel Prize in Chemistry for their AI research contributions to protein structure prediction.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Demis_Hassabis"
 }

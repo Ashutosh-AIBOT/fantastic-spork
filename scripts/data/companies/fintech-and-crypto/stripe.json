@@ -1,0 +1,84 @@
+{
+ "name": "Stripe",
+ "role": "Online payments",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q7624104",
+ "wikipedia": "Stripe, Inc.",
+ "about": "Stripe, LLC is an Irish-American multinational financial services and software as a service (SaaS) company dual-headquartered in South San Francisco, California, United States, and Dublin, Ireland. The company primarily offers payment-processing software and application programming interfaces for e-commerce websites and mobile applications.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Stripe%2C_Inc.",
+ "handles": {
+  "website": "https://stripe.com/",
+  "github": "stripe",
+  "x": "stripe",
+  "facebook": "175383762511776",
+  "linkedin": "stripe",
+  "youtubeChannelId": "UCM1guA1E-RHLO2OyfQPOkEQ"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 2,500",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series H: $600 million at a $95 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Stripe,_Inc.",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 8,000",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Funding round: $6.5 billion at a $50 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Stripe,_Inc.",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Patrick Collison",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: John Collison",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mobile payment industry",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Patrick Collison",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Matt Huang",
+   "source": "https://www.wikidata.org/wiki/Q7624104"
+  }
+ ]
+}

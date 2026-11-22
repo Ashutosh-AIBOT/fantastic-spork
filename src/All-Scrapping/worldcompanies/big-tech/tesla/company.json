@@ -3,5 +3,7 @@
   "about": "Electric cars and energy",
   "country": "USA",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Tesla, Inc. is an American multinational automotive and clean energy company. Headquartered in Austin, Texas, it designs, manufactures, and sells battery electric vehicles (BEVs), stationary battery energy storage devices from home to grid-scale, solar panels, and related products and services.",
+  "summarySource": "https://en.wikipedia.org/wiki/Tesla%2C_Inc."
 }

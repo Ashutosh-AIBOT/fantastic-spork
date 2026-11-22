@@ -3,5 +3,7 @@
   "about": "Spaceplane and space stations",
   "country": "USA",
   "stage": "Growth",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Sierra Space Corporation is a privately held aerospace and space technologies company headquartered in Louisville, Colorado, with additional facilities in Colorado, Wisconsin, Florida, North Carolina and a testing site at the Marshall Space Flight Center in Alabama. The company makes spaceflight hardware for various applications across the industry.",
+  "summarySource": "https://en.wikipedia.org/wiki/Sierra_Space"
 }

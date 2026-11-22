@@ -2,5 +2,7 @@
   "name": "Bob Iger",
   "role": "CEO of Disney",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Robert Alan Iger is an American media executive who was the chief executive officer (CEO) of the Walt Disney Company twice, from 2005 to 2020 and from 2022 to 2026. He previously was the president of the American Broadcasting Company (ABC) between 1994 and 1995 and president and chief operating officer (COO) of Capital Cities/ABC, from 1995 until its acquisition by Disney in 1996.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bob_Iger"
 }

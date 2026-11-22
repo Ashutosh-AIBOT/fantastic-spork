@@ -2,5 +2,7 @@
   "name": "Ray Kurzweil",
   "role": "Inventor and futurist",
   "country": "USA",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Raymond Kurzweil is an American computer scientist, author, entrepreneur, futurist, and inventor. He is involved in fields such as optical character recognition (OCR), text-to-speech synthesis, speech recognition technology and electronic keyboard instruments. He has written books on health technology, artificial intelligence (AI), transhumanism, the technological singularity, and futurism. Kurzweil is a prominent transhumanist who gives lectures about his optimistic outlook on the possibility of life extension via nanotechnology, robotics, and biotechnology.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Ray_Kurzweil"
 }

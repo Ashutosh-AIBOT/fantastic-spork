@@ -2,5 +2,7 @@
   "name": "Elton John",
   "role": "Singer and pianist",
   "country": "UK",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Sir Elton Hercules John is a British singer, composer and pianist. An influential figure in popular culture, he is known for his flamboyant fashion, showmanship and songwriting partnership with the lyricist Bernie Taupin. An EGOT winner, John's accolades include five Grammy Awards, two Academy Awards, a Primetime Emmy Award, a Tony Award, two Golden Globe Awards, a Laurence Olivier Award and the Kennedy Center Honors.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elton_John"
 }

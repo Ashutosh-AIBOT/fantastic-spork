@@ -2,5 +2,7 @@
   "name": "Werner Heisenberg",
   "role": "Uncertainty principle",
   "country": "Germany",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Werner Karl Heisenberg was a German theoretical physicist, one of the main pioneers of the theory of quantum mechanics and a principal scientist in the German nuclear program during World War II.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Werner_Heisenberg"
 }

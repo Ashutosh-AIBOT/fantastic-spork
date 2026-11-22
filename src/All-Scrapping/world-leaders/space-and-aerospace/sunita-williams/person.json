@@ -2,5 +2,7 @@
   "name": "Sunita Williams",
   "role": "Astronaut",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Sunita Lyn Williams is an American retired Navy captain and NASA astronaut. Williams served aboard the International Space Station as a flight engineer for Expedition 14, Expedition 15, Expedition 32, and Expedition 71 and commander of Expedition 33 and Expedition 72. A member of NASA's Commercial Crew program, she became the first woman to fly on a flight test of an orbital spacecraft during the 2024 Boeing Crew Flight Test and had her stay extended by technical problems aboard the ISS for more than nine months. She is one of the most experienced spacewalkers: her nine spacewalks are second-most by a woman, and her total spacewalk time of 62 hours and 6 minutes is fourth overall and the most by a woman.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Sunita_Williams"
 }

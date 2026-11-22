@@ -3,5 +3,7 @@
   "about": "AI computer chips",
   "country": "USA",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Cerebras Systems Inc., headquartered in Sunnyvale, California, develops semiconductors, supercomputers, and related software to power artificial intelligence deep-learning applications such as inference engines. Products include its wafer scale engine (WSE)-3 semiconductors, its CS-3 supercomputers, and its \"AI inference cloud\" and \"AI training cloud\" APIs, which allow users to access the company's computing power without buying its hardware. The company also builds data centers using its processors and supercomputers to provide cloud computing services directly to clients.",
+  "summarySource": "https://en.wikipedia.org/wiki/Cerebras_Systems"
 }

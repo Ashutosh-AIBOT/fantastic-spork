@@ -2,5 +2,7 @@
   "name": "Henry Ford",
   "role": "Founder of Ford Motor Company",
   "country": "USA",
-  "field": "business-icons"
+  "field": "business-icons",
+  "about": "Henry Ford was an American industrialist and engineer. As the founder of the Ford Motor Company, he is credited as a pioneer in making automobiles affordable for middle-class Americans through the system that came to be known as Fordism. In 1911, he was awarded a patent for the transmission mechanism that would be used in the Ford Model T and other automobiles.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Henry_Ford"
 }

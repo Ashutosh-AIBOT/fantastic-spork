@@ -2,5 +2,7 @@
   "name": "David Attenborough",
   "role": "Natural history broadcaster",
   "country": "UK",
-  "field": "energy-and-climate"
+  "field": "energy-and-climate",
+  "about": "Sir David Frederick Attenborough is an English broadcaster, naturalist and writer. His presenting career began as host of Zoo Quest in 1954, and has spanned seven decades; it includes the nine documentary series forming The Life Collection, Natural World, Wildlife on One, the Planet Earth franchise, The Blue Planet and Frozen Planet. He is the only person to have won BAFTA Awards in black-and-white, colour, high-definition, 3D and 4K resolution. Over his life, he has collected dozens of honorary degrees and awards, including three Primetime Emmy Awards for Outstanding Narrator and one Daytime Emmy Award for Outstanding Daytime Personality – Non-Daily.",
+  "aboutSource": "https://en.wikipedia.org/wiki/David_Attenborough"
 }

@@ -2,5 +2,7 @@
   "name": "Ang Lee",
   "role": "Film director",
   "country": "Taiwan",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Ang Lee is a Taiwanese filmmaker. His films are known for their emotional charge and exploration of repressed and hidden emotions. During his career, Lee has received international critical and popular acclaim and numerous accolades, including two Academy Awards, four BAFTA Awards, and three Golden Globe Awards. He is also the only filmmaker to win the Golden Bear twice and one of only four filmmakers to win the Golden Lion twice, and received the BAFTA Fellowship in 2020.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Ang_Lee"
 }

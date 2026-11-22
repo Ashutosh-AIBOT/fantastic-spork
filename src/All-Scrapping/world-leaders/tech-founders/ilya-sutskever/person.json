@@ -2,5 +2,7 @@
   "name": "Ilya Sutskever",
   "role": "Co-founder of OpenAI and Safe Superintelligence",
   "country": "Canada",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Ilya Sutskever is a Soviet-born Israeli-Canadian computer scientist who specializes in artificial intelligence, particularly machine learning. He has made several major contributions to the field of deep learning, including sequence-to-sequence learning, reasoning models, GPT models, and contributions to CLIP, DALL-E, and AlphaGo. With Alex Krizhevsky and Geoffrey Hinton, he co-created AlexNet, a convolutional neural network. Sutskever was one of the co-founders of OpenAI, where he served as chief scientist, overseeing the research breakthroughs that led to large language models and the launch of ChatGPT. He also led the research that led to reasoning models such as o1.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Ilya_Sutskever"
 }

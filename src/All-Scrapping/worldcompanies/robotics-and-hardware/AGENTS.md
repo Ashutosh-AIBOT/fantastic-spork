@@ -1,6 +1,6 @@
 # robotics-and-hardware
 
-**Purpose:** Robotics and Hardware: Robots, drones, consumer devices and the chips behind them. 15 companies, one folder each, from the most grown to the youngest.
+**Purpose:** Robotics and Hardware: Robots, drones, consumer devices and the chips behind them. 27 companies, one folder each, from the most grown to the youngest.
 
 **Rules:**
 - Only public, well-known companies and public facts.

@@ -2,5 +2,7 @@
   "name": "Martin Scorsese",
   "role": "Film director",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Martin Charles Scorsese is an American filmmaker. One of the major figures of the New Hollywood era, he is widely considered one of the greatest and most influential directors in the history of cinema. He has received numerous accolades including an Academy Award, four British Academy Film Awards, three Emmy Awards, a Grammy Award, and three Golden Globes. Scorsese has also been honored with the AFI Life Achievement Award in 1997, the Film Society of Lincoln Center tribute in 1998, the Kennedy Center Honor in 2007, the Golden Globe Cecil B. DeMille Award in 2010, and the BAFTA Fellowship in 2012. Five of his films have been inducted into the National Film Registry by the Library of Congress as \"culturally, historically or aesthetically significant\".",
+  "aboutSource": "https://en.wikipedia.org/wiki/Martin_Scorsese"
 }

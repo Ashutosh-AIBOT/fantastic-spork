@@ -2,5 +2,7 @@
   "name": "Erwin Schrödinger",
   "role": "Wave mechanics",
   "country": "Austria",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Erwin Rudolf Josef Alexander Schrödinger was an Austrian theoretical physicist who developed fundamental results in quantum theory. In particular, he is recognized for devising the Schrödinger equation, an equation that provides a way to calculate the wave function of a system and how it changes dynamically in time. He coined the term \"quantum entanglement\" in 1935. Schrödinger shared the 1933 Nobel Prize in Physics with Paul Dirac \"for the discovery of new productive forms of atomic theory\".",
+  "aboutSource": "https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger"
 }

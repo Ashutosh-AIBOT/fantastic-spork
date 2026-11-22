@@ -1,0 +1,68 @@
+{
+ "name": "Revolut",
+ "role": "Digital bank and money app",
+ "country": "UK",
+ "stage": "Late-stage",
+ "wikidata": "Q22908307",
+ "wikipedia": "Revolut",
+ "about": "Revolut Group Holdings Ltd, known as Revolut, is a British multinational neobank and financial technology company headquartered in London, England. It was founded in July 2015 by Nik Storonsky and Vlad Yatsenko. The company offers free and subscription‑based digital banking services, primarily through a mobile app.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Revolut",
+ "handles": {
+  "website": "https://www.revolut.com",
+  "x": "RevolutApp",
+  "instagram": "revolutapp",
+  "facebook": "revolutapp",
+  "tiktok": "revolutapp"
+ },
+ "timeline": [
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series E: $800 million at a $33 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Revolut",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Nikolay Storonsky",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Vlad Yatsenko",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: transactional account",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: debit card",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: bureau de change",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: foreign exchange market",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: insurance",
+   "source": "https://www.wikidata.org/wiki/Q22908307"
+  }
+ ]
+}

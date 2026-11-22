@@ -2,5 +2,7 @@
   "name": "Anthony Fauci",
   "role": "Infectious disease expert, former NIAID director",
   "country": "USA",
-  "field": "top-doctors"
+  "field": "top-doctors",
+  "about": "Anthony Stephen Fauci is an American physician and immunologist who served as the fifth director of the National Institute of Allergy and Infectious Diseases (NIAID) from 1984 to 2022, and as the second chief medical advisor to President Joe Biden from 2021 to 2022, during the COVID-19 pandemic. He was one of the most cited scientists across all scientific journals from 1983 to 2002.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Anthony_Fauci"
 }

@@ -1,0 +1,51 @@
+{
+ "name": "Firefly Aerospace",
+ "role": "Small rockets and landers",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q17492679",
+ "wikipedia": "Firefly Aerospace",
+ "about": "Firefly Aerospace, Inc. (Firefly) is an American aerospace firm based in Cedar Park, Texas. Firefly small- and medium-lift launch vehicles for commercial launches to orbit. Firefly's stated purpose is to increase access to space, similar to other private spaceflight companies.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Firefly_Aerospace",
+ "handles": {
+  "website": "https://fireflyspace.com/",
+  "x": "Firefly_Space",
+  "instagram": "fireflyaerospace",
+  "facebook": "fireflyspace",
+  "linkedin": "firefly-aerospace",
+  "youtubeChannelId": "UC31UF9oKANw77yxBLxN852A"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded in Cedar Park",
+   "source": "https://www.wikidata.org/wiki/Q17492679"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 150",
+   "source": "https://www.wikidata.org/wiki/Q17492679"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Total assets: 71.6 million hryvnia",
+   "source": "https://www.wikidata.org/wiki/Q17492679",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace industry",
+   "source": "https://www.wikidata.org/wiki/Q17492679"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: launch vehicle",
+   "source": "https://www.wikidata.org/wiki/Q17492679"
+  }
+ ]
+}

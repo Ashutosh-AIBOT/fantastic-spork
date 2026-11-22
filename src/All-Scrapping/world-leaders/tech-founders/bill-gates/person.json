@@ -2,5 +2,7 @@
   "name": "Bill Gates",
   "role": "Co-founder of Microsoft",
   "country": "USA",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "William Henry Gates III is an American businessman and philanthropist. A pioneer of the microcomputer revolution of the 1970s and 1980s, he co-founded the software company Microsoft in 1975 with his childhood friend Paul Allen.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bill_Gates"
 }

@@ -2,5 +2,7 @@
   "name": "Wolfgang Amadeus Mozart",
   "role": "Composer",
   "country": "Austria",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Wolfgang Amadeus Mozart was a Classical composer and musician. He completed more than 800 works in his life—including outstanding examples of most of the genres of his time: symphonies, concertos, chamber music, opera and choral music. He is regarded as one of the greatest composers in the history of Western music.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
 }

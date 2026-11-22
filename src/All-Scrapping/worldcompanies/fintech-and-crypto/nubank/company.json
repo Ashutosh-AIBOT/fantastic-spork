@@ -3,5 +3,7 @@
   "about": "Digital bank for Latin America",
   "country": "Brazil",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Nubank, doing business outside of Brazil as Nu, is a Brazilian neobank headquartered in São Paulo, Brazil. Although it is not formally part of Brazil’s National Financial System, Nubank operates as a financial and payment institution regulated and supervised by the Central Bank of Brazil. It is the largest fintech bank in Latin America.",
+  "summarySource": "https://en.wikipedia.org/wiki/Nubank"
 }

@@ -1,0 +1,67 @@
+{
+ "name": "PayPal",
+ "role": "Digital payments",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q483959",
+ "wikipedia": "PayPal",
+ "about": "PayPal Holdings, Inc. is an American multinational financial technology company operating an online payments system in the majority of countries that support online money transfers; it serves as an electronic alternative to traditional paper methods such as checks and money orders. The company operates as a payment processor for online vendors, auction sites and many other commercial and company users, which involve a fee.",
+ "aboutSource": "https://en.wikipedia.org/wiki/PayPal",
+ "handles": {
+  "website": "https://www.paypal.com/",
+  "x": "PayPal",
+  "instagram": "paypal",
+  "facebook": "PayPalUSA",
+  "youtubeChannelId": "UCXe1qKfGweMKTnmRrMw9yOg"
+ },
+ "timeline": [
+  {
+   "year": 1998,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ken Howery",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Max Levchin",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Luke Nosek",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Peter Thiel",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Yu Pan",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Elon Musk",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: fintech",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: credit card",
+   "source": "https://www.wikidata.org/wiki/Q483959"
+  }
+ ]
+}

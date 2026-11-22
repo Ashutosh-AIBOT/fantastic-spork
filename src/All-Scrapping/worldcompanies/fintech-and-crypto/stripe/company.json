@@ -3,5 +3,7 @@
   "about": "Online payments",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Stripe, LLC is an Irish-American multinational financial services and software as a service (SaaS) company dual-headquartered in South San Francisco, California, United States, and Dublin, Ireland. The company primarily offers payment-processing software and application programming interfaces for e-commerce websites and mobile applications.",
+  "summarySource": "https://en.wikipedia.org/wiki/Stripe%2C_Inc."
 }

@@ -2,5 +2,7 @@
   "name": "Larry Page",
   "role": "Co-founder of Google; among the world's richest",
   "country": "USA",
-  "field": "famous-richest-people"
+  "field": "famous-richest-people",
+  "about": "Lawrence Edward Page is an American businessman and computer scientist who co-founded Google with Sergey Brin.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Larry_Page"
 }

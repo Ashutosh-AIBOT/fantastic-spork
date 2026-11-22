@@ -2,5 +2,7 @@
   "name": "Sam Walton",
   "role": "Founder of Walmart",
   "country": "USA",
-  "field": "business-icons"
+  "field": "business-icons",
+  "about": "Samuel Moore Walton was an American business magnate, philanthropist, and military veteran best known for co-founding the retailers Walmart with his brother James \"Bud\" Walton and Sam's Club, which he started in Rogers, Arkansas, and Midwest City, Oklahoma, in 1962 and 1983 respectively. Wal-Mart Stores Inc. grew to be the world's largest corporation by revenue as well as the biggest private employer in the world.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Sam_Walton"
 }

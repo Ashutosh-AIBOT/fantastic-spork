@@ -2,5 +2,7 @@
   "name": "Elon Musk",
   "role": "Founder of SpaceX",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Elon Reeve Musk is an industrialist, futurist, and former public official.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elon_Musk"
 }

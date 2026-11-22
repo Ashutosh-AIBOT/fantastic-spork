@@ -1,0 +1,397 @@
+{
+ "name": "Qualcomm",
+ "role": "Mobile chips",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q544847",
+ "wikipedia": "Qualcomm",
+ "about": "Qualcomm Incorporated is an American multinational technology corporation headquartered in San Diego, California. The company develops and designs technologies for global communications and computing, including next-generation mobile networks, smart devices, and semiconductors — such as mobile processors and artificial intelligence chips. The company holds essential patents for global mobile communication standards including 5G, 4G, CDMA2000, TD-SCDMA and WCDMA.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Qualcomm",
+ "handles": {
+  "website": "https://www.qualcomm.com/",
+  "x": "Qualcomm",
+  "instagram": "qualcomm",
+  "facebook": "qualcomm",
+  "linkedin": "qualcomm",
+  "youtubeChannelId": "UCH6eZr6vbZ6Bx53TyuSzxrg"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "overview",
+   "title": "Founded in San Diego",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 11.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 10.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 11.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 15.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 4.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 19.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 6.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chief executive: Steve Mollenkopf (2013–2021)",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 24.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 26.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 8.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 25.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 30,500",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 23.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 22.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 35,400",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 22.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: -4,964,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 24.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 41,000",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 23.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Cristiano Amon (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 45,000",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 33.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 9.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 41.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 44.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 188.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 12.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 35.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 7.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 39.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 10.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 44.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 5.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 184.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q544847",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Irwin M. Jacobs",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Andrew Viterbi",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: telecommunications",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: radio",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: networking hardware",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Qualcomm Snapdragon",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Binary Runtime Environment for Wireless",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer hardware",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (QCOM)",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: Paul E. Jacobs",
+   "source": "https://www.wikidata.org/wiki/Q544847"
+  }
+ ]
+}

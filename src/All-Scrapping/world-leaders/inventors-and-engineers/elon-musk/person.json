@@ -2,5 +2,7 @@
   "name": "Elon Musk",
   "role": "Reusable rockets and electric cars",
   "country": "USA",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Elon Reeve Musk is an industrialist, futurist, and former public official.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elon_Musk"
 }

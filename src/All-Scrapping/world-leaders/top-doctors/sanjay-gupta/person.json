@@ -2,5 +2,7 @@
   "name": "Sanjay Gupta",
   "role": "Neurosurgeon and medical journalist",
   "country": "USA",
-  "field": "top-doctors"
+  "field": "top-doctors",
+  "about": "Sanjay Gupta is an American neurosurgeon, medical reporter, and writer. He serves as an associate chief of the neurosurgery service at Grady Memorial Hospital in Atlanta, Georgia, an associate professor of neurosurgery at the Emory University School of Medicine, a member of the National Academy of Medicine, a member of the American Academy of Arts and Sciences, and the chief medical correspondent for CNN.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Sanjay_Gupta"
 }

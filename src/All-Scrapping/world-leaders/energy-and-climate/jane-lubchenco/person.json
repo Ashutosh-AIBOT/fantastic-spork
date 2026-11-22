@@ -2,5 +2,7 @@
   "name": "Jane Lubchenco",
   "role": "Marine ecologist",
   "country": "USA",
-  "field": "energy-and-climate"
+  "field": "energy-and-climate",
+  "about": "Jane Lubchenco is a decorated American environmental scientist, marine ecologist, and U.S. government executive.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Jane_Lubchenco"
 }

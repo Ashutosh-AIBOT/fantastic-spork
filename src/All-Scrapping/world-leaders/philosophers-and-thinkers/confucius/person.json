@@ -2,5 +2,7 @@
   "name": "Confucius",
   "role": "Ethics and social philosophy",
   "country": "China",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "Confucius, born Kong Qiu, was a Chinese philosopher of the Spring and Autumn period who is traditionally considered the paragon of Chinese sages. Much of the shared cultural heritage of the Sinosphere originates in the philosophy and teachings of Confucius. His philosophical teachings, called Confucianism, emphasized personal and governmental morality, harmonious social relationships, righteousness, kindness, sincerity, and a ruler's responsibilities to lead by virtue.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Confucius"
 }

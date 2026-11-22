@@ -2,5 +2,7 @@
   "name": "James Gosling",
   "role": "Creator of Java",
   "country": "Canada",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "James Arthur Gosling is a Canadian computer scientist, best known as the founder and lead designer behind the Java programming language.",
+  "aboutSource": "https://en.wikipedia.org/wiki/James_Gosling"
 }

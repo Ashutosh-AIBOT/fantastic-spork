@@ -2,5 +2,7 @@
   "name": "George Lucas",
   "role": "Creator of Star Wars",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "George Walton Lucas Jr. is an American filmmaker, philanthropist, and entrepreneur. He created the Star Wars franchise and its fictional universe, the Indiana Jones franchise, and founded Lucasfilm, LucasArts, Industrial Light & Magic, and THX. Lucas also served as chairman of Lucasfilm before selling it to The Walt Disney Company in 2012. The recipient of two Emmy Awards and nominations for four Academy Awards and two Golden Globe Awards, he is considered to be one of the most significant figures of the 20th-century New Hollywood movement, and a pioneer of the modern blockbuster. Despite this, he has remained an independent filmmaker for most of his career.",
+  "aboutSource": "https://en.wikipedia.org/wiki/George_Lucas"
 }

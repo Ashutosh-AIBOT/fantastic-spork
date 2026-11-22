@@ -1,0 +1,42 @@
+{
+ "name": "Klarna",
+ "role": "Buy now, pay later",
+ "country": "Sweden",
+ "stage": "Public",
+ "wikidata": "Q1165072",
+ "wikipedia": "Klarna",
+ "about": "Klarna Group plc is a Swedish financial technology company and digital bank. Founded in 2005 in Stockholm, Sweden, Klarna provides digital payments, short-term consumer credit, cards, banking services and merchant tools for online and in-store commerce. It is listed on the New York Stock Exchange and is best known for buy now, pay later payment products.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Klarna",
+ "handles": {
+  "website": "https://www.klarna.com/",
+  "x": "Klarna",
+  "instagram": "klarna",
+  "facebook": "Klarna",
+  "linkedin": "klarna"
+ },
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "overview",
+   "title": "Founded in Stockholm",
+   "source": "https://www.wikidata.org/wiki/Q1165072"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Sebastian Siemiatkowski",
+   "source": "https://www.wikidata.org/wiki/Q1165072"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Niklas Adalberth",
+   "source": "https://www.wikidata.org/wiki/Q1165072"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mobile payment industry",
+   "source": "https://www.wikidata.org/wiki/Q1165072"
+  }
+ ]
+}

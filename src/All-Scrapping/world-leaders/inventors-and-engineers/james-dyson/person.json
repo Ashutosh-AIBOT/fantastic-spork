@@ -2,5 +2,7 @@
   "name": "James Dyson",
   "role": "Inventor of the bagless vacuum cleaner",
   "country": "UK",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Sir James Dyson is an English inventor, industrial designer, farmer, and business magnate who founded the company Dyson. He is best known as the inventor of the bagless vacuum cleaner, which works on the principle of cyclonic separation.",
+  "aboutSource": "https://en.wikipedia.org/wiki/James_Dyson"
 }

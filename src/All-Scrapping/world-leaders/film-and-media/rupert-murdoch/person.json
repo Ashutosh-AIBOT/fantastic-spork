@@ -2,5 +2,7 @@
   "name": "Rupert Murdoch",
   "role": "Media owner",
   "country": "Australia",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Keith Rupert Murdoch is an Australian-born American business magnate, investor and media mogul. Through his company News Corp, he is the owner of hundreds of local, national and international publishing outlets around the world—including in the United Kingdom, in Australia and in the United States —book publisher HarperCollins and the television broadcasting channels Sky News Australia and Fox News. He was also the owner of Sky, 21st Century Fox and the now-defunct News of the World. Due to his extensive wealth and influence over media and politics, he has been described as an oligarch.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Rupert_Murdoch"
 }

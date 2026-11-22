@@ -2,5 +2,7 @@
   "name": "Elvis Presley",
   "role": "Singer",
   "country": "USA",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Elvis Aaron Presley was an American singer and actor. Referred to as the \"King of Rock and Roll\", he is widely regarded as one of the most culturally significant figures of the 20th century. Presley's energetic and sexually provocative performance style, combined with a mixture of influences across color lines during a transformative era in race relations, brought both great success and initial controversy.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elvis_Presley"
 }

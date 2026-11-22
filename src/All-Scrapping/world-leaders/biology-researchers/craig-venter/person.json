@@ -2,5 +2,7 @@
   "name": "Craig Venter",
   "role": "Genome sequencing pioneer",
   "country": "USA",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "John Craig Venter was an American geneticist and businessman. He is known for having led one of the first draft sequences of the human genome and led the first team to transfect a cell with a synthetic chromosome. Venter founded Celera Genomics, the Institute for Genomic Research (TIGR) and the J. Craig Venter Institute (JCVI). He was the co-founder of Human Longevity Inc., and Synthetic Genomics.",
+  "aboutSource": "https://en.wikipedia.org/wiki/J._Craig_Venter"
 }

@@ -3,5 +3,7 @@
   "about": "Defence and space systems",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Northrop Grumman Corporation is an American aerospace and defense company that designs and manufactures systems for aeronautics, defense, missions, and space. Headquartered in West Falls Church, Virginia, the company is the fifth-largest contractor of the U.S. federal government; it receives over 2% of all federal government spending on contractors.",
+  "summarySource": "https://en.wikipedia.org/wiki/Northrop_Grumman"
 }

@@ -2,5 +2,7 @@
   "name": "Alex Krizhevsky",
   "role": "Author of AlexNet",
   "country": "Ukraine",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Alex Krizhevsky is a Soviet-born Canadian computer scientist most noted for his work on artificial neural networks and deep learning. In 2012, Krizhevsky, Ilya Sutskever and their PhD advisor Geoffrey Hinton, at the University of Toronto, developed a powerful visual-recognition network AlexNet using only two GeForce-branded GPU cards. This revolutionized research in neural networks. Previously neural networks were trained on CPUs. The transition to GPUs opened the way to the development of advanced AI models.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Alex_Krizhevsky"
 }

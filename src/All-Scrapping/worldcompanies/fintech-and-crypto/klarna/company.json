@@ -3,5 +3,7 @@
   "about": "Buy now, pay later",
   "country": "Sweden",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Klarna Group plc is a Swedish financial technology company and digital bank. Founded in 2005 in Stockholm, Sweden, Klarna provides digital payments, short-term consumer credit, cards, banking services and merchant tools for online and in-store commerce. It is listed on the New York Stock Exchange and is best known for buy now, pay later payment products.",
+  "summarySource": "https://en.wikipedia.org/wiki/Klarna"
 }

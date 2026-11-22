@@ -1,0 +1,113 @@
+{
+ "name": "Plaid",
+ "role": "Connects apps to bank accounts",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q10691",
+ "wikipedia": "Plaid Cymru",
+ "about": "Plaid Cymru is a centre-left to left-wing Welsh nationalist political party in Wales, that supports Welsh independence from the United Kingdom. It campaigns on a platform of social democracy and civic nationalism. The party is a supporter of the European Union and is a member of the European Free Alliance (EFA). The party holds 4 of 32 Welsh seats in the UK House of Commons, 44 of 96 seats in the Senedd, and 200 of 1,234 principal local authority councillors. It is currently leading a minority government in Wales. Plaid was formed in 1925 under the name Plaid Genedlaethol Cymru and Gwynfor Evans won the first Westminster seat for the party at the 1966 Carmarthen by-election.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Plaid_Cymru",
+ "handles": {
+  "website": "https://www.plaid.cymru",
+  "x": "Plaid_Cymru",
+  "instagram": "plaidcymruwales"
+ },
+ "timeline": [
+  {
+   "year": 1925,
+   "kind": "overview",
+   "title": "Founded in Cardiff",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1925,
+   "kind": "team",
+   "title": "Chair: Lewis Valentine (1925–1926)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1926,
+   "kind": "team",
+   "title": "Chair: Saunders Lewis (1926–1939)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1939,
+   "kind": "team",
+   "title": "Chair: John Edward Daniel (1939–1943)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1943,
+   "kind": "team",
+   "title": "Chair: Abi Williams (1943–1945)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1945,
+   "kind": "team",
+   "title": "Chair: Gwynfor Evans (1945–1981)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1981,
+   "kind": "team",
+   "title": "Chair: Dafydd Wigley (1981–1984)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1984,
+   "kind": "team",
+   "title": "Chair: Dafydd Elis-Thomas (1984–1991)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 1991,
+   "kind": "team",
+   "title": "Chair: Dafydd Wigley (1991–2000)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 2000,
+   "kind": "team",
+   "title": "Chair: Ieuan Wyn Jones (2000–2012)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chair: Leanne Wood (2012–2023)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chair: Adam Price (2018–2023)",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series D: $425 million at a $13.4 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Plaid_(company)",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Saunders Lewis",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Huw Robert Jones",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Lewis Valentine",
+   "source": "https://www.wikidata.org/wiki/Q10691"
+  }
+ ]
+}

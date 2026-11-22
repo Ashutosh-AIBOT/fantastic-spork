@@ -3,5 +3,7 @@
   "about": "Builds the Claude AI models",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Anthropic, PBC is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. Its flagship product is Claude, a series of proprietary large language models (LLMs). In January 2021, Anthropic was founded by former members of OpenAI over disagreements on AI safety, including siblings Daniela Amodei and Dario Amodei, who are president and CEO, respectively. The company went public in November 2026.",
+  "summarySource": "https://en.wikipedia.org/wiki/Anthropic"
 }

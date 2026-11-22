@@ -2,5 +2,7 @@
   "name": "Michael Jordan",
   "role": "Basketball player",
   "country": "USA",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Michael Jeffrey Jordan, also known by his initials MJ, is an American businessman, former professional basketball player, and former baseball player. He played 15 seasons in the National Basketball Association (NBA) between 1984 and 2003, winning six NBA championships with the Chicago Bulls. Jordan is widely considered to be one of the greatest basketball players of all time, and is regarded as one of the most influential sports figures in history. Throughout the 1980s and 1990s, he was pivotal in popularizing basketball and the NBA internationally.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Michael_Jordan"
 }

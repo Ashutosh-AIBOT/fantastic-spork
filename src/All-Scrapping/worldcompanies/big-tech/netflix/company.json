@@ -3,5 +3,7 @@
   "about": "Video streaming",
   "country": "USA",
   "stage": "Public",
-  "domain": "big-tech"
+  "domain": "big-tech",
+  "summary": "Netflix is an American subscription video on-demand over-the-top streaming media service. The service primarily distributes original and acquired films and television shows from various genres. It is available internationally in multiple languages.",
+  "summarySource": "https://en.wikipedia.org/wiki/Netflix"
 }

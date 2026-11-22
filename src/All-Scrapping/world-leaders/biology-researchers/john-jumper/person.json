@@ -2,5 +2,7 @@
   "name": "John Jumper",
   "role": "AlphaFold protein structure prediction, Nobel laureate",
   "country": "USA",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "John Michael Jumper is an American chemist and computer scientist. Jumper and Demis Hassabis were awarded the 2024 Nobel Prize in Chemistry for protein structure prediction along with David Baker for computational protein design.",
+  "aboutSource": "https://en.wikipedia.org/wiki/John_M._Jumper"
 }

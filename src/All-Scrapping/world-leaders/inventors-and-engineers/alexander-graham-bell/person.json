@@ -2,5 +2,7 @@
   "name": "Alexander Graham Bell",
   "role": "Telephone",
   "country": "UK",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Alexander Graham Bell was a Scottish-born Canadian-American inventor, scientist, and engineer who is credited with patenting the first practical telephone. He also co-founded the American Telephone and Telegraph Company (AT&T) in 1885.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell"
 }

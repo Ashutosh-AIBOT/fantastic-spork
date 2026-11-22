@@ -1,0 +1,221 @@
+{
+ "name": "Palantir",
+ "role": "Data analysis for governments and firms",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q2047336",
+ "wikipedia": "Palantir",
+ "about": "Palantir Technologies Inc. is an American publicly traded company that develops data integration and analytics software. Palantir is currently headquartered in Miami, Florida. It was founded in Palo Alto, California in 2003 by Peter Thiel, Alex Karp, Stephen Cohen, Joe Lonsdale, and Nathan Gettings.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Palantir",
+ "handles": {
+  "website": "https://www.palantir.com/",
+  "github": "palantir",
+  "x": "PalantirTech",
+  "facebook": "Palantir",
+  "linkedin": "palantir-technologies",
+  "youtubeChannelId": "UCwed6_f0WcDIioXvMQfcP2Q"
+ },
+ "timeline": [
+  {
+   "year": 2003,
+   "kind": "overview",
+   "title": "Founded in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Employees: 313",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 595.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: -580,027,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 742.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: -579,646,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (PLTR)",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 2,500",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -1,166,391,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 2,920",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 1.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: -520,379,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: -373,705,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 2.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 209.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 462.2 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2047336",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 4,429",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Peter Thiel",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Joe Lonsdale",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Stephen Cohen",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Alexander C. Karp",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Nathan Gettings",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: data analytics software industry",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mass surveillance",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: computer and network surveillance",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: open-source intelligence",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Alexander C. Karp",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Peter Thiel",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alexander C. Karp",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Stephen Cohen",
+   "source": "https://www.wikidata.org/wiki/Q2047336"
+  }
+ ]
+}

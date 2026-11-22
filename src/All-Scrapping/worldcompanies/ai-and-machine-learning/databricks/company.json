@@ -3,5 +3,7 @@
   "about": "Data and AI platform",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Databricks, Inc. is an American data software and artificial intelligence company headquartered in San Francisco, California. It was founded in 2013 by the original creators of Apache Spark, an open-source framework that was commercialized as Spark through the company. It offers cloud computing-based data analytics solutions, and can run on Amazon Web Services, Microsoft Azure, and Google Cloud Platform.",
+  "summarySource": "https://en.wikipedia.org/wiki/Databricks"
 }

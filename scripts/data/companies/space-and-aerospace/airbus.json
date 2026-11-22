@@ -1,0 +1,148 @@
+{
+ "name": "Airbus",
+ "role": "Aircraft and space",
+ "country": "France",
+ "stage": "Public",
+ "wikidata": "Q67",
+ "wikipedia": "Airbus Commercial Aircraft",
+ "about": "Airbus SE is a European aerospace corporation. While the company's primary business is the design and manufacture of commercial aircraft, it also operates separate divisions for Defence and Space and Helicopters. Airbus has long been the world's leading helicopter manufacturer and, in 2019, emerged as the world's largest manufacturer of airliners.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Airbus_Commercial_Aircraft",
+ "handles": {
+  "website": "https://www.airbus.com/",
+  "x": "Airbus",
+  "instagram": "airbus",
+  "facebook": "airbus",
+  "linkedin": "airbusgroup",
+  "bluesky": "airbus.com",
+  "youtubeChannelId": "UCkfZz95mfqPnzquatVpDTsQ"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "overview",
+   "title": "Founded in Blagnac",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chief executive: Tom Enders (2012–2019)",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 111.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q67",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion",
+   "source": "https://www.wikidata.org/wiki/Q67",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Guillaume Faury (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 80,895",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 11.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q67",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Roger Béteille",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Felix Kracht",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Henri Ziegler",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Franz Josef Strauß",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aircraft and space construction",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Airbus",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: aircraft",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A300",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A310",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A320 family",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A330",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A340",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A350",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A380",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Airbus A220",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: airplane",
+   "source": "https://www.wikidata.org/wiki/Q67"
+  }
+ ]
+}

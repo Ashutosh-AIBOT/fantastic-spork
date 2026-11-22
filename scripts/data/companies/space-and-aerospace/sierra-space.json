@@ -1,0 +1,52 @@
+{
+ "name": "Sierra Space",
+ "role": "Spaceplane and space stations",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q109256454",
+ "wikipedia": "Sierra Space",
+ "about": "Sierra Space Corporation is a privately held aerospace and space technologies company headquartered in Louisville, Colorado, with additional facilities in Colorado, Wisconsin, Florida, North Carolina and a testing site at the Marshall Space Flight Center in Alabama. The company makes spaceflight hardware for various applications across the industry.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sierra_Space",
+ "handles": {
+  "website": "https://sierraspace.com/",
+  "x": "SierraSpaceCo",
+  "instagram": "sierraspaceco",
+  "facebook": "SierraSpaceCo",
+  "linkedin": "sierraspace"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 2,000",
+   "source": "https://www.wikidata.org/wiki/Q109256454"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Eren Özmen",
+   "source": "https://www.wikidata.org/wiki/Q109256454"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Fatih Özmen",
+   "source": "https://www.wikidata.org/wiki/Q109256454"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace engineering",
+   "source": "https://www.wikidata.org/wiki/Q109256454"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Sierra Nevada Corporation",
+   "source": "https://www.wikidata.org/wiki/Q109256454"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Janet L. Kavandi",
+   "source": "https://www.wikidata.org/wiki/Q109256454"
+  }
+ ]
+}

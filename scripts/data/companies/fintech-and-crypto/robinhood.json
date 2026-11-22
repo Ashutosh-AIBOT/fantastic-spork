@@ -1,0 +1,50 @@
+{
+ "name": "Robinhood",
+ "role": "Commission-free trading app",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q18155123",
+ "wikipedia": "Robinhood (company)",
+ "about": "Robinhood Markets, Inc. is an American financial services company based in Menlo Park, California. It provides an electronic trading platform that facilitates trades of stocks, exchange-traded funds (ETFs), options, index options, futures contracts, event contracts on prediction markets, and cryptocurrency. It also offers cryptocurrency wallets, wealth management, credit cards and other banking services, some in partnership with banks insured by the FDIC, and operates a venture capital arm as well as an independent media subsidiary, Sherwood.News.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Robinhood_(company)",
+ "handles": {
+  "website": "https://www.robinhood.com",
+  "github": "robinhood",
+  "x": "robinhoodapp",
+  "instagram": "robinhoodapp",
+  "facebook": "robinhoodapp",
+  "linkedin": "robinhood",
+  "youtubeChannelId": "UCY55VHsy1umgvR35gl5bmUw"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q18155123"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (HOOD)",
+   "source": "https://www.wikidata.org/wiki/Q18155123"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Vlad Tenev",
+   "source": "https://www.wikidata.org/wiki/Q18155123"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Baiju Bhatt",
+   "source": "https://www.wikidata.org/wiki/Q18155123"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q18155123"
+  }
+ ]
+}

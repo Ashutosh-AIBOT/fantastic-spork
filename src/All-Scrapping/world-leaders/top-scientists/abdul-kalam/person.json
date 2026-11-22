@@ -2,5 +2,7 @@
   "name": "Abdul Kalam",
   "role": "Aerospace scientist, missile programme",
   "country": "India",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Avul Pakir Jainulabdeen Abdul Kalam was an Indian aerospace engineer and science administrator who served as president of India from 2002 to 2007. In 1997, he was awarded India's highest civilian honour, the Bharat Ratna, for his contribution to the scientific research and modernisation of defence technology in India.",
+  "aboutSource": "https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam"
 }

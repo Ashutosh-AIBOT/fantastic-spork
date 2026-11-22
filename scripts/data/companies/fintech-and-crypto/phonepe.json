@@ -1,0 +1,24 @@
+{
+ "name": "PhonePe",
+ "role": "Indian digital payments",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q30324297",
+ "wikipedia": "PhonePe",
+ "about": "PhonePe is an Indian digital payments and financial services company, headquartered in Bengaluru. It was founded in December 2015, by Sameer Nigam, Rahul Chari and Burzin Engineer. The PhonePe app, based on the Unified Payments Interface, went live in August 2016.",
+ "aboutSource": "https://en.wikipedia.org/wiki/PhonePe",
+ "handles": {
+  "website": "https://www.phonepe.com",
+  "x": "phonepe_",
+  "instagram": "phonepe",
+  "facebook": "OfficialPhonePe"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Parent company: Flipkart",
+   "source": "https://www.wikidata.org/wiki/Q30324297"
+  }
+ ]
+}

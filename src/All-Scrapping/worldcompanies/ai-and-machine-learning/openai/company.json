@@ -3,5 +3,7 @@
   "about": "Builds ChatGPT and the GPT models",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "OpenAI Group PBC is an American artificial intelligence (AI) public benefit corporation (PBC) headquartered in San Francisco, California. It develops generative AI models, particularly its generative pre-trained transformer (GPT) series of large language models.",
+  "summarySource": "https://en.wikipedia.org/wiki/OpenAI"
 }

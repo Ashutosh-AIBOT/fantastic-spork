@@ -55,15 +55,29 @@ export function render(domains, categories, websites = new Map()) {
     const people = []; const seen = new Set()
     for (const p of c.people) { const f = slug(p.name); if (seen.has(f)) continue; seen.add(f); people.push({ ...p, folder: f }) }
     cats.push({ key: c.key, title: c.title, about: c.about, people: people.map((p) => ({ name: p.name, role: p.role, country: p.country, folder: p.folder })) })
-    files[`${lRoot}/${c.key}/AGENTS.md`] = agents(c.key, `${c.title}: ${c.about} ${people.length} public people, one folder each.`, ['Only public, well-known people and public facts (name, role, country); no private data, no wealth figures.', 'Roles are as of 2025 and can change; check a current source.', 'Generated from `scripts/data/world-leaders.mjs`.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
+    files[`${lRoot}/${c.key}/AGENTS.md`] = agents(c.key, `${c.title}: ${c.about} ${people.length} public people, one folder each.`, ['Only public, well-known people and public facts (name, role, country, and the short `about` summary with its source link, researched from Wikipedia by `scripts/enrich-leaders.mjs`); no private data, no wealth figures.', 'Roles are as of 2025 and can change; check a current source.', 'Generated from `scripts/data/world-leaders.mjs`.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
     files[`${lRoot}/${c.key}/category.json`] = json({ key: c.key, title: c.title, about: c.about, people: people.length })
     for (const p of people) {
       files[`${lRoot}/${c.key}/${p.folder}/AGENTS.md`] = agents(p.name, `${p.name}: ${p.role}${p.country ? ` (${p.country})` : ''}. Public profile card in the field ${c.title}.`, ['Public information only (name, role, country); nothing private.', 'Generated from `scripts/data/world-leaders.mjs`.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
-      files[`${lRoot}/${c.key}/${p.folder}/person.json`] = json({ name: p.name, role: p.role, country: p.country, field: c.key })
+      files[`${lRoot}/${c.key}/${p.folder}/person.json`] = json({ name: p.name, role: p.role, country: p.country, field: c.key, ...(p.about ? { about: p.about, aboutSource: p.aboutSource } : {}) })
     }
   }
   files['src/All-Scrapping/catalog.generated.ts'] = HEADER + `export interface CatalogDomain { id: string; n: number; name: string; group: string; sources: number }\nexport interface CatalogPerson { name: string; role: string; country: string }\nexport interface CatalogField { key: string; title: string; about: string; people: CatalogPerson[] }\nexport const DOMAINS: CatalogDomain[] = ${lines(list.map(({ id, n, name, group, sources }) => ({ id, n, name, group, sources })))}\nexport const WORLD_LEADERS: CatalogField[] = ${lines(cats.map((c) => ({ key: c.key, title: c.title, about: c.about, people: c.people.map(({ name, role, country }) => ({ name, role, country })) })))}\n`
   return files
+}
+
+/**
+ * Adds to each person (or company) the text about them that `scripts/enrich-*.mjs` researched (the Wikipedia summary and its link), when that file exists, so every folder says who or what it is.
+ * Leaders get `about`; companies keep their one-line `about` and get the longer `summary`.
+ */
+/** The folders keep no figure of money (the cards show those with their year and source): the sentences of a summary that name an amount or a net worth are left out. */
+const noMoney = (text = '') => text.split(/(?<=[.!?])\s+/).filter((x) => !/\$\s?\d|€|£|₹|billion|million|trillion|crore|net worth|valuation|worth\b/i.test(x)).join(' ')
+function withResearch(groups, kind) {
+  const dir = join(ROOT, 'scripts/data', kind)
+  return groups.map((g) => ({ ...g, [kind === 'leaders' ? 'people' : 'companies']: g[kind === 'leaders' ? 'people' : 'companies'].map((x) => {
+    const f = join(dir, g.key, `${slug(x.name)}.json`); if (!existsSync(f)) return x
+    try { const r = JSON.parse(readFileSync(f, 'utf8')); r.about = noMoney(r.about); return r.about ? (kind === 'leaders' ? { ...x, about: r.about, aboutSource: r.aboutSource } : { ...x, summary: r.about, summarySource: r.aboutSource }) : x } catch { return x }
+  }) }))
 }
 
 /** Pure: the folders of src/All-Scrapping/worldcompanies: one folder for each industry (a workspace of World Companies) and one for each company in it (a profile), each saying what it is for. */
@@ -77,7 +91,7 @@ export function renderCompanies(domains) {
     files[`${root}/${d.key}/domain.json`] = json({ key: d.key, title: d.title, about: d.about, companies: list.length })
     for (const c of list) {
       files[`${root}/${d.key}/${c.folder}/AGENTS.md`] = agents(c.name, `${c.name}: ${c.about}${c.country ? ` (${c.country})` : ''}. Public profile card in the industry ${d.title}.`, ['Public information only; nothing private.', 'Generated from `scripts/data/world-companies.mjs`.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
-      files[`${root}/${d.key}/${c.folder}/company.json`] = json({ name: c.name, about: c.about, country: c.country, stage: c.stage, domain: d.key })
+      files[`${root}/${d.key}/${c.folder}/company.json`] = json({ name: c.name, about: c.about, country: c.country, stage: c.stage, domain: d.key, ...(c.summary ? { summary: c.summary, summarySource: c.summarySource } : {}) })
     }
   }
   return files
@@ -141,7 +155,7 @@ const owned = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true
 
 export function currentFiles() {
   const domains = JSON.parse(readFileSync(join(ROOT, 'src/shared/domains.json'), 'utf8'))
-  return { ...render(domains, CATEGORIES, websitesByDomain()), ...renderCompanies(COMPANY_DOMAINS) }
+  return { ...render(domains, withResearch(CATEGORIES, 'leaders'), websitesByDomain()), ...renderCompanies(withResearch(COMPANY_DOMAINS, 'companies')) }
 }
 
 /**

@@ -2,5 +2,7 @@
   "name": "Bill Ackman",
   "role": "Founder of Pershing Square",
   "country": "USA",
-  "field": "finance-and-investors"
+  "field": "finance-and-investors",
+  "about": "He has been described as an activist investor.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bill_Ackman"
 }

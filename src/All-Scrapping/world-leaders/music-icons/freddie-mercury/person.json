@@ -2,5 +2,7 @@
   "name": "Freddie Mercury",
   "role": "Singer of Queen",
   "country": "UK",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Freddie Mercury was a British singer and songwriter who achieved global fame as the lead vocalist and pianist of the rock band Queen. Regarded as one of the greatest singers in the history of rock music, he is known for his flamboyant stage persona and four-octave vocal range. Mercury defied the conventions of a rock frontman with his theatrical style, influencing the artistic direction of Queen.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Freddie_Mercury"
 }

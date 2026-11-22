@@ -2,5 +2,7 @@
   "name": "Jack Ma",
   "role": "Founder of Alibaba",
   "country": "China",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Ma Yun, also known as Jack Ma, is a Chinese businessman and philanthropist. He is the founder of the Jack Ma Foundation, and co-founder of Alibaba Group and Yunfeng Capital.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Jack_Ma"
 }

@@ -2,5 +2,7 @@
   "name": "George Soros",
   "role": "Investor and philanthropist",
   "country": "Hungary",
-  "field": "finance-and-investors"
+  "field": "finance-and-investors",
+  "about": "George Soros is a Hungarian and American investor and philanthropist.",
+  "aboutSource": "https://en.wikipedia.org/wiki/George_Soros"
 }

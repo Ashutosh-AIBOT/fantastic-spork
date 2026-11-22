@@ -2,5 +2,7 @@
   "name": "Mike Tyson",
   "role": "Boxer",
   "country": "USA",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Michael Gerard Tyson is an American former professional boxer who competed between 1985 and 2024. Nicknamed \"Iron Mike\" and \"Kid Dynamite\" in his early career, and later known as \"the Baddest Man on the Planet\", Tyson is widely regarded as one of the greatest heavyweight boxers of all time, and one of the most intimidating men in boxing history. He reigned as the undisputed world heavyweight champion from 1987 to 1990.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Mike_Tyson"
 }

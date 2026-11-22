@@ -2,5 +2,7 @@
   "name": "Andrew Huberman",
   "role": "Neuroscientist and health educator",
   "country": "USA",
-  "field": "top-doctors"
+  "field": "top-doctors",
+  "about": "Andrew David Huberman is an American neuroscientist, author, and podcaster. He is an associate professor of neurobiology and ophthalmology at the Stanford University School of Medicine. He has been the host of the health and science-focused podcast Huberman Lab since 2021, and has a Google H-index of 46 with over 14,742 citations. Huberman has drawn criticism from scientists for promoting dietary supplements and for making poorly evidenced health claims.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Andrew_Huberman"
 }

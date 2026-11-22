@@ -2,5 +2,7 @@
   "name": "Brian Cox",
   "role": "Particle physicist and broadcaster",
   "country": "UK",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Brian Edward Cox is an English physicist and musician. He is a professor of particle physics in the Department of Physics and Astronomy at the University of Manchester and the Royal Society professor for public engagement in science. He is best known to the public as the presenter of science programmes, especially BBC Radio 4's The Infinite Monkey Cage and the Wonders of... series and for popular science books, including Why Does E=mc2? (2009) and The Quantum Universe (2011).",
+  "aboutSource": "https://en.wikipedia.org/wiki/Brian_Cox_(physicist)"
 }

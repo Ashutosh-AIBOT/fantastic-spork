@@ -2,5 +2,7 @@
   "name": "Peter Jackson",
   "role": "Director of The Lord of the Rings",
   "country": "New Zealand",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Sir Peter Robert Jackson is a New Zealand filmmaker. He is best known as the director, screen-writer, and producer of the Lord of the Rings trilogy (2001–2003) and the Hobbit trilogy (2012–2014), both of which are adapted from the novels of the same name by J. R. R. Tolkien. Jackson's other notable films include the comedy horror films Braindead (1992) and The Frighteners (1996), the drama Heavenly Creatures (1994), the monster remake King Kong (2005), and the World War I documentary They Shall Not Grow Old (2018). Jackson also directed and produced the documentary mini-series The Beatles: Get Back (2021).",
+  "aboutSource": "https://en.wikipedia.org/wiki/Peter_Jackson"
 }

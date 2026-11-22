@@ -2,5 +2,7 @@
   "name": "John Collison",
   "role": "Co-founder of Stripe",
   "country": "Ireland",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "John Collison is an Irish entrepreneur. He is the president of Stripe, which he co-founded in 2010 with his brother Patrick.",
+  "aboutSource": "https://en.wikipedia.org/wiki/John_Collison"
 }

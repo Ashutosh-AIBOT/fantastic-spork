@@ -2,5 +2,7 @@
   "name": "Nick Lane",
   "role": "Biochemist, origin of life researcher",
   "country": "UK",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "Nick Lane is a British biochemist and writer. He is a professor of evolutionary biochemistry at University College London. His books have won several awards.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Nick_Lane"
 }

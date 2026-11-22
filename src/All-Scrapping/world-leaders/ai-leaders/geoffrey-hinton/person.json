@@ -2,5 +2,7 @@
   "name": "Geoffrey Hinton",
   "role": "Deep learning pioneer, Nobel laureate",
   "country": "UK",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Geoffrey Everest Hinton is a British-Canadian computer scientist, cognitive scientist, cognitive psychologist and Nobel Prize laureate known for his work on artificial neural networks, which earned him the title \"the Godfather of AI\". He is University Professor Emeritus at the University of Toronto.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
 }

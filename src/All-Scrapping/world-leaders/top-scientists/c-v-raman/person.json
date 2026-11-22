@@ -2,5 +2,7 @@
   "name": "C. V. Raman",
   "role": "Raman scattering, Nobel laureate",
   "country": "India",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Chandrasekhara Venkata Raman was an Indian physicist known for his work in the field of light scattering. Using a spectrograph that he developed, he and his student K. S. Krishnan discovered that when light traverses a transparent material, the deflected light changes its wavelength. This phenomenon, a hitherto unknown type of scattering of light they called modified scattering, was subsequently termed the Raman effect or Raman scattering. In 1930, Raman received the Nobel Prize in Physics \"for his work on the scattering of light and for the discovery of the effect named after him\" and became the first Asian and non-White person to receive a Nobel Prize in Physics.",
+  "aboutSource": "https://en.wikipedia.org/wiki/C._V._Raman"
 }

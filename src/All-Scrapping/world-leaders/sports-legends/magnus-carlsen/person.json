@@ -2,5 +2,7 @@
   "name": "Magnus Carlsen",
   "role": "Chess grandmaster",
   "country": "Norway",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Sven Magnus Øen Carlsen is a Norwegian chess grandmaster. Carlsen is a five-time World Chess Champion, reigning six-time World Rapid Chess Champion, reigning nine-time World Blitz Chess Champion and the reigning FIDE Freestyle Chess World Champion. Carlsen has held the No. 1 position in the FIDE rankings since 1 July 2011, the longest consecutive period, and trails only Garry Kasparov in time spent as the highest-rated player in the world. His peak Elo rating of 2882 is the highest rating achieved since FIDE adopted the system in 1970. He also holds the record for the longest unbeaten streak at the elite level in classical chess at 125 games.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Magnus_Carlsen"
 }

@@ -1,6 +1,6 @@
 # big-tech
 
-**Purpose:** Big Tech: The largest technology companies in the world. 18 companies, one folder each, from the most grown to the youngest.
+**Purpose:** Big Tech: The largest technology companies in the world. 30 companies, one folder each, from the most grown to the youngest.
 
 **Rules:**
 - Only public, well-known companies and public facts.

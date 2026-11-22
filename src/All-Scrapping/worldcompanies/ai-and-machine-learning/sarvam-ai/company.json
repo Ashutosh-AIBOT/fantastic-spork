@@ -3,5 +3,7 @@
   "about": "Indian language AI models",
   "country": "India",
   "stage": "Early",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Sarvam AI is an Indian artificial intelligence company headquartered in Bengaluru, Karnataka. Founded in 2023, the company develops large language models (LLMs) such as Indus and multimodal AI systems with a focus on Indian languages and region-specific use cases.",
+  "summarySource": "https://en.wikipedia.org/wiki/Sarvam_AI"
 }

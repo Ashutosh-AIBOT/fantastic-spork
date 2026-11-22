@@ -2,5 +2,7 @@
   "name": "Taylor Swift",
   "role": "Singer and songwriter",
   "country": "USA",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Taylor Alison Swift is an American singer-songwriter. An influential figure in popular culture, Swift is known for her autobiographical songwriting and artistic reinventions. She is the highest-grossing live music artist, the wealthiest female musician, and one of the best-selling music artists of all time.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
 }

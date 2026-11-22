@@ -2,5 +2,7 @@
   "name": "Yoshua Bengio",
   "role": "Deep learning pioneer, Turing Award winner",
   "country": "Canada",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Yoshua Bengio is a Canadian computer scientist, and a pioneer of artificial neural networks and deep learning.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Yoshua_Bengio"
 }

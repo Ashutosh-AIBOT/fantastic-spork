@@ -2,5 +2,7 @@
   "name": "Ada Lovelace",
   "role": "First computer programmer",
   "country": "UK",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Augusta Ada King, Countess of Lovelace, also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Ada_Lovelace"
 }

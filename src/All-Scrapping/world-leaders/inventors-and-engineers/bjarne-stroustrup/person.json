@@ -2,5 +2,7 @@
   "name": "Bjarne Stroustrup",
   "role": "Creator of C++",
   "country": "Denmark",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Bjarne Stroustrup is a Danish computer scientist, known for the development of the C++ programming language. He led the Large-scale Programming Research department at Bell Labs, served as a professor of computer science at Texas A&M University, and spent over a decade at Morgan Stanley while also being a visiting professor at Columbia University. Since 2022 he has been a full professor at Columbia. In 2026, he additionally joined the quantitative trading firm Susquehanna International Group as a part-time technical fellow.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bjarne_Stroustrup"
 }

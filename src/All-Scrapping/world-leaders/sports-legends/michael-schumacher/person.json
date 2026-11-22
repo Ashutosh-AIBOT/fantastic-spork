@@ -2,5 +2,7 @@
   "name": "Michael Schumacher",
   "role": "Formula One driver",
   "country": "Germany",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Michael Schumacher is a German former racing driver who competed in Formula One from 1991 to 2006 and from 2010 to 2012. Schumacher won a record-setting seven Formula One World Drivers' Championship titles, tied by Lewis Hamilton in 2020, and—at the time of his retirement—held the records for most wins (91), pole positions (68), and podium finishes (155), while he maintains the record for most fastest laps (77), among others.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Michael_Schumacher"
 }

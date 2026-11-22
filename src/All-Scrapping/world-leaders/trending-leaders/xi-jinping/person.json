@@ -2,5 +2,7 @@
   "name": "Xi Jinping",
   "role": "President of China",
   "country": "China",
-  "field": "trending-leaders"
+  "field": "trending-leaders",
+  "about": "Xi Jinping is a Chinese politician who is the paramount leader of China. He has served as the general secretary of the Chinese Communist Party (CCP) and chairman of the Party Central Military Commission (CMC) since 2012, and as the president of China and chairman of the State Central Military Commission since 2013.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Xi_Jinping"
 }

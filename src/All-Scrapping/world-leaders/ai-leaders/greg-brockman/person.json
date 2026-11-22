@@ -2,5 +2,7 @@
   "name": "Greg Brockman",
   "role": "Co-founder of OpenAI",
   "country": "USA",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Gregory Brockman is an American entrepreneur and software engineer. He is co-founder and president of OpenAI. He began his career at Stripe in 2010, upon leaving MIT, and became CTO in 2013. He left Stripe in 2015 to co-found OpenAI, where he also served as CTO.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Greg_Brockman"
 }

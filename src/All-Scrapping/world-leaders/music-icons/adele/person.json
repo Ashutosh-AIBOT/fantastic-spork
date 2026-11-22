@@ -2,5 +2,7 @@
   "name": "Adele",
   "role": "Singer",
   "country": "UK",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Adele Laurie Blue Adkins is an English singer and songwriter. Regarded as a British cultural icon, she is known for her mezzo-soprano vocals and sentimental songwriting. Her accolades include 16 Grammy Awards, 12 Brit Awards, an Academy Award, a Primetime Emmy Award, and a Golden Globe Award.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Adele"
 }

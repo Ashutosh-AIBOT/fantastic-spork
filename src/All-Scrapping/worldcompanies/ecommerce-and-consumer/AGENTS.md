@@ -1,6 +1,6 @@
 # ecommerce-and-consumer
 
-**Purpose:** E-commerce and Consumer: Online shopping, food delivery and consumer brands. 18 companies, one folder each, from the most grown to the youngest.
+**Purpose:** E-commerce and Consumer: Online shopping, food delivery and consumer brands. 30 companies, one folder each, from the most grown to the youngest.
 
 **Rules:**
 - Only public, well-known companies and public facts.

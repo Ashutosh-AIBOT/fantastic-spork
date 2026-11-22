@@ -3,5 +3,7 @@
   "about": "AI image generation",
   "country": "USA",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Midjourney is a generative AI program and service created and hosted by the San Francisco–based \"independent research lab\" Midjourney, Inc. Midjourney generates images from natural language descriptions, called prompts, similar to OpenAI's DALL-E and Stability AI's Stable Diffusion. It is one of the technologies of the AI boom.",
+  "summarySource": "https://en.wikipedia.org/wiki/Midjourney"
 }

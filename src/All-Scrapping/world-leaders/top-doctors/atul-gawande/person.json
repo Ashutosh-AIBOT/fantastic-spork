@@ -2,5 +2,7 @@
   "name": "Atul Gawande",
   "role": "Surgeon and author",
   "country": "USA",
-  "field": "top-doctors"
+  "field": "top-doctors",
+  "about": "Atul Atmaram Gawande is an American surgeon, writer, and public health researcher. He practices general and endocrine surgery at Brigham and Women's Hospital in Boston, Massachusetts. He is a professor in the Department of Health Policy and Management at the Harvard T.H. Chan School of Public Health and the Samuel O. Thier Professor of Surgery at Harvard Medical School.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Atul_Gawande"
 }

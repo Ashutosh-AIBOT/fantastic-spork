@@ -3,5 +3,7 @@
   "about": "Data labelling and AI infrastructure",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Scale AI, Inc. is an American artificial intelligence infrastructure and software company based in San Francisco, California.",
+  "summarySource": "https://en.wikipedia.org/wiki/Scale_AI"
 }

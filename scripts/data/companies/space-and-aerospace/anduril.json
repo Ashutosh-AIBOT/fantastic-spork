@@ -1,0 +1,73 @@
+{
+ "name": "Anduril",
+ "role": "Defence technology",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q61918830",
+ "wikipedia": "Anduril Industries",
+ "about": "Anduril Industries, Inc. is an American military technology company specializing in the development of advanced autonomous systems. The company was founded in 2017 by Palmer Luckey, Trae Stephens, Matt Grimm, Joe Chen, and Brian Schimpf. Anduril sells systems to the U.S. Department of Defense which incorporates artificial intelligence and robotics. Anduril's major products include unmanned aerial systems (UAS) and counter-UAS (CUAS), semi-portable autonomous surveillance systems, and networked command and control software. It is privately owned.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Anduril_Industries",
+ "handles": {
+  "website": "https://www.anduril.com/",
+  "x": "anduriltech",
+  "facebook": "andurilindustries",
+  "linkedin": "andurilindustries",
+  "youtubeChannelId": "UC2vBJ4InzgqlrLEpfZFMXaA"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "overview",
+   "title": "Founded in California",
+   "source": "https://www.wikidata.org/wiki/Q61918830"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series D: $450 million at a $4.6 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Anduril_Industries",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 500.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q61918830",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series F: $1.5 billion at a $14 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Anduril_Industries",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Palmer Luckey",
+   "source": "https://www.wikidata.org/wiki/Q61918830"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Trae Stephens",
+   "source": "https://www.wikidata.org/wiki/Q61918830"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Brian Schimpf",
+   "source": "https://www.wikidata.org/wiki/Q61918830"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: defence industry",
+   "source": "https://www.wikidata.org/wiki/Q61918830"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Brian Schimpf",
+   "source": "https://www.wikidata.org/wiki/Q61918830"
+  }
+ ]
+}

@@ -2,5 +2,7 @@
   "name": "Jane Austen",
   "role": "Author of Pride and Prejudice",
   "country": "UK",
-  "field": "authors-and-writers"
+  "field": "authors-and-writers",
+  "about": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Jane_Austen"
 }

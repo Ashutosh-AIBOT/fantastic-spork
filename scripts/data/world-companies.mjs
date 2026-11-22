@@ -23,6 +23,18 @@ Glean | Enterprise AI search | USA | Growth
 Cerebras | AI computer chips | USA | Growth
 Inflection AI | Personal AI (Pi) | USA | Growth
 Sarvam AI | Indian language AI models | India | Early
+DeepSeek | Chinese open AI models | China | Growth
+Moonshot AI | Kimi chatbot and long-context models | China | Growth
+Zhipu AI | Chinese GLM language models | China | Growth
+SenseTime | Chinese computer vision AI | China | Public
+Baidu | Chinese search and Ernie AI models | China | Public
+ElevenLabs | AI voice generation | UK | Growth
+Synthesia | AI video avatars | UK | Growth
+Groq | Fast AI inference chips | USA | Growth
+SambaNova Systems | AI chips and software | USA | Growth
+Graphcore | AI processors | UK | Growth
+Tenstorrent | AI and RISC-V chips | Canada | Growth
+Safe Superintelligence | Safe superintelligence research | USA | Early
 `) },
   { key: 'big-tech', title: 'Big Tech', about: 'The largest technology companies in the world.', companies: C(`
 Apple | iPhone, Mac and services | USA | Public
@@ -43,6 +55,18 @@ Samsung Electronics | Phones, memory chips and displays | South Korea | Public
 TSMC | The world's largest chip maker | Taiwan | Public
 Netflix | Video streaming | USA | Public
 Cisco | Networking equipment | USA | Public
+SAP | Business software | Germany | Public
+Broadcom | Chips and infrastructure software | USA | Public
+ASML | Chip making machines | Netherlands | Public
+Arm Holdings | Chip designs used in most phones | UK | Public
+Micron Technology | Memory chips | USA | Public
+Dell Technologies | PCs and servers | USA | Public
+Lenovo | PCs and servers | China | Public
+Huawei | Telecom equipment and phones | China | Late-stage
+Foxconn | Makes iPhones and electronics | Taiwan | Public
+Tata Consultancy Services | Indian IT services | India | Public
+Infosys | Indian IT services | India | Public
+Accenture | Consulting and IT services | Ireland | Public
 `) },
   { key: 'fintech-and-crypto', title: 'Fintech and Crypto', about: 'Payments, banking technology, trading and crypto companies.', companies: C(`
 Stripe | Online payments | USA | Late-stage
@@ -63,6 +87,18 @@ Razorpay | Indian payments gateway | India | Late-stage
 PhonePe | Indian digital payments | India | Late-stage
 Paytm | Indian payments and financial services | India | Public
 Monzo | UK digital bank | UK | Growth
+Visa | Card payments network | USA | Public
+Mastercard | Card payments network | USA | Public
+American Express | Cards and payments | USA | Public
+Affirm | Buy now, pay later | USA | Public
+SoFi | Online bank and lender | USA | Public
+Circle | USDC stablecoin | USA | Late-stage
+Kraken | Crypto exchange | USA | Late-stage
+Checkout.com | Online payments | UK | Late-stage
+N26 | German digital bank | Germany | Growth
+Brex | Business cards and spend software | USA | Growth
+Marqeta | Card issuing platform | USA | Public
+Upstart | AI lending | USA | Public
 `) },
   { key: 'space-and-aerospace', title: 'Space and Aerospace', about: 'Rockets, satellites, aircraft and defence technology.', companies: C(`
 SpaceX | Rockets, Starlink and Starship | USA | Late-stage
@@ -82,6 +118,18 @@ Firefly Aerospace | Small rockets and landers | USA | Growth
 Virgin Galactic | Space tourism | USA | Public
 Skyroot Aerospace | Indian private rockets | India | Early
 Agnikul Cosmos | Indian 3D printed rocket engines | India | Early
+United Launch Alliance | Atlas and Vulcan rockets | USA | Late-stage
+Arianespace | European rocket launches | France | Late-stage
+Maxar Technologies | Earth imaging and satellites | USA | Late-stage
+Viasat | Satellite internet | USA | Public
+Iridium Communications | Satellite phones | USA | Public
+Intuitive Machines | Moon landers | USA | Public
+ispace | Japanese Moon landers | Japan | Public
+ICEYE | Radar imaging satellites | Finland | Growth
+Spire Global | Satellite data | USA | Public
+BlackSky | Satellite imagery | USA | Public
+AST SpaceMobile | Phone service from space | USA | Public
+Redwire | Space infrastructure | USA | Public
 `) },
   { key: 'electric-vehicles-and-mobility', title: 'Electric Vehicles and Mobility', about: 'Electric cars, ride hailing and new ways of moving people.', companies: C(`
 Tesla | Electric cars and energy | USA | Public
@@ -101,6 +149,18 @@ Ola Electric | Indian electric scooters | India | Public
 Ather Energy | Indian electric scooters | India | Public
 Joby Aviation | Electric air taxis | USA | Public
 Polestar | Electric performance cars | Sweden | Public
+BMW | Cars and motorcycles | Germany | Public
+Mercedes-Benz Group | Cars and vans | Germany | Public
+Hyundai Motor Company | Cars and electric vehicles | South Korea | Public
+Honda | Cars and motorcycles | Japan | Public
+Stellantis | Jeep, Peugeot and Fiat | Netherlands | Public
+XPeng | Chinese electric cars | China | Public
+Li Auto | Chinese extended-range electric SUVs | China | Public
+Lyft | Ride hailing | USA | Public
+Grab | Southeast Asian ride hailing and delivery | Singapore | Public
+Maruti Suzuki | India's largest car maker | India | Public
+Bajaj Auto | Indian motorcycles and three-wheelers | India | Public
+Archer Aviation | Electric air taxis | USA | Public
 `) },
   { key: 'biotech-and-health', title: 'Biotech and Health', about: 'Medicines, gene tools, longevity and medical technology.', companies: C(`
 Pfizer | Medicines and vaccines | USA | Public
@@ -121,6 +181,18 @@ Insilico Medicine | AI drug discovery | Hong Kong | Growth
 Altos Labs | Cell rejuvenation research | USA | Growth
 Neuralink | Brain-computer interfaces | USA | Growth
 Calico | Longevity research (Alphabet) | USA | Growth
+Johnson & Johnson | Medicines and medical devices | USA | Public
+Roche | Medicines and diagnostics | Switzerland | Public
+Novartis | Medicines | Switzerland | Public
+AstraZeneca | Medicines and vaccines | UK | Public
+Merck & Co. | Medicines and vaccines | USA | Public
+AbbVie | Medicines | USA | Public
+Amgen | Biotech medicines | USA | Public
+Vertex Pharmaceuticals | Cystic fibrosis medicines and gene therapy | USA | Public
+Gilead Sciences | Antiviral medicines | USA | Public
+Sanofi | Medicines and vaccines | France | Public
+Serum Institute of India | World's largest vaccine maker by volume | India | Late-stage
+Sun Pharmaceutical | Indian medicines | India | Public
 `) },
   { key: 'ecommerce-and-consumer', title: 'E-commerce and Consumer', about: 'Online shopping, food delivery and consumer brands.', companies: C(`
 Amazon | Online retail and AWS cloud | USA | Public
@@ -141,6 +213,18 @@ Swiggy | Indian food and grocery delivery | India | Public
 Nykaa | Indian beauty retailer | India | Public
 Meesho | Indian social commerce | India | Late-stage
 Zepto | Indian 10-minute grocery delivery | India | Growth
+Costco | Warehouse retailer | USA | Public
+Target Corporation | Retailer | USA | Public
+Coupang | South Korean e-commerce | South Korea | Public
+Sea Limited | Shopee, gaming and digital bank | Singapore | Public
+Rakuten | Japanese e-commerce and fintech | Japan | Public
+Zalando | European online fashion | Germany | Public
+PDD Holdings | Pinduoduo and Temu | China | Public
+Wayfair | Online furniture | USA | Public
+Booking Holdings | Online travel booking | USA | Public
+Expedia Group | Online travel booking | USA | Public
+Myntra | Indian online fashion | India | Late-stage
+BigBasket | Indian online grocery | India | Late-stage
 `) },
   { key: 'social-media-and-gaming', title: 'Social Media and Gaming', about: 'Social networks, streaming, game makers and platforms.', companies: C(`
 Meta Platforms | Facebook, Instagram and WhatsApp | USA | Public
@@ -161,6 +245,18 @@ Discord | Chat for communities | USA | Late-stage
 Krafton | PUBG maker | South Korea | Public
 Dream11 | Indian fantasy sports | India | Late-stage
 Nazara Technologies | Indian gaming | India | Public
+Activision Blizzard | Call of Duty and World of Warcraft | USA | Public
+Ubisoft | Assassin's Creed publisher | France | Public
+Valve Corporation | Steam and Half-Life | USA | Late-stage
+NetEase | Chinese games and music | China | Public
+Bilibili | Chinese video and anime platform | China | Public
+Kuaishou | Chinese short video | China | Public
+Naver | Korean search and LINE | South Korea | Public
+Kakao | Korean messaging app | South Korea | Public
+Match Group | Tinder and dating apps | USA | Public
+Bumble | Dating app | USA | Public
+Square Enix | Final Fantasy publisher | Japan | Public
+Capcom | Resident Evil publisher | Japan | Public
 `) },
   { key: 'cloud-and-software', title: 'Cloud and Software', about: 'Cloud infrastructure, developer tools, security and business software.', companies: C(`
 Microsoft | Windows, Azure, Office and AI | USA | Public
@@ -184,6 +280,18 @@ Vercel | Web hosting for developers | USA | Growth
 Supabase | Open source database platform | USA | Growth
 Zoho | Indian business software | India | Late-stage
 Freshworks | Customer support software | USA | Public
+Intuit | TurboTax and QuickBooks | USA | Public
+HubSpot | Marketing and sales software | USA | Public
+Splunk | Data and security analytics | USA | Public
+VMware | Virtualisation software | USA | Public
+Red Hat | Enterprise Linux and open source | USA | Public
+Elastic | Search and observability | USA | Public
+Confluent | Data streaming (Kafka) | USA | Public
+Dropbox | File storage and sharing | USA | Public
+DocuSign | Electronic signatures | USA | Public
+Zscaler | Cloud security | USA | Public
+Fortinet | Network security | USA | Public
+Autodesk | Design and engineering software | USA | Public
 `) },
   { key: 'energy-and-climate', title: 'Energy and Climate', about: 'Solar, batteries, nuclear, fusion and carbon removal.', companies: C(`
 NextEra Energy | Largest wind and solar utility | USA | Public
@@ -202,6 +310,18 @@ Form Energy | Iron-air grid batteries | USA | Growth
 Redwood Materials | Battery recycling | USA | Growth
 Fervo Energy | Geothermal power | USA | Growth
 Climeworks | Carbon dioxide removal | Switzerland | Growth
+Ørsted | Offshore wind | Denmark | Public
+Vestas | Wind turbines | Denmark | Public
+Iberdrola | Spanish renewable utility | Spain | Public
+Enel | Italian utility and renewables | Italy | Public
+ExxonMobil | Oil and gas | USA | Public
+Shell | Oil, gas and energy | UK | Public
+BP | Oil, gas and energy | UK | Public
+Chevron | Oil and gas | USA | Public
+TotalEnergies | Oil, gas and energy | France | Public
+Saudi Aramco | World's largest oil company | Saudi Arabia | Public
+Reliance Industries | Indian energy, retail and telecom | India | Public
+Siemens Energy | Turbines and grid equipment | Germany | Public
 `) },
   { key: 'indian-startups', title: 'Indian Startups', about: 'Indian startups and unicorns, from early rounds to listing.', companies: C(`
 Flipkart | E-commerce | India | Late-stage
@@ -225,6 +345,18 @@ ShareChat | Social media in Indian languages | India | Late-stage
 PhysicsWallah | Online education | India | Public
 upGrad | Online degrees | India | Late-stage
 Urban Company | Home services | India | Growth
+Byju's | Online education | India | Late-stage
+Unacademy | Online education | India | Late-stage
+Zepto | 10-minute grocery delivery | India | Growth
+Pine Labs | Payments and merchant tech | India | Public
+Cars24 | Used cars | India | Late-stage
+Spinny | Used cars | India | Growth
+Licious | Meat and seafood delivery | India | Growth
+Rapido | Bike taxis | India | Growth
+Freshworks | Customer support software | India | Public
+Postman | API platform | India | Late-stage
+BharatPe | Merchant payments | India | Growth
+Zetwerk | Manufacturing marketplace | India | Growth
 `) },
   { key: 'robotics-and-hardware', title: 'Robotics and Hardware', about: 'Robots, drones, consumer devices and the chips behind them.', companies: C(`
 Apple | iPhone, Mac and wearables | USA | Public
@@ -242,5 +374,17 @@ Agility Robotics | Walking warehouse robots | USA | Growth
 Oura | Smart ring | Finland | Growth
 Nothing | Phones and earbuds | UK | Growth
 Raspberry Pi | Small computers | UK | Public
+Garmin | GPS and sports watches | USA | Public
+Sonos | Wireless speakers | USA | Public
+Logitech | Keyboards, mice and webcams | Switzerland | Public
+Canon | Cameras and printers | Japan | Public
+Fanuc | Industrial robots | Japan | Public
+ABB | Industrial robots and electrification | Switzerland | Public
+KUKA | Industrial robots | Germany | Public
+Yaskawa Electric | Industrial robots | Japan | Public
+Universal Robots | Collaborative robots | Denmark | Public
+Teradyne | Test equipment and robots | USA | Public
+Unitree Robotics | Quadruped and humanoid robots | China | Growth
+Peloton | Connected fitness equipment | USA | Public
 `) }
 ]

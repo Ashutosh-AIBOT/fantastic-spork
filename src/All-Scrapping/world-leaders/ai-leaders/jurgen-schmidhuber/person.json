@@ -2,5 +2,7 @@
   "name": "Jürgen Schmidhuber",
   "role": "Co-inventor of LSTM networks",
   "country": "Germany",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Jürgen Schmidhuber is a German computer scientist in the field of artificial intelligence, specifically artificial neural networks. He is a scientific director of the Dalle Molle Institute for Artificial Intelligence Research in Switzerland. He is also director of the Artificial Intelligence Initiative and professor of the Computer Science program in the Computer, Electrical, and Mathematical Sciences and Engineering (CEMSE) division at the King Abdullah University of Science and Technology (KAUST) in Saudi Arabia.",
+  "aboutSource": "https://en.wikipedia.org/wiki/J%C3%BCrgen_Schmidhuber"
 }

@@ -2,5 +2,7 @@
   "name": "Carl Friedrich Gauss",
   "role": "Number theory and statistics",
   "country": "Germany",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Johann Carl Friedrich Gauss was a German polymath active as a mathematician, astronomer, geodesist, and physicist, who contributed to many fields in mathematics and science. His mathematical contributions spanned the branches of number theory, algebra, analysis, geometry, statistics, and probability. Gauss was director of the Göttingen Observatory in Germany and professor of astronomy from 1807 until his death in 1855.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss"
 }

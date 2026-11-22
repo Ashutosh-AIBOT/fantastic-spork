@@ -3,5 +3,7 @@
   "about": "Digital bank and money app",
   "country": "UK",
   "stage": "Late-stage",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Revolut Group Holdings Ltd, known as Revolut, is a British multinational neobank and financial technology company headquartered in London, England. It was founded in July 2015 by Nik Storonsky and Vlad Yatsenko. The company offers free and subscription‑based digital banking services, primarily through a mobile app.",
+  "summarySource": "https://en.wikipedia.org/wiki/Revolut"
 }

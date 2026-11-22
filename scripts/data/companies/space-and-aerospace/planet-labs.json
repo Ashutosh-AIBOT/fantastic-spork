@@ -1,0 +1,67 @@
+{
+ "name": "Planet Labs",
+ "role": "Earth imaging satellites",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q17085620",
+ "wikipedia": "Planet Labs",
+ "about": "Planet Labs PBC, known as \"Planet.\", is a publicly traded American Earth imaging company based in San Francisco, California. Their goal is to image the entirety of the Earth daily to monitor changes and pinpoint trends.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Planet_Labs",
+ "handles": {
+  "website": "http://planet-labs.com/",
+  "x": "cosmogia",
+  "linkedin": "planet-labs"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (PL)",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 600",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: SkySat",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Dove",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Planet Platform",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: PlanetScope",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: CubeSat",
+   "source": "https://www.wikidata.org/wiki/Q17085620"
+  }
+ ]
+}

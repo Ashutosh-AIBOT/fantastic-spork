@@ -2,5 +2,7 @@
   "name": "Pavel Durov",
   "role": "Founder of Telegram",
   "country": "Russia",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Pavel Valeryevich Durov is a Russian technology entrepreneur who is best known as the chief executive officer (CEO) of Telegram.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Pavel_Durov"
 }

@@ -2,5 +2,7 @@
   "name": "Stephen King",
   "role": "Horror and suspense author",
   "country": "USA",
-  "field": "authors-and-writers"
+  "field": "authors-and-writers",
+  "about": "Stephen Edwin King is an American author. Dubbed the \"King of Horror\", he is widely known for his horror fiction and has also explored other genres, among them suspense, crime, science-fiction, fantasy, and mystery. In a career spanning six decades, he has written approximately 200 short stories, most of which have been published in collections.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Stephen_King"
 }

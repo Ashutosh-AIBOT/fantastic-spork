@@ -2,5 +2,7 @@
   "name": "Isambard Kingdom Brunel",
   "role": "Civil and mechanical engineer",
   "country": "UK",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "The first engineer of the Great Western Railway (GWR), he was responsible for the design and construction of its London–Bristol main line. His maritime career saw the construction of the largest steamships in the world at the time, the SS Great Western, SS Great Britain, and SS Great Eastern. His career was marred by continual financial and engineering setbacks.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Isambard_Kingdom_Brunel"
 }

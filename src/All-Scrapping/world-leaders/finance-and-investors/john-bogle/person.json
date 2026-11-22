@@ -2,5 +2,7 @@
   "name": "John Bogle",
   "role": "Founder of Vanguard, index funds",
   "country": "USA",
-  "field": "finance-and-investors"
+  "field": "finance-and-investors",
+  "about": "John Bogle was a Scottish miniature painter.",
+  "aboutSource": "https://en.wikipedia.org/wiki/John_Bogle_(artist)"
 }

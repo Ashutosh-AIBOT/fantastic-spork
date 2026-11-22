@@ -2,5 +2,7 @@
   "name": "Vitalik Buterin",
   "role": "Co-founder of Ethereum",
   "country": "Russia",
-  "field": "crypto-and-fintech"
+  "field": "crypto-and-fintech",
+  "about": "Vitaly Dmitrievich Buterin, better known as Vitalik Buterin, is a Russian-Canadian computer programmer best known for co-founding Ethereum. Buterin became involved with cryptocurrency early in its inception, co-founding Bitcoin Magazine in 2011. In 2015, Buterin deployed the Ethereum blockchain with Gavin Wood, Charles Hoskinson, Anthony Di Iorio, and Joseph Lubin.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Vitalik_Buterin"
 }

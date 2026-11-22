@@ -2,5 +2,7 @@
   "name": "Cristiano Ronaldo",
   "role": "Footballer",
   "country": "Portugal",
-  "field": "trending-leaders"
+  "field": "trending-leaders",
+  "about": "Cristiano Ronaldo dos Santos Aveiro is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr. He represented the Portugal national team for 23 years, which he also captained for 19 years. Nicknamed CR7, he is widely regarded as one of the greatest footballers in history and the greatest Portuguese football player of all time. He has won numerous individual accolades throughout his career, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes. He was named the world's best player five times by FIFA.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
 }

@@ -2,5 +2,7 @@
   "name": "Emmy Noether",
   "role": "Abstract algebra, Noether's theorem",
   "country": "Germany",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Amalie Emmy Noether was a German mathematician who made many important contributions to abstract algebra and mathematical physics. As one of the leading mathematicians of her time, she developed theories of rings, fields, and algebras. She also proved Noether's first and second theorems, which play a fundamental role in mathematical physics, by explaining the connection between symmetry and conservation laws.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Emmy_Noether"
 }

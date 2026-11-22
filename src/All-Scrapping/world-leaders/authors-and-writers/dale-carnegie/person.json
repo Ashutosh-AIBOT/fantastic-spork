@@ -2,5 +2,7 @@
   "name": "Dale Carnegie",
   "role": "Author of How to Win Friends and Influence People",
   "country": "USA",
-  "field": "authors-and-writers"
+  "field": "authors-and-writers",
+  "about": "Dale Carnegie was an American writer and teacher of courses in self-improvement, salesmanship, corporate training, public speaking, and interpersonal skills. Born into poverty on a farm in Missouri, he was the author of How to Win Friends and Influence People (1936), a bestseller that remains popular today. He also wrote How to Stop Worrying and Start Living (1948), Lincoln the Unknown (1932), and several other books.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Dale_Carnegie"
 }

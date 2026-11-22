@@ -2,5 +2,7 @@
   "name": "Usain Bolt",
   "role": "Sprinter",
   "country": "Jamaica",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Usain St. Leo Bolt is a Jamaican retired sprinter. Widely regarded as the greatest sprinter of all time, he is an eight-time Olympic gold medalist and the world record holder in the 100 metres, 200 metres, and 4 × 100 metres relay.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Usain_Bolt"
 }

@@ -3,5 +3,7 @@
   "about": "Hub for open AI models",
   "country": "USA",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Hugging Face, Inc., is an American company based in New York City. Its online platform allows users to share datasets and machine learning models. It also develops open-source machine learning libraries, notably the Transformers library. Hugging Face agreed to an acquisition by Nvidia in August 2026.",
+  "summarySource": "https://en.wikipedia.org/wiki/Hugging_Face"
 }

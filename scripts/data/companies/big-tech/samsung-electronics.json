@@ -1,0 +1,305 @@
+{
+ "name": "Samsung Electronics",
+ "role": "Phones, memory chips and displays",
+ "country": "South Korea",
+ "stage": "Public",
+ "wikidata": "Q20718",
+ "wikipedia": "Samsung Electronics",
+ "about": "Samsung Electronics Co., Ltd. is a South Korean multinational consumer electronics and semiconductor corporation founded in 1969 and headquartered in Yeongtong District, Suwon, South Korea. It is the flagship listed company of the Samsung chaebol and a major supplier of memory chips, displays, smartphones and home appliances.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+ "handles": {
+  "website": "https://samsung.com/",
+  "x": "samsungtomorrow",
+  "instagram": "samsungmobileusa",
+  "facebook": "SamsungNewsroom",
+  "linkedin": "samsung",
+  "youtubeChannelId": "UC2C-970d2o-YGLPqsG6FcWQ"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "overview",
+   "title": "Founded in Suwon",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "year": 1975,
+   "kind": "funding",
+   "title": "Listed on Korean Stock Exchange (005930)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chief executive: Kwon Oh-hyun (2012–2018)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 200.65 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 19.06 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 242.18 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 201.87 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 22.73 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 262.17 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 230.40 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 21.74 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 352.56 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 236.81 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 26.41 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 378.24 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 109,541",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 279.60 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 39.91 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 426.62 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "team",
+   "title": "Chief executive: Lee Jae-yong (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 302.23 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 55.65 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 448.42 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 258.94 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 15.49 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 300.87 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 34.45 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 333.61 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 45.21 trillion won",
+   "source": "https://www.wikidata.org/wiki/Q20718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Lee Byung-chul",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: hard disk drive platter",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (SMSN)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Korean Stock Exchange (005935)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on São Paulo Stock Exchange (SMSNN)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (SSU)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (SSUN)",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Kim Ki Nam",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Kim Hyun Suk",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Koh Dong-jin",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kim Ki Nam",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kim Hyun Suk",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Koh Dong-jin",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Byung-Gook Park",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Curie Ahn",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Han Jo Kim",
+   "source": "https://www.wikidata.org/wiki/Q20718"
+  }
+ ]
+}

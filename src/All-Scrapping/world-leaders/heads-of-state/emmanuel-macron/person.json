@@ -2,5 +2,7 @@
   "name": "Emmanuel Macron",
   "role": "President of France",
   "country": "France",
-  "field": "heads-of-state"
+  "field": "heads-of-state",
+  "about": "Emmanuel Jean-Michel Frédéric Macron is a French politician who has served as President of France since 2017. He has been a member of Renaissance since founding the party in 2016. Macron previously served as Deputy Secretary-General to the President from 2012 to 2014 and Minister of Economics and Finance from 2014 to 2016 under President François Hollande.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Emmanuel_Macron"
 }

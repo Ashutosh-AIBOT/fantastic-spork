@@ -2,5 +2,7 @@
   "name": "Hayden Adams",
   "role": "Founder of Uniswap",
   "country": "USA",
-  "field": "crypto-and-fintech"
+  "field": "crypto-and-fintech",
+  "about": "Uniswap is a decentralized cryptocurrency exchange protocol built on the Ethereum blockchain. It enables the automated trading of digital assets through smart contracts, eliminating the need for intermediaries or centralized order books. Uniswap facilitates cryptocurrency tokens swaps using liquidity pools contributed by users.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Hayden_Adams"
 }

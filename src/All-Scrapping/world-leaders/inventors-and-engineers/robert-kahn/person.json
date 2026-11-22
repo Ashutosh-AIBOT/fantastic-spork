@@ -2,5 +2,7 @@
   "name": "Robert Kahn",
   "role": "Co-designer of internet protocols",
   "country": "USA",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Robert Elliot Kahn is an American electrical engineer who, along with Vint Cerf, first proposed the Transmission Control Protocol (TCP) and the Internet Protocol (IP), the fundamental communication protocols at the heart of the Internet.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Robert_Kahn_(computer_scientist)"
 }

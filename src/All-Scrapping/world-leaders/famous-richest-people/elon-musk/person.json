@@ -2,5 +2,7 @@
   "name": "Elon Musk",
   "role": "Founder and CEO of Tesla and SpaceX; among the world's richest",
   "country": "USA",
-  "field": "famous-richest-people"
+  "field": "famous-richest-people",
+  "about": "Elon Reeve Musk is an industrialist, futurist, and former public official.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Elon_Musk"
 }

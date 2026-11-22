@@ -1,0 +1,519 @@
+{
+ "name": "Alphabet",
+ "role": "Google, YouTube, Android and Waymo",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q20800404",
+ "wikipedia": "Alphabet Inc.",
+ "about": "Alphabet Inc. is an American multinational technology conglomerate holding company headquartered in Mountain View, California. It was created through a restructuring of Google on October 2, 2015, and became the parent holding company of Google and several former Google subsidiaries. Alphabet is listed on the large-cap section of the Nasdaq under the ticker symbols GOOGL and GOOG; both classes of stock are components of major stock market indices such as the S&P 500 and Nasdaq-100. Alphabet has been described as a Big Tech company. As of July 2026, it is the third largest publicly traded company in the world by market capitalization.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+ "handles": {
+  "website": "https://abc.xyz/"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 37.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 9.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Total assets: 72.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 46.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 10.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 92.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 55.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 12.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 109.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 66.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 14.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 129.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in Mountain View",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Larry Page (2015–2019)",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 75.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 16.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 147.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (GOOG)",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2016,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (GOOGL)",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 72,053",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 90.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Market value: 500.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 19.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 167.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 80,110",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 110.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Market value: 600.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 12.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 197.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 98,771",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 136.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 30.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 232.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Sundar Pichai (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 118,899",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 161.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Market value: 816.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 34.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 275.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 135,301",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 182.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 40.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 319.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 156,500",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 257.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 1.53 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 1.90 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 76.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 359.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 190,234",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 282.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 1.72 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 60.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 365.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 307.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 73.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 350.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 100.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 402.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 1.96 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 132.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 3.44 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q20800404",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Larry Page",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Sergey Brin",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Sergey Brin",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John Doerr",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Roger W. Ferguson, Jr.",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ann Mather",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alan Mulally",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Sundar Pichai",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Eric Schmidt",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Frances Arnold",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ram Shriram",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: R. Martin Chavez",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Larry Page",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John L. Hennessy",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Diane Greene",
+   "source": "https://www.wikidata.org/wiki/Q20800404"
+  }
+ ]
+}

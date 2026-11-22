@@ -2,5 +2,7 @@
   "name": "Peter Lynch",
   "role": "Former manager of the Magellan Fund",
   "country": "USA",
-  "field": "finance-and-investors"
+  "field": "finance-and-investors",
+  "about": "Peter Lynch is an American investor, mutual fund manager, author and philanthropist. As the manager of the Magellan Fund at Fidelity Investments between 1977 and 1990, Lynch averaged a 29.2% annual return, consistently outperforming S&P 500 stock market index and making it the best-performing mutual fund in the world.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Peter_Lynch"
 }

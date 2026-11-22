@@ -2,5 +2,7 @@
   "name": "Michael Jackson",
   "role": "Singer",
   "country": "USA",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Michael Joseph Jackson was an American singer, songwriter, dancer, and philanthropist. Dubbed the \"King of Pop\", he is widely regarded as one of the most significant cultural figures of the 20th century. His musical achievements broke American racial barriers and made him a dominant figure worldwide. Through his songs, music videos, concerts, and fashion, he transformed visual performance in popular music, popularizing street dance moves such as the moonwalk, the robot, and the anti-gravity lean. Jackson is often deemed the greatest entertainer of all time.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Michael_Jackson"
 }

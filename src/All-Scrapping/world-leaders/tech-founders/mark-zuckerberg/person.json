@@ -2,5 +2,7 @@
   "name": "Mark Zuckerberg",
   "role": "Co-founder and CEO of Meta",
   "country": "USA",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Mark Elliot Zuckerberg is an American businessman, webmaster, and programmer who co-founded the social media service Facebook and its parent company Meta Platforms. He is its chairman, chief executive officer (CEO), and controlling shareholder.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Mark_Zuckerberg"
 }

@@ -1,0 +1,770 @@
+{
+ "name": "Apple",
+ "role": "iPhone, Mac and services",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q312",
+ "wikipedia": "Apple Inc.",
+ "about": "Apple Inc. is an American multinational technology company headquartered in Cupertino, California, in Silicon Valley, and known for consumer electronics, software and online services. Founded in 1976 as Apple Computer Company by Steve Jobs, Steve Wozniak and Ronald Wayne, the company was incorporated by Jobs and Wozniak as Apple Computer, Inc. the following year. Its current name was adopted in 2007 as the company expanded its focus from computers to consumer electronics. Apple is one of the Big Tech companies.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Apple_Inc.",
+ "handles": {
+  "website": "https://apple.com/at/",
+  "github": "apple",
+  "x": "Apple",
+  "instagram": "apple",
+  "facebook": "apple",
+  "linkedin": "apple",
+  "youtubeChannelId": "UCE_M8A5yxnLfW0KghEeajjw",
+  "tiktok": "apple"
+ },
+ "timeline": [
+  {
+   "year": 1976,
+   "kind": "overview",
+   "title": "Founded in Cupertino",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1977,
+   "kind": "team",
+   "title": "Chief executive: Michael Scott (1977–1981)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1980,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (AAPL)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1981,
+   "kind": "team",
+   "title": "Chief executive: Mike Markkula (1981–1983)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1983,
+   "kind": "team",
+   "title": "Chief executive: John Sculley (1983–1993)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1990,
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (6689)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1993,
+   "kind": "team",
+   "title": "Chief executive: Michael Spindler (1993–1996)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1996,
+   "kind": "team",
+   "title": "Chief executive: Gil Amelio (1996–1997)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 1997,
+   "kind": "team",
+   "title": "Chief executive: Steve Jobs (1997–2011)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 37.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 6.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 42.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 8.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 65.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 14.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "team",
+   "title": "Chief executive: Tim Cook (2011–2026)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2011,
+   "kind": "team",
+   "title": "Chair: Arthur D. Levinson (from 2011)",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 108.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 25.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 156.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 41.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 176.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 170.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 37.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 207.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 182.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 39.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 231.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 115,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 233.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 53.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 290.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 116,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 215.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 45.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 321.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 123,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 229.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 48.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 375.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 132,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 265.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Market value: 1.00 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Market value: 1.04 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 59.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 365.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 260.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 55.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 338.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 147,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 274.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Market value: 2.03 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 57.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 323.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 154,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 365.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 2.19 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 2.24 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 2.47 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 94.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 351.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 164,000",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 394.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 99.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 383.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 97.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 391.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 93.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 416.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 3.21 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 112.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 5.18 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q312",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Steve Wozniak",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Steve Jobs",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: consumer electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: digital distribution",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology industry",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mobile phone industry",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software development",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Apple TV",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Apple Watch",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: iPod",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: iMac",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer hardware",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: networking hardware",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AirPods",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: HomePod",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: IPod touch",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: iPhone",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Apple Pay",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game console",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: personal digital assistant",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: personal computer",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: tablet computer",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: wearable computer",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: smartphone",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Mac",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: consumer electronics",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: peripheral",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Fred D. Anderson",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gil Amelio",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Larry Ellison",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Steve Jobs",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Delano Lewis",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mike Markkula",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Arthur Rock",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Eric Schmidt",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John Sculley",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Edgar S. Woolard, Jr.",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jerry York",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Arthur D. Levinson",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tim Cook",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Andrea Jung",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ronald Sugar",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: James A. Bell",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Al Gore",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bob Iger",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Susan Wagner",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Steve Jobs",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Monica C. Lozano",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alex Gorsky",
+   "source": "https://www.wikidata.org/wiki/Q312"
+  }
+ ]
+}

@@ -2,5 +2,7 @@
   "name": "Burt Rutan",
   "role": "Aerospace designer, SpaceShipOne",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Elbert Leander \"Burt\" Rutan is an American retired aerospace engineer and entrepreneur noted for his originality in designing light, strong, unusual-looking, and energy-efficient air and space craft. He designed the record-breaking Voyager, which in 1986 was the first plane to fly around the world without stopping or refueling. He also designed the Virgin Atlantic GlobalFlyer, which in 2006 set the world record for the fastest and longest nonstop non-refueled circumnavigation flight in history. In 2004, Rutan's sub-orbital spaceplane design SpaceShipOne became the first privately funded spacecraft to enter the realm of space, winning the Ansari X-Prize that year for achieving the feat twice within a two-week period.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Burt_Rutan"
 }

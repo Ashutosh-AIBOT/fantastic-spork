@@ -2,5 +2,7 @@
   "name": "Jean-Jacques Rousseau",
   "role": "Social contract, education",
   "country": "Switzerland",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "Jean-Jacques Rousseau was a Genevan philosophe, writer, and composer. His political philosophy was influential during the Age of Enlightenment, as well as during the French Revolution.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Jean-Jacques_Rousseau"
 }

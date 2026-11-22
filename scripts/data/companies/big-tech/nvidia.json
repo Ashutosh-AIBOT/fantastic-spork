@@ -1,0 +1,15 @@
+{
+ "name": "Nvidia",
+ "role": "Graphics and AI chips",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q114062792",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080"
+ },
+ "timeline": [],
+ "facts": []
+}

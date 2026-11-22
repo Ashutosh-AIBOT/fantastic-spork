@@ -2,5 +2,7 @@
   "name": "Kurt Gödel",
   "role": "Incompleteness theorems",
   "country": "Austria",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Kurt Friedrich Gödel was a logician, mathematician, cosmologist, and philosopher. Considered along with Aristotle and Gottlob Frege to be one of the most significant logicians in history, Gödel profoundly influenced scientific and philosophical thinking in the 20th century, building on earlier work by Frege, Richard Dedekind, and Georg Cantor.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del"
 }

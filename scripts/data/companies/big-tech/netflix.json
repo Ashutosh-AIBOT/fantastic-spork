@@ -1,0 +1,35 @@
+{
+ "name": "Netflix",
+ "role": "Video streaming",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q907311",
+ "wikipedia": "Netflix",
+ "about": "Netflix is an American subscription video on-demand over-the-top streaming media service. The service primarily distributes original and acquired films and television shows from various genres. It is available internationally in multiple languages.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Netflix",
+ "handles": {
+  "website": "https://www.netflix.com/",
+  "github": "Netflix",
+  "x": "netflix",
+  "instagram": "netflix",
+  "facebook": "netflix",
+  "bluesky": "netflix.com",
+  "youtubeChannelId": "UCWOA1ZGywLbqmigxE4Qlvuw",
+  "tiktok": "netflix"
+ },
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q907311"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Netflix, Inc.",
+   "source": "https://www.wikidata.org/wiki/Q907311"
+  }
+ ]
+}

@@ -2,5 +2,7 @@
   "name": "Max Planck",
   "role": "Founder of quantum theory",
   "country": "Germany",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Max Karl Ernst Ludwig Planck was a German theoretical physicist. Planck made many contributions to theoretical physics, primarily in his role as the originator of quantum theory and one of the founders of modern physics, which revolutionized understanding of atomic and subatomic processes. He is known for the Planck constant,, which is of foundational importance for quantum physics, and which he used to derive a set of units, now called Planck units, expressed in terms of physical constants. The Planck relation,, states that the energy of a photon is proportional to its frequency.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Max_Planck"
 }

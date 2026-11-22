@@ -2,5 +2,7 @@
   "name": "Larry Page",
   "role": "Co-founder of Google",
   "country": "USA",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Lawrence Edward Page is an American businessman and computer scientist who co-founded Google with Sergey Brin.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Larry_Page"
 }

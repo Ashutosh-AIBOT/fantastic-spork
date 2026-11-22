@@ -1,0 +1,114 @@
+{
+ "name": "Axiom Space",
+ "role": "Private space station",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q48815838",
+ "wikipedia": "Axiom Space",
+ "about": "Axiom Space, Inc., is an American privately funded space infrastructure developer headquartered in Houston, Texas.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Axiom_Space",
+ "handles": {
+  "website": "http://www.axiomspace.com",
+  "x": "Axiom_Space",
+  "instagram": "axiom.space",
+  "facebook": "axiomspace",
+  "linkedin": "axiom-space",
+  "youtubeChannelId": "UCzBPPDEl4aLjIQAbgx9vP7A"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Houston",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "year": 2016,
+   "kind": "team",
+   "title": "Chief executive: Michael Suffredini (2016–2024)",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 110",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 750",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 400.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q48815838",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 550.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q48815838",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Kam Ghaffarian (2024–2025)",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 853",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Total assets: 717.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q48815838",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Michael Suffredini",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Kam Ghaffarian",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace industry",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Matt Ondler",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Rex J. Walheim",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Michael López-Alegría",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Peggy Whitson",
+   "source": "https://www.wikidata.org/wiki/Q48815838"
+  }
+ ]
+}

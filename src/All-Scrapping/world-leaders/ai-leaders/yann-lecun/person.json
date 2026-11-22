@@ -2,5 +2,7 @@
   "name": "Yann LeCun",
   "role": "Deep learning pioneer, Meta chief AI scientist",
   "country": "France",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Yann André Le Cun is a French-American computer scientist working in the fields of artificial intelligence, machine learning, computer vision, robotics and image compression. He is the Jacob T. Schwartz Professor of Computer Science at the Courant Institute of Mathematical Sciences at New York University (NYU). He served as Chief AI Scientist at Meta Platforms before co-founding Advanced Machine Intelligence Labs in December 2025.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Yann_LeCun"
 }

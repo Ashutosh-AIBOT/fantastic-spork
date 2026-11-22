@@ -2,5 +2,7 @@
   "name": "Robert Downey Jr.",
   "role": "Actor",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Robert John Downey Jr. is an American actor and producer. Downey was the highest-paid actor in the world annually from 2013 to 2015. Known for his versatility across roles, he is the recipient of various accolades, including an Academy Award, a Daytime Emmy Award, three Golden Globe Awards, and two British Academy Film Awards.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
 }

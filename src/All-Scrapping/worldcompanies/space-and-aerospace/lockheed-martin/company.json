@@ -3,5 +3,7 @@
   "about": "Defence and space systems",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "The Lockheed Martin Corporation is an American defense and aerospace manufacturer. It is headquartered in North Bethesda, Maryland, United States. The company was formed by the merger of the Lockheed Corporation with Martin Marietta on March 15, 1995.",
+  "summarySource": "https://en.wikipedia.org/wiki/Lockheed_Martin"
 }

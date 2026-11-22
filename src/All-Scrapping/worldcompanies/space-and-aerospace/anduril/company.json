@@ -3,5 +3,7 @@
   "about": "Defence technology",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Anduril Industries, Inc. is an American military technology company specializing in the development of advanced autonomous systems. The company was founded in 2017 by Palmer Luckey, Trae Stephens, Matt Grimm, Joe Chen, and Brian Schimpf. Anduril sells systems to the U.S. Department of Defense which incorporates artificial intelligence and robotics. Anduril's major products include unmanned aerial systems (UAS) and counter-UAS (CUAS), semi-portable autonomous surveillance systems, and networked command and control software. It is privately owned.",
+  "summarySource": "https://en.wikipedia.org/wiki/Anduril_Industries"
 }

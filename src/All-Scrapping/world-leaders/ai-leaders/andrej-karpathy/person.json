@@ -2,5 +2,7 @@
   "name": "Andrej Karpathy",
   "role": "AI researcher, former Tesla AI director",
   "country": "Slovakia",
-  "field": "ai-leaders"
+  "field": "ai-leaders",
+  "about": "Andrej Karpathy is a Slovak-Canadian AI researcher, who co-founded and formerly worked at OpenAI, where he specialized in deep learning and computer vision. He also worked as the director of artificial intelligence and Autopilot Vision at Tesla, and in 2024 he founded Eureka Labs, an AI education platform. In 2026 he joined Anthropic as part of the pretraining team.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Andrej_Karpathy"
 }

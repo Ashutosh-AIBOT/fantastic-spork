@@ -1,0 +1,161 @@
+{
+ "name": "TSMC",
+ "role": "The world's largest chip maker",
+ "country": "Taiwan",
+ "stage": "Public",
+ "wikidata": "Q713418",
+ "wikipedia": "TSMC",
+ "about": "Taiwan Semiconductor Manufacturing Company Limited is a Taiwanese multinational semiconductor contract manufacturing and design company. Headquartered in Hsinchu Science Park, it was the world's largest non-US company by market capitalisation as of June 30, 2026. It holds a commanding majority in the semiconductor foundry market, accounting for approximately 70% of the global market share. As the leading dedicated contract chipmaker, it serves as the main supplier for Nvidia, Apple, Broadcom, and Qualcomm. The company has grown rapidly due to the artificial intelligence (AI) boom and its importance in the creation of advanced chips needed for AI. Its role as a supply chain bottleneck raises concerns that a disruption could cause another worldwide chip shortage.",
+ "aboutSource": "https://en.wikipedia.org/wiki/TSMC",
+ "handles": {
+  "website": "https://www.tsmc.com/",
+  "x": "twsemicon",
+  "facebook": "mytsmc",
+  "linkedin": "tsmc"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "overview",
+   "title": "Founded in Hsinchu Science Park",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "year": 1994,
+   "kind": "funding",
+   "title": "Listed on Taiwan Stock Exchange (2330)",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "year": 1997,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (TSM)",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 48,000",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 343.1 billion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 56,831",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 1.34 trillion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 518.2 billion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 2.76 trillion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 65,152",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 1.59 trillion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 610.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 597.1 billion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 3.73 trillion New Taiwan dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 895.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 2.07 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q713418",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Kuomintang",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Morris Chang",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: central processing unit",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: semiconductor device fabrication",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: C. C. Wei",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: C. C. Wei",
+   "source": "https://www.wikidata.org/wiki/Q713418"
+  }
+ ]
+}

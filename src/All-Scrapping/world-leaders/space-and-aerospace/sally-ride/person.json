@@ -2,5 +2,7 @@
   "name": "Sally Ride",
   "role": "First American woman in space",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Sally Kristen Ride was an American astronaut and physicist. Born in Southern California, she joined NASA in 1978, and in 1983, became the first American woman and the third woman to fly in space. She was the youngest American astronaut to have flown in space, having done so at the age of 32.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Sally_Ride"
 }

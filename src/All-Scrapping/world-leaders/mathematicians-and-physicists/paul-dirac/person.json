@@ -2,5 +2,7 @@
   "name": "Paul Dirac",
   "role": "Quantum mechanics",
   "country": "UK",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Paul Adrien Maurice Dirac was an English theoretical physicist who was one of the founders of quantum mechanics. Dirac laid the foundations for quantum electrodynamics and quantum field theory. He was Lucasian Professor of Mathematics at the University of Cambridge from 1932 to 1969, and a professor of physics at Florida State University from 1970 to 1984. Dirac shared the 1933 Nobel Prize in Physics with Erwin Schrödinger \"for the discovery of new productive forms of atomic theory.\"",
+  "aboutSource": "https://en.wikipedia.org/wiki/Paul_Dirac"
 }

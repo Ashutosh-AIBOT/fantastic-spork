@@ -2,5 +2,7 @@
   "name": "J. K. Rowling",
   "role": "Author of Harry Potter",
   "country": "UK",
-  "field": "authors-and-writers"
+  "field": "authors-and-writers",
+  "about": "Joanne Rowling, better known by her pen name J. K. Rowling, is a British author, philanthropist, producer and screenwriter. She also writes Cormoran Strike, an ongoing crime fiction series, under the alias Robert Galbraith.",
+  "aboutSource": "https://en.wikipedia.org/wiki/J._K._Rowling"
 }

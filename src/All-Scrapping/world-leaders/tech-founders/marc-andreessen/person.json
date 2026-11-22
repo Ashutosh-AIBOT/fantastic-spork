@@ -2,5 +2,7 @@
   "name": "Marc Andreessen",
   "role": "Co-founder of Netscape",
   "country": "USA",
-  "field": "tech-founders"
+  "field": "tech-founders",
+  "about": "Marc Lowell Andreessen is an American businessman, venture capitalist, and former software engineer. He is the co-author of Mosaic, the first web browser to display inline images; co-founder of Netscape; and co-founder and general partner of Silicon Valley venture capital firm Andreessen Horowitz.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Marc_Andreessen"
 }

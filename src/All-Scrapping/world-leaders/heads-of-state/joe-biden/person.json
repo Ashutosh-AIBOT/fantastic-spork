@@ -2,5 +2,7 @@
   "name": "Joe Biden",
   "role": "Former President of the United States",
   "country": "USA",
-  "field": "heads-of-state"
+  "field": "heads-of-state",
+  "about": "Joseph Robinette Biden Jr. is an American retired politician who was the 46th president of the United States from 2021 to 2025. A member of the Democratic Party, he represented Delaware in the United States Senate from 1973 to 2009 and also served as the 47th vice president under President Barack Obama from 2009 to 2017.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Joe_Biden"
 }

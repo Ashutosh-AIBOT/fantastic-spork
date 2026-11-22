@@ -2,5 +2,7 @@
   "name": "Denzel Washington",
   "role": "Actor",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Denzel Hayes Washington Jr. is an American actor and film producer. Known for his dramatic roles on stage and screen, he has received numerous accolades including two Academy Awards, an Actor Award, two Golden Globes, two Silver Bears and a Tony Award, as well as nominations for a Grammy Award and two Primetime Emmy Awards. In 2020, The New York Times named Washington the greatest actor of the 21st century. He has also been honored with the Cecil B. DeMille Award (2016), AFI Life Achievement Award (2019) the Honorary Palme d'Or (2025), and the Presidential Medal of Freedom (2025).",
+  "aboutSource": "https://en.wikipedia.org/wiki/Denzel_Washington"
 }

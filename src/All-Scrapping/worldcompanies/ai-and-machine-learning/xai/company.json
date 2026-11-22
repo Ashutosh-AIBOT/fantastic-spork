@@ -3,5 +3,7 @@
   "about": "Builds the Grok AI models",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "SpaceX Super Intelligence LLC is an American artificial intelligence company founded by Elon Musk. In February 2026, it became a subsidiary of spaceflight company SpaceX, also founded by Musk. SpaceX Super Intelligence's primary products are the Grok family of language, image, and video models; via subsidiaries it operates the X social networking service and Cursor software development environment. The company is headquartered in Palo Alto, with offices in London.",
+  "summarySource": "https://en.wikipedia.org/wiki/SpaceXAI"
 }

@@ -2,5 +2,7 @@
   "name": "Leonardo DiCaprio",
   "role": "Actor",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Leonardo Wilhelm DiCaprio is an American actor and film producer. Regarded as one of Hollywood’s defining leading men, his work spans character-driven cinema and major blockbusters across genres, exploring themes of ambition, corruption, and moral decline. He is the recipient of numerous accolades, including an Academy Award, an Actor Award, a BAFTA Award, an Emmy Award, a Silver Bear and three Golden Globes.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio"
 }

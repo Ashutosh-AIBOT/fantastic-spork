@@ -2,5 +2,7 @@
   "name": "Tom Hanks",
   "role": "Actor",
   "country": "USA",
-  "field": "film-and-media"
+  "field": "film-and-media",
+  "about": "Thomas Jeffrey Hanks is an American actor and filmmaker. Known for both his comedic and dramatic roles, he is one of the most popular and recognizable film stars worldwide, and is regarded as an American cultural icon. In 2020, Hanks was ranked as the fourth-highest-grossing American film actor of all time. His numerous awards include two Academy Awards, seven Emmy Awards, and four Golden Globe Awards; he has also been nominated for five BAFTAs and a Tony Award. He received the AFI Life Achievement Award in 2002, the Kennedy Center Honor in 2014, the Presidential Medal of Freedom in 2016, and the Golden Globe Cecil B. DeMille Award in 2020.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Tom_Hanks"
 }

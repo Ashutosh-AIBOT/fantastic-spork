@@ -2,5 +2,7 @@
   "name": "Bob Marley",
   "role": "Reggae singer",
   "country": "Jamaica",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Robert Nesta Marley was a Jamaican reggae singer, songwriter, and guitarist. Considered one of the pioneers of the genre, he was renowned for his distinctive vocal and songwriting style. Marley increased the visibility of Jamaican music worldwide and became a global figure in popular culture. He became known as a Rastafarian icon, and he infused his music with a sense of spirituality. Marley is also considered a global symbol of Jamaican music, culture and identity and was controversial in his outspoken support for democratic social reforms. Marley also supported the legalisation of cannabis and advocated for pan-Africanism.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bob_Marley"
 }

@@ -1,0 +1,42 @@
+{
+ "name": "Wise",
+ "role": "International money transfers",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q7833987",
+ "wikipedia": "Wise (company)",
+ "about": "Wise, formerly known as TransferWise, is a British financial technology company focused on global money transfers and Business Finance. Headquartered in London, it was founded by Kristo Käärmann and Taavet Hinrikus in January 2011. As of 2023, it offers three main products: Wise Account, Wise Business, and Wise Platform.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Wise_(company)",
+ "handles": {
+  "website": "https://wise.com/",
+  "x": "Wise",
+  "facebook": "Wise",
+  "linkedin": "wiseaccount",
+  "youtubeChannelId": "UCm4E1b5TjstT8UUIk7mb-MA"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "overview",
+   "title": "Founded in London",
+   "source": "https://www.wikidata.org/wiki/Q7833987"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q7833987"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: finance",
+   "source": "https://www.wikidata.org/wiki/Q7833987"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: insurance",
+   "source": "https://www.wikidata.org/wiki/Q7833987"
+  }
+ ]
+}

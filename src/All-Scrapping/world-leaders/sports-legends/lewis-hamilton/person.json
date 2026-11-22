@@ -2,5 +2,7 @@
   "name": "Lewis Hamilton",
   "role": "Formula One driver",
   "country": "UK",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Sir Lewis Carl Davidson Hamilton is a British racing driver who competes in Formula One for Ferrari. Hamilton has won a joint-record seven Formula One World Drivers' Championship titles—tied with Michael Schumacher—and holds the records for most wins (106), pole positions (105), and podium finishes (209), among others.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Lewis_Hamilton"
 }

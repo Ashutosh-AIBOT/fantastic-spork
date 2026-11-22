@@ -2,5 +2,7 @@
   "name": "Murray Gell-Mann",
   "role": "Quarks",
   "country": "USA",
-  "field": "mathematicians-and-physicists"
+  "field": "mathematicians-and-physicists",
+  "about": "Murray Gell-Mann was an American theoretical physicist who played a preeminent role in the development of the theory of elementary particles. Gell-Mann introduced the concept of quarks as the fundamental building blocks of the strongly interacting particles, and the renormalization group as a foundational element of quantum field theory and statistical mechanics. He received the 1969 Nobel Prize in Physics for his contributions and discoveries concerning the classification of elementary particles and their interactions.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Murray_Gell-Mann"
 }

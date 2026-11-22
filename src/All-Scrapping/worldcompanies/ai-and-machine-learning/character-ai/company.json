@@ -3,5 +3,7 @@
   "about": "Chat with AI characters",
   "country": "USA",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Character.ai is a generative AI chatbot service where users can engage in conversations with customizable characters. It was designed by the developers of Google LaMDA, Noam Shazeer and Daniel de Freitas.",
+  "summarySource": "https://en.wikipedia.org/wiki/Character.ai"
 }

@@ -1,0 +1,49 @@
+{
+ "name": "Ripple",
+ "role": "Cross-border payments and XRP",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q16904931",
+ "wikipedia": "Ripple Labs",
+ "about": "Ripple Labs, Inc., known as Ripple, is an American technology company which offers enterprise blockchain products on the XRP Ledger and other networks. The company was founded in 2012 and is based in San Francisco, California. It was established as NewCoin in September 2012, renamed OpenCoin the following month, and adopted the name Ripple Labs in 2013. In October 2015, it shortened its public-facing brand to Ripple. The company uses the cryptocurrency XRP and its U.S. dollar-backed stablecoin, Ripple USD (RLUSD), to support cross-border payments and liquidity provision.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ripple_Labs",
+ "handles": {
+  "website": "https://ripple.com/",
+  "github": "ripple",
+  "x": "Ripple",
+  "instagram": "ripple_global",
+  "facebook": "rippleofficial",
+  "linkedin": "ripple",
+  "youtubeChannelId": "UCjok1uTSBUgvRYQaASz6YWw"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q16904931"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Chris Larsen",
+   "source": "https://www.wikidata.org/wiki/Q16904931"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Jed McCaleb",
+   "source": "https://www.wikidata.org/wiki/Q16904931"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q16904931"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Brad Garlinghouse",
+   "source": "https://www.wikidata.org/wiki/Q16904931"
+  }
+ ]
+}

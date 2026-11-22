@@ -2,5 +2,7 @@
   "name": "Louis Pasteur",
   "role": "Germ theory and vaccination",
   "country": "France",
-  "field": "top-scientists"
+  "field": "top-scientists",
+  "about": "Louis Pasteur was a French chemist, pharmacist, and microbiologist renowned for his discoveries of the principles of vaccination, microbial fermentation, and pasteurization, the last of which was named after him. His research in chemistry led to remarkable breakthroughs in the understanding of the causes and prevention of diseases, which laid down the foundations of hygiene, public health and much of modern medicine. He is regarded as one of the founders of modern bacteriology and has been honored as the \"father of bacteriology\" and the \"father of microbiology\".",
+  "aboutSource": "https://en.wikipedia.org/wiki/Louis_Pasteur"
 }

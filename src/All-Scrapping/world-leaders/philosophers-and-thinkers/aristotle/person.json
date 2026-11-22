@@ -2,5 +2,7 @@
   "name": "Aristotle",
   "role": "Logic, ethics and natural science",
   "country": "Greece",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "Aristotle was an ancient Greek philosopher and polymath. His writings span the natural sciences, philosophy, linguistics, economics, politics, psychology, and the arts. As the founder of the Peripatetic school of philosophy in the Lyceum in Athens, he began the wider Aristotelian tradition that followed, which set the groundwork for the development of modern science.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Aristotle"
 }

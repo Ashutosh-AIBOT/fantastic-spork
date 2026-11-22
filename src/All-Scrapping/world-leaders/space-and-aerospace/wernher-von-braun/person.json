@@ -2,5 +2,7 @@
   "name": "Wernher von Braun",
   "role": "Rocket engineer, Saturn V",
   "country": "Germany",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Wernher Magnus Maximilian Freiherr von Braun was a German-American aerospace engineer and space architect. He led the development of German rocket technology in World War II, during which time he became a member of the Nazi Party and later the Allgemeine SS. Following the war, he relocated to the United States, developing missiles for the US Army and later designing rockets for NASA's Apollo program.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Wernher_von_Braun"
 }

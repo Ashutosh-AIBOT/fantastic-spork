@@ -2,5 +2,7 @@
   "name": "Buzz Aldrin",
   "role": "Second person on the Moon",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Buzz Aldrin is an American former astronaut, aeronautical engineer, and fighter pilot. He was the second person to walk on the Moon after mission commander Neil Armstrong. He made three spacewalks as pilot of NASA’s 1966 Gemini 12 mission, and was the Lunar Module Eagle pilot on the 1969 Apollo 11 mission. Following the deaths of Armstrong in 2012 and pilot Michael Collins in 2021, Aldrin is the last surviving Apollo 11 crew member, and the oldest living astronaut.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Buzz_Aldrin"
 }

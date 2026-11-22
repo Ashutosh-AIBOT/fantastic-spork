@@ -2,5 +2,7 @@
   "name": "Leonardo da Vinci",
   "role": "Inventor and artist",
   "country": "Italy",
-  "field": "inventors-and-engineers"
+  "field": "inventors-and-engineers",
+  "about": "Leonardo di ser Piero da Vinci, better known as Leonardo da Vinci, was an Italian polymath of the High Renaissance who was active as a painter, draughtsman, engineer, scientist, anatomist, sculptor, and architect. While his fame initially rested on his achievements as a painter, he has also become known for his notebooks, in which he made drawings and notes on a variety of subjects, including anatomy, astronomy, botany, cartography, painting, and palaeontology. Leonardo is widely regarded as a genius who epitomised the Renaissance humanist ideal, and his collective works contributed to the development of European art to an extent rivalled only by that of his younger contemporary Michelangelo.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
 }

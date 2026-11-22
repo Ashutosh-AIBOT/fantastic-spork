@@ -2,5 +2,7 @@
   "name": "Scott Kelly",
   "role": "Astronaut, year-long ISS mission",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Scott Joseph Kelly is an American engineer, retired astronaut, and naval aviator. A veteran of four space flights, Kelly commanded the International Space Station (ISS) on Expeditions 26, 45, and 46.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Scott_Kelly_(astronaut)"
 }

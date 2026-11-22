@@ -2,5 +2,7 @@
   "name": "Peggy Whitson",
   "role": "Astronaut with the most days in space by an American",
   "country": "USA",
-  "field": "space-and-aerospace"
+  "field": "space-and-aerospace",
+  "about": "Peggy Annette Whitson is an American biochemistry researcher, and astronaut working for Axiom Space. She retired from NASA in 2018, after serving as the 13th chief of the Astronaut Office. Over all her missions, Whitson has accumulated a total of 695 days in space, more than any other American or woman.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Peggy_Whitson"
 }

@@ -2,5 +2,7 @@
   "name": "Tasuku Honjo",
   "role": "Cancer immunotherapy, Nobel laureate",
   "country": "Japan",
-  "field": "biology-researchers"
+  "field": "biology-researchers",
+  "about": "Tasuku Honjo  is a Japanese physician-scientist and immunologist. He won the 2018 Nobel Prize in Physiology or Medicine and is best known for his identification of programmed cell death protein 1 (PD-1). He is also known for his molecular identification of cytokines IL-4 and IL-5, as well as the discovery of activation-induced cytidine deaminase (AID) that is essential for class switch recombination and somatic hypermutation.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Tasuku_Honjo"
 }

@@ -2,5 +2,7 @@
   "name": "Epictetus",
   "role": "Stoic philosopher",
   "country": "Greece",
-  "field": "philosophers-and-thinkers"
+  "field": "philosophers-and-thinkers",
+  "about": "Epictetus was a Greek Stoic philosopher. He was born into slavery at Hierapolis, Phrygia and lived in Rome until his banishment, after which he spent the rest of his life in Nicopolis in northwestern Greece.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Epictetus"
 }

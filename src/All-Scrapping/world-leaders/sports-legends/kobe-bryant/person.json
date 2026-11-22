@@ -2,5 +2,7 @@
   "name": "Kobe Bryant",
   "role": "Basketball player",
   "country": "USA",
-  "field": "sports-legends"
+  "field": "sports-legends",
+  "about": "Kobe Bean Bryant was an American professional basketball player. Nicknamed \"the Black Mamba\", he played his entire 20-year career with the Los Angeles Lakers in the National Basketball Association (NBA). Bryant was a five-time NBA champion, a two-time NBA Finals MVP, the 2008 NBA MVP, and a two-time gold medal recipient on the 2008 and 2012 U.S. Olympic teams. Bryant is widely regarded as one of the greatest basketball players of all time.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Kobe_Bryant"
 }

@@ -1,0 +1,77 @@
+{
+ "name": "Relativity Space",
+ "role": "3D printed rockets",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q54263821",
+ "wikipedia": "Relativity Space",
+ "about": "Relativity Space Inc. is an American aerospace manufacturing company headquartered in Long Beach, California. Relativity Space is developing launch vehicles, rocket engines, and manufacturing technologies for commercial orbital launch services. As of March 2025, Relativity has announced plans to launch its in-development launch vehicle Terran R for the first time in late 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Relativity_Space",
+ "handles": {
+  "website": "https://www.relativityspace.com/",
+  "x": "relativityspace",
+  "instagram": "relativityspace",
+  "facebook": "relativityspace",
+  "linkedin": "relativity"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in Inglewood",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Tim Ellis (2015–2025)",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 60",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series E: $650 million at a $4.2 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Relativity_Space",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2025,
+   "kind": "team",
+   "title": "Chief executive: Eric Schmidt (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Tim Ellis",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Jordan Noone",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Terran 1",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Terran R",
+   "source": "https://www.wikidata.org/wiki/Q54263821"
+  }
+ ]
+}

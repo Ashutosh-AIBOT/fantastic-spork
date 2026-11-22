@@ -2,5 +2,7 @@
   "name": "Bob Dylan",
   "role": "Singer and songwriter, Nobel laureate",
   "country": "USA",
-  "field": "music-icons"
+  "field": "music-icons",
+  "about": "Bob Dylan is an American singer-songwriter. Described as one of the greatest songwriters of all time, Dylan has been a major figure in popular culture over his 69-year career. Dylan added increasingly sophisticated lyrical techniques to the folk music of the early 1960s, infusing it \"with the intellectualism of classic literature and poetry\". His lyrics incorporated political, social, and philosophical influences, defying pop music conventions and appealing to the burgeoning counterculture.",
+  "aboutSource": "https://en.wikipedia.org/wiki/Bob_Dylan"
 }

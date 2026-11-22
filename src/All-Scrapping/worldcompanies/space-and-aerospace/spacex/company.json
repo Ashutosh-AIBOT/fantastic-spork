@@ -3,5 +3,7 @@
   "about": "Rockets, Starlink and Starship",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Space Exploration Technologies Corp., doing business as SpaceX, is an American conglomerate which is a aerospace manufacturer and provider of space transportation, telecommunications, and artificial intelligence (AI) services, headquartered at the Starbase development site in Starbase, Texas. The company operates three primary segments: Space, which develops and flies the Falcon 9, Falcon Heavy, and Starship launch vehicles, as well as the Dragon spacecraft, and conducts more orbital launches annually than any other launch provider ; Connectivity, which operates the Starlink satellite constellation and satellite-based high-speed broadband internet service; and AI, conducted through its wholly owned subsidiary SpaceX Super Intelligence, which develops the Grok family of large language models (LLMs) and related products, operates the social network X, and builds and runs large-scale data centers.",
+  "summarySource": "https://en.wikipedia.org/wiki/SpaceX"
 }
