@@ -183,6 +183,8 @@ export const IpcChannels = {
   CollectionsScrapingLinks: 'collections:scraping-links',
   CollectionsScrapingFeed: 'collections:scraping-feed',
   CollectionsScrapingAsk: 'collections:scraping-ask',
+  CollectionsAgentAsk: 'collections:agent-ask',
+  CollectionsAgentInfo: 'collections:agent-info',
   CollectionsScrapingToggle: 'collections:scraping-toggle',
   CollectionsTraceRead: 'collections:trace-read',
   CollectionsSessionsAudit: 'collections:sessions-audit',

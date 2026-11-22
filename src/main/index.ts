@@ -689,7 +689,7 @@ if (!gotSingleInstanceLock) {
     void companyStore.listCompanies().then((list) => Promise.all(list.map((c) => profileStore.ensureObserver(c.id)))).catch((err) => log.warn('observer ensure failed', err))
     registerNetworkMonitorIpc({ networkMonitor })
     registerAgentWorkIpc({ monitorStore: dashboardMonitorStore })
-    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id) })
+    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => profileStore.list(), workspaces: () => companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' })
     registerProfileIpc({
       profileStore,
       browserViewManager,

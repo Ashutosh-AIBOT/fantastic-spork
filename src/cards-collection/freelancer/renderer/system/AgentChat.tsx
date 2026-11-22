@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import type { AgentCardInfo } from '../../../../shared/contracts/collections'
+import { CardKeyField } from '../../../../renderer/src/components/agents'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { XomniLogo } from '../../../../renderer/src/components/XomniLogo'
 import { parseAnswer, SUGGESTIONS, useAgentChats } from './agent-chat-model'
@@ -11,6 +13,9 @@ export function AgentChat({ project }: { project: DashboardProject }): React.JSX
   const messages = useAgentChats((s) => s.byCard[project.id] ?? NONE); const add = useAgentChats((s) => s.add)
   const [text, setText] = useState(''); const [busy, setBusy] = useState(false)
   const end = useRef<HTMLDivElement>(null)
+  const [keyInfo, setKeyInfo] = useState<AgentCardInfo | null>(null)
+  const loadKey = useCallback(() => { void window.api?.collections?.agentInfo?.({ scope: 'card', id: project.id }).then((r) => { if (r.ok) setKeyInfo(r.value.cards[0] ?? null) }).catch(() => undefined) }, [project.id])
+  useEffect(() => { loadKey() }, [loadKey])
   useEffect(() => { end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' }) }, [messages.length, busy])
   const send = async (q: string): Promise<void> => {
     const message = q.trim(); if (!message || busy) return
@@ -23,6 +28,7 @@ export function AgentChat({ project }: { project: DashboardProject }): React.JSX
       <header style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 14, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
         <XomniLogo size={46} />
         <div><b style={{ fontSize: 16 }}>Xomni</b> <small style={{ color: '#4ade80' }}>● online</small><div style={{ fontSize: 12.5, color: '#94a3b8' }}>Your agent for {section} · {project.clientName}</div></div>
+        {keyInfo ? <div style={{ marginLeft: 'auto' }} data-testid="card-key"><CardKeyField card={keyInfo} onChanged={loadKey} /></div> : null}
       </header>
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '18px 4px', display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="chat-thread">
         <div style={{ ...bubble(false), flexDirection: 'row', display: 'flex', gap: 10, alignItems: 'flex-start' }} data-testid="agent-welcome"><XomniLogo size={30} /><span>Hi! I follow the sources of <b>{section}</b> in <b>{project.clientName}</b> for you. I can tell you what is new, which sources are failing, how many you follow, and read them now. I never open a site on my own.</span></div>

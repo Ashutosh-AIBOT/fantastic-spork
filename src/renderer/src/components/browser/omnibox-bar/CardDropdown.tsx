@@ -2,6 +2,8 @@ import React from 'react'
 import { groupCardsByType } from '../../../../../shared/company-tree'
 import type { DashboardProject } from '../../../../../shared/dashboard-contract'
 import type { ProfileKind } from '../../../../../shared/contracts/profiles'
+import { useAgentPages } from '../../../lib/agent-pages'
+import { useProfileStore } from '../../../hooks/useProfiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useObservatory } from '../../../lib/cosmos'
 import type { OmniboxBarCtx } from './useOmniboxBar'
@@ -38,6 +40,15 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
 
       {cardDropdownOpen && (
         <div className="cosmic-navbar-dropdown-menu" role="menu" style={system ? { minWidth: 460, maxHeight: 440 } : undefined}>
+          {!special ? (
+            <div className="cosmic-navbar-dropdown-header" style={{ display: 'flex', gap: 6, padding: '6px 8px' }} data-testid="profile-agent-buttons">
+              {(['info', 'dashboard'] as const).map((kind) => (
+                <button key={kind} type="button" className="cosmic-navbar-dropdown-item" role="menuitem" data-testid={`profile-${kind}-btn`} onClick={() => { const id = useProfileStore.getState().activeProfileId; setCardDropdownOpen(false); if (id) useAgentPages.getState().open(kind, id) }}>
+                  <span>{kind === 'info' ? 'ℹ️ Profile info' : '📊 Profile dashboard'}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
           {special ? (
             <button type="button" className="cosmic-navbar-dropdown-item is-selected" data-testid="card-profile-entry" role="menuitem" onClick={() => { setCardDropdownOpen(false); if (specialKind === 'observer') c.onObserver?.() }}>
               <span>{specialKind === 'observer' ? '🔭' : '👤'} {specialName}</span>

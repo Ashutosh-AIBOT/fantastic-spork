@@ -1,6 +1,7 @@
 import type { ScraperRun, ScraperSiteDetail } from '../../shared/contracts/ipc'
 
-export type SiteChat = (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>) => Promise<string | null>
+/** The person's AI for an answer; with a project id the key of that card is used first, then the global key. */
+export type SiteChat = (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => Promise<string | null>
 export interface SiteItem { title: string; url: string; publishedAt: string | null; fetchedAt: string; snippet: string; metric?: { label: string; value: string }; rank?: number; tag?: string }
 export interface AskCtx {
   message: string

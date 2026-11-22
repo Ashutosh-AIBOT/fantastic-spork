@@ -18,7 +18,7 @@ export interface FollowingDeps {
   /** The system users' cards (Domains-Lord): found by their id like any card. */
   system?: SystemCards
   /** The person's AI: with it the card's agent answers from the card's facts; without it the plain answers are used. */
-  chat?: (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>) => Promise<string | null>
+  chat?: (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => Promise<string | null>
 }
 
 const DAY = 86_400_000
@@ -82,7 +82,7 @@ export function createFollowing(deps: FollowingDeps) {
           explain: deps.chat ? async (question) => {
             try {
               const facts = await cardFacts(p, deps.system?.has(p.id) ? deps.system.siteIds(p.id) : [], { svc: deps.service(), feed: (r) => feed(p, r), now: now() })
-              return await deps.chat!([{ role: 'system', content: `You are Xomni, the agent of one card of the app. Answer ONLY from the facts below, in short plain sentences; if they do not say, say you do not know. Give the links of items you mention. Say plainly when a website is not read and why. Never invent items, numbers or dates.\n\n${facts}` }, { role: 'user', content: question.slice(0, 1000) }])
+              return await deps.chat!([{ role: 'system', content: `You are Xomni, the agent of one card of the app. Answer ONLY from the facts below, in short plain sentences; if they do not say, say you do not know. Give the links of items you mention. Say plainly when a website is not read and why. Never invent items, numbers or dates.\n\n${facts}` }, { role: 'user', content: question.slice(0, 1000) }], p.id) // the card's own key first, then the global key
             } catch { return null }
           } : undefined
         }))
