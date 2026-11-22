@@ -3,6 +3,7 @@ import { factsOf } from '../../../../../shared/planet-facts'
 import { planetsOf } from '../../../../../shared/cosmos'
 import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
 import { switchTo, usePendingSwitch } from '../../../lib/switch'
+import { useAgentPages } from '../../../lib/agent-pages'
 import { Dropdown, DropdownItem } from '../../dropdown'
 import { ModalShell } from '../../../layout/ModalShell'
 import { ComingSoon, PlanetStats } from './PlanetPages'
@@ -57,6 +58,7 @@ export function Observatory(): React.JSX.Element | null {
           <div className="cosmos-info-section" data-testid="observatory-information">
             <div className="cosmic-navbar-dropdown-header">Information</div>
             {INFO.map((p) => item(p, close))}
+            <DropdownItem testId="observatory-planet-xomni" onSelect={() => { useAgentPages.getState().openXomni('planet', 'earth'); close() }}>🤖 Planet Xomni</DropdownItem>
           </div>
           <div className="cosmic-navbar-dropdown-header">{current.name}</div>
           {PLACES.map((p) => item(p, close))}

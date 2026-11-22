@@ -12,7 +12,7 @@ describe('My Companies', () => {
     render(<NavModeButton />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
     const items = screen.getAllByRole('menuitemradio').map((b) => b.textContent!)
-    expect(items).toHaveLength(3); expect(items[0]).toContain('Home'); expect(items[1]).toContain('Working Space'); expect(items[2]).toContain('User Company')
+    expect(items).toHaveLength(4); expect(items[0]).toContain('Home'); expect(items[1]).toContain('Working Space'); expect(items[2]).toContain('User Company'); expect(items[3]).toContain('Observer Xomni')
     fireEvent.click(screen.getByTestId('nav-mode-companies'))
     expect(useNavMode.getState().mode).toBe('companies'); expect(screen.getByTestId('nav-mode-btn').textContent).toContain('User Company')
   })

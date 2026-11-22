@@ -1,9 +1,11 @@
-import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentStep, CollectionsResult } from '../../shared/contracts/collections'
+import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
+import type { AgentMemory } from './agent-memory'
 
 /**
- * The agents of the three levels. A card's agent answers from what its card follows (the existing card agent). A profile's agent knows all the cards of the profile: it picks the cards the
- * question is about, asks each card's agent, and writes one answer from their replies. A workspace's agent (the Observer) does the same one level up: it asks the profiles' agents.
- * Each agent that writes with the AI uses the key of its own level: the card's key first, then the global key. Without any key the replies are joined as they are.
+ * The agents of the four levels: card, profile, workspace (the Observer) and planet. Each one knows itself (what it is, how many are under it, their names), keeps that in the memory, and answers like this:
+ * it looks at its own knowledge and at the knowledge of the agents under it, asks only the ones the question is about (a ranked search, not everyone), and writes one answer from its own knowledge and
+ * their replies. A question about structure (how many workspaces, which profiles) is answered from its own knowledge alone. Every answer is saved with who was asked what.
+ * The AI key of each level: the card's own key first, then the global key.
  */
 export interface HubCard { id: string; name: string; profileId?: string; companyId?: string }
 export type HubChat = (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => Promise<string | null>
@@ -12,22 +14,31 @@ export interface HubDeps {
   profileNames: () => Promise<Map<string, string>>
   workspaceNames: () => Promise<Map<string, string>>
   askCard: (projectId: string, message: string) => Promise<CollectionsResult<string>>
+  memory: AgentMemory
   chat?: HubChat
-  /** How many websites a card follows. */
   sites?: (projectId: string) => number
   websites?: (projectId: string) => string[]
   about?: (profileId: string) => string
   keyLevel?: (projectId: string) => Promise<'tab' | 'card' | 'global' | 'none'>
   now?: () => number
 }
-const MAX_CARDS = 8; const MAX_PROFILES = 6; const PARALLEL = 4
-const STOP = new Set('the and for with what who how are was were this that from about have has all any can you please tell give show new now today latest news and'.split(' '))
-const words = (t: string): string[] => t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w))
+const FANOUT: Record<AgentScope, [number, number]> = { card: [0, 0], profile: [6, 10], workspace: [5, 8], planet: [3, 5] } // [normal, when asked about failures]
+const PARALLEL = 4
+const STRUCTURE = /\bhow many\b|\bnumber of\b|\bcount\b|\blist\b|\bwhich (workspaces?|profiles?|cards?)\b|\bwhat (is|are) (this|you|your)\b|\bwho are you\b|\babout (this|yourself)\b|\bconnected\b|\bunder you\b|\bdo you (have|control|manage|know)\b|\boverview\b/i
+const FAILURES = /\bfail|\bbroken\b|\bblocked\b|\bnot (been )?(read|scraped|scrapped)\b|\berrors?\b|\bretry\b|\bwhy .*\b(not|no)\b|\bstatus\b|\bhealth\b/i
 const fail = (e: unknown): CollectionsResult<never> => ({ ok: false, error: e instanceof Error ? e.message : String(e) })
+const nameWords = (t: string): string[] => t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2)
+const FORMAT = 'Write for a reader in a hurry: a one-line answer first, then short bullets. Write each item as "- **Title** — source · URL" with the full URL on the same line. Use ▸ names only to say where a point came from. Never invent anything. English only.'
+
+/** A link in an answer that the agents under it never gave is removed (the AI may not make links up). */
+export function onlyKnownLinks(answer: string, known: string): string {
+  const urls = new Set((known.match(/https?:\/\/[^\s<>)\]]+/g) ?? []).map((u) => u.replace(/[.,;:!?]+$/, '')))
+  return answer.replace(/\s*[—·|-]?\s*(\[[^\]]*\]\()?https?:\/\/[^\s<>)\]]+\)?/g, (m) => { const u = (/https?:\/\/[^\s<>)\]]+/.exec(m)?.[0] ?? '').replace(/[.,;:!?]+$/, ''); return urls.has(u) ? m : '' }).replace(/[ \t]+$/gm, '')
+}
 
 /** The items whose name shares words with the question first (stable), then the rest; at most `max`. */
 export function pickRelevant<T>(items: readonly T[], name: (i: T) => string, message: string, max: number): T[] {
-  const q = new Set(words(message)); const score = (i: T): number => words(name(i)).filter((w) => q.has(w)).length
+  const q = new Set(nameWords(message)); const score = (i: T): number => nameWords(name(i)).filter((w) => q.has(w)).length
   return items.map((i, at) => ({ i, at, s: score(i) })).sort((a, b) => b.s - a.s || a.at - b.at).slice(0, max).map((x) => x.i)
 }
 async function limited<T, R>(list: readonly T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
@@ -37,52 +48,91 @@ async function limited<T, R>(list: readonly T[], n: number, fn: (x: T) => Promis
 }
 
 export function createAgentHub(deps: HubDeps) {
-  const now = deps.now ?? Date.now
-  /** Writes one answer from the replies of the agents below, with the key of the first agent that has one (its own level first, then the global key). */
-  async function compose(who: string, question: string, steps: AgentStep[], keyOf: string[]): Promise<{ text: string; ai: boolean }> {
-    const plain = steps.map((s) => `▸ ${s.name}\n${s.ok ? s.answer : `(no answer: ${s.answer})`}`).join('\n\n') || 'Nothing to ask yet: there are no cards here.'
-    if (!deps.chat || steps.every((s) => !s.ok)) return { text: plain, ai: false }
+  const now = deps.now ?? Date.now; const mem = deps.memory
+  interface Ctx { cards: HubCard[]; pn: Map<string, string>; wn: Map<string, string>; byProfile: Map<string, HubCard[]>; byWorkspace: Map<string, string[]> }
+  async function context(): Promise<Ctx> {
+    const cards = await deps.cards(); const pn = await deps.profileNames(); const wn = await deps.workspaceNames()
+    const byProfile = new Map<string, HubCard[]>(); const byWorkspace = new Map<string, string[]>()
+    for (const c of cards) {
+      if (!c.profileId) continue
+      if (!byProfile.has(c.profileId)) byProfile.set(c.profileId, []); byProfile.get(c.profileId)!.push(c)
+      const w = c.companyId ?? ''; if (!byWorkspace.has(w)) byWorkspace.set(w, []); const list = byWorkspace.get(w)!; if (!list.includes(c.profileId)) list.push(c.profileId)
+    }
+    const ctx = { cards, pn, wn, byProfile, byWorkspace }; index(ctx); return ctx
+  }
+  const sitesOf = (cs: HubCard[]): number => cs.reduce((n, c) => n + (deps.sites?.(c.id) ?? 0), 0)
+  const wsCards = (x: Ctx, w: string): HubCard[] => (x.byWorkspace.get(w) ?? []).flatMap((p) => x.byProfile.get(p) ?? [])
+  /** What each agent knows about itself, written into the memory (a ranked search finds the agents a question is about). */
+  function facts(scope: AgentScope, id: string, x: Ctx): string {
+    if (scope === 'card') { const c = x.cards.find((k) => k.id === id); if (!c) return ''; const n = deps.sites?.(id) ?? 0; return `Card "${c.name}" in profile "${x.pn.get(c.profileId ?? '') ?? ''}", workspace "${x.wn.get(c.companyId ?? '') ?? ''}". It follows ${n} websites${n ? `, among them ${(deps.websites?.(id) ?? []).slice(0, 12).join(', ')}` : ''}.` }
+    if (scope === 'profile') { const cs = x.byProfile.get(id) ?? []; return `Profile "${x.pn.get(id) ?? id}" in workspace "${x.wn.get(cs[0]?.companyId ?? '') ?? ''}". ${deps.about?.(id) ?? ''} It has ${cs.length} cards following ${sitesOf(cs)} websites: ${cs.map((c) => c.name.split(' · ').slice(1).join(' · ') || c.name).join('; ')}.` }
+    if (scope === 'workspace') { const ps = x.byWorkspace.get(id) ?? []; return `Workspace "${x.wn.get(id) ?? id}" (its Observer is Xomni). It has ${ps.length} profiles and ${wsCards(x, id).length} cards following ${sitesOf(wsCards(x, id))} websites. Profiles: ${ps.map((p) => `${x.pn.get(p) ?? p} (${x.byProfile.get(p)?.length ?? 0} cards)`).join('; ')}.` }
+    const ws = [...x.byWorkspace.keys()]; return `This planet (Xomni of the planet) has ${ws.length} workspaces, ${x.byProfile.size} profiles, ${x.cards.length} cards following ${sitesOf(x.cards)} websites. Workspaces: ${ws.map((w) => `${x.wn.get(w) ?? w} (${x.byWorkspace.get(w)?.length ?? 0} profiles, ${wsCards(x, w).length} cards)`).join('; ')}.`
+  }
+  let signature = ''
+  function index(x: Ctx): void {
+    const sig = `${x.cards.length}|${x.cards[0]?.id ?? ''}|${x.cards.at(-1)?.id ?? ''}|${x.byProfile.size}|${x.byWorkspace.size}`; if (sig === signature) return; signature = sig
+    for (const c of x.cards) mem.put('card', c.id, facts('card', c.id, x))
+    for (const p of x.byProfile.keys()) { mem.put('profile', p, facts('profile', p, x)); const cs = x.byProfile.get(p)!; mem.stat('profile', p, { cards: cs.length, websites: sitesOf(cs) }) }
+    for (const w of x.byWorkspace.keys()) { mem.put('workspace', w, facts('workspace', w, x)); mem.stat('workspace', w, { profiles: x.byWorkspace.get(w)!.length, cards: wsCards(x, w).length, websites: sitesOf(wsCards(x, w)) }) }
+    mem.put('planet', 'earth', facts('planet', 'earth', x)); mem.stat('planet', 'earth', { workspaces: x.byWorkspace.size, profiles: x.byProfile.size, cards: x.cards.length, websites: sitesOf(x.cards) })
+  }
+  const nameOf = (scope: AgentScope, id: string, x: Ctx): string => scope === 'card' ? x.cards.find((c) => c.id === id)?.name ?? id : scope === 'profile' ? x.pn.get(id) ?? id : scope === 'workspace' ? x.wn.get(id) ?? id : 'Planet'
+  const childrenOf = (scope: AgentScope, id: string, x: Ctx): Array<{ scope: AgentScope; id: string }> =>
+    scope === 'planet' ? [...x.byWorkspace.keys()].map((w) => ({ scope: 'workspace' as const, id: w })) : scope === 'workspace' ? (x.byWorkspace.get(id) ?? []).map((p) => ({ scope: 'profile' as const, id: p })) : scope === 'profile' ? (x.byProfile.get(id) ?? []).map((c) => ({ scope: 'card' as const, id: c.id })) : []
+
+  /** One agent's answer: its own knowledge, the agents under it that the question is about, one written answer. */
+  async function run(scope: AgentScope, id: string, q: string, x: Ctx): Promise<AgentStep> {
+    const t0 = now(); const name = nameOf(scope, id, x); const own = mem.get(scope, id) || facts(scope, id, x)
+    if (scope === 'card') {
+      try { const r = await deps.askCard(id, q); return { scope, id, name, asked: q, knows: own, answer: r.ok ? r.value : r.error, ok: r.ok, ms: now() - t0 } } catch (e) { return { scope, id, name, asked: q, knows: own, answer: e instanceof Error ? e.message : String(e), ok: false, ms: now() - t0 } }
+    }
+    const kids = childrenOf(scope, id, x); const failures = FAILURES.test(q); const direct = STRUCTURE.test(q) && !failures
+    const strong = (rs: Array<{ scope: string; id: string; score: number }>): typeof rs => rs.filter((r) => r.score >= (rs[0]?.score ?? 0) * 0.25) // a weak match next to a strong one is not asked
+    const ranked = direct ? [] : strong(mem.rank(kids, q, [...nameWords(name), ...nameWords(own.split('.')[0] ?? '')])); const score = new Map(ranked.map((r) => [`${r.scope}|${r.id}`, r.score]))
+    const max = FANOUT[scope][failures ? 1 : 0]
+    const byRank = ranked.slice(0, max).map((r) => ({ scope: r.scope as AgentScope, id: r.id }))
+    const chosen = direct ? [] : byRank.length ? byRank : pickRelevant(kids, (k) => nameOf(k.scope, k.id, x), q, max)
+    const steps = await limited(chosen, scope === 'planet' ? 2 : PARALLEL, async (k) => ({ ...(await run(k.scope, k.id, q, x)), score: score.get(`${k.scope}|${k.id}`) ?? 0 }))
+    const c = await compose(name, scope, q, own, steps, steps.length ? steps.map((s) => s.id) : (x.byProfile.get(id) ?? []).slice(0, 2).map((cd) => cd.id))
+    return { scope, id, name, asked: q, knows: own, answer: c.text, ok: steps.length === 0 || steps.some((s) => s.ok), ms: now() - t0, ai: c.ai, children: steps }
+  }
+  async function compose(who: string, scope: AgentScope, q: string, own: string, steps: AgentStep[], keyOf: string[]): Promise<{ text: string; ai: boolean }> {
+    const replies = steps.map((s) => `▸ ${s.name}\n${s.ok ? s.answer : `(no answer: ${s.answer})`}`).join('\n\n')
+    const plain = steps.length ? replies : `${own}\n\nAsk about anything under me and I will ask the agents it belongs to.`
+    if (!deps.chat || (steps.length > 0 && steps.every((s) => !s.ok))) return { text: plain, ai: false }
     const messages = [
-      { role: 'system' as const, content: `You are the agent of ${who}. Below are the replies of the agents under you, each about its own part. Answer the question using ONLY these replies, in short plain sentences. Say which part (the name after ▸) each point comes from and keep any links. If the replies do not answer it, say what they do cover. English only.` },
-      { role: 'user' as const, content: `Question: ${question}\n\nReplies:\n${plain}`.slice(0, 14_000) }
+      { role: 'system' as const, content: `You are Xomni, the ${scope} agent "${who}". What you know about yourself: ${own}\nBelow may be the replies of the agents under you, each about its own part. Answer ONLY from what you know and from their replies. Use a link only if that exact URL appears in a reply; never make one up, and give none when no reply has one. ${FORMAT}` },
+      { role: 'user' as const, content: `Question: ${q}${replies ? `\n\nReplies:\n${replies}` : ''}`.slice(0, 14_000) }
     ]
-    for (const id of [undefined, ...keyOf]) { try { const t = await deps.chat(messages, id); if (t && t.trim()) return { text: t.trim(), ai: true } } catch { /* the next key */ } }
+    for (const id of [undefined, ...keyOf]) { try { const t = await deps.chat(messages, id); if (t && t.trim()) return { text: onlyKnownLinks(t.trim(), `${replies}\n${own}`), ai: true } } catch { /* the next key */ } }
     return { text: plain, ai: false }
-  }
-  async function cardStep(c: HubCard, message: string): Promise<AgentStep> {
-    const t0 = now()
-    try { const r = await deps.askCard(c.id, message); return { scope: 'card', id: c.id, name: c.name, answer: r.ok ? r.value : r.error, ok: r.ok, ms: now() - t0 } } catch (e) { return { scope: 'card', id: c.id, name: c.name, answer: e instanceof Error ? e.message : String(e), ok: false, ms: now() - t0 } }
-  }
-  async function profileStep(profileId: string, message: string, all: HubCard[], names: Map<string, string>): Promise<AgentStep & { ai: boolean }> {
-    const t0 = now(); const cards = all.filter((c) => c.profileId === profileId); const chosen = pickRelevant(cards, (c) => c.name, message, MAX_CARDS)
-    const children = await limited(chosen, PARALLEL, (c) => cardStep(c, message)); const name = names.get(profileId) ?? profileId
-    const c = await compose(`the profile "${name}"`, message, children, chosen.map((x) => x.id))
-    return { scope: 'profile', id: profileId, name, answer: c.text, ok: children.some((s) => s.ok), ms: now() - t0, children, ai: c.ai }
   }
   return {
     async ask(req: AgentAskRequest): Promise<CollectionsResult<AgentAnswer>> {
       try {
-        const message = String(req?.message ?? '').trim(); if (!message) return fail('Ask something first.')
-        const all = await deps.cards()
-        if (req.scope === 'card') { const c = all.find((x) => x.id === req.id); if (!c) return fail('This card no longer exists.'); const s = await cardStep(c, message); return s.ok ? { ok: true, value: { answer: s.answer, steps: [s], ai: false } } : fail(s.answer) }
-        const pn = await deps.profileNames()
-        if (req.scope === 'profile') { const s = await profileStep(req.id, message, all, pn); return { ok: true, value: { answer: s.answer, steps: [s], ai: s.ai } } }
-        const profiles = [...new Set(all.filter((c) => c.companyId === req.id && c.profileId).map((c) => c.profileId!))]
-        const chosen = pickRelevant(profiles, (p) => pn.get(p) ?? p, message, MAX_PROFILES)
-        const steps = await limited(chosen, 2, (p) => profileStep(p, message, all, pn)); const wn = (await deps.workspaceNames()).get(req.id) ?? req.id
-        const c = await compose(`the workspace "${wn}" (its Observer)`, message, steps, all.filter((x) => x.companyId === req.id).slice(0, 3).map((x) => x.id))
-        return { ok: true, value: { answer: c.text, steps, ai: c.ai } }
+        const question = String(req?.message ?? '').trim(); if (!question) return fail('Ask something first.')
+        const x = await context(); const id = req.scope === 'planet' ? 'earth' : req.id
+        if (req.scope === 'card' && !x.cards.some((c) => c.id === id)) return fail('This card no longer exists.')
+        const step = await run(req.scope, id, question, x)
+        if (req.scope === 'card' && !step.ok) return fail(step.answer)
+        const value: AgentAnswer = { answer: step.answer, steps: [step], ai: Boolean(step.ai), question }
+        value.traceId = mem.saveTrace(req.scope, id, question, step.answer, value); mem.prune()
+        return { ok: true, value }
       } catch (e) { return fail(e) }
     },
-    async info(req: { scope: 'card' | 'profile' | 'workspace'; id: string }): Promise<CollectionsResult<AgentInfo>> {
+    async info(req: { scope: AgentScope; id: string }): Promise<CollectionsResult<AgentInfo>> {
       try {
-        const all = await deps.cards(); const pn = await deps.profileNames(); const wn = await deps.workspaceNames()
-        const mine = req.scope === 'card' ? all.filter((c) => c.id === req.id) : req.scope === 'profile' ? all.filter((c) => c.profileId === req.id) : all.filter((c) => c.companyId === req.id)
-        const first = mine[0]; const profiles = [...new Set(mine.map((c) => c.profileId).filter((p): p is string => Boolean(p)))]
-        const cards = await Promise.all(mine.slice(0, 200).map(async (c) => ({ id: c.id, name: c.name, section: c.name.split(' · ').slice(1).join(' · ') || c.name, sites: deps.sites?.(c.id) ?? 0, websites: (deps.websites?.(c.id) ?? []).slice(0, 40), profile: pn.get(c.profileId ?? '') ?? '', key: (await deps.keyLevel?.(c.id).catch(() => 'none' as const)) ?? 'none' as const })))
-        const name = req.scope === 'workspace' ? wn.get(req.id) ?? req.id : req.scope === 'profile' ? pn.get(req.id) ?? req.id : first?.name ?? req.id
-        return { ok: true, value: { scope: req.scope, id: req.id, name, workspace: wn.get(first?.companyId ?? '') ?? '', about: req.scope === 'profile' ? deps.about?.(req.id) ?? '' : '', profiles: profiles.map((p) => ({ id: p, name: pn.get(p) ?? p, cards: all.filter((c) => c.profileId === p).length })), cards } }
+        const x = await context(); const id = req.scope === 'planet' ? 'earth' : req.id
+        const mine = req.scope === 'card' ? x.cards.filter((c) => c.id === id) : req.scope === 'profile' ? x.byProfile.get(id) ?? [] : req.scope === 'workspace' ? wsCards(x, id) : []
+        const first = mine[0]; const profiles = req.scope === 'planet' ? [...x.byProfile.keys()] : [...new Set(mine.map((c) => c.profileId).filter((p): p is string => Boolean(p)))]
+        const cards = await Promise.all(mine.slice(0, 200).map(async (c) => ({ id: c.id, name: c.name, section: c.name.split(' · ').slice(1).join(' · ') || c.name, sites: deps.sites?.(c.id) ?? 0, websites: (deps.websites?.(c.id) ?? []).slice(0, 40), profile: x.pn.get(c.profileId ?? '') ?? '', key: (await deps.keyLevel?.(c.id).catch(() => 'none' as const)) ?? 'none' as const })))
+        const value: AgentInfo = { scope: req.scope, id, name: nameOf(req.scope, id, x), workspace: x.wn.get(first?.companyId ?? '') ?? '', about: req.scope === 'profile' ? deps.about?.(id) ?? '' : mem.get(req.scope, id), profiles: profiles.slice(0, 300).map((p) => ({ id: p, name: x.pn.get(p) ?? p, cards: x.byProfile.get(p)?.length ?? 0 })), cards, history: mem.history(req.scope, id) }
+        if (req.scope === 'planet') value.workspaces = [...x.byWorkspace.keys()].map((w) => ({ id: w, name: x.wn.get(w) ?? w, profiles: x.byWorkspace.get(w)!.length, cards: wsCards(x, w).length }))
+        return { ok: true, value }
       } catch (e) { return fail(e) }
-    }
+    },
+    traces(req: { scope: AgentScope; id: string }): CollectionsResult<AgentTraceRow[]> { try { return { ok: true, value: mem.traces(req.scope, req.scope === 'planet' ? 'earth' : req.id) as AgentTraceRow[] } } catch (e) { return fail(e) } },
+    trace(n: number): CollectionsResult<{ row: AgentTraceRow; detail: AgentAnswer }> { try { const t = mem.trace(Number(n)); return t ? { ok: true, value: { row: t.row as AgentTraceRow, detail: t.detail as AgentAnswer } } : fail('That answer is no longer saved.') } catch (e) { return fail(e) } }
   }
 }

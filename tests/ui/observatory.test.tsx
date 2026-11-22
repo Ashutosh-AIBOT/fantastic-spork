@@ -18,7 +18,7 @@ describe('Observatory dropdown', () => {
     expect(order).toEqual(['cosmos-planet', 'observatory-btn', 'nav-mode-btn'])
     expect(screen.getByTestId('observatory-btn').textContent).toContain('Earthly Being')
     fireEvent.click(screen.getByTestId('observatory-btn'))
-    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '🤖 XomniSystem', '💼 EarthlyBusiness', '◉ Voids Plans', '⭐ Star System Business', '🗓️ 63 Years Plans'])
+    expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['📊 Planet Stats', '📈 Planet Growth', '🤖 Planet Xomni', '👥 Earthly Being✓', '🛰️ WorldEScrapers', '🤖 XomniSystem', '💼 EarthlyBusiness', '◉ Voids Plans', '⭐ Star System Business', '🗓️ 63 Years Plans'])
   })
   it('System on Earth shows the System button (Domains-Lord) instead of People, with Home / Working Space after it and no Create account', () => {
     render(<CosmosPath />)

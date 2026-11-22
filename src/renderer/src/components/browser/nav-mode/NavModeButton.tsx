@@ -1,5 +1,7 @@
 import React from 'react'
 import { Dropdown, DropdownItem } from '../../dropdown'
+import { useActiveCompanyId } from '../../../lib/active-company'
+import { useAgentPages } from '../../../lib/agent-pages'
 import { useNavMode, type NavMode } from '../../../lib/nav-mode'
 import { switchTo, usePendingSwitch } from '../../../lib/switch'
 
@@ -16,11 +18,14 @@ export function NavModeButton(): React.JSX.Element {
   const current = OPTIONS.find((o) => o.mode === mode) ?? OPTIONS[1]!
   return (
     <Dropdown testId="nav-mode-btn" ariaLabel="Mode: Home, Working Space or User Company" infoLevel={7} icon={current.icon} label={current.label}>
-      {(close) => OPTIONS.map((o) => (
+      {(close) => [...OPTIONS.map((o) => (
         <DropdownItem key={o.mode} testId={`nav-mode-${o.mode}`} selected={o.mode === mode} pending={o.mode === pending} onSelect={() => { void switchTo({ mode: o.mode }); close() }}>
           {o.icon} {o.label} <small className="nav-mode-hint">{o.hint}</small>
         </DropdownItem>
-      ))}
+      )),
+        <DropdownItem key="xomni" testId="nav-mode-xomni" onSelect={() => { useAgentPages.getState().openXomni('workspace', useActiveCompanyId.getState().id ?? ''); close() }}>
+          🤖 Observer Xomni <small className="nav-mode-hint">One AI for every workspace and its profiles and cards</small>
+        </DropdownItem>]}
     </Dropdown>
   )
 }

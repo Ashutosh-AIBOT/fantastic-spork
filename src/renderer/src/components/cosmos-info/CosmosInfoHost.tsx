@@ -3,7 +3,7 @@ import { INFO_FOOTNOTE, tocOf } from '../../../../shared/cosmos-info'
 import { aboutPage, healthPage } from '../../../../shared/cosmos-info'
 import { CountryInfoPage } from '../country/CountryInfoPage'
 import { ObserverPage } from '../observer/ObserverPage'
-import { ProfileAgentPage } from '../agents'
+import { ProfileAgentPage, TracePage, XomniPage } from '../agents'
 import { useAgentPages } from '../../lib/agent-pages'
 import { VoidPage } from '../void'
 import { useVoidUi } from '../../lib/void-ui'
@@ -24,7 +24,8 @@ export function CosmosInfoHost(): React.JSX.Element | null {
   const observerOpen = useObserverUi((s) => s.open)
   const voidOpen = useVoidUi((s) => s.open)
   const agentsOpen = useAgentPages((s) => s.page !== null)
-  const page = cosmosPage ?? countryPage ?? (observerOpen ? 'observer' : voidOpen ? 'void' : agentsOpen ? 'agents' : null) // a planet, country or Observer page: all fill the app under the top bar
+  const xomniOpen = useAgentPages((s) => s.xomni !== null)
+  const page = cosmosPage ?? countryPage ?? (observerOpen ? 'observer' : voidOpen ? 'void' : agentsOpen ? 'agents' : xomniOpen ? 'xomni' : null) // a planet, country or Observer page: all fill the app under the top bar
   const close = (): void => { closeCosmos(); useCountryUi.getState().close(); useObserverUi.getState().hide(); useVoidUi.getState().hide(); useAgentPages.getState().close() }
   const [top, setTop] = useState(112)
   useLayoutEffect(() => {
@@ -44,7 +45,7 @@ export function CosmosInfoHost(): React.JSX.Element | null {
     return () => { void window.api?.profiles?.setEmbedVisible?.(true); window.removeEventListener('keydown', esc) }
   }, [page])
   if (!page) return null
-  if (!cosmosPage) return page === 'observer' ? <ObserverPage top={top} /> : page === 'agents' ? <ProfileAgentPage top={top} /> : page === 'void' ? <VoidPage top={top} /> : <CountryInfoPage top={top} />
+  if (!cosmosPage) return page === 'observer' ? <ObserverPage top={top} /> : page === 'agents' ? <><ProfileAgentPage top={top} /><TracePage /></> : page === 'xomni' ? <><XomniPage top={top} /><TracePage /></> : page === 'void' ? <VoidPage top={top} /> : <CountryInfoPage top={top} />
   const head = cosmosPage === 'about' ? aboutPage(scope) : healthPage(scope)
   return (
     <div className="info-page" role="dialog" aria-modal="true" aria-label={head.title} data-testid="info-page" style={{ top }}>

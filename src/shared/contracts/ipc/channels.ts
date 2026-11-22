@@ -185,6 +185,8 @@ export const IpcChannels = {
   CollectionsScrapingAsk: 'collections:scraping-ask',
   CollectionsAgentAsk: 'collections:agent-ask',
   CollectionsAgentInfo: 'collections:agent-info',
+  CollectionsAgentTraces: 'collections:agent-traces',
+  CollectionsAgentTrace: 'collections:agent-trace',
   CollectionsScrapingToggle: 'collections:scraping-toggle',
   CollectionsTraceRead: 'collections:trace-read',
   CollectionsSessionsAudit: 'collections:sessions-audit',

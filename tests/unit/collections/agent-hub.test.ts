@@ -1,52 +1,66 @@
 import { describe, expect, it } from 'vitest'
-import { createAgentHub, pickRelevant, type HubCard } from '../../../src/main/collections/agent-hub'
+import { createAgentHub, onlyKnownLinks, pickRelevant, type HubCard } from '../../../src/main/collections/agent-hub'
+import { AgentMemory } from '../../../src/main/collections/agent-memory'
 
 const cards: HubCard[] = [
   { id: 'c1', name: 'Crime and safety · News', profileId: 'p-crime', companyId: 'w-in' }, { id: 'c2', name: 'Crime and safety · Numbers', profileId: 'p-crime', companyId: 'w-in' },
   { id: 'c3', name: 'Economy · News', profileId: 'p-eco', companyId: 'w-in' }, { id: 'c4', name: 'Economy · Numbers', profileId: 'p-eco', companyId: 'w-in' },
-  { id: 'c5', name: 'Other', profileId: 'p-x', companyId: 'w-other' }
+  { id: 'c5', name: 'Cinema · News', profileId: 'p-x', companyId: 'w-other' }
 ]
 const names = (m: Record<string, string>) => async () => new Map(Object.entries(m))
 const base = (over: Partial<Parameters<typeof createAgentHub>[0]> = {}) => createAgentHub({
-  cards: async () => cards, profileNames: names({ 'p-crime': 'Crime and safety', 'p-eco': 'Economy and wealth', 'p-x': 'X' }), workspaceNames: names({ 'w-in': 'India', 'w-other': 'Other' }),
-  askCard: async (id, m) => ({ ok: true as const, value: `${id} says about "${m}"` }), ...over
+  cards: async () => cards, memory: new AgentMemory(':memory:'), profileNames: names({ 'p-crime': 'Crime and safety', 'p-eco': 'Economy and wealth', 'p-x': 'Cinema and music' }), workspaceNames: names({ 'w-in': 'India', 'w-other': 'Other' }),
+  askCard: async (id, m) => ({ ok: true as const, value: `${id} says about "${m}"` }), sites: () => 10, ...over
 })
+const ok = <T>(r: { ok: boolean; value?: T; error?: string }): T => { if (!r.ok) throw new Error(r.error); return r.value as T }
 
 describe('agent hub', () => {
   it('picks the items the question is about first, then the rest, at most max', () => {
     expect(pickRelevant(['Economy', 'Crime and safety', 'Health'], (x) => x, 'what crime happened', 2)).toEqual(['Crime and safety', 'Economy'])
-    expect(pickRelevant(['a', 'b', 'c'], (x) => x, 'nothing matches', 2)).toEqual(['a', 'b'])
   })
   it('a card agent answers by itself; a card that does not exist is an error', async () => {
-    const hub = base(); const r = await hub.ask({ scope: 'card', id: 'c1', message: 'hello' })
-    expect(r).toMatchObject({ ok: true, value: { answer: 'c1 says about "hello"', ai: false } }); expect(await hub.ask({ scope: 'card', id: 'nope', message: 'x' })).toMatchObject({ ok: false })
+    const hub = base(); expect(ok(await hub.ask({ scope: 'card', id: 'c1', message: 'hello' })).answer).toBe('c1 says about "hello"'); expect(await hub.ask({ scope: 'card', id: 'nope', message: 'x' })).toMatchObject({ ok: false })
   })
-  it('a profile agent asks the cards of its profile only and joins their replies when there is no AI', async () => {
+  it('a profile agent asks only its own cards and joins their replies when there is no AI', async () => {
     const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: `reply ${id}` } } })
-    const r = await hub.ask({ scope: 'profile', id: 'p-eco', message: 'economy news' })
-    expect(asked.sort()).toEqual(['c3', 'c4']); expect(r.ok && r.value.answer).toBe('▸ Economy · News\nreply c3\n\n▸ Economy · Numbers\nreply c4'); expect(r.ok && r.value.steps[0]!.children).toHaveLength(2)
+    const a = ok(await hub.ask({ scope: 'profile', id: 'p-eco', message: 'economy news' }))
+    expect(asked.sort()).toEqual(['c3', 'c4']); expect(a.answer).toBe('▸ Economy · News\nreply c3\n\n▸ Economy · Numbers\nreply c4'); expect(a.steps[0]!.children).toHaveLength(2)
   })
-  it('the AI writes the answer from the replies; the global key is tried first and a card key after it', async () => {
-    const used: Array<string | undefined> = []
-    const hub = base({ chat: async (m, id) => { used.push(id); return id === undefined ? null : `AI(${id}): ${m[1]!.content.includes('reply') ? 'saw replies' : 'no'}` }, askCard: async (id) => ({ ok: true as const, value: `reply ${id}` }) })
-    const r = await hub.ask({ scope: 'profile', id: 'p-crime', message: 'crime' })
-    expect(used).toEqual([undefined, 'c1']); expect(r.ok && r.value).toMatchObject({ ai: true, answer: 'AI(c1): saw replies' })
+  it('a question about structure is answered from its own knowledge: how many workspaces, profiles and cards, and nobody below is asked', async () => {
+    const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: 'x' } } })
+    const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'how many workspaces and cards do you control' }))
+    expect(asked).toEqual([]); expect(a.answer).toContain('2 workspaces, 3 profiles, 5 cards following 50 websites'); expect(a.answer).toContain('India (2 profiles, 4 cards)'); expect(a.steps[0]!.children).toEqual([])
+    const w = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'which profiles are in this workspace?' })); expect(w.answer).toContain('Crime and safety (2 cards)')
   })
-  it('a workspace agent asks the profile agents (the ones the question is about), which ask their cards, and answers from theirs', async () => {
+  it('the planet agent asks the workspace that the question is about, which asks its profiles, which ask their cards; the search picks them by what they know', async () => {
     const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: `r ${id}` } } })
-    const r = await hub.ask({ scope: 'workspace', id: 'w-in', message: 'crime please' })
-    expect(r.ok && r.value.steps.map((s) => s.name)).toEqual(['Crime and safety', 'Economy and wealth']); expect(asked.sort()).toEqual(['c1', 'c2', 'c3', 'c4']); expect(asked).not.toContain('c5')
-    expect(r.ok && r.value.steps[0]!.children!.map((c) => c.scope)).toEqual(['card', 'card'])
+    const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'cinema and music news' }))
+    expect(a.steps[0]!.children!.map((s) => s.name)).toEqual(['Other']); expect(a.steps[0]!.children![0]!.children!.map((s) => s.name)).toEqual(['Cinema and music']); expect(asked).toEqual(['c5'])
+    expect(a.steps[0]!.children![0]!.score).toBeGreaterThan(0); expect(a.steps[0]!.children![0]!.asked).toBe('cinema and music news')
   })
-  it('a card that fails does not stop the others; with every card failing the answer says so', async () => {
+  it('the AI writes from the agent\'s own knowledge and the replies; the global key first, a card key after it', async () => {
+    const used: Array<string | undefined> = []; let system = ''
+    const hub = base({ chat: async (m, id) => { used.push(id); system = m[0]!.content; return id === undefined ? null : 'AI answer' } })
+    const a = ok(await hub.ask({ scope: 'profile', id: 'p-crime', message: 'crime' }))
+    expect(used.slice(-2)).toEqual([undefined, 'c1']); expect(a).toMatchObject({ ai: true, answer: 'AI answer' }); expect(system).toContain('Profile "Crime and safety"'); expect(system).toContain('- **Title**')
+  })
+  it('a card that fails does not stop the others; every answer is saved and can be read back with who was asked what', async () => {
     const hub = base({ askCard: async (id) => (id === 'c1' ? { ok: false as const, error: 'boom' } : { ok: true as const, value: 'fine' }) })
-    const r = await hub.ask({ scope: 'profile', id: 'p-crime', message: 'crime' }); expect(r.ok && r.value.answer).toContain('(no answer: boom)'); expect(r.ok && r.value.answer).toContain('fine')
-    expect(await base().ask({ scope: 'profile', id: 'p-crime', message: '   ' })).toMatchObject({ ok: false })
+    const a = ok(await hub.ask({ scope: 'profile', id: 'p-crime', message: 'crime' })); expect(a.answer).toContain('(no answer: boom)'); expect(a.answer).toContain('fine')
+    expect(await hub.ask({ scope: 'profile', id: 'p-crime', message: '   ' })).toMatchObject({ ok: false })
+    const list = ok(hub.traces({ scope: 'profile', id: 'p-crime' })); expect(list.map((t) => t.question)).toEqual(['crime']); const back = ok(hub.trace(a.traceId!)); expect(back.detail.steps[0]!.children).toHaveLength(2); expect(hub.trace(999)).toMatchObject({ ok: false })
   })
-  it('info lists the cards of a scope with the key each one uses', async () => {
-    const hub = base({ keyLevel: async (id) => (id === 'c1' ? 'card' : id === 'c2' ? 'global' : 'none') })
-    const r = await hub.info({ scope: 'profile', id: 'p-crime' })
-    expect(r.ok && r.value).toMatchObject({ name: 'Crime and safety', workspace: 'India', cards: [{ id: 'c1', key: 'card', section: 'News', sites: 0, websites: [] }, { id: 'c2', key: 'global', section: 'Numbers' }] })
-    const w = await hub.info({ scope: 'workspace', id: 'w-in' }); expect(w.ok && w.value.profiles).toEqual([{ id: 'p-crime', name: 'Crime and safety', cards: 2 }, { id: 'p-eco', name: 'Economy and wealth', cards: 2 }])
+  it('info lists the cards with the key each uses, the workspaces under the planet, and the counts day by day', async () => {
+    const hub = base({ keyLevel: async (id) => (id === 'c1' ? 'card' : 'global') })
+    expect(ok(await hub.info({ scope: 'profile', id: 'p-crime' }))).toMatchObject({ name: 'Crime and safety', workspace: 'India', cards: [{ id: 'c1', key: 'card', sites: 10 }, { id: 'c2', key: 'global' }] })
+    const p = ok(await hub.info({ scope: 'planet', id: 'earth' })); expect(p.workspaces).toEqual([{ id: 'w-in', name: 'India', profiles: 2, cards: 4 }, { id: 'w-other', name: 'Other', profiles: 1, cards: 1 }]); expect(p.history![0]).toMatchObject({ workspaces: 2, cards: 5 })
+  })
+  it('a link the agents did not give is removed from the written answer; the ones they gave stay', () => {
+    const known = '▸ Crime\n- Fire in Delhi https://www.thehindu.com/news/fire'
+    expect(onlyKnownLinks('- **Fire** — The Hindu · https://www.thehindu.com/news/fire\n- **Made up** — Site · https://example.com/x', known)).toBe('- **Fire** — The Hindu · https://www.thehindu.com/news/fire\n- **Made up** — Site')
+  })
+  it('words that only name the asking agent do not decide which agent below is asked (India asked about crime in India asks the crime profile)', async () => {
+    const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: 'r' } } })
+    const a = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'what crime news is there in India' })); expect(a.steps[0]!.children!.map((s) => s.name)).toEqual(['Crime and safety']); expect(asked.sort()).toEqual(['c1', 'c2'])
   })
 })

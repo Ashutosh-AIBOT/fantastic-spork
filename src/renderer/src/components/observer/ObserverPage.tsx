@@ -1,5 +1,6 @@
 import React from 'react'
 import { VoidMark } from '../void'
+import { useAgentPages } from '../../lib/agent-pages'
 import { ScopeAgentChat } from '../agents'
 import { useWorkspaceWatch } from './use-workspace-watch'
 
@@ -34,7 +35,7 @@ export function ObserverPage({ top }: { top: number }): React.JSX.Element {
             <h3 style={label}>Watched in this workspace</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }} data-testid="observer-profiles">{w.profiles.length === 0 ? <small style={{ color: '#9aa0b8' }}>None yet.</small> : w.profiles.map((p) => <span key={p.id} style={{ padding: '7px 16px', borderRadius: 999, background: 'rgba(139,92,246,.18)', border: '1px solid rgba(167,139,250,.25)', fontSize: 14 }}>{p.kind === 'observer' ? '👁️' : '👤'} {p.name}{p.kind === 'observer' ? '' : ` · ${cardsOf(p.name)} ${cardsOf(p.name) === 1 ? 'card' : 'cards'}`}</span>)}</div>
           </section>
-          {w.companyId ? <section style={panel} aria-label="Talk to the Observer" data-testid="observer-agent"><ScopeAgentChat scope="workspace" id={w.companyId} title={`Talk to the Observer of ${w.workspace}`} hint="One chat with every profile of this workspace. Ask about anything, or tell it what to do: it asks the profile agents, they ask their card agents, and the replies come back here as one answer." suggestions={['What is new in this workspace?', 'Which sources are failing?', 'Summarise every profile']} /></section> : null}
+          {w.companyId ? <section style={panel} aria-label="Talk to the Observer" data-testid="observer-agent"><ScopeAgentChat scope="workspace" id={w.companyId} title={`Talk to Observer Xomni of ${w.workspace}`} hint="One chat with every profile of this workspace. Ask about anything, or tell it what to do: it asks the profile agents, they ask their card agents, and the replies come back here as one answer." suggestions={['What is new in this workspace?', 'Which sources are failing?', 'Summarise every profile']} /><div style={{ textAlign: 'center', marginTop: 10 }}><button type="button" className="cosmic-btn-secondary" style={{ width: 'auto', padding: '6px 16px' }} data-testid="open-xomni-page" onClick={() => useAgentPages.getState().openXomni('workspace', w.companyId!)}>Open the full Xomni page</button></div></section> : null}
           <p style={{ margin: '0 0 24px', fontSize: 12, color: '#6b6f85', textAlign: 'center' }}>The Observer only reads what the app already holds about this workspace. It never sends, changes or deletes anything.</p>
         </div>
       </main>

@@ -1,6 +1,6 @@
 import type { SystemTree, SystemUserId } from '../../system'
 import type {
-  AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
+  AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
 
 /** One line of the Google session check: what was checked, whether it passed, and the plain detail (counts only, never cookie values or accounts). */
@@ -37,6 +37,9 @@ export interface CollectionsApi {
   agentAsk: (req: AgentAskRequest) => Promise<CollectionsResult<AgentAnswer>>
   /** Who a card, profile or workspace agent talks to, and which key each card uses. */
   agentInfo: (req: { scope: AgentScope; id: string }) => Promise<CollectionsResult<AgentInfo>>
+  /** The questions this agent was asked, newest first, and one saved answer with everything behind it. */
+  agentTraces: (req: { scope: AgentScope; id: string }) => Promise<CollectionsResult<AgentTraceRow[]>>
+  agentTrace: (n: number) => Promise<CollectionsResult<{ row: AgentTraceRow; detail: AgentAnswer }>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>

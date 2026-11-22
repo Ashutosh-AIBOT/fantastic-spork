@@ -103,14 +103,15 @@ export interface ScrapingFeed { items: FeedItem[]; total: number; newToday: numb
 export interface ScrapingFeedRequest { projectId: string; domain?: number; q?: string; newOnly?: boolean; limit?: number; ranked?: boolean }
 export interface ScrapingAskRequest { projectId: string; message: string }
 
-/** The three levels of agents: a card's agent, a profile's agent (all its cards), a workspace's agent, the Observer (all its profiles). */
-export type AgentScope = 'card' | 'profile' | 'workspace'
+/** The levels of agents: a card's agent, a profile's agent (all its cards), a workspace's agent (the Observer: all its profiles) and the planet's agent (all the workspaces). */
+export type AgentScope = 'card' | 'profile' | 'workspace' | 'planet'
 export interface AgentAskRequest { scope: AgentScope; id: string; message: string }
-/** One agent that was asked, what it answered, and the agents it asked in turn. */
-export interface AgentStep { scope: AgentScope; id: string; name: string; answer: string; ok: boolean; ms: number; children?: AgentStep[] }
-export interface AgentAnswer { answer: string; steps: AgentStep[]; /** True when the answer was written with the AI key; false when it is the plain joined answers. */ ai: boolean }
+/** One agent that was asked: the question it got, what it knew itself, what it answered and the agents it asked in turn. */
+export interface AgentStep { scope: AgentScope; id: string; name: string; answer: string; ok: boolean; ms: number; /** The question it was given. */ asked?: string; /** How well its knowledge matched the question when it was chosen. */ score?: number; /** What the agent knows about itself and what is under it (the facts it answers counts and structure from). */ knows?: string; ai?: boolean; children?: AgentStep[] }
+export interface AgentAnswer { answer: string; steps: AgentStep[]; /** True when the answer was written with the AI key; false when it is the plain joined answers. */ ai: boolean; /** The saved record of this answer (who was asked what, and what each said). */ traceId?: number; question?: string }
+export interface AgentTraceRow { n: number; at: number; scope: AgentScope; id: string; question: string; answer: string }
 export interface AgentCardInfo { id: string; name: string; /** The part of the name after the profile ("News", "Numbers and official data"). */ section: string; /** How many websites the card follows. */ sites: number; /** Names of the websites the card follows (the first 40). */ websites: string[]; profile: string; /** Which key the card's agent uses: its own (card), the global one, or none. */ key: 'tab' | 'card' | 'global' | 'none' }
-export interface AgentInfo { scope: AgentScope; id: string; name: string; workspace: string; /** What the profile is about, in a sentence or two. */ about: string; profiles: Array<{ id: string; name: string; cards: number }>; cards: AgentCardInfo[] }
+export interface AgentInfo { scope: AgentScope; id: string; name: string; workspace: string; /** The workspaces under the planet agent. */ workspaces?: Array<{ id: string; name: string; profiles: number; cards: number }>; /** Counts day by day. */ history?: Array<Record<string, number | string>>; /** What the profile is about, in a sentence or two. */ about: string; profiles: Array<{ id: string; name: string; cards: number }>; cards: AgentCardInfo[] }
 
 /** One link of a website, as listed in the sources. */
 export interface ScrapingLink { name: string; url: string; use: string; section: string; india: boolean }

@@ -1,25 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import type { AgentAnswer, AgentScope, AgentStep } from '../../../../shared/contracts/collections'
+import { useAgentPages } from '../../lib/agent-pages'
 import { AgentStyles } from './AgentStyles'
+import { FormattedAnswer } from './FormattedAnswer'
 
-interface Msg { id: number; mine: boolean; text: string; steps?: AgentStep[]; ai?: boolean }
+interface Msg { id: number; mine: boolean; text: string; steps?: AgentStep[]; ai?: boolean; answer?: AgentAnswer }
 const NONE: Msg[] = []
 const kept = new Map<string, Msg[]>() // the conversation of each agent is kept while the app runs
-const ICON: Record<AgentScope, string> = { card: 'C', profile: 'P', workspace: 'O' }
-const KIND: Record<AgentScope, string> = { card: 'card', profile: 'profile', workspace: 'workspace' }
-
-function Steps({ steps }: { steps: AgentStep[] }): React.JSX.Element {
-  return (
-    <div>{steps.map((s) => (
-      <div key={`${s.scope}-${s.id}`} className="pa-step" data-testid="agent-step">
-        <details>
-          <summary style={{ color: s.ok ? '#a5b4fc' : '#fca5a5' }}>{KIND[s.scope]}: {s.name} · {s.ok ? 'answered' : 'no answer'} · {Math.max(1, Math.round(s.ms / 100) / 10)} s</summary>
-          <div style={{ padding: '4px 0 2px' }}>{s.answer}{s.children?.length ? <Steps steps={s.children} /> : null}</div>
-        </details>
-      </div>
-    ))}</div>
-  )
-}
+const ICON: Record<AgentScope, string> = { card: 'C', profile: 'P', workspace: 'O', planet: 'X' }
 
 /** A chat with the agent of one card, profile or workspace. The answer says who was asked: open "Who answered" to see each agent below and what it said. */
 export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onResult }: { scope: AgentScope; id: string; title: string; hint?: string; suggestions?: string[]; /** Called with the agents that were asked (and how long each took) when an answer arrives, and with null while asking. */ onResult?: (steps: AgentStep[] | null) => void }): React.JSX.Element {
@@ -34,7 +22,7 @@ export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onRes
     push({ mine: true, text: message }); setText(''); setBusy(true); onResult?.(null)
     try {
       const r = await window.api.collections.agentAsk({ scope, id, message })
-      if (r.ok) { const v: AgentAnswer = r.value; onResult?.(v.steps); push({ mine: false, text: v.answer, steps: scope === 'card' ? undefined : v.steps, ai: v.ai }) } else push({ mine: false, text: `I could not answer: ${r.error}` })
+      if (r.ok) { const v: AgentAnswer = r.value; onResult?.(v.steps); push({ mine: false, text: v.answer, ai: v.ai, answer: v }) } else push({ mine: false, text: `I could not answer: ${r.error}` })
     } catch (e) { push({ mine: false, text: `I could not answer: ${e instanceof Error ? e.message : String(e)}` }) } finally { setBusy(false) }
   }
   return (
@@ -47,9 +35,9 @@ export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onRes
           <div key={m.id} className={`pa-msg ${m.mine ? 'me' : 'agent'}`}>
             {!m.mine ? <div className="pa-mini" aria-hidden>{ICON[scope]}</div> : null}
             <div className="pa-bub" data-testid={m.mine ? 'msg-user' : 'msg-agent'}>
-              {m.text}
-              {!m.mine && m.ai !== undefined && scope !== 'card' ? <div className="pa-note">{m.ai ? 'Written with the AI from the replies below.' : 'The replies below, joined as they are (no AI key worked).'}</div> : null}
-              {m.steps?.length ? <details className="pa-steps"><summary>Who answered ({m.steps.length})</summary><Steps steps={m.steps} /></details> : null}
+              {m.mine ? m.text : <FormattedAnswer text={m.text} />}
+              {m.answer?.traceId !== undefined ? <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>Show information</button> : null}
+              {!m.mine && m.ai === false && scope !== 'card' ? <div className="pa-note">Joined from the agents' replies (no AI key worked).</div> : null}
             </div>
           </div>
         ))}

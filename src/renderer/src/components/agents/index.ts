@@ -1,3 +1,5 @@
 export { ScopeAgentChat } from './ScopeAgentChat'
 export { ProfileAgentPage } from './ProfileAgentPage'
+export { XomniPage } from './XomniPage'
+export { TracePage } from './TracePage'
 export { CardKeyField } from './CardKeyField'
