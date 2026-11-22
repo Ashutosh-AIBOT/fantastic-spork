@@ -77,4 +77,9 @@ describe('agents', () => {
     render(<AnswerSources answer={{ answer: 'Top', ai: true, question: 'q', steps: [step] } as never} />)
     expect(screen.getAllByTestId('source-agent')).toHaveLength(2); expect(screen.getByTestId('reference').textContent).toContain('thehindu.com')
   })
+  it('an answer counted by the tool says so: which tool, how it was called, and that no AI was used', () => {
+    const step = { scope: 'planet', id: 'earth', name: 'Planet', ok: true, ms: 40, asked: 'how many cards', answer: '**8 cards**.', tool: { name: 'census', call: 'census(cards, total, all in scope)' }, children: [] }
+    useAgentPages.getState().openTrace({ answer: '**8 cards**.', ai: false, question: 'how many cards', steps: [step] } as never); render(<TracePage />)
+    expect(screen.getByTestId('tool-used').textContent).toContain('census(cards, total, all in scope)'); expect(screen.getByTestId('tool-used').textContent).toContain('no AI used')
+  })
 })

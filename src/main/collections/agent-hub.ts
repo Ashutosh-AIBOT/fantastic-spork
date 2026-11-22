@@ -1,4 +1,5 @@
 import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
+import { census, type CensusWorkspace } from './agent-census'
 import type { AgentMemory } from './agent-memory'
 
 /**
@@ -88,14 +89,24 @@ export function createAgentHub(deps: HubDeps) {
   const childrenOf = (scope: AgentScope, id: string, x: Ctx): Array<{ scope: AgentScope; id: string }> =>
     scope === 'planet' ? [...x.byWorkspace.keys()].map((w) => ({ scope: 'workspace' as const, id: w })) : scope === 'workspace' ? (x.byWorkspace.get(id) ?? []).map((p) => ({ scope: 'profile' as const, id: p })) : scope === 'profile' ? (x.byProfile.get(id) ?? []).map((c) => ({ scope: 'card' as const, id: c.id })) : []
 
+  /** The part of the system this agent may count: the planet all of it, a workspace its own profiles and cards, a profile its own cards. Read live from the stores for each question. */
+  function modelFor(scope: AgentScope, id: string, x: Ctx): CensusWorkspace[] {
+    const ws = (w: string, only?: string): CensusWorkspace => ({ id: w, name: x.wn.get(w) ?? w, world: worldOfWorkspace(w), profiles: (x.byWorkspace.get(w) ?? []).filter((p) => !only || p === only).map((p) => ({ id: p, name: x.pn.get(p) ?? p, cards: (x.byProfile.get(p) ?? []).map((c) => ({ id: c.id, sites: deps.sites?.(c.id) ?? 0 })) })) })
+    if (scope === 'planet') return [...x.byWorkspace.keys()].map((w) => ws(w))
+    if (scope === 'workspace') return [ws(id)]
+    const w = [...x.byWorkspace.entries()].find(([, ps]) => ps.includes(id))?.[0]; return w ? [ws(w, id)] : []
+  }
   /** One agent's answer: its own knowledge, the agents under it that the question is about, one written answer. */
   async function run(scope: AgentScope, id: string, q: string, x: Ctx, budget: { cards: number } = { cards: CARD_BUDGET }): Promise<AgentStep> {
-    const t0 = now(); const name = nameOf(scope, id, x); const own = mem.get(scope, id) || facts(scope, id, x)
+    const t0 = now(); const name = nameOf(scope, id, x); const own = scope === 'card' ? mem.get(scope, id) || facts(scope, id, x) : facts(scope, id, x) // an agent's own counts are worked out now, never read from an old copy
+    if (scope !== 'card') mem.put(scope, id, own)
     if (scope === 'card') {
       if (budget.cards <= 0) return { scope, id, name, asked: q, knows: own, answer: 'Not asked: this question already reached the limit of card agents it may ask.', ok: false, ms: 0 }
       budget.cards--
       try { const r = await deps.askCard(id, q); return { scope, id, name, asked: q, knows: own, answer: r.ok ? r.value : r.error, ok: r.ok, ms: now() - t0 } } catch (e) { return { scope, id, name, asked: q, knows: own, answer: e instanceof Error ? e.message : String(e), ok: false, ms: now() - t0 } }
     }
+    const counted = census(q, modelFor(scope, id, x)) // a plain count is answered by the counting tool: no AI, no agents asked
+    if (counted) return { scope, id, name, asked: q, knows: own, answer: counted.text, ok: true, ms: now() - t0, tool: { name: 'census', call: counted.call }, children: [] }
     const kids = childrenOf(scope, id, x); const failures = FAILURES.test(q); const direct = STRUCTURE.test(q) && !failures
     const strong = (rs: Array<{ scope: string; id: string; score: number }>): typeof rs => rs.filter((r) => r.score >= (rs[0]?.score ?? 0) * 0.25) // a weak match next to a strong one is not asked
     const ranked = direct ? [] : strong(mem.rank(kids, q, [...nameWords(name), ...nameWords(own.split('.')[0] ?? '')])); const score = new Map(ranked.map((r) => [`${r.scope}|${r.id}`, r.score]))

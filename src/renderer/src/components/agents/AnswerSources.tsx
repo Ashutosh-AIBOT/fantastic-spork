@@ -25,7 +25,7 @@ export function AnswerSources({ answer }: { answer: AgentAnswer | null }): React
   return (
     <div className="cx-pad" data-testid="answer-sources">
       <h3 className="cx-h">Answered by {rows.length} agent{rows.length === 1 ? '' : 's'}</h3>
-      <p className="pa-sub" style={{ marginBottom: 12 }}>{Math.max(0.1, Math.round(root.ms / 100) / 10)} s · {answer.ai ? 'written with the AI' : 'joined from the replies'}</p>
+      <p className="pa-sub" style={{ marginBottom: 12 }}>{Math.max(0.1, Math.round(root.ms / 100) / 10)} s · {root.tool ? 'counted directly, no AI used' : answer.ai ? 'written with the AI' : 'joined from the replies'}</p>
       <ol className="cx-agents">
         {rows.map((s) => (
           <li key={`${s.scope}-${s.id}`} data-testid="source-agent" style={{ marginLeft: Math.min(s.depth, 3) * 12 }}>

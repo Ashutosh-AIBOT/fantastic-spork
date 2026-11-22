@@ -13,7 +13,7 @@ function Node({ step, root }: { step: AgentStep; root?: boolean }): React.JSX.El
       <article className="pa-node">
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="pa-lvl">{LEVEL[step.scope]}</span><b>{step.name}</b>
-          <span className="pa-meta"><span>{step.ok ? 'answered' : 'no answer'}</span><span>{Math.max(0.1, Math.round(step.ms / 100) / 10)} s</span>{step.score ? <span>matched {step.score}</span> : null}{step.ai ? <span>written with the AI</span> : null}</span>
+          <span className="pa-meta"><span>{step.ok ? 'answered' : 'no answer'}</span><span>{Math.max(0.1, Math.round(step.ms / 100) / 10)} s</span>{step.score ? <span>matched {step.score}</span> : null}{step.ai ? <span>written with the AI</span> : null}{step.tool ? <span data-testid="tool-used">counted by the tool {step.tool.call} · no AI used</span> : null}</span>
         </div>
         {!root && step.asked ? <div><div className="pa-label">Question it got</div><div className="pa-knows" style={{ color: 'var(--pa-text)' }}>{step.asked}</div></div> : null}
         {step.knows ? <details><summary style={{ cursor: 'pointer', color: 'var(--pa-accent)', fontSize: 12.5 }}>What this agent knows about itself</summary><div className="pa-knows" style={{ marginTop: 6 }}>{step.knows}</div></details> : null}

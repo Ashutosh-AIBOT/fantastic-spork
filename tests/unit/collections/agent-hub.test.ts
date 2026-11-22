@@ -28,9 +28,9 @@ describe('agent hub', () => {
   })
   it('a question about structure is answered from its own knowledge: how many workspaces, profiles and cards, and nobody below is asked', async () => {
     const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: 'x' } } })
-    const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'how many workspaces and cards do you control' }))
+    const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'who are you and what do you control' }))
     expect(asked).toEqual([]); expect(a.answer).toContain('2 workspaces, 3 profiles, 5 cards following 50 websites'); expect(a.answer).toContain('Earth (own workspaces) (2 workspaces, 5 cards)'); expect(a.answer).toContain('India (2 profiles, 4 cards)'); expect(a.steps[0]!.children).toEqual([])
-    const w = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'which profiles are in this workspace?' })); expect(w.answer).toContain('Crime and safety (2 cards)')
+    const w = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'which profiles are in this workspace?' })); expect(w.answer).toContain('- **Crime and safety** — 2 cards'); expect(w.steps[0]!.tool?.name).toBe('census')
   })
   it('the planet agent asks the workspace that the question is about, which asks its profiles, which ask their cards; the search picks them by what they know', async () => {
     const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: `r ${id}` } } })
@@ -70,7 +70,19 @@ describe('agent hub', () => {
   })
   it('the planet agent sees every world: system users, Voids Plans and the person\'s own workspaces, not only the chosen one', async () => {
     const all: HubCard[] = [{ id: 'a', name: 'Crime · News', profileId: 'p1', companyId: 'sys-co-cn-01' }, { id: 'b', name: 'Top · News', profileId: 'p2', companyId: 'sys-co-tr-01' }, { id: 'c', name: 'Own', profileId: 'p3', companyId: 'my-ws' }, { id: 'd', name: 'Plan', profileId: 'p4', companyId: 'vp-ashutosh-co-1' }, { id: 'e', name: 'Domain', profileId: 'p5', companyId: 'sys-co-01' }]
-    const a = ok(await base({ cards: async () => all }).ask({ scope: 'planet', id: 'earth', message: 'how many workspaces do you control' }))
+    const a = ok(await base({ cards: async () => all }).ask({ scope: 'planet', id: 'earth', message: 'who are you' }))
     expect(a.answer).toContain('5 workspaces'); for (const w of ['Country News (1 workspaces', 'Trending (1 workspaces', 'Voids Plans (1 workspaces', 'Domains-Lord (1 workspaces', 'Earth (own workspaces) (1 workspaces']) expect(a.answer).toContain(w)
+  })
+  it('a plain count is answered by the tool: no AI and no agent is asked, and a new card is counted the next time', async () => {
+    let chats = 0; const asked: string[] = []; const live = [...cards]
+    const hub = base({ cards: async () => live, chat: async () => { chats++; return 'x' }, askCard: async (id) => { asked.push(id); return { ok: true as const, value: 'r' } } })
+    const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'how many workspaces, profiles and cards do you control?' }))
+    expect(a.answer).toBe('- **2 workspaces**\n- **3 profiles**\n- **5 cards**'); expect(a.steps[0]!.tool?.name).toBe('census'); expect(a.ai).toBe(false); expect(chats).toBe(0); expect(asked).toEqual([])
+    live.push({ id: 'c6', name: 'New · News', profileId: 'p-crime', companyId: 'w-in' })
+    expect(ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'how many cards' })).answer).toBe('**6 cards**.'); expect(ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'how many cards in each profile' })).answer).toContain('- **Crime and safety** — 3 cards')
+    expect(ok(await hub.ask({ scope: 'profile', id: 'p-crime', message: 'how many cards' })).answer).toBe('**3 cards**.')
+  })
+  it('an agent counts only its own part: a workspace agent does not know the other workspaces', async () => {
+    const a = ok(await base().ask({ scope: 'workspace', id: 'w-in', message: 'how many workspaces and cards' })); expect(a.answer).toBe('- **1 workspace**\n- **4 cards**')
   })
 })
