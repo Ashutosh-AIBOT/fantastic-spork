@@ -1,0 +1,5 @@
+export const BOARDS: Record<'jobs' | 'leads', { prefix: string; base: number; latest: string; links: string; file: string }>
+export interface BoardSite { id: string; host: string; status: string; name: string; url: string; use: string; section: string; hint?: Record<string, unknown> }
+export function sitesOf(board: 'jobs' | 'leads', site: { name: string; url: string; kind: string; ref: string; use: string }): BoardSite[]
+export function collect(board: 'jobs' | 'leads'): { fields: Array<{ key: string; title: string; about: string; people: Array<{ slug: string; name: string; role: string; country: string; domain: number; site: { name: string; url: string; kind: string; ref: string; use: string } }> }>; people: Record<string, { name: string; kind: string; ref: string; url: string }> }
+export function merge(a: { board: 'jobs' | 'leads'; tree: ReturnType<typeof collect>; registry: { sites: Array<Record<string, unknown> & { id: string }> }; sources: { sites: Record<string, Array<Record<string, unknown> & { id: string }>> }; hints: { sites: Record<string, Record<string, unknown>> } }): { sites: number; rows: number }

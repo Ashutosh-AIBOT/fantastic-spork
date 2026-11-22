@@ -1,0 +1,7 @@
+{
+  "name": "Remotive",
+  "url": "https://remotive.com/",
+  "kind": "api",
+  "ref": "remotive",
+  "use": "Remote jobs by category (public API)"
+}

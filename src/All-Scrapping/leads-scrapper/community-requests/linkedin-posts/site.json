@@ -1,0 +1,7 @@
+{
+  "name": "LinkedIn posts",
+  "url": "https://www.linkedin.com/feed/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login"
+}

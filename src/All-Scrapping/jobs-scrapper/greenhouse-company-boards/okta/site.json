@@ -1,0 +1,7 @@
+{
+  "name": "Okta",
+  "url": "https://boards.greenhouse.io/okta",
+  "kind": "ats",
+  "ref": "greenhouse:okta",
+  "use": "Open roles at Okta"
+}

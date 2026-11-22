@@ -1,0 +1,7 @@
+{
+  "name": "GitHub: issues labelled paid",
+  "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+  "kind": "api",
+  "ref": "github-paid",
+  "use": "Open issues labelled paid, newest first (GitHub API)"
+}

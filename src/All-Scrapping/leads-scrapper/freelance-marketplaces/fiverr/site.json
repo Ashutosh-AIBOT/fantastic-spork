@@ -1,0 +1,7 @@
+{
+  "name": "Fiverr",
+  "url": "https://www.fiverr.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Not read: shows a human check to automated requests"
+}

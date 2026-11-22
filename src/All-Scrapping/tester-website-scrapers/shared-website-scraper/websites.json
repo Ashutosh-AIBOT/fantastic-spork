@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 74326,
-    "uniqueUrls": 16963,
-    "hosts": 13643
+    "sourceRows": 74434,
+    "uniqueUrls": 17020,
+    "hosts": 13751
   },
   "sites": [
     {
@@ -36163,6 +36163,708 @@
       "status": "pending"
     },
     {
+      "id": "jb-airbnb",
+      "name": "Airbnb: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/airbnb",
+      "kind": "source",
+      "domain": 3008,
+      "status": "pending"
+    },
+    {
+      "id": "jb-airbnb-links",
+      "name": "Airbnb: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/airbnb",
+      "kind": "source",
+      "domain": 3008,
+      "status": "tool"
+    },
+    {
+      "id": "jb-anthropic",
+      "name": "Anthropic: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/anthropic",
+      "kind": "source",
+      "domain": 3023,
+      "status": "pending"
+    },
+    {
+      "id": "jb-anthropic-links",
+      "name": "Anthropic: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/anthropic",
+      "kind": "source",
+      "domain": 3023,
+      "status": "tool"
+    },
+    {
+      "id": "jb-arbeitnow",
+      "name": "Arbeitnow: latest jobs",
+      "host": "arbeitnow.com",
+      "url": "https://www.arbeitnow.com/",
+      "kind": "source",
+      "domain": 3006,
+      "status": "pending"
+    },
+    {
+      "id": "jb-arbeitnow-links",
+      "name": "Arbeitnow: website and links",
+      "host": "arbeitnow.com",
+      "url": "https://www.arbeitnow.com/",
+      "kind": "source",
+      "domain": 3006,
+      "status": "tool"
+    },
+    {
+      "id": "jb-ashby",
+      "name": "Ashby: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/ashby",
+      "kind": "source",
+      "domain": 3031,
+      "status": "pending"
+    },
+    {
+      "id": "jb-ashby-links",
+      "name": "Ashby: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/ashby",
+      "kind": "source",
+      "domain": 3031,
+      "status": "tool"
+    },
+    {
+      "id": "jb-cloudflare",
+      "name": "Cloudflare: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/cloudflare",
+      "kind": "source",
+      "domain": 3009,
+      "status": "pending"
+    },
+    {
+      "id": "jb-cloudflare-links",
+      "name": "Cloudflare: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/cloudflare",
+      "kind": "source",
+      "domain": 3009,
+      "status": "tool"
+    },
+    {
+      "id": "jb-coinbase",
+      "name": "Coinbase: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/coinbase",
+      "kind": "source",
+      "domain": 3011,
+      "status": "pending"
+    },
+    {
+      "id": "jb-coinbase-links",
+      "name": "Coinbase: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/coinbase",
+      "kind": "source",
+      "domain": 3011,
+      "status": "tool"
+    },
+    {
+      "id": "jb-datadog",
+      "name": "Datadog: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/datadog",
+      "kind": "source",
+      "domain": 3010,
+      "status": "pending"
+    },
+    {
+      "id": "jb-datadog-links",
+      "name": "Datadog: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/datadog",
+      "kind": "source",
+      "domain": 3010,
+      "status": "tool"
+    },
+    {
+      "id": "jb-discord",
+      "name": "Discord: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/discord",
+      "kind": "source",
+      "domain": 3016,
+      "status": "pending"
+    },
+    {
+      "id": "jb-discord-links",
+      "name": "Discord: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/discord",
+      "kind": "source",
+      "domain": 3016,
+      "status": "tool"
+    },
+    {
+      "id": "jb-figma",
+      "name": "Figma: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/figma",
+      "kind": "source",
+      "domain": 3014,
+      "status": "pending"
+    },
+    {
+      "id": "jb-figma-links",
+      "name": "Figma: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/figma",
+      "kind": "source",
+      "domain": 3014,
+      "status": "tool"
+    },
+    {
+      "id": "jb-foundit-monster-india-links",
+      "name": "foundit (Monster India): website and links",
+      "host": "foundit.in",
+      "url": "https://www.foundit.in/",
+      "kind": "source",
+      "domain": 3041,
+      "status": "tool"
+    },
+    {
+      "id": "jb-gitlab",
+      "name": "GitLab: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/gitlab",
+      "kind": "source",
+      "domain": 3022,
+      "status": "pending"
+    },
+    {
+      "id": "jb-gitlab-links",
+      "name": "GitLab: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/gitlab",
+      "kind": "source",
+      "domain": 3022,
+      "status": "tool"
+    },
+    {
+      "id": "jb-glassdoor-links",
+      "name": "Glassdoor: website and links",
+      "host": "glassdoor.com",
+      "url": "https://www.glassdoor.com/Job/",
+      "kind": "source",
+      "domain": 3040,
+      "status": "tool"
+    },
+    {
+      "id": "jb-hacker-news-who-is-hiring",
+      "name": "Hacker News: Who is hiring: latest jobs",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/jobs",
+      "kind": "source",
+      "domain": 3032,
+      "status": "pending"
+    },
+    {
+      "id": "jb-hacker-news-who-is-hiring-links",
+      "name": "Hacker News: Who is hiring: website and links",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/jobs",
+      "kind": "source",
+      "domain": 3032,
+      "status": "tool"
+    },
+    {
+      "id": "jb-himalayas",
+      "name": "Himalayas: latest jobs",
+      "host": "himalayas.app",
+      "url": "https://himalayas.app/jobs",
+      "kind": "source",
+      "domain": 3003,
+      "status": "pending"
+    },
+    {
+      "id": "jb-himalayas-links",
+      "name": "Himalayas: website and links",
+      "host": "himalayas.app",
+      "url": "https://himalayas.app/jobs",
+      "kind": "source",
+      "domain": 3003,
+      "status": "tool"
+    },
+    {
+      "id": "jb-indeed-links",
+      "name": "Indeed: website and links",
+      "host": "indeed.com",
+      "url": "https://www.indeed.com/",
+      "kind": "source",
+      "domain": 3039,
+      "status": "tool"
+    },
+    {
+      "id": "jb-instacart",
+      "name": "Instacart: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/instacart",
+      "kind": "source",
+      "domain": 3017,
+      "status": "pending"
+    },
+    {
+      "id": "jb-instacart-links",
+      "name": "Instacart: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/instacart",
+      "kind": "source",
+      "domain": 3017,
+      "status": "tool"
+    },
+    {
+      "id": "jb-instahyre-links",
+      "name": "Instahyre: website and links",
+      "host": "instahyre.com",
+      "url": "https://www.instahyre.com/",
+      "kind": "source",
+      "domain": 3042,
+      "status": "tool"
+    },
+    {
+      "id": "jb-internshala",
+      "name": "Internshala: latest jobs",
+      "host": "internshala.com",
+      "url": "https://internshala.com/",
+      "kind": "source",
+      "domain": 3036,
+      "status": "pending"
+    },
+    {
+      "id": "jb-internshala-links",
+      "name": "Internshala: website and links",
+      "host": "internshala.com",
+      "url": "https://internshala.com/",
+      "kind": "source",
+      "domain": 3036,
+      "status": "tool"
+    },
+    {
+      "id": "jb-jobicy",
+      "name": "Jobicy: latest jobs",
+      "host": "jobicy.com",
+      "url": "https://jobicy.com/",
+      "kind": "source",
+      "domain": 3004,
+      "status": "pending"
+    },
+    {
+      "id": "jb-jobicy-links",
+      "name": "Jobicy: website and links",
+      "host": "jobicy.com",
+      "url": "https://jobicy.com/",
+      "kind": "source",
+      "domain": 3004,
+      "status": "tool"
+    },
+    {
+      "id": "jb-linear",
+      "name": "Linear: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/linear",
+      "kind": "source",
+      "domain": 3029,
+      "status": "pending"
+    },
+    {
+      "id": "jb-linear-links",
+      "name": "Linear: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/linear",
+      "kind": "source",
+      "domain": 3029,
+      "status": "tool"
+    },
+    {
+      "id": "jb-linkedin-jobs-links",
+      "name": "LinkedIn Jobs: website and links",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/jobs/",
+      "kind": "source",
+      "domain": 3038,
+      "status": "tool"
+    },
+    {
+      "id": "jb-lyft",
+      "name": "Lyft: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/lyft",
+      "kind": "source",
+      "domain": 3018,
+      "status": "pending"
+    },
+    {
+      "id": "jb-lyft-links",
+      "name": "Lyft: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/lyft",
+      "kind": "source",
+      "domain": 3018,
+      "status": "tool"
+    },
+    {
+      "id": "jb-mongodb",
+      "name": "MongoDB: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/mongodb",
+      "kind": "source",
+      "domain": 3021,
+      "status": "pending"
+    },
+    {
+      "id": "jb-mongodb-links",
+      "name": "MongoDB: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/mongodb",
+      "kind": "source",
+      "domain": 3021,
+      "status": "tool"
+    },
+    {
+      "id": "jb-naukri-links",
+      "name": "Naukri: website and links",
+      "host": "naukri.com",
+      "url": "https://www.naukri.com/",
+      "kind": "source",
+      "domain": 3037,
+      "status": "tool"
+    },
+    {
+      "id": "jb-notion",
+      "name": "Notion: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/notion",
+      "kind": "source",
+      "domain": 3027,
+      "status": "pending"
+    },
+    {
+      "id": "jb-notion-links",
+      "name": "Notion: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/notion",
+      "kind": "source",
+      "domain": 3027,
+      "status": "tool"
+    },
+    {
+      "id": "jb-okta",
+      "name": "Okta: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/okta",
+      "kind": "source",
+      "domain": 3020,
+      "status": "pending"
+    },
+    {
+      "id": "jb-okta-links",
+      "name": "Okta: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/okta",
+      "kind": "source",
+      "domain": 3020,
+      "status": "tool"
+    },
+    {
+      "id": "jb-openai",
+      "name": "OpenAI: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/openai",
+      "kind": "source",
+      "domain": 3026,
+      "status": "pending"
+    },
+    {
+      "id": "jb-openai-links",
+      "name": "OpenAI: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/openai",
+      "kind": "source",
+      "domain": 3026,
+      "status": "tool"
+    },
+    {
+      "id": "jb-palantir",
+      "name": "Palantir: latest jobs",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/palantir",
+      "kind": "source",
+      "domain": 3025,
+      "status": "pending"
+    },
+    {
+      "id": "jb-palantir-links",
+      "name": "Palantir: website and links",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/palantir",
+      "kind": "source",
+      "domain": 3025,
+      "status": "tool"
+    },
+    {
+      "id": "jb-pinterest",
+      "name": "Pinterest: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/pinterest",
+      "kind": "source",
+      "domain": 3012,
+      "status": "pending"
+    },
+    {
+      "id": "jb-pinterest-links",
+      "name": "Pinterest: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/pinterest",
+      "kind": "source",
+      "domain": 3012,
+      "status": "tool"
+    },
+    {
+      "id": "jb-product-hunt-jobs-links",
+      "name": "Product Hunt Jobs: website and links",
+      "host": "producthunt.com",
+      "url": "https://www.producthunt.com/jobs",
+      "kind": "source",
+      "domain": 3035,
+      "status": "tool"
+    },
+    {
+      "id": "jb-ramp",
+      "name": "Ramp: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/ramp",
+      "kind": "source",
+      "domain": 3028,
+      "status": "pending"
+    },
+    {
+      "id": "jb-ramp-links",
+      "name": "Ramp: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/ramp",
+      "kind": "source",
+      "domain": 3028,
+      "status": "tool"
+    },
+    {
+      "id": "jb-reddit",
+      "name": "Reddit: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/reddit",
+      "kind": "source",
+      "domain": 3013,
+      "status": "pending"
+    },
+    {
+      "id": "jb-reddit-links",
+      "name": "Reddit: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/reddit",
+      "kind": "source",
+      "domain": 3013,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remote-ok",
+      "name": "Remote OK: latest jobs",
+      "host": "remoteok.com",
+      "url": "https://remoteok.com/",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-remote-ok-links",
+      "name": "Remote OK: website and links",
+      "host": "remoteok.com",
+      "url": "https://remoteok.com/",
+      "kind": "source",
+      "domain": 3000,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remotive",
+      "name": "Remotive: latest jobs",
+      "host": "remotive.com",
+      "url": "https://remotive.com/",
+      "kind": "source",
+      "domain": 3001,
+      "status": "pending"
+    },
+    {
+      "id": "jb-remotive-links",
+      "name": "Remotive: website and links",
+      "host": "remotive.com",
+      "url": "https://remotive.com/",
+      "kind": "source",
+      "domain": 3001,
+      "status": "tool"
+    },
+    {
+      "id": "jb-robinhood",
+      "name": "Robinhood: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/robinhood",
+      "kind": "source",
+      "domain": 3015,
+      "status": "pending"
+    },
+    {
+      "id": "jb-robinhood-links",
+      "name": "Robinhood: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/robinhood",
+      "kind": "source",
+      "domain": 3015,
+      "status": "tool"
+    },
+    {
+      "id": "jb-shine-links",
+      "name": "Shine: website and links",
+      "host": "shine.com",
+      "url": "https://www.shine.com/",
+      "kind": "source",
+      "domain": 3043,
+      "status": "tool"
+    },
+    {
+      "id": "jb-spotify",
+      "name": "Spotify: latest jobs",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/spotify",
+      "kind": "source",
+      "domain": 3024,
+      "status": "pending"
+    },
+    {
+      "id": "jb-spotify-links",
+      "name": "Spotify: website and links",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/spotify",
+      "kind": "source",
+      "domain": 3024,
+      "status": "tool"
+    },
+    {
+      "id": "jb-stripe",
+      "name": "Stripe: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/stripe",
+      "kind": "source",
+      "domain": 3007,
+      "status": "pending"
+    },
+    {
+      "id": "jb-stripe-links",
+      "name": "Stripe: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/stripe",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-supabase",
+      "name": "Supabase: latest jobs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/supabase",
+      "kind": "source",
+      "domain": 3030,
+      "status": "pending"
+    },
+    {
+      "id": "jb-supabase-links",
+      "name": "Supabase: website and links",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/supabase",
+      "kind": "source",
+      "domain": 3030,
+      "status": "tool"
+    },
+    {
+      "id": "jb-twilio",
+      "name": "Twilio: latest jobs",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/twilio",
+      "kind": "source",
+      "domain": 3019,
+      "status": "pending"
+    },
+    {
+      "id": "jb-twilio-links",
+      "name": "Twilio: website and links",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/twilio",
+      "kind": "source",
+      "domain": 3019,
+      "status": "tool"
+    },
+    {
+      "id": "jb-we-work-remotely",
+      "name": "We Work Remotely: latest jobs",
+      "host": "weworkremotely.com",
+      "url": "https://weworkremotely.com/",
+      "kind": "source",
+      "domain": 3002,
+      "status": "pending"
+    },
+    {
+      "id": "jb-we-work-remotely-links",
+      "name": "We Work Remotely: website and links",
+      "host": "weworkremotely.com",
+      "url": "https://weworkremotely.com/",
+      "kind": "source",
+      "domain": 3002,
+      "status": "tool"
+    },
+    {
+      "id": "jb-wellfound-links",
+      "name": "Wellfound: website and links",
+      "host": "wellfound.com",
+      "url": "https://wellfound.com/jobs",
+      "kind": "source",
+      "domain": 3034,
+      "status": "tool"
+    },
+    {
+      "id": "jb-working-nomads",
+      "name": "Working Nomads: latest jobs",
+      "host": "workingnomads.com",
+      "url": "https://www.workingnomads.com/jobs",
+      "kind": "source",
+      "domain": 3005,
+      "status": "pending"
+    },
+    {
+      "id": "jb-working-nomads-links",
+      "name": "Working Nomads: website and links",
+      "host": "workingnomads.com",
+      "url": "https://www.workingnomads.com/jobs",
+      "kind": "source",
+      "domain": 3005,
+      "status": "tool"
+    },
+    {
+      "id": "jb-y-combinator-work-at-a-startup-links",
+      "name": "Y Combinator: Work at a Startup: website and links",
+      "host": "workatastartup.com",
+      "url": "https://www.workatastartup.com/",
+      "kind": "source",
+      "domain": 3033,
+      "status": "tool"
+    },
+    {
       "id": "jchs-harvard-edu",
       "name": "Harvard Joint Center for Housing Studies",
       "host": "jchs.harvard.edu",
@@ -38735,6 +39437,276 @@
       "kind": "source",
       "domain": 34,
       "status": "pending"
+    },
+    {
+      "id": "ld-algora-links",
+      "name": "Algora: website and links",
+      "host": "algora.io",
+      "url": "https://algora.io/bounties",
+      "kind": "source",
+      "domain": 4013,
+      "status": "tool"
+    },
+    {
+      "id": "ld-crunchbase-news",
+      "name": "Crunchbase News: latest leads",
+      "host": "news.crunchbase.com",
+      "url": "https://news.crunchbase.com/",
+      "kind": "source",
+      "domain": 4015,
+      "status": "pending"
+    },
+    {
+      "id": "ld-crunchbase-news-links",
+      "name": "Crunchbase News: website and links",
+      "host": "news.crunchbase.com",
+      "url": "https://news.crunchbase.com/",
+      "kind": "source",
+      "domain": 4015,
+      "status": "tool"
+    },
+    {
+      "id": "ld-fiverr-links",
+      "name": "Fiverr: website and links",
+      "host": "fiverr.com",
+      "url": "https://www.fiverr.com/",
+      "kind": "source",
+      "domain": 4002,
+      "status": "tool"
+    },
+    {
+      "id": "ld-freelancer-com",
+      "name": "Freelancer.com: latest leads",
+      "host": "freelancer.com",
+      "url": "https://www.freelancer.com/jobs/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "pending"
+    },
+    {
+      "id": "ld-freelancer-com-links",
+      "name": "Freelancer.com: website and links",
+      "host": "freelancer.com",
+      "url": "https://www.freelancer.com/jobs/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-github-issues-labelled-bounty",
+      "name": "GitHub: issues labelled bounty: latest leads",
+      "host": "github.com",
+      "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+      "kind": "source",
+      "domain": 4011,
+      "status": "pending"
+    },
+    {
+      "id": "ld-github-issues-labelled-bounty-links",
+      "name": "GitHub: issues labelled bounty: website and links",
+      "host": "github.com",
+      "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+      "kind": "source",
+      "domain": 4011,
+      "status": "tool"
+    },
+    {
+      "id": "ld-github-issues-labelled-paid",
+      "name": "GitHub: issues labelled paid: latest leads",
+      "host": "github.com",
+      "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+      "kind": "source",
+      "domain": 4012,
+      "status": "pending"
+    },
+    {
+      "id": "ld-github-issues-labelled-paid-links",
+      "name": "GitHub: issues labelled paid: website and links",
+      "host": "github.com",
+      "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+      "kind": "source",
+      "domain": 4012,
+      "status": "tool"
+    },
+    {
+      "id": "ld-guru-links",
+      "name": "Guru: website and links",
+      "host": "guru.com",
+      "url": "https://www.guru.com/d/jobs/",
+      "kind": "source",
+      "domain": 4004,
+      "status": "tool"
+    },
+    {
+      "id": "ld-hacker-news-freelancer-seeking-freelancer",
+      "name": "Hacker News: Freelancer? Seeking freelancer?: latest leads",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/",
+      "kind": "source",
+      "domain": 4006,
+      "status": "pending"
+    },
+    {
+      "id": "ld-hacker-news-freelancer-seeking-freelancer-links",
+      "name": "Hacker News: Freelancer? Seeking freelancer?: website and links",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/",
+      "kind": "source",
+      "domain": 4006,
+      "status": "tool"
+    },
+    {
+      "id": "ld-hacker-news-show-hn",
+      "name": "Hacker News: Show HN: latest leads",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/show",
+      "kind": "source",
+      "domain": 4018,
+      "status": "pending"
+    },
+    {
+      "id": "ld-hacker-news-show-hn-links",
+      "name": "Hacker News: Show HN: website and links",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/show",
+      "kind": "source",
+      "domain": 4018,
+      "status": "tool"
+    },
+    {
+      "id": "ld-hacker-news-who-wants-to-be-hired",
+      "name": "Hacker News: Who wants to be hired?: latest leads",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/",
+      "kind": "source",
+      "domain": 4007,
+      "status": "pending"
+    },
+    {
+      "id": "ld-hacker-news-who-wants-to-be-hired-links",
+      "name": "Hacker News: Who wants to be hired?: website and links",
+      "host": "news.ycombinator.com",
+      "url": "https://news.ycombinator.com/",
+      "kind": "source",
+      "domain": 4007,
+      "status": "tool"
+    },
+    {
+      "id": "ld-inc42",
+      "name": "Inc42: latest leads",
+      "host": "inc42.com",
+      "url": "https://inc42.com/",
+      "kind": "source",
+      "domain": 4017,
+      "status": "pending"
+    },
+    {
+      "id": "ld-inc42-links",
+      "name": "Inc42: website and links",
+      "host": "inc42.com",
+      "url": "https://inc42.com/",
+      "kind": "source",
+      "domain": 4017,
+      "status": "tool"
+    },
+    {
+      "id": "ld-linkedin-posts-links",
+      "name": "LinkedIn posts: website and links",
+      "host": "linkedin.com",
+      "url": "https://www.linkedin.com/feed/",
+      "kind": "source",
+      "domain": 4008,
+      "status": "tool"
+    },
+    {
+      "id": "ld-peopleperhour-links",
+      "name": "PeoplePerHour: website and links",
+      "host": "peopleperhour.com",
+      "url": "https://www.peopleperhour.com/freelance-jobs",
+      "kind": "source",
+      "domain": 4003,
+      "status": "tool"
+    },
+    {
+      "id": "ld-product-hunt-links",
+      "name": "Product Hunt: website and links",
+      "host": "producthunt.com",
+      "url": "https://www.producthunt.com/",
+      "kind": "source",
+      "domain": 4019,
+      "status": "tool"
+    },
+    {
+      "id": "ld-reddit-r-forhire-links",
+      "name": "Reddit: r/forhire: website and links",
+      "host": "reddit.com",
+      "url": "https://www.reddit.com/r/forhire/",
+      "kind": "source",
+      "domain": 4010,
+      "status": "tool"
+    },
+    {
+      "id": "ld-techcrunch-startups",
+      "name": "TechCrunch: Startups: latest leads",
+      "host": "techcrunch.com",
+      "url": "https://techcrunch.com/category/startups/",
+      "kind": "source",
+      "domain": 4014,
+      "status": "pending"
+    },
+    {
+      "id": "ld-techcrunch-startups-links",
+      "name": "TechCrunch: Startups: website and links",
+      "host": "techcrunch.com",
+      "url": "https://techcrunch.com/category/startups/",
+      "kind": "source",
+      "domain": 4014,
+      "status": "tool"
+    },
+    {
+      "id": "ld-toptal-links",
+      "name": "Toptal: website and links",
+      "host": "toptal.com",
+      "url": "https://www.toptal.com/",
+      "kind": "source",
+      "domain": 4005,
+      "status": "tool"
+    },
+    {
+      "id": "ld-upwork-links",
+      "name": "Upwork: website and links",
+      "host": "upwork.com",
+      "url": "https://www.upwork.com/nx/search/jobs/",
+      "kind": "source",
+      "domain": 4001,
+      "status": "tool"
+    },
+    {
+      "id": "ld-x-twitter-posts-links",
+      "name": "X (Twitter) posts: website and links",
+      "host": "x.com",
+      "url": "https://x.com/search?q=hiring%20freelancer",
+      "kind": "source",
+      "domain": 4009,
+      "status": "tool"
+    },
+    {
+      "id": "ld-yourstory",
+      "name": "YourStory: latest leads",
+      "host": "yourstory.com",
+      "url": "https://yourstory.com/",
+      "kind": "source",
+      "domain": 4016,
+      "status": "pending"
+    },
+    {
+      "id": "ld-yourstory-links",
+      "name": "YourStory: website and links",
+      "host": "yourstory.com",
+      "url": "https://yourstory.com/",
+      "kind": "source",
+      "domain": 4016,
+      "status": "tool"
     },
     {
       "id": "ldalucknow-in",

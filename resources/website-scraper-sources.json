@@ -1067956,6 +1067956,1734 @@
         "lastRunAt": null,
         "error": null
       }
+    ],
+    "jb-remote-ok": [
+      {
+        "id": "jb-remote-ok-3000-1",
+        "name": "Remote OK: latest jobs",
+        "url": "https://remoteok.com/",
+        "use": "Remote jobs, newest first (official API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-remote-ok-links": [
+      {
+        "id": "jb-remote-ok-links-3000-2",
+        "name": "Remote OK: website and links",
+        "url": "https://remoteok.com/",
+        "use": "Open Remote OK in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-remotive": [
+      {
+        "id": "jb-remotive-3001-1",
+        "name": "Remotive: latest jobs",
+        "url": "https://remotive.com/",
+        "use": "Remote jobs by category (public API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-remotive-links": [
+      {
+        "id": "jb-remotive-links-3001-2",
+        "name": "Remotive: website and links",
+        "url": "https://remotive.com/",
+        "use": "Open Remotive in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-we-work-remotely": [
+      {
+        "id": "jb-we-work-remotely-3002-1",
+        "name": "We Work Remotely: latest jobs",
+        "url": "https://weworkremotely.com/",
+        "use": "Remote jobs (RSS feed)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-we-work-remotely-links": [
+      {
+        "id": "jb-we-work-remotely-links-3002-2",
+        "name": "We Work Remotely: website and links",
+        "url": "https://weworkremotely.com/",
+        "use": "Open We Work Remotely in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-himalayas": [
+      {
+        "id": "jb-himalayas-3003-1",
+        "name": "Himalayas: latest jobs",
+        "url": "https://himalayas.app/jobs",
+        "use": "Remote jobs with pay and timezone (public API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-himalayas-links": [
+      {
+        "id": "jb-himalayas-links-3003-2",
+        "name": "Himalayas: website and links",
+        "url": "https://himalayas.app/jobs",
+        "use": "Open Himalayas in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-jobicy": [
+      {
+        "id": "jb-jobicy-3004-1",
+        "name": "Jobicy: latest jobs",
+        "url": "https://jobicy.com/",
+        "use": "Remote jobs (public API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-jobicy-links": [
+      {
+        "id": "jb-jobicy-links-3004-2",
+        "name": "Jobicy: website and links",
+        "url": "https://jobicy.com/",
+        "use": "Open Jobicy in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-working-nomads": [
+      {
+        "id": "jb-working-nomads-3005-1",
+        "name": "Working Nomads: latest jobs",
+        "url": "https://www.workingnomads.com/jobs",
+        "use": "Remote jobs (public API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-working-nomads-links": [
+      {
+        "id": "jb-working-nomads-links-3005-2",
+        "name": "Working Nomads: website and links",
+        "url": "https://www.workingnomads.com/jobs",
+        "use": "Open Working Nomads in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-arbeitnow": [
+      {
+        "id": "jb-arbeitnow-3006-1",
+        "name": "Arbeitnow: latest jobs",
+        "url": "https://www.arbeitnow.com/",
+        "use": "Jobs in Europe, many remote (public API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-arbeitnow-links": [
+      {
+        "id": "jb-arbeitnow-links-3006-2",
+        "name": "Arbeitnow: website and links",
+        "url": "https://www.arbeitnow.com/",
+        "use": "Open Arbeitnow in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-stripe": [
+      {
+        "id": "jb-stripe-3007-1",
+        "name": "Stripe: latest jobs",
+        "url": "https://boards.greenhouse.io/stripe",
+        "use": "Open roles at Stripe",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-stripe-links": [
+      {
+        "id": "jb-stripe-links-3007-2",
+        "name": "Stripe: website and links",
+        "url": "https://boards.greenhouse.io/stripe",
+        "use": "Open Stripe in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-airbnb": [
+      {
+        "id": "jb-airbnb-3008-1",
+        "name": "Airbnb: latest jobs",
+        "url": "https://boards.greenhouse.io/airbnb",
+        "use": "Open roles at Airbnb",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-airbnb-links": [
+      {
+        "id": "jb-airbnb-links-3008-2",
+        "name": "Airbnb: website and links",
+        "url": "https://boards.greenhouse.io/airbnb",
+        "use": "Open Airbnb in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-cloudflare": [
+      {
+        "id": "jb-cloudflare-3009-1",
+        "name": "Cloudflare: latest jobs",
+        "url": "https://boards.greenhouse.io/cloudflare",
+        "use": "Open roles at Cloudflare",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-cloudflare-links": [
+      {
+        "id": "jb-cloudflare-links-3009-2",
+        "name": "Cloudflare: website and links",
+        "url": "https://boards.greenhouse.io/cloudflare",
+        "use": "Open Cloudflare in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-datadog": [
+      {
+        "id": "jb-datadog-3010-1",
+        "name": "Datadog: latest jobs",
+        "url": "https://boards.greenhouse.io/datadog",
+        "use": "Open roles at Datadog",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-datadog-links": [
+      {
+        "id": "jb-datadog-links-3010-2",
+        "name": "Datadog: website and links",
+        "url": "https://boards.greenhouse.io/datadog",
+        "use": "Open Datadog in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-coinbase": [
+      {
+        "id": "jb-coinbase-3011-1",
+        "name": "Coinbase: latest jobs",
+        "url": "https://boards.greenhouse.io/coinbase",
+        "use": "Open roles at Coinbase",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-coinbase-links": [
+      {
+        "id": "jb-coinbase-links-3011-2",
+        "name": "Coinbase: website and links",
+        "url": "https://boards.greenhouse.io/coinbase",
+        "use": "Open Coinbase in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-pinterest": [
+      {
+        "id": "jb-pinterest-3012-1",
+        "name": "Pinterest: latest jobs",
+        "url": "https://boards.greenhouse.io/pinterest",
+        "use": "Open roles at Pinterest",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-pinterest-links": [
+      {
+        "id": "jb-pinterest-links-3012-2",
+        "name": "Pinterest: website and links",
+        "url": "https://boards.greenhouse.io/pinterest",
+        "use": "Open Pinterest in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-reddit": [
+      {
+        "id": "jb-reddit-3013-1",
+        "name": "Reddit: latest jobs",
+        "url": "https://boards.greenhouse.io/reddit",
+        "use": "Open roles at Reddit",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-reddit-links": [
+      {
+        "id": "jb-reddit-links-3013-2",
+        "name": "Reddit: website and links",
+        "url": "https://boards.greenhouse.io/reddit",
+        "use": "Open Reddit in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-figma": [
+      {
+        "id": "jb-figma-3014-1",
+        "name": "Figma: latest jobs",
+        "url": "https://boards.greenhouse.io/figma",
+        "use": "Open roles at Figma",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-figma-links": [
+      {
+        "id": "jb-figma-links-3014-2",
+        "name": "Figma: website and links",
+        "url": "https://boards.greenhouse.io/figma",
+        "use": "Open Figma in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-robinhood": [
+      {
+        "id": "jb-robinhood-3015-1",
+        "name": "Robinhood: latest jobs",
+        "url": "https://boards.greenhouse.io/robinhood",
+        "use": "Open roles at Robinhood",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-robinhood-links": [
+      {
+        "id": "jb-robinhood-links-3015-2",
+        "name": "Robinhood: website and links",
+        "url": "https://boards.greenhouse.io/robinhood",
+        "use": "Open Robinhood in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-discord": [
+      {
+        "id": "jb-discord-3016-1",
+        "name": "Discord: latest jobs",
+        "url": "https://boards.greenhouse.io/discord",
+        "use": "Open roles at Discord",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-discord-links": [
+      {
+        "id": "jb-discord-links-3016-2",
+        "name": "Discord: website and links",
+        "url": "https://boards.greenhouse.io/discord",
+        "use": "Open Discord in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-instacart": [
+      {
+        "id": "jb-instacart-3017-1",
+        "name": "Instacart: latest jobs",
+        "url": "https://boards.greenhouse.io/instacart",
+        "use": "Open roles at Instacart",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-instacart-links": [
+      {
+        "id": "jb-instacart-links-3017-2",
+        "name": "Instacart: website and links",
+        "url": "https://boards.greenhouse.io/instacart",
+        "use": "Open Instacart in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-lyft": [
+      {
+        "id": "jb-lyft-3018-1",
+        "name": "Lyft: latest jobs",
+        "url": "https://boards.greenhouse.io/lyft",
+        "use": "Open roles at Lyft",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-lyft-links": [
+      {
+        "id": "jb-lyft-links-3018-2",
+        "name": "Lyft: website and links",
+        "url": "https://boards.greenhouse.io/lyft",
+        "use": "Open Lyft in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-twilio": [
+      {
+        "id": "jb-twilio-3019-1",
+        "name": "Twilio: latest jobs",
+        "url": "https://boards.greenhouse.io/twilio",
+        "use": "Open roles at Twilio",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-twilio-links": [
+      {
+        "id": "jb-twilio-links-3019-2",
+        "name": "Twilio: website and links",
+        "url": "https://boards.greenhouse.io/twilio",
+        "use": "Open Twilio in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-okta": [
+      {
+        "id": "jb-okta-3020-1",
+        "name": "Okta: latest jobs",
+        "url": "https://boards.greenhouse.io/okta",
+        "use": "Open roles at Okta",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-okta-links": [
+      {
+        "id": "jb-okta-links-3020-2",
+        "name": "Okta: website and links",
+        "url": "https://boards.greenhouse.io/okta",
+        "use": "Open Okta in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-mongodb": [
+      {
+        "id": "jb-mongodb-3021-1",
+        "name": "MongoDB: latest jobs",
+        "url": "https://boards.greenhouse.io/mongodb",
+        "use": "Open roles at MongoDB",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-mongodb-links": [
+      {
+        "id": "jb-mongodb-links-3021-2",
+        "name": "MongoDB: website and links",
+        "url": "https://boards.greenhouse.io/mongodb",
+        "use": "Open MongoDB in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-gitlab": [
+      {
+        "id": "jb-gitlab-3022-1",
+        "name": "GitLab: latest jobs",
+        "url": "https://boards.greenhouse.io/gitlab",
+        "use": "Open roles at GitLab",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-gitlab-links": [
+      {
+        "id": "jb-gitlab-links-3022-2",
+        "name": "GitLab: website and links",
+        "url": "https://boards.greenhouse.io/gitlab",
+        "use": "Open GitLab in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-anthropic": [
+      {
+        "id": "jb-anthropic-3023-1",
+        "name": "Anthropic: latest jobs",
+        "url": "https://boards.greenhouse.io/anthropic",
+        "use": "Open roles at Anthropic",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-anthropic-links": [
+      {
+        "id": "jb-anthropic-links-3023-2",
+        "name": "Anthropic: website and links",
+        "url": "https://boards.greenhouse.io/anthropic",
+        "use": "Open Anthropic in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-spotify": [
+      {
+        "id": "jb-spotify-3024-1",
+        "name": "Spotify: latest jobs",
+        "url": "https://jobs.lever.co/spotify",
+        "use": "Open roles at Spotify",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-spotify-links": [
+      {
+        "id": "jb-spotify-links-3024-2",
+        "name": "Spotify: website and links",
+        "url": "https://jobs.lever.co/spotify",
+        "use": "Open Spotify in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-palantir": [
+      {
+        "id": "jb-palantir-3025-1",
+        "name": "Palantir: latest jobs",
+        "url": "https://jobs.lever.co/palantir",
+        "use": "Open roles at Palantir",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-palantir-links": [
+      {
+        "id": "jb-palantir-links-3025-2",
+        "name": "Palantir: website and links",
+        "url": "https://jobs.lever.co/palantir",
+        "use": "Open Palantir in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-openai": [
+      {
+        "id": "jb-openai-3026-1",
+        "name": "OpenAI: latest jobs",
+        "url": "https://jobs.ashbyhq.com/openai",
+        "use": "Open roles at OpenAI",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-openai-links": [
+      {
+        "id": "jb-openai-links-3026-2",
+        "name": "OpenAI: website and links",
+        "url": "https://jobs.ashbyhq.com/openai",
+        "use": "Open OpenAI in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-notion": [
+      {
+        "id": "jb-notion-3027-1",
+        "name": "Notion: latest jobs",
+        "url": "https://jobs.ashbyhq.com/notion",
+        "use": "Open roles at Notion",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-notion-links": [
+      {
+        "id": "jb-notion-links-3027-2",
+        "name": "Notion: website and links",
+        "url": "https://jobs.ashbyhq.com/notion",
+        "use": "Open Notion in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-ramp": [
+      {
+        "id": "jb-ramp-3028-1",
+        "name": "Ramp: latest jobs",
+        "url": "https://jobs.ashbyhq.com/ramp",
+        "use": "Open roles at Ramp",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-ramp-links": [
+      {
+        "id": "jb-ramp-links-3028-2",
+        "name": "Ramp: website and links",
+        "url": "https://jobs.ashbyhq.com/ramp",
+        "use": "Open Ramp in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-linear": [
+      {
+        "id": "jb-linear-3029-1",
+        "name": "Linear: latest jobs",
+        "url": "https://jobs.ashbyhq.com/linear",
+        "use": "Open roles at Linear",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-linear-links": [
+      {
+        "id": "jb-linear-links-3029-2",
+        "name": "Linear: website and links",
+        "url": "https://jobs.ashbyhq.com/linear",
+        "use": "Open Linear in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-supabase": [
+      {
+        "id": "jb-supabase-3030-1",
+        "name": "Supabase: latest jobs",
+        "url": "https://jobs.ashbyhq.com/supabase",
+        "use": "Open roles at Supabase",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-supabase-links": [
+      {
+        "id": "jb-supabase-links-3030-2",
+        "name": "Supabase: website and links",
+        "url": "https://jobs.ashbyhq.com/supabase",
+        "use": "Open Supabase in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-ashby": [
+      {
+        "id": "jb-ashby-3031-1",
+        "name": "Ashby: latest jobs",
+        "url": "https://jobs.ashbyhq.com/ashby",
+        "use": "Open roles at Ashby",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-ashby-links": [
+      {
+        "id": "jb-ashby-links-3031-2",
+        "name": "Ashby: website and links",
+        "url": "https://jobs.ashbyhq.com/ashby",
+        "use": "Open Ashby in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-hacker-news-who-is-hiring": [
+      {
+        "id": "jb-hacker-news-who-is-hiring-3032-1",
+        "name": "Hacker News: Who is hiring: latest jobs",
+        "url": "https://news.ycombinator.com/jobs",
+        "use": "The monthly \"Who is hiring?\" thread (Hacker News API)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-hacker-news-who-is-hiring-links": [
+      {
+        "id": "jb-hacker-news-who-is-hiring-links-3032-2",
+        "name": "Hacker News: Who is hiring: website and links",
+        "url": "https://news.ycombinator.com/jobs",
+        "use": "Open Hacker News: Who is hiring in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-y-combinator-work-at-a-startup-links": [
+      {
+        "id": "jb-y-combinator-work-at-a-startup-links-3033-2",
+        "name": "Y Combinator: Work at a Startup: website and links",
+        "url": "https://www.workatastartup.com/",
+        "use": "Startup jobs from Y Combinator companies (needs a login to read)",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-wellfound-links": [
+      {
+        "id": "jb-wellfound-links-3034-2",
+        "name": "Wellfound: website and links",
+        "url": "https://wellfound.com/jobs",
+        "use": "Startup jobs (answers automated requests with a challenge)",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-product-hunt-jobs-links": [
+      {
+        "id": "jb-product-hunt-jobs-links-3035-2",
+        "name": "Product Hunt Jobs: website and links",
+        "url": "https://www.producthunt.com/jobs",
+        "use": "Jobs at new products (not read)",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-internshala": [
+      {
+        "id": "jb-internshala-3036-1",
+        "name": "Internshala: latest jobs",
+        "url": "https://internshala.com/",
+        "use": "Internships and fresher jobs in India (listing page)",
+        "section": "1. Latest jobs",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-internshala-links": [
+      {
+        "id": "jb-internshala-links-3036-2",
+        "name": "Internshala: website and links",
+        "url": "https://internshala.com/",
+        "use": "Open Internshala in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-naukri-links": [
+      {
+        "id": "jb-naukri-links-3037-2",
+        "name": "Naukri: website and links",
+        "url": "https://www.naukri.com/",
+        "use": "India's largest portal: needs your login, so it is read by the Naukri suite (Add Power), not here",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-linkedin-jobs-links": [
+      {
+        "id": "jb-linkedin-jobs-links-3038-2",
+        "name": "LinkedIn Jobs: website and links",
+        "url": "https://www.linkedin.com/jobs/",
+        "use": "Not read: LinkedIn's robots.txt forbids all automated reading",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-indeed-links": [
+      {
+        "id": "jb-indeed-links-3039-2",
+        "name": "Indeed: website and links",
+        "url": "https://www.indeed.com/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-glassdoor-links": [
+      {
+        "id": "jb-glassdoor-links-3040-2",
+        "name": "Glassdoor: website and links",
+        "url": "https://www.glassdoor.com/Job/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-foundit-monster-india-links": [
+      {
+        "id": "jb-foundit-monster-india-links-3041-2",
+        "name": "foundit (Monster India): website and links",
+        "url": "https://www.foundit.in/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-instahyre-links": [
+      {
+        "id": "jb-instahyre-links-3042-2",
+        "name": "Instahyre: website and links",
+        "url": "https://www.instahyre.com/",
+        "use": "Not read: needs a login",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "jb-shine-links": [
+      {
+        "id": "jb-shine-links-3043-2",
+        "name": "Shine: website and links",
+        "url": "https://www.shine.com/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "jobs",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-freelancer-com": [
+      {
+        "id": "ld-freelancer-com-4000-1",
+        "name": "Freelancer.com: latest leads",
+        "url": "https://www.freelancer.com/jobs/",
+        "use": "New projects with their budget (public projects API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-freelancer-com-links": [
+      {
+        "id": "ld-freelancer-com-links-4000-2",
+        "name": "Freelancer.com: website and links",
+        "url": "https://www.freelancer.com/jobs/",
+        "use": "Open Freelancer.com in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-upwork-links": [
+      {
+        "id": "ld-upwork-links-4001-2",
+        "name": "Upwork: website and links",
+        "url": "https://www.upwork.com/nx/search/jobs/",
+        "use": "Not read: Upwork shows a human check and its terms forbid scraping",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-fiverr-links": [
+      {
+        "id": "ld-fiverr-links-4002-2",
+        "name": "Fiverr: website and links",
+        "url": "https://www.fiverr.com/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-peopleperhour-links": [
+      {
+        "id": "ld-peopleperhour-links-4003-2",
+        "name": "PeoplePerHour: website and links",
+        "url": "https://www.peopleperhour.com/freelance-jobs",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-guru-links": [
+      {
+        "id": "ld-guru-links-4004-2",
+        "name": "Guru: website and links",
+        "url": "https://www.guru.com/d/jobs/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-toptal-links": [
+      {
+        "id": "ld-toptal-links-4005-2",
+        "name": "Toptal: website and links",
+        "url": "https://www.toptal.com/",
+        "use": "Not read: clients are matched after an application",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-freelancer-seeking-freelancer": [
+      {
+        "id": "ld-hacker-news-freelancer-seeking-freelancer-4006-1",
+        "name": "Hacker News: Freelancer? Seeking freelancer?: latest leads",
+        "url": "https://news.ycombinator.com/",
+        "use": "The monthly thread where people post work they need done (Hacker News API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-freelancer-seeking-freelancer-links": [
+      {
+        "id": "ld-hacker-news-freelancer-seeking-freelancer-links-4006-2",
+        "name": "Hacker News: Freelancer? Seeking freelancer?: website and links",
+        "url": "https://news.ycombinator.com/",
+        "use": "Open Hacker News: Freelancer? Seeking freelancer? in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-who-wants-to-be-hired": [
+      {
+        "id": "ld-hacker-news-who-wants-to-be-hired-4007-1",
+        "name": "Hacker News: Who wants to be hired?: latest leads",
+        "url": "https://news.ycombinator.com/",
+        "use": "The monthly thread where people offer their work (Hacker News API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-who-wants-to-be-hired-links": [
+      {
+        "id": "ld-hacker-news-who-wants-to-be-hired-links-4007-2",
+        "name": "Hacker News: Who wants to be hired?: website and links",
+        "url": "https://news.ycombinator.com/",
+        "use": "Open Hacker News: Who wants to be hired? in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-linkedin-posts-links": [
+      {
+        "id": "ld-linkedin-posts-links-4008-2",
+        "name": "LinkedIn posts: website and links",
+        "url": "https://www.linkedin.com/feed/",
+        "use": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-x-twitter-posts-links": [
+      {
+        "id": "ld-x-twitter-posts-links-4009-2",
+        "name": "X (Twitter) posts: website and links",
+        "url": "https://x.com/search?q=hiring%20freelancer",
+        "use": "Not read: X forbids automated reading",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-reddit-r-forhire-links": [
+      {
+        "id": "ld-reddit-r-forhire-links-4010-2",
+        "name": "Reddit: r/forhire: website and links",
+        "url": "https://www.reddit.com/r/forhire/",
+        "use": "Not read: Reddit's robots.txt forbids automated reading",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-bounty": [
+      {
+        "id": "ld-github-issues-labelled-bounty-4011-1",
+        "name": "GitHub: issues labelled bounty: latest leads",
+        "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+        "use": "Open issues with a bounty label, newest first (GitHub API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-bounty-links": [
+      {
+        "id": "ld-github-issues-labelled-bounty-links-4011-2",
+        "name": "GitHub: issues labelled bounty: website and links",
+        "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+        "use": "Open GitHub: issues labelled bounty in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-paid": [
+      {
+        "id": "ld-github-issues-labelled-paid-4012-1",
+        "name": "GitHub: issues labelled paid: latest leads",
+        "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+        "use": "Open issues labelled paid, newest first (GitHub API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-paid-links": [
+      {
+        "id": "ld-github-issues-labelled-paid-links-4012-2",
+        "name": "GitHub: issues labelled paid: website and links",
+        "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+        "use": "Open GitHub: issues labelled paid in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-algora-links": [
+      {
+        "id": "ld-algora-links-4013-2",
+        "name": "Algora: website and links",
+        "url": "https://algora.io/bounties",
+        "use": "Not read: the bounty pages are drawn by scripts",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-techcrunch-startups": [
+      {
+        "id": "ld-techcrunch-startups-4014-1",
+        "name": "TechCrunch: Startups: latest leads",
+        "url": "https://techcrunch.com/category/startups/",
+        "use": "Startup news and funding rounds",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-techcrunch-startups-links": [
+      {
+        "id": "ld-techcrunch-startups-links-4014-2",
+        "name": "TechCrunch: Startups: website and links",
+        "url": "https://techcrunch.com/category/startups/",
+        "use": "Open TechCrunch: Startups in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-crunchbase-news": [
+      {
+        "id": "ld-crunchbase-news-4015-1",
+        "name": "Crunchbase News: latest leads",
+        "url": "https://news.crunchbase.com/",
+        "use": "Funding rounds and launches",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-crunchbase-news-links": [
+      {
+        "id": "ld-crunchbase-news-links-4015-2",
+        "name": "Crunchbase News: website and links",
+        "url": "https://news.crunchbase.com/",
+        "use": "Open Crunchbase News in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-yourstory": [
+      {
+        "id": "ld-yourstory-4016-1",
+        "name": "YourStory: latest leads",
+        "url": "https://yourstory.com/",
+        "use": "Indian startup news and funding",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-yourstory-links": [
+      {
+        "id": "ld-yourstory-links-4016-2",
+        "name": "YourStory: website and links",
+        "url": "https://yourstory.com/",
+        "use": "Open YourStory in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-inc42": [
+      {
+        "id": "ld-inc42-4017-1",
+        "name": "Inc42: latest leads",
+        "url": "https://inc42.com/",
+        "use": "Indian startup funding",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-inc42-links": [
+      {
+        "id": "ld-inc42-links-4017-2",
+        "name": "Inc42: website and links",
+        "url": "https://inc42.com/",
+        "use": "Open Inc42 in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-show-hn": [
+      {
+        "id": "ld-hacker-news-show-hn-4018-1",
+        "name": "Hacker News: Show HN: latest leads",
+        "url": "https://news.ycombinator.com/show",
+        "use": "New products shown by their makers (Hacker News API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-show-hn-links": [
+      {
+        "id": "ld-hacker-news-show-hn-links-4018-2",
+        "name": "Hacker News: Show HN: website and links",
+        "url": "https://news.ycombinator.com/show",
+        "use": "Open Hacker News: Show HN in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-product-hunt-links": [
+      {
+        "id": "ld-product-hunt-links-4019-2",
+        "name": "Product Hunt: website and links",
+        "url": "https://www.producthunt.com/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
     ]
   }
 }

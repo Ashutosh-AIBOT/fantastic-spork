@@ -1,0 +1,7 @@
+{
+  "name": "Himalayas",
+  "url": "https://himalayas.app/jobs",
+  "kind": "api",
+  "ref": "himalayas",
+  "use": "Remote jobs with pay and timezone (public API)"
+}

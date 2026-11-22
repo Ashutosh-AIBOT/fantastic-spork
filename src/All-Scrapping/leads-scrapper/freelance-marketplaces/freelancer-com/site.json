@@ -1,0 +1,7 @@
+{
+  "name": "Freelancer.com",
+  "url": "https://www.freelancer.com/jobs/",
+  "kind": "api",
+  "ref": "freelancer",
+  "use": "New projects with their budget (public projects API)"
+}

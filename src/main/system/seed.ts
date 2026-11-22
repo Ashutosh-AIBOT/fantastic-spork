@@ -13,6 +13,8 @@ export interface SeedIds { company: (group: number) => string; profile: (group: 
 export const DOMAINS_LORD_IDS: SeedIds = { company: systemCompanyId, profile: systemProfileId, observer: (g) => `sys-ob-${pad(g, 2)}` }
 export const LEADERS_IDS: SeedIds = { company: (g) => `sys-co-wl-${pad(g, 2)}`, profile: (_g, d) => `sys-pr-wl-${pad(d, 4)}`, observer: (g) => `sys-ob-wl-${pad(g, 2)}` }
 
+export const JOBS_IDS: SeedIds = { company: (g) => `sys-co-jb-${pad(g, 2)}`, profile: (_g, d) => `sys-pr-jb-${pad(d, 4)}`, observer: (g) => `sys-ob-jb-${pad(g, 2)}` }
+export const LEADS_IDS: SeedIds = { company: (g) => `sys-co-ld-${pad(g, 2)}`, profile: (_g, d) => `sys-pr-ld-${pad(d, 4)}`, observer: (g) => `sys-ob-ld-${pad(g, 2)}` }
 export const COMPANIES_IDS: SeedIds = { company: (g) => `sys-co-wc-${pad(g, 2)}`, profile: (_g, d) => `sys-pr-wc-${pad(d, 4)}`, observer: (g) => `sys-ob-wc-${pad(g, 2)}` }
 
 export interface SystemStores {

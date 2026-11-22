@@ -1,0 +1,7 @@
+{
+  "name": "Jobicy",
+  "url": "https://jobicy.com/",
+  "kind": "api",
+  "ref": "jobicy",
+  "use": "Remote jobs (public API)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Working Nomads",
+  "url": "https://www.workingnomads.com/jobs",
+  "kind": "api",
+  "ref": "workingnomads",
+  "use": "Remote jobs (public API)"
+}

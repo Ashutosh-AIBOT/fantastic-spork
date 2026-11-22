@@ -1,0 +1,7 @@
+{
+  "name": "Arbeitnow",
+  "url": "https://www.arbeitnow.com/",
+  "kind": "api",
+  "ref": "arbeitnow",
+  "use": "Jobs in Europe, many remote (public API)"
+}

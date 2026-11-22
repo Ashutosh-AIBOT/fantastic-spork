@@ -23487,6 +23487,554 @@
         "windowEndHour": 22
       },
       "note": "Official Wikimedia page-views API"
+    },
+    "jb-remote-ok": {
+      "note": "Remote jobs, newest first (official API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-remote-ok-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-remotive": {
+      "note": "Remote jobs by category (public API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-remotive-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-we-work-remotely": {
+      "note": "Remote jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-we-work-remotely-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-himalayas": {
+      "note": "Remote jobs with pay and timezone (public API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-himalayas-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-jobicy": {
+      "note": "Remote jobs (public API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-jobicy-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-working-nomads": {
+      "note": "Remote jobs (public API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-working-nomads-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-arbeitnow": {
+      "note": "Jobs in Europe, many remote (public API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-arbeitnow-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-stripe": {
+      "note": "Open roles at Stripe",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-stripe-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-airbnb": {
+      "note": "Open roles at Airbnb",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-airbnb-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-cloudflare": {
+      "note": "Open roles at Cloudflare",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-cloudflare-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-datadog": {
+      "note": "Open roles at Datadog",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-datadog-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-coinbase": {
+      "note": "Open roles at Coinbase",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-coinbase-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-pinterest": {
+      "note": "Open roles at Pinterest",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-pinterest-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-reddit": {
+      "note": "Open roles at Reddit",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-reddit-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-figma": {
+      "note": "Open roles at Figma",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-figma-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-robinhood": {
+      "note": "Open roles at Robinhood",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-robinhood-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-discord": {
+      "note": "Open roles at Discord",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-discord-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-instacart": {
+      "note": "Open roles at Instacart",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-instacart-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-lyft": {
+      "note": "Open roles at Lyft",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-lyft-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-twilio": {
+      "note": "Open roles at Twilio",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-twilio-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-okta": {
+      "note": "Open roles at Okta",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-okta-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-mongodb": {
+      "note": "Open roles at MongoDB",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-mongodb-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-gitlab": {
+      "note": "Open roles at GitLab",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-gitlab-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-anthropic": {
+      "note": "Open roles at Anthropic",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-anthropic-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-spotify": {
+      "note": "Open roles at Spotify",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-spotify-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-palantir": {
+      "note": "Open roles at Palantir",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-palantir-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-openai": {
+      "note": "Open roles at OpenAI",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-openai-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-notion": {
+      "note": "Open roles at Notion",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-notion-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-ramp": {
+      "note": "Open roles at Ramp",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-ramp-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-linear": {
+      "note": "Open roles at Linear",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-linear-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-supabase": {
+      "note": "Open roles at Supabase",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-supabase-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-ashby": {
+      "note": "Open roles at Ashby",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-ashby-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-hacker-news-who-is-hiring": {
+      "note": "The monthly \"Who is hiring?\" thread (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-hacker-news-who-is-hiring-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-y-combinator-work-at-a-startup-links": {
+      "reason": "Startup jobs from Y Combinator companies (needs a login to read)"
+    },
+    "jb-wellfound-links": {
+      "reason": "Startup jobs (answers automated requests with a challenge)"
+    },
+    "jb-product-hunt-jobs-links": {
+      "reason": "Jobs at new products (not read)"
+    },
+    "jb-internshala": {
+      "note": "Internships and fresher jobs in India (listing page)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-internshala-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "jb-naukri-links": {
+      "reason": "India's largest portal: needs your login, so it is read by the Naukri suite (Add Power), not here"
+    },
+    "jb-linkedin-jobs-links": {
+      "reason": "Not read: LinkedIn's robots.txt forbids all automated reading"
+    },
+    "jb-indeed-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "jb-glassdoor-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "jb-foundit-monster-india-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "jb-instahyre-links": {
+      "reason": "Not read: needs a login"
+    },
+    "jb-shine-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-freelancer-com": {
+      "note": "New projects with their budget (public projects API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-freelancer-com-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-upwork-links": {
+      "reason": "Not read: Upwork shows a human check and its terms forbid scraping"
+    },
+    "ld-fiverr-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-peopleperhour-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-guru-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-toptal-links": {
+      "reason": "Not read: clients are matched after an application"
+    },
+    "ld-hacker-news-freelancer-seeking-freelancer": {
+      "note": "The monthly thread where people post work they need done (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-freelancer-seeking-freelancer-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-hacker-news-who-wants-to-be-hired": {
+      "note": "The monthly thread where people offer their work (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-who-wants-to-be-hired-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-linkedin-posts-links": {
+      "reason": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login"
+    },
+    "ld-x-twitter-posts-links": {
+      "reason": "Not read: X forbids automated reading"
+    },
+    "ld-reddit-r-forhire-links": {
+      "reason": "Not read: Reddit's robots.txt forbids automated reading"
+    },
+    "ld-github-issues-labelled-bounty": {
+      "note": "Open issues with a bounty label, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-bounty-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-github-issues-labelled-paid": {
+      "note": "Open issues labelled paid, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-paid-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-algora-links": {
+      "reason": "Not read: the bounty pages are drawn by scripts"
+    },
+    "ld-techcrunch-startups": {
+      "note": "Startup news and funding rounds",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://techcrunch.com/category/startups/feed/"
+    },
+    "ld-techcrunch-startups-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-crunchbase-news": {
+      "note": "Funding rounds and launches",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://news.crunchbase.com/feed/"
+    },
+    "ld-crunchbase-news-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-yourstory": {
+      "note": "Indian startup news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://yourstory.com/feed"
+    },
+    "ld-yourstory-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-inc42": {
+      "note": "Indian startup funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://inc42.com/feed/"
+    },
+    "ld-inc42-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-hacker-news-show-hn": {
+      "note": "New products shown by their makers (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-show-hn-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-product-hunt-links": {
+      "reason": "Not read: shows a human check to automated requests"
     }
   }
 }

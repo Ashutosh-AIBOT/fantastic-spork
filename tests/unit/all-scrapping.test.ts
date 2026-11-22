@@ -82,10 +82,10 @@ describe('the folder tree the Add Power page shows', () => {
     expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
     expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control'])
   })
-  it('every folder says what it is for; every power it carries is a real suite, domain or field (129: 5 suites, 101 domains, 23 fields)', () => {
+  it('every folder says what it is for; every power it carries is a real suite, domain or field (138: 5 suites, 101 domains, 23 fields, 9 job and lead workspaces)', () => {
     const missing: string[] = []; const walkNode = (n: typeof ROOT, path: string): void => { if (!n.p && n.n !== 'All-Scrapping') missing.push(path); (n.c ?? []).forEach((c) => walkNode(c, `${path}/${c.n}`)) }
     walkNode(ROOT, ''); expect(missing.slice(0, 5)).toEqual([])
-    const ids = powersIn(ROOT); expect(ids).toHaveLength(129)
+    const ids = powersIn(ROOT); expect(ids).toHaveLength(138)
     for (const id of ids) expect(Boolean(suiteRegistry.get(id)) || isCatalogPower(id), id).toBe(true)
   })
   it('a suite is one item of the page: slack has its power and no main, renderer, shared or files listed, and no code folder is shown anywhere', () => {

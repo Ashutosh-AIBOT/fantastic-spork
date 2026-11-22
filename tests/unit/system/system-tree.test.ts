@@ -8,7 +8,7 @@ describe('system ids', () => {
     expect(cleanSection('3. YouTube and video trends')).toBe('YouTube and video trends')
     expect(systemCardId(3, '📰 News and magazines')).toBe('sys-003-news-and-magazines'); expect(isSystemCardId('sys-003-x')).toBe(true); expect(isSystemCardId('proj-1')).toBe(false)
   })
-  it('has Domains-Lord, World Leaders and World Companies ready', () => { expect(SYSTEM_USERS.map((u) => [u.id, u.ready])).toEqual([['domains-lord', true], ['world-leaders', true], ['world-companies', true]]) })
+  it('has the five system users ready', () => { expect(SYSTEM_USERS.map((u) => [u.id, u.ready])).toEqual([['domains-lord', true], ['world-leaders', true], ['world-companies', true], ['jobs-scrapper', true], ['leads-scrapper', true]]) })
 })
 
 describe('Domains-Lord', () => {

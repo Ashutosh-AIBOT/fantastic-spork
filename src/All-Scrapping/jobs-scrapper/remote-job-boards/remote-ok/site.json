@@ -1,0 +1,7 @@
+{
+  "name": "Remote OK",
+  "url": "https://remoteok.com/",
+  "kind": "api",
+  "ref": "remoteok",
+  "use": "Remote jobs, newest first (official API)"
+}

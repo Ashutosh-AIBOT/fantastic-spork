@@ -1,0 +1,7 @@
+{
+  "name": "LinkedIn Jobs",
+  "url": "https://www.linkedin.com/jobs/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Not read: LinkedIn's robots.txt forbids all automated reading"
+}

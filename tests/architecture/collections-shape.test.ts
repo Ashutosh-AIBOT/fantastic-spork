@@ -47,9 +47,11 @@ const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
  * checks are relaxed, and only for the exact paths below.
  */
 const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper']
-const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/website-control', 'jobs-scrapper/shared-jobportal', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
+const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/website-control', 'jobs-scrapper/shared-jobportal', 'jobs-scrapper/shared-job-readers', 'leads-scrapper/shared-lead-readers', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
+/** A workspace folder of the Jobs or Leads Scrapper: generated data with a workspace.json, not a suite. */
+const isBoardWorkspace = (p: string): boolean => { const [g, w] = p.split('/'); return (g === 'jobs-scrapper' || g === 'leads-scrapper') && Boolean(w) && existsSync(join(ALL, g, w, 'workspace.json')) }
 const isScraperSupport = (p: string): boolean =>
-  SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/')) || /^domains-scrapper\/\d{2}-/.test(p) // the group folders of the 100 domains (data, not suites)
+  SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/')) || /^domains-scrapper\/\d{2}-/.test(p) || isBoardWorkspace(p) // the group folders of the 100 domains and the workspaces of the Jobs and Leads Scrapper (data, not suites)
 
 describe('registry.json', () => {
   it('is valid', () => expect(validateRegistry(registry)).toEqual([]))

@@ -24,5 +24,12 @@ export function loadLeaders(file: string = fileOf('world-leaders.json')): Leader
 }
 /** The researched companies of World Companies (the same shape: a field is an industry, a person is a company). */
 export const loadCompanies = (file: string = fileOf('world-companies.json')): LeadersFile => loadLeaders(file)
+/** The websites of the Jobs Scrapper and the Leads Scrapper (the same shape: a field is a kind of source, a person is a website). */
+export const loadJobs = (file: string = fileOf('world-jobs.json')): LeadersFile => loadLeaders(file)
+export const loadLeads = (file: string = fileOf('world-leads.json')): LeadersFile => loadLeaders(file)
+/** How each website of the Jobs / Leads Scrapper is read: its name, kind (api, feed, ats, link), reader name or feed address (`ref`) and page. */
+export interface BoardSiteRec { name: string; kind: string; ref: string; url: string }
+export const jobSites = (): Record<string, BoardSiteRec> => loadJobs().people as unknown as Record<string, BoardSiteRec>
+export const leadSites = (): Record<string, BoardSiteRec> => loadLeads().people as unknown as Record<string, BoardSiteRec>
 /** The data of a website by the start of its id: `wl-` World Leaders, `wc-` World Companies. */
 export const dataOf = (prefix: string): LeadersFile => (prefix === 'wc' ? loadCompanies() : loadLeaders())

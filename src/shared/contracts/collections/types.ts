@@ -5,7 +5,7 @@ import type { TraceEvent, TraceOutcome } from '../../trace'
 export type CollectionsResult<T> = { ok: true; value: T } | { ok: false; error: string }
 
 /** The section of the Add Power page a power belongs to: a suite group, the 100 domains, or a field of world leaders. */
-export type PowerGroup = SuiteGroup | 'domains' | 'world-leaders'
+export type PowerGroup = SuiteGroup | 'domains' | 'world-leaders' | 'jobs' | 'leads'
 
 /** One suite, domain or field of leaders as the Add Power page shows it. */
 export interface PowerRow {

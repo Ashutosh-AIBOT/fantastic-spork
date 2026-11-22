@@ -11,6 +11,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CATEGORIES } from './data/world-leaders.mjs'
 import { COMPANY_DOMAINS } from './data/world-companies.mjs'
+import { JOB_WORKSPACES } from './data/world-jobs.mjs'
+import { LEAD_WORKSPACES } from './data/world-leads.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ALL = join(ROOT, 'src/All-Scrapping')
@@ -97,6 +99,29 @@ export function renderCompanies(domains) {
   return files
 }
 
+/** The boards (Jobs Scrapper, Leads Scrapper): their workspaces and websites, which have a power each (`jobs-<workspace>`, `leads-<workspace>`) on the Add Power page. */
+const BOARD_ROOTS = [{ dir: 'jobs-scrapper', power: 'jobs', title: 'Jobs Scrapper', workspaces: JOB_WORKSPACES }, { dir: 'leads-scrapper', power: 'leads', title: 'Leads Scrapper', workspaces: LEAD_WORKSPACES }]
+const BOARD_KEYS = new Map(BOARD_ROOTS.map((b) => [b.dir, new Set(b.workspaces.map((w) => w.key))]))
+export function renderBoards() {
+  const files = {}; const catalog = []
+  for (const b of BOARD_ROOTS) {
+    const root = `src/All-Scrapping/${b.dir}`
+    for (const w of b.workspaces) {
+      const seen = new Set(); const sites = []
+      for (const x of w.sites) { const f = slug(x.name, 60); if (seen.has(f)) continue; seen.add(f); sites.push({ ...x, folder: f }) }
+      files[`${root}/${w.key}/AGENTS.md`] = agents(w.key, `${w.title} (${b.title}): ${w.about} ${sites.length} websites, one folder each. Add the whole workspace to a project card with the power ${b.power}-${w.key} on the Add Power page.`, ['Only public pages that allow automated reading are read; the others are links only, with the reason.', `Generated from \`scripts/data/world-${b.power}.mjs\` by \`scripts/gen-all-scrapping.mjs\`; edit the data file, not the folders.`], 'npx vitest run tests/unit/all-scrapping.test.ts')
+      files[`${root}/${w.key}/workspace.json`] = json({ key: w.key, title: w.title, about: w.about, websites: sites.length })
+      for (const x of sites) {
+        files[`${root}/${w.key}/${x.folder}/AGENTS.md`] = agents(x.name, `${x.name}: ${x.use}.`, ['Read only if it allows it; a link only otherwise.', 'Generated from the data file of the board.'], 'npx vitest run tests/unit/all-scrapping.test.ts')
+        files[`${root}/${w.key}/${x.folder}/site.json`] = json({ name: x.name, url: x.url, kind: x.kind, ref: x.ref, use: x.use })
+      }
+      catalog.push({ id: `${b.power}-${w.key}`, name: w.title, group: b.power, count: sites.length })
+    }
+  }
+  files['src/All-Scrapping/boards.generated.ts'] = HEADER + `export interface BoardPower { id: string; name: string; group: 'jobs' | 'leads'; count: number }\nexport const BOARD_POWERS: BoardPower[] = ${lines(catalog)}\n`
+  return files
+}
+
 /** One line of what a folder is for: the Purpose of its AGENTS.md, cut to a short sentence. */
 function purposeOf(dir) {
   const f = join(dir, 'AGENTS.md')
@@ -113,6 +138,7 @@ function powerOf(rel) {
   if (p[0] === 'jobs-scrapper' && p.length === 2 && p[1] === 'naukri') return p[1] // the Naukri suite lives in the jobs scrapper, a section of its own
   if (isDomainGroup(p) && p.length === 3) return `domain-${p[2].slice(0, 3)}`
   if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`
+  if (p.length === 2 && BOARD_KEYS.get(p[0])?.has(p[1])) return `${p[0] === 'jobs-scrapper' ? 'jobs' : 'leads'}-${p[1]}` // a workspace of the Jobs or Leads Scrapper
   return undefined
 }
 /** Folders that hold a family's own code, not something to switch on: never shown on the Add Power page. */
@@ -128,13 +154,14 @@ export function scanTree(dir = ALL, rel = '') {
   const p = rel.split('/')
   let purpose = purposeOf(dir)
   if (p[0] === 'world-leaders' && p.length === 3 && existsSync(join(dir, 'person.json'))) { const c = JSON.parse(readFileSync(join(dir, 'person.json'), 'utf8')); purpose = `${c.role}${c.country ? ` · ${c.country}` : ''}` }
+  if (p.length === 3 && BOARD_KEYS.get(p[0])?.has(p[1]) && existsSync(join(dir, 'site.json'))) purpose = JSON.parse(readFileSync(join(dir, 'site.json'), 'utf8')).use
   if (p[0] === 'worldcompanies' && p.length === 3 && existsSync(join(dir, 'company.json'))) { const c = JSON.parse(readFileSync(join(dir, 'company.json'), 'utf8')); purpose = `${c.about}${c.country ? ` · ${c.country}` : ''}` }
   if (isDomainGroup(p) && p.length === 3 && existsSync(join(dir, 'domain.json'))) { const c = JSON.parse(readFileSync(join(dir, 'domain.json'), 'utf8')); purpose = `${c.group} · ${c.sources} sources` }
   if (purpose) node.p = purpose
   const pw = powerOf(rel); if (pw) node.pw = pw
   if (existsSync(join(dir, 'suite.json'))) { const m = JSON.parse(readFileSync(join(dir, 'suite.json'), 'utf8')); if (Array.isArray(m.provides)) node.i = { provides: m.provides, permissions: Array.isArray(m.permissions) ? m.permissions : [] } }
   const entries = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => !e.name.startsWith('.') && e.name !== 'node_modules') : []
-  const leafData = ((p[0] === 'world-leaders' || p[0] === 'worldcompanies') && p.length >= 3) || (isDomainGroup(p) && p.length >= 3) || (p[0] === 'countries-scrapper' && p[1] === 'countries')
+  const leafData = ((p[0] === 'world-leaders' || p[0] === 'worldcompanies') && p.length >= 3) || (p.length >= 3 && Boolean(BOARD_KEYS.get(p[0])?.has(p[1]))) || (isDomainGroup(p) && p.length >= 3) || (p[0] === 'countries-scrapper' && p[1] === 'countries')
   // A suite (or a website's scraper, or a card) is one item of the page: its code folders (main, renderer, shared, tests) and files are not listed.
   const isItem = ['suite.json', 'site.json', 'card.json'].some((f) => existsSync(join(dir, f)))
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
@@ -156,7 +183,7 @@ const owned = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true
 
 export function currentFiles() {
   const domains = JSON.parse(readFileSync(join(ROOT, 'src/shared/domains.json'), 'utf8'))
-  return { ...render(domains, withResearch(CATEGORIES, 'leaders'), websitesByDomain()), ...renderCompanies(withResearch(COMPANY_DOMAINS, 'companies')) }
+  return { ...render(domains, withResearch(CATEGORIES, 'leaders'), websitesByDomain()), ...renderCompanies(withResearch(COMPANY_DOMAINS, 'companies')), ...renderBoards() }
 }
 
 /**
@@ -209,6 +236,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   clean('src/All-Scrapping/domains-scrapper', (name) => /^\d{2}-/.test(name) || name === 'domains')
   clean('src/All-Scrapping/world-leaders', () => true)
   clean('src/All-Scrapping/worldcompanies', () => true)
+  // The jobs and leads folders also hold code folders: only a workspace folder (it has workspace.json) that is no longer in the data file is removed
+  for (const b of BOARD_ROOTS) for (const d of owned(join(ROOT, 'src/All-Scrapping', b.dir))) if (d.isDirectory() && existsSync(join(ROOT, 'src/All-Scrapping', b.dir, d.name, 'workspace.json')) && !BOARD_KEYS.get(b.dir).has(d.name)) { stale++; if (!check) rmSync(join(ROOT, 'src/All-Scrapping', b.dir, d.name), { recursive: true }) }
   // the tree is read last, after stale folders were removed, so it matches the disk
   const treeOut = join(ROOT, TREE_FILE)
   if (!existsSync(treeOut) || readFileSync(treeOut, 'utf8') !== treeText()) { stale++; if (!check) writeFileSync(treeOut, treeText()) }

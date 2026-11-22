@@ -1,0 +1,7 @@
+{
+  "name": "GitHub: issues labelled bounty",
+  "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+  "kind": "api",
+  "ref": "github-bounty",
+  "use": "Open issues with a bounty label, newest first (GitHub API)"
+}

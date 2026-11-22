@@ -1,0 +1,7 @@
+{
+  "name": "Hacker News: Show HN",
+  "url": "https://news.ycombinator.com/show",
+  "kind": "api",
+  "ref": "hn-show",
+  "use": "New products shown by their makers (Hacker News API)"
+}

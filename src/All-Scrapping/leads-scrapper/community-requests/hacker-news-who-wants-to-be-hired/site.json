@@ -1,0 +1,7 @@
+{
+  "name": "Hacker News: Who wants to be hired?",
+  "url": "https://news.ycombinator.com/",
+  "kind": "api",
+  "ref": "hn-wants-hired",
+  "use": "The monthly thread where people offer their work (Hacker News API)"
+}
