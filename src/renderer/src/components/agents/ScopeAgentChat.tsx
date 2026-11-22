@@ -3,6 +3,7 @@ import type { AgentAnswer, AgentScope, AgentStep } from '../../../../shared/cont
 import { useAgentPages } from '../../lib/agent-pages'
 import { AgentStyles } from './AgentStyles'
 import { FormattedAnswer } from './FormattedAnswer'
+import { ToolCalls } from './ToolCalls'
 
 interface Msg { id: number; mine: boolean; text: string; ai?: boolean; answer?: AgentAnswer }
 const NONE: Msg[] = []
@@ -53,6 +54,7 @@ export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onRes
                 <div key={m.id} className="pa-row agent">
                   <span className="pa-mark" aria-hidden>{MARK[scope]}</span>
                   <div className="pa-reply" data-testid="msg-agent" onClick={() => m.answer && onActive?.(m.answer)}>
+                    {m.answer ? <ToolCalls answer={m.answer} /> : null}
                     <FormattedAnswer text={m.text} />
                     <div className="pa-actions">
                       {m.answer?.traceId !== undefined ? <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>Show information</button> : null}

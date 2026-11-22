@@ -54,17 +54,17 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
     return (
       <CxShell top={top} label="Profile dashboard" testId="profile-agent-page" rightOpen={rightOpen}
         left={<>
-          <div className="cx-brand"><span className="pa-mark big" aria-hidden>{chosen ? 'C' : 'P'}</span><span>{info?.name ?? '…'}<small>{info?.workspace || 'Profile'}</small></span></div>
+          <div className="cx-brand"><span className="pa-mark big" aria-hidden>{chosen ? 'C' : 'P'}</span><span>Xomni · {info?.name ?? '…'}<small><span className="pa-code">{chosen?.code ?? info?.code ?? ''}</span>{info?.workspace || 'Profile'}{chosen ? ` › ${chosen.section}` : ' › profile agent'}</small></span></div>
           <button type="button" className="cx-new" data-testid="new-chat" onClick={fresh}>+ New chat</button>
           <div className="cx-sec">Talk to</div>
           <div className="cx-list">
-            <button type="button" className={`cx-item${chosen ? '' : ' on'}`} data-testid="nav-profile" onClick={() => { setCard(null); fresh() }}><span>Profile agent (all cards)</span><small>{cards.length}</small></button>
-            {cards.map((c) => <button key={c.id} type="button" data-testid="dash-card" className={`cx-item${card === c.id ? ' on' : ''}`} onClick={() => { setCard(card === c.id ? null : c.id); setSession((n) => n + 1); setSeed(null); setAnswerNow(null) }}><span><span className={`pa-dot ${c.key}`} />{c.section}</span><small>{c.sites || ''}</small></button>)}
+            <button type="button" className={`cx-item${chosen ? '' : ' on'}`} data-testid="nav-profile" onClick={() => { setCard(null); fresh() }}><span><span className="pa-code">{info?.code ?? ''}</span>Profile agent (all cards)</span><small>{cards.length}</small></button>
+            {cards.map((c) => <button key={c.id} type="button" data-testid="dash-card" className={`cx-item${card === c.id ? ' on' : ''}`} onClick={() => { setCard(card === c.id ? null : c.id); setSession((n) => n + 1); setSeed(null); setAnswerNow(null) }}><span><span className={`pa-dot ${c.key}`} /><span className="pa-code">{c.code ?? ''}</span>{c.section}</span><small>{c.sites || ''}</small></button>)}
           </div>
           <div className="cx-sec">Recents</div>
           <RecentChats scope={scope} id={id} version={version} onOpen={openPast} />
         </>}
-        title={<span data-testid="profile-agent-title">{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
+        title={<span data-testid="profile-agent-title">{info?.workspace ? `${info.workspace} › ` : ''}{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
         actions={<>{switcher}<button type="button" className="pa-x cx-only-narrow" onClick={() => setRightOpen((v) => !v)}>{rightOpen ? 'Hide sources' : 'Sources'}</button><button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button></>}
         right={<AnswerSources answer={answerNow} />}>
         {error ? <p role="alert" style={{ color: 'var(--pa-bad)' }}>{error}</p> : null}

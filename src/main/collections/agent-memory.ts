@@ -21,6 +21,7 @@ export class AgentMemory {
       CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5(text, scope UNINDEXED, id UNINDEXED, tokenize = 'porter unicode61');
       CREATE TABLE IF NOT EXISTS stats (day TEXT NOT NULL, scope TEXT NOT NULL, id TEXT NOT NULL, json TEXT NOT NULL, PRIMARY KEY (day, scope, id));
       CREATE TABLE IF NOT EXISTS traces (n INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, scope TEXT NOT NULL, id TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL, json TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS codes (scope TEXT NOT NULL, id TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (scope, id));
       CREATE INDEX IF NOT EXISTS traces_by_agent ON traces (scope, id, n);`)
   }
   /** Stores what an agent knows about itself; the same text again changes nothing. */
@@ -41,6 +42,12 @@ export class AgentMemory {
     const want = new Set(among.map((a) => `${a.scope}|${a.id}`)); const out: Array<AgentRef & { score: number }> = []
     for (const r of this.db.prepare('SELECT scope, id, bm25(docs_fts) AS r FROM docs_fts WHERE docs_fts MATCH ? ORDER BY r LIMIT 500').all(match) as Array<{ scope: string; id: string; r: number }>) if (want.has(`${r.scope}|${r.id}`)) out.push({ scope: r.scope, id: r.id, score: Math.round(-r.r * 1000) / 1000 })
     return out
+  }
+  /** The number of an agent among the agents of its level: given the first time it is seen, from 1 up, and never changed or reused (a new workspace is the next number). */
+  number(scope: string, id: string): number {
+    const old = this.db.prepare('SELECT n FROM codes WHERE scope = ? AND id = ?').get(scope, id) as { n: number } | undefined; if (old) return old.n
+    const next = ((this.db.prepare('SELECT MAX(n) AS m FROM codes WHERE scope = ?').get(scope) as { m: number | null }).m ?? 0) + 1
+    this.db.prepare('INSERT INTO codes (scope, id, n) VALUES (?, ?, ?)').run(scope, id, next); return next
   }
   /** One count record for the agent today (the last one of the day stays). */
   stat(scope: string, id: string, data: Record<string, number>, day = new Date().toISOString().slice(0, 10)): void {

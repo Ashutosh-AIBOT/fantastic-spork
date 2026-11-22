@@ -53,7 +53,7 @@ describe('agent hub', () => {
   it('info lists the cards with the key each uses, the workspaces under the planet, and the counts day by day', async () => {
     const hub = base({ keyLevel: async (id) => (id === 'c1' ? 'card' : 'global') })
     expect(ok(await hub.info({ scope: 'profile', id: 'p-crime' }))).toMatchObject({ name: 'Crime and safety', workspace: 'India', cards: [{ id: 'c1', key: 'card', sites: 10 }, { id: 'c2', key: 'global' }] })
-    const p = ok(await hub.info({ scope: 'planet', id: 'earth' })); expect(p.workspaces).toEqual([{ id: 'w-in', name: 'India', profiles: 2, cards: 4 }, { id: 'w-other', name: 'Other', profiles: 1, cards: 1 }]); expect(p.history![0]).toMatchObject({ workspaces: 2, cards: 5 })
+    const p = ok(await hub.info({ scope: 'planet', id: 'earth' })); expect(p.workspaces).toEqual([{ id: 'w-in', name: 'India', code: 'O11', profiles: 2, cards: 4 }, { id: 'w-other', name: 'Other', code: 'O12', profiles: 1, cards: 1 }]); expect(p.history![0]).toMatchObject({ workspaces: 2, cards: 5 })
   })
   it('a link the agents did not give is removed from the written answer; the ones they gave stay', () => {
     const known = '▸ Crime\n- Fire in Delhi https://www.thehindu.com/news/fire'
@@ -84,5 +84,13 @@ describe('agent hub', () => {
   })
   it('an agent counts only its own part: a workspace agent does not know the other workspaces', async () => {
     const a = ok(await base().ask({ scope: 'workspace', id: 'w-in', message: 'how many workspaces and cards' })); expect(a.answer).toBe('- **1 workspace**\n- **4 cards**')
+  })
+  it('every agent has a short code that never changes: X0 for the planet, O11, O12 for the Observers, P21, P22 for profiles, C31, C32 for cards; a new one gets the next number', async () => {
+    const live = [...cards]; const hub = base({ cards: async () => live })
+    const p = ok(await hub.info({ scope: 'planet', id: 'earth' })); expect(p.code).toBe('X0'); expect(p.workspaces!.map((w) => w.code).sort()).toEqual(['O11', 'O12'])
+    const w = ok(await hub.info({ scope: 'workspace', id: 'w-in' })); expect(w.code).toMatch(/^O1\d+$/); expect(w.profiles.map((x) => x.code).sort()).toEqual(['P21', 'P22']); expect(w.cards.map((c) => c.code)).toEqual(['C31', 'C32', 'C33', 'C34'])
+    live.unshift({ id: 'new', name: 'New', profileId: 'p-new', companyId: 'w-new' }) // a new workspace in front of the others does not renumber them
+    const again = ok(await hub.info({ scope: 'planet', id: 'earth' })); expect(again.workspaces!.find((x) => x.id === 'w-new')!.code).toBe('O13'); expect(again.workspaces!.find((x) => x.id === 'w-in')!.code).toBe(p.workspaces!.find((x) => x.id === 'w-in')!.code)
+    const a = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'what crime news is there' })); expect(a.steps[0]!.code).toBe(w.code); expect(a.steps[0]!.children![0]!.code).toBe('P21')
   })
 })
