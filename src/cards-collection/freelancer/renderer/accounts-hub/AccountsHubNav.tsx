@@ -1,6 +1,7 @@
 import { profileDisplayLabel } from '../../../../shared/types'
 
 import type { AccountsManagementModalCtx } from './useAccountsHub'
+import { PagedRows } from '../../../../renderer/src/components/PagedRows'
 
 export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.JSX.Element | null {
   const { globalProfiles, individualProfiles, activeSection, setActiveSection, selectedProfileId, setSelectedProfileId, profilesDropdownExpanded, setProfilesDropdownExpanded, allProjects } = c
@@ -21,7 +22,6 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
         <div style={{ fontSize: '11px', fontWeight: 650, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
           Navigation &amp; Scopes
         </div>
-      
         {/* 1. Observer Mode */}
         <button
           type="button"
@@ -116,7 +116,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
                   No individual profiles
                 </div>
               ) : (
-                individualProfiles.map((profile) => {
+                <PagedRows items={individualProfiles} from="first" pageSize={40}>{(profile) => {
                   const isSelected = activeSection === 'individual' && selectedProfileId === profile.id
                   const isSigned = profile.googleAuthStatus === 'signed-in'
                   const pProjects = allProjects.filter((p) => p.profileId === profile.id)
@@ -164,7 +164,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
                       </span>
                     </button>
                   )
-                })
+                }}</PagedRows>
               )}
             </div>
           )}

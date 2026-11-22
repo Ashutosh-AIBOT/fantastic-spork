@@ -1,0 +1,22 @@
+{
+ "name": "Affirm",
+ "role": "Buy now, pay later",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q139772279",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://affirm-app.com"
+ },
+ "timeline": [
+  {
+   "year": 2026,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q139772279"
+  }
+ ],
+ "facts": []
+}

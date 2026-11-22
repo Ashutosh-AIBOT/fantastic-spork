@@ -1,0 +1,28 @@
+{
+ "name": "Marqeta",
+ "role": "Card issuing platform",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q97498243",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://www.marqeta.com/"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Oakland",
+   "source": "https://www.wikidata.org/wiki/Q97498243"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: fintech",
+   "source": "https://www.wikidata.org/wiki/Q97498243"
+  }
+ ]
+}

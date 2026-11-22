@@ -1,0 +1,37 @@
+{
+ "name": "SoFi",
+ "role": "Online bank and lender",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q17020720",
+ "wikipedia": "SoFi",
+ "about": "SoFi Technologies, Inc. is an American financial technology company. Founded in 2011 by Stanford University graduates as a student loan refinancier, it operates a direct bank serving retail customers and businesses. SoFi is the largest U.S.-based online lender, and has over 17 million customers as of 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/SoFi",
+ "handles": {
+  "website": "http://sofi.com/",
+  "x": "SoFi",
+  "instagram": "sofi",
+  "facebook": "SoFi"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q17020720"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (SOFI)",
+   "source": "https://www.wikidata.org/wiki/Q17020720"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q17020720"
+  }
+ ]
+}

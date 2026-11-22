@@ -3,5 +3,7 @@
   "about": "Crypto exchange",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Kraken is a US-based cryptocurrency exchange, founded in 2011. It is the first cryptocurrency company to obtain a bank charter. In 2025, Kraken began allowing the trading of tokenized equities by non-US customers.",
+  "summarySource": "https://en.wikipedia.org/wiki/Kraken_(cryptocurrency_exchange)"
 }

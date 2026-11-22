@@ -3,5 +3,7 @@
   "about": "Card payments network",
   "country": "USA",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Visa Inc. is an American multinational payment card services corporation headquartered in San Francisco, California, United States. It facilitates electronic funds transfers worldwide, most commonly through Visa-branded credit cards, debit cards and prepaid cards.",
+  "summarySource": "https://en.wikipedia.org/wiki/Visa_Inc."
 }

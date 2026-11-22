@@ -1,0 +1,43 @@
+{
+ "name": "Maxar Technologies",
+ "role": "Earth imaging and satellites",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q48791239",
+ "wikipedia": "Maxar Technologies",
+ "about": "Maxar Technologies Inc., was an American space technology company, specializing in geospatial intelligence, Earth observation, and on-orbit satellite servicing, satellite products, and related services. DigitalGlobe and MDA Holdings Company merged to become Maxar Technologies on October 5, 2017.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Maxar_Technologies",
+ "handles": {
+  "website": "https://www.maxar.com",
+  "x": "Maxar",
+  "instagram": "maxartechnologies",
+  "facebook": "maxartechnologies",
+  "linkedin": "maxar-technologies-ltd",
+  "youtubeChannelId": "UCPsjOe5fyZLN6ko3RwbBqYw"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "overview",
+   "title": "Founded in Westminster",
+   "source": "https://www.wikidata.org/wiki/Q48791239"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q48791239"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (MAXR)",
+   "source": "https://www.wikidata.org/wiki/Q48791239"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Toronto Stock Exchange (MAXR)",
+   "source": "https://www.wikidata.org/wiki/Q48791239"
+  }
+ ]
+}

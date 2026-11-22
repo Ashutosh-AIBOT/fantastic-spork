@@ -1,0 +1,21 @@
+{
+ "name": "Checkout.com",
+ "role": "Online payments",
+ "country": "UK",
+ "stage": "Late-stage",
+ "wikidata": "Q110815500",
+ "wikipedia": "Checkout.com",
+ "about": "Checkout.com is a financial technology company headquartered in London, United Kingdom. It provides payment processing services, operating as a payment gateway, acquirer, and processor for enterprise clients in sectors such as e-commerce, technology, and media. In 2022, It had a valuation of $40 billion making it the most valuable European fintech startup. Its clients include Netflix, eBay, Klarna, DocuSign, Uber Eats, Pinterest, Vinted, and ASOS.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Checkout.com",
+ "handles": {
+  "website": "https://www.checkout.com/"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Guillaume Pousaz",
+   "source": "https://www.wikidata.org/wiki/Q110815500"
+  }
+ ]
+}

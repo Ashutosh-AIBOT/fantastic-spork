@@ -1,0 +1,64 @@
+{
+ "name": "N26",
+ "role": "German digital bank",
+ "country": "Germany",
+ "stage": "Growth",
+ "wikidata": "Q27479372",
+ "wikipedia": "N26",
+ "about": "N26 Bank SE, doing business as N26, and formerly named Papayer GmbH, and Number26 GmbH, is a multinational German fintech and neobank company based in Berlin. N26 was founded in 2013 by Rocket Internet and operates in various European Union member states that are members of the Single Euro Payments Area (SEPA).",
+ "aboutSource": "https://en.wikipedia.org/wiki/N26",
+ "handles": {
+  "website": "https://n26.com/",
+  "x": "n26",
+  "instagram": "n26",
+  "facebook": "N26",
+  "linkedin": "n26",
+  "youtubeChannelId": "UCgSz2ISD8pguq5MXqU7h-XQ"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q27479372"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 700",
+   "source": "https://www.wikidata.org/wiki/Q27479372"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 200.9 million euro",
+   "source": "https://www.wikidata.org/wiki/Q27479372",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 1,500",
+   "source": "https://www.wikidata.org/wiki/Q27479372"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 120.4 million euro",
+   "source": "https://www.wikidata.org/wiki/Q27479372",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q27479372"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mobile banking",
+   "source": "https://www.wikidata.org/wiki/Q27479372"
+  }
+ ]
+}

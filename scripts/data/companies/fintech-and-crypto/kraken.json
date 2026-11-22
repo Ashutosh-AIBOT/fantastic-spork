@@ -1,0 +1,35 @@
+{
+ "name": "Kraken",
+ "role": "Crypto exchange",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q22906202",
+ "wikipedia": "Kraken (cryptocurrency exchange)",
+ "about": "Kraken is a US-based cryptocurrency exchange, founded in 2011. It is the first cryptocurrency company to obtain a bank charter. In 2025, Kraken began allowing the trading of tokenized equities by non-US customers.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kraken_(cryptocurrency_exchange)",
+ "handles": {
+  "website": "https://kraken.com/",
+  "x": "krakenfx",
+  "linkedin": "krakenfx"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q22906202"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jesse Powell",
+   "source": "https://www.wikidata.org/wiki/Q22906202"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: cryptocurrency industry",
+   "source": "https://www.wikidata.org/wiki/Q22906202"
+  }
+ ]
+}

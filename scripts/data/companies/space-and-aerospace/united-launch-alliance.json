@@ -1,0 +1,61 @@
+{
+ "name": "United Launch Alliance",
+ "role": "Atlas and Vulcan rockets",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q1236833",
+ "wikipedia": "United Launch Alliance",
+ "about": "United Launch Alliance, LLC (ULA) is an American launch service provider formed in December 2006 as a joint venture between Lockheed Martin Space and Boeing Defense, Space & Security. The company designs, assembles, sells and launches rockets. The company uses rocket engines, solid rocket boosters, and other components supplied by other companies.",
+ "aboutSource": "https://en.wikipedia.org/wiki/United_Launch_Alliance",
+ "handles": {
+  "website": "http://www.ulalaunch.com/",
+  "x": "ulalaunch",
+  "instagram": "ulalaunch",
+  "facebook": "ulalaunch",
+  "linkedin": "ulalaunch",
+  "youtubeChannelId": "UCnrGPRKAg1PgvuSHrRIl3jg"
+ },
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded in Centennial",
+   "source": "https://www.wikidata.org/wiki/Q1236833"
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Tory Bruno (2014–2025)",
+   "source": "https://www.wikidata.org/wiki/Q1236833"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1236833",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: aerospace engineering",
+   "source": "https://www.wikidata.org/wiki/Q1236833"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Boeing",
+   "source": "https://www.wikidata.org/wiki/Q1236833"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Lockheed Martin",
+   "source": "https://www.wikidata.org/wiki/Q1236833"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Vulcan",
+   "source": "https://www.wikidata.org/wiki/Q1236833"
+  }
+ ]
+}

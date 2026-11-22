@@ -3,5 +3,7 @@
   "about": "Online payments",
   "country": "UK",
   "stage": "Late-stage",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Checkout.com is a financial technology company headquartered in London, United Kingdom. It provides payment processing services, operating as a payment gateway, acquirer, and processor for enterprise clients in sectors such as e-commerce, technology, and media. Its clients include Netflix, eBay, Klarna, DocuSign, Uber Eats, Pinterest, Vinted, and ASOS.",
+  "summarySource": "https://en.wikipedia.org/wiki/Checkout.com"
 }

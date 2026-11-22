@@ -1,0 +1,15 @@
+{
+ "name": "Upstart",
+ "role": "AI lending",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q934224",
+ "wikipedia": "Upstart (software)",
+ "about": "Upstart is a discontinued event-based replacement for the traditional init daemon—the method by which several Unix-like computer operating systems perform tasks when the computer is started. It was written by Scott James Remnant, a former employee of Canonical Ltd. In 2014, Upstart was placed in maintenance mode, and other init daemons, such as systemd, were recommended in place of Upstart. Ubuntu moved away from Upstart with the release of version 15.04  in favor of migrating to systemd. As of June 2024, there have been no updates released for Upstart since September 2014.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Upstart_(software)",
+ "handles": {
+  "website": "https://upstart.ubuntu.com/"
+ },
+ "timeline": [],
+ "facts": []
+}

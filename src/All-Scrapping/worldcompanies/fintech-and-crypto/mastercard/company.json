@@ -3,5 +3,7 @@
   "about": "Card payments network",
   "country": "USA",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "Cirrus is a worldwide interbank network that provides cash to Mastercard cardholders. As a subsidiary of Mastercard, it connects all Mastercard's credit, debit, and prepaid cards, as well as ATM cards issued by various banks worldwide bearing the Mastercard/Maestro logo.",
+  "summarySource": "https://en.wikipedia.org/wiki/Cirrus_(interbank_network)"
 }

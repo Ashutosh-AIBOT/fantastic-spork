@@ -1,0 +1,29 @@
+{
+ "name": "Circle",
+ "role": "USDC stablecoin",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q2298308",
+ "wikipedia": "Circle (Finnish band)",
+ "about": "Circle is a Finnish experimental rock band formed in Pori in 1991. Their eclectic, ever-changing style has been associated with genres such as krautrock, heavy metal, progressive rock, and ambient. On some albums they have defined themselves as New Wave of Finnish Heavy Metal (NWOFHM).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Circle_(Finnish_band)",
+ "handles": {
+  "website": "http://www.circlefinland.com/",
+  "facebook": "circlefinland"
+ },
+ "timeline": [
+  {
+   "year": 1991,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q2298308"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jussi Lehtisalo",
+   "source": "https://www.wikidata.org/wiki/Q2298308"
+  }
+ ]
+}

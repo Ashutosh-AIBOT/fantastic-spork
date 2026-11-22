@@ -34,4 +34,6 @@ export interface LogFilter {
   category?: LogCategory | 'all'
   query?: string
   projectId?: string
+  /** Every card whose id starts with this (a user, a person or a company: `sys-1`, `sys-2000-`), for the log of one whole scope. */
+  projectPrefix?: string
 }

@@ -20,3 +20,14 @@ describe('repeated log lines', () => {
     expect(log.getProjectLogs('a')).toHaveLength(3); expect(log.getProjectLogs('b')).toHaveLength(1)
   })
 })
+
+describe('logs by scope', () => {
+  it('the log of one card, of one user or person (a card id prefix) and the global log are separate views of the same lines', () => {
+    const spy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
+    log.project('sys-1000-life-story', 'info', 'sync', 'a'); log.project('sys-1001-life-story', 'info', 'sync', 'b'); log.project('sys-2000-company-overview', 'info', 'sync', 'c'); log.info('global line')
+    spy.mockRestore()
+    expect(log.getRecent().length).toBe(4)
+    expect(log.getRecent({ projectPrefix: 'sys-1' }).map((e) => e.message)).toEqual(['a', 'b']); expect(log.getRecent({ projectPrefix: 'sys-2000-' }).map((e) => e.message)).toEqual(['c'])
+    expect(log.getRecent({ projectId: 'sys-1001-life-story' }).map((e) => e.message)).toEqual(['b']); expect(log.getRecent({ projectPrefix: 'sys-9' })).toEqual([])
+  })
+})

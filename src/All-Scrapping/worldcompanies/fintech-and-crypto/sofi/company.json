@@ -3,5 +3,7 @@
   "about": "Online bank and lender",
   "country": "USA",
   "stage": "Public",
-  "domain": "fintech-and-crypto"
+  "domain": "fintech-and-crypto",
+  "summary": "SoFi Technologies, Inc. is an American financial technology company. Founded in 2011 by Stanford University graduates as a student loan refinancier, it operates a direct bank serving retail customers and businesses.",
+  "summarySource": "https://en.wikipedia.org/wiki/SoFi"
 }

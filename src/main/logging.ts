@@ -169,6 +169,10 @@ export const log = {
     if (filter?.projectId && filter.projectId !== 'all') {
       list = list.filter((e) => e.projectId === filter.projectId)
     }
+    if (filter?.projectPrefix) {
+      const prefix = filter.projectPrefix
+      list = list.filter((e) => e.projectId?.startsWith(prefix))
+    }
     if (filter?.level && filter.level !== 'all') {
       list = list.filter((e) => e.level === filter.level)
     }

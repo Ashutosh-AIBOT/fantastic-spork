@@ -1,0 +1,71 @@
+{
+ "name": "Arianespace",
+ "role": "European rocket launches",
+ "country": "France",
+ "stage": "Late-stage",
+ "wikidata": "Q309867",
+ "wikipedia": "Arianespace",
+ "about": "Arianespace SA is a French company founded in March 1980 as the world's first commercial launch service provider. It operates the Ariane 6, a medium-to-heavy-lift rocket. Arianespace is a subsidiary of ArianeGroup, a joint venture between Airbus and Safran.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Arianespace",
+ "handles": {
+  "website": "https://www.arianespace.com/",
+  "x": "arianespace",
+  "instagram": "arianespace",
+  "linkedin": "arianespace_2",
+  "youtubeChannelId": "UCRn9F2D9j-t4A-HgudM7aLQ"
+ },
+ "timeline": [
+  {
+   "year": 1980,
+   "kind": "overview",
+   "title": "Founded in Évry-Courcouronnes",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chief executive: Stéphane Israël (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 300",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 220",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 180",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Frédéric d'Allest",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space transport",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: ArianeGroup",
+   "source": "https://www.wikidata.org/wiki/Q309867"
+  }
+ ]
+}
