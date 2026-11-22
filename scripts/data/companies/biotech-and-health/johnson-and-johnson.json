@@ -1,0 +1,451 @@
+{
+ "name": "Johnson & Johnson",
+ "role": "Medicines and medical devices",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q333718",
+ "wikipedia": "Johnson & Johnson",
+ "about": "Johnson & Johnson (J&J) is an American multinational pharmaceutical, biotechnology, and medical technologies corporation headquartered in New Brunswick, New Jersey. The company is ranked No. 42 on the 2026 Fortune 500 list of the largest United States corporations. In 2026, the company was ranked 43rd in the Forbes Global 2000. Along with Microsoft, Johnson & Johnson is one of only two U.S.-based companies that has a prime credit rating of AAA from S&P Global.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Johnson_%26_Johnson",
+ "handles": {
+  "website": "https://www.jnj.com",
+  "x": "JNJNews",
+  "instagram": "jnj",
+  "facebook": "jnj",
+  "linkedin": "johnson-&-johnson",
+  "youtubeChannelId": "UCg0sL-UssDXE2Ohk3Dfpz7g"
+ },
+ "timeline": [
+  {
+   "year": 1886,
+   "kind": "overview",
+   "title": "Founded in New Brunswick",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 61.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 10.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 63.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 12.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 61.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 12.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 61.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 13.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 65.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 9.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chief executive: Alex Gorsky (2012–2022)",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 67.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 10.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 71.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 13.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 74.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 16.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 70.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 15.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 71.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 16.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 133.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 76.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 81.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 15.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 82.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 15.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 157.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 82.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 14.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 174.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 93.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 430.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 20.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "team",
+   "title": "Chief executive: Joaquin Duato (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 94.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 17.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 85.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 35.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 88.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 14.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q333718",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 138,200",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Robert Wood Johnson I",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: James Wood Johnson",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Edward Mead Johnson",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: medical technology industry",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medical device",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (JNJ)",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alex Gorsky",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mary Beckerle",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Scott Davis",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Sir Ian Davis",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jennifer Doudna",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Marillyn Hewson",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Hubert Joly",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark McClellan",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Anne Mulcahy",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Charles Prince",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Eugene Washington",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Weinberger",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nadja West",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ron Williams",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Darius Adamczyk",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Joaquin Duato",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Paula Johnson",
+   "source": "https://www.wikidata.org/wiki/Q333718"
+  }
+ ]
+}

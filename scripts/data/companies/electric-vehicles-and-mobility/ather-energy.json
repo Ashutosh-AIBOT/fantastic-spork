@@ -1,0 +1,28 @@
+{
+ "name": "Ather Energy",
+ "role": "Indian electric scooters",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q24946444",
+ "wikipedia": "Ather Energy",
+ "about": "Ather Energy is an Indian electric two-wheeler manufacturer headquartered in Bengaluru. It was founded by Tarun Mehta and Swapnil Jain in 2013. It manufactures electric scooters, including the Ather 450 series and Ather Rizta. It has EV manufacturing facilities in Whitefield, Bangalore, and Hosur, Tamil Nadu. It has also established an electric vehicle charging network across India called Ather Grid.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ather_Energy",
+ "handles": {
+  "website": "https://www.atherenergy.com"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q24946444"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q24946444"
+  }
+ ]
+}

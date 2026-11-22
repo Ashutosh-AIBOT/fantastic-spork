@@ -1,0 +1,59 @@
+{
+ "name": "Calico",
+ "role": "Longevity research (Alphabet)",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q14932155",
+ "wikipedia": "Calico (company)",
+ "about": "Calico Life Sciences LLC is an American biotechnology company with a focus on the biology of aging, attempting to devise interventions that may enable people to lead longer and healthier lives. It is a subsidiary of Alphabet Inc.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Calico_(company)",
+ "handles": {
+  "website": "http://www.calicolabs.com/",
+  "x": "calico"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Google",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Arthur D. Levinson",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: ageing",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: health care",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Alphabet Inc.",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Arthur D. Levinson",
+   "source": "https://www.wikidata.org/wiki/Q14932155"
+  }
+ ]
+}

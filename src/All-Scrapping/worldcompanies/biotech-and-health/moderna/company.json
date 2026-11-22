@@ -3,5 +3,7 @@
   "about": "mRNA medicines and vaccines",
   "country": "USA",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Moderna, Inc. is an American pharmaceutical and biotechnology company based in Cambridge, Massachusetts, that focuses on RNA therapeutics, primarily mRNA vaccines. These vaccines use a copy of a molecule called messenger RNA (mRNA) to carry instructions for proteins to produce an immune response. The company's name is derived from the terms \"modified\", \"RNA\", and \"modern\".",
+  "summarySource": "https://en.wikipedia.org/wiki/Moderna"
 }

@@ -1,0 +1,494 @@
+{
+ "name": "Volkswagen Group",
+ "role": "Cars and trucks",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q156578",
+ "wikipedia": "Volkswagen Group",
+ "about": "Volkswagen Aktiengesellschaft, trading as Volkswagen Group, is a German multinational conglomerate automotive manufacturer headquartered in Wolfsburg, Lower Saxony, Germany. Since the late 2000s, it has been a publicly traded family business owned by Porsche SE, which in turn is half-owned but fully controlled by the Austrian-German Porsche-Piëch family. The company also offers financing, leasing, and fleet management services. In 2024, it was the world's second-largest automaker by sales. It has maintained the largest market share in Europe for over two decades. It ranked 11th in the 2024 Fortune Global 500 list of the world's largest companies. In 2024, Volkswagen Group was the largest company in the European Union and the largest car manufacturer in the world by revenue.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Volkswagen_Group",
+ "handles": {
+  "website": "https://www.volkswagenag.com/"
+ },
+ "timeline": [
+  {
+   "year": 1937,
+   "kind": "overview",
+   "title": "Founded in Wolfsburg",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1946,
+   "kind": "team",
+   "title": "Chief executive: Hermann Münch (1946–1947)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1948,
+   "kind": "team",
+   "title": "Chief executive: Heinrich Nordhoff (1948–1968)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1966,
+   "kind": "team",
+   "title": "Chair: Josef Rust (1966–1974)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1968,
+   "kind": "team",
+   "title": "Chief executive: Kurt Lotz (1968–1971)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1971,
+   "kind": "team",
+   "title": "Chief executive: Rudolf Leiding (1971–1975)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1974,
+   "kind": "team",
+   "title": "Chair: Hans Birnbaum (1974–1979)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1975,
+   "kind": "team",
+   "title": "Chief executive: Toni Schmücker (1975–1982)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1979,
+   "kind": "team",
+   "title": "Chair: Karl Gustaf Ratjen (1979–1987)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1982,
+   "kind": "team",
+   "title": "Chief executive: Carl Hahn (1982–1993)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1987,
+   "kind": "team",
+   "title": "Chair: Klaus Liesen (1987–2002)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 1993,
+   "kind": "team",
+   "title": "Chief executive: Ferdinand Piëch (1993–2002)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Bernd Pischetsrieder (2002–2006)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chair: Ferdinand Piëch (2002–2015)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2007,
+   "kind": "team",
+   "title": "Chief executive: Martin Winterkorn (2007–2015)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 192.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Market value: 77.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 21.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 309.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 197.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Market value: 92.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 9.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 324.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 202.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Market value: 86.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 11.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 351.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Matthias Müller (2015–2018)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chair: Berthold Huber (2015–2015)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chair: Hans Dieter Pötsch (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 213.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Market value: 69.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: -1,361,000,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 382.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 217.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Market value: 67.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 5.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 409.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 230.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 11.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chief executive: Herbert Diess (2018–2022)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 655,722",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 235.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 12.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 513,642",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 252.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 14.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 665,400",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 222.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 8.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 672,800",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 250.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 112.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 15.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "team",
+   "title": "Chief executive: Oliver Blume (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 279.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 15.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 322.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 17.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 324.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 12.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 321.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q156578",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: German Labor Front",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Porsche Automobil Holding SE",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: truck",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: van",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: motorcycle",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (VOW)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (7659)",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Heinrich Nordhoff",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Rudolf Leiding",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Toni Schmücker",
+   "source": "https://www.wikidata.org/wiki/Q156578"
+  }
+ ]
+}

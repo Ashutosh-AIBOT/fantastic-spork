@@ -3,5 +3,7 @@
   "about": "Indian biologic medicines",
   "country": "India",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Biocon Limited is an Indian biopharmaceutical company based in Bengaluru, with U.S. headquarters in Bridgewater, New Jersey. Founded by Kiran Mazumdar-Shaw in 1978 as a partner to the Irish brewing enzyme manufacturer Biocon Biochemicals Ltd., the company manufactures generic active pharmaceutical ingredients (APIs) that are sold in approximately 120 countries, including the United States and Europe. It also manufactures novel biologics, and branded drugs such as biosimilar insulins and antibodies for the Indian domestic market. Biocon's biosimilar products are also sold in both bulk and formulation forms in several emerging markets.",
+  "summarySource": "https://en.wikipedia.org/wiki/Biocon"
 }

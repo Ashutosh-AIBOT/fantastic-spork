@@ -1,0 +1,56 @@
+{
+ "name": "Maruti Suzuki",
+ "role": "India's largest car maker",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q963718",
+ "wikipedia": "Maruti Suzuki",
+ "about": "Maruti Suzuki India Limited is the Indian subsidiary of Japanese automaker Suzuki Motor Corporation. It is the largest automobile manufacturer in India, specializing in small cars. As of 2025, the company had a market capitalization of approximately US$50-55 billion. The company was established by the Government of India as Maruti Udyog Limited in February 1981 as a joint venture with Suzuki, the latter becoming the first Japanese automaker, as well as the first major foreign automaker, to invest in India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Maruti_Suzuki",
+ "handles": {
+  "website": "https://www.marutisuzuki.com/",
+  "x": "maruti_corp",
+  "instagram": "marutisuzukiofficial",
+  "facebook": "MarutiSuzukiOfficial"
+ },
+ "timeline": [
+  {
+   "year": 1981,
+   "kind": "overview",
+   "title": "Founded in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Government of India",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Suzuki Motor Corporation",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (MARUTI)",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: R. C. Bhargava",
+   "source": "https://www.wikidata.org/wiki/Q963718"
+  }
+ ]
+}

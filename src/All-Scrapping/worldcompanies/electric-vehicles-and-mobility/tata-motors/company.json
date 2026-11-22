@@ -3,5 +3,7 @@
   "about": "Indian cars and trucks",
   "country": "India",
   "stage": "Public",
-  "domain": "electric-vehicles-and-mobility"
+  "domain": "electric-vehicles-and-mobility",
+  "summary": "Tata Motors Limited, also known as Tata Motors Commercial Vehicles, is an Indian multinational commercial vehicle manufacturer, headquartered in Mumbai and is a part of the Tata Group. The company produces trucks, vans, and buses.",
+  "summarySource": "https://en.wikipedia.org/wiki/Tata_Motors"
 }

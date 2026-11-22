@@ -3,5 +3,7 @@
   "about": "Medicines",
   "country": "Switzerland",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Novartis AG is a Swiss multinational pharmaceutical corporation based in Basel, Switzerland. Novartis is one of the largest pharmaceutical companies in the world and was the eighth largest by revenue in 2024.",
+  "summarySource": "https://en.wikipedia.org/wiki/Novartis"
 }

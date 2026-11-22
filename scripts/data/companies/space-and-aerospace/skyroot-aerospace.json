@@ -1,0 +1,38 @@
+{
+ "name": "Skyroot Aerospace",
+ "role": "Indian private rockets",
+ "country": "India",
+ "stage": "Early",
+ "wikidata": "Q98525422",
+ "wikipedia": "Skyroot Aerospace",
+ "about": "Skyroot Aerospace Private Limited is an Indian private aerospace manufacturer and commercial launch service provider headquartered in Hyderabad, Telangana. The company was founded by two former ISRO scientists, Pawan Kumar Chandana, and Naga Bharath Daka.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Skyroot_Aerospace",
+ "handles": {
+  "website": "https://skyroot.in/",
+  "x": "SkyrootA",
+  "instagram": "skyrootaerospace",
+  "facebook": "skyrootaerospace",
+  "linkedin": "skyroot-aerospace",
+  "youtubeChannelId": "UC99wve8HpQqaSTNs1Tm6r7Q"
+ },
+ "timeline": [
+  {
+   "year": 2018,
+   "kind": "overview",
+   "title": "Founded in Hyderabad",
+   "source": "https://www.wikidata.org/wiki/Q98525422"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q98525422"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Vikram",
+   "source": "https://www.wikidata.org/wiki/Q98525422"
+  }
+ ]
+}

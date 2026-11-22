@@ -1,0 +1,398 @@
+{
+ "name": "Eli Lilly",
+ "role": "Diabetes and weight loss medicines",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q632240",
+ "wikipedia": "Eli Lilly and Company",
+ "about": "Eli Lilly and Company, doing business as Lilly, is an American multinational pharmaceutical company headquartered in Indianapolis, Indiana, with offices in 36 countries. Its products are marketed in approximately 90 countries. The company was founded in 1876 by Eli Lilly, a pharmaceutical chemist and Union army veteran during the American Civil War for whom the company was later named.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Eli_Lilly_and_Company",
+ "handles": {
+  "website": "https://www.lilly.com/",
+  "x": "EliLillyandCo",
+  "instagram": "elilillyco",
+  "facebook": "608609425821991",
+  "linkedin": "eli-lilly-and-company",
+  "youtubeChannelId": "UCptkdlJ5_DlSrXNRktb5yfw"
+ },
+ "timeline": [
+  {
+   "year": 1875,
+   "kind": "overview",
+   "title": "Founded in Indianapolis",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 1990,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (LLY)",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 1993,
+   "kind": "team",
+   "title": "Chief executive: Randall L. Tobias (1993–1998)",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 1998,
+   "kind": "team",
+   "title": "Chief executive: Sidney Taurel (1998–2008)",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 18.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "team",
+   "title": "Chief executive: John C. Lechleiter (2008–2016)",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 20.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: -2,071,900,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 21.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 4.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 23.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 5.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 24.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 4.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 22.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 23.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 4.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 19.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 20.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 18.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: David A. Ricks (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 20.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: -204,100,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 38,350",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 21.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 22.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 8.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 24.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 28.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 5.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 28.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 34.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 45.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 10.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 713.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q632240",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Eli Lilly",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (4857)",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David A. Ricks",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ralph Alvarez",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Katherine Baicker",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Erik Fyrwald",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mary Lynne Hedley",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jamere Jackson",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kimberly H. Johnson",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: William G. Kaelin",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Juan R. Luciano",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gabrielle Sulzberger",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Karen Walker",
+   "source": "https://www.wikidata.org/wiki/Q632240"
+  }
+ ]
+}

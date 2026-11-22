@@ -1,0 +1,58 @@
+{
+ "name": "Lyft",
+ "role": "Ride hailing",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q17077936",
+ "wikipedia": "Lyft",
+ "about": "Lyft, Inc. is an American company offering ride-hailing services, e-scooters, and bicycle-sharing systems in the United States and Canada, and, via its Freenow mobile app, Europe. Lyft is the second-largest ridesharing company in the United States after Uber. It has 25 million active riders and coordinates 9 million rides per day.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lyft",
+ "handles": {
+  "website": "https://www.lyft.com/",
+  "github": "lyft",
+  "x": "lyft",
+  "instagram": "lyft",
+  "facebook": "lyft",
+  "youtubeChannelId": "UC_ciHdbUh6NR2yAAjb5XKfw"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Logan Green",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: John Zimmer",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: taxi service",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: transport",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (LYFT)",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Logan Green",
+   "source": "https://www.wikidata.org/wiki/Q17077936"
+  }
+ ]
+}

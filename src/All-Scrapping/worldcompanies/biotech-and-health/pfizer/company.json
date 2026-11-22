@@ -3,5 +3,7 @@
   "about": "Medicines and vaccines",
   "country": "USA",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Pfizer Inc. is an American multinational pharmaceutical and biotechnology corporation headquartered at The Spiral in Manhattan, New York City. Founded in 1849 in New York by German entrepreneurs Charles Pfizer and Charles F. Erhart, Pfizer is one of the oldest pharmaceutical companies in North America.",
+  "summarySource": "https://en.wikipedia.org/wiki/Pfizer"
 }

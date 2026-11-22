@@ -3,5 +3,7 @@
   "about": "Electric air taxis",
   "country": "USA",
   "stage": "Public",
-  "domain": "electric-vehicles-and-mobility"
+  "domain": "electric-vehicles-and-mobility",
+  "summary": "Archer Aviation Inc. is a publicly traded aerospace and defense technology company headquartered in San Jose, California, which is developing eVTOL aircraft for urban air taxi and defense operations.",
+  "summarySource": "https://en.wikipedia.org/wiki/Archer_Aviation"
 }

@@ -1,0 +1,52 @@
+{
+ "name": "Altos Labs",
+ "role": "Cell rejuvenation research",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q110701976",
+ "wikipedia": "Altos Labs",
+ "about": "Altos Labs, Inc. is an American biotechnology research company. Altos Labs' goal is to develop life extension therapies based on induced pluripotent stem cells that can halt or reverse the human aging process. Russian-born technology businessman Yuri Milner, along with investors including Jeff Bezos, funded the company in 2021; operations started in 2022.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Altos_Labs",
+ "handles": {
+  "website": "https://altoslabs.com/",
+  "x": "altos_labs",
+  "linkedin": "altoslabs"
+ },
+ "timeline": [
+  {
+   "year": 2021,
+   "kind": "overview",
+   "title": "Founded in Redwood City",
+   "source": "https://www.wikidata.org/wiki/Q110701976"
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Launch: Started with $3 billion of funding",
+   "source": "https://en.wikipedia.org/wiki/Altos_Labs",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Rick Klausner",
+   "source": "https://www.wikidata.org/wiki/Q110701976"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Hal V. Barron",
+   "source": "https://www.wikidata.org/wiki/Q110701976"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology",
+   "source": "https://www.wikidata.org/wiki/Q110701976"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Hal V. Barron",
+   "source": "https://www.wikidata.org/wiki/Q110701976"
+  }
+ ]
+}

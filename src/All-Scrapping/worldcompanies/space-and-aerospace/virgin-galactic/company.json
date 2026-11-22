@@ -3,5 +3,7 @@
   "about": "Space tourism",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Virgin Galactic Holdings, Inc. is a British-American spaceflight company founded by Richard Branson and the Virgin Group conglomerate, which retains an 11.9% stake through Virgin Investments Limited.",
+  "summarySource": "https://en.wikipedia.org/wiki/Virgin_Galactic"
 }

@@ -1,0 +1,225 @@
+{
+ "name": "BMW",
+ "role": "Cars and motorcycles",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q26678",
+ "wikipedia": "BMW",
+ "about": "Bayerische Motoren Werke AG, trading as BMW Group, is a German multinational conglomerate manufacturer of luxury vehicles and motorcycles headquartered in Munich, Germany. The moniker \"BMW\" first came into use when the German firm Rapp Motorenwerke changed its name to Bayerische Motoren Werke GmbH in 1917. Thereafter, in 1922, the name and assets of BMW GmbH were transferred to the aircraft manufacturer Bayerische Flugzeugwerke AG, thereby giving rise to the company known today as BMW AG.",
+ "aboutSource": "https://en.wikipedia.org/wiki/BMW",
+ "handles": {
+  "website": "https://www.bmwgroup.com/",
+  "github": "bmwgroup",
+  "x": "BMWGroup",
+  "instagram": "bmwgroup",
+  "facebook": "BMWGroup",
+  "linkedin": "bmw-group",
+  "youtubeChannelId": "UCv_N2TJ6EBx56eMUK8GwhDQ"
+ },
+ "timeline": [
+  {
+   "year": 1916,
+   "kind": "overview",
+   "title": "Founded in Munich",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 1988,
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (BMW)",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 1988,
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (BMW3)",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chair: Norbert Reithofer (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Oliver Zipse (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 104.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Market value: 59.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 5.0 billion",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 228.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 120,726",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 99.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 118,909",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 111.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 12.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 149,475",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 142.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 18.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 155.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 142.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 7.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q26678",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Camillo Castiglioni",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Karl Rapp",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Franz Josef Popp",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Gustav Otto",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: manufacture of motor vehicles",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aeronautical engineering",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: activities of holding companies",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: motorcycle",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: electric car",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (BMWYY)",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Karl-Heinz Sonne",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Helmut Panke",
+   "source": "https://www.wikidata.org/wiki/Q26678"
+  }
+ ]
+}

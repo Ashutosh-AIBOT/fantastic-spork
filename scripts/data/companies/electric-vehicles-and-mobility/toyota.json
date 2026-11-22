@@ -1,0 +1,192 @@
+{
+ "name": "Toyota",
+ "role": "Cars and hybrids",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q53268",
+ "wikipedia": "Toyota",
+ "about": "Toyota Motor Corporation  is a Japanese multinational automotive manufacturer headquartered in Toyota City, Aichi, Japan. Founded in 1937 by Kiichiro Toyoda, Toyota is the largest automobile manufacturer in the world, producing about 10 million vehicles per year.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Toyota",
+ "handles": {
+  "website": "https://global.toyota/en/",
+  "x": "ToyotaMotorCorp",
+  "instagram": "toyota_turkiye",
+  "facebook": "TOYOTA.Global",
+  "linkedin": "toyotazimbabwe",
+  "youtubeChannelId": "UCu2Nnh9SBz5ax3NQFEnInyg",
+  "tiktok": "toyota_pr_japan"
+ },
+ "timeline": [
+  {
+   "year": 1937,
+   "kind": "overview",
+   "title": "Founded in Toyota",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 1949,
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (7203)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 1949,
+   "kind": "funding",
+   "title": "Listed on Nagoya Stock Exchange (7203)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 1999,
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (TYT)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 1999,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (TM)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chief executive: Katsuaki Watanabe (2005–2009)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chair: Katsuaki Watanabe (2005–2009)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chief executive: Akio Toyoda (2009–2023)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chair: Akio Toyoda (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 27.23 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.17 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 47.73 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 28.40 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 2.31 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 47.43 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 359,542",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Market value: 172.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "team",
+   "title": "Chief executive: Kōji Satō (2023–2026)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 410.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 45.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 821.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 249.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q53268",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "team",
+   "title": "Chief executive: Kenta Kon (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Kiichirō Toyoda",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: light commercial vehicle",
+   "source": "https://www.wikidata.org/wiki/Q53268"
+  }
+ ]
+}

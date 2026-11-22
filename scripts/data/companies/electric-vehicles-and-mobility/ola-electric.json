@@ -1,0 +1,62 @@
+{
+ "name": "Ola Electric",
+ "role": "Indian electric scooters",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q108337007",
+ "wikipedia": "Ola Electric",
+ "about": "Ola Electric Mobility Limited is an Indian electric vehicle manufacturer headquartered in Bengaluru. Founded in 2017 by Bhavish Aggarwal, the company designs and manufactures electric two-wheelers, including the Ola S1 in three variants named Ola S1 Air, Ola S1X and S1 Pro. It has its manufacturing facility located in Krishnagiri, Tamil Nadu.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ola_Electric",
+ "handles": {
+  "website": "https://olaelectric.com/",
+  "x": "OlaElectric",
+  "instagram": "olaelectric",
+  "facebook": "Ola-Electric",
+  "linkedin": "olaelectric",
+  "youtubeChannelId": "UCq0Gj5tEf6xwvPTzx0ZxABQ"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q108337007"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (OLAELEC)",
+   "source": "https://www.wikidata.org/wiki/Q108337007"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (544225)",
+   "source": "https://www.wikidata.org/wiki/Q108337007"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "IPO: Listed in India, raising about ₹6,145 crore",
+   "source": "https://en.wikipedia.org/wiki/Ola_Electric",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Bhavish Aggarwal",
+   "source": "https://www.wikidata.org/wiki/Q108337007"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q108337007"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: electric vehicle",
+   "source": "https://www.wikidata.org/wiki/Q108337007"
+  }
+ ]
+}

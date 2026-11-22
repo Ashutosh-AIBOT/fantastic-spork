@@ -1,0 +1,94 @@
+{
+ "name": "Hyundai Motor Company",
+ "role": "Cars and electric vehicles",
+ "country": "South Korea",
+ "stage": "Public",
+ "wikidata": "Q55931",
+ "wikipedia": "Hyundai Motor Company",
+ "about": "Hyundai Motor Company, often referred to as Hyundai Motors (Korean: 현대자동차) and commonly known as Hyundai, is a South Korean multinational automotive manufacturer established in 1967. Currently, the company owns 33.88 percent of Kia Corporation, and owns a luxury cars subsidiary, Genesis. The three brands altogether make up the Hyundai Motor Group.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+ "handles": {
+  "website": "https://www.hyundai.com/",
+  "x": "Hyundai",
+  "instagram": "hyundai_worldwide",
+  "facebook": "Hyundai",
+  "linkedin": "65767209",
+  "youtubeChannelId": "UC5f97D60yHa7UE9rFfbej8g",
+  "tiktok": "hyundai.by"
+ },
+ "timeline": [
+  {
+   "year": 1967,
+   "kind": "overview",
+   "title": "Founded in Seoul",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "year": 1995,
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (HYUD)",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Chung Eui-sun (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chair: Chung Eui-sun (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 117.61 won",
+   "source": "https://www.wikidata.org/wiki/Q55931",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jeong Ju-yung",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Hyundai",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Hyundai Motor Group",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: truck",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Korean Stock Exchange (005380)",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (HYMTF)",
+   "source": "https://www.wikidata.org/wiki/Q55931"
+  }
+ ]
+}

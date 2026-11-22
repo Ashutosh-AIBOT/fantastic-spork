@@ -1,0 +1,22 @@
+{
+ "name": "Polestar",
+ "role": "Electric performance cars",
+ "country": "Sweden",
+ "stage": "Public",
+ "wikidata": "Q60965166",
+ "wikipedia": "Polestar 2",
+ "about": "The Polestar 2 is a battery electric 5-door liftback, classified as a sedan and manufactured by Polestar, an affiliate of Geely Holding and Volvo Cars. Based on the CMA platform, production began in March 2020 at the Luqiao CMA Super Factory in Luqiao, Zhejiang, China.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Polestar_2",
+ "handles": {
+  "website": "https://polestar.com/cars/polestar-2"
+ },
+ "timeline": [
+  {
+   "year": 2020,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q60965166"
+  }
+ ],
+ "facts": []
+}

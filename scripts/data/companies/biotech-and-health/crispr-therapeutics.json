@@ -1,0 +1,40 @@
+{
+ "name": "CRISPR Therapeutics",
+ "role": "Gene editing medicines",
+ "country": "Switzerland",
+ "stage": "Public",
+ "wikidata": "Q104480207",
+ "wikipedia": "CRISPR Therapeutics",
+ "about": "CRISPR Therapeutics AG is a Swiss–American biotechnology company headquartered in Zug, Switzerland. The company does business as CRISPR Therapeutics, Inc. in the United States. It was one of the first companies formed to utilize the CRISPR gene editing platform to develop medicines for the treatment of various rare and common diseases. The company has approximately 500 employees and has offices in Zug, Switzerland; Boston, Massachusetts; San Francisco, California; and London, United Kingdom. Its manufacturing facility in Framingham, Massachusetts, won the Facilities of the Year Award (FOYA) award in 2022. The company’s lead program, exagamglogene autotemcel, or exa-cel, was granted regulatory approval by the US Food and Drug Administration (FDA) in December 2023.",
+ "aboutSource": "https://en.wikipedia.org/wiki/CRISPR_Therapeutics",
+ "handles": {
+  "website": "http://www.crisprtx.com/",
+  "x": "crisprtx"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Zug",
+   "source": "https://www.wikidata.org/wiki/Q104480207"
+  },
+  {
+   "year": 2016,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (CRSP)",
+   "source": "https://www.wikidata.org/wiki/Q104480207"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Emmanuelle Charpentier",
+   "source": "https://www.wikidata.org/wiki/Q104480207"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology industry",
+   "source": "https://www.wikidata.org/wiki/Q104480207"
+  }
+ ]
+}

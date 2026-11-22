@@ -1,0 +1,52 @@
+{
+ "name": "Illumina",
+ "role": "DNA sequencing machines",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q2068984",
+ "wikipedia": "Illumina, Inc.",
+ "about": "Illumina, Inc. is an American biotechnology company, headquartered in San Diego, California. Incorporated on April 1, 1998, Illumina develops, manufactures, and markets integrated systems for the analysis of genetic variation and biological function. The company provides a line of products and services that serves the sequencing, genotyping and gene expression, and proteomics markets, and serves more than 155 countries.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Illumina%2C_Inc.",
+ "handles": {
+  "website": "https://www.illumina.com/",
+  "x": "illumina",
+  "instagram": "illuminainc",
+  "facebook": "illuminainc"
+ },
+ "timeline": [
+  {
+   "year": 1998,
+   "kind": "overview",
+   "title": "Founded in San Diego",
+   "source": "https://www.wikidata.org/wiki/Q2068984"
+  },
+  {
+   "year": 2000,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ILMN)",
+   "source": "https://www.wikidata.org/wiki/Q2068984"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology",
+   "source": "https://www.wikidata.org/wiki/Q2068984"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: NovaSeq 6000",
+   "source": "https://www.wikidata.org/wiki/Q2068984"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: NovaSeq X Plus",
+   "source": "https://www.wikidata.org/wiki/Q2068984"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: NovaSeq X",
+   "source": "https://www.wikidata.org/wiki/Q2068984"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Ride hailing",
   "country": "USA",
   "stage": "Public",
-  "domain": "electric-vehicles-and-mobility"
+  "domain": "electric-vehicles-and-mobility",
+  "summary": "Lyft, Inc. is an American company offering ride-hailing services, e-scooters, and bicycle-sharing systems in the United States and Canada, and, via its Freenow mobile app, Europe. Lyft is the second-largest ridesharing company in the United States after Uber.",
+  "summarySource": "https://en.wikipedia.org/wiki/Lyft"
 }

@@ -1,0 +1,297 @@
+{
+ "name": "Novo Nordisk",
+ "role": "Diabetes and weight loss medicines",
+ "country": "Denmark",
+ "stage": "Public",
+ "wikidata": "Q818846",
+ "wikipedia": "Novo (company)",
+ "about": "Novo Nordisk A/S, doing business as Novo, is a Danish multinational pharmaceutical company. Novo manufactures and markets pharmaceutical products and services, primarily obesity and diabetes medications and devices. The corporation was created in 1989, through a merger of two Danish pharmaceutical companies, which date back to the 1920s.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Novo_(company)",
+ "handles": {
+  "website": "https://www.novonordisk.com",
+  "x": "novonordisk",
+  "instagram": "novonordisk",
+  "facebook": "novonordisk",
+  "linkedin": "novo-nordisk",
+  "youtubeChannelId": "UCkWQnCHTXo1BrWm4QM8BIWQ"
+ },
+ "timeline": [
+  {
+   "year": 1923,
+   "kind": "overview",
+   "title": "Founded in Bagsværd",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2000,
+   "kind": "team",
+   "title": "Chief executive: Lars Rebien Sørensen (2000–2016)",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 42.446",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: Lars Fruergaard Jørgensen (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 126.9 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 42.1 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 144.9 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 55,185",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 177.0 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 55.5 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 241.3 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 64,319",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 232.3 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 83.7 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 314.5 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 74,156",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 290.4 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 101.0 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 465.8 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 69,505",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 309.1 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 102.4 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Total assets: 542.9 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 1.24 trillion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q818846",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Hans Christian Hagedorn",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: August Krogh",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Marie Krogh",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: August Kongsted",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Novo Holdings",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: preproinsulin",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: glucagon-like peptide-1 agonist",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: glucagon",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: growth hormone",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: sex steroid",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: semaglutide",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: liraglutide",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: turoctocog alfa",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: estradiol/norethisterone acetate",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Insulin degludec/insulin aspart",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: insulin detemir",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: recombinant factor VIIa",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Insulin degludec",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: insulin aspart",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NVO)",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq Copenhagen A/S (NOVO)",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Mike Doustdar",
+   "source": "https://www.wikidata.org/wiki/Q818846"
+  }
+ ]
+}

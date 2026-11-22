@@ -1,0 +1,22 @@
+{
+ "name": "Tempus AI",
+ "role": "Cancer data and AI",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q127040202",
+ "wikipedia": "Tempus AI",
+ "about": "Tempus AI, Inc. is an American health technology company founded in 2015 by Eric Lefkofsky in Chicago, Illinois. It was established by Lefkofsky soon after his wife was diagnosed with breast cancer. Tempus uses data and artificial intelligence (AI) to create precision medicine services, including diagnostics, for oncology, cardiology, radiology, and depression. The company went public on the Nasdaq on June 14, 2024, under the ticker symbol \"TEM.\"",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tempus_AI",
+ "handles": {
+  "website": "https://www.tempus.com/"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (TEM)",
+   "source": "https://www.wikidata.org/wiki/Q127040202"
+  }
+ ],
+ "facts": []
+}

@@ -1,0 +1,309 @@
+{
+ "name": "Moderna",
+ "role": "mRNA medicines and vaccines",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q17081612",
+ "wikipedia": "Moderna",
+ "about": "Moderna, Inc. is an American pharmaceutical and biotechnology company based in Cambridge, Massachusetts, that focuses on RNA therapeutics, primarily mRNA vaccines. These vaccines use a copy of a molecule called messenger RNA (mRNA) to carry instructions for proteins to produce an immune response. The company's name is derived from the terms \"modified\", \"RNA\", and \"modern\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Moderna",
+ "handles": {
+  "website": "https://www.modernatx.com/",
+  "x": "moderna_tx",
+  "facebook": "modernatx",
+  "youtubeChannelId": "UChCzhLMQnwF1w-_J8q1IpPA"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2011,
+   "kind": "team",
+   "title": "Chief executive: Stéphane Bancel (from 2011)",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 108.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: -215,168,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 1.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 680",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 205.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: -255,996,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (MRNA)",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 760",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 135.1 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: -384,734,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "funding",
+   "title": "IPO: Listed on Nasdaq, raising about $563 million, then the largest biotech IPO",
+   "source": "https://en.wikipedia.org/wiki/Moderna",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 830",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 60.2 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: -514,021,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 1,300",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 803.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -747,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 2,700",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 18.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 12.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 3,900",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 19.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 8.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 5,600",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 6.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: -4,714,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 5,800",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: -3,561,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 9.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q17081612",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology industry",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Stéphane Bancel",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tal Zaks",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Noubar Afeyan",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Robert S. Langer, Jr.",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Elizabeth Nabel",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Israel Ruiz",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Paul Sagan",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Moncef Slaoui",
+   "source": "https://www.wikidata.org/wiki/Q17081612"
+  }
+ ]
+}

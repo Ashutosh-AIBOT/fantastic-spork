@@ -1,0 +1,178 @@
+{
+ "name": "Stellantis",
+ "role": "Jeep, Peugeot and Fiat",
+ "country": "Netherlands",
+ "stage": "Public",
+ "wikidata": "Q97439162",
+ "wikipedia": "Stellantis",
+ "about": "Stellantis N.V. is a multinational automotive manufacturing corporation formed in 2021 through the merger of the French PSA Group and Italian-American Fiat Chrysler Automobiles (FCA), which was itself created by the merger of Italy's Fiat S.p.A. and the US-based Chrysler, completed in stages between 2009 and 2014. Stellantis is headquartered in Hoofddorp, Netherlands, while the CEO now operates from Auburn Hills, Michigan, United States.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Stellantis",
+ "handles": {
+  "website": "https://www.stellantis.com/",
+  "x": "stellantis",
+  "instagram": "stellantis_official",
+  "facebook": "Stellantis",
+  "linkedin": "stellantis",
+  "youtubeChannelId": "UCKgSLvI1SYKOTpEToycAz7Q"
+ },
+ "timeline": [
+  {
+   "year": 2021,
+   "kind": "overview",
+   "title": "Founded in Amsterdam",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (STLA)",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Carlos Tavares (2021–2024)",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chair: John Elkann (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 281,595",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 152.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 13.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 272,367",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 179.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 16.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 186.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Listed on Euronext Paris (STLAP)",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Listed on Italian Stock Exchange (STLAM)",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 258,275",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 189.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 18.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "team",
+   "title": "Chief executive: Antonio Filosa (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 27.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q97439162",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Groupe PSA",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Fiat Chrysler Automobiles",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: utility vehicle",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: truck",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: commercial vehicle",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: automotive part",
+   "source": "https://www.wikidata.org/wiki/Q97439162"
+  }
+ ]
+}

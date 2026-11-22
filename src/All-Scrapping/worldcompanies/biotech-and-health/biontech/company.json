@@ -3,5 +3,7 @@
   "about": "mRNA vaccines and cancer medicines",
   "country": "Germany",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "BioNTech SE is a German multinational biotechnology company headquartered in Mainz that develops immunotherapies and vaccines, particularly for cancer and infectious diseases.",
+  "summarySource": "https://en.wikipedia.org/wiki/BioNTech"
 }

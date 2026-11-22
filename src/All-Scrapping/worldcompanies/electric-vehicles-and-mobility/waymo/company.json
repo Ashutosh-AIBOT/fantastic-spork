@@ -3,5 +3,7 @@
   "about": "Self-driving cars",
   "country": "USA",
   "stage": "Public",
-  "domain": "electric-vehicles-and-mobility"
+  "domain": "electric-vehicles-and-mobility",
+  "summary": "Waymo LLC is an American autonomous driving technology company headquartered in Mountain View, California. It is a subsidiary of Alphabet Inc., Google's parent company.",
+  "summarySource": "https://en.wikipedia.org/wiki/Waymo"
 }

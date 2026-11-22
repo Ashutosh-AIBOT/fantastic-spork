@@ -1,0 +1,64 @@
+{
+ "name": "Mahindra",
+ "role": "Indian SUVs, tractors and electric vehicles",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q848059",
+ "wikipedia": "Mahindra & Mahindra",
+ "about": "Mahindra & Mahindra Limited (M&M) is an Indian automobile manufacturing company, headquartered in Mumbai. It was established in 1945 as Mahindra & Mohammed and later renamed Mahindra & Mahindra. Part of the Mahindra Group, Mahindra Automotive is one of the largest SUV manufacturers by production in India and Mahindra Tractors is the largest manufacturer of tractors in the world by volume. The company also manufactures commercial vehicles through its Truck and Bus Division and SML Mahindra subsidiary.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mahindra_%26_Mahindra",
+ "handles": {
+  "website": "http://www.mahindra.com",
+  "x": "mahindrarise",
+  "instagram": "mahindrarise",
+  "facebook": "MahindraRise"
+ },
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 6.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q848059",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 64,992",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jagdish Chandra Mahindra",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on OTC Markets Group (MAHMF)",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (INE101A01026)",
+   "source": "https://www.wikidata.org/wiki/Q848059"
+  }
+ ]
+}

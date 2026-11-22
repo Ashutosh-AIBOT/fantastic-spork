@@ -1,0 +1,86 @@
+{
+ "name": "Virgin Galactic",
+ "role": "Space tourism",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q373225",
+ "wikipedia": "Virgin Galactic",
+ "about": "Virgin Galactic Holdings, Inc. is a British-American spaceflight company founded by Richard Branson and the Virgin Group conglomerate, which retains an 11.9% stake through Virgin Investments Limited.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Virgin_Galactic",
+ "handles": {
+  "website": "https://www.virgingalactic.com/",
+  "x": "virgingalactic",
+  "instagram": "virgingalactic",
+  "facebook": "VirginGalactic",
+  "youtubeChannelId": "UClcvOr7LV8tlJwJvkNMmnKg"
+ },
+ "timeline": [
+  {
+   "year": 2004,
+   "kind": "overview",
+   "title": "Founded in Las Cruces",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (SPCE)",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 238,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q373225",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -273,035,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q373225",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 804.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q373225",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 9.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q373225",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Richard Branson",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Burt Rutan",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space tourism",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Virgin Group",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: spaceplane",
+   "source": "https://www.wikidata.org/wiki/Q373225"
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "name": "Uber",
+ "role": "Ride hailing and delivery",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q780442",
+ "wikipedia": "Uber",
+ "about": "Uber Technologies, Inc. is an American multinational transportation company that provides ride-hailing services, courier services, food delivery, and freight transport. It is headquartered in San Francisco, California, and operates in approximately 70 countries and 15,000 cities worldwide. It is the largest ridesharing company worldwide with over 202 million monthly active users and 10 million active drivers and couriers. It coordinates an average of 42 million trips and delivery orders per day, and has coordinated 72 billion trips and delivery orders since its inception in 2010. In the fourth quarter of 2025, the company had a take rate of 29.9% for mobility services and 19.2% for food delivery.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Uber",
+ "handles": {
+  "website": "https://www.uber.com/",
+  "github": "uber",
+  "x": "Uber",
+  "instagram": "uber",
+  "facebook": "uber",
+  "linkedin": "uber-com",
+  "youtubeChannelId": "UCgnxoUwDmmyzeigmmcf0hZA"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "year": 2011,
+   "kind": "team",
+   "title": "Chief executive: Travis Kalanick (2011–2017)",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 6.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Market value: 62.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: Dara Khosrowshahi (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 12,000",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 7.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: -4,033,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 10.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 997.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 23.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (UBER)",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 13.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: -8,506,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 11.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -6,768,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 17.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: -496,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 31.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: -9,141,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 37.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 44.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 9.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 189.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q780442",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Garrett Camp",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Travis Kalanick",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: passenger transport",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dara Khosrowshahi",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nelson Chai",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jill Hazelbaker",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tony West",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ronald Sugar",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Revathi Advaithi",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ursula Burns",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Robert A. Eckert",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Wan Ling Martello",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Yasir Al-Rumayyan",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John Alexander Thain",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David Trujillo",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alexander Wynaendts",
+   "source": "https://www.wikidata.org/wiki/Q780442"
+  }
+ ]
+}

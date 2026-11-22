@@ -1,0 +1,88 @@
+{
+ "name": "Waymo",
+ "role": "Self-driving cars",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q15330",
+ "wikipedia": "Waymo",
+ "about": "Waymo LLC is an American autonomous driving technology company headquartered in Mountain View, California. It is a subsidiary of Alphabet Inc., Google's parent company. As of June 2026, Waymo operates public commercial robotaxi services in 10 US metropolitan areas, has 3,871 robotaxis in service, provides 500,000 paid rides per week, and has logged 200 million fully autonomous miles.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Waymo",
+ "handles": {
+  "website": "https://waymo.com/",
+  "x": "Waymo",
+  "instagram": "waymo",
+  "facebook": "waymo",
+  "linkedin": "waymo",
+  "youtubeChannelId": "UCh5Yo6HN5b2Hco70HosIzZA",
+  "tiktok": "officialwaymo"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: John Krafcik (2015–2021)",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Mountain View",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Dmitri Dolgov (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Tekedra Mawakana (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 2,500",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Sebastian Thrun",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Anthony Levandowski",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: taxi service",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Google",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Alphabet Inc.",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Waymo One",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: autonomous car",
+   "source": "https://www.wikidata.org/wiki/Q15330"
+  }
+ ]
+}

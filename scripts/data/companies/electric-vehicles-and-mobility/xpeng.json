@@ -1,0 +1,85 @@
+{
+ "name": "XPeng",
+ "role": "Chinese electric cars",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q63035278",
+ "wikipedia": "XPeng",
+ "about": "Guangzhou Xiaopeng Motors Technology Co., Ltd., trading as XPeng Motors, commonly known as XPeng, is a Chinese electric vehicle manufacturer. The company is headquartered in Guangzhou, Guangdong, with offices in Mountain View, California, United States and Munich, Germany. XPeng stock is publicly traded on the New York Stock Exchange and the Hong Kong Stock Exchange. The company describes itself as a global AI mobility technology company and develops in-house technologies including full-stack advanced driver-assistance systems, an in-car intelligent operating system, powertrain systems and vehicle electronic/electrical architecture.",
+ "aboutSource": "https://en.wikipedia.org/wiki/XPeng",
+ "handles": {
+  "website": "https://www.xpeng.com/",
+  "x": "xpengmotors",
+  "instagram": "xpeng_global",
+  "facebook": "XpengMotorsGlobal",
+  "linkedin": "xiaopeng-motors",
+  "youtubeChannelId": "UCDw84qg11Stw6RgH7JkG6xQ"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded in Guangzhou",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 13,550",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 40.9 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q63035278",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: -5,790,264,000 renminbi",
+   "source": "https://www.wikidata.org/wiki/Q63035278",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 82.7 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q63035278",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: He Xiaopeng",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Xia Heng",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (XPEV)",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (9868)",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: He Xiaopeng",
+   "source": "https://www.wikidata.org/wiki/Q63035278"
+  }
+ ]
+}

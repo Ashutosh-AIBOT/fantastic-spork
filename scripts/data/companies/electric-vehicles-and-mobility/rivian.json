@@ -1,0 +1,34 @@
+{
+ "name": "Rivian",
+ "role": "Electric trucks and vans",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q125552500",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://rivian.com"
+ },
+ "timeline": [
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "IPO: Listed on Nasdaq, raising about $12 billion",
+   "source": "https://en.wikipedia.org/wiki/Rivian",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Product: electric van",
+   "source": "https://www.wikidata.org/wiki/Q125552500"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: electric car",
+   "source": "https://www.wikidata.org/wiki/Q125552500"
+  }
+ ]
+}

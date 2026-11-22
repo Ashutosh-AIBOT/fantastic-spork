@@ -1,0 +1,39 @@
+{
+ "name": "Insilico Medicine",
+ "role": "AI drug discovery",
+ "country": "Hong Kong",
+ "stage": "Growth",
+ "wikidata": "Q43080151",
+ "wikipedia": "Insilico Medicine",
+ "about": "Insilico Medicine is a biotechnology company headquartered in Boston, Massachusetts, with additional facilities in Pak Shek Kok, Hong Kong in Hong Kong Science Park near the Chinese University of Hong Kong, and in New York, at The Cure by Deerfield. The company applies genomics, big data analysis, and deep learning for in silico drug discovery.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Insilico_Medicine",
+ "handles": {
+  "website": "https://insilico.com",
+  "x": "insilicomeds",
+  "instagram": "insilicomedicine",
+  "facebook": "insilicomedicine",
+  "linkedin": "in-silico-medicine"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded in Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q43080151"
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Series D: $255 million",
+   "source": "https://en.wikipedia.org/wiki/Insilico_Medicine",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology",
+   "source": "https://www.wikidata.org/wiki/Q43080151"
+  }
+ ]
+}

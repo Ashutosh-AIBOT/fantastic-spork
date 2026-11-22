@@ -1,0 +1,55 @@
+{
+ "name": "Archer Aviation",
+ "role": "Electric air taxis",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q109369035",
+ "wikipedia": "Archer Aviation",
+ "about": "Archer Aviation Inc. is a publicly traded aerospace and defense technology company headquartered in San Jose, California, which is developing eVTOL aircraft for urban air taxi and defense operations.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Archer_Aviation",
+ "handles": {
+  "website": "http://archer.com/",
+  "x": "ArcherAviation",
+  "instagram": "flyarcher"
+ },
+ "timeline": [
+  {
+   "year": 2018,
+   "kind": "overview",
+   "title": "Founded in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Adam Goldstein",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Brett Adcock",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: aviation",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Archer Midnight",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (ACHR)",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Adam Goldstein",
+   "source": "https://www.wikidata.org/wiki/Q109369035"
+  }
+ ]
+}

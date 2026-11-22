@@ -1,0 +1,91 @@
+{
+ "name": "Novartis",
+ "role": "Medicines",
+ "country": "Switzerland",
+ "stage": "Public",
+ "wikidata": "Q507154",
+ "wikipedia": "Novartis",
+ "about": "Novartis AG is a Swiss multinational pharmaceutical corporation based in Basel, Switzerland. Novartis is one of the largest pharmaceutical companies in the world and was the eighth largest by revenue in 2024.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Novartis",
+ "handles": {
+  "website": "http://www.novartis.com/",
+  "x": "Novartis",
+  "instagram": "novartis",
+  "facebook": "novartis",
+  "linkedin": "novartis",
+  "youtubeChannelId": "UCYJxiHNGB4LjHVx6SH91bTg"
+ },
+ "timeline": [
+  {
+   "year": 1996,
+   "kind": "overview",
+   "title": "Founded in Basel",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "year": 2000,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NVS)",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 8.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q507154",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "team",
+   "title": "Chief executive: Dan Vasella (until 2010)",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "year": 2010,
+   "kind": "team",
+   "title": "Chief executive: Joseph Jimenez (2010–2017)",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: Vasant Narasimhan (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Market value: 172.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q507154",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: chemical industry",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Diclofenac",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Swiss Stock Exchange (NOVN)",
+   "source": "https://www.wikidata.org/wiki/Q507154"
+  }
+ ]
+}

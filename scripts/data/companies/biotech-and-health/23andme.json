@@ -1,0 +1,63 @@
+{
+ "name": "23andMe",
+ "role": "Consumer DNA tests",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q216272",
+ "wikipedia": "23andMe",
+ "about": "23andMe Research Institute is an American personal genomics and biotechnology nonprofit public benefit company based in Palo Alto, California. It provides a direct-to-consumer genetic testing service in which customers submit a saliva sample that is laboratory analysed using single nucleotide polymorphism (SNP) genotyping to generate reports on the customer's ancestry and genetic predispositions to health-related conditions. The company's name is derived from the 23 pairs of chromosomes in a diploid human cell.",
+ "aboutSource": "https://en.wikipedia.org/wiki/23andMe",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded in South San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "year": 2006,
+   "kind": "team",
+   "title": "Chief executive: Anne Wojcicki (2006–2025)",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ME)",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Anne Wojcicki",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Linda Avey",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Paul Cusenza",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology industry",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: genetic testing",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Esther Dyson",
+   "source": "https://www.wikidata.org/wiki/Q216272"
+  }
+ ]
+}

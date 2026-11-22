@@ -1,0 +1,394 @@
+{
+ "name": "General Motors",
+ "role": "Cars and trucks",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q81965",
+ "wikipedia": "General Motors",
+ "about": "General Motors Company (GM) is an American multinational automotive manufacturing company headquartered in Detroit, Michigan, United States. The company is most known for owning and manufacturing four automobile brands: Chevrolet, Buick, GMC, and Cadillac, each a separate division of GM. By total sales, it has continuously been the largest automaker in the United States, and was the largest in the world for 77 years before losing the title to Toyota in 2008.",
+ "aboutSource": "https://en.wikipedia.org/wiki/General_Motors",
+ "handles": {
+  "website": "https://www.gm.com/",
+  "x": "GM",
+  "instagram": "generalmotors",
+  "facebook": "generalmotors"
+ },
+ "timeline": [
+  {
+   "year": 1908,
+   "kind": "overview",
+   "title": "Founded in Detroit",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 1923,
+   "kind": "team",
+   "title": "Chief executive: Alfred P. Sloan (1923–1946)",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 1981,
+   "kind": "team",
+   "title": "Chief executive: Roger Smith (1981–1990)",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 2010,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (GM)",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 135.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 150.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 9.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 152.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 155.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Mary Barra (from 2014)",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 155.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 3.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 216,000",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 152.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 9.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 194.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 149.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 9.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 166.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 19.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 208.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 147.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 8.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 164,000",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 137.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Market value: 55.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 6.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 122.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 6.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 127.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 10.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 156.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 48.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 9.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 43.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q81965",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: William Crapo Durant",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Charles Stewart Mott",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: Mary Barra",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Joanne Crevoiserat",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Aneel Bhusri",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Tatum",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Meg Whitman",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Wesley Bush",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jami Miscik",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Devin Wenig",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jane Mendillo",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Joseph Jimenez",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Linda R. Gooden",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mary Barra",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Thomas Schoewe",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Carol Stephenson",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Patricia Russo",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Charles Erwin Wilson",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Charles Erwin Wilson",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: William S. Knudsen",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alfred P. Sloan",
+   "source": "https://www.wikidata.org/wiki/Q81965"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Agnikul Cosmos",
+ "role": "Indian 3D printed rocket engines",
+ "country": "India",
+ "stage": "Early",
+ "wikidata": "Q104879236",
+ "wikipedia": "AgniKul Cosmos",
+ "about": "AgniKul Cosmos Private Limited is an Indian private aerospace manufacturer and commercial launch service provider based in National Centre for Combustion Research and Development (NCCRD) of IIT Madras, Chennai. The start up aims to develop and launch its own small-lift launch vehicle such as the Agnibaan, capable of placing 100 kg (220 lb) payload into a 700 km (430 mi) orbit.",
+ "aboutSource": "https://en.wikipedia.org/wiki/AgniKul_Cosmos",
+ "handles": {
+  "website": "https://agnikul.in/",
+  "x": "agnikulcosmos",
+  "instagram": "agnikul",
+  "linkedin": "agnikul-cosmos"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Chennai",
+   "source": "https://www.wikidata.org/wiki/Q104879236"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q104879236"
+  }
+ ]
+}

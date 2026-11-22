@@ -1,0 +1,53 @@
+{
+ "name": "Grab",
+ "role": "Southeast Asian ride hailing and delivery",
+ "country": "Singapore",
+ "stage": "Public",
+ "wikidata": "Q20873932",
+ "wikipedia": "Grab Holdings",
+ "about": "Grab Holdings Inc. is a Singaporean multinational technology company headquartered in one-north, Singapore. It is the developer of a super-app for ride-hailing, food delivery, and digital payment services on mobile devices. It operates in Singapore, Malaysia, Cambodia, Indonesia, Myanmar, the Philippines, Thailand, and Vietnam.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Grab_Holdings",
+ "handles": {
+  "website": "https://www.grab.com",
+  "x": "GrabID",
+  "instagram": "grab_sg",
+  "facebook": "GrabPH",
+  "tiktok": "grabsingapore"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in Singapore",
+   "source": "https://www.wikidata.org/wiki/Q20873932"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (GRAB)",
+   "source": "https://www.wikidata.org/wiki/Q20873932"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: transport",
+   "source": "https://www.wikidata.org/wiki/Q20873932"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: peer-to-peer ridesharing",
+   "source": "https://www.wikidata.org/wiki/Q20873932"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q20873932"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: mobile app",
+   "source": "https://www.wikidata.org/wiki/Q20873932"
+  }
+ ]
+}

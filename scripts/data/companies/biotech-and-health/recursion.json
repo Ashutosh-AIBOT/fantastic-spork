@@ -1,0 +1,30 @@
+{
+ "name": "Recursion",
+ "role": "AI drug discovery",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q120877642",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://www.recursion.com/",
+  "x": "recursionpharma",
+  "linkedin": "recursion-pharmaceuticals"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Salt Lake City",
+   "source": "https://www.wikidata.org/wiki/Q120877642"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (RXRX)",
+   "source": "https://www.wikidata.org/wiki/Q120877642"
+  }
+ ]
+}

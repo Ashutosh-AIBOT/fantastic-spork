@@ -3,5 +3,7 @@
   "about": "Cell programming platform",
   "country": "USA",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Ginkgo Bioworks Holdings, Inc. is an American biotechnology company founded in 2008 by five scientists from MIT. The company uses genetic engineering to produce bacteria with industrial applications for other biotech companies, reducing the need for other companies to repeat the initial stages of synthetic biology design. Ginkgo Bioworks went public on the New York Stock Exchange through a SPAC merger on September 17, 2021.",
+  "summarySource": "https://en.wikipedia.org/wiki/Ginkgo_Bioworks"
 }

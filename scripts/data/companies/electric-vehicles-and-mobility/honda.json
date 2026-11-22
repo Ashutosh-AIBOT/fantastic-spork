@@ -1,0 +1,135 @@
+{
+ "name": "Honda",
+ "role": "Cars and motorcycles",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q9584",
+ "wikipedia": "Honda",
+ "about": "Honda Motor Co., Ltd., commonly known as Honda, is a Japanese multinational conglomerate automotive manufacturer headquartered at the Toranomon Alcea Tower in Toranomon, Minato, Tokyo, Japan.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Honda",
+ "handles": {
+  "website": "https://global.honda",
+  "x": "Hondaazad",
+  "instagram": "honda",
+  "facebook": "HondaJP",
+  "youtubeChannelId": "UC74rufV9sOK7FbiOuGAUfBA"
+ },
+ "timeline": [
+  {
+   "year": 1948,
+   "kind": "overview",
+   "title": "Founded in Minato",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Takahiro Hachigō (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 204,035",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 14.95 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q9584",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 707.0 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q9584",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 23.97 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q9584",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Sōichirō Honda",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Takeo Fujisawa",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: industrial manufacturing",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: car",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: motorcycle",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: truck",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: robot",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: airplane",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: engine",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: electrical generator",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: garden tool",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: et cetera",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (7267)",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (HMC)",
+   "source": "https://www.wikidata.org/wiki/Q9584"
+  }
+ ]
+}

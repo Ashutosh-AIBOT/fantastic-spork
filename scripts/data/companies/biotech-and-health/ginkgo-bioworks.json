@@ -1,0 +1,44 @@
+{
+ "name": "Ginkgo Bioworks",
+ "role": "Cell programming platform",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q29026065",
+ "wikipedia": "Ginkgo Bioworks",
+ "about": "Ginkgo Bioworks Holdings, Inc. is an American biotechnology company founded in 2008 by five scientists from MIT. The company uses genetic engineering to produce bacteria with industrial applications for other biotech companies, reducing the need for other companies to repeat the initial stages of synthetic biology design. The self-proclaimed \"Organism Company\" was one of the world's largest privately held biotech companies, valued at $4.2 billion in 2019. It raised $290 million in September and $350 million in October of that year. Ginkgo Bioworks went public on the New York Stock Exchange through a SPAC merger on September 17, 2021.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ginkgo_Bioworks",
+ "handles": {
+  "website": "http://www.ginkgobioworks.com",
+  "x": "ginkgo",
+  "instagram": "ginkgobioworks",
+  "facebook": "ginkgobioworks",
+  "linkedin": "ginkgo-bioworks",
+  "youtubeChannelId": "UC5nD7FDcQ-5Kpw8r0a47d0w"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in Boston",
+   "source": "https://www.wikidata.org/wiki/Q29026065"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (DNA)",
+   "source": "https://www.wikidata.org/wiki/Q29026065"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jason Kelly",
+   "source": "https://www.wikidata.org/wiki/Q29026065"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology",
+   "source": "https://www.wikidata.org/wiki/Q29026065"
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+{
+ "name": "Ford Motor Company",
+ "role": "Cars and trucks",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q44294",
+ "wikipedia": "Ford Motor Company",
+ "about": "The Ford Motor Company is an American multinational automobile manufacturer headquartered in Dearborn, Michigan, United States. It was founded by Henry Ford and incorporated on June 16, 1903. The company sells automobiles and commercial vehicles under the Ford brand, and luxury cars under its Lincoln brand. The company is listed on the New York Stock Exchange under the single-letter ticker symbol F and is controlled by the Ford family. They have minority ownership but a plurality of the voting power.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ford_Motor_Company",
+ "handles": {
+  "website": "https://www.ford.com",
+  "github": "Ford",
+  "x": "ford",
+  "instagram": "ford",
+  "facebook": "ford",
+  "youtubeChannelId": "UCKA96UxTdgFBwGZMGZ-135w"
+ },
+ "timeline": [
+  {
+   "year": 1903,
+   "kind": "overview",
+   "title": "Founded in Dearborn",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1903,
+   "kind": "team",
+   "title": "Chief executive: John S. Gray (1903–1906)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1906,
+   "kind": "team",
+   "title": "Chief executive: Henry Ford (1906–1945)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1945,
+   "kind": "team",
+   "title": "Chief executive: Henry Ford II (1945–1979)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1956,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (F)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1979,
+   "kind": "team",
+   "title": "Chief executive: Philip Caldwell (1979–1985)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1985,
+   "kind": "team",
+   "title": "Chief executive: Donald Petersen (1985–1990)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1990,
+   "kind": "team",
+   "title": "Chief executive: Harold Arthur Poling (1990–1993)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1993,
+   "kind": "team",
+   "title": "Chief executive: Alexander Trotman, Baron Trotman (1993–1998)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1999,
+   "kind": "team",
+   "title": "Chief executive: Jacques Nasser (1999–2001)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 1999,
+   "kind": "team",
+   "title": "Chair: William Clay Ford (from 1999)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2001,
+   "kind": "team",
+   "title": "Chief executive: William Clay Ford (2001–2006)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2006,
+   "kind": "team",
+   "title": "Chief executive: Alan Mulally (2006–2014)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 168.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: -2,795,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 143.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: -14,766,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 116.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 129.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 6.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 135.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 20.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 133.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 5.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 146.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 12.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Mark Fields (2014–2017)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 144.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 149.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 7.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 201,000",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 151.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 4.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: James Hackett (2017–2020)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 156.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 7.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 160.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 3.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 155.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 47.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: Jim Farley (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 186,000",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 127.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -1,276,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 267.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 136.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 45.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 17.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 257.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 158.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: -1,981,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 176.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 4.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 40.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q44294",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Henry Ford",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: truck",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: passenger car",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kimberly Casiano",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Anthony Earley",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alexandra Ford English",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jim Farley",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Henry Ford III",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: William Clay Ford",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bill Helman",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jon Meade Huntsman Jr.",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: William Kennard",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Beth E. Mooney",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John L. Thornton",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John B. Veihmeyer",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Lynn Vojvodich",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John Weinberg",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: John May",
+   "source": "https://www.wikidata.org/wiki/Q44294"
+  }
+ ]
+}

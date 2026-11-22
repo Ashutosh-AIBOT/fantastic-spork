@@ -1,0 +1,150 @@
+{
+ "name": "BioNTech",
+ "role": "mRNA vaccines and cancer medicines",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q30256699",
+ "wikipedia": "BioNTech",
+ "about": "BioNTech SE is a German multinational biotechnology company headquartered in Mainz that develops immunotherapies and vaccines, particularly for cancer and infectious diseases.",
+ "aboutSource": "https://en.wikipedia.org/wiki/BioNTech",
+ "handles": {
+  "website": "https://biontech.de/",
+  "x": "biontech_group"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in Mainz",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "year": 2008,
+   "kind": "team",
+   "title": "Chief executive: Uğur Şahin (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 61.6 million euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: -85,950,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 374.7 million euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 127.6 million euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: -47,662,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 653.0 million euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (BNTX)",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 1,300",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 108.6 million euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: -179,172,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 797.6 million euro",
+   "source": "https://www.wikidata.org/wiki/Q30256699",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Özlem Türeci",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Uğur Şahin",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: vaccine",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: COVID-19 vaccine",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Pfizer–BioNTech COVID-19 vaccine",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Uğur Şahin",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Özlem Türeci",
+   "source": "https://www.wikidata.org/wiki/Q30256699"
+  }
+ ]
+}

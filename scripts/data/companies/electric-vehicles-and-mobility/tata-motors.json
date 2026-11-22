@@ -1,0 +1,67 @@
+{
+ "name": "Tata Motors",
+ "role": "Indian cars and trucks",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q188514",
+ "wikipedia": "Tata Motors",
+ "about": "Tata Motors Limited, also known as Tata Motors Commercial Vehicles, is an Indian multinational commercial vehicle manufacturer, headquartered in Mumbai and is a part of the Tata Group. The company produces trucks, vans, and buses.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tata_Motors",
+ "handles": {
+  "website": "https://www.tatamotors.com/",
+  "x": "TataMotors",
+  "instagram": "tatamotorsgroup",
+  "facebook": "TataMotorsGroup",
+  "linkedin": "tata-motors"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "overview",
+   "title": "Founded in Bombay House",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: truck",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: bus",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: van",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: commercial vehicle",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: automotive part",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (544569)",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (TMCV)",
+   "source": "https://www.wikidata.org/wiki/Q188514"
+  }
+ ]
+}

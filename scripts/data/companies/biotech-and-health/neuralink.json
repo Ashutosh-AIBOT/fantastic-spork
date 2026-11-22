@@ -1,0 +1,74 @@
+{
+ "name": "Neuralink",
+ "role": "Brain-computer interfaces",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q29043471",
+ "wikipedia": "Neuralink",
+ "about": "Neuralink Corp. is an American neurotechnology company that is developing implantable brain–computer interfaces (BCIs). It was founded by Elon Musk and a team of eight scientists and engineers. Neuralink was launched in 2016 and first publicly reported in March 2017. The company is based in Fremont, California, with plans to build a three-story building with office and manufacturing space in Del Valle, about 10 miles east of Gigafactory Texas, Tesla's headquarters and manufacturing plant.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Neuralink",
+ "handles": {
+  "website": "https://neuralink.com/",
+  "x": "neuralink",
+  "facebook": "neuralinkcorporation",
+  "linkedin": "neuralink",
+  "youtubeChannelId": "UCLt4d8cACHzrVvAz9gtaARA"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Pioneer Building",
+   "source": "https://www.wikidata.org/wiki/Q29043471"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series C: $205 million",
+   "source": "https://en.wikipedia.org/wiki/Neuralink",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 300",
+   "source": "https://www.wikidata.org/wiki/Q29043471"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series D: $280 million",
+   "source": "https://en.wikipedia.org/wiki/Neuralink",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series E: $650 million",
+   "source": "https://en.wikipedia.org/wiki/Neuralink",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Elon Musk",
+   "source": "https://www.wikidata.org/wiki/Q29043471"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Jared Birchall",
+   "source": "https://www.wikidata.org/wiki/Q29043471"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: neurotechnology",
+   "source": "https://www.wikidata.org/wiki/Q29043471"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: neurochip",
+   "source": "https://www.wikidata.org/wiki/Q29043471"
+  }
+ ]
+}

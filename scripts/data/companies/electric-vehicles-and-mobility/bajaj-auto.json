@@ -1,0 +1,53 @@
+{
+ "name": "Bajaj Auto",
+ "role": "Indian motorcycles and three-wheelers",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q10910065",
+ "wikipedia": "Bajaj Auto",
+ "about": "Bajaj Auto Limited is an Indian multinational automotive manufacturing company based in Pune. It manufactures motorcycles, scooters and auto rickshaws. Bajaj Auto is a part of the Bajaj Group. It was founded by Jamnalal Bajaj (1889–1942) in Rajasthan in the 1940s.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bajaj_Auto",
+ "handles": {
+  "website": "https://www.bajajauto.com",
+  "x": "bajaj_ltd",
+  "instagram": "bajaj.auto",
+  "facebook": "BajajAutoLtd1",
+  "youtubeChannelId": "UC0Ge50hWpczCZlMsEU139ZA"
+ },
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "overview",
+   "title": "Founded in Pune",
+   "source": "https://www.wikidata.org/wiki/Q10910065"
+  },
+  {
+   "year": 2008,
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (532977)",
+   "source": "https://www.wikidata.org/wiki/Q10910065"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jamnalal Bajaj",
+   "source": "https://www.wikidata.org/wiki/Q10910065"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q10910065"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Bajaj Group",
+   "source": "https://www.wikidata.org/wiki/Q10910065"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (BAJAJ-AUTO)",
+   "source": "https://www.wikidata.org/wiki/Q10910065"
+  }
+ ]
+}
