@@ -22,7 +22,7 @@ describe('no hidden payload in the repository', () => {
   it('no tracked file carries a known marker of the loader', () => {
     const hits = files.filter((f) => CODE.test(f) || f.endsWith('.json') || f.endsWith('.md') ? MARKERS.some((m) => (read(f) ?? '').includes(m)) : false)
     expect(hits).toEqual([])
-  })
+  }, 120_000) // the repository has about 60,000 generated small files to read
   it('no code or config file hides anything far to the right: no line over 5000 characters in a config or script, no run of 30 tabs followed by code', () => {
     const long: string[] = []; const tabs: string[] = []
     for (const f of files) {
