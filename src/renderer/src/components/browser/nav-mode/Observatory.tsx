@@ -32,17 +32,18 @@ export function Observatory(): React.JSX.Element | null {
   const view = useObservatory((s) => s.view)
   const pending = usePendingSwitch((s) => s.view)
   const canLive = useCanLive()
+  const xomni = useAgentPages((s) => s.xomni)?.scope === 'planet' // Planet Xomni is open: it is the chosen item, and the label says so
   const [page, setPage] = useState<ObservatoryView | null>(null)
   const current = planetsOf(system).find((p) => p.id === planet)
   if (!current) return null
-  const active = PAGES.find((p) => p.id === view) ?? PLACES[0]!
+  const active = xomni ? { id: view, icon: '🤖', name: 'Planet Xomni' } : PAGES.find((p) => p.id === view) ?? PLACES[0]!
   const shown = PAGES.find((p) => p.id === page)
   // The choice (label, buttons, page) changes when its data is ready, see `switchTo`.
   const choose = (id: ObservatoryView): void => {
     void switchTo({ view: id }, () => setPage(((id === 'people' || id === 'voidplans' || id === 'system') && canLive) ? null : id))
   }
   const item = (p: Item, close: () => void): React.JSX.Element => (
-    <DropdownItem key={p.id} testId={`observatory-${p.id}`} selected={p.id === view} pending={p.id === pending} onSelect={() => { choose(p.id); close() }}>{p.icon} {p.name}</DropdownItem>
+    <DropdownItem key={p.id} testId={`observatory-${p.id}`} selected={p.id === view && !xomni} pending={p.id === pending} onSelect={() => { choose(p.id); close() }}>{p.icon} {p.name}</DropdownItem>
   )
   return (
     <Dropdown testId="observatory-btn" ariaLabel="Observatory selector" title={`Observatory: ${current.name}`} infoLevel={5} icon={active.icon} label={active.name}
@@ -58,7 +59,7 @@ export function Observatory(): React.JSX.Element | null {
           <div className="cosmos-info-section" data-testid="observatory-information">
             <div className="cosmic-navbar-dropdown-header">Information</div>
             {INFO.map((p) => item(p, close))}
-            <DropdownItem testId="observatory-planet-xomni" onSelect={() => { useAgentPages.getState().openXomni('planet', 'earth'); close() }}>🤖 Planet Xomni</DropdownItem>
+            <DropdownItem testId="observatory-planet-xomni" selected={xomni} onSelect={() => { useAgentPages.getState().openXomni('planet', 'earth'); close() }}>🤖 Planet Xomni</DropdownItem>
           </div>
           <div className="cosmic-navbar-dropdown-header">{current.name}</div>
           {PLACES.map((p) => item(p, close))}

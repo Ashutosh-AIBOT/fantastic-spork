@@ -14,6 +14,7 @@ import { platformOfTab } from './platform-control'
 import { useSiteTabs } from '../lib/card-websites'
 import { useCardTabSelected } from '../lib/card-tab-events'
 import { pinnedProjectsFor, selectProjectFromNavbar, visibleNavbarProjects } from './navbar-project'
+import { useAgentPages } from '../lib/agent-pages'
 
 export interface UseCardOmniboxProps {
   companies: Company[]
@@ -132,7 +133,11 @@ export function useCardOmnibox({
     return `${suiteShortName(activeAgentPlatform, suiteShortName('slack'))} Agent`
   }, [activeAgentPlatform])
 
+  const agentPage = useAgentPages((s) => s.page); const xomniPage = useAgentPages((s) => s.xomni)
   const activeViewUrl = useMemo(() => {
+    // The agent pages have addresses of their own: cosmic://xomni/planet, cosmic://xomni/observer, cosmic://profile/info, cosmic://profile/dashboard.
+    if (xomniPage) return xomniPage.scope === 'planet' ? 'cosmic://xomni/planet' : 'cosmic://xomni/observer'
+    if (agentPage) return `cosmic://profile/${agentPage.kind}`
     if (topbarMode === 'browser') {
       const activeTab = tabs.find((t) => t.id === activeTabId)
       return activeTab?.url || ''
@@ -149,7 +154,7 @@ export function useCardOmnibox({
       return `cosmic://${activeCardProject.name || 'project'}/${basicActiveTab}`
     }
     return browserUrl
-  }, [topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout, settings.jobCardLayout, siteTabs])
+  }, [xomniPage, agentPage, topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout, settings.jobCardLayout, siteTabs])
 
   const resolvedActiveTabTitle = useMemo(() => {
     if (topbarMode === 'browser') {
