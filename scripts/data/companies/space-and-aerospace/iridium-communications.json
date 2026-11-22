@@ -1,0 +1,43 @@
+{
+ "name": "Iridium Communications",
+ "role": "Satellite phones",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q154387",
+ "wikipedia": "Iridium Communications",
+ "about": "Iridium Communications Inc. is a publicly traded American satellite communications company headquartered in McLean, Virginia. Its principal operating subsidiary is Iridium Satellite LLC. Iridium operates the Iridium satellite constellation, a system of 80 satellites: 66 are operational satellites and fourteen function as in-orbit spares. Iridium satellites are used for worldwide voice and data communication from handheld satellite phones, satellite messenger communication devices and integrated transceivers. The company is also developing standards-based direct-to-device satellite connectivity for conventional mobile and Internet of things devices. Iridium's satellites also host the space-based Automatic Dependent Surveillance–Broadcast (ADS-B) receivers operated by Aireon, which became a wholly owned subsidiary of Iridium in 2026. The nearly polar orbits and communication between satellites via inter-satellite links provide global service availability.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Iridium_Communications",
+ "handles": {
+  "website": "https://www.iridium.com/",
+  "x": "IridiumComm",
+  "facebook": "MyIridium",
+  "linkedin": "9834",
+  "youtubeChannelId": "UCZ6-3U3gUwQHvQ1jyj4dOpQ"
+ },
+ "timeline": [
+  {
+   "year": 2001,
+   "kind": "overview",
+   "title": "Founded in McLean",
+   "source": "https://www.wikidata.org/wiki/Q154387"
+  },
+  {
+   "year": 2009,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (IRDM)",
+   "source": "https://www.wikidata.org/wiki/Q154387"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: telecommunications industry",
+   "source": "https://www.wikidata.org/wiki/Q154387"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Iridium satellite constellation",
+   "source": "https://www.wikidata.org/wiki/Q154387"
+  }
+ ]
+}

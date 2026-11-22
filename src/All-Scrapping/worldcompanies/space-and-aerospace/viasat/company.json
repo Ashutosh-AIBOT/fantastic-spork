@@ -3,5 +3,7 @@
   "about": "Satellite internet",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Viasat is a satellite and pay television brand, founded in Sweden in 1991. The brand was previously owned by Modern Times Group (MTG). The channels of both companies were broadcast from London.",
+  "summarySource": "https://en.wikipedia.org/wiki/Viasat_(Nordic_television_service)"
 }

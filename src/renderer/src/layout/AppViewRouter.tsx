@@ -1,3 +1,5 @@
+import { SystemPick } from '../components/SystemPick'
+import { useWorld } from '../lib/world'
 import { useCreateCardUi } from '../lib/create-card-ui'
 import React from 'react'
 import type { Company } from '../../../shared/company-contract'
@@ -78,6 +80,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   homeStart,
   hubsPage
 }) => {
+  const systemWorld = useWorld((s) => s.world === 'system')
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
       {browserAuthBusy && authPhase ? (
@@ -145,7 +148,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
       ) : showCosmicCard ? (
         <CosmicWorkspaceView sidebarLook={sidebarLook} />
       ) : showDashboard ? (
-        <DashboardView />
+        systemWorld ? <SystemPick /> : <DashboardView /> // the older Client projects page is for the owner's own cards, never the system's
       ) : showEmbed ? (
         <div className={`main-embed${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative`}>
           <SlackViewport hasActiveProfile={true} showScrapeNavbar={basicActiveTab === 'slack'} onBoundsChange={handleBoundsChange} />

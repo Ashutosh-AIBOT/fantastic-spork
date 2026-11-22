@@ -1,0 +1,228 @@
+{
+ "name": "AstraZeneca",
+ "role": "Medicines and vaccines",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q731938",
+ "wikipedia": "AstraZeneca",
+ "about": "",
+ "aboutSource": "https://en.wikipedia.org/wiki/AstraZeneca",
+ "handles": {
+  "website": "http://www.astrazeneca.com/",
+  "x": "AstraZeneca",
+  "instagram": "astrazeneca",
+  "facebook": "astrazenecacareers",
+  "linkedin": "astrazeneca"
+ },
+ "timeline": [
+  {
+   "year": 1913,
+   "kind": "overview",
+   "title": "Founded in Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 1999,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (AZN)",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chief executive: Pascal Soriot (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chair: Leif Johansson (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 24.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 60.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 61,100",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 23.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 6.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 62.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 64,600",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 22.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 53.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 22.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 60.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 70,600",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 24.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 61.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q731938",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (AZN)",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq Stockholm AB (AZN)",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Leif Johansson",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Pascal Soriot",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Graham Chipchase",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Geneviève Berger",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Sheri McCoy",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tony Mok",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nazneen Rahman",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Marcus Wallenberg",
+   "source": "https://www.wikidata.org/wiki/Q731938"
+  }
+ ]
+}

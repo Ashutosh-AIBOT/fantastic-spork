@@ -3,5 +3,7 @@
   "about": "Satellite imagery",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "BlackSky Technology Inc. is an American company that provides geospatial intelligence services, such as satellite imagery and data analytics. The company is headquartered in Herndon, Virginia, and operates some small satellites in low Earth orbit. It serves government and commercial customers through imagery products and a software platform called BlackSky Spectra.",
+  "summarySource": "https://en.wikipedia.org/wiki/BlackSky_Technology_Inc."
 }

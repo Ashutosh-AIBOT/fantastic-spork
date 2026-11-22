@@ -3,5 +3,7 @@
   "about": "Japanese Moon landers",
   "country": "Japan",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "ispace Inc. is a publicly traded Japanese company developing robotic spacecraft and other technology to compete for both transportation and exploration mission contracts from space agencies and other private industries. ispace's mission is to enable its clients to discover, map, and use natural lunar resources.",
+  "summarySource": "https://en.wikipedia.org/wiki/Ispace_Inc."
 }

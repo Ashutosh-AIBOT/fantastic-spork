@@ -1,0 +1,54 @@
+{
+ "name": "Intuitive Machines",
+ "role": "Moon landers",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q60760151",
+ "wikipedia": "Intuitive Machines",
+ "about": "Intuitive Machines, Inc. is an American space exploration company headquartered in Houston, Texas. It was founded in 2013 by Stephen Altemus, Kam Ghaffarian, and Tim Crain, to provide commercial and government exploration of the Moon. Today the company offers lunar surface access for transportation and payload delivery, data transmission services, and infrastructure-as-a-service. NASA has awarded Intuitive Machines five lunar surface delivery task orders through its Commercial Lunar Payload Services (CLPS) initiative. In 2021 Northrop Grumman announced they would team with Lunar Outpost, Intuitive Machines and Michelin to design a Lunar Terrain Vehicle.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Intuitive_Machines",
+ "handles": {
+  "website": "https://www.intuitivemachines.com/",
+  "x": "Int_Machines",
+  "instagram": "intuitivemachines",
+  "facebook": "IntuitiveMachines",
+  "linkedin": "intuitive-machines",
+  "youtubeChannelId": "UCfoMtQsGz6G_qBkmkiZc4gQ"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Houston",
+   "source": "https://www.wikidata.org/wiki/Q60760151"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (LUNR)",
+   "source": "https://www.wikidata.org/wiki/Q60760151"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Kam Ghaffarian",
+   "source": "https://www.wikidata.org/wiki/Q60760151"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space-based economy",
+   "source": "https://www.wikidata.org/wiki/Q60760151"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q60760151"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Nova-C",
+   "source": "https://www.wikidata.org/wiki/Q60760151"
+  }
+ ]
+}

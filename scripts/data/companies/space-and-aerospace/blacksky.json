@@ -1,0 +1,45 @@
+{
+ "name": "BlackSky",
+ "role": "Satellite imagery",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q56314218",
+ "wikipedia": "BlackSky Technology Inc.",
+ "about": "BlackSky Technology Inc. is an American company that provides geospatial intelligence services, such as satellite imagery and data analytics. The company is headquartered in Herndon, Virginia, and operates some small satellites in low Earth orbit. It serves government and commercial customers through imagery products and a software platform called BlackSky Spectra.",
+ "aboutSource": "https://en.wikipedia.org/wiki/BlackSky_Technology_Inc.",
+ "handles": {
+  "website": "https://blacksky.com/",
+  "linkedin": "blackskyinc"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q56314218"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (BKSY)",
+   "source": "https://www.wikidata.org/wiki/Q56314218"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q56314218"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q56314218"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Spaceflight Industries",
+   "source": "https://www.wikidata.org/wiki/Q56314218"
+  }
+ ]
+}

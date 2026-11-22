@@ -1,0 +1,44 @@
+{
+ "name": "Viasat",
+ "role": "Satellite internet",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q943681",
+ "wikipedia": "Viasat (Nordic television service)",
+ "about": "Viasat is a satellite and pay television brand, founded in Sweden in 1991. The brand was previously owned by Modern Times Group (MTG). The channels of both companies were broadcast from London.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Viasat_(Nordic_television_service)",
+ "handles": {
+  "website": "http://www.viasat.se/"
+ },
+ "timeline": [
+  {
+   "year": 1989,
+   "kind": "overview",
+   "title": "Founded in Sweden",
+   "source": "https://www.wikidata.org/wiki/Q943681"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 110",
+   "source": "https://www.wikidata.org/wiki/Q943681"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: subscription television",
+   "source": "https://www.wikidata.org/wiki/Q943681"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: telecommunications",
+   "source": "https://www.wikidata.org/wiki/Q943681"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Modern Times Group",
+   "source": "https://www.wikidata.org/wiki/Q943681"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "name": "ICEYE",
+ "role": "Radar imaging satellites",
+ "country": "Finland",
+ "stage": "Growth",
+ "wikidata": "Q31086161",
+ "wikipedia": "ICEYE",
+ "about": "ICEYE Ltd. is a Finnish microsatellite manufacturer and operator. ICEYE was founded in 2014 and is now the world's largest synthetic aperture imaging radar constellation. Its first important innovation was miniaturising synthetic aperture imaging radar satellites to below 100 kg (220 lb) to image through clouds and in darkness.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ICEYE",
+ "handles": {
+  "website": "https://www.iceye.com",
+  "x": "iceyefi",
+  "instagram": "iceye_global",
+  "facebook": "iceyefi",
+  "youtubeChannelId": "UC1QbqV9V2z-Z7A1SY4oOkLA"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in Espoo",
+   "source": "https://www.wikidata.org/wiki/Q31086161"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: geospatial industry",
+   "source": "https://www.wikidata.org/wiki/Q31086161"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: ICEYE X1",
+   "source": "https://www.wikidata.org/wiki/Q31086161"
+  }
+ ]
+}

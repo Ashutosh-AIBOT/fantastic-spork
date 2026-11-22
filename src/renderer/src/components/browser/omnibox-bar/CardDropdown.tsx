@@ -5,6 +5,7 @@ import type { ProfileKind } from '../../../../../shared/contracts/profiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useObservatory } from '../../../lib/cosmos'
 import type { OmniboxBarCtx } from './useOmniboxBar'
+import { PagedRows } from '../../PagedRows'
 import { cardLabel } from '../../../../../shared/card-label'
 
 export interface CardDropdownProps {
@@ -49,7 +50,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
             groupCardsByType(visibleCards).map((section) => (
               <div key={section.typeId} className="cosmic-navbar-card-section" data-testid={`card-section-${section.typeId}`}>
                 <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">{section.label} ({section.items.length})</span></div>
-                {section.items.map((p) => {
+                <PagedRows items={section.items} from="first" pageSize={40}>{(p) => {
                   const isSelected = activeProjectId === p.id
                   return (
                     <button key={p.id} type="button" className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`} onClick={() => { onSelectProject?.(p.id); setCardDropdownOpen(false) }} role="menuitem">
@@ -61,7 +62,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
                       {isSelected && <span className="cosmic-navbar-check">✓</span>}
                     </button>
                   )
-                })}
+                }}</PagedRows>
               </div>
             ))
           )}

@@ -3,5 +3,7 @@
   "about": "Phone service from space",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "AST SpaceMobile, Inc. is a publicly traded satellite designer and manufacturer based in Midland, Texas, United States. The company is building the SpaceMobile satellite constellation, a space-based cellular broadband network designed to connect directly to standard, unmodified smartphones. The network is intended to deliver 4G and 5G broadband coverage globally, particularly in remote and underserved regions.",
+  "summarySource": "https://en.wikipedia.org/wiki/AST_SpaceMobile"
 }

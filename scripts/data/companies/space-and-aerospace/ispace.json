@@ -1,0 +1,62 @@
+{
+ "name": "ispace",
+ "role": "Japanese Moon landers",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q24862548",
+ "wikipedia": "Ispace Inc.",
+ "about": "ispace Inc. is a publicly traded Japanese company developing robotic spacecraft and other technology to compete for both transportation and exploration mission contracts from space agencies and other private industries. ispace's mission is to enable its clients to discover, map, and use natural lunar resources.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ispace_Inc.",
+ "handles": {
+  "website": "https://ispace-inc.com/",
+  "x": "ispace_inc",
+  "instagram": "ispace_inc",
+  "facebook": "ispace.technologies.inc",
+  "linkedin": "ispace-inc",
+  "youtubeChannelId": "UCnvOpb9Q7okRVJJzrpPpM5g"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Tokyo",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 66",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 127",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (9348)",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 282",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Takeshi Hakamada",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: space industry",
+   "source": "https://www.wikidata.org/wiki/Q24862548"
+  }
+ ]
+}

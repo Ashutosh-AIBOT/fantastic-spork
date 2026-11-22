@@ -3,5 +3,7 @@
   "about": "Moon landers",
   "country": "USA",
   "stage": "Public",
-  "domain": "space-and-aerospace"
+  "domain": "space-and-aerospace",
+  "summary": "Intuitive Machines, Inc. is an American space exploration company headquartered in Houston, Texas. It was founded in 2013 by Stephen Altemus, Kam Ghaffarian, and Tim Crain, to provide commercial and government exploration of the Moon. Today the company offers lunar surface access for transportation and payload delivery, data transmission services, and infrastructure-as-a-service. NASA has awarded Intuitive Machines five lunar surface delivery task orders through its Commercial Lunar Payload Services (CLPS) initiative. In 2021 Northrop Grumman announced they would team with Lunar Outpost, Intuitive Machines and Michelin to design a Lunar Terrain Vehicle.",
+  "summarySource": "https://en.wikipedia.org/wiki/Intuitive_Machines"
 }
