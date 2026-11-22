@@ -1,0 +1,78 @@
+{
+ "name": "Sudha Murty",
+ "role": "Philanthropist and author",
+ "country": "India",
+ "wikidata": "Q3520225",
+ "wikipedia": "Sudha Murty",
+ "about": "Sudha Murty is an Indian educator, author, and philanthropist. She is the Founder-Chairperson of the non-profit charitable organization Infosys Foundation. She is married to the co-founder of Infosys, N. R. Narayana Murthy. Murty was nominated as Member of Parliament, Rajya Sabha on 8 March 2024 for her contribution to social work and education. Murty was awarded the Padma Shri, the fourth highest civilian award in India, for social work by the Government of India in 2006. In 2023, she was awarded the Padma Bhushan, the third highest civilian award in India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sudha_Murty",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Born in Shiggaon",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Padma Shri in Social work",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "year": 2023,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Role: member of Rajya Sabha (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at B.V.B. College of Engineering and Technology",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Indian Institute of Science, Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Karnatak University",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at KLE Technological University",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: N. R. Narayana Murthy",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "life",
+   "title": "Father: R.H. Kulkarni",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Vimala",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q3520225"
+  }
+ ]
+}

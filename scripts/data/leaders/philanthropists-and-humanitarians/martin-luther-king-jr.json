@@ -1,0 +1,178 @@
+{
+ "name": "Martin Luther King Jr.",
+ "role": "Civil rights leader",
+ "country": "USA",
+ "wikidata": "Q8027",
+ "wikipedia": "Martin Luther King Jr.",
+ "about": "Martin Luther King Jr. was an American civil rights activist and Baptist minister who was a prominent leader of the civil rights movement from 1955 until his assassination in 1968. He advanced civil rights in the United States through the use of nonviolence and sometimes civil disobedience against Jim Crow laws and other forms of legalized discrimination, which most commonly affected African Americans.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
+ "handles": {
+  "website": "https://thekingcenter.org"
+ },
+ "timeline": [
+  {
+   "year": 1929,
+   "kind": "life",
+   "title": "Born in Atlanta",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1944,
+   "kind": "study",
+   "title": "Studied at Morehouse College (1944–1948)",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1948,
+   "kind": "study",
+   "title": "Studied at Crozer Theological Seminary (1948–1951)",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1951,
+   "kind": "study",
+   "title": "Studied at Boston University (1951–1955)",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Married Coretta Scott King",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1957,
+   "kind": "life",
+   "title": "Award: Spingarn Medal",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Anisfield-Wolf Book Awards",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Gandhi Peace Award",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Pacem in Terris Award",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Jawaharlal Nehru Award for International Understanding",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1966,
+   "kind": "life",
+   "title": "Award: Margaret Sanger Awards",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1977,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: United Nations Prize in the Field of Human Rights",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Humanitarian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Washington High School",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Boston University School of Theology",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at David T. Howard High School",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Candler School of Theology",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Dexter Avenue Baptist Church",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Ebenezer Baptist Church",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Vrije Universiteit Amsterdam",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Companions of O. R. Tambo",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Hofstra University",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Martin Luther King Sr.",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Alberta Williams King",
+   "source": "https://www.wikidata.org/wiki/Q8027"
+  }
+ ]
+}

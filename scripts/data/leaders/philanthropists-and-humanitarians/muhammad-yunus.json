@@ -1,0 +1,276 @@
+{
+ "name": "Muhammad Yunus",
+ "role": "Microfinance pioneer, Nobel laureate",
+ "country": "Bangladesh",
+ "wikidata": "Q43969",
+ "wikipedia": "Muhammad Yunus",
+ "about": "Muhammad Yunus is a Bangladeshi economist and statesman. Yunus pioneered the modern concept of microcredit and microfinance, for which he was awarded the Nobel Peace Prize in 2006. He is the founder of Grameen Bank and the first Bangladeshi to win the Nobel Peace Prize. Following the July Uprising, he was appointed as the 5th chief adviser of Bangladesh, the head of the interim government, serving from 2024 to 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Muhammad_Yunus",
+ "handles": {
+  "website": "http://www.muhammadyunus.org/",
+  "x": "Yunus_Centre",
+  "facebook": "Professor.Muhammad.Yunus"
+ },
+ "timeline": [
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Born in Shikarpur Union",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Fulbright Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Ramon Magsaysay Award",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1987,
+   "kind": "life",
+   "title": "Award: Independence Award in Rural Development",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: World Food Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: International Pfeffer Peace Award",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: International Simón Bolívar Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Empowering award",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Indira Gandhi Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Concord",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Katholieke Universiteit Leuven",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Sydney",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Sydney Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Fukuoka Asian Culture Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Volvo Environment Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Catholic University of Louvain",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Madrid Complutense",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Four Freedoms Award – Freedom from Want",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Alicante",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Valencia",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: The Nichols-Chancellor's Medal",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Order of the Liberator",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: National Order of Benin",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary doctorate of the National University of San Marcos",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of the Sun of Peru‎",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Worked at La Trobe University (2016–2017)",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: list of honorary citizens of Paris, France",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2024,
+   "kind": "business",
+   "title": "Role: Chief Adviser of Bangladesh (2024–2026)",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Vanderbilt University",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Dhaka",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Colorado",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Chittagong College",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Chattogram Collegiate School",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Dhaka",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctorate from university of Florence",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary degree of HEC Paris",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Merit of the Italian Republic",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Princess of Asturias Awards",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Sun of Peru",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Afrozi Yunus",
+   "source": "https://www.wikidata.org/wiki/Q43969"
+  }
+ ]
+}

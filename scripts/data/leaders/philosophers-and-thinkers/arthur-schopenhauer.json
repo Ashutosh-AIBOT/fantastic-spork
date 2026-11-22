@@ -1,0 +1,72 @@
+{
+ "name": "Arthur Schopenhauer",
+ "role": "Philosophy of the will",
+ "country": "Germany",
+ "wikidata": "Q38193",
+ "wikipedia": "Arthur Schopenhauer",
+ "about": "Arthur Schopenhauer, also known as the \"Philosopher of Pessimism\", was a German philosopher and writer. He is known for his 1818 work The World as Will and Representation, which characterizes the phenomenal world as the manifestation of a blind and irrational noumenal will. Building on the transcendental idealism of Immanuel Kant, Schopenhauer developed an atheistic, metaphysical and ethical system that rejected the contemporaneous ideas of German idealism.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Arthur_Schopenhauer",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1788,
+   "kind": "life",
+   "title": "Born in Gdańsk",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "year": 1809,
+   "kind": "study",
+   "title": "Studied at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "year": 1811,
+   "kind": "study",
+   "title": "Studied at Humboldt-Universität zu Berlin",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Ernestinum Gotha",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Berlin",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Humboldt-Universität zu Berlin",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Heinrich Floris Schopenhauer",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Johanna Schopenhauer",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Gdańsk",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hamburg",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q38193"
+  }
+ ]
+}

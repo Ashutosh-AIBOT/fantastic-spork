@@ -1,0 +1,71 @@
+{
+ "name": "Paul Allen",
+ "role": "Co-founder of Microsoft",
+ "country": "USA",
+ "wikidata": "Q162005",
+ "wikipedia": "Paul Allen",
+ "about": "Paul Gardner Allen was an American businessman, computer programmer, and investor. He co-founded Microsoft Corporation with his childhood friend Bill Gates in 1975, which was followed by the microcomputer revolution of the 1970s and 1980s. Allen was ranked as one of the richest people in American history by Forbes, with an estimated net worth of $20.3 billion at the time of his death in October 2018.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paul_Allen",
+ "handles": {
+  "website": "http://www.paulallen.com/",
+  "x": "PaulGAllen",
+  "instagram": "officialpaulallen",
+  "facebook": "Paul G. Allen"
+ },
+ "timeline": [
+  {
+   "year": 1953,
+   "kind": "life",
+   "title": "Born in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Carnegie Medal of Philanthropy",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Washington State University",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lakeside School",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Microsoft",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Kenneth S. Allen",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mercer Island",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q162005"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "name": "Jack Ma",
+ "role": "Jack Ma Foundation",
+ "country": "China",
+ "wikidata": "Q1137062",
+ "wikipedia": "Jack Ma",
+ "about": "Ma Yun, also known as Jack Ma, is a Chinese businessman and philanthropist. He is the founder of the Jack Ma Foundation, and co-founder of Alibaba Group and Yunfeng Capital. He is one of the richest men in China with a net worth of approx US$27.5 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jack_Ma",
+ "handles": {
+  "x": "JackMa",
+  "instagram": "jackmaofficial",
+  "facebook": "100050289497773"
+ },
+ "timeline": [
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Born in Hangzhou",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "year": 1988,
+   "kind": "business",
+   "title": "Role: teacher (1988–1999)",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: président-directeur général (1999–2019)",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Pioneer of Reform",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 37.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1137062",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Hangzhou Normal University",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cheung Kong Graduate School of Business",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 100 Outstanding Private Entrepreneurs in the 40 Years of Reform and Opening-up",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Zhang Ying",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Ma Laifa",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Cui Wencai",
+   "source": "https://www.wikidata.org/wiki/Q1137062"
+  }
+ ]
+}

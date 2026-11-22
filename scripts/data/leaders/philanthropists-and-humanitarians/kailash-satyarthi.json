@@ -1,0 +1,68 @@
+{
+ "name": "Kailash Satyarthi",
+ "role": "Child rights activist, Nobel laureate",
+ "country": "India",
+ "wikidata": "Q3442375",
+ "wikipedia": "Kailash Satyarthi",
+ "about": "Kailash Satyarthi is an Indian social reformer who campaigned against child labor in India and advocated for the universal right to education and right to life for children.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kailash_Satyarthi",
+ "handles": {
+  "website": "http://www.kailashsatyarthi.net/",
+  "x": "k_satyarthi",
+  "instagram": "kailash.satyarthi"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Vidisha",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Robert F. Kennedy Human Rights Award",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Wallenberg Medal",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Humanitarian of the Year",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Samrat Ashok Technological Institute",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Barkatullah University",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Amrita Vishwa Vidyapeetham",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at International Center for Early Childhood Education and Labour",
+   "source": "https://www.wikidata.org/wiki/Q3442375"
+  }
+ ]
+}

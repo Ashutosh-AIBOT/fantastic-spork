@@ -1,0 +1,84 @@
+{
+ "name": "Ludwig van Beethoven",
+ "role": "Composer",
+ "country": "Germany",
+ "wikidata": "Q255",
+ "wikipedia": "Ludwig van Beethoven",
+ "about": "Ludwig van Beethoven was a German composer and pianist. A seminal figure in the history of music, his personal style was a key driver of the transition from Classical to Romantic music. He expanded instrumental forms such as the symphony, the piano sonata, and the string quartet. Beethoven is widely revered as one of the greatest composers of all time, and his compositions are among the most performed in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+ "handles": {
+  "website": "https://beethoven.de",
+  "youtubeChannelId": "UCnsAooIr-Dsr8zJOCSadQcA"
+ },
+ "timeline": [
+  {
+   "year": 1770,
+   "kind": "life",
+   "title": "Born in Bonn",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Bröckemännche Award",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Johann van Beethoven",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Maria Magdalena van Beethoven",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Beethoven House",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Christian Gottlob Neefe",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Joseph Haydn",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Antonio Salieri",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Baptist Schenk",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Johann Georg Albrechtsberger",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Gilles van der Eeden",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Muzio Clementi",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Andrea Luchesi",
+   "source": "https://www.wikidata.org/wiki/Q255"
+  }
+ ]
+}

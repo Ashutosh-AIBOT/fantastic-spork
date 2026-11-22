@@ -1,0 +1,124 @@
+{
+ "name": "Guido van Rossum",
+ "role": "Creator of Python",
+ "country": "Netherlands",
+ "wikidata": "Q30942",
+ "wikipedia": "Guido van Rossum",
+ "about": "Guido van Rossum is a Dutch programmer. He is the creator of the Python programming language, for which he was the \"benevolent dictator for life\" (BDFL) until he stepped down from the position on 12 July 2018. He remained a member of the Python Steering Council through 2019, and withdrew from nominations for the 2020 election.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Guido_van_Rossum",
+ "handles": {
+  "website": "https://gvanrossum.github.io/",
+  "github": "gvanrossum",
+  "x": "gvanrossum",
+  "instagram": "gvanrossum"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "life",
+   "title": "Born in Haarlem",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 1977,
+   "kind": "business",
+   "title": "Worked at SURFsara (1977–1982)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 1981,
+   "kind": "study",
+   "title": "Studied at University of Amsterdam",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 1982,
+   "kind": "business",
+   "title": "Worked at Centrum Wiskunde & Informatica (1982–1995)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 1994,
+   "kind": "business",
+   "title": "Worked at National Institute of Standards and Technology (1994–1998)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 1998,
+   "kind": "business",
+   "title": "Worked at Corporation for National Research Initiatives (1998–2000)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Worked at BeOpen.com (2000–2000)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2000,
+   "kind": "business",
+   "title": "Worked at Zope Corporation (2000–2003)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: FSF Award for the Advancement of Free Software",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2003,
+   "kind": "business",
+   "title": "Worked at Elemental Security (2003–2005)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2005,
+   "kind": "business",
+   "title": "Worked at Google (2005–2012)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: ACM Distinguished Member",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2013,
+   "kind": "business",
+   "title": "Worked at Dropbox Inc. (2013–2019)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: Benevolent Dictator for Life (until 2018)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "year": 2020,
+   "kind": "business",
+   "title": "Worked at Microsoft (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stedelijk Gymnasium Haarlem",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Belmont",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q30942"
+  }
+ ]
+}

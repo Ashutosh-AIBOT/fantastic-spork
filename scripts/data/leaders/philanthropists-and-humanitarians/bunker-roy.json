@@ -1,0 +1,54 @@
+{
+ "name": "Bunker Roy",
+ "role": "Founder of Barefoot College",
+ "country": "India",
+ "wikidata": "Q2654764",
+ "wikipedia": "Bunker Roy",
+ "about": "Sanjit \"Bunker\" Roy was an Indian social activist and educator who founded the Barefoot College. He was selected as one of Time 100's 100 most influential personalities in 2010 for his work in educating illiterate and semi-literate rural Indians. Roy was awarded the Padma Shri by Giani Zail Singh in 1986.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bunker_Roy",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Born in Burnpur",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  },
+  {
+   "year": 1970,
+   "kind": "life",
+   "title": "Married Aruna Roy",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: Jamnalal Bajaj Award",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: Padma Shri in Social work",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: St Andrews Prize for the Environment",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St. Stephen's College",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at The Doon School",
+   "source": "https://www.wikidata.org/wiki/Q2654764"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "name": "Lawrence Bacow",
+ "role": "Former president of Harvard University",
+ "country": "USA",
+ "wikidata": "Q6504550",
+ "wikipedia": "Lawrence Bacow",
+ "about": "Lawrence Seldon Bacow is an American economist and retired university administrator. Bacow served as the 12th president of Tufts University from 2001 to 2011 and as the 29th president of Harvard University from 2018 to 2023. Before that, he was the Hauser leader-in-residence at the Center for Public Leadership at Harvard Kennedy School.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lawrence_Bacow",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Born in Detroit",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "year": 1978,
+   "kind": "study",
+   "title": "Studied at Harvard Law School",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "year": 2018,
+   "kind": "business",
+   "title": "Role: President of Harvard University (2018–2023)",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at John F. Kennedy School of Government",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Andover High School",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Distinguished Eagle Scout Award",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Ruth Wertheim",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Brookline",
+   "source": "https://www.wikidata.org/wiki/Q6504550"
+  }
+ ]
+}

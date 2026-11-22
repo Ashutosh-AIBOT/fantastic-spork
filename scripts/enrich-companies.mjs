@@ -39,9 +39,9 @@ export async function researchCompany(company, rounds = [], get = getJson) {
   for (const id of ids(c, 'P452')) facts.push({ kind: 'overview', title: `Industry: ${label(labels, id)}`, source: src })
   for (const id of ids(c, 'P749')) facts.push({ kind: 'overview', title: `Parent company: ${label(labels, id)}`, source: src })
   for (const id of ids(c, 'P1056')) facts.push({ kind: 'overview', title: `Product: ${label(labels, id)}`, source: src })
-  for (const cl of c.P414 ?? []) { const t = qual(cl, 'P249'); const y = year(qual(cl, 'P580')?.time); add('funding', y, `Listed on ${label(labels, val(cl).id)}${t ? ` (${t})` : ''}`) }
-  for (const cl of c.P169 ?? []) { const s = year(qual(cl, 'P580')?.time), e = year(qual(cl, 'P582')?.time); add('team', s ?? e, `Chief executive: ${label(labels, val(cl).id)}${span(s, e)}`) }
-  for (const cl of c.P488 ?? []) { const s = year(qual(cl, 'P580')?.time), e = year(qual(cl, 'P582')?.time); add('team', s ?? e, `Chair: ${label(labels, val(cl).id)}${span(s, e)}`) }
+  for (const cl of (c.P414 ?? []).filter((x) => val(x)?.id)) { const t = qual(cl, 'P249'); const y = year(qual(cl, 'P580')?.time); add('funding', y, `Listed on ${label(labels, val(cl).id)}${t ? ` (${t})` : ''}`) }
+  for (const cl of (c.P169 ?? []).filter((x) => val(x)?.id)) { const s = year(qual(cl, 'P580')?.time), e = year(qual(cl, 'P582')?.time); add('team', s ?? e, `Chief executive: ${label(labels, val(cl).id)}${span(s, e)}`) }
+  for (const cl of (c.P488 ?? []).filter((x) => val(x)?.id)) { const s = year(qual(cl, 'P580')?.time), e = year(qual(cl, 'P582')?.time); add('team', s ?? e, `Chair: ${label(labels, val(cl).id)}${span(s, e)}`) }
   for (const id of ids(c, 'P3320')) facts.push({ kind: 'team', title: `Board member: ${label(labels, id)}`, source: src })
   for (const [p, name] of [['P1128', 'Employees'], ['P2139', 'Revenue'], ['P2226', 'Market value'], ['P2295', 'Net income'], ['P2403', 'Total assets']]) for (const cl of c[p] ?? []) {
     const v = val(cl); const y = year(qual(cl, 'P585')?.time); const amount = Number(v?.amount); if (!y || !Number.isFinite(amount)) continue

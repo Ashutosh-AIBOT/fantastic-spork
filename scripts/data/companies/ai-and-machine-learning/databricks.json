@@ -1,0 +1,90 @@
+{
+ "name": "Databricks",
+ "role": "Data and AI platform",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q18350420",
+ "wikipedia": "Databricks",
+ "about": "Databricks, Inc. is an American data software and artificial intelligence company headquartered in San Francisco, California. It was founded in 2013 by the original creators of Apache Spark, an open-source framework that was commercialized as Spark through the company. It offers cloud computing-based data analytics solutions, and can run on Amazon Web Services, Microsoft Azure, and Google Cloud Platform.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Databricks",
+ "handles": {
+  "website": "http://databricks.com/",
+  "github": "databricks",
+  "x": "databricks",
+  "linkedin": "databricks"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chief executive: Ali Ghodsi (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chair: Ion Stoica (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 4,000",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q18350420",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series I: $500 million at a $43 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Databricks",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series J: $10 billion at a $62 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Databricks",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ali Ghodsi",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Ion Stoica",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Reynold Xin",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Matei Zaharia",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q18350420"
+  }
+ ]
+}

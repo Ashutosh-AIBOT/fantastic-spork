@@ -1,0 +1,281 @@
+{
+ "name": "Dalai Lama",
+ "role": "Spiritual leader",
+ "country": "Tibet",
+ "wikidata": "Q17293",
+ "wikipedia": "14th Dalai Lama",
+ "about": "The 14th Dalai Lama is the current Dalai Lama, the highest spiritual leader and head of Tibetan Buddhism. He served as the resident spiritual and temporal leader of Tibet before 1959, and subsequently led the Tibetan government in exile represented by the Central Tibetan Administration in Dharamshala, India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+ "handles": {
+  "website": "http://www.dalaiLama.com/",
+  "x": "DalaiLama",
+  "instagram": "dalailama",
+  "facebook": "DalaiLama"
+ },
+ "timeline": [
+  {
+   "year": 1935,
+   "kind": "life",
+   "title": "Born in Taktser",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 1940,
+   "kind": "business",
+   "title": "Role: Dalai Lama (from 1940)",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Ramon Magsaysay Award",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Paris Nanterre University",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: Dr. Leopold Lucas Prize",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Nobel Peace Prize",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Four Freedoms Award – Freedom Medal",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: honorary doctor of Comenius University",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Miami",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Peace Prize of Hesse",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary Canadian citizenship",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Santiago, Chile",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Osgar",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary citizen of Rome",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: honorary citizen of Budapest",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Erik Bye's Memorial Prize",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: honorary citizen of Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Melbourne",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of British Columbia",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Sera Monastery",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Drepung Monastery",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "business",
+   "title": "Role: National People's Congress deputy",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Templeton Prize",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: James Parks Morton Interfaith Award",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Congressional Gold Medal",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Lotus",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Tyva Republic",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Smile",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Marburg",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of Lusíada University",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Tartu",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Münster",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Tromso",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the Jagiellonian University of Krakow",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order Ecce Homo",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Choekyong Tsering",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Diki Tsering",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in McLeod Ganj",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Potala Palace",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Norbulingka",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Heinrich Harrer",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Ngawang Sungrab Thutob",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Thubten Lungtog Tenzin Trinley",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Lobzang Yeshe Tenzin Gyatso",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Dilgo Khyentse Tashi Peljor",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Trulshik Rinpoche",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Khunu Lama Tenzin Gyaltsen",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Chogye Trichen",
+   "source": "https://www.wikidata.org/wiki/Q17293"
+  }
+ ]
+}

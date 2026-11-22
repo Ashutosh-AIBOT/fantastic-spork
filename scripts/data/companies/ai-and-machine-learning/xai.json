@@ -1,0 +1,74 @@
+{
+ "name": "xAI",
+ "role": "Builds the Grok AI models",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q120599684",
+ "wikipedia": "SpaceXAI",
+ "about": "SpaceX Super Intelligence LLC is an American artificial intelligence company founded by Elon Musk. In February 2026, it became a subsidiary of spaceflight company SpaceX, also founded by Musk. SpaceX Super Intelligence's primary products are the Grok family of language, image, and video models; via subsidiaries it operates the X social networking service and Cursor software development environment. The company is headquartered in Palo Alto, with offices in London.",
+ "aboutSource": "https://en.wikipedia.org/wiki/SpaceXAI",
+ "handles": {
+  "website": "https://x.ai",
+  "github": "xai-org",
+  "x": "xai"
+ },
+ "timeline": [
+  {
+   "year": 2023,
+   "kind": "overview",
+   "title": "Founded in San Francisco Bay Area",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series B: $6 billion at about a $24 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/XAI_(company)",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series C: $6 billion",
+   "source": "https://en.wikipedia.org/wiki/XAI_(company)",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Elon Musk",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Tony Wu",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Igor Babuschkin",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology industry",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: SpaceX",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Grok",
+   "source": "https://www.wikidata.org/wiki/Q120599684"
+  }
+ ]
+}

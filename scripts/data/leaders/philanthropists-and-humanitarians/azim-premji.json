@@ -1,0 +1,72 @@
+{
+ "name": "Azim Premji",
+ "role": "Philanthropist",
+ "country": "India",
+ "wikidata": "Q380152",
+ "wikipedia": "Azim Premji",
+ "about": "Azim Hashim Premji is an Indian billionaire businessman and philanthropist who was the chairman of Wipro. Premji remains a non-executive member of the board and founding chairman. In 2010, he was voted among the 20 most powerful men in the world by Asiaweek. He was listed among the 100 most influential people by Time magazine, in 2004 and 2011. For years, he has been regularly listed one among The 500 Most Influential Muslims. He also serves as the Chancellor of Azim Premji University, Bangalore. Premji was awarded Padma Vibhushan, India's second highest civilian award, by the Government of India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Azim_Premji",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Faraday Medal",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan in Trade & Industry",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Economic Times Awards",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 22.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q380152",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Mary's School",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q380152"
+  }
+ ]
+}

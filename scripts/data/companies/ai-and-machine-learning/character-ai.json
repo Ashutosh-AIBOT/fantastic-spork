@@ -1,0 +1,44 @@
+{
+ "name": "Character.AI",
+ "role": "Chat with AI characters",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q115517493",
+ "wikipedia": "Character.ai",
+ "about": "Character.ai is a generative AI chatbot service where users can engage in conversations with customizable characters. It was designed by the developers of Google LaMDA, Noam Shazeer and Daniel de Freitas.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Character.ai",
+ "handles": {
+  "website": "https://character.ai/",
+  "x": "character_ai",
+  "instagram": "characterai",
+  "facebook": "CharacterAI",
+  "tiktok": "characterai"
+ },
+ "timeline": [
+  {
+   "year": 2022,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q115517493"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series A: $150 million at a $1 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Character.ai",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Noam Shazeer",
+   "source": "https://www.wikidata.org/wiki/Q115517493"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Daniel De Freitas",
+   "source": "https://www.wikidata.org/wiki/Q115517493"
+  }
+ ]
+}

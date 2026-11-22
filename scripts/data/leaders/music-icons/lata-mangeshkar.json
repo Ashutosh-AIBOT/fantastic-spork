@@ -1,0 +1,99 @@
+{
+ "name": "Lata Mangeshkar",
+ "role": "Playback singer",
+ "country": "India",
+ "wikidata": "Q156347",
+ "wikipedia": "Lata Mangeshkar",
+ "about": "Lata Deenanath Mangeshkar was an Indian playback singer and occasional music composer. She is considered to be one of the greatest and most influential singers of the Indian subcontinent. Her contribution to the Indian music industry in a career spanning eight decades gained her honorific titles such as the \"Queen of Melody\" and \"Voice of the Millennium\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lata_Mangeshkar",
+ "handles": {
+  "x": "mangeshkarlata",
+  "instagram": "lata_mangeshkar",
+  "facebook": "LataMangeshkar"
+ },
+ "timeline": [
+  {
+   "year": 1969,
+   "kind": "life",
+   "title": "Award: Padma Bhushan in Art",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1972,
+   "kind": "life",
+   "title": "Award: National Film Award for Best Female Playback Singer",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1974,
+   "kind": "life",
+   "title": "Award: National Film Award for Best Female Playback Singer",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Dadasaheb Phalke Award",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: National Film Award for Best Female Playback Singer",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Maharashtra Bhushan Award",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1999,
+   "kind": "business",
+   "title": "Role: member of Rajya Sabha (1999–2005)",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Padma Vibhushan",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Officer of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Sangeet Natak Akademi",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IIFA Lifetime Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Deenanath Mangeshkar",
+   "source": "https://www.wikidata.org/wiki/Q156347"
+  }
+ ]
+}

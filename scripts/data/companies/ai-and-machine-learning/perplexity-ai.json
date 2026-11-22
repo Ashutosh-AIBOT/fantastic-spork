@@ -1,0 +1,82 @@
+{
+ "name": "Perplexity AI",
+ "role": "AI answer engine",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q124333951",
+ "wikipedia": "Perplexity AI",
+ "about": "Perplexity AI, Inc., or simply Perplexity, is an American privately held software company offering a web search engine that processes user queries and synthesizes responses. Perplexity products use large language models and include web search capabilities which provide responses based on current Internet content, citing sources used. A free public version is available, while a paid Pro subscription offers access to more advanced language models and additional features.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Perplexity_AI",
+ "handles": {
+  "website": "https://www.perplexity.ai/hub/",
+  "github": "perplexityai",
+  "x": "perplexity_ai",
+  "instagram": "perplexity.ai",
+  "linkedin": "perplexity-ai",
+  "youtubeChannelId": "UCYqxnCFtaC4-iC_bwt2bRLg"
+ },
+ "timeline": [
+  {
+   "year": 2022,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "year": 2022,
+   "kind": "team",
+   "title": "Chief executive: Aravind Srinivas (from 2022)",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 52",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series B: $73.6 million",
+   "source": "https://en.wikipedia.org/wiki/Perplexity_AI",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Aravind Srinivas",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Denis Yarats",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Andrew Konwinski",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Johnny Ho",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Perplexity",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Comet",
+   "source": "https://www.wikidata.org/wiki/Q124333951"
+  }
+ ]
+}

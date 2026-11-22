@@ -1,0 +1,81 @@
+{
+ "name": "Leonardo da Vinci",
+ "role": "Inventor and artist",
+ "country": "Italy",
+ "wikidata": "Q762",
+ "wikipedia": "Leonardo da Vinci",
+ "about": "Leonardo di ser Piero da Vinci, better known as Leonardo da Vinci, was an Italian polymath of the High Renaissance who was active as a painter, draughtsman, engineer, scientist, anatomist, sculptor, and architect. While his fame initially rested on his achievements as a painter, he has also become known for his notebooks, in which he made drawings and notes on a variety of subjects, including anatomy, astronomy, botany, cartography, painting, and palaeontology. Leonardo is widely regarded as a genius who epitomised the Renaissance humanist ideal, and his collective works contributed to the development of European art to an extent rivalled only by that of his younger contemporary Michelangelo.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1452,
+   "kind": "life",
+   "title": "Born in Anchiano",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "year": 1482,
+   "kind": "business",
+   "title": "Worked at Ludovico Sforza (1482–1500)",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Florence",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Cesare Borgia",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Caterina di Meo Lippi",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Venice",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Florence",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rome",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Florence",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Milan",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Andrea del Verrocchio",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "study",
+   "title": "Student of John Argyropoulos",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Paolo dal Pozzo Toscanelli",
+   "source": "https://www.wikidata.org/wiki/Q762"
+  }
+ ]
+}

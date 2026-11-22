@@ -1,0 +1,195 @@
+{
+ "name": "Nikola Tesla",
+ "role": "Inventor, alternating current systems",
+ "country": "Serbia",
+ "wikidata": "Q9036",
+ "wikipedia": "Nikola Tesla",
+ "about": "Nikola Tesla was a Serbian-American engineer, futurist, and inventor. He is known for his contributions to the design of the modern alternating current (AC) electricity supply system.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1856,
+   "kind": "life",
+   "title": "Born in Nikola Tesla Memorial Center",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1870,
+   "kind": "study",
+   "title": "Studied at Karlovac Gymnasium (1870–1873)",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1875,
+   "kind": "study",
+   "title": "Studied at Graz University of Technology (1875–1878)",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1886,
+   "kind": "business",
+   "title": "Worked at Tesla Electric Light & Manufacturing (from 1886)",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1888,
+   "kind": "business",
+   "title": "Worked at Westinghouse Electric Corporation (from 1888)",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1894,
+   "kind": "life",
+   "title": "Award: Elliott Cresson Medal",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1916,
+   "kind": "life",
+   "title": "Award: Edison Medal",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1934,
+   "kind": "life",
+   "title": "Award: John Scott Award",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Award: Grand cross of the Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1937,
+   "kind": "life",
+   "title": "Award: doctor honoris causa from the University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Charles University",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: IEEE Fellow",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of the White Eagle",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Grand Cross of the Order of Saint Sava",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Zagreb",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the Technical University of Graz",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of St. Sava",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Eagle",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Crown",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of Prince Danilo I",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the White Lion",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Milutin Tesla",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Đuka Mandic",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Smiljan",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Karlovac",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Graz",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Prague",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Budapest",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in New York City",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Colorado Springs",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Martin Sekulić",
+   "source": "https://www.wikidata.org/wiki/Q9036"
+  }
+ ]
+}

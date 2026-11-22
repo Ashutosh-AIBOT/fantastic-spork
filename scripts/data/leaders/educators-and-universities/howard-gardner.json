@@ -1,0 +1,83 @@
+{
+ "name": "Howard Gardner",
+ "role": "Theory of multiple intelligences",
+ "country": "USA",
+ "wikidata": "Q176515",
+ "wikipedia": "Howard Gardner",
+ "about": "Howard Earl Gardner is an American developmental psychologist and the John H. and Elisabeth A. Hobbs Research Professor of Cognition and Education at Harvard University. He was a founding member of Harvard Project Zero in 1967 and held leadership roles at that research center from 1972 to 2023. Since 1995, he has been the co-director of The Good Project.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Howard_Gardner",
+ "handles": {
+  "website": "https://howardgardner.com"
+ },
+ "timeline": [
+  {
+   "year": 1943,
+   "kind": "life",
+   "title": "Born in Scranton",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at Harvard College",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "year": 1971,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: MacArthur Fellows Program",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Grawemeyer Awards",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Princess of Asturias Award for Social Sciences",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Wyoming Seminary",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at New York University",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Boston University",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Ellen Winner",
+   "source": "https://www.wikidata.org/wiki/Q176515"
+  }
+ ]
+}

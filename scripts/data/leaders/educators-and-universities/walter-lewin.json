@@ -1,0 +1,66 @@
+{
+ "name": "Walter Lewin",
+ "role": "Physics lecturer",
+ "country": "Netherlands",
+ "wikidata": "Q726728",
+ "wikipedia": "Walter Lewin",
+ "about": "Walter Hendrik Gustav Lewin is a Dutch astrophysicist and retired professor of physics at the Massachusetts Institute of Technology. Lewin earned his doctorate in nuclear physics in 1965 at the Delft University of Technology and was a member of MIT's physics faculty for 43 years beginning in 1966 until his retirement in 2009.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Walter_Lewin",
+ "handles": {
+  "youtubeChannelId": "UCiEHVhv0SBMpP75JbzJShqw"
+ },
+ "timeline": [
+  {
+   "year": 1936,
+   "kind": "life",
+   "title": "Born in The Hague",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "year": 1965,
+   "kind": "study",
+   "title": "Studied at Delft University of Technology",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "year": 1966,
+   "kind": "business",
+   "title": "Worked at Massachusetts Institute of Technology (1966–2009)",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: NASA Exceptional Scientific Achievement Medal",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "year": 1984,
+   "kind": "life",
+   "title": "Award: Humboldt Prize",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "kind": "life",
+   "title": "Award: NASA Group Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Physical Society",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Netherlands",
+   "source": "https://www.wikidata.org/wiki/Q726728"
+  }
+ ]
+}

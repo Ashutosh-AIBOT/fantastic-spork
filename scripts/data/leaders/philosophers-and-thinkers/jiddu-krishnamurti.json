@@ -1,0 +1,38 @@
+{
+ "name": "Jiddu Krishnamurti",
+ "role": "Philosopher and speaker",
+ "country": "India",
+ "wikidata": "Q179266",
+ "wikipedia": "Jiddu Krishnamurti",
+ "about": "Jiddu Krishnamurti was an Indian spiritual figure, speaker, and writer. Adopted by members of the Theosophical Society as a child, Krishnamurti was raised to fill the mantle of the prophesied World Teacher, a role tasked with aiding humankind's spiritual evolution. In 1922, he began to suffer from painful, seizure-like mystical episodes that would produce a lasting change in his perception of reality. In 1929, he broke from the Theosophy movement and disbanded the Order of the Star in the East, a related organization which had been formed around him. He spent the rest of his life speaking to groups and individuals around the world, hoping to contribute a radical transformation of mankind.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti",
+ "handles": {
+  "website": "http://www.jkrishnamurti.org"
+ },
+ "timeline": [
+  {
+   "year": 1895,
+   "kind": "life",
+   "title": "Born in Madanapalle",
+   "source": "https://www.wikidata.org/wiki/Q179266"
+  },
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Award: United Nations Peace Medal",
+   "source": "https://www.wikidata.org/wiki/Q179266"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Paris-Sorbonne University - Paris IV",
+   "source": "https://www.wikidata.org/wiki/Q179266"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Annie Besant",
+   "source": "https://www.wikidata.org/wiki/Q179266"
+  }
+ ]
+}

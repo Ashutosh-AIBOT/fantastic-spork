@@ -1,0 +1,43 @@
+{
+ "name": "Christina Paxson",
+ "role": "President of Brown University",
+ "country": "USA",
+ "wikidata": "Q4360535",
+ "wikipedia": "Christina Paxson",
+ "about": "Christina Hull Paxson is an American economist who has been the 19th president of Brown University since July 2012. In August 2026, she announced her intent to depart from Brown at the end of the 2026–27 academic year, though she plans to remain involved in the local community. She previously served as dean of the Princeton School of Public and International Affairs at Princeton University.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Christina_Paxson",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q4360535"
+  },
+  {
+   "year": 1982,
+   "kind": "study",
+   "title": "Studied at Swarthmore College",
+   "source": "https://www.wikidata.org/wiki/Q4360535"
+  },
+  {
+   "year": 1985,
+   "kind": "study",
+   "title": "Studied at Columbia University",
+   "source": "https://www.wikidata.org/wiki/Q4360535"
+  },
+  {
+   "year": 1986,
+   "kind": "business",
+   "title": "Worked at Princeton University (1986–2012)",
+   "source": "https://www.wikidata.org/wiki/Q4360535"
+  },
+  {
+   "year": 2012,
+   "kind": "business",
+   "title": "Worked at Brown University (from 2012)",
+   "source": "https://www.wikidata.org/wiki/Q4360535"
+  }
+ ],
+ "facts": []
+}

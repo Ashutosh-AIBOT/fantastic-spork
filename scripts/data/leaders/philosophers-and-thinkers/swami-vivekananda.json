@@ -1,0 +1,45 @@
+{
+ "name": "Swami Vivekananda",
+ "role": "Vedanta philosopher and monk",
+ "country": "India",
+ "wikidata": "Q47478",
+ "wikipedia": "Swami Vivekananda",
+ "about": "Swami Vivekananda, born Narendranath Datta, was an Indian Hindu monk, philosopher, author, religious teacher, and the chief disciple of the Indian mystic Ramakrishna. Vivekananda was a major figure in the introduction of Vedanta and Yoga to the Western world during the late 19th century, and is credited with raising interfaith awareness and elevating Hinduism to the status of a major world religion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1863,
+   "kind": "life",
+   "title": "Born in Swami Vivekananda's Ancestral House & Cultural Centre",
+   "source": "https://www.wikidata.org/wiki/Q47478"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Presidency University",
+   "source": "https://www.wikidata.org/wiki/Q47478"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Scottish Church College",
+   "source": "https://www.wikidata.org/wiki/Q47478"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q47478"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Vishwanath Datta",
+   "source": "https://www.wikidata.org/wiki/Q47478"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Ramakrishna",
+   "source": "https://www.wikidata.org/wiki/Q47478"
+  }
+ ]
+}

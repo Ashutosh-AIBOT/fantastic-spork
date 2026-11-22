@@ -1,0 +1,163 @@
+{
+ "name": "Sarvepalli Radhakrishnan",
+ "role": "Philosopher and educator",
+ "country": "India",
+ "wikidata": "Q156349",
+ "wikipedia": "Sarvepalli Radhakrishnan",
+ "about": "Sarvepalli Radhakrishnan was an Indian academic, philosopher and statesman who served as the Vice President of India from 1952 to 1962 and President of India from 1962 to 1967. He was the ambassador of India to the Soviet Union from 1949 to 1952. He was also the vice-chancellor of Banaras Hindu University from 1939 to 1948 and the vice-chancellor of Andhra University from 1931 to 1936. Radhakrishnan is considered one of the most influential and distinguished 20th century scholars of comparative religion and philosophy, he held the King George V Chair of Mental and Moral Science at the University of Calcutta from 1921 to 1932 and Spalding Chair of Eastern Religion and Ethics at University of Oxford from 1936 to 1952.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sarvepalli_Radhakrishnan",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1888,
+   "kind": "life",
+   "title": "Born in Tiruttani",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1905,
+   "kind": "study",
+   "title": "Studied at Madras Christian College (1905–1906)",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1931,
+   "kind": "business",
+   "title": "Role: Vice-chancellor of Andhra University (1931–1936)",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1946,
+   "kind": "business",
+   "title": "Role: Member of the Constituent Assembly of India (from 1946)",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1952,
+   "kind": "business",
+   "title": "Role: Vice President of India (1952–1962)",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Pour le Mérite for Sciences and Arts order",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Bharat Ratna",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Award: Goethe Plaque of the City of Frankfurt",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1961,
+   "kind": "life",
+   "title": "Award: Peace Prize of the German Publishers' and Booksellers' Association",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1962,
+   "kind": "business",
+   "title": "Role: President of India (1962–1967)",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1962,
+   "kind": "life",
+   "title": "Award: Fellow of the British Academy",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1963,
+   "kind": "life",
+   "title": "Award: Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1965,
+   "kind": "life",
+   "title": "Award: Grand Cross with Collar of the Order of the White Rose of Finland",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Templeton Prize",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Madras",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Delhi",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Voorhees College",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Mysore",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "business",
+   "title": "Role: Member of the Lok Sabha",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Honorary doctor of the University of Zagreb",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Calcutta",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Pour le Mérite",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Toynbee Prize",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Sivakamu",
+   "source": "https://www.wikidata.org/wiki/Q156349"
+  }
+ ]
+}

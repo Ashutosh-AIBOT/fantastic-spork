@@ -1,0 +1,69 @@
+{
+ "name": "Galileo Galilei",
+ "role": "Observational astronomy",
+ "country": "Italy",
+ "wikidata": "Q307",
+ "wikipedia": "Galileo Galilei",
+ "about": "Galileo di Vincenzo Bonaiuti de' Galilei, commonly referred to as Galileo Galilei or mononymously as Galileo, was an Italian astronomer, physicist, engineer and polymath. He was born in Pisa, then part of the Duchy of Florence. Galileo has been called the father of observational astronomy, classical physics, the scientific method, and modern science.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1564,
+   "kind": "life",
+   "title": "Born in Pisa",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "year": 1581,
+   "kind": "study",
+   "title": "Studied at University of Pisa (1581–1585)",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "year": 1589,
+   "kind": "business",
+   "title": "Worked at University of Pisa (from 1589)",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "year": 1592,
+   "kind": "business",
+   "title": "Worked at University of Padua (from 1592)",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: International Space Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Vincenzo Galilei",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Giulia Ammannati",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Pisa",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Padua",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Florence",
+   "source": "https://www.wikidata.org/wiki/Q307"
+  }
+ ]
+}

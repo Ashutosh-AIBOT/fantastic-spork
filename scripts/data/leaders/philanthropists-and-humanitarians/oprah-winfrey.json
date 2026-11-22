@@ -1,0 +1,317 @@
+{
+ "name": "Oprah Winfrey",
+ "role": "Philanthropist",
+ "country": "USA",
+ "wikidata": "Q55800",
+ "wikipedia": "Oprah Winfrey",
+ "about": "Oprah Gail Winfrey is an American media mogul, actress, executive producer, author, and television personality. She is best known for her talk show, The Oprah Winfrey Show, broadcast from Chicago, which ran in national syndication for 25 years, from 1986 to 2011. Globally, she is the richest Black woman and the wealthiest female celebrity. Dubbed the \"Queen of All Media\", she was the richest African-American of the 20th century and was once the world's only Black billionaire. By 2007, she was often ranked as the most influential woman in the world and in 2026 was named the greatest living self-made American.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Oprah_Winfrey",
+ "handles": {
+  "website": "https://oprah.com",
+  "youtubeChannelId": "UChFnGuCZ_Fb4DhbxRm9N9UQ",
+  "x": "Oprah",
+  "instagram": "oprah",
+  "facebook": "oprahwinfrey",
+  "tiktok": "oprah"
+ },
+ "timeline": [
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Born in Kosciusko",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1976,
+   "kind": "business",
+   "title": "Worked at WTVF (until 1976)",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1976,
+   "kind": "business",
+   "title": "Worked at WJZ-TV (from 1976)",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1983,
+   "kind": "business",
+   "title": "Worked at WLS-TV (from 1983)",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1988,
+   "kind": "life",
+   "title": "Award: People's Choice Awards",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1991,
+   "kind": "life",
+   "title": "Award: NAACP Image Award for Entertainer of the Year",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: NAACP Image Award for Outstanding News, Talk or Information – Series or Special",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: Horatio Alger Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1993,
+   "kind": "life",
+   "title": "Award: honorary degree from Spelman College",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: National Women's Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1995,
+   "kind": "life",
+   "title": "Award: Peabody Awards",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: American Library Association Honorary Membership",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: Jefferson Awards for Public Service",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Producers Guild of America Awards",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: American Black Film Festival",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: National Book Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2000,
+   "kind": "life",
+   "title": "Award: Spingarn Medal",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Bob Hope Humanitarian Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Marian Anderson Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: NAACP Image Award – Hall of Fame Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Kennedy Center Honors",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Anisfield-Wolf Book Awards",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Genesis Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Jean Hersholt Humanitarian Award",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Disney Legends",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2018,
+   "kind": "life",
+   "title": "Award: Golden Globes",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Time 100",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Tennessee State University",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lincoln High School",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Nicolet High School",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at East Nashville Magnet High School",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Tennessee",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at WVOL",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Harpo Productions",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Time 100: The Most Important People of the Century",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Primetime Emmy Award for Outstanding Television Movie",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Order of the Smile",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Vernon Winfrey",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Vernita Lee Winfrey",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Milwaukee",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Nashville",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Chicago",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Montecito",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Lavallette",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Fisher Island",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Telluride",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Maui",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Antigua",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Streeterville",
+   "source": "https://www.wikidata.org/wiki/Q55800"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "name": "Franz Kafka",
+ "role": "Author of The Trial",
+ "country": "Czechia",
+ "wikidata": "Q905",
+ "wikipedia": "Franz Kafka",
+ "about": "Franz Kafka was a German-language Jewish writer from Prague. Widely regarded as a major figure of 20th-century literature, his works fuse elements of realism and the fantastique, and typically feature isolated protagonists facing bizarre or surreal predicaments and incomprehensible bureaucratic powers. The term Kafkaesque has entered the lexicon to describe situations like those depicted in his writings. His best-known works include the novella The Metamorphosis (1915) and the novels The Trial (1925) and The Castle (1926). He is also celebrated for his brief fables and aphorisms, which frequently incorporated comedic elements alongside the darker themes of his longer works. His work has widely influenced artists, philosophers, composers, filmmakers, literary historians, religious scholars, and cultural theorists.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Franz_Kafka",
+ "handles": {
+  "website": "https://www.franzkafka.de",
+  "youtubeChannelId": "UCkqAEWd6O4sXCWA7bZXH0Og",
+  "facebook": "FranzKafkaAuthor"
+ },
+ "timeline": [
+  {
+   "year": 1883,
+   "kind": "life",
+   "title": "Born in Prague",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "year": 1901,
+   "kind": "study",
+   "title": "Studied at German University in Prague (1901–1906)",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Charles University",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at philosophy faculty of the German university of Prague",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Faculty of Law, German University in Prague",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Assicurazioni Generali",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Allgemeine Unfallversicherungsanstalt",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Hermann Kafka",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Julie Löwy",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Prague",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Friedrich Thieberger",
+   "source": "https://www.wikidata.org/wiki/Q905"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "name": "Cohere",
+ "role": "Enterprise language models",
+ "country": "Canada",
+ "stage": "Growth",
+ "wikidata": "Q110363143",
+ "wikipedia": "Cohere",
+ "about": "Cohere Inc. is a Canadian multinational technology company focused on artificial intelligence. Cohere specializes in large language models and AI products for regulated industries, particularly the finance, healthcare, manufacturing, and energy fields, as well as the public sector. Cohere was founded in 2019 by Aidan Gomez, Ivan Zhang, and Nick Frosst and is headquartered in Toronto, with offices in Montreal, New York City, San Francisco, London, Paris, and Seoul. In April 2026, Cohere agreed to acquire German AI firm Aleph Alpha.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cohere",
+ "handles": {
+  "website": "https://cohere.com/",
+  "github": "cohere-ai",
+  "x": "Cohere",
+  "linkedin": "cohere-ai"
+ },
+ "timeline": [
+  {
+   "year": 2019,
+   "kind": "overview",
+   "title": "Founded in Toronto",
+   "source": "https://www.wikidata.org/wiki/Q110363143"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series C: $270 million",
+   "source": "https://en.wikipedia.org/wiki/Cohere",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series D: $500 million at a $5.5 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Cohere",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Aidan N. Gomez",
+   "source": "https://www.wikidata.org/wiki/Q110363143"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Nick Frosst",
+   "source": "https://www.wikidata.org/wiki/Q110363143"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Ivan Zhang",
+   "source": "https://www.wikidata.org/wiki/Q110363143"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "name": "Jean-Paul Sartre",
+ "role": "Existentialism",
+ "country": "France",
+ "wikidata": "Q9364",
+ "wikipedia": "Jean-Paul Sartre",
+ "about": "Jean-Paul Charles Aymard Sartre was a French philosopher, political activist, and writer, considered a leading figure in 20th-century French philosophy and Marxism. Sartre was one of the key figures in the philosophy of existentialism and was a proponent of Libertarian Marxism. His work has influenced sociology, critical theory, post-colonial theory, and literary studies. He was awarded the 1964 Nobel Prize in Literature despite attempting to refuse it, saying that he always declined official honors and that \"a writer should not allow himself to be turned into an institution\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jean-Paul_Sartre",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1905,
+   "kind": "life",
+   "title": "Born in Paris",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "year": 1940,
+   "kind": "life",
+   "title": "Award: Eugène Dabit populist novel award",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "year": 1950,
+   "kind": "life",
+   "title": "Award: Grand Prize for the Best Novels of the Half-Century",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Award: Nobel Prize in Literature",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Lycée Henri-IV",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at École Normale Supérieure",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Cours Hattemer",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lycée Louis-le-Grand",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Lycée Condorcet",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Toynbee Prize",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Jean-Baptiste Sartre",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Anne-Marie Schweitzer",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Meudon",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in La Rochelle",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Le Havre",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Laon",
+   "source": "https://www.wikidata.org/wiki/Q9364"
+  }
+ ]
+}

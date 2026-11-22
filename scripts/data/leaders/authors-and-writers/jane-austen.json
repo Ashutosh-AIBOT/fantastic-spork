@@ -1,0 +1,46 @@
+{
+ "name": "Jane Austen",
+ "role": "Author of Pride and Prejudice",
+ "country": "UK",
+ "wikidata": "Q36322",
+ "wikipedia": "Jane Austen",
+ "about": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Jane_Austen",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1775,
+   "kind": "life",
+   "title": "Born in Steventon",
+   "source": "https://www.wikidata.org/wiki/Q36322"
+  },
+  {
+   "year": 1785,
+   "kind": "study",
+   "title": "Studied at Reading Abbey Girls' School (1785–1786)",
+   "source": "https://www.wikidata.org/wiki/Q36322"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at The Abbey School",
+   "source": "https://www.wikidata.org/wiki/Q36322"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Bournemouth University",
+   "source": "https://www.wikidata.org/wiki/Q36322"
+  },
+  {
+   "kind": "life",
+   "title": "Father: George Austen",
+   "source": "https://www.wikidata.org/wiki/Q36322"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Cassandra Leigh",
+   "source": "https://www.wikidata.org/wiki/Q36322"
+  }
+ ]
+}

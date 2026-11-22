@@ -1,0 +1,109 @@
+{
+ "name": "Dennis Ritchie",
+ "role": "Creator of the C language",
+ "country": "USA",
+ "wikidata": "Q45575",
+ "wikipedia": "Dennis Ritchie",
+ "about": "Dennis MacAlistair Ritchie was an American computer scientist. He created, together with long-time colleague Ken Thompson, the operating system Unix, and programming languages B and C.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dennis_Ritchie",
+ "handles": {
+  "website": "http://cs.bell-labs.co/who/dmr/"
+ },
+ "timeline": [
+  {
+   "year": 1941,
+   "kind": "life",
+   "title": "Born in Bronxville",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1967,
+   "kind": "business",
+   "title": "Worked at Bell Labs (1967–2007)",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Award: IEEE Emanuel R. Piore Award",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Turing Award",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: ACM Software System Award",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: IEEE Richard W. Hamming Medal",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Computer Pioneer Award",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Award: Computer History Museum Fellow",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Harold Pender Award",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: IRI Achievement Award",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 2011,
+   "kind": "life",
+   "title": "Award: Japan Prize",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "year": 2019,
+   "kind": "life",
+   "title": "Award: National Inventors Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Summit High School",
+   "source": "https://www.wikidata.org/wiki/Q45575"
+  }
+ ]
+}

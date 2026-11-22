@@ -1,0 +1,193 @@
+{
+ "name": "Melinda French Gates",
+ "role": "Philanthropist",
+ "country": "USA",
+ "wikidata": "Q463877",
+ "wikipedia": "Melinda French Gates",
+ "about": "Melinda Ann French Gates is an American philanthropist. Born and raised in Dallas, Texas, she attended Duke University, where she earned a bachelor's degree in computer science and economics and an MBA. She joined Microsoft in 1987 as a multimedia product developer. In the same year, she began dating the company's co-founder and then-chief executive Bill Gates, whom she married in 1994 and divorced in 2021. They have three children together.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Melinda_French_Gates",
+ "handles": {
+  "website": "http://www.gatesfoundation.org/Pages/home.aspx",
+  "youtubeChannelId": "UCaxvJ1Zu4i0yEebQZHamQrg",
+  "x": "melindagates",
+  "instagram": "melindafrenchgates",
+  "facebook": "melindagates"
+ },
+ "timeline": [
+  {
+   "year": 1964,
+   "kind": "life",
+   "title": "Born in Dallas",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 1982,
+   "kind": "study",
+   "title": "Studied at Ursuline Academy of Dallas",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 1986,
+   "kind": "study",
+   "title": "Studied at Duke University",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 1987,
+   "kind": "study",
+   "title": "Studied at Fuqua School of Business",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Married Bill Gates",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: American Library Association Honorary Membership",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: Jefferson Awards for Public Service",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: honorary doctorate from the University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Cross of Recognition",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: J. William Fulbright Prize",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: United Nations Population Award",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Duke University",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Forbes list of The World's 100 Most Powerful Women",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Lasker-Bloomberg Public Service Award",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NAS Public Welfare Medal",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2014,
+   "kind": "life",
+   "title": "Award: Chatham House Prize",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Otto Hahn Peace Medal",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: BBC 100 Women",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2021,
+   "kind": "life",
+   "title": "Award: Radcliffe Medal",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "year": 2025,
+   "kind": "money",
+   "title": "Net worth estimate: 29.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q463877",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Microsoft",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "business",
+   "title": "Role: project manager",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Albert Lasker Award for Basic Medical Research",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Raymond Joseph French",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Elaine Agnes Amerland",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Medina",
+   "source": "https://www.wikidata.org/wiki/Q463877"
+  }
+ ]
+}

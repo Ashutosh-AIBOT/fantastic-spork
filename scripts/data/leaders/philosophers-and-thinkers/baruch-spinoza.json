@@ -1,0 +1,40 @@
+{
+ "name": "Baruch Spinoza",
+ "role": "Rationalist philosopher",
+ "country": "Netherlands",
+ "wikidata": "Q35802",
+ "wikipedia": "Baruch Spinoza",
+ "about": "Baruch (de) Spinoza, also known under his Latinized pen name Benedictus de Spinoza, was a philosopher of Portuguese-Jewish origin who was born and lived in the Dutch Republic. A forerunner of the Enlightenment, Spinoza significantly influenced modern biblical criticism, 17th-century rationalism, and Dutch intellectual culture, establishing himself as one of the most important and radical philosophers of the early modern period. Influenced by Stoicism, Thomas Hobbes, René Descartes, and heterodox Christians, Spinoza was a leading philosopher of the Dutch Golden Age.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Baruch_Spinoza",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1632,
+   "kind": "life",
+   "title": "Born in Amsterdam",
+   "source": "https://www.wikidata.org/wiki/Q35802"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Leiden University",
+   "source": "https://www.wikidata.org/wiki/Q35802"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Miguel de Espinoza",
+   "source": "https://www.wikidata.org/wiki/Q35802"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Hanna Debora d'Espinoza",
+   "source": "https://www.wikidata.org/wiki/Q35802"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Franciscus van den Enden",
+   "source": "https://www.wikidata.org/wiki/Q35802"
+  }
+ ]
+}

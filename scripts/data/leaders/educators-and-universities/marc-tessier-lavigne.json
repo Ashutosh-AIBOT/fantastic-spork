@@ -1,0 +1,119 @@
+{
+ "name": "Marc Tessier-Lavigne",
+ "role": "Former president of Stanford University",
+ "country": "USA",
+ "wikidata": "Q6755913",
+ "wikipedia": "Marc Tessier-Lavigne",
+ "about": "Marc Trevor Tessier-Lavigne is a Canadian-American neuroscientist who is the co-founder, CEO, and chair of the AI biotechnology firm Xaira Therapeutics. He is also a biology professor at Stanford University, where he served as its 11th president from 2016 until his resignation in 2023.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Marc_Tessier-Lavigne",
+ "handles": {
+  "website": "https://tessier-lavigne-lab.stanford.edu/people/marc-tessier-lavigne"
+ },
+ "timeline": [
+  {
+   "year": 1959,
+   "kind": "life",
+   "title": "Born in Trenton",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Award: Rhodes Scholarship",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 1996,
+   "kind": "life",
+   "title": "Award: Neuronal Plasticity Prize",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 2001,
+   "kind": "life",
+   "title": "Award: Fellow of the American Association for the Advancement of Science",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 2004,
+   "kind": "life",
+   "title": "Award: Fellow of the Academy of Medical Sciences",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: W. Alden Spencer Award",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "year": 2016,
+   "kind": "business",
+   "title": "Role: president (2016–2023)",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at New College",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at McGill University",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University College London",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at French Lycée in Brussels",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of California, San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at The Rockefeller University",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Genentech",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the Royal Society of Canada",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Officer of the Order of Canada",
+   "source": "https://www.wikidata.org/wiki/Q6755913"
+  }
+ ]
+}

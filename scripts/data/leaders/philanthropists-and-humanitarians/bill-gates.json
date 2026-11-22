@@ -1,0 +1,273 @@
+{
+ "name": "Bill Gates",
+ "role": "Co-chair of the Gates Foundation",
+ "country": "USA",
+ "wikidata": "Q5284",
+ "wikipedia": "Bill Gates",
+ "about": "William Henry Gates III is an American businessman and philanthropist. A pioneer of the microcomputer revolution of the 1970s and 1980s, he co-founded the software company Microsoft in 1975 with his childhood friend Paul Allen. Following Microsoft's initial public offering in 1986 and the subsequent increase in its stock price, Gates became the world's then-youngest billionaire in 1987, at age 31. Forbes magazine ranked him as the world's wealthiest person in their The World's Billionaires list for 18 out of 24 years between 1995 and 2017, including 13 years consecutively from 1995 to 2007. Gates became the first centibillionaire in 1999, when his net worth briefly surpassed US$100 billion. According to Forbes, as of November 2026, his net worth stood at US$121.2 billion, making him the 17th-wealthiest individual in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bill_Gates",
+ "handles": {
+  "website": "http://www.thegatesnotes.com/",
+  "youtubeChannelId": "UCnEiGCE13SUI7ZvojTAVBKw",
+  "x": "BillGates",
+  "instagram": "thisisbillgates",
+  "facebook": "BillGates",
+  "linkedin": "williamhgates",
+  "bluesky": "billgates.bsky.social",
+  "tiktok": "thisisbillgates"
+ },
+ "timeline": [
+  {
+   "year": 1955,
+   "kind": "life",
+   "title": "Born in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1968,
+   "kind": "study",
+   "title": "Studied at Lakeside School (1968–1973)",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1973,
+   "kind": "study",
+   "title": "Studied at Harvard College (1973–1975)",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1975,
+   "kind": "business",
+   "title": "Role: chief executive officer (1975–2000)",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: National Medal of Technology and Innovation",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Distinguished Fellow of the British Computer Society",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: Financial Times Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Married Melinda Gates",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 1998,
+   "kind": "life",
+   "title": "Award: American Library Association Honorary Membership",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: honorary doctor of Royal Institute of Technology",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2002,
+   "kind": "life",
+   "title": "Award: honorary doctor of Stockholm University",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Award: Grand Cross of the Order of Prince Henry",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Order of the Aztec Eagle",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Commander of the Order of the Star of Romania",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Tsinghua University",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: honorary doctor of Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Honorary Doctor at Karolinska Institutet",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2009,
+   "kind": "life",
+   "title": "Award: Cross of Recognition",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: J. William Fulbright Prize",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Silver Buffalo Award",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: United Nations Population Award",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Bower Award for Business Leadership",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2010,
+   "kind": "life",
+   "title": "Award: Bower Award and Prize for Achievement in Science",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Lasker-Bloomberg Public Service Award",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: NAS Public Welfare Medal",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Bambi Award",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2015,
+   "kind": "life",
+   "title": "Award: Padma Bhushan",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2015,
+   "kind": "money",
+   "title": "Net worth estimate: 79.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5284",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2016,
+   "kind": "money",
+   "title": "Net worth estimate: 77.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5284",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Commander of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2017,
+   "kind": "money",
+   "title": "Net worth estimate: 89.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5284",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2019,
+   "kind": "money",
+   "title": "Net worth estimate: 96.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5284",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  },
+  {
+   "year": 2020,
+   "kind": "life",
+   "title": "Award: Grand Cordon of the Order of the Rising Sun",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Bintang Jasa Utama",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "business",
+   "title": "Worked at Gates Foundation",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Microsoft",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "kind": "business",
+   "title": "Role: founder",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Bill Gates Sr.",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Mary Maxwell Gates",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bill Gates's house",
+   "source": "https://www.wikidata.org/wiki/Q5284"
+  }
+ ]
+}

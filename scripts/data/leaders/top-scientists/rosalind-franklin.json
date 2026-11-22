@@ -1,0 +1,70 @@
+{
+ "name": "Rosalind Franklin",
+ "role": "DNA structure X-ray crystallography",
+ "country": "UK",
+ "wikidata": "Q7474",
+ "wikipedia": "Rosalind Franklin",
+ "about": "Rosalind Elsie Franklin was an English chemist and X-ray crystallographer. Her work was central to the understanding of the molecular structures of DNA, RNA, viruses, coal, and graphite. Although her works on coal and viruses were appreciated in her lifetime, Franklin's contributions to the discovery of the structure of DNA were largely unrecognised during her life, for which Franklin has been variously referred to as the \"wronged heroine\", the \"dark lady of DNA\", the \"forgotten heroine\", a \"feminist icon\", and the \"Sylvia Plath of molecular biology\". James Watson believed that, had she not died, ideally, Franklin would have been awarded a Nobel Prize in Chemistry.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Rosalind_Franklin",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1920,
+   "kind": "life",
+   "title": "Born in Notting Hill",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "year": 1931,
+   "kind": "study",
+   "title": "Studied at St Paul's Girls' School (1931–1938)",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "year": 1938,
+   "kind": "study",
+   "title": "Studied at Newnham College (1938–1941)",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "year": 1945,
+   "kind": "study",
+   "title": "Studied at University of Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "year": 1951,
+   "kind": "business",
+   "title": "Worked at King's College London (1951–1953)",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Louisa Gross Horwitz Prize",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Norland Place School",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at Birkbeck, University of London",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "kind": "life",
+   "title": "Award: 72 scientist women names on the Eiffel tower",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Ellis Arthur Franklin",
+   "source": "https://www.wikidata.org/wiki/Q7474"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "name": "Grant Sanderson",
+ "role": "Creator of 3Blue1Brown",
+ "country": "USA",
+ "wikidata": "Q104837410",
+ "wikipedia": "Grant Sanderson",
+ "about": "3Blue1Brown is an educational YouTube channel created and run by Grant Sanderson. The channel focuses on teaching higher mathematics from a visual perspective, and on the process of discovery and inquiry-based learning in mathematics, which Sanderson calls \"inventing math\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Grant_Sanderson",
+ "handles": {
+  "youtubeChannelId": "UC78Ib99EBhMN3NemVjYm3Ig",
+  "github": "3b1b"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "life",
+   "title": "Born",
+   "source": "https://www.wikidata.org/wiki/Q104837410"
+  },
+  {
+   "year": 2015,
+   "kind": "study",
+   "title": "Studied at Stanford University",
+   "source": "https://www.wikidata.org/wiki/Q104837410"
+  },
+  {
+   "year": 2015,
+   "kind": "business",
+   "title": "Worked at Khan Academy (2015–2016)",
+   "source": "https://www.wikidata.org/wiki/Q104837410"
+  }
+ ],
+ "facts": []
+}

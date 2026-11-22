@@ -1,0 +1,89 @@
+{
+ "name": "Simone de Beauvoir",
+ "role": "Feminist philosopher",
+ "country": "France",
+ "wikidata": "Q7197",
+ "wikipedia": "Simone de Beauvoir",
+ "about": "Simone Lucie Ernestine Marie Bertrand de Beauvoir was a French existentialist philosopher, writer, social theorist, and feminist activist. Though she did not consider herself a philosopher, nor was she considered one at the time of her death, she had a significant influence on both feminist existentialism and feminist theory.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Simone_de_Beauvoir",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1908,
+   "kind": "life",
+   "title": "Born in Paris",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "year": 1954,
+   "kind": "life",
+   "title": "Award: Prix Goncourt",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "year": 1975,
+   "kind": "life",
+   "title": "Award: Jerusalem Prize",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "year": 1978,
+   "kind": "life",
+   "title": "Award: Austrian State Prize for European Literature",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "year": 1981,
+   "kind": "life",
+   "title": "Award: Benjamin E. Lippincott Award",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Lycée Fénelon, Paris",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Sorbonne",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Catholic University of Paris",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "life",
+   "title": "Award: honorary doctorate of Concordia University",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Françoise de Beauvoir",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Paris",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Marseille",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Rouen",
+   "source": "https://www.wikidata.org/wiki/Q7197"
+  }
+ ]
+}

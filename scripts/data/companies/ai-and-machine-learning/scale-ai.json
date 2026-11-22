@@ -1,0 +1,46 @@
+{
+ "name": "Scale AI",
+ "role": "Data labelling and AI infrastructure",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q112629176",
+ "wikipedia": "Scale AI",
+ "about": "Scale AI, Inc. is an American artificial intelligence infrastructure and software company based in San Francisco, California. Originally focused on data annotation, the company also offers RLHF services, large language model (LLM) evaluation, and enterprise software suites to build and deploy AI applications.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Scale_AI",
+ "handles": {
+  "website": "https://www.scale.com"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q112629176"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series F: $1 billion at a $13.8 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Scale_AI",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 900",
+   "source": "https://www.wikidata.org/wiki/Q112629176"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Lucy Guo",
+   "source": "https://www.wikidata.org/wiki/Q112629176"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Alexandr Wang",
+   "source": "https://www.wikidata.org/wiki/Q112629176"
+  }
+ ]
+}

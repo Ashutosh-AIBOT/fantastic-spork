@@ -1,0 +1,89 @@
+{
+ "name": "Friedrich Nietzsche",
+ "role": "Will to power, critique of morality",
+ "country": "Germany",
+ "wikidata": "Q9358",
+ "wikipedia": "Friedrich Nietzsche",
+ "about": "Friedrich Wilhelm Nietzsche was a German philosopher and writer who started his career as a classical philologist and turned to philosophy early in his academic career. In 1869, at age 24, he was appointed Professor of Classical Philology at the University of Basel. Plagued by health problems for most of his life, he resigned from the university in 1879. He afterward lived as an independent writer, spending much of his life in relative solitude and financial insecurity while moving between Switzerland, Italy, and southern France in search of climates that might alleviate his condition, and in the following decade, he completed much of his core writing. In 1889, aged 44, he suffered a neurological collapse, and thereafter a complete loss of his mental faculties, with paralysis and vascular dementia; he lived out his remaining 11 years, first under the care of his mother, and later his sister, until his death. His works and his philosophy have fostered not only extensive scholarship but also much popular interest.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Friedrich_Nietzsche",
+ "handles": {
+  "facebook": "FriedrichNietzscheAuthor"
+ },
+ "timeline": [
+  {
+   "year": 1844,
+   "kind": "life",
+   "title": "Born in Röcken",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1854,
+   "kind": "study",
+   "title": "Studied at Domgymnasium Naumburg",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1858,
+   "kind": "study",
+   "title": "Studied at Schulpforta",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1864,
+   "kind": "study",
+   "title": "Studied at University of Bonn (1864–1865)",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1865,
+   "kind": "study",
+   "title": "Studied at Leipzig University (1865–1879)",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1867,
+   "kind": "business",
+   "title": "Role: volunteer serving one year (from 1867)",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1869,
+   "kind": "business",
+   "title": "Worked at University of Basel (1869–1878)",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "year": 1869,
+   "kind": "business",
+   "title": "Role: professor (1869–1878)",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Carl Ludwig Nietzsche",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Franziska Nietzsche",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Naumburg",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Jacob Burckhardt",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  },
+  {
+   "kind": "study",
+   "title": "Student of Friedrich Wilhelm Ritschl",
+   "source": "https://www.wikidata.org/wiki/Q9358"
+  }
+ ]
+}

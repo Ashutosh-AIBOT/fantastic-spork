@@ -1,0 +1,55 @@
+{
+ "name": "Hank Green",
+ "role": "Creator of Crash Course",
+ "country": "USA",
+ "wikidata": "Q550996",
+ "wikipedia": "Hank Green",
+ "about": "William Henry Green II, known as Hank Green, is an American YouTuber, science communicator, novelist, stand-up comedian, and entrepreneur. He produces the YouTube channel Vlogbrothers with his older brother, author John Green, and hosts the educational YouTube channels Crash Course and SciShow. He has advocated for and organized social activism, created and hosted a number of other YouTube channels and podcasts, released music albums, and has over 8 million followers on TikTok.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hank_Green",
+ "handles": {
+  "website": "http://hankgreen.com/",
+  "youtubeChannelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+  "x": "hankgreen",
+  "instagram": "hankgreen",
+  "facebook": "hankgreen",
+  "bluesky": "hankgreen.bsky.social",
+  "mastodon": "hankgreen@mas.to",
+  "tiktok": "hankgreen1"
+ },
+ "timeline": [
+  {
+   "year": 1980,
+   "kind": "life",
+   "title": "Born in Birmingham",
+   "source": "https://www.wikidata.org/wiki/Q550996"
+  },
+  {
+   "year": 2006,
+   "kind": "life",
+   "title": "Married Katherine Green",
+   "source": "https://www.wikidata.org/wiki/Q550996"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Eckerd College",
+   "source": "https://www.wikidata.org/wiki/Q550996"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at University of Montana",
+   "source": "https://www.wikidata.org/wiki/Q550996"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Winter Park High School",
+   "source": "https://www.wikidata.org/wiki/Q550996"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Missoula",
+   "source": "https://www.wikidata.org/wiki/Q550996"
+  }
+ ]
+}

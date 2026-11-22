@@ -1,0 +1,45 @@
+{
+ "name": "Runway",
+ "role": "AI video generation tools",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q113486067",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://runwaymagazines.com",
+  "instagram": "runwaymagazineofficial",
+  "facebook": "runwaymagazineofficial",
+  "linkedin": "runwaymagazineofficial",
+  "youtubeChannelId": "UCGHGGqmyRppGuLk360liVVQ"
+ },
+ "timeline": [
+  {
+   "year": 1995,
+   "kind": "overview",
+   "title": "Founded in Paris",
+   "source": "https://www.wikidata.org/wiki/Q113486067"
+  },
+  {
+   "year": 1995,
+   "kind": "team",
+   "title": "Chief executive: Eleonora de Gray (from 1995)",
+   "source": "https://www.wikidata.org/wiki/Q113486067"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series C: $141 million",
+   "source": "https://en.wikipedia.org/wiki/Runway_(company)",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Eleonora de Gray",
+   "source": "https://www.wikidata.org/wiki/Q113486067"
+  }
+ ]
+}

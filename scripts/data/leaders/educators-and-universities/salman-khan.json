@@ -1,0 +1,68 @@
+{
+ "name": "Salman Khan",
+ "role": "Founder of Khan Academy",
+ "country": "USA",
+ "wikidata": "Q9543",
+ "wikipedia": "Salman Khan",
+ "about": "Salman Khan is an Indian actor, film producer, and television personality who works primarily in Hindi cinema. In a career spanning over three decades, his awards include two National Film Awards as a film producer, and two Filmfare Awards as an actor. He has acted in over 80 films. He has been cited as one of the most popular and commercially successful actors of Indian cinema, and was included in Forbes lists of the world's highest-paid celebrities in 2015 and 2018. Khan has a large following in India and among the Indian diaspora worldwide. His popularity has been particularly associated with commercially successful Hindi-language films, with his work spanning genres including action, comedy, romance and drama.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Salman_Khan",
+ "handles": {
+  "website": "https://www.salmankhan.com",
+  "x": "BeingSalmanKhan",
+  "instagram": "beingsalmankhan_chutiya",
+  "facebook": "beingsalmankhan"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Male Debut",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "year": 1999,
+   "kind": "life",
+   "title": "Award: Filmfare Award for Best Supporting Actor",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "year": 2018,
+   "kind": "money",
+   "title": "Net worth estimate: 37.7 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q9543",
+   "note": "An estimate as stated in Wikidata, not a verified figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at St. Stanislaus  School",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Scindia School",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Elphinstone College",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Salim Khan",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Sushila Charak Singh Khan",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q9543"
+  }
+ ]
+}

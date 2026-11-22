@@ -1,0 +1,55 @@
+{
+ "name": "Priscilla Chan",
+ "role": "Chan Zuckerberg Initiative",
+ "country": "USA",
+ "wikidata": "Q20900227",
+ "wikipedia": "Priscilla Chan",
+ "about": "Priscilla Chan Zuckerberg is an American pediatrician and philanthropist. Chan has been married to Mark Zuckerberg, co-founder and chief executive of Meta Platforms, since May 2012. In December 2015, Chan and Zuckerberg founded the Chan Zuckerberg Initiative with a pledge to transfer 99 percent of their Meta shares, then valued at $45 billion, to venture capital and philanthropic initiatives.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Priscilla_Chan",
+ "handles": {
+  "facebook": "priscilla"
+ },
+ "timeline": [
+  {
+   "year": 1985,
+   "kind": "life",
+   "title": "Born in Braintree",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  },
+  {
+   "year": 2007,
+   "kind": "study",
+   "title": "Studied at Harvard University",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  },
+  {
+   "year": 2012,
+   "kind": "life",
+   "title": "Married Mark Zuckerberg",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  },
+  {
+   "year": 2017,
+   "kind": "life",
+   "title": "Award: Visionary of the Year award",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of California, San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Quincy High School",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q20900227"
+  }
+ ]
+}

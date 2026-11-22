@@ -1,0 +1,76 @@
+{
+ "name": "Hugging Face",
+ "role": "Hub for open AI models",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q108943604",
+ "wikipedia": "Hugging Face",
+ "about": "Hugging Face, Inc., is an American company based in New York City. Its online platform allows users to share datasets and machine learning models. It also develops open-source machine learning libraries, notably the Transformers library. Hugging Face agreed to an acquisition by Nvidia in August 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Hugging_Face",
+ "handles": {
+  "website": "https://huggingface.co/",
+  "github": "huggingface",
+  "x": "huggingface",
+  "linkedin": "huggingface",
+  "bluesky": "hf.co",
+  "mastodon": "huggingface@mas.to",
+  "youtubeChannelId": "UCHlNU7kIZhRgSbhHvFoy72w"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Paris",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 15.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q108943604",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 160",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 170",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series D: $235 million at a $4.5 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Hugging_Face",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 250",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Clement Delangue",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Thomas Wolf",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Hugging Face Hub",
+   "source": "https://www.wikidata.org/wiki/Q108943604"
+  }
+ ]
+}

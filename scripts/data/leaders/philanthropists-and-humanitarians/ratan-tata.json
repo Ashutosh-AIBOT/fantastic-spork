@@ -1,0 +1,50 @@
+{
+ "name": "Ratan Tata",
+ "role": "Philanthropist",
+ "country": "India",
+ "wikidata": "Q4664507",
+ "wikipedia": "Ratanji Tata",
+ "about": "Sir Ratanji Jamsetji Tata was an Indian industrialist and philanthropist during the British Raj. He was the younger son of Jamsetji Tata, the founder of the Tata Group.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ratanji_Tata",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1871,
+   "kind": "life",
+   "title": "Born in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at St. Xavier's College",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Knight Bachelor",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  },
+  {
+   "kind": "life",
+   "title": "Spouse: Navajbai Tata",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Jamsetji Tata",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Hirabai Daboo",
+   "source": "https://www.wikidata.org/wiki/Q4664507"
+  }
+ ]
+}

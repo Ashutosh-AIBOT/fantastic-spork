@@ -1,0 +1,101 @@
+{
+ "name": "Mistral AI",
+ "role": "European open and commercial AI models",
+ "country": "France",
+ "stage": "Growth",
+ "wikidata": "Q119718658",
+ "wikipedia": "Mistral AI",
+ "about": "Mistral AI SAS is a French artificial intelligence (AI) company headquartered in Paris. Founded in 2023, it develops large language models (LLMs).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Mistral_AI",
+ "handles": {
+  "website": "https://mistral.ai/",
+  "github": "mistralai",
+  "x": "MistralAI",
+  "linkedin": "mistralai",
+  "youtubeChannelId": "UC5-pBdfdA3KUo-vq72l-umA"
+ },
+ "timeline": [
+  {
+   "year": 2023,
+   "kind": "overview",
+   "title": "Founded in Paris",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "year": 2023,
+   "kind": "team",
+   "title": "Chief executive: Arthur Mensch (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Seed: €105 million",
+   "source": "https://en.wikipedia.org/wiki/Mistral_AI",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Series A: €385 million",
+   "source": "https://en.wikipedia.org/wiki/Mistral_AI",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series B: €600 million at about a €5.8 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Mistral_AI",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 350",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 1,000",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Guillaume Lample",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Timothée Lacroix",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Arthur Mensch",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: combined administrative office services",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Mistral Vibe",
+   "source": "https://www.wikidata.org/wiki/Q119718658"
+  }
+ ]
+}

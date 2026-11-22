@@ -1,0 +1,64 @@
+{
+ "name": "Emmy Noether",
+ "role": "Abstract algebra, Noether's theorem",
+ "country": "Germany",
+ "wikidata": "Q7099",
+ "wikipedia": "Emmy Noether",
+ "about": "Amalie Emmy Noether was a German mathematician who made many important contributions to abstract algebra and mathematical physics. As one of the leading mathematicians of her time, she developed theories of rings, fields, and algebras. She also proved Noether's first and second theorems, which play a fundamental role in mathematical physics, by explaining the connection between symmetry and conservation laws.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Emmy_Noether",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1882,
+   "kind": "life",
+   "title": "Born in Erlangen",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "year": 1900,
+   "kind": "study",
+   "title": "Studied at University of Erlangen–Nuremberg (1900–1907)",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "year": 1915,
+   "kind": "business",
+   "title": "Worked at University of Göttingen (1915–1933)",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "year": 1932,
+   "kind": "life",
+   "title": "Award: Ackermann–Teubner Memorial Award",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "year": 1933,
+   "kind": "business",
+   "title": "Worked at Bryn Mawr College (1933–1935)",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Göttingen",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Heidelberg University",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "kind": "business",
+   "title": "Worked at University of Erlangen–Nuremberg",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Max Noether",
+   "source": "https://www.wikidata.org/wiki/Q7099"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "name": "Paul Erdős",
+ "role": "Combinatorics and number theory",
+ "country": "Hungary",
+ "wikidata": "Q173746",
+ "wikipedia": "Paul Erdős",
+ "about": "Paul Erdős was a Hungarian mathematician. He is regarded as one of the most prolific mathematicians and producers of mathematical conjectures in history. Erdős proposed and pursued problems in discrete mathematics, graph theory, number theory, mathematical analysis, approximation theory, set theory, and probability theory. Much of his work centered on discrete mathematics, cracking many previously unsolved problems in the field. He championed and contributed to Ramsey theory, which studies the conditions in which order necessarily appears. Overall, his work leaned towards solving previously open problems, rather than developing or exploring new areas of mathematics.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paul_Erd%C5%91s",
+ "handles": {},
+ "timeline": [
+  {
+   "year": 1913,
+   "kind": "life",
+   "title": "Born in Budapest",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1926,
+   "kind": "study",
+   "title": "Studied at Saint Stephen High School (1926–1930)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1930,
+   "kind": "study",
+   "title": "Studied at Eötvös Loránd University (1930–1934)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1934,
+   "kind": "business",
+   "title": "Worked at Victoria University of Manchester (1934–1938)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1938,
+   "kind": "business",
+   "title": "Worked at Institute for Advanced Study (1938–1940)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1943,
+   "kind": "business",
+   "title": "Worked at Purdue University (1943–1945)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1945,
+   "kind": "life",
+   "title": "Award: Guggenheim Fellowship",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1951,
+   "kind": "life",
+   "title": "Award: Cole Prize in Number Theory",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1952,
+   "kind": "business",
+   "title": "Worked at University of Notre Dame (1952–1954)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1954,
+   "kind": "business",
+   "title": "Worked at Technion – Israel Institute of Technology (1954–1996)",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1958,
+   "kind": "life",
+   "title": "Award: Kossuth Prize",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1983,
+   "kind": "life",
+   "title": "Award: Wolf Prize in Mathematics",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1986,
+   "kind": "life",
+   "title": "Award: honorary doctor of the University of Limoges",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1989,
+   "kind": "life",
+   "title": "Award: Foreign Member of the Royal Society",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1992,
+   "kind": "life",
+   "title": "Award: honorary doctor of the Charles University of Prague",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "year": 1994,
+   "kind": "life",
+   "title": "Award: honorary doctorate of Haifa University",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "life",
+   "title": "Father: Lajos Erdős",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United Kingdom",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Manchester",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Warsaw",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Hungary",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Israel",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in United States",
+   "source": "https://www.wikidata.org/wiki/Q173746"
+  }
+ ]
+}

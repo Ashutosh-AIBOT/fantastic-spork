@@ -1,0 +1,83 @@
+{
+ "name": "Google DeepMind",
+ "role": "Google's AI research lab",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q15733006",
+ "wikipedia": "Google DeepMind",
+ "about": "DeepMind Technologies Limited, trading as Google DeepMind or simply DeepMind, is a British-American artificial intelligence (AI) research laboratory which is a subsidiary of Alphabet Inc. Founded in the UK on 15 November 2010, a few weeks after its incorporation, it was acquired by Google in 2014, and merged with Google AI's Google Brain division to become Google DeepMind in April 2023. The company is headquartered in London, with research centres in the United States, Canada, France, Germany, and Switzerland.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Google_DeepMind",
+ "handles": {
+  "website": "https://deepmind.google/",
+  "github": "google-deepmind",
+  "x": "DeepMindAI",
+  "instagram": "googledeepmind",
+  "linkedin": "googledeepmind",
+  "youtubeChannelId": "UCP7jMXSY2xbc3KCAE0MHQ-A"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in London",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Shane Legg",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Demis Hassabis",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Mustafa Suleyman",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Alphabet Inc.",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Google",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AlphaGo",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AlphaFold",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AlphaGo Zero",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Gemini",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AlphaStar",
+   "source": "https://www.wikidata.org/wiki/Q15733006"
+  }
+ ]
+}

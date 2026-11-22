@@ -1,0 +1,168 @@
+{
+ "name": "Bono",
+ "role": "Singer and anti-poverty campaigner",
+ "country": "Ireland",
+ "wikidata": "Q834621",
+ "wikipedia": "Bono",
+ "about": "Paul David Hewson, known by the nickname Bono, is an Irish singer-songwriter and activist. He is a founding member, the lead vocalist, and primary lyricist of the rock band U2. Bono is known for his impassioned vocal style as well as his grandiose songwriting and performance style. His lyrics frequently include social and political themes, and religious imagery inspired by his Christian faith.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bono",
+ "handles": {
+  "website": "http://www.u2.com"
+ },
+ "timeline": [
+  {
+   "year": 1960,
+   "kind": "life",
+   "title": "Born in Dublin",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Married Ali Hewson",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: Knight of the Legion of Honour",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2003,
+   "kind": "life",
+   "title": "Award: MusiCares Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: TED Prize",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Officer of the Order of Liberty",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Time Person of the Year",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2005,
+   "kind": "life",
+   "title": "Award: Rock and Roll Hall of Fame",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Honorary Knight Commander of the Order of the British Empire",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: Philadelphia Liberty Medal",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2007,
+   "kind": "life",
+   "title": "Award: NAACP Image Award – Chairman's Award",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: doctor honoris causa of Keiō University",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2008,
+   "kind": "life",
+   "title": "Award: Man of Peace",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2013,
+   "kind": "life",
+   "title": "Award: Commandeur des Arts et des Lettres‎",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2022,
+   "kind": "life",
+   "title": "Award: Order of Merit (Ukraine), 3rd class",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2025,
+   "kind": "life",
+   "title": "Award: Presidential Medal of Freedom",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "year": 2026,
+   "kind": "life",
+   "title": "Award: Member of the European Order of Merit",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at Mount Temple Comprehensive School",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Grammy Awards",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Award: Fellow of the American Academy of Arts and Sciences",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Father: Bob Hewson",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Mother: Iris Hewson",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Finglas",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Bray",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Killiney",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in Èze",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  },
+  {
+   "kind": "life",
+   "title": "Lives or lived in The San Remo",
+   "source": "https://www.wikidata.org/wiki/Q834621"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "name": "Derek Muller",
+ "role": "Creator of Veritasium",
+ "country": "Australia",
+ "wikidata": "Q16221926",
+ "wikipedia": "Derek Muller",
+ "about": "Derek Alexander Muller is a Canadian-Australian science communicator and media personality best known for his YouTube channel Veritasium, which has over 21.4 million subscribers and 4.75 billion views as of November 2026.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Derek_Muller",
+ "handles": {
+  "website": "https://www.veritasium.com",
+  "youtubeChannelId": "UChme4r90em8WXH9vPcBBbWg",
+  "linkedin": "derekamuller"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "life",
+   "title": "Born in Traralgon",
+   "source": "https://www.wikidata.org/wiki/Q16221926"
+  },
+  {
+   "year": 2016,
+   "kind": "life",
+   "title": "Award: Richtmyer Memorial Lecture Award",
+   "source": "https://www.wikidata.org/wiki/Q16221926"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "study",
+   "title": "Studied at University of Sydney",
+   "source": "https://www.wikidata.org/wiki/Q16221926"
+  },
+  {
+   "kind": "study",
+   "title": "Studied at Queen's University",
+   "source": "https://www.wikidata.org/wiki/Q16221926"
+  }
+ ]
+}
