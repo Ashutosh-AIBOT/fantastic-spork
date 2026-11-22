@@ -69,6 +69,10 @@ if (sweeperInterval.unref) {
   sweeperInterval.unref()
 }
 
+/** The same line again within this time is one line with a count ("... ×1,800"), not a thousand lines. */
+const REPEAT_WINDOW_MS = 60_000
+const repeats = new WeakMap<LogEntry, { base: string; count: number }>()
+
 function write(
   level: LogLevel,
   message: string,
@@ -77,13 +81,22 @@ function write(
   projectId?: string,
   cardName?: string
 ): LogEntry {
-  sweepExpiredLogs()
+  // (expired lines are swept by the timer below: sweeping on every write made each write cost the whole buffer)
+  const text = redactString(message)
+  const last = logBuffer[logBuffer.length - 1]
+  const seen = last && repeats.get(last)
+  if (last && last.level === level && last.category === category && last.projectId === projectId && (seen ? seen.base : last.message) === text && Date.now() - new Date(last.ts).getTime() < REPEAT_WINDOW_MS) {
+    const count = (seen?.count ?? 1) + 1
+    repeats.set(last, { base: text, count }); last.message = `${text} ×${count.toLocaleString('en-US')}`; last.ts = new Date().toISOString()
+    for (const sub of subscribers) { try { sub(last) } catch { /* a failing subscriber must not break logging */ } }
+    return last
+  }
 
   const entry: LogEntry = {
     id: `log_${Date.now()}_${++entrySequence}`,
     level,
     category,
-    message: redactString(message),
+    message: text,
     ...(meta !== undefined ? { meta: redact(meta) } : {}),
     ts: new Date().toISOString(),
     ...(projectId ? { projectId } : {}),

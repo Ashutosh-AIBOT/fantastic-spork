@@ -1,0 +1,46 @@
+{
+ "name": "First Solar",
+ "role": "Solar panels",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q1138888",
+ "wikipedia": "First Solar",
+ "about": "First Solar, Inc. is an American publicly traded manufacturer of solar panels. First Solar uses rigid thin-film modules for its solar panels, and produces CdTe panels using cadmium telluride (CdTe) as a semiconductor. \nThe predecessor company, Solar Cells, Inc., was founded in 1990 by inventor Harold McMaster. In 1999, Solar Cells, Inc., was purchased by True North Partners, LLC, led by Michael Ahearn, and rebranded as First Solar, Inc.",
+ "aboutSource": "https://en.wikipedia.org/wiki/First_Solar",
+ "handles": {
+  "website": "https://www.firstsolar.com/",
+  "x": "firstsolar",
+  "facebook": "FirstSolarInc",
+  "youtubeChannelId": "UCZ0FeFDZf0DL7AFbtjbxDmw"
+ },
+ "timeline": [
+  {
+   "year": 1999,
+   "kind": "overview",
+   "title": "Founded in Tempe",
+   "source": "https://www.wikidata.org/wiki/Q1138888"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Harold McMaster",
+   "source": "https://www.wikidata.org/wiki/Q1138888"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: photovoltaics",
+   "source": "https://www.wikidata.org/wiki/Q1138888"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Natur-Aktien-Index",
+   "source": "https://www.wikidata.org/wiki/Q1138888"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (FSLR)",
+   "source": "https://www.wikidata.org/wiki/Q1138888"
+  }
+ ]
+}

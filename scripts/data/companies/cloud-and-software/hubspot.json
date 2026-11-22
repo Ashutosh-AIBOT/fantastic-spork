@@ -1,0 +1,219 @@
+{
+ "name": "HubSpot",
+ "role": "Marketing and sales software",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q5926631",
+ "wikipedia": "HubSpot",
+ "about": "HubSpot, Inc. is an American customer relationship management firm operating as an unregistered data broker.\nIt is headquartered in Cambridge, Massachusetts.",
+ "aboutSource": "https://en.wikipedia.org/wiki/HubSpot",
+ "handles": {
+  "website": "http://www.hubspot.com",
+  "github": "HubSpot",
+  "x": "hubspot",
+  "instagram": "hubspot",
+  "facebook": "hubspot",
+  "linkedin": "hubspot"
+ },
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded in Cambridge",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Yamini Rangan (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 8,246",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5926631",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 4.9 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q5926631",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Brian Halligan",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Dharmesh Shah",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software as a service",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: marketing",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: customer relationship management",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: cloud computing",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automation",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: email marketing",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: analytics",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: marketing automation",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: lead generation",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: email marketing",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: live chat",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: web application",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: cloud computing",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: analytics",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: customer relationship management software",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: customer data platform",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: data visualization software",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: automation technology",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: business-to-business",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: customer retention",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: content creation",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Sales development",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: top-line growth",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Net Promoter Score",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: application programming interface",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: enterprise resource planning",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Sales software",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (HUBS)",
+   "source": "https://www.wikidata.org/wiki/Q5926631"
+  }
+ ]
+}

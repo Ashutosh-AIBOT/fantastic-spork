@@ -1,0 +1,48 @@
+{
+ "name": "Zscaler",
+ "role": "Cloud security",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q8074786",
+ "wikipedia": "Zscaler",
+ "about": "Zscaler, Inc. is an American cloud security company based in San Jose, California. The company offers cloud-based services to protect enterprise networks and data.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zscaler",
+ "handles": {
+  "website": "http://www.zscaler.com/",
+  "x": "zscaler",
+  "facebook": "Zscaler",
+  "linkedin": "zscaler"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q8074786"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 31.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q8074786",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: internet security",
+   "source": "https://www.wikidata.org/wiki/Q8074786"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: computer security",
+   "source": "https://www.wikidata.org/wiki/Q8074786"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ZS)",
+   "source": "https://www.wikidata.org/wiki/Q8074786"
+  }
+ ]
+}

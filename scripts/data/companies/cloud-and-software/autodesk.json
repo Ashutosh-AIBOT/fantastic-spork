@@ -1,0 +1,48 @@
+{
+ "name": "Autodesk",
+ "role": "Design and engineering software",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q628051",
+ "wikipedia": "Autodesk",
+ "about": "Autodesk, Inc. is an American multinational software corporation that provides software products and services for the architecture, engineering, construction, manufacturing, media, education, and entertainment industries. Autodesk is headquartered in San Francisco, California, and has offices worldwide. Its U.S. offices are located in the states of California, Oregon, Colorado, Texas, Michigan, New Hampshire and Massachusetts. Its Canadian offices are located in the provinces of Ontario, Quebec, Alberta, and British Columbia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Autodesk",
+ "handles": {
+  "website": "https://www.autodesk.com/",
+  "x": "autodesk",
+  "instagram": "autodesk",
+  "facebook": "autodesk"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q628051"
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q628051",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: software development",
+   "source": "https://www.wikidata.org/wiki/Q628051"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AutoCAD",
+   "source": "https://www.wikidata.org/wiki/Q628051"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ADSK)",
+   "source": "https://www.wikidata.org/wiki/Q628051"
+  }
+ ]
+}

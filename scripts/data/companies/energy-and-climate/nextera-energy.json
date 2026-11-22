@@ -1,0 +1,294 @@
+{
+ "name": "NextEra Energy",
+ "role": "Largest wind and solar utility",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q967868",
+ "wikipedia": "NextEra Energy",
+ "about": "NextEra Energy, Inc. is an American energy company that is the world's largest electric utility holding company by market capitalization, with a valuation of over $187 billion as of July 2026. NextEra Energy had revenues of $24.8 billion and 16,700 employees throughout the US and Canada in 2024. It has a current generating capacity of 73 gigawatts. Its subsidiaries include Florida Power & Light (FPL), NextEra Energy Resources (NEER), XPLR Energy Partners, and NextEra Energy Services.",
+ "aboutSource": "https://en.wikipedia.org/wiki/NextEra_Energy",
+ "handles": {
+  "website": "http://www.nexteraenergy.com/",
+  "x": "nexteraenergy",
+  "facebook": "nexteraenergy"
+ },
+ "timeline": [
+  {
+   "year": 1925,
+   "kind": "overview",
+   "title": "Founded in Juno Beach",
+   "source": "https://www.wikidata.org/wiki/Q967868"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 15.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 16.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 15.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 15.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 15.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 14.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 15.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 17.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 2.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 17.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 16.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 17.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 5.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 16.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 6.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 19.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 3.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 18.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 17.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 21.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 28.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 7.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 24.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 27.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 6.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q967868",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: energy company",
+   "source": "https://www.wikidata.org/wiki/Q967868"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NEE)",
+   "source": "https://www.wikidata.org/wiki/Q967868"
+  }
+ ]
+}

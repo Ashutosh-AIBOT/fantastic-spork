@@ -1,0 +1,32 @@
+{
+ "name": "Plug Power",
+ "role": "Hydrogen fuel cells",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q7205253",
+ "wikipedia": "Plug Power",
+ "about": "Plug Power Inc. is an American company engaged in the development of hydrogen fuel cell and electrolyzer systems that replace conventional batteries in equipment and vehicles powered by electricity. The company is headquartered in Slingerlands, New York, and has facilities in Spokane, Washington, and Rochester, New York.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Plug_Power",
+ "handles": {
+  "website": "https://www.plugpower.com/",
+  "x": "plugpowerinc",
+  "instagram": "plug.power.inc",
+  "facebook": "PlugPowerInc",
+  "youtubeChannelId": "UCIUy_PatfFUWEmW_FdAlyHw"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "overview",
+   "title": "Founded in Latham",
+   "source": "https://www.wikidata.org/wiki/Q7205253"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (PLUG)",
+   "source": "https://www.wikidata.org/wiki/Q7205253"
+  }
+ ]
+}

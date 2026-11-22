@@ -1,0 +1,32 @@
+{
+ "name": "Dropbox",
+ "role": "File storage and sharing",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q142539",
+ "wikipedia": "Dropbox",
+ "about": "Dropbox is a file hosting service operated by the American company Dropbox, Inc., headquartered in San Francisco, California, that offers cloud storage, file synchronization, personal cloud, and client software. Dropbox was founded in 2007 by MIT students Drew Houston and Arash Ferdowsi as a startup company, with initial funding from seed accelerator Y Combinator.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dropbox",
+ "handles": {
+  "website": "https://www.dropbox.com",
+  "x": "Dropbox",
+  "facebook": "Dropbox",
+  "linkedin": "dropbox",
+  "youtubeChannelId": "UCCCE60hbs7krfrK6mUCzqmw"
+ },
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q142539"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: cloud storage",
+   "source": "https://www.wikidata.org/wiki/Q142539"
+  }
+ ]
+}

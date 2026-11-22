@@ -1,0 +1,57 @@
+{
+ "name": "Sunrun",
+ "role": "Home solar",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q7638158",
+ "wikipedia": "Sunrun",
+ "about": "Sunrun Inc. is an American provider of photovoltaic systems and battery energy storage products headquartered in San Francisco, California.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sunrun",
+ "handles": {
+  "website": "https://www.sunrun.com/",
+  "x": "sunrun",
+  "instagram": "sunrunsolar",
+  "facebook": "sunrun",
+  "youtubeChannelId": "UCN7cLv5Y8n5X-RneFyIcsbQ"
+ },
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: photovoltaic system",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: alternative energy industry",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (RUN)",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Sonita Lontoh",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Katherine August-deWilde",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Leslie Dach",
+   "source": "https://www.wikidata.org/wiki/Q7638158"
+  }
+ ]
+}

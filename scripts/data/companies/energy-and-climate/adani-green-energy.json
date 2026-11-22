@@ -1,0 +1,49 @@
+{
+ "name": "Adani Green Energy",
+ "role": "Indian renewable energy",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q83473736",
+ "wikipedia": "Adani Green Energy",
+ "about": "Adani Green Energy Limited (AGEL) is an Indian renewable energy company, headquartered in Ahmedabad, India. It is majority-owned by the Indian conglomerate Adani Group, which is a major international coal-mining enterprise, and minority-owned by TotalEnergies. The company operates Kamuthi Solar Power Project, one of the largest solar photovoltaic plants in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Adani_Green_Energy",
+ "handles": {
+  "website": "https://www.adanigreenenergy.com/",
+  "linkedin": "adani-green-energy-limited"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in Ahmedabad",
+   "source": "https://www.wikidata.org/wiki/Q83473736"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Gautam Adani",
+   "source": "https://www.wikidata.org/wiki/Q83473736"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: renewable energy industry",
+   "source": "https://www.wikidata.org/wiki/Q83473736"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Adani Group",
+   "source": "https://www.wikidata.org/wiki/Q83473736"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (ADANIGREEN)",
+   "source": "https://www.wikidata.org/wiki/Q83473736"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (541450)",
+   "source": "https://www.wikidata.org/wiki/Q83473736"
+  }
+ ]
+}

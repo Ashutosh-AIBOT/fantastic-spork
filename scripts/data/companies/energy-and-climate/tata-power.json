@@ -1,0 +1,43 @@
+{
+ "name": "Tata Power",
+ "role": "Indian power company",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q1814429",
+ "wikipedia": "Tata Power",
+ "about": "Tata Power Company Limited is an Indian electric utility and electricity generation company, based in Mumbai and part of the Tata Group. With an installed electricity generation capacity of 14,707 MW from thermal power and green energy sources, it is India's largest integrated power company. In February 2017, Tata Power became the first Indian company to ship over 1 GW solar modules.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tata_Power",
+ "handles": {
+  "website": "http://www.tatapower.com/",
+  "x": "tatapower",
+  "instagram": "tatapowercompanyltd",
+  "facebook": "tatapower",
+  "youtubeChannelId": "UCCz5pvnMksWgbWh5MKMH-vQ"
+ },
+ "timeline": [
+  {
+   "year": 1910,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q1814429"
+  },
+  {
+   "year": 2023,
+   "kind": "team",
+   "title": "Chief executive: Praveer Sinha (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q1814429"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Dorabji Tata",
+   "source": "https://www.wikidata.org/wiki/Q1814429"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electricity supply company",
+   "source": "https://www.wikidata.org/wiki/Q1814429"
+  }
+ ]
+}

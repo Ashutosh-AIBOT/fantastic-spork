@@ -1,0 +1,79 @@
+{
+ "name": "Fortinet",
+ "role": "Network security",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q2749364",
+ "wikipedia": "Fortinet",
+ "about": "Fortinet, Inc. is an American cybersecurity company headquartered in Sunnyvale, California. It develops and sells security products including firewalls, endpoint security and intrusion detection systems. Fortinet has offices in the US, Canada, and UK.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Fortinet",
+ "handles": {
+  "website": "http://www.fortinet.com/",
+  "x": "fortinet",
+  "instagram": "behindthefirewall",
+  "facebook": "Fortinet"
+ },
+ "timeline": [
+  {
+   "year": 2000,
+   "kind": "overview",
+   "title": "Founded in Sunnyvale",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  },
+  {
+   "year": 2009,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (FTNT)",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2749364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 8.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2749364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2749364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 15,109",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ken Xie",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: computer security",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: networking hardware",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q2749364"
+  }
+ ]
+}

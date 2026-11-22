@@ -1,0 +1,35 @@
+{
+ "name": "Commonwealth Fusion Systems",
+ "role": "Fusion energy",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q55316454",
+ "wikipedia": "Commonwealth Fusion Systems",
+ "about": "Commonwealth Fusion Systems (CFS) is an American fusion power company founded in 2018 in Cambridge, Massachusetts, after a spin-off from the Massachusetts Institute of Technology (MIT). Its high field tokamak approach is as an evolution of concepts initiated by Bruno Coppi and Ron Parker at MIT, particularly MIT's high field Alcator program.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Commonwealth_Fusion_Systems",
+ "handles": {
+  "website": "https://cfs.energy/"
+ },
+ "timeline": [
+  {
+   "year": 2018,
+   "kind": "overview",
+   "title": "Founded in Devens",
+   "source": "https://www.wikidata.org/wiki/Q55316454"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series B: $1.8 billion",
+   "source": "https://en.wikipedia.org/wiki/Commonwealth_Fusion_Systems",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: energy industry",
+   "source": "https://www.wikidata.org/wiki/Q55316454"
+  }
+ ]
+}

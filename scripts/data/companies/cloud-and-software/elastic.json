@@ -1,0 +1,15 @@
+{
+ "name": "Elastic",
+ "role": "Search and observability",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q3050461",
+ "wikipedia": "Elasticsearch",
+ "about": "Elasticsearch is a free and open-source search engine developed by Elastic. It is based on Apache Lucene and provides a distributed, multitenant-capable full-text search engine with an HTTP web interface and schema-free JSON documents. Official clients are available in Java, C#, PHP, Python, Ruby, and other languages. According to the DB-Engines ranking, Elasticsearch is the most popular enterprise search engine.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Elasticsearch",
+ "handles": {
+  "website": "https://www.elastic.co/elasticsearch/"
+ },
+ "timeline": [],
+ "facts": []
+}

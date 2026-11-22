@@ -1,0 +1,35 @@
+{
+ "name": "Splunk",
+ "role": "Data and security analytics",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q1835753",
+ "wikipedia": "Splunk",
+ "about": "Splunk Inc. is a subsidiary of Cisco Systems that produces software for indexing, searching, and analyzing machine-generated data, allowing for the creation of dashboards, alerts, graphs, and reports to monitor system health and to detect and respond to issues in real time. With a focus on cyber security and observability, Splunk describes its on-premises software and SaaS products as SIEM, SOAR, and observability solutions.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Splunk",
+ "handles": {
+  "website": "http://www.splunk.com/",
+  "x": "splunk",
+  "instagram": "splunk"
+ },
+ "timeline": [
+  {
+   "year": 2004,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q1835753"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Parent company: Cisco",
+   "source": "https://www.wikidata.org/wiki/Q1835753"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (SPLK)",
+   "source": "https://www.wikidata.org/wiki/Q1835753"
+  }
+ ]
+}

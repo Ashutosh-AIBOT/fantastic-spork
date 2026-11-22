@@ -1,0 +1,22 @@
+{
+ "name": "Red Hat",
+ "role": "Enterprise Linux and open source",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q220182",
+ "wikipedia": "Red Hat Linux",
+ "about": "Red Hat Linux was a widely used commercial open-source Linux distribution created by Red Hat until its discontinuation in 2004.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Red_Hat_Linux",
+ "handles": {
+  "website": "http://www.redhat.com"
+ },
+ "timeline": [
+  {
+   "year": 1995,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q220182"
+  }
+ ],
+ "facts": []
+}

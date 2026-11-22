@@ -1,0 +1,19 @@
+{
+ "name": "Confluent",
+ "role": "Data streaming (Kafka)",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q212507",
+ "wikipedia": "Conflans-Sainte-Honorine",
+ "about": "Conflans-Sainte-Honorine is a commune in the Yvelines department in the Île-de-France region in north-central France. It is located in the northwestern suburbs of Paris, 24.2 km (15.0 mi) from the center of Paris.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Conflans-Sainte-Honorine",
+ "handles": {
+  "website": "http://www.mairie-conflans-sainte-honorine.fr/",
+  "x": "VilledeConflans",
+  "instagram": "villedeconflans",
+  "facebook": "villedeconflanssaintehonorine",
+  "linkedin": "mairie-de-conflans-sainte-honorine"
+ },
+ "timeline": [],
+ "facts": []
+}

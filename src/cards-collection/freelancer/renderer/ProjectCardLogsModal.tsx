@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import type { LogCategory, LogEntry, LogLevel } from '../../../shared/ipc-contract'
+import { PagedRows } from '../../../renderer/src/components/PagedRows'
 
 export interface ProjectCardLogsModalProps {
   open: boolean
@@ -31,7 +32,6 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
   const [searchQuery, setSearchQuery] = useState('')
   const [autoScroll, setAutoScroll] = useState(true)
   const logContainerRef = useRef<HTMLDivElement>(null)
-
   // Load project logs on open
   useEffect(() => {
     if (!open || !projectId) return
@@ -48,7 +48,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
     const unsub = window.api.logs.onLogEntry((entry) => {
       if (entry.projectId === projectId) {
         setLogs((prev) => {
-          const next = [...prev, entry]
+          const next = [...prev.filter((e) => e.id !== entry.id), entry] // a repeated line replaces its old row
           return next.slice(-500)
         })
       }
@@ -337,7 +337,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
               </p>
             </div>
           ) : (
-            filteredLogs.map((entry) => {
+            <PagedRows items={filteredLogs}>{(entry) => {
               const levelColor =
                 entry.level === 'error' ? '#ef4444' : entry.level === 'warn' ? '#f59e0b' : '#38bdf8'
               const timeStr = new Date(entry.ts).toLocaleTimeString()
@@ -391,7 +391,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                   </div>
                 </div>
               )
-            })
+            }}</PagedRows>
           )}
         </div>
 

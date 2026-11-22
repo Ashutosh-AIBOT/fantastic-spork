@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LogCategory, LogEntry, LogLevel } from '../../../shared/ipc-contract'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
+import { PagedRows } from '../../../renderer/src/components/PagedRows'
 
 function formatRelativeTime(isoString: string): string {
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoString).getTime()) / 1000))
@@ -34,7 +35,6 @@ export function LogsObservabilityTab(): React.JSX.Element {
   const [autoScroll, setAutoScroll] = useState(true)
   const [expandedLogIds, setExpandedLogIds] = useState<Record<string, boolean>>({})
   const [exportNotice, setExportNotice] = useState<string | null>(null)
-
   const streamEndRef = useRef<HTMLDivElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
 
@@ -64,7 +64,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
       setLogs((prev) => {
         const cutoff = retentionMinutes > 0 ? Date.now() - retentionMinutes * 60 * 1000 : 0
         const filtered = cutoff > 0 ? prev.filter((e) => new Date(e.ts).getTime() >= cutoff) : prev
-        return [...filtered, entry]
+        return [...filtered.filter((e) => e.id !== entry.id), entry] // a repeated line arrives again with its new count: it replaces its old row
       })
     })
     return () => unsubscribe()
@@ -449,7 +449,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              {filteredLogs.map((entry) => {
+              <PagedRows items={filteredLogs}>{(entry) => {
                 const isExpanded = Boolean(expandedLogIds[entry.id])
                 const hasMeta = Boolean(
                   entry.meta &&
@@ -566,7 +566,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
                     ) : null}
                   </div>
                 )
-              })}
+              }}</PagedRows>
               <div ref={streamEndRef} />
             </div>
           )}

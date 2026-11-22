@@ -1,0 +1,34 @@
+{
+ "name": "Northvolt",
+ "role": "European battery maker",
+ "country": "Sweden",
+ "stage": "Late-stage",
+ "wikidata": "Q28913869",
+ "wikipedia": "Northvolt",
+ "about": "Northvolt AB was a Swedish battery developer and manufacturer, interested in lithium-ion technology for electric vehicles. Founded in 2015 by two former Tesla executives, it commissioned its first manufacturing plant in Skellefteå Municipality, Sweden in 2021 and announced plans for five others in Europe and North America. The company filed Chapter 11 bankruptcy in the United States on November 21, 2024. It subsequently filed for bankruptcy in Sweden on March 12, 2025. It is the largest bankruptcy in modern Swedish industrial history.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Northvolt",
+ "handles": {
+  "website": "https://northvolt.com/"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in Stockholm",
+   "source": "https://www.wikidata.org/wiki/Q28913869"
+  },
+  {
+   "year": 2016,
+   "kind": "team",
+   "title": "Chief executive: Peter Carlsson (2016–2024)",
+   "source": "https://www.wikidata.org/wiki/Q28913869"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Product: lithium-ion battery",
+   "source": "https://www.wikidata.org/wiki/Q28913869"
+  }
+ ]
+}

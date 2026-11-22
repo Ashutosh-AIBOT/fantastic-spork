@@ -1,0 +1,41 @@
+{
+ "name": "DocuSign",
+ "role": "Electronic signatures",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q5287613",
+ "wikipedia": "Docusign",
+ "about": "Docusign, Inc. is an American software company headquartered in San Francisco, California that provides products for organizations to manage electronic agreements and contract lifecycle processes with electronic signatures and AI-supported data extraction on different devices.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Docusign",
+ "handles": {
+  "website": "http://www.docusign.com/",
+  "x": "DocuSignAPI",
+  "instagram": "docusign",
+  "facebook": "DocuSign"
+ },
+ "timeline": [
+  {
+   "year": 2003,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q5287613"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: business software industry",
+   "source": "https://www.wikidata.org/wiki/Q5287613"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: digital signature",
+   "source": "https://www.wikidata.org/wiki/Q5287613"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (DOCU)",
+   "source": "https://www.wikidata.org/wiki/Q5287613"
+  }
+ ]
+}
