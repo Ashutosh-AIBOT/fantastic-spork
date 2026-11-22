@@ -1,0 +1,23 @@
+{
+ "name": "Delhivery",
+ "role": "Logistics",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q55609321",
+ "wikipedia": "Delhivery",
+ "about": "Delhivery is an Indian logistics and supply chain company, based in Gurgaon. It was founded in 2011 by Sahil Barua, Mohit Tandon, Bhavesh Manglani, Suraj Saharan, and Kapil Bharati.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Delhivery",
+ "handles": {
+  "website": "http://www.delhivery.com/",
+  "x": "delhivery",
+  "facebook": "delhivery"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: logistics",
+   "source": "https://www.wikidata.org/wiki/Q55609321"
+  }
+ ]
+}

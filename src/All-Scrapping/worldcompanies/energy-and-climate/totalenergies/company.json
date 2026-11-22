@@ -3,5 +3,7 @@
   "about": "Oil, gas and energy",
   "country": "France",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "TotalEnergies SE is a French multinational integrated energy and petroleum company founded in 1924 and is one of the seven supermajor oil companies. Its businesses cover the entire oil and gas chain, from crude oil and natural gas exploration and production to power generation, transportation, refining, petroleum product marketing, and international crude oil and product trading. TotalEnergies is also a large-scale chemicals manufacturer.",
+  "summarySource": "https://en.wikipedia.org/wiki/TotalEnergies"
 }

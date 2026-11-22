@@ -1,0 +1,30 @@
+{
+ "name": "ShareChat",
+ "role": "Social media in Indian languages",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q66769115",
+ "wikipedia": "ShareChat",
+ "about": "ShareChat is an Indian social networking service platform, owned by Bangalore-based Mohalla Tech. It was founded by Ankush Sachdeva, Bhanu Pratap Singh and Farid Ahsan, and incorporated on 8 January 2015. ShareChat app has over 350 million monthly active users across 15 Indian languages. In 2022, the company was valued at $5 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ShareChat",
+ "handles": {
+  "x": "sharechatapp",
+  "instagram": "sharechatapp",
+  "facebook": "ShareChatApp",
+  "linkedin": "sharechat",
+  "youtubeChannelId": "UCCwC63A0DuHDs9fyrhgu-tw"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: Internet",
+   "source": "https://www.wikidata.org/wiki/Q66769115"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Mohalla Tech",
+   "source": "https://www.wikidata.org/wiki/Q66769115"
+  }
+ ]
+}

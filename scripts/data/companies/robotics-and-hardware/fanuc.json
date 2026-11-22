@@ -1,0 +1,46 @@
+{
+ "name": "Fanuc",
+ "role": "Industrial robots",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q212116",
+ "wikipedia": "FANUC",
+ "about": "FANUC is a Japanese group of companies that provides automation products and services such as robotics and computer numerical control (NC) systems. FANUC is the world's largest maker of industrial robots.",
+ "aboutSource": "https://en.wikipedia.org/wiki/FANUC",
+ "handles": {
+  "website": "https://www.fanuc.co.jp/index.html",
+  "x": "FANUCAmerica",
+  "youtubeChannelId": "UCXVh5TLX7nGTHBFFnW_gU3A"
+ },
+ "timeline": [
+  {
+   "year": 1956,
+   "kind": "overview",
+   "title": "Founded in Oshino",
+   "source": "https://www.wikidata.org/wiki/Q212116"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 8,675",
+   "source": "https://www.wikidata.org/wiki/Q212116"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Seiemon Inaba",
+   "source": "https://www.wikidata.org/wiki/Q212116"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: industrial manufacturing",
+   "source": "https://www.wikidata.org/wiki/Q212116"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (6954)",
+   "source": "https://www.wikidata.org/wiki/Q212116"
+  }
+ ]
+}

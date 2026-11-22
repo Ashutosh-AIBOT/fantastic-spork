@@ -1,0 +1,38 @@
+{
+ "name": "Groww",
+ "role": "Investing app",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q85764693",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://groww.in",
+  "x": "_groww",
+  "instagram": "groww_official",
+  "facebook": "growwapp",
+  "linkedin": "groww.in",
+  "youtubeChannelId": "UCw5TLrz3qADabwezTEcOmgQ"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q85764693"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: fintech",
+   "source": "https://www.wikidata.org/wiki/Q85764693"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q85764693"
+  }
+ ]
+}

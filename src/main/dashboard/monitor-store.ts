@@ -2,6 +2,7 @@ import { getVaultOverride, type EncryptedVault } from './monitor-vault'
 import { registerCardSession, loadCardSessionRegistrySync } from '../profiles/card-session-registry'
 import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
+import { FileCache } from '../storage/file-cache'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
 import { join } from 'node:path'
 import { assertProfileCardRules, type ProfileCardRuleDeps } from './profile-card-cap'
@@ -51,6 +52,7 @@ export const DEFAULT_PROJECT_DEFAULTS: DashboardProjectDefaults = {
 /** Persisted monitor config: projects + manual tokens + sync interval. */
 export class MonitorStore {
   private readonly filePath: string
+  private readonly fileCache: FileCache<MonitorFile>
   private encryptionAvailable: boolean
 
   private vaultOverride: EncryptedVault | null
@@ -62,7 +64,7 @@ export class MonitorStore {
   constructor(options: { rootDir: string; encryptionAvailable: boolean; vault?: EncryptedVault; companyOfProfile?: (profileId: string) => Promise<string | undefined>; profileOf?: ProfileCardRuleDeps['profileOf'] }) {
     this.profileOf = options.profileOf ?? null
     this.companyOfProfile = options.companyOfProfile ?? null
-    this.filePath = join(options.rootDir, 'monitors.json')
+    this.filePath = join(options.rootDir, 'monitors.json'); this.fileCache = new FileCache<MonitorFile>(this.filePath)
     this.encryptionAvailable = options.encryptionAvailable
     this.vaultOverride = options.vault ?? null
     loadCardSessionRegistrySync(this.filePath)
@@ -479,10 +481,10 @@ export class MonitorStore {
   }
 
   protected async read(): Promise<MonitorFile> {
+    const cached = await this.fileCache.get(); if (cached) return cached
     try {
       const raw = await readFile(this.filePath, 'utf8')
       const data = JSON.parse(raw) as MonitorFile
-
       if (Array.isArray(data.projects)) {
         for (const project of data.projects) {
           if (!project || !Array.isArray(project.sources)) continue
@@ -491,7 +493,6 @@ export class MonitorStore {
             project.teamId && project.teamId.startsWith('T')
               ? project.teamId
               : project.sources.find((s) => s.platform === 'slack' && s.workspaceId?.startsWith('T'))?.workspaceId
-
           // 1. Heal Slack sources with contaminated or empty workspaceId
           for (const s of project.sources) {
             if (s.platform === 'slack') {
@@ -522,11 +523,8 @@ export class MonitorStore {
         }
       }
 
-      // The heal above is deterministic and re-applied on every read, and the next real write
-      // persists it. A background write here raced with real writes and could overwrite newer
-      // data with a stale snapshot (BUG-F1), so reads never write.
-
-      return data
+      // The heal above is deterministic and the next real write persists it: reads never write (a background write here raced real writes, BUG-F1).
+      return await this.fileCache.remember(data)
     } catch {
       return { projects: [], manualTokens: {} }
     }
@@ -537,6 +535,7 @@ export class MonitorStore {
       ...data,
       updatedAt: new Date().toISOString()
     }
-    await atomicWriteFile(this.filePath, JSON.stringify(record, null, 2))
+    await atomicWriteFile(this.filePath, JSON.stringify(record))
+    this.fileCache.forget() // the next read parses the file and heals it, as before
   }
 }

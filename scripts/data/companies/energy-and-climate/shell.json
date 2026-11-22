@@ -1,0 +1,393 @@
+{
+ "name": "Shell",
+ "role": "Oil, gas and energy",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q154950",
+ "wikipedia": "Shell plc",
+ "about": "Shell plc is a British multinational oil and gas company, headquartered in London, England. Shell is a public limited company with a primary listing on the London Stock Exchange (LSE) and secondary listings on Euronext Amsterdam and the New York Stock Exchange. Shell is the largest investor owned oil company in Europe, third largest globally behind ExxonMobil and Chevron, and among the world's largest companies out of any industry. Measured by both its own emissions, and the emissions of all the fossil fuels it sells, Shell was the ninth-largest corporate producer of greenhouse gas emissions in the period 1988–2015.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shell_plc",
+ "handles": {
+  "website": "https://www.shell.com/",
+  "x": "Shell",
+  "instagram": "shell",
+  "facebook": "Shell",
+  "linkedin": "shell",
+  "youtubeChannelId": "UCRLOjeT82M_8CyLj0BqvRaQ"
+ },
+ "timeline": [
+  {
+   "year": 1890,
+   "kind": "overview",
+   "title": "Founded in London",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (RDS.A)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (RDS.B)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (RDSA)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (RDSB)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on Amsterdam Stock Exchange (RDSA)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on Amsterdam Stock Exchange (RDSB)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chief executive: Jeroen van der Veer (2005–2009)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chief executive: Peter Voser (2009–2013)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 467.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 27.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 350.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 451.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 16.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 357.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Ben van Beurden (2014–2022)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 421.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 14.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 353.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 265.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 340.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 92,000",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 233.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 411.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 305.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 13.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 407.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 388.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 23.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 399.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 83,000",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 344.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 15.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 404.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -21,680,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chair: Andrew Mackenzie (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 20.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (SHEL)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Listed on Amsterdam Stock Exchange (SHELL)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (SHEL)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2023,
+   "kind": "team",
+   "title": "Chief executive: Wael Sawan (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 90,000",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 316.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 19.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 406.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q154950",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Marcus Samuel, 1st Viscount Bearsted",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Henri Deterding",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: petroleum industry",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: extraction of crude petroleum and natural gas",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: lithium grease",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Henri Deterding",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Andrew Mackenzie",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Neil Carson",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Euleen Goh",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Roberto Setúbal",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nigel Sheinwald",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gerrit Zalm",
+   "source": "https://www.wikidata.org/wiki/Q154950"
+  }
+ ]
+}

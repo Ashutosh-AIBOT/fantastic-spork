@@ -1,0 +1,22 @@
+{
+ "name": "DJI",
+ "role": "Drones",
+ "country": "China",
+ "stage": "Late-stage",
+ "wikidata": "Q977",
+ "wikipedia": "Djibouti",
+ "about": "Djibouti, officially the Republic of Djibouti, is a country in the Horn of Africa, bordered by Somalia to the south, Ethiopia to the southwest, Eritrea in the north, and the Red Sea and the Gulf of Aden to the east. The country has an area of 23,200 km2 (8,958 sq mi).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Djibouti",
+ "handles": {
+  "website": "https://www.presidence.dj/"
+ },
+ "timeline": [
+  {
+   "year": 1977,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q977"
+  }
+ ],
+ "facts": []
+}

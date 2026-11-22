@@ -1,0 +1,56 @@
+{
+ "name": "KUKA",
+ "role": "Industrial robots",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q163566",
+ "wikipedia": "KUKA",
+ "about": "KUKA SE & Co. KGaA is a German automation and robotics company headquartered in Augsburg, Bavaria. It develops and manufactures industrial robots and provides automated manufacturing systems, intralogistics and warehouse automation, healthcare automation, software and related services. The KUKA Group reported revenue of €3.9 billion and 14,542 employees in 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/KUKA",
+ "handles": {
+  "website": "https://www.kuka.com/",
+  "x": "KUKA_Press",
+  "facebook": "KUKAGlobal",
+  "linkedin": "kukaglobal"
+ },
+ "timeline": [
+  {
+   "year": 1898,
+   "kind": "overview",
+   "title": "Founded in Augsburg",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: automation",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: manufacture of weapons and ammunition",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: metal industry",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: arms industry",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: industrial robot",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Günther Quandt",
+   "source": "https://www.wikidata.org/wiki/Q163566"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "name": "Lenskart",
+ "role": "Eyewear",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q17068753",
+ "wikipedia": "Lenskart",
+ "about": "Lenskart Solutions Limited is an Indian multinational eyewear company, based in Gurgaon. As a vertically integrated company, it designs, manufactures, distributes, and retails prescription and regular eyewear. It sells its products through its website, a mobile app, and 2,000+ physical stores.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Lenskart",
+ "handles": {
+  "website": "https://www.lenskart.com/",
+  "x": "Lenskart_com",
+  "facebook": "Lenskartindia",
+  "youtubeChannelId": "UCa2vV58xOQA84if7HjBatTQ"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q17068753"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Peyush Bansal",
+   "source": "https://www.wikidata.org/wiki/Q17068753"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: eyewear",
+   "source": "https://www.wikidata.org/wiki/Q17068753"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: sunglasses",
+   "source": "https://www.wikidata.org/wiki/Q17068753"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Peyush Bansal",
+   "source": "https://www.wikidata.org/wiki/Q17068753"
+  }
+ ]
+}

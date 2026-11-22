@@ -1,0 +1,69 @@
+{
+ "name": "iRobot",
+ "role": "Robot vacuum cleaners",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q285161",
+ "wikipedia": "IRobot",
+ "about": "iRobot Corporation is an American technology company that designs and builds consumer robots. It was founded in 1990 by three members of MIT's Artificial Intelligence Lab, who designed robots for space exploration and military defense. The company's products include a range of autonomous home vacuum cleaners (Roomba), floor moppers, and other autonomous cleaning devices.",
+ "aboutSource": "https://en.wikipedia.org/wiki/IRobot",
+ "handles": {
+  "website": "https://www.irobot.com/",
+  "x": "iRobot",
+  "instagram": "irobot",
+  "facebook": "irobot.jp",
+  "linkedin": "irobot",
+  "youtubeChannelId": "UCB6E-44uKOyRW9hX378XEyg"
+ },
+ "timeline": [
+  {
+   "year": 1990,
+   "kind": "overview",
+   "title": "Founded in Bedford",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "year": 2005,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (IRBT)",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Rodney Brooks",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Colin Angle",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Helen Greiner",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: robotics",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Shenzhen Picea Robotics",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: domestic robot",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: military robot",
+   "source": "https://www.wikidata.org/wiki/Q285161"
+  }
+ ]
+}

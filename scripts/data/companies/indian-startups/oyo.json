@@ -1,0 +1,36 @@
+{
+ "name": "OYO",
+ "role": "Hotels",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q24906315",
+ "wikipedia": "Oyo Rooms",
+ "about": "OYO Rooms, formerly known as OYO Hotels & Homes, is an Indian multinational hospitality chain owned by PRISM which operates leased hotels, homes, and living spaces. It is headquartered in Gurgaon, Haryana. Founded in 2012 by Ritesh Agarwal, OYO initially consisted mainly of budget hotels. As of January 2020, it has more than 43,000 properties and 1 million rooms across 800 cities in 80 countries.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Oyo_Rooms",
+ "handles": {
+  "website": "https://www.oyorooms.com",
+  "x": "oyorooms",
+  "instagram": "oyolife_jp",
+  "facebook": "oyorooms"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Gurgaon",
+   "source": "https://www.wikidata.org/wiki/Q24906315"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ritesh Agarwal",
+   "source": "https://www.wikidata.org/wiki/Q24906315"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: hospitality service",
+   "source": "https://www.wikidata.org/wiki/Q24906315"
+  }
+ ]
+}

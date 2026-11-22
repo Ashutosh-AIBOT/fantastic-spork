@@ -1,0 +1,38 @@
+{
+ "name": "PolicyBazaar",
+ "role": "Insurance marketplace",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q55643321",
+ "wikipedia": "Policybazaar",
+ "about": "Policybazaar is an Indian insurance aggregator and multinational financial technology company based in Gurgaon. The corporation was established in June 2008 by Yashish Dahiya, Alok Bansal and Avaneesh Nirjar. It provides a digital platform, consisting of a website and mobile application, where users can compare insurance policies and other financial services from major insurance companies. The company is India's largest insurance aggregator, and has expanded its operations to the United Arab Emirates.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Policybazaar",
+ "handles": {
+  "website": "https://www.policybazaar.com/",
+  "x": "policybazaar",
+  "instagram": "policybazaar",
+  "facebook": "Policybazaar",
+  "linkedin": "policybazaar",
+  "youtubeChannelId": "UC8aYNHtHDHLakP7H-5RaxQA"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in Gurgaon",
+   "source": "https://www.wikidata.org/wiki/Q55643321"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: insurance industry",
+   "source": "https://www.wikidata.org/wiki/Q55643321"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: PB Fintech Ltd",
+   "source": "https://www.wikidata.org/wiki/Q55643321"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Spanish renewable utility",
   "country": "Spain",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Iberdrola, S.A. is a Spanish multinational electric utility company based in Bilbao, Spain.",
+  "summarySource": "https://en.wikipedia.org/wiki/Iberdrola"
 }

@@ -3,5 +3,7 @@
   "about": "Robotic surgery",
   "country": "USA",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Intuitive Surgical, Inc. is an American biotechnology company that develops, manufactures, and markets robotic products designed to improve clinical outcomes of patients through minimally invasive surgery, most notably with the da Vinci Surgical System. The company is part of the Nasdaq-100, S&P 100 and S&P 500. As of 31 December 2021, Intuitive Surgical had an installed base of 6,730 da Vinci Surgical Systems, including 4,139 in the U.S., 1,199 in Europe, 1,050 in Asia, and 342 in the rest of the world.",
+  "summarySource": "https://en.wikipedia.org/wiki/Intuitive_Surgical"
 }

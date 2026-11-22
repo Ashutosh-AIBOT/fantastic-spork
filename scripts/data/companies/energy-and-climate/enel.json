@@ -1,0 +1,154 @@
+{
+ "name": "Enel",
+ "role": "Italian utility and renewables",
+ "country": "Italy",
+ "stage": "Public",
+ "wikidata": "Q651222",
+ "wikipedia": "Enel",
+ "about": "Enel S.p.A. is an Italian multinational producer and distributor of electricity and gas. Enel was established as a public body at the end of 1962 and was transformed into a limited company in 1992. In 1999, following the liberalisation of the electricity market in Italy, Enel was privatised. The Italian state, through the Ministry of Economy and Finance, is the company's largest shareholder, holding 23.6% of its share capital as of 31 December 2024.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Enel",
+ "handles": {
+  "website": "https://www.enel.com/",
+  "x": "enelgroup",
+  "instagram": "enelgroup",
+  "facebook": "enelgroup",
+  "linkedin": "enelgroup",
+  "youtubeChannelId": "UCJNRhdn1zSuwGg6UXlGsK2w"
+ },
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "overview",
+   "title": "Founded in Rome",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 201.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 75.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 6.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 80.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 2.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 65.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 2.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 66,279",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 88.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 140.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 219.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q651222",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 61,055",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Government of Italy",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: energy industry",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: electrical energy",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: natural gas",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Italian Stock Exchange (ENEL)",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on OTC Markets Group (ESOCF)",
+   "source": "https://www.wikidata.org/wiki/Q651222"
+  }
+ ]
+}

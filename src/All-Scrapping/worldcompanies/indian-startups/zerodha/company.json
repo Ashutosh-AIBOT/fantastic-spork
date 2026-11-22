@@ -3,5 +3,7 @@
   "about": "Stock broker",
   "country": "India",
   "stage": "Late-stage",
-  "domain": "indian-startups"
+  "domain": "indian-startups",
+  "summary": "Zerodha Broking Ltd is an Indian brokerage and financial services company, based in Bengaluru. It offers an online trading platform that facilitates institutional and retail trading of stocks, derivatives, currencies, commodities, mutual funds, and bonds. It is a member of the National Stock Exchange of India (NSE), Bombay Stock Exchange (BSE), and the Multi Commodity Exchange (MCX).",
+  "summarySource": "https://en.wikipedia.org/wiki/Zerodha"
 }

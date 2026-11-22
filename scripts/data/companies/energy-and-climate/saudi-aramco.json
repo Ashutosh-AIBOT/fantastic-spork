@@ -1,0 +1,315 @@
+{
+ "name": "Saudi Aramco",
+ "role": "World's largest oil company",
+ "country": "Saudi Arabia",
+ "stage": "Public",
+ "wikidata": "Q679322",
+ "wikipedia": "Saudi Aramco",
+ "about": "Saudi Aramco, officially the Saudi Arabian Oil Company, is a majority state-owned petroleum and natural gas company, and the national oil company of Saudi Arabia. As of 2024, it is the fourth-largest company in the world by revenue and is headquartered in Dhahran. Saudi Aramco has both the world's largest proven crude oil reserves, at more than 270 billion barrels, and largest daily oil production of all oil-producing companies.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Saudi_Aramco",
+ "handles": {
+  "website": "https://www.aramco.com//",
+  "x": "Saudi_Aramco",
+  "instagram": "saudi_aramco",
+  "facebook": "Aramco",
+  "linkedin": "Aramco",
+  "youtubeChannelId": "UCsMpjOUqn7pExBdJpaHCeMg"
+ },
+ "timeline": [
+  {
+   "year": 1988,
+   "kind": "overview",
+   "title": "Founded in Dhahran",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chief executive: Khalid A. Al-Falih (2009–2015)",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 57,283",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Amin H. Al-Nasser (from 2015)",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 504.6 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 49.7 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 940.7 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 986.2 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 284.6 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 1.10 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 76,418",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 1.18 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 416.5 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 1.35 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on Saudi Stock Exchange (2222)",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chair: Yasir Al-Rumayyan (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 79,000",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 1.11 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 330.7 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 1.49 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 768.1 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Market value: 24.58 trillion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 183.8 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 1.35 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 412.4 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 2.01 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 604.0 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 1.65 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 454.8 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 1.64 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 398.4 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 1.56 trillion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 350.2 billion Saudi riyal",
+   "source": "https://www.wikidata.org/wiki/Q679322",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: petroleum industry",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: extraction of petroleum",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: oil refining",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: extraction of crude petroleum and natural gas",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: petroleum",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: natural gas",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Amin H. Al-Nasser",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Lynn Elsenhans",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Andrew Gould",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Andrew Liveris",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Moody-Stuart",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mohammad Al Tuwaijri",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mohammed Al-Jadaan",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Yasir Al-Rumayyan",
+   "source": "https://www.wikidata.org/wiki/Q679322"
+  }
+ ]
+}

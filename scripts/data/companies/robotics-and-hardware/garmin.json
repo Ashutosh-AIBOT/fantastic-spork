@@ -1,0 +1,34 @@
+{
+ "name": "Garmin",
+ "role": "GPS and sports watches",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q30338591",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "http://www.garmin.com/de-CH"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Schaffhausen",
+   "source": "https://www.wikidata.org/wiki/Q30338591"
+  },
+  {
+   "year": 2010,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (GRMN)",
+   "source": "https://www.wikidata.org/wiki/Q30338591"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (GRMN)",
+   "source": "https://www.wikidata.org/wiki/Q30338591"
+  }
+ ],
+ "facts": []
+}

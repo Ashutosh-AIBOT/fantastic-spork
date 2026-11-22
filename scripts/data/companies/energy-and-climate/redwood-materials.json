@@ -1,0 +1,38 @@
+{
+ "name": "Redwood Materials",
+ "role": "Battery recycling",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q108555014",
+ "wikipedia": "Redwood Materials",
+ "about": "Redwood Materials, Inc. is an American company headquartered in Carson City, Nevada. The company aims to recycle lithium-ion batteries and produce battery materials for electromobility and electrical storage systems. Founded in 2017 by J. B. Straubel, Redwood Materials was reported to have a valuation of about $6 billion as of October 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Redwood_Materials",
+ "handles": {
+  "website": "https://www.redwoodmaterials.com/",
+  "x": "RedwoodMat",
+  "instagram": "redwoodmaterials",
+  "linkedin": "redwood-materials"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "overview",
+   "title": "Founded in Carson City",
+   "source": "https://www.wikidata.org/wiki/Q108555014"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series C: $700 million",
+   "source": "https://en.wikipedia.org/wiki/Redwood_Materials",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: J. B. Straubel",
+   "source": "https://www.wikidata.org/wiki/Q108555014"
+  }
+ ]
+}

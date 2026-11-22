@@ -1,0 +1,45 @@
+{
+ "name": "Figure AI",
+ "role": "Humanoid robots",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q124989007",
+ "wikipedia": "Figure AI",
+ "about": "Figure AI, Inc. is an American robotics company developing humanoid robots that operate via artificial intelligence. The company was founded in 2022 by Brett Adcock. As of late 2025, the company had a $39 billion valuation.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Figure_AI",
+ "handles": {
+  "website": "https://www.figure.ai/"
+ },
+ "timeline": [
+  {
+   "year": 2022,
+   "kind": "overview",
+   "title": "Founded in Sunnyvale",
+   "source": "https://www.wikidata.org/wiki/Q124989007"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series B: $675 million at a $2.6 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Figure_AI",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Brett Adcock",
+   "source": "https://www.wikidata.org/wiki/Q124989007"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q124989007"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: humanoid robot",
+   "source": "https://www.wikidata.org/wiki/Q124989007"
+  }
+ ]
+}

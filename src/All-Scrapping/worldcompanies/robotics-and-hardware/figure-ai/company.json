@@ -3,5 +3,7 @@
   "about": "Humanoid robots",
   "country": "USA",
   "stage": "Growth",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Figure AI, Inc. is an American robotics company developing humanoid robots that operate via artificial intelligence. The company was founded in 2022 by Brett Adcock.",
+  "summarySource": "https://en.wikipedia.org/wiki/Figure_AI"
 }

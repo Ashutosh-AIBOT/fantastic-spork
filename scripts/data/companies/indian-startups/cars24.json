@@ -1,0 +1,42 @@
+{
+ "name": "Cars24",
+ "role": "Used cars",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q104844987",
+ "wikipedia": "Cars24",
+ "about": "Cars24 is an Indian online used car marketplace and retailer with its headquarters in Gurgaon, Haryana. Founded in 2015, it began by buying cars from private owners and selling them to dealers through online auctions, and later added direct sales to consumers, vehicle financing through a non-banking financial company, and operations outside India. It currently operates in India, the United Arab Emirates and Australia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cars24",
+ "handles": {
+  "website": "https://www.cars24.com/",
+  "x": "cars24india",
+  "instagram": "cars24india",
+  "facebook": "cars24india",
+  "linkedin": "cars24"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in Gurgaon",
+   "source": "https://www.wikidata.org/wiki/Q104844987"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q104844987"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q104844987"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Electrical distribution industry",
+   "source": "https://www.wikidata.org/wiki/Q104844987"
+  }
+ ]
+}

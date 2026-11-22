@@ -3,5 +3,7 @@
   "about": "Industrial robots",
   "country": "Germany",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "KUKA SE & Co. KGaA is a German automation and robotics company headquartered in Augsburg, Bavaria. It develops and manufactures industrial robots and provides automated manufacturing systems, intralogistics and warehouse automation, healthcare automation, software and related services.",
+  "summarySource": "https://en.wikipedia.org/wiki/KUKA"
 }

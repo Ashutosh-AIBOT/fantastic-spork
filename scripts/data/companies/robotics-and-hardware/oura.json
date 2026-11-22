@@ -1,0 +1,40 @@
+{
+ "name": "Oura",
+ "role": "Smart ring",
+ "country": "Finland",
+ "stage": "Growth",
+ "wikidata": "Q65241898",
+ "wikipedia": "Oura Health",
+ "about": "Oura Health Ltd is a consumer electronics company founded in 2013. It is headquartered in Oulu, Finland and San Francisco, US.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Oura_Health",
+ "handles": {
+  "website": "https://ouraring.com/"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Linnanmaa",
+   "source": "https://www.wikidata.org/wiki/Q65241898"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series D: $200 million at a $5.2 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Oura_Ring",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: wearable technology",
+   "source": "https://www.wikidata.org/wiki/Q65241898"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Oura Ring",
+   "source": "https://www.wikidata.org/wiki/Q65241898"
+  }
+ ]
+}

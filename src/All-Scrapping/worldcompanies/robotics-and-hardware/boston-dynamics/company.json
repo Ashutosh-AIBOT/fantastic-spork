@@ -3,5 +3,7 @@
   "about": "Walking robots",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Boston Dynamics, Inc. is an American engineering and robotics design company founded in 1992 as a spin-off from the Massachusetts Institute of Technology. Headquartered in Waltham, Massachusetts, Boston Dynamics has been owned by the Hyundai Motor Group since December 2020, which completed the acquisition in June 2021.",
+  "summarySource": "https://en.wikipedia.org/wiki/Boston_Dynamics"
 }

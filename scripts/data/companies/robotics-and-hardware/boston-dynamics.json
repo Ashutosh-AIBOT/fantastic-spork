@@ -1,0 +1,112 @@
+{
+ "name": "Boston Dynamics",
+ "role": "Walking robots",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q2298325",
+ "wikipedia": "Boston Dynamics",
+ "about": "Boston Dynamics, Inc. is an American engineering and robotics design company founded in 1992 as a spin-off from the Massachusetts Institute of Technology. Headquartered in Waltham, Massachusetts, Boston Dynamics has been owned by the Hyundai Motor Group since December 2020, which completed the acquisition in June 2021.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Boston_Dynamics",
+ "handles": {
+  "website": "https://www.bostondynamics.com/",
+  "x": "bostondynamics",
+  "instagram": "bostondynamicsofficial",
+  "facebook": "BostonDynamicsOfficial",
+  "linkedin": "boston-dynamics",
+  "youtubeChannelId": "UC7vVhkEfw4nOGp8TyDk7RcQ"
+ },
+ "timeline": [
+  {
+   "year": 1992,
+   "kind": "overview",
+   "title": "Founded in Waltham",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "year": 1992,
+   "kind": "team",
+   "title": "Chief executive: Marc Raibert (1992–2021)",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "year": 2001,
+   "kind": "team",
+   "title": "Chair: Marc Raibert (from 2001)",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "year": 2013,
+   "kind": "funding",
+   "title": "Acquisition: Bought by Google",
+   "source": "https://en.wikipedia.org/wiki/Boston_Dynamics",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2017,
+   "kind": "funding",
+   "title": "Acquisition: Bought by SoftBank",
+   "source": "https://en.wikipedia.org/wiki/Boston_Dynamics",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Robert Playter (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Acquisition: Hyundai bought about 80% at a $1.1 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Boston_Dynamics",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Marc Raibert",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: robotics",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Google",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: SoftBank Group",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Hyundai Motor Company",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: robotics",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Spot",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: humanoid robot",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: robotic dog",
+   "source": "https://www.wikidata.org/wiki/Q2298325"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Food delivery",
   "country": "India",
   "stage": "Public",
-  "domain": "indian-startups"
+  "domain": "indian-startups",
+  "summary": "Zomato is an Indian online food ordering and delivery service owned by Eternal Limited. Created in 2008 by Deepinder Goyal and Pankaj Chaddah, it began as a restaurant aggregator, providing menu information, user reviews, and recommendations, and expanding to more than 20 countries by 2015. In 2015, Zomato entered the food delivery market in India, which soon after became its core business.",
+  "summarySource": "https://en.wikipedia.org/wiki/Zomato"
 }

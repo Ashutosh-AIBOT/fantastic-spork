@@ -1,0 +1,49 @@
+{
+ "name": "Zerodha",
+ "role": "Stock broker",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q8069628",
+ "wikipedia": "Zerodha",
+ "about": "Zerodha Broking Ltd is an Indian brokerage and financial services company, based in Bengaluru. It offers an online trading platform that facilitates institutional and retail trading of stocks, derivatives, currencies, commodities, mutual funds, and bonds. It is a member of the National Stock Exchange of India (NSE), Bombay Stock Exchange (BSE), and the Multi Commodity Exchange (MCX).",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zerodha",
+ "handles": {
+  "website": "https://zerodha.com/",
+  "x": "zerodhaonline",
+  "instagram": "zerodhaonline",
+  "facebook": "zerodha.social",
+  "youtubeChannelId": "UC59YUBhNLMkS2Q8NBWBGHAA"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q8069628"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Funding: Profitable and founder owned: no outside venture funding",
+   "source": "https://en.wikipedia.org/wiki/Zerodha",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Nithin Kamath",
+   "source": "https://www.wikidata.org/wiki/Q8069628"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Nikhil Kamath",
+   "source": "https://www.wikidata.org/wiki/Q8069628"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q8069628"
+  }
+ ]
+}

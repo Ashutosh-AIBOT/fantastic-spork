@@ -1,0 +1,22 @@
+{
+ "name": "Apptronik",
+ "role": "Humanoid robots",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q140674088",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://apptronik.com/apollo/apollo-2"
+ },
+ "timeline": [
+  {
+   "year": 2023,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q140674088"
+  }
+ ],
+ "facts": []
+}

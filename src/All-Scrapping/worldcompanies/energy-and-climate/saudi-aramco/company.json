@@ -3,5 +3,7 @@
   "about": "World's largest oil company",
   "country": "Saudi Arabia",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Saudi Aramco, officially the Saudi Arabian Oil Company, is a majority state-owned petroleum and natural gas company, and the national oil company of Saudi Arabia. As of 2024, it is the fourth-largest company in the world by revenue and is headquartered in Dhahran.",
+  "summarySource": "https://en.wikipedia.org/wiki/Saudi_Aramco"
 }

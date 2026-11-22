@@ -3,5 +3,7 @@
   "about": "Turbines and grid equipment",
   "country": "Germany",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Siemens Energy AG is a German publicly traded energy corporation formed through the spin-off of the former Gas and Power division of Siemens, and it includes full ownership of Siemens Gamesa.",
+  "summarySource": "https://en.wikipedia.org/wiki/Siemens_Energy"
 }

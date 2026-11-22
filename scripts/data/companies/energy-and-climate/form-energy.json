@@ -1,0 +1,29 @@
+{
+ "name": "Form Energy",
+ "role": "Iron-air grid batteries",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q107803062",
+ "wikipedia": "Form Energy",
+ "about": "Form Energy is an American energy storage company focused on developing energy storage systems to enable a year-round electric grid. Form Energy's first commercial product is a rechargeable iron-air battery capable of cost-effectively storing electricity for 100 hours at a time.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Form_Energy",
+ "handles": {
+  "website": "https://formenergy.com/"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q107803062"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series D: $240 million",
+   "source": "https://en.wikipedia.org/wiki/Form_Energy",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

@@ -30,7 +30,8 @@ const skipsWorkspaceList = (id: string, scope?: string): boolean => id.startsWit
 /** Reads everything that depends on the world and swaps it in at once: profiles, the cards (dashboard snapshot), the people. Nothing is shown empty in between. */
 async function refreshAll(): Promise<void> {
   const api = window.api
-  const [profiles, snapshot] = await Promise.all([api.profiles.list(), api.dashboard.getSnapshot().catch(() => null), usePeople.getState().reload()])
+  mark('reading lists')
+  const [profiles, snapshot] = await Promise.all([api.profiles.list().then((v) => { mark('profiles read'); return v }), api.dashboard.getSnapshot().catch(() => null).then((v) => { mark('snapshot read'); return v }), usePeople.getState().reload().then(() => mark('people read'))])
   const prev = useProfileStore.getState()
   const keep = profiles.some((p) => p.id === prev.activeProfileId)
   useProfileStore.setState({ profiles, activeProfileId: keep ? prev.activeProfileId : (profiles.find((p) => p.accountScope !== 'observer')?.id ?? profiles[0]?.id ?? null), workspacesByProfileId: {}, workspaces: [], channels: [], selectedTeamId: null })
@@ -46,7 +47,7 @@ const pageOpen = (): boolean => Boolean(useCosmosInfo.getState().page || useCoun
 function settleSnapshot(epoch: number): void {
   window.setTimeout(() => {
     if (useWorld.getState().epoch !== epoch) return
-    void window.api?.dashboard?.getSnapshot?.().then((snapshot) => { if (snapshot && useWorld.getState().epoch === epoch) useDashboardStore.setState({ snapshot }) }).catch(() => undefined)
+    mark('settling the card list again'); void window.api?.dashboard?.getSnapshot?.().then((snapshot) => { mark('settled snapshot read'); if (snapshot && useWorld.getState().epoch === epoch) useDashboardStore.setState({ snapshot }) }).catch(() => undefined)
   }, 700)
 }
 
@@ -56,6 +57,9 @@ export function chooseSystemUser(user: SystemUserName): Promise<void> {
   useWorld.setState({ user })
   return applyWorld('system', 'workspace', undefined, true) // the button only exists in the system's world
 }
+
+/** Times of the steps of the last switches, for finding what makes one slow: `window.__switchTimings` = [[step, ms since start], ...]. */
+export const mark = (step: string): void => { const w = window as unknown as { __switchTimings?: Array<[string, number]> }; (w.__switchTimings ??= []).push([step, Math.round(performance.now())]); if (w.__switchTimings.length > 200) w.__switchTimings.splice(0, 100) }
 
 let chain: Promise<void> = Promise.resolve()
 /** `force` asks main again although world and space are the same (a different person was chosen in Voids Plans: main answers `changed` and the screen reads its data again). Tells main which world and space are chosen and, when that really changed them, refreshes the screen's data in place (no page reload). Switches run one after another. */
@@ -67,9 +71,9 @@ export function applyWorld(world: WorldName, space: SpaceName, onReady?: () => v
     const first = !cur.ready
     if (!first) useWorld.setState({ switching: true })
     try {
-      const r = await api(world, space, cur.user)
+      mark(`switch to ${world}/${cur.user}: asking main`); const r = await api(world, space, cur.user); mark('main answered')
       useWorld.setState({ world, space, ready: true })
-      if (!first && r?.ok && r.value.changed) { await window.api.profiles.setEmbedVisible(false).catch(() => undefined); await refreshAll(); onReady?.(); useWorld.setState((s) => ({ epoch: s.epoch + 1 })); settleSnapshot(useWorld.getState().epoch); if (!pageOpen()) await window.api.profiles.setEmbedVisible(true).catch(() => undefined) }
+      if (!first && r?.ok && r.value.changed) { await window.api.profiles.setEmbedVisible(false).catch(() => undefined); mark('views hidden'); await refreshAll(); mark('lists read and applied'); onReady?.(); useWorld.setState((s) => ({ epoch: s.epoch + 1 })); settleSnapshot(useWorld.getState().epoch); if (!pageOpen()) await window.api.profiles.setEmbedVisible(true).catch(() => undefined) }
       else onReady?.()
     } catch { useWorld.setState({ ready: true }) } finally { useWorld.setState({ switching: false }) }
   })

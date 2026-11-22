@@ -3,5 +3,7 @@
   "about": "Small computers",
   "country": "UK",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Raspberry Pi is a series of small single-board computers (SBCs) originally developed in the United Kingdom by the Raspberry Pi Foundation in collaboration with Broadcom. To commercialize the product and support its growing demand, the Foundation established a commercial entity, now known as Raspberry Pi Holdings.",
+  "summarySource": "https://en.wikipedia.org/wiki/Raspberry_Pi"
 }

@@ -1,0 +1,258 @@
+{
+ "name": "Intuitive Surgical",
+ "role": "Robotic surgery",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q2743863",
+ "wikipedia": "Intuitive Surgical",
+ "about": "Intuitive Surgical, Inc. is an American biotechnology company that develops, manufactures, and markets robotic products designed to improve clinical outcomes of patients through minimally invasive surgery, most notably with the da Vinci Surgical System. The company is part of the Nasdaq-100, S&P 100 and S&P 500. As of 31 December 2021, Intuitive Surgical had an installed base of 6,730 da Vinci Surgical Systems, including 4,139 in the U.S., 1,199 in Europe, 1,050 in Asia, and 342 in the rest of the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Intuitive_Surgical",
+ "handles": {
+  "website": "https://www.intuitive.com",
+  "x": "IntuitiveSurg"
+ },
+ "timeline": [
+  {
+   "year": 1995,
+   "kind": "overview",
+   "title": "Founded in Sunnyvale",
+   "source": "https://www.wikidata.org/wiki/Q2743863"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 600.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 144.5 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 874.9 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 204.3 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 232.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 1.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 381.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 495.1 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 2.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 656.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 2.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 671.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 418.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 588.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 735.9 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 3.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 660.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 3.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 4.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 1.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2743863",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Product: Da Vinci Surgical System",
+   "source": "https://www.wikidata.org/wiki/Q2743863"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ISRG)",
+   "source": "https://www.wikidata.org/wiki/Q2743863"
+  }
+ ]
+}

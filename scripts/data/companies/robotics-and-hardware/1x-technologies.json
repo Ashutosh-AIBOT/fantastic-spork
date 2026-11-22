@@ -1,0 +1,34 @@
+{
+ "name": "1X Technologies",
+ "role": "Humanoid robots",
+ "country": "Norway",
+ "stage": "Growth",
+ "wikidata": "Q63790046",
+ "wikipedia": "1X Technologies",
+ "about": "1X Technologies is a Norwegian-American robotics and artificial intelligence company developing general-purpose humanoid robots for home environments. The company is headquartered in San Carlos, California, with main manufacturing operations in Hayward and additional manufacturing in Moss, Norway.",
+ "aboutSource": "https://en.wikipedia.org/wiki/1X_Technologies",
+ "handles": {
+  "website": "https://1x.tech",
+  "x": "HalodiRobotics",
+  "instagram": "1x.technologies",
+  "facebook": "halodirobotics",
+  "linkedin": "halodi",
+  "youtubeChannelId": "UCoHslVexR2q57wUoCRfdUsg"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series B: $100 million",
+   "source": "https://en.wikipedia.org/wiki/1X_Technologies",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Bernt Børnich",
+   "source": "https://www.wikidata.org/wiki/Q63790046"
+  }
+ ]
+}

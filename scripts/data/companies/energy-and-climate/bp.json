@@ -1,0 +1,305 @@
+{
+ "name": "BP",
+ "role": "Oil, gas and energy",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q152057",
+ "wikipedia": "BP",
+ "about": "BP p.l.c. is a British multinational oil and gas company headquartered in London, England. It is one of the oil and gas \"supermajors\" and one of the world's largest companies measured by revenues and profits. It is a vertically integrated company operating in all areas of the oil and gas industry, including exploration and extraction, refining, distribution and marketing, power generation, and trading.",
+ "aboutSource": "https://en.wikipedia.org/wiki/BP",
+ "handles": {
+  "website": "https://bp.com",
+  "x": "BP_UK",
+  "instagram": "bp_plc",
+  "facebook": "bp",
+  "linkedin": "bp",
+  "youtubeChannelId": "UC9m-Yl4kfv8nIriI7Ry8CxA"
+ },
+ "timeline": [
+  {
+   "year": 1908,
+   "kind": "overview",
+   "title": "Founded in London",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 1990,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (BP)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2010,
+   "kind": "team",
+   "title": "Chief executive: Bob Dudley (2010–2020)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2010,
+   "kind": "team",
+   "title": "Chair: Carl-Henric Svanberg (2010–2018)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 222.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: -6,482,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 261.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 183.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 115.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 263.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 240.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 284.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 276.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chair: Helge Lund (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 298.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 9.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 282.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 70,100",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 278.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 4.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 295.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: Bernard Looney (2020–2023)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 180.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -20,305,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 267.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 157.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 7.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 287.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 241.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 27.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 288.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Murray Auchincloss (2024–2025)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 194.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q152057",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "team",
+   "title": "Chief executive: Meg O'Neill (from 2025)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2025,
+   "kind": "team",
+   "title": "Chief executive: Carol Howle (2025–2026)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "year": 2026,
+   "kind": "team",
+   "title": "Chief executive: Meg O'Neill (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: William Knox D'Arcy",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Charles Greenway, 1st Baron Greenway",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: petroleum industry",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: petroleum",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (BP)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (BPE)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (5051)",
+   "source": "https://www.wikidata.org/wiki/Q152057"
+  }
+ ]
+}

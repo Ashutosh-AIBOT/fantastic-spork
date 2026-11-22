@@ -3,5 +3,7 @@
   "about": "API platform",
   "country": "India",
   "stage": "Late-stage",
-  "domain": "indian-startups"
+  "domain": "indian-startups",
+  "summary": "Postman, Inc. is an American software company that offers an API testing platform for developers. Postman also maintains the Postman API Network, a directory of over 100,000 public APIs that is listed as the world’s largest such collection. The company is headquartered in San Francisco and maintains additional offices in Tokyo and Bengaluru, where Postman was founded.",
+  "summarySource": "https://en.wikipedia.org/wiki/Postman%2C_Inc."
 }

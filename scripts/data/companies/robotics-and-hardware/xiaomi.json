@@ -1,0 +1,116 @@
+{
+ "name": "Xiaomi",
+ "role": "Phones and devices",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q1636958",
+ "wikipedia": "Xiaomi",
+ "about": "Xiaomi is a Chinese multinational corporation and technology company headquartered in Beijing, China. It is best known for its consumer electronics, software, and electric vehicles. It is the third-largest smartphone seller in the world as of 2025, behind Apple and Samsung, most of which run on the Xiaomi HyperOS operating system. It has 754.1 million global monthly active users, as of December 2025. The company is ranked 232nd and is the youngest company on the Fortune Global 500. It has been called the \"Apple of China\".",
+ "aboutSource": "https://en.wikipedia.org/wiki/Xiaomi",
+ "handles": {
+  "website": "https://www.mi.com/",
+  "x": "Xiaomi",
+  "instagram": "xiaomi.turkiye",
+  "facebook": "xiaomiglobal",
+  "linkedin": "xiaomi-technology",
+  "youtubeChannelId": "UCnIofqwIyfeOQoAh8V4DLAg",
+  "tiktok": "xiaomi.official"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "year": 2010,
+   "kind": "team",
+   "title": "Chief executive: Lei Jun (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "year": 2010,
+   "kind": "team",
+   "title": "Chair: Lei Jun (from 2010)",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 16,683",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 13.5 billion",
+   "source": "https://www.wikidata.org/wiki/Q1636958",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 253.7 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q1636958",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Lei Jun",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Lin Bin",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: consumer electronics industry",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: home appliance",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: mobile phone",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automotive industry",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer hardware",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: networking hardware",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: building automation",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (1810)",
+   "source": "https://www.wikidata.org/wiki/Q1636958"
+  }
+ ]
+}

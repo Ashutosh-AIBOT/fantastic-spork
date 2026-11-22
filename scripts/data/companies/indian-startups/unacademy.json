@@ -1,0 +1,23 @@
+{
+ "name": "Unacademy",
+ "role": "Online education",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q42417624",
+ "wikipedia": "Unacademy",
+ "about": "Unacademy is an Indian educational technology company. The company is headquartered in Bengaluru. It provides an online educational platform that hosts online courses and exam preparation materials. The company was founded by Gaurav Munjal, Hemesh Singh and Roman Saini in 2015. As of May 2022, Unacademy was valued at US$3.44 billion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Unacademy",
+ "handles": {
+  "website": "http://www.unacademy.com/",
+  "instagram": "unacademy"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q42417624"
+  }
+ ],
+ "facts": []
+}

@@ -1,0 +1,36 @@
+{
+ "name": "Climeworks",
+ "role": "Carbon dioxide removal",
+ "country": "Switzerland",
+ "stage": "Growth",
+ "wikidata": "Q55992517",
+ "wikipedia": "Climeworks",
+ "about": "Climeworks AG is a Swiss company specializing in direct air capture and sequestration (DACCS) technology. The company's plants filter CO2 directly from the ambient air through an adsorption-desorption process that removes CO2 from the air permanently.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Climeworks",
+ "handles": {
+  "website": "https://climeworks.com",
+  "instagram": "climeworks"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in Zurich",
+   "source": "https://www.wikidata.org/wiki/Q55992517"
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Equity raise: $650 million",
+   "source": "https://en.wikipedia.org/wiki/Climeworks",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: direct air capture",
+   "source": "https://www.wikidata.org/wiki/Q55992517"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "name": "Canon",
+ "role": "Cameras and printers",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q62621",
+ "wikipedia": "Canon Inc.",
+ "about": "Canon Inc. is a Japanese multinational corporation headquartered in Ōta, Tokyo, specializing in optical, imaging, and industrial products, such as lenses, cameras, medical equipment, scanners, printers, and semiconductor manufacturing equipment.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Canon_Inc.",
+ "handles": {
+  "website": "https://global.canon/",
+  "x": "CanonUSA",
+  "instagram": "canonfrance",
+  "facebook": "CanonItaliaSpA",
+  "youtubeChannelId": "UCioaAd3Aec1qZ2jvGUXV7qA"
+ },
+ "timeline": [
+  {
+   "year": 1937,
+   "kind": "overview",
+   "title": "Founded in Ota",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "year": 1994,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (CAJ)",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Employees: 198,307",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Employees: 196,968",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 194,151",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 3.40 trillion yen",
+   "source": "https://www.wikidata.org/wiki/Q62621",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 165,547",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Takeshi Mitarai",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electrical industry",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electronics",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: single-lens reflex camera",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: camera",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: photocopier",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: digital camera",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: camcorder",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: printer",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: office supply",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (7751)",
+   "source": "https://www.wikidata.org/wiki/Q62621"
+  }
+ ]
+}

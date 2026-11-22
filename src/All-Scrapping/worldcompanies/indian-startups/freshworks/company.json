@@ -3,5 +3,7 @@
   "about": "Customer support software",
   "country": "India",
   "stage": "Public",
-  "domain": "indian-startups"
+  "domain": "indian-startups",
+  "summary": "Freshworks Inc. is a cloud-based software-as-a-service company, founded in 2010 in Chennai, India. The company provides cloud-based tools for customer relationship management (CRM), IT service management (ITSM), and e-commerce marketing.",
+  "summarySource": "https://en.wikipedia.org/wiki/Freshworks"
 }

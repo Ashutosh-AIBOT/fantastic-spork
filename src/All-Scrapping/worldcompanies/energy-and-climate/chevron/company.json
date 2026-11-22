@@ -3,5 +3,7 @@
   "about": "Oil and gas",
   "country": "USA",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Chevron Corporation is an American multinational energy corporation predominantly specializing in oil and gas. The second-largest direct descendant of Standard Oil, and originally known as the Standard Oil Company of California, it is active in more than 180 countries.",
+  "summarySource": "https://en.wikipedia.org/wiki/Chevron_Corporation"
 }

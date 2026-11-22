@@ -1,0 +1,56 @@
+{
+ "name": "Vestas",
+ "role": "Wind turbines",
+ "country": "Denmark",
+ "stage": "Public",
+ "wikidata": "Q868259",
+ "wikipedia": "Vestas",
+ "about": "Vestas Wind Systems A/S is a Danish manufacturer, seller, installer, and servicer of wind turbines that was founded in 1945. The company operates manufacturing plants in Denmark, Germany, the Netherlands, Taiwan, India, Italy, Romania, the United Kingdom, Spain, Sweden, Norway, Australia, China, Brazil, Poland and the United States, and employs 37,000 people globally.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vestas",
+ "handles": {
+  "website": "https://www.vestas.com",
+  "x": "vestas",
+  "instagram": "vestas",
+  "facebook": "vestas",
+  "linkedin": "vestas"
+ },
+ "timeline": [
+  {
+   "year": 1945,
+   "kind": "overview",
+   "title": "Founded in Aarhus",
+   "source": "https://www.wikidata.org/wiki/Q868259"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Henrik Andersen (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q868259"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 29,000",
+   "source": "https://www.wikidata.org/wiki/Q868259"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 14.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q868259",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: wind power industry",
+   "source": "https://www.wikidata.org/wiki/Q868259"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq Copenhagen A/S (VWX)",
+   "source": "https://www.wikidata.org/wiki/Q868259"
+  }
+ ]
+}

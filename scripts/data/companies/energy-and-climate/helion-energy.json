@@ -1,0 +1,39 @@
+{
+ "name": "Helion Energy",
+ "role": "Fusion energy",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q18125525",
+ "wikipedia": "Helion Energy",
+ "about": "Helion Energy, Inc. is an American fusion research company located in Everett, Washington. It is developing a magneto-inertial fusion technology to produce fusion power by combining deuterium with helium-3 via aneutronic fusion.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Helion_Energy",
+ "handles": {
+  "website": "https://www.helionenergy.com/",
+  "x": "helion_energy",
+  "instagram": "helionenergy",
+  "linkedin": "helion-energy",
+  "youtubeChannelId": "UCxWS8jladixCxZCcp2G_cCw"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded in Redmond",
+   "source": "https://www.wikidata.org/wiki/Q18125525"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series E: $500 million",
+   "source": "https://en.wikipedia.org/wiki/Helion_Energy",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: energy industry",
+   "source": "https://www.wikidata.org/wiki/Q18125525"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "name": "Reliance Industries",
+ "role": "Indian energy, retail and telecom",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q908931",
+ "wikipedia": "Reliance Industries",
+ "about": "Reliance Industries Limited is an Indian multinational conglomerate headquartered in Mumbai. Its businesses include energy, petrochemicals, natural gas, retail, entertainment, telecommunications, mass media, and textiles. Reliance is the largest public company in India by market capitalisation and revenue, and the 88th largest company worldwide. It is India's largest private tax payer and largest exporter, accounting for 7% of India's total merchandise exports.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Reliance_Industries",
+ "handles": {
+  "website": "https://www.ril.com/",
+  "x": "RIL_Updates",
+  "facebook": "RelianceIndustriesLimited"
+ },
+ "timeline": [
+  {
+   "year": 1958,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Mukesh Ambani (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 389,414",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 120.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q908931",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 9.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q908931",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 17.56 trillion Indian rupee",
+   "source": "https://www.wikidata.org/wiki/Q908931",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Dhirubhai Ambani",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: petroleum industry",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: petroleum",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (RELIANCE)",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (500325)",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on London Stock Exchange (RIGD)",
+   "source": "https://www.wikidata.org/wiki/Q908931"
+  }
+ ]
+}

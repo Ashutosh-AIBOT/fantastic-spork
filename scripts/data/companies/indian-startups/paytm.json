@@ -1,0 +1,39 @@
+{
+ "name": "Paytm",
+ "role": "Payments",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q74966703",
+ "wikipedia": "Paytm Payments Bank",
+ "about": "Paytm Payments Bank (PPBL) was an Indian payments bank, founded in 2017 and headquartered in Noida. In the same year, it received the license to run a payments bank from the Reserve Bank of India and was launched in November 2017. In 2021, the bank received a scheduled bank status from the RBI.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Paytm_Payments_Bank",
+ "handles": {
+  "website": "https://www.paytmbank.com/"
+ },
+ "timeline": [
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "IPO: Listed in India, raising about ₹18,300 crore, then India's largest IPO",
+   "source": "https://en.wikipedia.org/wiki/Paytm",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Vijay Shekhar Sharma",
+   "source": "https://www.wikidata.org/wiki/Q74966703"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: financial services",
+   "source": "https://www.wikidata.org/wiki/Q74966703"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: bank",
+   "source": "https://www.wikidata.org/wiki/Q74966703"
+  }
+ ]
+}

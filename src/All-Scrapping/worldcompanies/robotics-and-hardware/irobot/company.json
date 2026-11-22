@@ -3,5 +3,7 @@
   "about": "Robot vacuum cleaners",
   "country": "USA",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "iRobot Corporation is an American technology company that designs and builds consumer robots. It was founded in 1990 by three members of MIT's Artificial Intelligence Lab, who designed robots for space exploration and military defense. The company's products include a range of autonomous home vacuum cleaners (Roomba), floor moppers, and other autonomous cleaning devices.",
+  "summarySource": "https://en.wikipedia.org/wiki/IRobot"
 }

@@ -3,5 +3,7 @@
   "about": "Oil, gas and energy",
   "country": "UK",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "BP p.l.c. is a British multinational oil and gas company headquartered in London, England. It is one of the oil and gas \"supermajors\" and one of the world's largest companies measured by revenues and profits. It is a vertically integrated company operating in all areas of the oil and gas industry, including exploration and extraction, refining, distribution and marketing, power generation, and trading.",
+  "summarySource": "https://en.wikipedia.org/wiki/BP"
 }

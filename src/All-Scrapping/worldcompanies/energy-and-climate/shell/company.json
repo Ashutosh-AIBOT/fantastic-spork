@@ -3,5 +3,7 @@
   "about": "Oil, gas and energy",
   "country": "UK",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Shell plc is a British multinational oil and gas company, headquartered in London, England. Shell is a public limited company with a primary listing on the London Stock Exchange (LSE) and secondary listings on Euronext Amsterdam and the New York Stock Exchange. Shell is the largest investor owned oil company in Europe, third largest globally behind ExxonMobil and Chevron, and among the world's largest companies out of any industry. Measured by both its own emissions, and the emissions of all the fossil fuels it sells, Shell was the ninth-largest corporate producer of greenhouse gas emissions in the period 1988–2015.",
+  "summarySource": "https://en.wikipedia.org/wiki/Shell_plc"
 }

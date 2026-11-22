@@ -3,5 +3,7 @@
   "about": "Cameras and printers",
   "country": "Japan",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Canon Inc. is a Japanese multinational corporation headquartered in Ōta, Tokyo, specializing in optical, imaging, and industrial products, such as lenses, cameras, medical equipment, scanners, printers, and semiconductor manufacturing equipment.",
+  "summarySource": "https://en.wikipedia.org/wiki/Canon_Inc."
 }

@@ -1,0 +1,231 @@
+{
+ "name": "Siemens Energy",
+ "role": "Turbines and grid equipment",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q89189545",
+ "wikipedia": "Siemens Energy",
+ "about": "Siemens Energy AG is a German publicly traded energy corporation formed through the spin-off of the former Gas and Power division of Siemens, and it includes full ownership of Siemens Gamesa.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Siemens_Energy",
+ "handles": {
+  "website": "https://www.siemens-energy.com/",
+  "x": "Siemens_Energy",
+  "facebook": "siemensenergy",
+  "linkedin": "siemens-energy"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 97,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 30.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 910.0 million euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 47.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 95,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 28.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 547.0 million euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 45.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 89,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 28.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 158.0 million euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 45.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "overview",
+   "title": "Founded in Munich",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2020,
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (ENR)",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 92,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 27.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -1,606,000,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 43.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 91,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 28.5 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: -453,000,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 44.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 92,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 29.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: -404,000,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 51.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 96,000",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 31.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: -4,532,000,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 47.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q89189545",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: energy technology",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Christian Bruch",
+   "source": "https://www.wikidata.org/wiki/Q89189545"
+  }
+ ]
+}

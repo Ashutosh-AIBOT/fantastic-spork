@@ -1,0 +1,67 @@
+{
+ "name": "GoPro",
+ "role": "Action cameras",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q733482",
+ "wikipedia": "GoPro",
+ "about": "GoPro, Inc. is an American technology company founded in 2002 by Nick Woodman that went public in 2014 on the Nasdaq stock exchange under the ticker GPRO. It manufactures action cameras and develops its own mobile apps and video-editing software. GoPro cameras are widely used for adventure sports, travel recording, and outdoor activities. Founded as Woodman Labs, Inc, the company is based in San Mateo, California.",
+ "aboutSource": "https://en.wikipedia.org/wiki/GoPro",
+ "handles": {
+  "website": "http://www.gopro.com/",
+  "x": "GoPro",
+  "instagram": "gopro",
+  "facebook": "gopro",
+  "bluesky": "gopro.bsky.social",
+  "youtubeChannelId": "UCqhnX4jA0A5paNd1v-zEysw",
+  "tiktok": "Gopro"
+ },
+ "timeline": [
+  {
+   "year": 2002,
+   "kind": "overview",
+   "title": "Founded in San Mateo",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Nick Woodman (from 2002)",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  },
+  {
+   "year": 2014,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (GPRO)",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Employees: 963",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Nick Woodman",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: photography",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: electrical industry",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: digital camera",
+   "source": "https://www.wikidata.org/wiki/Q733482"
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import {
   applySidebarWidth,
   applyWorkspaceTheme
 } from '../lib/workspace-theme'
-import { useWorld, useWorldReady } from '../lib/world'
+import { mark, useWorld, useWorldReady } from '../lib/world'
 import { viewportBounds } from './AppGeometry'
 
 export function useAppBootstrap({
@@ -93,7 +93,7 @@ export function useAppBootstrap({
     void window.api?.company?.list?.().then((list) => {
       if (!list) return
       setCompanies(list) // an empty list replaces the old one too (a new world may have no workspace yet)
-      setActiveCompany(list[0] ?? null)
+      setActiveCompany(list[0] ?? null); mark('companies read, first one chosen')
     }).catch(() => {})
   }, [setCompanies, setActiveCompany, worldReady, epoch])
 

@@ -1,0 +1,37 @@
+{
+ "name": "Zepto",
+ "role": "10-minute grocery delivery",
+ "country": "India",
+ "stage": "Growth",
+ "wikidata": "Q4053573",
+ "wikipedia": "ZeptoLab",
+ "about": "ZeptoLab is a European video game developer founded in 2010 by Semyon and Efim Voinov, and based in London. It is known for the Cut the Rope series of video games.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ZeptoLab",
+ "handles": {
+  "website": "http://zeptolab.com/",
+  "x": "zeptolab",
+  "facebook": "zeptolab"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in London",
+   "source": "https://www.wikidata.org/wiki/Q4053573"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Funding round: $340 million",
+   "source": "https://en.wikipedia.org/wiki/Zepto_(company)",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q4053573"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "name": "ABB",
+ "role": "Industrial robots and electrification",
+ "country": "Switzerland",
+ "stage": "Public",
+ "wikidata": "Q18233",
+ "wikipedia": "ABBA",
+ "about": "ABBA were a Swedish pop music group formed in Stockholm in 1972 by Agnetha Fältskog, Björn Ulvaeus, Benny Andersson and Anni-Frid Lyngstad. They are among the most renowned and commercially successful musical groups in history.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ABBA",
+ "handles": {
+  "website": "https://abbasite.com",
+  "x": "ABBA",
+  "instagram": "abba",
+  "facebook": "ABBA",
+  "youtubeChannelId": "UCYPs4y5esNqx6ax1CxZws6Q",
+  "tiktok": "abba"
+ },
+ "timeline": [
+  {
+   "year": 1972,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q18233"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Benny Andersson",
+   "source": "https://www.wikidata.org/wiki/Q18233"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Björn Ulvaeus",
+   "source": "https://www.wikidata.org/wiki/Q18233"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Benny Andersson & Björn Ulvaeus",
+   "source": "https://www.wikidata.org/wiki/Q18233"
+  }
+ ]
+}

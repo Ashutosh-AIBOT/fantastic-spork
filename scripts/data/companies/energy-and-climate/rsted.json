@@ -1,0 +1,217 @@
+{
+ "name": "Ørsted",
+ "role": "Offshore wind",
+ "country": "Denmark",
+ "stage": "Public",
+ "wikidata": "Q1241260",
+ "wikipedia": "Ørsted (company)",
+ "about": "Ørsted A/S is a majority state-owned Danish multinational energy company. Headquartered in Fredericia, Denmark, Ørsted is the largest energy company in Denmark. The company adopted its current name on 6 November 2017. It was previously known as DONG Energy.",
+ "aboutSource": "https://en.wikipedia.org/wiki/%C3%98rsted_(company)",
+ "handles": {
+  "website": "http://www.dongenergy.com/",
+  "x": "DONGEnergy",
+  "instagram": "orsted",
+  "facebook": "Orsted",
+  "youtubeChannelId": "UCIW2uS1E4_aZkm6CJIM_Now"
+ },
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded in Fredericia",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 61.0 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: -4,021,000,000 Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 157.5 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 68.6 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: -993,000,000 Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 145.7 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 61.3 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: -5,284,000,000 Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 149.9 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 65.4 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: -12,084,000,000 Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 147.5 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 5,894",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 61.2 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Market value: 112.5 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 13.2 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 136.5 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 6,526",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 67.8 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Market value: 289.6 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 6.0 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 192.9 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 8,000",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 132.3 billion Danish krone",
+   "source": "https://www.wikidata.org/wiki/Q1241260",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: energy industry",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: biomass",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: offshore wind farm",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq Copenhagen A/S (DENERG)",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on OTC Markets Group (DOGEF)",
+   "source": "https://www.wikidata.org/wiki/Q1241260"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Raspberry Pi",
+ "role": "Small computers",
+ "country": "UK",
+ "stage": "Public",
+ "wikidata": "Q245",
+ "wikipedia": "Raspberry Pi",
+ "about": "Raspberry Pi is a series of small single-board computers (SBCs) originally developed in the United Kingdom by the Raspberry Pi Foundation in collaboration with Broadcom. To commercialize the product and support its growing demand, the Foundation established a commercial entity, now known as Raspberry Pi Holdings.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+ "handles": {
+  "website": "https://www.raspberrypi.com",
+  "github": "raspberrypi",
+  "x": "Raspberry_Pi",
+  "instagram": "raspberrypi",
+  "facebook": "raspberrypi",
+  "linkedin": "raspberrypi",
+  "mastodon": "Raspberry_Pi@raspberrypi.social",
+  "youtubeChannelId": "UCFIjVWFZ__KhtTXHDJ7vgng"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "IPO: Listed on the London Stock Exchange",
+   "source": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

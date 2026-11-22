@@ -1,0 +1,30 @@
+{
+ "name": "Byju's",
+ "role": "Online education",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q48999036",
+ "wikipedia": "Byju's",
+ "about": "Byju's was an Indian multinational educational technology company, headquartered in Bengaluru. It was founded in 2011 by Byju Raveendran and Divya Gokulnath. At its peak, it was the world's most valuable edtech startup, with a valuation of $22 billion in 2022. However, by October 2024, multiple media reports indicated that its valuation had effectively dropped to zero. As of April 2023, BYJU'S claimed to have over 150 million registered students.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Byju's",
+ "handles": {
+  "website": "https://byjus.com",
+  "x": "byjus",
+  "instagram": "byjus_app",
+  "facebook": "byjuslearningapp",
+  "youtubeChannelId": "UCkDw-LPU1Nnd2WRsfnDbUcA"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Byju Raveendran",
+   "source": "https://www.wikidata.org/wiki/Q48999036"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Divya Gokulnath",
+   "source": "https://www.wikidata.org/wiki/Q48999036"
+  }
+ ]
+}

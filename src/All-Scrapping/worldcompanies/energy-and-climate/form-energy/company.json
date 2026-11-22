@@ -3,5 +3,7 @@
   "about": "Iron-air grid batteries",
   "country": "USA",
   "stage": "Growth",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Form Energy is an American energy storage company focused on developing energy storage systems to enable a year-round electric grid. Form Energy's first commercial product is a rechargeable iron-air battery capable of cost-effectively storing electricity for 100 hours at a time.",
+  "summarySource": "https://en.wikipedia.org/wiki/Form_Energy"
 }

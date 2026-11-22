@@ -3,5 +3,7 @@
   "about": "Industrial robots",
   "country": "Japan",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "FANUC is a Japanese group of companies that provides automation products and services such as robotics and computer numerical control (NC) systems. FANUC is the world's largest maker of industrial robots.",
+  "summarySource": "https://en.wikipedia.org/wiki/FANUC"
 }
