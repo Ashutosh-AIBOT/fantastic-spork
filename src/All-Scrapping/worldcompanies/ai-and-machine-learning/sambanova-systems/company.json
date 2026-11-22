@@ -3,5 +3,7 @@
   "about": "AI chips and software",
   "country": "USA",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "SambaNova is an American artificial intelligence (AI) and semiconductor hardware company. The company designs and manufactures hardware accelerators termed Reconfigurable Dataflow Units (RDUs) adjusted for deep learning models and generative AI applications.",
+  "summarySource": "https://en.wikipedia.org/wiki/SambaNova"
 }

@@ -1,0 +1,41 @@
+{
+ "name": "SenseTime",
+ "role": "Chinese computer vision AI",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q55716258",
+ "wikipedia": "SenseTime",
+ "about": "SenseTime is a partly state-owned publicly traded artificial intelligence company headquartered in Hong Kong. The company develops technologies including facial recognition, image recognition, object detection, optical character recognition, medical image analysis, video analysis, autonomous driving, and remote sensing. Since 2019, SenseTime has been repeatedly sanctioned by the U.S. government due to allegations that its facial recognition technology has been deployed in the mass surveillance and internment of the Uyghurs and other ethnic and religious minorities. SenseTime denies the allegations.",
+ "aboutSource": "https://en.wikipedia.org/wiki/SenseTime",
+ "handles": {
+  "website": "https://www.sensetime.com",
+  "x": "SenseTime_AI",
+  "linkedin": "sensetime-group-limited"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded in Hong Kong",
+   "source": "https://www.wikidata.org/wiki/Q55716258"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (0020)",
+   "source": "https://www.wikidata.org/wiki/Q55716258"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Tang Xiao'ou",
+   "source": "https://www.wikidata.org/wiki/Q55716258"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q55716258"
+  }
+ ]
+}

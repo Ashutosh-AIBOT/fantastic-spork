@@ -1,0 +1,70 @@
+{
+ "name": "Unitree Robotics",
+ "role": "Quadruped and humanoid robots",
+ "country": "China",
+ "stage": "Growth",
+ "wikidata": "Q106369174",
+ "wikipedia": "Unitree Robotics",
+ "about": "Hangzhou Yushu Technology Co., Ltd., doing business as Unitree Robotics, is a robotics company based in Hangzhou, China. Founded by Wang Xingxing in August 2016, Unitree initially specialized in quadruped robots for the consumer market. In 2024, the company began producing humanoid robots, with the second iteration priced around US$16,000.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Unitree_Robotics",
+ "handles": {
+  "website": "https://www.unitree.com/",
+  "x": "unitreerobotics",
+  "facebook": "unitreerobotics",
+  "youtubeChannelId": "UCsMbp4V8oxzHCMdOUP-3oWw"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Hangzhou",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 1.7 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q106369174",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 288.0 million renminbi",
+   "source": "https://www.wikidata.org/wiki/Q106369174",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Wang Xingxing",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: robotics",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: robot",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: humanoid robot",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: robotic dog",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: powered exoskeleton",
+   "source": "https://www.wikidata.org/wiki/Q106369174"
+  }
+ ]
+}

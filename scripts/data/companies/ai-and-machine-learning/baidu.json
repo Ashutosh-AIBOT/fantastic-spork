@@ -1,0 +1,287 @@
+{
+ "name": "Baidu",
+ "role": "Chinese search and Ernie AI models",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q14772",
+ "wikipedia": "Baidu",
+ "about": "Baidu, Inc. is a Chinese multinational technology company specializing in internet services and artificial intelligence. It holds a leading share of China's search engine market via Baidu Search and provides other internet services, including Baidu App, Baidu Baike, iQIYI, and Baidu Tieba.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Baidu",
+ "handles": {
+  "website": "https://www.baidu.com/",
+  "x": "Baidu_Inc",
+  "instagram": "baiducompany",
+  "facebook": "Baiduers",
+  "youtubeChannelId": "UCm08TSsp87RRfn9SB_khuUQ"
+ },
+ "timeline": [
+  {
+   "year": 2000,
+   "kind": "overview",
+   "title": "Founded in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "year": 2006,
+   "kind": "growth",
+   "title": "Net income: 38.7 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 651.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 217.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 534.1 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 2.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 7.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 10.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 10.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 13.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 14.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 4.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 15.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 296.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 16.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 19.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 17.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 1.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 134.6 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 31,000",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 18.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14772",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Robin Li",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Internet",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: search engine",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (9888)",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (BIDU)",
+   "source": "https://www.wikidata.org/wiki/Q14772"
+  }
+ ]
+}

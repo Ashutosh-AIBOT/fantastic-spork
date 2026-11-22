@@ -3,5 +3,7 @@
   "about": "Chinese GLM language models",
   "country": "China",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Z.AI Co., Ltd., branded internationally as Z.ai, is a Chinese artificial intelligence company; their flagship product is the GLM family of open weights large language models (LLMs). Formerly known as Zhipu AI outside China until 2025, it is China's first major LLM company to make initial public offering, on the Hong Kong Stock Exchange in January 2026.",
+  "summarySource": "https://en.wikipedia.org/wiki/Z.ai"
 }

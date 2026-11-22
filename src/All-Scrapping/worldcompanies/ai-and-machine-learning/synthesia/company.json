@@ -3,5 +3,7 @@
   "about": "AI video avatars",
   "country": "UK",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Synthesia is a piano keyboard trainer for Microsoft Windows, iOS, macOS, and Android which allows users to play a MIDI keyboard or use a computer keyboard in time to a MIDI file by following on-screen directions, much in the style of Keyboard Mania or Guitar Hero. Additionally, Synthesia can be paired with MIDI keyboards that have illuminated keys, or with virtual player piano on screen, which some people believe makes learning piano easier for beginners. It was originally named Piano Hero, due to the similarity of gameplay with Guitar Hero, until Activision sent a cease and desist letter to the program's creator, Nicholas Piegdon.",
+  "summarySource": "https://en.wikipedia.org/wiki/Synthesia_(video_game)"
 }

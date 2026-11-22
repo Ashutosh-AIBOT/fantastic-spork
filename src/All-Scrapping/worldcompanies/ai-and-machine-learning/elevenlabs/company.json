@@ -3,5 +3,7 @@
   "about": "AI voice generation",
   "country": "UK",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "ElevenLabs Inc. is a software company that specializes in developing natural-sounding speech synthesis software using deep learning. It was founded in 2022 by Polish entrepreneurs Piotr Dąbkowski and Mateusz Staniszewski. ElevenLabs is legally incorporated in the US. It is based in London and also has offices in New York City, Warsaw and San Francisco.",
+  "summarySource": "https://en.wikipedia.org/wiki/ElevenLabs"
 }

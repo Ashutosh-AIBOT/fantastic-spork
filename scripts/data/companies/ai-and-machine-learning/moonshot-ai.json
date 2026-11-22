@@ -1,0 +1,28 @@
+{
+ "name": "Moonshot AI",
+ "role": "Kimi chatbot and long-context models",
+ "country": "China",
+ "stage": "Growth",
+ "wikidata": "Q130270266",
+ "wikipedia": "Moonshot AI",
+ "about": "Moonshot AI is an artificial intelligence (AI) company based in Beijing, China. It releases the Kimi series of open weights large language models. It is one of China's six \"AI tigers\". Its Kimi K3, released July 2026, is the largest open weights model family ever, at 2.8 trillion parameters. Founded in Beijing by Yang Zhilin, Zhou Xinyu, and Wu Yuxin in March 2023 at the outset of the AI boom, the company achieved a valuation of US$35 billion by July 2026, the second most valuable privately held AI pure play in China, after DeepSeek. Major investors include Alibaba Group and Tencent.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Moonshot_AI",
+ "handles": {
+  "website": "https://www.moonshot.ai/"
+ },
+ "timeline": [
+  {
+   "year": 2023,
+   "kind": "overview",
+   "title": "Founded in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q130270266"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Yang Zhilin",
+   "source": "https://www.wikidata.org/wiki/Q130270266"
+  }
+ ]
+}

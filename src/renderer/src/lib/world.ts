@@ -46,7 +46,7 @@ const pageOpen = (): boolean => Boolean(useCosmosInfo.getState().page || useCoun
 /** A card list main sent just before the switch can arrive just after it: read the cards once more a moment later, unless another switch came meanwhile. */
 function settleSnapshot(epoch: number): void {
   window.setTimeout(() => {
-    if (useWorld.getState().epoch !== epoch) return
+    if (useWorld.getState().epoch !== epoch || useWorld.getState().world === 'system') return // the system's cards are never synced: no broadcast can arrive late, so no second full read
     mark('settling the card list again'); void window.api?.dashboard?.getSnapshot?.().then((snapshot) => { mark('settled snapshot read'); if (snapshot && useWorld.getState().epoch === epoch) useDashboardStore.setState({ snapshot }) }).catch(() => undefined)
   }, 700)
 }

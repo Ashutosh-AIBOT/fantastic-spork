@@ -1,0 +1,56 @@
+{
+ "name": "ElevenLabs",
+ "role": "AI voice generation",
+ "country": "UK",
+ "stage": "Growth",
+ "wikidata": "Q116798355",
+ "wikipedia": "ElevenLabs",
+ "about": "ElevenLabs Inc. is a software company that specializes in developing natural-sounding speech synthesis software using deep learning. It was founded in 2022 by Polish entrepreneurs Piotr Dąbkowski and Mateusz Staniszewski. ElevenLabs is legally incorporated in the US. It is based in London and also has offices in New York City, Warsaw and San Francisco.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ElevenLabs",
+ "handles": {
+  "website": "https://elevenlabs.io/",
+  "x": "elevenlabs",
+  "instagram": "elevenlabsio",
+  "facebook": "elevenlabsio",
+  "linkedin": "elevenlabs",
+  "youtubeChannelId": "UC-ew9TfeD887qUSiWWAAj1w",
+  "tiktok": "elevenlabs"
+ },
+ "timeline": [
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Market value: 11.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q116798355",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 1,000",
+   "source": "https://www.wikidata.org/wiki/Q116798355"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Mati Staniszewski",
+   "source": "https://www.wikidata.org/wiki/Q116798355"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Piotr Dąbkowski",
+   "source": "https://www.wikidata.org/wiki/Q116798355"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q116798355"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: technology",
+   "source": "https://www.wikidata.org/wiki/Q116798355"
+  }
+ ]
+}

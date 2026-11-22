@@ -3,5 +3,7 @@
   "about": "AI processors",
   "country": "UK",
   "stage": "Growth",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Graphcore Limited is a British semiconductor company that develops accelerators for AI and machine learning. It has introduced a massively parallel Intelligence Processing Unit (IPU) that holds the complete machine learning model inside the processor.",
+  "summarySource": "https://en.wikipedia.org/wiki/Graphcore"
 }

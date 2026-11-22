@@ -1,0 +1,34 @@
+{
+ "name": "Groq",
+ "role": "Fast AI inference chips",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q126050137",
+ "wikipedia": "Groq",
+ "about": "Groq, Inc. is an American artificial intelligence (AI) company that builds an AI accelerator application-specific integrated circuit (ASIC). The architecture was originally introduced as a Tensor Streaming Processor (TSP) but was later rebranded as a Language Processing Unit (LPU) following the widespread adoption of large language models after the breakthrough of ChatGPT. The company also develops related computer hardware and software to accelerate AI inference performance.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Groq",
+ "handles": {
+  "website": "https://groq.com/",
+  "linkedin": "groq"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Mountain View",
+   "source": "https://www.wikidata.org/wiki/Q126050137"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jonathan Ross",
+   "source": "https://www.wikidata.org/wiki/Q126050137"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q126050137"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "name": "Universal Robots",
+ "role": "Collaborative robots",
+ "country": "Denmark",
+ "stage": "Public",
+ "wikidata": "Q7894055",
+ "wikipedia": "Universal Robots",
+ "about": "Universal Robots is a global leader in collaborative industrial robots (cobots), based in Odense, Denmark. Since 2015, the company has been part of Teradyne Robotics, a division of Teradyne, Inc., a leading supplier of automatic test equipment and advanced robotics solutions.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Universal_Robots",
+ "handles": {
+  "website": "https://www.universal-robots.com",
+  "x": "Universal_Robot",
+  "facebook": "UniversalRobots"
+ },
+ "timeline": [
+  {
+   "year": 2005,
+   "kind": "overview",
+   "title": "Founded in Odense",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "year": 2008,
+   "kind": "team",
+   "title": "Chief executive: Enrico Krog Iversen (2008–2016)",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "year": 2016,
+   "kind": "team",
+   "title": "Chief executive: Jürgen von Hollen (2016–2020)",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 620",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Kim Povlsen (2021–2025)",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 1,000",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Esben Østergaard",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Kasper Støy",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Kristian Kassow",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: automation",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Teradyne",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: industrial robot",
+   "source": "https://www.wikidata.org/wiki/Q7894055"
+  }
+ ]
+}

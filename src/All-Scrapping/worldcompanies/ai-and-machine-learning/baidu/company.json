@@ -3,5 +3,7 @@
   "about": "Chinese search and Ernie AI models",
   "country": "China",
   "stage": "Public",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "Baidu, Inc. is a Chinese multinational technology company specializing in internet services and artificial intelligence. It holds a leading share of China's search engine market via Baidu Search and provides other internet services, including Baidu App, Baidu Baike, iQIYI, and Baidu Tieba.",
+  "summarySource": "https://en.wikipedia.org/wiki/Baidu"
 }

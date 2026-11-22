@@ -1,0 +1,38 @@
+{
+ "name": "Yaskawa Electric",
+ "role": "Industrial robots",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q2620239",
+ "wikipedia": "Yaskawa Electric Corporation",
+ "about": "The Yaskawa Electric Corporation  is a Japanese manufacturer of servos, motion controllers, AC motor drives, switches and industrial robots. Their Motoman robots are heavy duty industrial robots used in welding, packaging, assembly, coating, cutting, material handling and general automation.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Yaskawa_Electric_Corporation",
+ "handles": {
+  "website": "http://www.yaskawa.co.jp/"
+ },
+ "timeline": [
+  {
+   "year": 1915,
+   "kind": "overview",
+   "title": "Founded in Kitakyūshū",
+   "source": "https://www.wikidata.org/wiki/Q2620239"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (6506)",
+   "source": "https://www.wikidata.org/wiki/Q2620239"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Fukuoka Stock Exchange (6506)",
+   "source": "https://www.wikidata.org/wiki/Q2620239"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Hiroshi Ogasawara",
+   "source": "https://www.wikidata.org/wiki/Q2620239"
+  }
+ ]
+}

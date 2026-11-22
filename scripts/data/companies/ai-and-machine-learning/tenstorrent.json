@@ -1,0 +1,31 @@
+{
+ "name": "Tenstorrent",
+ "role": "AI and RISC-V chips",
+ "country": "Canada",
+ "stage": "Growth",
+ "wikidata": "Q126456640",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://tenstorrent.com/",
+  "x": "tenstorrent",
+  "linkedin": "tenstorrent-inc.",
+  "youtubeChannelId": "UC7041p6DlAh0r4_Fnlk10pQ"
+ },
+ "timeline": [
+  {
+   "year": 2023,
+   "kind": "team",
+   "title": "Chief executive: Jim Keller (from 2023)",
+   "source": "https://www.wikidata.org/wiki/Q126456640"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q126456640"
+  }
+ ]
+}

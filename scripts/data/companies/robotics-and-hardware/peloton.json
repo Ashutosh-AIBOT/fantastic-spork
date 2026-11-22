@@ -1,0 +1,43 @@
+{
+ "name": "Peloton",
+ "role": "Connected fitness equipment",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q56276186",
+ "wikipedia": "Peloton Interactive",
+ "about": "Peloton Interactive, Inc. is an American exercise equipment and media company based in New York City. The company's products include stationary bicycles, treadmills, and indoor rowers equipped with Internet-connected touch screens that stream live and on-demand fitness classes through a subscription service. The equipment includes built-in sensors that track metrics such as power output, providing users with real-time feedback on their performance and leaderboard rankings to compete with other users.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Peloton_Interactive",
+ "handles": {
+  "website": "https://www.onepeloton.com",
+  "x": "onepeloton",
+  "instagram": "onepeloton",
+  "facebook": "onepeloton",
+  "youtubeChannelId": "UCrGjmFNE5m3ffHv-YWE7scw"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in New York City",
+   "source": "https://www.wikidata.org/wiki/Q56276186"
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (PTON)",
+   "source": "https://www.wikidata.org/wiki/Q56276186"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: John Foley",
+   "source": "https://www.wikidata.org/wiki/Q56276186"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: stationary bicycle",
+   "source": "https://www.wikidata.org/wiki/Q56276186"
+  }
+ ]
+}

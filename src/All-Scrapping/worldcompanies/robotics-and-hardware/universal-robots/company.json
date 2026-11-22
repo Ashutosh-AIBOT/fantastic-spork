@@ -3,5 +3,7 @@
   "about": "Collaborative robots",
   "country": "Denmark",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Universal Robots is a global leader in collaborative industrial robots (cobots), based in Odense, Denmark. Since 2015, the company has been part of Teradyne Robotics, a division of Teradyne, Inc., a leading supplier of automatic test equipment and advanced robotics solutions.",
+  "summarySource": "https://en.wikipedia.org/wiki/Universal_Robots"
 }

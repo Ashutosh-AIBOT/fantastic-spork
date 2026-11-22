@@ -3,5 +3,7 @@
   "about": "Chinese computer vision AI",
   "country": "China",
   "stage": "Public",
-  "domain": "ai-and-machine-learning"
+  "domain": "ai-and-machine-learning",
+  "summary": "SenseTime is a partly state-owned publicly traded artificial intelligence company headquartered in Hong Kong. The company develops technologies including facial recognition, image recognition, object detection, optical character recognition, medical image analysis, video analysis, autonomous driving, and remote sensing. Since 2019, SenseTime has been repeatedly sanctioned by the U.S. government due to allegations that its facial recognition technology has been deployed in the mass surveillance and internment of the Uyghurs and other ethnic and religious minorities. SenseTime denies the allegations.",
+  "summarySource": "https://en.wikipedia.org/wiki/SenseTime"
 }

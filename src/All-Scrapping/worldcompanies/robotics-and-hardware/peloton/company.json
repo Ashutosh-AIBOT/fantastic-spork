@@ -3,5 +3,7 @@
   "about": "Connected fitness equipment",
   "country": "USA",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "Peloton Interactive, Inc. is an American exercise equipment and media company based in New York City. The company's products include stationary bicycles, treadmills, and indoor rowers equipped with Internet-connected touch screens that stream live and on-demand fitness classes through a subscription service. The equipment includes built-in sensors that track metrics such as power output, providing users with real-time feedback on their performance and leaderboard rankings to compete with other users.",
+  "summarySource": "https://en.wikipedia.org/wiki/Peloton_Interactive"
 }

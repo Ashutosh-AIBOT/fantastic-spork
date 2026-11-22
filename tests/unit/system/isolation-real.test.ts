@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest'
+import { buildSystemData } from '../../../src/main/system/system-tree'
+import { buildCompaniesData, buildLeadersData } from '../../../src/main/system/leaders-tree'
+import { COMPANIES_IDS, DOMAINS_LORD_IDS, LEADERS_IDS, seedSystemUsers } from '../../../src/main/system/seed'
+import { inWorld, setSpace, setSystemUser, setWorld, systemUserOf, type SystemUser } from '../../../src/main/world'
+
+const users = [{ user: 'domains-lord' as SystemUser, data: buildSystemData(), ids: DOMAINS_LORD_IDS }, { user: 'world-leaders' as SystemUser, data: buildLeadersData(), ids: LEADERS_IDS }, { user: 'world-companies' as SystemUser, data: buildCompaniesData(), ids: COMPANIES_IDS }]
+
+describe('the three system users, from their real data', () => {
+  it('every card belongs to exactly one user, ids never collide between users, and each card sits in a workspace of its own user', () => {
+    const seen = new Map<string, SystemUser>()
+    for (const u of users) {
+      expect(u.data.tree.cards).toBeGreaterThan(100)
+      for (const w of u.data.tree.workspaces) for (const c of w.cards) {
+        expect(systemUserOf({ id: c.id }), c.id).toBe(u.user); expect(seen.has(c.id), `${c.id} in two users`).toBe(false); seen.set(c.id, u.user)
+        expect(systemUserOf({ id: u.ids.company(w.group) }), c.id).toBe(u.user); expect(systemUserOf({ id: u.ids.profile(w.group, c.domain) }), c.id).toBe(u.user)
+      }
+    }
+    expect(new Set(seen.values()).size).toBe(3)
+  })
+  it('a profile only has cards of its own workspace, and every workspace has an Observer of the same user', async () => {
+    const stored = { companies: [] as Array<{ id: string }>, profiles: [] as Array<{ id: string; companyId: string; observer?: boolean }>, cards: [] as Array<{ id: string; companyId?: string; profileId?: string }> }
+    await seedSystemUsers(users.map((u) => ({ data: u.data, ids: u.ids })), { companyStore: { ensureSystem: async (i) => { stored.companies = i } }, profileStore: { ensureSystem: async (i) => { stored.profiles = i } }, monitorStore: { ensureSystemProjects: async (i) => { stored.cards = i as never } } })
+    const profile = new Map(stored.profiles.map((p) => [p.id, p])); const company = new Set(stored.companies.map((c) => c.id))
+    for (const c of stored.cards) { const p = profile.get(c.profileId!); expect(p, c.id).toBeTruthy(); expect(p!.companyId, c.id).toBe(c.companyId); expect(company.has(c.companyId!), c.id).toBe(true) }
+    for (const co of company) expect(stored.profiles.some((p) => p.observer && p.companyId === co), co).toBe(true)
+    expect(new Set(stored.cards.map((c) => c.id)).size).toBe(stored.cards.length)
+  })
+  it('the chosen user shows its own items only in the Working Space; the User Company space and the other users show none of them', () => {
+    const all = users.flatMap((u) => u.data.tree.workspaces.flatMap((w) => [{ id: u.ids.company(w.group) }, ...w.cards.map((c) => ({ id: c.id }))]))
+    setWorld('system'); setSpace('workspace')
+    for (const u of users) { setSystemUser(u.user); const shown = inWorld(all); expect(shown.length).toBeGreaterThan(0); expect(shown.every((i) => systemUserOf(i) === u.user)).toBe(true); setSpace('companies'); expect(inWorld(all)).toEqual([]); setSpace('workspace') }
+    setSystemUser('domains-lord'); setWorld('earth')
+  })
+})

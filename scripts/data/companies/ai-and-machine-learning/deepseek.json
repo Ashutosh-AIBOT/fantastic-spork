@@ -1,0 +1,50 @@
+{
+ "name": "DeepSeek",
+ "role": "Chinese open AI models",
+ "country": "China",
+ "stage": "Growth",
+ "wikidata": "Q131577453",
+ "wikipedia": "DeepSeek",
+ "about": "Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd., doing business as DeepSeek, is a Chinese artificial intelligence (AI) company that is known for releasing open-weight large language models (LLMs) and agentic systems designed for low-cost inference and high efficiency. Based in Hangzhou, China, DeepSeek is owned and funded by High-Flyer, a Chinese hedge fund.",
+ "aboutSource": "https://en.wikipedia.org/wiki/DeepSeek",
+ "handles": {
+  "website": "https://deepseek.com",
+  "github": "deepseek-ai",
+  "x": "deepseek_ai"
+ },
+ "timeline": [
+  {
+   "year": 2023,
+   "kind": "overview",
+   "title": "Founded in Hangzhou",
+   "source": "https://www.wikidata.org/wiki/Q131577453"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Liang Wenfeng",
+   "source": "https://www.wikidata.org/wiki/Q131577453"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q131577453"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q131577453"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: High-Flyer",
+   "source": "https://www.wikidata.org/wiki/Q131577453"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: DeepSeek",
+   "source": "https://www.wikidata.org/wiki/Q131577453"
+  }
+ ]
+}

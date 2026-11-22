@@ -1,0 +1,53 @@
+{
+ "name": "Graphcore",
+ "role": "AI processors",
+ "country": "UK",
+ "stage": "Growth",
+ "wikidata": "Q38251361",
+ "wikipedia": "Graphcore",
+ "about": "Graphcore Limited is a British semiconductor company that develops accelerators for AI and machine learning. It has introduced a massively parallel Intelligence Processing Unit (IPU) that holds the complete machine learning model inside the processor.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Graphcore",
+ "handles": {
+  "website": "https://www.graphcore.ai/",
+  "x": "graphcoreai",
+  "facebook": "graphcoreai",
+  "youtubeChannelId": "UCBX_e0R_EPhAlDNJTMi4Svw"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Bristol",
+   "source": "https://www.wikidata.org/wiki/Q38251361"
+  },
+  {
+   "year": 2016,
+   "kind": "team",
+   "title": "Chief executive: Nigel Toon (from 2016)",
+   "source": "https://www.wikidata.org/wiki/Q38251361"
+  },
+  {
+   "year": 2016,
+   "kind": "team",
+   "title": "Chair: Nigel Toon (from 2016)",
+   "source": "https://www.wikidata.org/wiki/Q38251361"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Nigel Toon",
+   "source": "https://www.wikidata.org/wiki/Q38251361"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: semiconductor industry",
+   "source": "https://www.wikidata.org/wiki/Q38251361"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: computer hardware",
+   "source": "https://www.wikidata.org/wiki/Q38251361"
+  }
+ ]
+}

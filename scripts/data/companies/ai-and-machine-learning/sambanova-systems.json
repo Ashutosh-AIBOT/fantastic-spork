@@ -1,0 +1,50 @@
+{
+ "name": "SambaNova Systems",
+ "role": "AI chips and software",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q127693035",
+ "wikipedia": "SambaNova",
+ "about": "SambaNova is an American artificial intelligence (AI) and semiconductor hardware company. The company designs and manufactures hardware accelerators termed Reconfigurable Dataflow Units (RDUs) adjusted for deep learning models and generative AI applications.",
+ "aboutSource": "https://en.wikipedia.org/wiki/SambaNova",
+ "handles": {
+  "website": "https://sambanova.ai",
+  "linkedin": "sambanova"
+ },
+ "timeline": [
+  {
+   "year": 2017,
+   "kind": "overview",
+   "title": "Founded in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q127693035"
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: Rodrigo Liang (from 2017)",
+   "source": "https://www.wikidata.org/wiki/Q127693035"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Kunle Olukotun",
+   "source": "https://www.wikidata.org/wiki/Q127693035"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Christopher Ré",
+   "source": "https://www.wikidata.org/wiki/Q127693035"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Rodrigo Liang",
+   "source": "https://www.wikidata.org/wiki/Q127693035"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: artificial intelligence",
+   "source": "https://www.wikidata.org/wiki/Q127693035"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Industrial robots",
   "country": "Japan",
   "stage": "Public",
-  "domain": "robotics-and-hardware"
+  "domain": "robotics-and-hardware",
+  "summary": "The Yaskawa Electric Corporation  is a Japanese manufacturer of servos, motion controllers, AC motor drives, switches and industrial robots. Their Motoman robots are heavy duty industrial robots used in welding, packaging, assembly, coating, cutting, material handling and general automation.",
+  "summarySource": "https://en.wikipedia.org/wiki/Yaskawa_Electric_Corporation"
 }
