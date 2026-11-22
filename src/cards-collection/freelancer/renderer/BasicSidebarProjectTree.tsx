@@ -12,6 +12,7 @@ import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 import { cardLabel } from '../../../shared/card-label'
+import { PagedRows } from '../../../renderer/src/components/PagedRows'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
   onNewProject?: () => void
@@ -55,7 +56,6 @@ export function BasicSidebarProjectTree({
   const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
   const setBasicNavigation = useDashboardStore((s) => s.setBasicNavigation)
   const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id); const profileId = useProfileStore((s) => s.activeProfileId)
-
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({})
   const siteTabs = useWebsiteTabs([cosmicSelectedCardId ?? '', ...Object.keys(expandedProjects).filter((k) => expandedProjects[k])])
   const [cardActionTarget, setCardActionTarget] = useState<DashboardProject | null>(null)
@@ -195,7 +195,7 @@ export function BasicSidebarProjectTree({
           No projects yet.
         </div>
       ) : (
-        activeProjects.map((entry) => {
+        <PagedRows items={activeProjects} from="first" pageSize={60}>{(entry) => {
           const project = entry.project
           const projectId = project.id
           const isSelectedProject = cosmicSelectedCardId === projectId
@@ -420,7 +420,7 @@ export function BasicSidebarProjectTree({
               )}
             </div>
           )
-        })
+        }}</PagedRows>
       )}
 
       <CardRemoveOrDeleteModal

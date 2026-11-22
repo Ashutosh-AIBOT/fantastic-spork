@@ -21,4 +21,10 @@ describe('PagedRows', () => {
     expect(screen.getByTestId('paged-rows-page').textContent).toBe('Page 4 of 4 · 310 entries'); expect(rows().at(-1)).toBe('new 60')
     cleanup(); render(<PagedRows items={['a', 'b']}>{(t) => <div data-testid="row">{t}</div>}</PagedRows>); expect(screen.queryByTestId('paged-rows-nav')).toBeNull(); expect(rows()).toEqual(['a', 'b'])
   })
+  it('a list of cards opens on its first page and says Previous / Next', () => {
+    render(<PagedRows items={items} pageSize={100} from="first">{(t) => <div data-testid="row">{t}</div>}</PagedRows>)
+    expect(rows()[0]).toBe('line 1'); expect(rows()).toHaveLength(100); expect(screen.getByTestId('paged-rows-page').textContent).toBe('Page 1 of 3 · 250 items')
+    fireEvent.click(screen.getByText('Next →')); fireEvent.click(screen.getByText('Next →')); expect(rows()[0]).toBe('line 201'); expect((screen.getByText('Next →') as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.click(screen.getByText('← Previous')); expect(rows()[0]).toBe('line 101')
+  })
 })
