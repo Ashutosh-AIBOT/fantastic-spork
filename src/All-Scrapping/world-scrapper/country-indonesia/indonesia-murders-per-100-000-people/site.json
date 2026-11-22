@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:VC.IHR.PSRC.P5",
+  "use": "Indonesia: murders per 100,000 people, World Bank (latest years)"
+}

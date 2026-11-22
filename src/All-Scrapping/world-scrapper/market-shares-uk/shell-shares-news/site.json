@@ -1,0 +1,7 @@
+{
+  "name": "Shell shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shell shares",
+  "use": "English news articles about \"Shell shares\", newest first (GDELT)"
+}

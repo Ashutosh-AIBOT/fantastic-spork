@@ -1,0 +1,7 @@
+{
+  "name": "Palantir results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Palantir results earnings",
+  "use": "English news articles about \"Palantir results earnings\", newest first (GDELT)"
+}

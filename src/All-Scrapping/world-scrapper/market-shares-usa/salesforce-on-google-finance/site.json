@@ -1,0 +1,7 @@
+{
+  "name": "Salesforce on Google Finance",
+  "url": "https://www.google.com/finance/?q=CRM",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

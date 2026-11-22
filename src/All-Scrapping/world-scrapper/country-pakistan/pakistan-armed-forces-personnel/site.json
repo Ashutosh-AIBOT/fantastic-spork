@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:MS.MIL.TOTL.P1",
+  "use": "Pakistan: armed forces personnel, World Bank (latest years)"
+}

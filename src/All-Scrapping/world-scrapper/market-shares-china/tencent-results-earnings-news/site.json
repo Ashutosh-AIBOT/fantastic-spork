@@ -1,0 +1,7 @@
+{
+  "name": "Tencent results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tencent results earnings",
+  "use": "English news articles about \"Tencent results earnings\", newest first (GDELT)"
+}

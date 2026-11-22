@@ -1,0 +1,7 @@
+{
+  "name": "SM Entertainment results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SM Entertainment results earnings",
+  "use": "English news articles about \"SM Entertainment results earnings\", newest first (GDELT)"
+}

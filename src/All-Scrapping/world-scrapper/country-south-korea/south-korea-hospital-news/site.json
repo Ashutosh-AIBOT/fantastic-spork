@@ -1,0 +1,7 @@
+{
+  "name": "South Korea hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea hospital",
+  "use": "English news articles about \"South Korea hospital\", newest first (GDELT)"
+}

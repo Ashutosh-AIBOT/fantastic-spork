@@ -1,0 +1,7 @@
+{
+  "name": "Egypt startup funding: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt startup funding",
+  "use": "English news articles about \"Egypt startup funding\", newest first (GDELT)"
+}

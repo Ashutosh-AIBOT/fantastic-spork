@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:AG.LND.FRST.ZS",
+  "use": "Singapore: forest area, World Bank (latest years)"
+}

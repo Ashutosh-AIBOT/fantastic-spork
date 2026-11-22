@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia drug trafficking",
+  "use": "English news articles about \"Indonesia drug trafficking\", newest first (GDELT)"
+}

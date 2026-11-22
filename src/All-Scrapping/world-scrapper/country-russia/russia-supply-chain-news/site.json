@@ -1,0 +1,7 @@
+{
+  "name": "Russia supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia supply chain",
+  "use": "English news articles about \"Russia supply chain\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:NE.EXP.GNFS.ZS",
+  "use": "India: exports as a share of GDP, World Bank (latest years)"
+}

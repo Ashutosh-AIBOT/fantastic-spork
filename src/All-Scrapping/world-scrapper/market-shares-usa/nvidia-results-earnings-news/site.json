@@ -1,0 +1,7 @@
+{
+  "name": "NVIDIA results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NVIDIA results earnings",
+  "use": "English news articles about \"NVIDIA results earnings\", newest first (GDELT)"
+}

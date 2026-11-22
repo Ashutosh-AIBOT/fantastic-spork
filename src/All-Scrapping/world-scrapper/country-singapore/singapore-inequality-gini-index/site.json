@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SI.POV.GINI",
+  "use": "Singapore: inequality (Gini index), World Bank (latest years)"
+}

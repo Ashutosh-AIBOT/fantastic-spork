@@ -1,0 +1,7 @@
+{
+  "name": "Node.js Blog",
+  "url": "https://nodejs.org/",
+  "kind": "feed",
+  "ref": "https://nodejs.org/en/feed/blog.xml",
+  "use": "Node.js Blog: the latest posts (feed)"
+}

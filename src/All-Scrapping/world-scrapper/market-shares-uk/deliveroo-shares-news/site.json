@@ -1,0 +1,7 @@
+{
+  "name": "Deliveroo shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deliveroo shares",
+  "use": "English news articles about \"Deliveroo shares\", newest first (GDELT)"
+}

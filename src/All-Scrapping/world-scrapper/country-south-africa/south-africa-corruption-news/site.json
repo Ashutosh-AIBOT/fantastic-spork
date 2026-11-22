@@ -1,0 +1,7 @@
+{
+  "name": "South Africa corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa corruption",
+  "use": "English news articles about \"South Africa corruption\", newest first (GDELT)"
+}

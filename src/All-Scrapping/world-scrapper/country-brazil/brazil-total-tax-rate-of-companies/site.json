@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:IC.TAX.TOTL.CP.ZS",
+  "use": "Brazil: total tax rate of companies, World Bank (latest years)"
+}

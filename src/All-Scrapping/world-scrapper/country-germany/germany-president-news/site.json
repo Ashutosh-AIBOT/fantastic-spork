@@ -1,0 +1,7 @@
+{
+  "name": "Germany president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany president",
+  "use": "English news articles about \"Germany president\", newest first (GDELT)"
+}

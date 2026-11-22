@@ -1,0 +1,7 @@
+{
+  "name": "News: AI chips",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AI chips",
+  "use": "English news articles about \"AI chips\", newest first (GDELT)"
+}

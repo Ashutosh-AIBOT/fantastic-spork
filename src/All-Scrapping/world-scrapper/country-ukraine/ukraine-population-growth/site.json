@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SP.POP.GROW",
+  "use": "Ukraine: population growth, World Bank (latest years)"
+}

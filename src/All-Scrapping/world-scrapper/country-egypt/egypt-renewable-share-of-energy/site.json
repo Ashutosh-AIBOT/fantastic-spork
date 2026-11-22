@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:EG.FEC.RNEW.ZS",
+  "use": "Egypt: renewable share of energy, World Bank (latest years)"
+}

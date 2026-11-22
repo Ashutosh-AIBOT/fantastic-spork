@@ -1,0 +1,7 @@
+{
+  "name": "State Bank of India shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:State Bank of India shares",
+  "use": "English news articles about \"State Bank of India shares\", newest first (GDELT)"
+}

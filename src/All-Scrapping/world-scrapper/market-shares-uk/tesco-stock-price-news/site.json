@@ -1,0 +1,7 @@
+{
+  "name": "Tesco stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesco stock price",
+  "use": "English news articles about \"Tesco stock price\", newest first (GDELT)"
+}

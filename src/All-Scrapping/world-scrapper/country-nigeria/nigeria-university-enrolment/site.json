@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SE.TER.ENRR",
+  "use": "Nigeria: university enrolment, World Bank (latest years)"
+}

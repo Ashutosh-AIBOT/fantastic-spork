@@ -1,0 +1,7 @@
+{
+  "name": "United States military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States military",
+  "use": "English news articles about \"United States military\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:VC.BTL.DEAT",
+  "use": "Netherlands: deaths in battles, World Bank (latest years)"
+}

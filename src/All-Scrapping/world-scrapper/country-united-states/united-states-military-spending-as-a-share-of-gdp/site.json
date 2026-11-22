@@ -1,0 +1,7 @@
+{
+  "name": "United States: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:MS.MIL.XPND.GD.ZS",
+  "use": "United States: military spending as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SAP stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SAP stock price",
+  "use": "English news articles about \"SAP stock price\", newest first (GDELT)"
+}

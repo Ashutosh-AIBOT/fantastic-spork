@@ -1,0 +1,7 @@
+{
+  "name": "Russia: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:NE.IMP.GNFS.ZS",
+  "use": "Russia: imports as a share of GDP, World Bank (latest years)"
+}

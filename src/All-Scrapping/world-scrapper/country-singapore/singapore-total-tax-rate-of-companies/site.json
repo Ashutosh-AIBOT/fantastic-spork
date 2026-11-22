@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:IC.TAX.TOTL.CP.ZS",
+  "use": "Singapore: total tax rate of companies, World Bank (latest years)"
+}

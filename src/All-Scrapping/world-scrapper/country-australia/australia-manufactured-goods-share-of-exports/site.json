@@ -1,0 +1,7 @@
+{
+  "name": "Australia: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:TX.VAL.MANF.ZS.UN",
+  "use": "Australia: manufactured goods share of exports, World Bank (latest years)"
+}

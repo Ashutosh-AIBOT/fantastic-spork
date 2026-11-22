@@ -1,0 +1,7 @@
+{
+  "name": "Russia: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:NY.GDP.MKTP.CD",
+  "use": "Russia: GDP, World Bank (latest years)"
+}

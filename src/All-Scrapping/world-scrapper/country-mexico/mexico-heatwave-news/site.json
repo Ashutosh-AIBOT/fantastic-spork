@@ -1,0 +1,7 @@
+{
+  "name": "Mexico heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico heatwave",
+  "use": "English news articles about \"Mexico heatwave\", newest first (GDELT)"
+}

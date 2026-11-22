@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:CM.MKT.LDOM.NO",
+  "use": "United Arab Emirates: number of listed companies, World Bank (latest years)"
+}

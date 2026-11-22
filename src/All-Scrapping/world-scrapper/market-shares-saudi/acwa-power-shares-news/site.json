@@ -1,0 +1,7 @@
+{
+  "name": "ACWA Power shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ACWA Power shares",
+  "use": "English news articles about \"ACWA Power shares\", newest first (GDELT)"
+}

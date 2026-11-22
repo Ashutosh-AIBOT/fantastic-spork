@@ -1,0 +1,7 @@
+{
+  "name": "Italy climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy climate",
+  "use": "English news articles about \"Italy climate\", newest first (GDELT)"
+}

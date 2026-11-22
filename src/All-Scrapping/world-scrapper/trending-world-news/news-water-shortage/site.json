@@ -1,0 +1,7 @@
+{
+  "name": "News: water shortage",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:water shortage",
+  "use": "English news articles about \"water shortage\", newest first (GDELT)"
+}

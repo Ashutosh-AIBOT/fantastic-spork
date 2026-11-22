@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SH.STA.SMSS.ZS",
+  "use": "Italy: people with safe sanitation, World Bank (latest years)"
+}

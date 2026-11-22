@@ -1,0 +1,7 @@
+{
+  "name": "G20 summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:G20 summit",
+  "use": "English news articles about \"G20 summit\", newest first (GDELT)"
+}

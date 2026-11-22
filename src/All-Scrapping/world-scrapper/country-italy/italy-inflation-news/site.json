@@ -1,0 +1,7 @@
+{
+  "name": "Italy inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy inflation",
+  "use": "English news articles about \"Italy inflation\", newest first (GDELT)"
+}

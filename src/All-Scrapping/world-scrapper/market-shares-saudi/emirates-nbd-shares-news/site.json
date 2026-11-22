@@ -1,0 +1,7 @@
+{
+  "name": "Emirates NBD shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Emirates NBD shares",
+  "use": "English news articles about \"Emirates NBD shares\", newest first (GDELT)"
+}

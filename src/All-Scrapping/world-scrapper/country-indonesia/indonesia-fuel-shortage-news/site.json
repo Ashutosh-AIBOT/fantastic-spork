@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia fuel shortage",
+  "use": "English news articles about \"Indonesia fuel shortage\", newest first (GDELT)"
+}

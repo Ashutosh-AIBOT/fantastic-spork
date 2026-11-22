@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:CM.MKT.LCAP.GD.ZS",
+  "use": "Bangladesh: listed companies as a share of GDP, World Bank (latest years)"
+}

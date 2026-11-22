@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SP.POP.65UP.TO.ZS",
+  "use": "Italy: people over 65, World Bank (latest years)"
+}

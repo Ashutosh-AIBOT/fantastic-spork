@@ -1,0 +1,7 @@
+{
+  "name": "India: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:CM.MKT.LCAP.GD.ZS",
+  "use": "India: listed companies as a share of GDP, World Bank (latest years)"
+}

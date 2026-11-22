@@ -1,0 +1,7 @@
+{
+  "name": "Vox",
+  "url": "https://www.vox.com/",
+  "kind": "feed",
+  "ref": "https://www.vox.com/rss/index.xml",
+  "use": "Vox: the latest posts (feed)"
+}

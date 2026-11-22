@@ -1,0 +1,7 @@
+{
+  "name": "Japan women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan women",
+  "use": "English news articles about \"Japan women\", newest first (GDELT)"
+}

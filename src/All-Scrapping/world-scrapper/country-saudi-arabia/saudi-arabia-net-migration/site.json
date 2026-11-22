@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SM.POP.NETM",
+  "use": "Saudi Arabia: net migration, World Bank (latest years)"
+}

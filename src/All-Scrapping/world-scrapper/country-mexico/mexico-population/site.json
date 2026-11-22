@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.POP.TOTL",
+  "use": "Mexico: population, World Bank (latest years)"
+}

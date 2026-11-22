@@ -1,0 +1,7 @@
+{
+  "name": "Japan: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SL.TLF.CACT.ZS",
+  "use": "Japan: people working or looking for work, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: prime minister",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:prime minister",
+  "use": "English news articles about \"prime minister\", newest first (GDELT)"
+}

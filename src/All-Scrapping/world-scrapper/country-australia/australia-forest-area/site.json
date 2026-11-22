@@ -1,0 +1,7 @@
+{
+  "name": "Australia: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:AG.LND.FRST.ZS",
+  "use": "Australia: forest area, World Bank (latest years)"
+}

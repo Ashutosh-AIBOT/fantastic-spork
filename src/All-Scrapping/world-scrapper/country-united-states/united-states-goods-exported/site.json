@@ -1,0 +1,7 @@
+{
+  "name": "United States: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:TX.VAL.MRCH.CD.WT",
+  "use": "United States: goods exported, World Bank (latest years)"
+}

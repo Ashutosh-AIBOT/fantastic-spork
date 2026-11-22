@@ -1,0 +1,7 @@
+{
+  "name": "Polycab India shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Polycab India shares",
+  "use": "English news articles about \"Polycab India shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:MS.MIL.TOTL.P1",
+  "use": "Japan: armed forces personnel, World Bank (latest years)"
+}

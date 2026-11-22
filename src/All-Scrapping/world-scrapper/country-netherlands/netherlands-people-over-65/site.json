@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.POP.65UP.TO.ZS",
+  "use": "Netherlands: people over 65, World Bank (latest years)"
+}

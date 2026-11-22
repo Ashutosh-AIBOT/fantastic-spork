@@ -1,0 +1,7 @@
+{
+  "name": "Russia: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:CM.MKT.LCAP.CD",
+  "use": "Russia: value of listed companies, World Bank (latest years)"
+}

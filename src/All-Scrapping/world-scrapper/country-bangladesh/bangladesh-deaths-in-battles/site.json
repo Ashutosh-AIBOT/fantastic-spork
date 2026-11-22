@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:VC.BTL.DEAT",
+  "use": "Bangladesh: deaths in battles, World Bank (latest years)"
+}

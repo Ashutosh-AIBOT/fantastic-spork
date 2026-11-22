@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:CM.MKT.LCAP.CD",
+  "use": "Brazil: value of listed companies, World Bank (latest years)"
+}

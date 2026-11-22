@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh health minister",
+  "use": "English news articles about \"Bangladesh health minister\", newest first (GDELT)"
+}

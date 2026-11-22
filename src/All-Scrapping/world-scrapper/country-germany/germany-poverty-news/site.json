@@ -1,0 +1,7 @@
+{
+  "name": "Germany poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany poverty",
+  "use": "English news articles about \"Germany poverty\", newest first (GDELT)"
+}

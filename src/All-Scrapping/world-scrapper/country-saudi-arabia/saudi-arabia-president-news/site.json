@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia president",
+  "use": "English news articles about \"Saudi Arabia president\", newest first (GDELT)"
+}

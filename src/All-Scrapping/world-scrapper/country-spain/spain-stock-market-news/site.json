@@ -1,0 +1,7 @@
+{
+  "name": "Spain stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain stock market",
+  "use": "English news articles about \"Spain stock market\", newest first (GDELT)"
+}

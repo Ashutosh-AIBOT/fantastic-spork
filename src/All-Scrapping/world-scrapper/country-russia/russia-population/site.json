@@ -1,0 +1,7 @@
+{
+  "name": "Russia: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.POP.TOTL",
+  "use": "Russia: population, World Bank (latest years)"
+}

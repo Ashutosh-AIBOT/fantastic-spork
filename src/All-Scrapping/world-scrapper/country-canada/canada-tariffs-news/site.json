@@ -1,0 +1,7 @@
+{
+  "name": "Canada tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada tariffs",
+  "use": "English news articles about \"Canada tariffs\", newest first (GDELT)"
+}

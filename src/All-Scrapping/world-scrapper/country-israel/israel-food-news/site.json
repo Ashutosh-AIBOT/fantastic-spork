@@ -1,0 +1,7 @@
+{
+  "name": "Israel food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel food",
+  "use": "English news articles about \"Israel food\", newest first (GDELT)"
+}

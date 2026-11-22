@@ -1,0 +1,7 @@
+{
+  "name": "Spain sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain sanctions",
+  "use": "English news articles about \"Spain sanctions\", newest first (GDELT)"
+}

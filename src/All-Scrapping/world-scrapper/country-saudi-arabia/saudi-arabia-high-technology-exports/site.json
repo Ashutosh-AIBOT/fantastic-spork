@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:TX.VAL.TECH.MF.ZS",
+  "use": "Saudi Arabia: high-technology exports, World Bank (latest years)"
+}

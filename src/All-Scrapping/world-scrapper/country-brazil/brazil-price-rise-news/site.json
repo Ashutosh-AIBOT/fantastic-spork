@@ -1,0 +1,7 @@
+{
+  "name": "Brazil price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil price rise",
+  "use": "English news articles about \"Brazil price rise\", newest first (GDELT)"
+}

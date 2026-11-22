@@ -1,0 +1,7 @@
+{
+  "name": "biotech conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:biotech conference",
+  "use": "English news articles about \"biotech conference\", newest first (GDELT)"
+}

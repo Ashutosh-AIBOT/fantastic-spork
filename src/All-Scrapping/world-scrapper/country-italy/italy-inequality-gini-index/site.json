@@ -1,0 +1,7 @@
+{
+  "name": "Italy: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SI.POV.GINI",
+  "use": "Italy: inequality (Gini index), World Bank (latest years)"
+}

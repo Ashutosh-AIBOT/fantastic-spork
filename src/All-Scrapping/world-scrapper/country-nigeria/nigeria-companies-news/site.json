@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria companies",
+  "use": "English news articles about \"Nigeria companies\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SM.POP.NETM",
+  "use": "Germany: net migration, World Bank (latest years)"
+}

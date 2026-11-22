@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:TM.VAL.MRCH.CD.WT",
+  "use": "Brazil: goods imported, World Bank (latest years)"
+}

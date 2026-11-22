@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:TM.VAL.MRCH.CD.WT",
+  "use": "South Africa: goods imported, World Bank (latest years)"
+}

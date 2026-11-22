@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.DYN.IMRT.IN",
+  "use": "Brazil: baby deaths per 1,000 births, World Bank (latest years)"
+}

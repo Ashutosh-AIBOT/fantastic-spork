@@ -1,0 +1,7 @@
+{
+  "name": "Keyence Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Keyence Japan",
+  "use": "English news articles about \"Keyence Japan\", newest first (GDELT)"
+}

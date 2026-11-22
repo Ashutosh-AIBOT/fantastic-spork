@@ -1,0 +1,7 @@
+{
+  "name": "GBP to SGD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:SGD",
+  "use": "1 GBP in SGD, European Central Bank reference rate (daily)"
+}

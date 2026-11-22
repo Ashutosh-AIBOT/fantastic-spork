@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh heatwave",
+  "use": "English news articles about \"Bangladesh heatwave\", newest first (GDELT)"
+}

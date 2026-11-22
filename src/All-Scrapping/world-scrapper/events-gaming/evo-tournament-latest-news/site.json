@@ -1,0 +1,7 @@
+{
+  "name": "EVO tournament: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:EVO tournament",
+  "use": "English news articles about \"EVO tournament\", newest first (GDELT)"
+}

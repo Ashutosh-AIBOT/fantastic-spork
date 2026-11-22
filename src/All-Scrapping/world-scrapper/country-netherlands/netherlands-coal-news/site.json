@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands coal",
+  "use": "English news articles about \"Netherlands coal\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SP.URB.TOTL.IN.ZS",
+  "use": "United Kingdom: people in cities, World Bank (latest years)"
+}

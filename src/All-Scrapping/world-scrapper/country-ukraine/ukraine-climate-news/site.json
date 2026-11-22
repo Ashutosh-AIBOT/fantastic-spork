@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine climate",
+  "use": "English news articles about \"Ukraine climate\", newest first (GDELT)"
+}

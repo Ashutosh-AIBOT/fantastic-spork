@@ -1,0 +1,7 @@
+{
+  "name": "Egypt shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt shipping port",
+  "use": "English news articles about \"Egypt shipping port\", newest first (GDELT)"
+}

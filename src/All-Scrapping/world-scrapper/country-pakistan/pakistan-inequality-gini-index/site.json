@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SI.POV.GINI",
+  "use": "Pakistan: inequality (Gini index), World Bank (latest years)"
+}

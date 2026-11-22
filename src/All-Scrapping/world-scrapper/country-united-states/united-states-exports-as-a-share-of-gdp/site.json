@@ -1,0 +1,7 @@
+{
+  "name": "United States: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:NE.EXP.GNFS.ZS",
+  "use": "United States: exports as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BBC Sport",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/sport/rss.xml",
+  "use": "BBC Sport: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India disease outbreak",
+  "use": "English news articles about \"India disease outbreak\", newest first (GDELT)"
+}

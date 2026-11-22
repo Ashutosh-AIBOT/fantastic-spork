@@ -1,0 +1,7 @@
+{
+  "name": "Italy foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy foreign policy",
+  "use": "English news articles about \"Italy foreign policy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:NY.GDP.PCAP.CD",
+  "use": "Saudi Arabia: GDP per person, World Bank (latest years)"
+}

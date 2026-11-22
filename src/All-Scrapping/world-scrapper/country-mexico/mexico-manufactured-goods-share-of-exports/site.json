@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:TX.VAL.MANF.ZS.UN",
+  "use": "Mexico: manufactured goods share of exports, World Bank (latest years)"
+}

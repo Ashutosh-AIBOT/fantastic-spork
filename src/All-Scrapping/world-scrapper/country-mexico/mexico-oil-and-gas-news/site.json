@@ -1,0 +1,7 @@
+{
+  "name": "Mexico oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico oil and gas",
+  "use": "English news articles about \"Mexico oil and gas\", newest first (GDELT)"
+}

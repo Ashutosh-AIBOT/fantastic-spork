@@ -1,0 +1,7 @@
+{
+  "name": "Israel tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel tariffs",
+  "use": "English news articles about \"Israel tariffs\", newest first (GDELT)"
+}

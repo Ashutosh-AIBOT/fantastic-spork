@@ -1,0 +1,7 @@
+{
+  "name": "Canada opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada opposition party",
+  "use": "English news articles about \"Canada opposition party\", newest first (GDELT)"
+}

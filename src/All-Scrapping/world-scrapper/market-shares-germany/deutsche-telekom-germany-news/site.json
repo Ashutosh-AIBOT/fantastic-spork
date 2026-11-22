@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Telekom Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Telekom Germany",
+  "use": "English news articles about \"Deutsche Telekom Germany\", newest first (GDELT)"
+}

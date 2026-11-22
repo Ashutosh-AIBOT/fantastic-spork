@@ -1,0 +1,7 @@
+{
+  "name": "News: hostage",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:hostage",
+  "use": "English news articles about \"hostage\", newest first (GDELT)"
+}

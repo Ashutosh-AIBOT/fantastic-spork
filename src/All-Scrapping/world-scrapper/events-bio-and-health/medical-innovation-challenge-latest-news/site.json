@@ -1,0 +1,7 @@
+{
+  "name": "medical innovation challenge: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:medical innovation challenge",
+  "use": "English news articles about \"medical innovation challenge\", newest first (GDELT)"
+}

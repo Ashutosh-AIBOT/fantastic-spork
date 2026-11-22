@@ -1,0 +1,7 @@
+{
+  "name": "Italy food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy food",
+  "use": "English news articles about \"Italy food\", newest first (GDELT)"
+}

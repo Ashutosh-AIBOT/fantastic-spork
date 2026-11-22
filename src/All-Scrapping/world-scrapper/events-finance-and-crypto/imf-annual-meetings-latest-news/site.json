@@ -1,0 +1,7 @@
+{
+  "name": "IMF annual meetings: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:IMF annual meetings",
+  "use": "English news articles about \"IMF annual meetings\", newest first (GDELT)"
+}

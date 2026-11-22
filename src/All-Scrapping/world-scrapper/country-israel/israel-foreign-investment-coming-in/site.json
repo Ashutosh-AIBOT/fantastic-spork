@@ -1,0 +1,7 @@
+{
+  "name": "Israel: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:BX.KLT.DINV.CD.WD",
+  "use": "Israel: foreign investment coming in, World Bank (latest years)"
+}

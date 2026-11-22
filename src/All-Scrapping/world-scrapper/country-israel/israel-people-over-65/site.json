@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.POP.65UP.TO.ZS",
+  "use": "Israel: people over 65, World Bank (latest years)"
+}

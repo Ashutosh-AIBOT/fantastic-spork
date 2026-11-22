@@ -1,0 +1,7 @@
+{
+  "name": "Brazil poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil poverty",
+  "use": "English news articles about \"Brazil poverty\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy sports",
+  "use": "English news articles about \"Italy sports\", newest first (GDELT)"
+}

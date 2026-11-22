@@ -1,0 +1,7 @@
+{
+  "name": "Turkey sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey sports",
+  "use": "English news articles about \"Turkey sports\", newest first (GDELT)"
+}

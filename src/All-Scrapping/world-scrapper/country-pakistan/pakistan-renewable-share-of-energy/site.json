@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:EG.FEC.RNEW.ZS",
+  "use": "Pakistan: renewable share of energy, World Bank (latest years)"
+}

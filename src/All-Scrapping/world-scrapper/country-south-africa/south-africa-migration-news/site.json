@@ -1,0 +1,7 @@
+{
+  "name": "South Africa migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa migration",
+  "use": "English news articles about \"South Africa migration\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel music",
+  "use": "English news articles about \"Israel music\", newest first (GDELT)"
+}

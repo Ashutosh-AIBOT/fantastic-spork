@@ -1,0 +1,7 @@
+{
+  "name": "China youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China youth",
+  "use": "English news articles about \"China youth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan alliance",
+  "use": "English news articles about \"Japan alliance\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico terror attack",
+  "use": "English news articles about \"Mexico terror attack\", newest first (GDELT)"
+}

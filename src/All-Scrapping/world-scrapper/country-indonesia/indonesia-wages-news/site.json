@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia wages",
+  "use": "English news articles about \"Indonesia wages\", newest first (GDELT)"
+}

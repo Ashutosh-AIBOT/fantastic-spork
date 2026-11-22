@@ -1,0 +1,7 @@
+{
+  "name": "Brazil inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil inflation",
+  "use": "English news articles about \"Brazil inflation\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan medicine shortage",
+  "use": "English news articles about \"Japan medicine shortage\", newest first (GDELT)"
+}

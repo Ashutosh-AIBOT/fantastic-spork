@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:NE.IMP.GNFS.ZS",
+  "use": "Pakistan: imports as a share of GDP, World Bank (latest years)"
+}

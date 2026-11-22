@@ -1,0 +1,7 @@
+{
+  "name": "Emirates NBD results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Emirates NBD results earnings",
+  "use": "English news articles about \"Emirates NBD results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:FP.CPI.TOTL.ZG",
+  "use": "Netherlands: inflation, World Bank (latest years)"
+}

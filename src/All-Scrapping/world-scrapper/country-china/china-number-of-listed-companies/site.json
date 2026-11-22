@@ -1,0 +1,7 @@
+{
+  "name": "China: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:CM.MKT.LDOM.NO",
+  "use": "China: number of listed companies, World Bank (latest years)"
+}

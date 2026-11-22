@@ -1,0 +1,7 @@
+{
+  "name": "Immutable IMX price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Immutable IMX price",
+  "use": "English news articles about \"Immutable IMX price\", newest first (GDELT)"
+}

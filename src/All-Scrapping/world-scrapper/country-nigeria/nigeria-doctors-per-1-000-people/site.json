@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SH.MED.PHYS.ZS",
+  "use": "Nigeria: doctors per 1,000 people, World Bank (latest years)"
+}

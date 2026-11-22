@@ -1,0 +1,7 @@
+{
+  "name": "Germany: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:EG.FEC.RNEW.ZS",
+  "use": "Germany: renewable share of energy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:NE.EXP.GNFS.ZS",
+  "use": "France: exports as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BR: inflation (consumer prices)",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:FP.CPI.TOTL.ZG",
+  "use": "BR: inflation, World Bank"
+}

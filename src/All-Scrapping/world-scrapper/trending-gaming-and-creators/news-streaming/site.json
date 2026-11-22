@@ -1,0 +1,7 @@
+{
+  "name": "News: streaming",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:streaming",
+  "use": "English news articles about \"streaming\", newest first (GDELT)"
+}

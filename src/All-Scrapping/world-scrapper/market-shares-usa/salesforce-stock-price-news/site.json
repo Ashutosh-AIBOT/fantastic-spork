@@ -1,0 +1,7 @@
+{
+  "name": "Salesforce stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Salesforce stock price",
+  "use": "English news articles about \"Salesforce stock price\", newest first (GDELT)"
+}

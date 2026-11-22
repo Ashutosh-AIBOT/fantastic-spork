@@ -1,0 +1,7 @@
+{
+  "name": "Trent on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/TRENT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

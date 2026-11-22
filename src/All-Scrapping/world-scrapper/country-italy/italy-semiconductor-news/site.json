@@ -1,0 +1,7 @@
+{
+  "name": "Italy semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy semiconductor",
+  "use": "English news articles about \"Italy semiconductor\", newest first (GDELT)"
+}

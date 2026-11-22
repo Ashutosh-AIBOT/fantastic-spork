@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine police arrest",
+  "use": "English news articles about \"Ukraine police arrest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SM.POP.NETM",
+  "use": "Mexico: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "AMC Entertainment stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AMC Entertainment stock price",
+  "use": "English news articles about \"AMC Entertainment stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:IC.TAX.TOTL.CP.ZS",
+  "use": "Israel: total tax rate of companies, World Bank (latest years)"
+}

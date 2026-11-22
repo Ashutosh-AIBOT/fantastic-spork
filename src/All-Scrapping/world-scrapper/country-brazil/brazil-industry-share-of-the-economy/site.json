@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:NV.IND.TOTL.ZS",
+  "use": "Brazil: industry share of the economy, World Bank (latest years)"
+}

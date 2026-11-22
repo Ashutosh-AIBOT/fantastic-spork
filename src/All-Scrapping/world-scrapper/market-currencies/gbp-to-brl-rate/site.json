@@ -1,0 +1,7 @@
+{
+  "name": "GBP to BRL: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:BRL",
+  "use": "1 GBP in BRL, European Central Bank reference rate (daily)"
+}

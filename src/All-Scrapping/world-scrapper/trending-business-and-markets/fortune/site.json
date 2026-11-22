@@ -1,0 +1,7 @@
+{
+  "name": "Fortune",
+  "url": "https://fortune.com/",
+  "kind": "feed",
+  "ref": "https://fortune.com/feed/",
+  "use": "Fortune: the latest posts (feed)"
+}

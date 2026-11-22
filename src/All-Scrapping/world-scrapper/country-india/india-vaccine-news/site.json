@@ -1,0 +1,7 @@
+{
+  "name": "India vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India vaccine",
+  "use": "English news articles about \"India vaccine\", newest first (GDELT)"
+}

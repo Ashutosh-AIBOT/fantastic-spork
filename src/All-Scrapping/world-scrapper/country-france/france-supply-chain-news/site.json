@@ -1,0 +1,7 @@
+{
+  "name": "France supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France supply chain",
+  "use": "English news articles about \"France supply chain\", newest first (GDELT)"
+}

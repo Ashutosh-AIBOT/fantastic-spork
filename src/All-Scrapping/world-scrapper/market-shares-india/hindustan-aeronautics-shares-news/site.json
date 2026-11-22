@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Aeronautics shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hindustan Aeronautics shares",
+  "use": "English news articles about \"Hindustan Aeronautics shares\", newest first (GDELT)"
+}

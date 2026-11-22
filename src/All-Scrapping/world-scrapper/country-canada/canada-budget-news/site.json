@@ -1,0 +1,7 @@
+{
+  "name": "Canada budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada budget",
+  "use": "English news articles about \"Canada budget\", newest first (GDELT)"
+}

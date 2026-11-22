@@ -1,0 +1,7 @@
+{
+  "name": "Russia: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.POP.GROW",
+  "use": "Russia: population growth, World Bank (latest years)"
+}

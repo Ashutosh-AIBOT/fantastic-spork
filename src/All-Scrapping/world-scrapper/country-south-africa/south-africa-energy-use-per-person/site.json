@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:EG.USE.PCAP.KG.OE",
+  "use": "South Africa: energy use per person, World Bank (latest years)"
+}

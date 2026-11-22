@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:VC.IDP.NWCV",
+  "use": "Singapore: people displaced by conflict, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France banks",
+  "use": "English news articles about \"France banks\", newest first (GDELT)"
+}

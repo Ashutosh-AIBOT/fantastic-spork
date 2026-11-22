@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SH.MED.BEDS.ZS",
+  "use": "Singapore: hospital beds per 1,000 people, World Bank (latest years)"
+}

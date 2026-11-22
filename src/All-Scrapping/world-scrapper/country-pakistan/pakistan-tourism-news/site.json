@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan tourism",
+  "use": "English news articles about \"Pakistan tourism\", newest first (GDELT)"
+}

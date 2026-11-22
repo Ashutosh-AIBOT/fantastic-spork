@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom news today",
+  "use": "English news articles about \"United Kingdom news today\", newest first (GDELT)"
+}

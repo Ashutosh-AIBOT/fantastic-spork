@@ -1,0 +1,7 @@
+{
+  "name": "Advanced Micro Devices stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Advanced Micro Devices stock price",
+  "use": "English news articles about \"Advanced Micro Devices stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:BN.CAB.XOKA.GD.ZS",
+  "use": "Ukraine: current account balance, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SE.ADT.LITR.ZS",
+  "use": "Pakistan: adults who can read, World Bank (latest years)"
+}

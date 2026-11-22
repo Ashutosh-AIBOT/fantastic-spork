@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:TX.VAL.TECH.MF.ZS",
+  "use": "Egypt: high-technology exports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Samsung Electronics shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Samsung Electronics shares",
+  "use": "English news articles about \"Samsung Electronics shares\", newest first (GDELT)"
+}

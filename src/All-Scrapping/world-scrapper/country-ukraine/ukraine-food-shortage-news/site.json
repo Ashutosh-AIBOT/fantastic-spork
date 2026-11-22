@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine food shortage",
+  "use": "English news articles about \"Ukraine food shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: fuel shortage",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:fuel shortage",
+  "use": "English news articles about \"fuel shortage\", newest first (GDELT)"
+}

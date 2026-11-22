@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia border",
+  "use": "English news articles about \"Indonesia border\", newest first (GDELT)"
+}

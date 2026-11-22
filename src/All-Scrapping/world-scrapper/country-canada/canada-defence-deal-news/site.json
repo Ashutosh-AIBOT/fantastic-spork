@@ -1,0 +1,7 @@
+{
+  "name": "Canada defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada defence deal",
+  "use": "English news articles about \"Canada defence deal\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bonk on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/bonk/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

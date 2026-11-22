@@ -1,0 +1,7 @@
+{
+  "name": "China police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China police arrest",
+  "use": "English news articles about \"China police arrest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Wise United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Wise United Kingdom",
+  "use": "English news articles about \"Wise United Kingdom\", newest first (GDELT)"
+}

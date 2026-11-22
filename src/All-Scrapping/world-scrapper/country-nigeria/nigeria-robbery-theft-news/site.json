@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria robbery theft",
+  "use": "English news articles about \"Nigeria robbery theft\", newest first (GDELT)"
+}

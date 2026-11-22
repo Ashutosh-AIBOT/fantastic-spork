@@ -1,0 +1,7 @@
+{
+  "name": "Sui crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sui crypto",
+  "use": "English news articles about \"Sui crypto\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SpaceX Launch Events",
+  "url": "https://www.spacex.com/launches/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: official event site: open it for dates, venue and tickets"
+}

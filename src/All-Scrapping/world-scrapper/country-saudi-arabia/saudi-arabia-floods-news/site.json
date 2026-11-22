@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia floods",
+  "use": "English news articles about \"Saudi Arabia floods\", newest first (GDELT)"
+}

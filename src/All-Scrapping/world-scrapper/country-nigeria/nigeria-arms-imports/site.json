@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:MS.MIL.MPRT.KD",
+  "use": "Nigeria: arms imports, World Bank (latest years)"
+}

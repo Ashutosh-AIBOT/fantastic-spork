@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SE.TER.ENRR",
+  "use": "South Korea: university enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Burberry shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Burberry shares",
+  "use": "English news articles about \"Burberry shares\", newest first (GDELT)"
+}

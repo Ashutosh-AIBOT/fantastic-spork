@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SH.DYN.MORT",
+  "use": "Pakistan: child deaths per 1,000 births, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands budget",
+  "use": "English news articles about \"Netherlands budget\", newest first (GDELT)"
+}

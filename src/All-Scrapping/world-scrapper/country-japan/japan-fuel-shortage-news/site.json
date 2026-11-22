@@ -1,0 +1,7 @@
+{
+  "name": "Japan fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan fuel shortage",
+  "use": "English news articles about \"Japan fuel shortage\", newest first (GDELT)"
+}

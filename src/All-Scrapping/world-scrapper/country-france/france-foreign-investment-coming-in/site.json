@@ -1,0 +1,7 @@
+{
+  "name": "France: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:BX.KLT.DINV.CD.WD",
+  "use": "France: foreign investment coming in, World Bank (latest years)"
+}

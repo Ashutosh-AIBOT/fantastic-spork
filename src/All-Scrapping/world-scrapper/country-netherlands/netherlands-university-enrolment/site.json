@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SE.TER.ENRR",
+  "use": "Netherlands: university enrolment, World Bank (latest years)"
+}

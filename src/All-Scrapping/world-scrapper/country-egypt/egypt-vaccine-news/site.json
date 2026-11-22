@@ -1,0 +1,7 @@
+{
+  "name": "Egypt vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt vaccine",
+  "use": "English news articles about \"Egypt vaccine\", newest first (GDELT)"
+}

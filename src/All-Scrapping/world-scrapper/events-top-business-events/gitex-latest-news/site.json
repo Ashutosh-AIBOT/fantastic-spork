@@ -1,0 +1,7 @@
+{
+  "name": "GITEX: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GITEX",
+  "use": "English news articles about \"GITEX\", newest first (GDELT)"
+}

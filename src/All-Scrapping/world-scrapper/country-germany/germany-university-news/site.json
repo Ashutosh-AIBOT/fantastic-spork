@@ -1,0 +1,7 @@
+{
+  "name": "Germany university: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany university",
+  "use": "English news articles about \"Germany university\", newest first (GDELT)"
+}

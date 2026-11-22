@@ -1,0 +1,7 @@
+{
+  "name": "Ethena USDe on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/ethena-usde/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

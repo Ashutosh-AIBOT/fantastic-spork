@@ -1,0 +1,7 @@
+{
+  "name": "News: SpaceX",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SpaceX",
+  "use": "English news articles about \"SpaceX\", newest first (GDELT)"
+}

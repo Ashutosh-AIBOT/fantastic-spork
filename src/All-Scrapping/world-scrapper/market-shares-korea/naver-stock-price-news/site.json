@@ -1,0 +1,7 @@
+{
+  "name": "Naver stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Naver stock price",
+  "use": "English news articles about \"Naver stock price\", newest first (GDELT)"
+}

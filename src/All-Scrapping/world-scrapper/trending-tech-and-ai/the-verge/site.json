@@ -1,0 +1,7 @@
+{
+  "name": "The Verge",
+  "url": "https://www.theverge.com/",
+  "kind": "feed",
+  "ref": "https://www.theverge.com/rss/index.xml",
+  "use": "The Verge: the latest posts (feed)"
+}

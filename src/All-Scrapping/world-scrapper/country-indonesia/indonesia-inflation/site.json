@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:FP.CPI.TOTL.ZG",
+  "use": "Indonesia: inflation, World Bank (latest years)"
+}

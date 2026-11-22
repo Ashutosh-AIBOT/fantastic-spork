@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine court verdict",
+  "use": "English news articles about \"Ukraine court verdict\", newest first (GDELT)"
+}

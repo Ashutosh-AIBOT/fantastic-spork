@@ -1,0 +1,7 @@
+{
+  "name": "Wise results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Wise results earnings",
+  "use": "English news articles about \"Wise results earnings\", newest first (GDELT)"
+}

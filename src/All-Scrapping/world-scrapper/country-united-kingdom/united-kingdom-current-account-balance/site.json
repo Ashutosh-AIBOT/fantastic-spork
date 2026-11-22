@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:BN.CAB.XOKA.GD.ZS",
+  "use": "United Kingdom: current account balance, World Bank (latest years)"
+}

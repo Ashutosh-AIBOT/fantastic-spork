@@ -1,0 +1,7 @@
+{
+  "name": "Italy economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy economy",
+  "use": "English news articles about \"Italy economy\", newest first (GDELT)"
+}

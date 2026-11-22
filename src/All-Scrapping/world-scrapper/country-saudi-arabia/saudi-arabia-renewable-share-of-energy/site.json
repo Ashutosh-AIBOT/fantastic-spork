@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:EG.FEC.RNEW.ZS",
+  "use": "Saudi Arabia: renewable share of energy, World Bank (latest years)"
+}

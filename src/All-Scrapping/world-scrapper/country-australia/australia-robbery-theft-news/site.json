@@ -1,0 +1,7 @@
+{
+  "name": "Australia robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia robbery theft",
+  "use": "English news articles about \"Australia robbery theft\", newest first (GDELT)"
+}

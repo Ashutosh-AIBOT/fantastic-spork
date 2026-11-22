@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:NE.IMP.GNFS.ZS",
+  "use": "Netherlands: imports as a share of GDP, World Bank (latest years)"
+}

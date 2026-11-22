@@ -1,0 +1,7 @@
+{
+  "name": "India food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India food shortage",
+  "use": "English news articles about \"India food shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SH.STA.SMSS.ZS",
+  "use": "Ukraine: people with safe sanitation, World Bank (latest years)"
+}

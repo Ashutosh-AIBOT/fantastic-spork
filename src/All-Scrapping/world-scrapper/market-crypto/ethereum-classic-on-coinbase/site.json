@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum Classic on Coinbase",
+  "url": "https://www.coinbase.com/price/ethereum-classic",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

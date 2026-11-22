@@ -1,0 +1,7 @@
+{
+  "name": "France: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:IC.TAX.TOTL.CP.ZS",
+  "use": "France: total tax rate of companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum Classic ETC price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ethereum Classic ETC price",
+  "use": "English news articles about \"Ethereum Classic ETC price\", newest first (GDELT)"
+}

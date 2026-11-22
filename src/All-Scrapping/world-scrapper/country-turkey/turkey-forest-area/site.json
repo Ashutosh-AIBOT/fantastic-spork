@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:AG.LND.FRST.ZS",
+  "use": "Turkey: forest area, World Bank (latest years)"
+}

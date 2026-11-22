@@ -1,0 +1,7 @@
+{
+  "name": "HSBC on Investing.com",
+  "url": "https://www.investing.com/search/?q=HSBC",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

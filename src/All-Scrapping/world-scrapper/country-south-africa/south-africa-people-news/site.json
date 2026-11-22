@@ -1,0 +1,7 @@
+{
+  "name": "South Africa people: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa people",
+  "use": "English news articles about \"South Africa people\", newest first (GDELT)"
+}

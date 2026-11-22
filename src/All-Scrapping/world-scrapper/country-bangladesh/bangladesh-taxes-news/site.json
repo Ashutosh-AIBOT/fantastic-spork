@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh taxes",
+  "use": "English news articles about \"Bangladesh taxes\", newest first (GDELT)"
+}

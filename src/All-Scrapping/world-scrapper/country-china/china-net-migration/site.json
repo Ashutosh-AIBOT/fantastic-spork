@@ -1,0 +1,7 @@
+{
+  "name": "China: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SM.POP.NETM",
+  "use": "China: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BASF results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BASF results earnings",
+  "use": "English news articles about \"BASF results earnings\", newest first (GDELT)"
+}

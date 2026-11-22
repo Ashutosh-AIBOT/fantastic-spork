@@ -1,0 +1,7 @@
+{
+  "name": "Avalanche: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/avalanche",
+  "kind": "api",
+  "ref": "spot:AVAX",
+  "use": "AVAX in US dollars on Coinbase"
+}

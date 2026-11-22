@@ -1,0 +1,7 @@
+{
+  "name": "India heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India heatwave",
+  "use": "English news articles about \"India heatwave\", newest first (GDELT)"
+}

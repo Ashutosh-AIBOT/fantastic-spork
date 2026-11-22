@@ -1,0 +1,7 @@
+{
+  "name": "Israel election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel election",
+  "use": "English news articles about \"Israel election\", newest first (GDELT)"
+}

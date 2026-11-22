@@ -1,0 +1,7 @@
+{
+  "name": "Spain: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:VC.IHR.PSRC.P5",
+  "use": "Spain: murders per 100,000 people, World Bank (latest years)"
+}

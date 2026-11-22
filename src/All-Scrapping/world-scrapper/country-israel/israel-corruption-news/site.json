@@ -1,0 +1,7 @@
+{
+  "name": "Israel corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel corruption",
+  "use": "English news articles about \"Israel corruption\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France vaccine",
+  "use": "English news articles about \"France vaccine\", newest first (GDELT)"
+}

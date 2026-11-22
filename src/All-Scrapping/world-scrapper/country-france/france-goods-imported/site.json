@@ -1,0 +1,7 @@
+{
+  "name": "France: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:TM.VAL.MRCH.CD.WT",
+  "use": "France: goods imported, World Bank (latest years)"
+}

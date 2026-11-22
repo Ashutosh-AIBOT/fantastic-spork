@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SI.POV.DDAY",
+  "use": "Pakistan: people in extreme poverty, World Bank (latest years)"
+}

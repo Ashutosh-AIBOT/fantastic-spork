@@ -1,0 +1,7 @@
+{
+  "name": "freeCodeCamp",
+  "url": "https://www.freecodecamp.org/",
+  "kind": "feed",
+  "ref": "https://www.freecodecamp.org/news/rss/",
+  "use": "freeCodeCamp: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia electricity",
+  "use": "English news articles about \"Indonesia electricity\", newest first (GDELT)"
+}

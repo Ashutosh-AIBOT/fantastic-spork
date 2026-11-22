@@ -1,0 +1,7 @@
+{
+  "name": "Russia: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SH.DYN.MORT",
+  "use": "Russia: child deaths per 1,000 births, World Bank (latest years)"
+}

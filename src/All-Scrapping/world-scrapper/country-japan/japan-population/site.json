@@ -1,0 +1,7 @@
+{
+  "name": "Japan: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SP.POP.TOTL",
+  "use": "Japan: population, World Bank (latest years)"
+}

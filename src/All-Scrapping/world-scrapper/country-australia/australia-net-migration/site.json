@@ -1,0 +1,7 @@
+{
+  "name": "Australia: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SM.POP.NETM",
+  "use": "Australia: net migration, World Bank (latest years)"
+}

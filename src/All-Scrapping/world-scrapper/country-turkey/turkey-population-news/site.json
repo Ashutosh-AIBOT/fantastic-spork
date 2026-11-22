@@ -1,0 +1,7 @@
+{
+  "name": "Turkey population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey population",
+  "use": "English news articles about \"Turkey population\", newest first (GDELT)"
+}

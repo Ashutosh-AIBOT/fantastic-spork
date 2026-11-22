@@ -1,0 +1,7 @@
+{
+  "name": "Recruit Holdings Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Recruit Holdings Japan",
+  "use": "English news articles about \"Recruit Holdings Japan\", newest first (GDELT)"
+}

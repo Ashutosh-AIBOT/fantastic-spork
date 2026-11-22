@@ -1,0 +1,7 @@
+{
+  "name": "Eternal (Zomato) stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Eternal (Zomato) stock price",
+  "use": "English news articles about \"Eternal (Zomato) stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates supply chain",
+  "use": "English news articles about \"United Arab Emirates supply chain\", newest first (GDELT)"
+}

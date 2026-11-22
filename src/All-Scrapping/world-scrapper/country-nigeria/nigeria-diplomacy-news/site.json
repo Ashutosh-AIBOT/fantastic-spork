@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria diplomacy",
+  "use": "English news articles about \"Nigeria diplomacy\", newest first (GDELT)"
+}

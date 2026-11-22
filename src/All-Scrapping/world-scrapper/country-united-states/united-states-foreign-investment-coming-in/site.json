@@ -1,0 +1,7 @@
+{
+  "name": "United States: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:BX.KLT.DINV.CD.WD",
+  "use": "United States: foreign investment coming in, World Bank (latest years)"
+}

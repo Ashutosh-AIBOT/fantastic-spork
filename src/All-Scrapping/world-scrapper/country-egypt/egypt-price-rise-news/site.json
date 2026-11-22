@@ -1,0 +1,7 @@
+{
+  "name": "Egypt price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt price rise",
+  "use": "English news articles about \"Egypt price rise\", newest first (GDELT)"
+}

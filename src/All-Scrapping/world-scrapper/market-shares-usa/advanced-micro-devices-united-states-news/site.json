@@ -1,0 +1,7 @@
+{
+  "name": "Advanced Micro Devices United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Advanced Micro Devices United States",
+  "use": "English news articles about \"Advanced Micro Devices United States\", newest first (GDELT)"
+}

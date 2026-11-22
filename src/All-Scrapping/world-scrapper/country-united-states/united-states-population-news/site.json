@@ -1,0 +1,7 @@
+{
+  "name": "United States population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States population",
+  "use": "English news articles about \"United States population\", newest first (GDELT)"
+}

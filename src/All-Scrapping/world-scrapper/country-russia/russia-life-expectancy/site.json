@@ -1,0 +1,7 @@
+{
+  "name": "Russia: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.DYN.LE00.IN",
+  "use": "Russia: life expectancy, World Bank (latest years)"
+}

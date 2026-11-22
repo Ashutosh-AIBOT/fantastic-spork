@@ -1,0 +1,7 @@
+{
+  "name": "Adidas stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adidas stock price",
+  "use": "English news articles about \"Adidas stock price\", newest first (GDELT)"
+}

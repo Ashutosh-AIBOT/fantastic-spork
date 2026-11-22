@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SP.POP.65UP.TO.ZS",
+  "use": "Saudi Arabia: people over 65, World Bank (latest years)"
+}

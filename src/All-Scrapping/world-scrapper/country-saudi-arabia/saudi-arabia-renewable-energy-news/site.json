@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia renewable energy",
+  "use": "English news articles about \"Saudi Arabia renewable energy\", newest first (GDELT)"
+}

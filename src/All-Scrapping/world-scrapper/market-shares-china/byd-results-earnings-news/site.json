@@ -1,0 +1,7 @@
+{
+  "name": "BYD results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BYD results earnings",
+  "use": "English news articles about \"BYD results earnings\", newest first (GDELT)"
+}

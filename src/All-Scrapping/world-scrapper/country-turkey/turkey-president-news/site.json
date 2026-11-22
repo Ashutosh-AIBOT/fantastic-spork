@@ -1,0 +1,7 @@
+{
+  "name": "Turkey president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey president",
+  "use": "English news articles about \"Turkey president\", newest first (GDELT)"
+}

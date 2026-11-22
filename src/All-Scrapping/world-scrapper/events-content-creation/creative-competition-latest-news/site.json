@@ -1,0 +1,7 @@
+{
+  "name": "creative competition: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:creative competition",
+  "use": "English news articles about \"creative competition\", newest first (GDELT)"
+}

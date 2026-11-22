@@ -1,0 +1,7 @@
+{
+  "name": "Russia tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia tariffs",
+  "use": "English news articles about \"Russia tariffs\", newest first (GDELT)"
+}

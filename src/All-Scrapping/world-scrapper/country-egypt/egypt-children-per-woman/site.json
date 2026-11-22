@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.DYN.TFRT.IN",
+  "use": "Egypt: children per woman, World Bank (latest years)"
+}

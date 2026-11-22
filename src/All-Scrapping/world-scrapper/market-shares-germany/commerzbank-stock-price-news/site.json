@@ -1,0 +1,7 @@
+{
+  "name": "Commerzbank stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Commerzbank stock price",
+  "use": "English news articles about \"Commerzbank stock price\", newest first (GDELT)"
+}

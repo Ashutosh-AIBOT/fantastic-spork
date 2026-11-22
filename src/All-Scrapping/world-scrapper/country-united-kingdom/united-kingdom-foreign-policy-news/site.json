@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom foreign policy",
+  "use": "English news articles about \"United Kingdom foreign policy\", newest first (GDELT)"
+}

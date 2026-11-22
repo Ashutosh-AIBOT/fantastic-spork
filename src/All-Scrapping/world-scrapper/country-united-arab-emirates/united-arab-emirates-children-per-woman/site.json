@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SP.DYN.TFRT.IN",
+  "use": "United Arab Emirates: children per woman, World Bank (latest years)"
+}

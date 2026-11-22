@@ -1,0 +1,7 @@
+{
+  "name": "South Korea exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea exports",
+  "use": "English news articles about \"South Korea exports\", newest first (GDELT)"
+}

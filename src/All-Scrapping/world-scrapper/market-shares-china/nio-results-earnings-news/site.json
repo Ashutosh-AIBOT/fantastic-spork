@@ -1,0 +1,7 @@
+{
+  "name": "NIO results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NIO results earnings",
+  "use": "English news articles about \"NIO results earnings\", newest first (GDELT)"
+}

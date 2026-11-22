@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands security forces",
+  "use": "English news articles about \"Netherlands security forces\", newest first (GDELT)"
+}

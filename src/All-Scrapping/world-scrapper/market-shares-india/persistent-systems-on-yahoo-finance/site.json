@@ -1,0 +1,7 @@
+{
+  "name": "Persistent Systems on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/PERSISTENT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

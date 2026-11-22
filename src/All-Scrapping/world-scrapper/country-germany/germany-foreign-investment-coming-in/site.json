@@ -1,0 +1,7 @@
+{
+  "name": "Germany: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:BX.KLT.DINV.CD.WD",
+  "use": "Germany: foreign investment coming in, World Bank (latest years)"
+}

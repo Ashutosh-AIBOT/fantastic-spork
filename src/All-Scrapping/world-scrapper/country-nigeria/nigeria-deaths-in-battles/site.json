@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:VC.BTL.DEAT",
+  "use": "Nigeria: deaths in battles, World Bank (latest years)"
+}

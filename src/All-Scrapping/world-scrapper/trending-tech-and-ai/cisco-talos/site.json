@@ -1,0 +1,7 @@
+{
+  "name": "Cisco Talos",
+  "url": "https://blog.talosintelligence.com/",
+  "kind": "feed",
+  "ref": "https://blog.talosintelligence.com/rss/",
+  "use": "Cisco Talos: the latest posts (feed)"
+}

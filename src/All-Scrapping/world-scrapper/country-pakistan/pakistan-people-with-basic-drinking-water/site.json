@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SH.H2O.BASW.ZS",
+  "use": "Pakistan: people with basic drinking water, World Bank (latest years)"
+}

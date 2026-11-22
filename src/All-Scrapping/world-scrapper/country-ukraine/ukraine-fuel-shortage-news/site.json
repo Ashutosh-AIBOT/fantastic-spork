@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine fuel shortage",
+  "use": "English news articles about \"Ukraine fuel shortage\", newest first (GDELT)"
+}

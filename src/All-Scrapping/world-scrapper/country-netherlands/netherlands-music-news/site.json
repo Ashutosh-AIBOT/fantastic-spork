@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands music",
+  "use": "English news articles about \"Netherlands music\", newest first (GDELT)"
+}

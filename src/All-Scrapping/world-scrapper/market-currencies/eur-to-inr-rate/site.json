@@ -1,0 +1,7 @@
+{
+  "name": "EUR to INR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:INR",
+  "use": "1 EUR in INR, European Central Bank reference rate (daily)"
+}

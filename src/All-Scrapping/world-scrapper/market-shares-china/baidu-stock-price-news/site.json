@@ -1,0 +1,7 @@
+{
+  "name": "Baidu stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Baidu stock price",
+  "use": "English news articles about \"Baidu stock price\", newest first (GDELT)"
+}

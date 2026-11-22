@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SP.URB.TOTL.IN.ZS",
+  "use": "Ukraine: people in cities, World Bank (latest years)"
+}

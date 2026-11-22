@@ -1,0 +1,7 @@
+{
+  "name": "Germany: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SE.ADT.LITR.ZS",
+  "use": "Germany: adults who can read, World Bank (latest years)"
+}

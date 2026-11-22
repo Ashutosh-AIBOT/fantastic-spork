@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh trade agreement",
+  "use": "English news articles about \"Bangladesh trade agreement\", newest first (GDELT)"
+}

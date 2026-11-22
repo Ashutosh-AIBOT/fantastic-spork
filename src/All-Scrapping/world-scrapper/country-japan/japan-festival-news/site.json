@@ -1,0 +1,7 @@
+{
+  "name": "Japan festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan festival",
+  "use": "English news articles about \"Japan festival\", newest first (GDELT)"
+}

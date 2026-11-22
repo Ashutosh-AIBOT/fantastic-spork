@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:BX.KLT.DINV.CD.WD",
+  "use": "Pakistan: foreign investment coming in, World Bank (latest years)"
+}

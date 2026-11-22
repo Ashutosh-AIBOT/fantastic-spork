@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SH.STA.SMSS.ZS",
+  "use": "Turkey: people with safe sanitation, World Bank (latest years)"
+}

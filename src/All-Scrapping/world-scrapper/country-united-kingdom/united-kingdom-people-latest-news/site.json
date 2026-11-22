@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom people latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom people latest",
+  "use": "English news articles about \"United Kingdom people latest\", newest first (GDELT)"
+}

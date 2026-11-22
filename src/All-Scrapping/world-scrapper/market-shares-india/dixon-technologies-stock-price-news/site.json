@@ -1,0 +1,7 @@
+{
+  "name": "Dixon Technologies stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dixon Technologies stock price",
+  "use": "English news articles about \"Dixon Technologies stock price\", newest first (GDELT)"
+}

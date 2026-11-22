@@ -1,0 +1,7 @@
+{
+  "name": "Broadcom United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Broadcom United States",
+  "use": "English news articles about \"Broadcom United States\", newest first (GDELT)"
+}

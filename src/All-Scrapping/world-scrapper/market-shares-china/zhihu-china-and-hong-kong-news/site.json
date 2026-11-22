@@ -1,0 +1,7 @@
+{
+  "name": "Zhihu China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zhihu China and Hong Kong",
+  "use": "English news articles about \"Zhihu China and Hong Kong\", newest first (GDELT)"
+}

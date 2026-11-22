@@ -1,0 +1,7 @@
+{
+  "name": "Brazil music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil music",
+  "use": "English news articles about \"Brazil music\", newest first (GDELT)"
+}

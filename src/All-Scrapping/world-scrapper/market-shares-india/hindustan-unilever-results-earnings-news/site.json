@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Unilever results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hindustan Unilever results earnings",
+  "use": "English news articles about \"Hindustan Unilever results earnings\", newest first (GDELT)"
+}

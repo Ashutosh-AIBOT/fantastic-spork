@@ -1,0 +1,7 @@
+{
+  "name": "India top stories: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India top stories",
+  "use": "English news articles about \"India top stories\", newest first (GDELT)"
+}

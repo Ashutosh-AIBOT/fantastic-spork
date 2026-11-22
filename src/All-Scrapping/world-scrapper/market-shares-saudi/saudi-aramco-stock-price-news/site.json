@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Aramco stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Aramco stock price",
+  "use": "English news articles about \"Saudi Aramco stock price\", newest first (GDELT)"
+}

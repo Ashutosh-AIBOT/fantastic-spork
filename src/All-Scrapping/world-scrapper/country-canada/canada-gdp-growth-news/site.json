@@ -1,0 +1,7 @@
+{
+  "name": "Canada GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada GDP growth",
+  "use": "English news articles about \"Canada GDP growth\", newest first (GDELT)"
+}

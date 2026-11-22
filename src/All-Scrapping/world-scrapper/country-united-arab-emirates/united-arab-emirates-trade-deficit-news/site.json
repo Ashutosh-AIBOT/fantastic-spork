@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates trade deficit",
+  "use": "English news articles about \"United Arab Emirates trade deficit\", newest first (GDELT)"
+}

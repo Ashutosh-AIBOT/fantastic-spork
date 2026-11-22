@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:FS.AST.PRVT.GD.ZS",
+  "use": "Pakistan: bank credit to business, World Bank (latest years)"
+}

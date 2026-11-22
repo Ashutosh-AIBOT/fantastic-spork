@@ -1,0 +1,7 @@
+{
+  "name": "Australia digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia digital economy",
+  "use": "English news articles about \"Australia digital economy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine military",
+  "use": "English news articles about \"Ukraine military\", newest first (GDELT)"
+}

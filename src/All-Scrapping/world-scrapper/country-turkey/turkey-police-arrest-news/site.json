@@ -1,0 +1,7 @@
+{
+  "name": "Turkey police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey police arrest",
+  "use": "English news articles about \"Turkey police arrest\", newest first (GDELT)"
+}

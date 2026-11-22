@@ -1,0 +1,7 @@
+{
+  "name": "The Sandbox SAND price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:The Sandbox SAND price",
+  "use": "English news articles about \"The Sandbox SAND price\", newest first (GDELT)"
+}

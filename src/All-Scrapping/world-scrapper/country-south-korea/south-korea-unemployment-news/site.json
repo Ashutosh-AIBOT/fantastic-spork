@@ -1,0 +1,7 @@
+{
+  "name": "South Korea unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea unemployment",
+  "use": "English news articles about \"South Korea unemployment\", newest first (GDELT)"
+}

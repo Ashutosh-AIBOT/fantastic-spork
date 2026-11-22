@@ -1,0 +1,7 @@
+{
+  "name": "France war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France war",
+  "use": "English news articles about \"France war\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "HelloFresh results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HelloFresh results earnings",
+  "use": "English news articles about \"HelloFresh results earnings\", newest first (GDELT)"
+}

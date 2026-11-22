@@ -1,0 +1,7 @@
+{
+  "name": "Germany: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:GB.XPD.RSDV.GD.ZS",
+  "use": "Germany: research and development spending, World Bank (latest years)"
+}

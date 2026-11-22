@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: BBC News",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+  "use": "Netherlands: BBC News: the latest posts (feed)"
+}

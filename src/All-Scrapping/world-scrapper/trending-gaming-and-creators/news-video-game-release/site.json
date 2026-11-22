@@ -1,0 +1,7 @@
+{
+  "name": "News: video game release",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:video game release",
+  "use": "English news articles about \"video game release\", newest first (GDELT)"
+}

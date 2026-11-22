@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:FS.AST.PRVT.GD.ZS",
+  "use": "Netherlands: bank credit to business, World Bank (latest years)"
+}

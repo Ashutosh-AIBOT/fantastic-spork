@@ -1,0 +1,7 @@
+{
+  "name": "Brazil health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil health minister",
+  "use": "English news articles about \"Brazil health minister\", newest first (GDELT)"
+}

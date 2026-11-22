@@ -1,0 +1,7 @@
+{
+  "name": "Mercedes-Benz stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercedes-Benz stock price",
+  "use": "English news articles about \"Mercedes-Benz stock price\", newest first (GDELT)"
+}

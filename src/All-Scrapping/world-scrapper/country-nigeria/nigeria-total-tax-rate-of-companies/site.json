@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:IC.TAX.TOTL.CP.ZS",
+  "use": "Nigeria: total tax rate of companies, World Bank (latest years)"
+}

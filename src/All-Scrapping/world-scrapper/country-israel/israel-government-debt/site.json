@@ -1,0 +1,7 @@
+{
+  "name": "Israel: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:GC.DOD.TOTL.GD.ZS",
+  "use": "Israel: government debt, World Bank (latest years)"
+}

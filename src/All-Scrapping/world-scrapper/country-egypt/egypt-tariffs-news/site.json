@@ -1,0 +1,7 @@
+{
+  "name": "Egypt tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt tariffs",
+  "use": "English news articles about \"Egypt tariffs\", newest first (GDELT)"
+}

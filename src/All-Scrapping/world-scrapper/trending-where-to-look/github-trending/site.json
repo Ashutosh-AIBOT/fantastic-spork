@@ -1,0 +1,7 @@
+{
+  "name": "GitHub Trending",
+  "url": "https://github.com/trending",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

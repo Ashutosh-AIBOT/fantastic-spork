@@ -1,0 +1,7 @@
+{
+  "name": "Spain technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain technology",
+  "use": "English news articles about \"Spain technology\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine power cuts",
+  "use": "English news articles about \"Ukraine power cuts\", newest first (GDELT)"
+}

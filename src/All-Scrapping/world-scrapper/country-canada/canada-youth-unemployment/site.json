@@ -1,0 +1,7 @@
+{
+  "name": "Canada: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SL.UEM.1524.ZS",
+  "use": "Canada: youth unemployment, World Bank (latest years)"
+}

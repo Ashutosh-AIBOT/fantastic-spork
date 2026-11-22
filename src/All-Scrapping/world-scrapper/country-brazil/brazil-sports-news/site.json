@@ -1,0 +1,7 @@
+{
+  "name": "Brazil sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil sports",
+  "use": "English news articles about \"Brazil sports\", newest first (GDELT)"
+}

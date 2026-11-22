@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:BN.CAB.XOKA.GD.ZS",
+  "use": "Mexico: current account balance, World Bank (latest years)"
+}

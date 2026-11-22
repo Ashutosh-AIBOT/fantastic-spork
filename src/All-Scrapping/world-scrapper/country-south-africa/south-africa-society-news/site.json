@@ -1,0 +1,7 @@
+{
+  "name": "South Africa society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa society",
+  "use": "English news articles about \"South Africa society\", newest first (GDELT)"
+}

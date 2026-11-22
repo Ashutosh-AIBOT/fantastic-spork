@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SH.STA.SMSS.ZS",
+  "use": "Netherlands: people with safe sanitation, World Bank (latest years)"
+}

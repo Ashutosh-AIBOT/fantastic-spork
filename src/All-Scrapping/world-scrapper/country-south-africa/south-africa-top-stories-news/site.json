@@ -1,0 +1,7 @@
+{
+  "name": "South Africa top stories: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa top stories",
+  "use": "English news articles about \"South Africa top stories\", newest first (GDELT)"
+}

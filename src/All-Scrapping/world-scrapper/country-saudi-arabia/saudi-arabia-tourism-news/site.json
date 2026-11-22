@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia tourism",
+  "use": "English news articles about \"Saudi Arabia tourism\", newest first (GDELT)"
+}

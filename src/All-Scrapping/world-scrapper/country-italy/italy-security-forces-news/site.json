@@ -1,0 +1,7 @@
+{
+  "name": "Italy security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy security forces",
+  "use": "English news articles about \"Italy security forces\", newest first (GDELT)"
+}

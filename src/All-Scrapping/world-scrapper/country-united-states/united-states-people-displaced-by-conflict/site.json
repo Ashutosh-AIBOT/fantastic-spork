@@ -1,0 +1,7 @@
+{
+  "name": "United States: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:VC.IDP.NWCV",
+  "use": "United States: people displaced by conflict, World Bank (latest years)"
+}

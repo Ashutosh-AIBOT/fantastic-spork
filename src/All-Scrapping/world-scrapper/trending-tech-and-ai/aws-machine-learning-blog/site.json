@@ -1,0 +1,7 @@
+{
+  "name": "AWS Machine Learning Blog",
+  "url": "https://aws.amazon.com/",
+  "kind": "feed",
+  "ref": "https://aws.amazon.com/blogs/machine-learning/feed/",
+  "use": "AWS Machine Learning Blog: the latest posts (feed)"
+}

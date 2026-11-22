@@ -1,0 +1,7 @@
+{
+  "name": "Australia corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia corruption",
+  "use": "English news articles about \"Australia corruption\", newest first (GDELT)"
+}

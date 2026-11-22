@@ -1,0 +1,7 @@
+{
+  "name": "South Korea opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea opposition party",
+  "use": "English news articles about \"South Korea opposition party\", newest first (GDELT)"
+}

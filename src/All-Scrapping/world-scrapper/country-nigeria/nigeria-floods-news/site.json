@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria floods",
+  "use": "English news articles about \"Nigeria floods\", newest first (GDELT)"
+}

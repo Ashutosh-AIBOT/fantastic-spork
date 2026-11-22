@@ -1,0 +1,7 @@
+{
+  "name": "India: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:TM.VAL.MRCH.CD.WT",
+  "use": "India: goods imported, World Bank (latest years)"
+}

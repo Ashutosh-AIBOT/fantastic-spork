@@ -1,0 +1,7 @@
+{
+  "name": "News: pandemic",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:pandemic",
+  "use": "English news articles about \"pandemic\", newest first (GDELT)"
+}

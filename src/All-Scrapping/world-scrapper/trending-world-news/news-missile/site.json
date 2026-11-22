@@ -1,0 +1,7 @@
+{
+  "name": "News: missile",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:missile",
+  "use": "English news articles about \"missile\", newest first (GDELT)"
+}

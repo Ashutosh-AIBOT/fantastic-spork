@@ -1,0 +1,7 @@
+{
+  "name": "China: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:NE.EXP.GNFS.ZS",
+  "use": "China: exports as a share of GDP, World Bank (latest years)"
+}

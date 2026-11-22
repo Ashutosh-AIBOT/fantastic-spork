@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh export ban: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh export ban",
+  "use": "English news articles about \"Bangladesh export ban\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom sports",
+  "use": "English news articles about \"United Kingdom sports\", newest first (GDELT)"
+}

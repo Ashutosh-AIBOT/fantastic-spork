@@ -1,0 +1,7 @@
+{
+  "name": "India: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:NY.GDP.MKTP.CD",
+  "use": "India: GDP, World Bank (latest years)"
+}

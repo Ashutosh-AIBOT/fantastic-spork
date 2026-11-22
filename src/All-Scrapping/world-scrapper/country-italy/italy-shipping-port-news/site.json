@@ -1,0 +1,7 @@
+{
+  "name": "Italy shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy shipping port",
+  "use": "English news articles about \"Italy shipping port\", newest first (GDELT)"
+}

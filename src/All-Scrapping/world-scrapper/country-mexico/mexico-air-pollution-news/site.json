@@ -1,0 +1,7 @@
+{
+  "name": "Mexico air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico air pollution",
+  "use": "English news articles about \"Mexico air pollution\", newest first (GDELT)"
+}

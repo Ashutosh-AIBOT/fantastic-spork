@@ -1,0 +1,7 @@
+{
+  "name": "South Korea parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea parliament",
+  "use": "English news articles about \"South Korea parliament\", newest first (GDELT)"
+}

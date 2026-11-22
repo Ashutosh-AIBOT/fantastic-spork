@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:VC.BTL.DEAT",
+  "use": "United Kingdom: deaths in battles, World Bank (latest years)"
+}

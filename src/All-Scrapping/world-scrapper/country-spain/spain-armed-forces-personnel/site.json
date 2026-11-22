@@ -1,0 +1,7 @@
+{
+  "name": "Spain: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:MS.MIL.TOTL.P1",
+  "use": "Spain: armed forces personnel, World Bank (latest years)"
+}

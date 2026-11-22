@@ -1,0 +1,7 @@
+{
+  "name": "Sanrio shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sanrio shares",
+  "use": "English news articles about \"Sanrio shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico tariffs",
+  "use": "English news articles about \"Mexico tariffs\", newest first (GDELT)"
+}

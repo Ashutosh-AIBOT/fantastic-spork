@@ -1,0 +1,7 @@
+{
+  "name": "Sony Group results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sony Group results earnings",
+  "use": "English news articles about \"Sony Group results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany oil and gas",
+  "use": "English news articles about \"Germany oil and gas\", newest first (GDELT)"
+}

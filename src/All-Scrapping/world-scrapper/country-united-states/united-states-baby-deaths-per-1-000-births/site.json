@@ -1,0 +1,7 @@
+{
+  "name": "United States: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.DYN.IMRT.IN",
+  "use": "United States: baby deaths per 1,000 births, World Bank (latest years)"
+}

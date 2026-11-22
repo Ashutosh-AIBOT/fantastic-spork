@@ -1,0 +1,7 @@
+{
+  "name": "Canada merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada merger acquisition",
+  "use": "English news articles about \"Canada merger acquisition\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.DYN.TFRT.IN",
+  "use": "China: children per woman, World Bank (latest years)"
+}

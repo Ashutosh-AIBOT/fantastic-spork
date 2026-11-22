@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh IPO",
+  "use": "English news articles about \"Bangladesh IPO\", newest first (GDELT)"
+}

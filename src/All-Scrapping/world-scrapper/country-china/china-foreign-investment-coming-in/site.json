@@ -1,0 +1,7 @@
+{
+  "name": "China: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:BX.KLT.DINV.CD.WD",
+  "use": "China: foreign investment coming in, World Bank (latest years)"
+}

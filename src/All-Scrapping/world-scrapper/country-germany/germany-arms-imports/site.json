@@ -1,0 +1,7 @@
+{
+  "name": "Germany: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:MS.MIL.MPRT.KD",
+  "use": "Germany: arms imports, World Bank (latest years)"
+}

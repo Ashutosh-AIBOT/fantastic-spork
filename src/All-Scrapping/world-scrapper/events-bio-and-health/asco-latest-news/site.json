@@ -1,0 +1,7 @@
+{
+  "name": "ASCO: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ASCO",
+  "use": "English news articles about \"ASCO\", newest first (GDELT)"
+}

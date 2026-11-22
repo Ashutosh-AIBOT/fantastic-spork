@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:EG.FEC.RNEW.ZS",
+  "use": "United Arab Emirates: renewable share of energy, World Bank (latest years)"
+}

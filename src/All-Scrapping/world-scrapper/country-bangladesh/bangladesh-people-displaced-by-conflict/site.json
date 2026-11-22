@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:VC.IDP.NWCV",
+  "use": "Bangladesh: people displaced by conflict, World Bank (latest years)"
+}

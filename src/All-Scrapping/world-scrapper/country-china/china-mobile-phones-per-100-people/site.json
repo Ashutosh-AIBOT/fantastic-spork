@@ -1,0 +1,7 @@
+{
+  "name": "China: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:IT.CEL.SETS.P2",
+  "use": "China: mobile phones per 100 people, World Bank (latest years)"
+}

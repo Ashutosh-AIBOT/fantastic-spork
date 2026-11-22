@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:IT.NET.BBND.P2",
+  "use": "Nigeria: broadband subscriptions per 100 people, World Bank (latest years)"
+}

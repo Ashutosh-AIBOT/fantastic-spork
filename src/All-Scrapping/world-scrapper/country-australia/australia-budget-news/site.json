@@ -1,0 +1,7 @@
+{
+  "name": "Australia budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia budget",
+  "use": "English news articles about \"Australia budget\", newest first (GDELT)"
+}

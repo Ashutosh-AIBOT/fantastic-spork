@@ -1,0 +1,7 @@
+{
+  "name": "Jarir Bookstore shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Jarir Bookstore shares",
+  "use": "English news articles about \"Jarir Bookstore shares\", newest first (GDELT)"
+}

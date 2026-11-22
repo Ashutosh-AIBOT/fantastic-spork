@@ -1,0 +1,7 @@
+{
+  "name": "Almarai stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Almarai stock price",
+  "use": "English news articles about \"Almarai stock price\", newest first (GDELT)"
+}

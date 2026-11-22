@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:CM.MKT.LCAP.CD",
+  "use": "United Kingdom: value of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh energy",
+  "use": "English news articles about \"Bangladesh energy\", newest first (GDELT)"
+}

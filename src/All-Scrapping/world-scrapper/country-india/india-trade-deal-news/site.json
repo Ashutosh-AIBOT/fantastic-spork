@@ -1,0 +1,7 @@
+{
+  "name": "India trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India trade deal",
+  "use": "English news articles about \"India trade deal\", newest first (GDELT)"
+}

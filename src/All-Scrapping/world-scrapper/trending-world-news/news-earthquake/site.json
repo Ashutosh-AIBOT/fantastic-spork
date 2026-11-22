@@ -1,0 +1,7 @@
+{
+  "name": "News: earthquake",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:earthquake",
+  "use": "English news articles about \"earthquake\", newest first (GDELT)"
+}

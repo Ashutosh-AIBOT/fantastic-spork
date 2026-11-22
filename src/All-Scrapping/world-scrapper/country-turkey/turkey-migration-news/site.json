@@ -1,0 +1,7 @@
+{
+  "name": "Turkey migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey migration",
+  "use": "English news articles about \"Turkey migration\", newest first (GDELT)"
+}

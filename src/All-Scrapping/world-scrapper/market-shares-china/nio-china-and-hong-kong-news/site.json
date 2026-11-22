@@ -1,0 +1,7 @@
+{
+  "name": "NIO China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NIO China and Hong Kong",
+  "use": "English news articles about \"NIO China and Hong Kong\", newest first (GDELT)"
+}

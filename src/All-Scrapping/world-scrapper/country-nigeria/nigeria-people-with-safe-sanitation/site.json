@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SH.STA.SMSS.ZS",
+  "use": "Nigeria: people with safe sanitation, World Bank (latest years)"
+}

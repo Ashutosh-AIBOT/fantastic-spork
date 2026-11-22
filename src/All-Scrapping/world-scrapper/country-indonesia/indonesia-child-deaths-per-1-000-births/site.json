@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SH.DYN.MORT",
+  "use": "Indonesia: child deaths per 1,000 births, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan security forces",
+  "use": "English news articles about \"Pakistan security forces\", newest first (GDELT)"
+}

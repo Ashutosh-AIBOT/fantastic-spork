@@ -1,0 +1,7 @@
+{
+  "name": "China: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SE.TER.ENRR",
+  "use": "China: university enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.POP.SCIE.RD.P6",
+  "use": "United States: researchers per million people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine GDP growth",
+  "use": "English news articles about \"Ukraine GDP growth\", newest first (GDELT)"
+}

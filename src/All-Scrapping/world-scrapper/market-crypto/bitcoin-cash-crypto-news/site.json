@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin Cash crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bitcoin Cash crypto",
+  "use": "English news articles about \"Bitcoin Cash crypto\", newest first (GDELT)"
+}

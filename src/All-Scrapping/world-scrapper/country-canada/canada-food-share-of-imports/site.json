@@ -1,0 +1,7 @@
+{
+  "name": "Canada: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:TM.VAL.FOOD.ZS.UN",
+  "use": "Canada: food share of imports, World Bank (latest years)"
+}

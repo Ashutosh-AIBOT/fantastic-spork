@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.DYN.IMRT.IN",
+  "use": "Turkey: baby deaths per 1,000 births, World Bank (latest years)"
+}

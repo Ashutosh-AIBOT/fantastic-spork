@@ -1,0 +1,7 @@
+{
+  "name": "South Africa tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa tariffs",
+  "use": "English news articles about \"South Africa tariffs\", newest first (GDELT)"
+}

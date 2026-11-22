@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom top company earnings",
+  "use": "English news articles about \"United Kingdom top company earnings\", newest first (GDELT)"
+}

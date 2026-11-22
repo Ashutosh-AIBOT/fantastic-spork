@@ -1,0 +1,7 @@
+{
+  "name": "Russia space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia space programme",
+  "use": "English news articles about \"Russia space programme\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:NY.GDP.PCAP.CD",
+  "use": "Ukraine: GDP per person, World Bank (latest years)"
+}

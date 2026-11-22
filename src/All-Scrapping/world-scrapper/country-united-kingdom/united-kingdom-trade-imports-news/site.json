@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom trade: imports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom trade: imports",
+  "use": "English news articles about \"United Kingdom trade: imports\", newest first (GDELT)"
+}

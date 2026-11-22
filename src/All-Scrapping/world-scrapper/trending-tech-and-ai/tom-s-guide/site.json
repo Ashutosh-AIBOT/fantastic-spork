@@ -1,0 +1,7 @@
+{
+  "name": "Tom's Guide",
+  "url": "https://www.tomsguide.com/",
+  "kind": "feed",
+  "ref": "https://www.tomsguide.com/feeds/all",
+  "use": "Tom's Guide: the latest posts (feed)"
+}

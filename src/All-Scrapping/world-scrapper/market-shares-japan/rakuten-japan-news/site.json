@@ -1,0 +1,7 @@
+{
+  "name": "Rakuten Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rakuten Japan",
+  "use": "English news articles about \"Rakuten Japan\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:TM.VAL.MRCH.CD.WT",
+  "use": "Egypt: goods imported, World Bank (latest years)"
+}

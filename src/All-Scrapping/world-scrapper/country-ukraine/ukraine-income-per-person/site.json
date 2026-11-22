@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:NY.GNP.PCAP.CD",
+  "use": "Ukraine: income per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan air pollution",
+  "use": "English news articles about \"Pakistan air pollution\", newest first (GDELT)"
+}

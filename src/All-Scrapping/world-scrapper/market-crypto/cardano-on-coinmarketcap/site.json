@@ -1,0 +1,7 @@
+{
+  "name": "Cardano on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/cardano/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

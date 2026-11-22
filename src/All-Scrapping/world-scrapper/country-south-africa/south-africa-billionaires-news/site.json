@@ -1,0 +1,7 @@
+{
+  "name": "South Africa billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa billionaires",
+  "use": "English news articles about \"South Africa billionaires\", newest first (GDELT)"
+}

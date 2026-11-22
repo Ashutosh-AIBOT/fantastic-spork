@@ -1,0 +1,7 @@
+{
+  "name": "Coupang results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coupang results earnings",
+  "use": "English news articles about \"Coupang results earnings\", newest first (GDELT)"
+}

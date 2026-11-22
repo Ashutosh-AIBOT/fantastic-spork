@@ -1,0 +1,7 @@
+{
+  "name": "News: cybersecurity regulation",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:cybersecurity regulation",
+  "use": "English news articles about \"cybersecurity regulation\", newest first (GDELT)"
+}

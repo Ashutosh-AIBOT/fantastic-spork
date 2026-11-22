@@ -1,0 +1,7 @@
+{
+  "name": "News: podcast",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:podcast",
+  "use": "English news articles about \"podcast\", newest first (GDELT)"
+}

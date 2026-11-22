@@ -1,0 +1,7 @@
+{
+  "name": "Germany parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany parliament",
+  "use": "English news articles about \"Germany parliament\", newest first (GDELT)"
+}

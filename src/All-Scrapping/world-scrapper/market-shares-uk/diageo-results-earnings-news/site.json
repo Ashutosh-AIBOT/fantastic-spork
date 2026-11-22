@@ -1,0 +1,7 @@
+{
+  "name": "Diageo results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Diageo results earnings",
+  "use": "English news articles about \"Diageo results earnings\", newest first (GDELT)"
+}

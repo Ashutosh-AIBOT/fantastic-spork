@@ -1,0 +1,7 @@
+{
+  "name": "Japan military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan military",
+  "use": "English news articles about \"Japan military\", newest first (GDELT)"
+}

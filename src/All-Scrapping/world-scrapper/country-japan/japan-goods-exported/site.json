@@ -1,0 +1,7 @@
+{
+  "name": "Japan: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:TX.VAL.MRCH.CD.WT",
+  "use": "Japan: goods exported, World Bank (latest years)"
+}

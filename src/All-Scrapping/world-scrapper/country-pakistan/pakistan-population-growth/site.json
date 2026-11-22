@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.POP.GROW",
+  "use": "Pakistan: population growth, World Bank (latest years)"
+}

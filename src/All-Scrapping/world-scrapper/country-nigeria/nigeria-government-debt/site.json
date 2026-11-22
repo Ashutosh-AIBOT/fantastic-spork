@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:GC.DOD.TOTL.GD.ZS",
+  "use": "Nigeria: government debt, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Stellar on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/stellar/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

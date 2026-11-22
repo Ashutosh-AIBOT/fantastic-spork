@@ -1,0 +1,7 @@
+{
+  "name": "France: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.POP.GROW",
+  "use": "France: population growth, World Bank (latest years)"
+}

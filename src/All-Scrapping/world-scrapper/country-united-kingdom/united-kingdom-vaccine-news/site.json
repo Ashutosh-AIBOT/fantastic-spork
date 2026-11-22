@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom vaccine",
+  "use": "English news articles about \"United Kingdom vaccine\", newest first (GDELT)"
+}

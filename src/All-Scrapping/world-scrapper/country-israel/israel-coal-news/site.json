@@ -1,0 +1,7 @@
+{
+  "name": "Israel coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel coal",
+  "use": "English news articles about \"Israel coal\", newest first (GDELT)"
+}

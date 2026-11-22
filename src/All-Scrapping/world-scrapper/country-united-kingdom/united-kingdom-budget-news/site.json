@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom budget",
+  "use": "English news articles about \"United Kingdom budget\", newest first (GDELT)"
+}

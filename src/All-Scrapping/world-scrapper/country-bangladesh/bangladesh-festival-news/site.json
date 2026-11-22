@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh festival",
+  "use": "English news articles about \"Bangladesh festival\", newest first (GDELT)"
+}

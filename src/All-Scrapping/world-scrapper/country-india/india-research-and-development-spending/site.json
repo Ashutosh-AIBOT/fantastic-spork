@@ -1,0 +1,7 @@
+{
+  "name": "India: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:GB.XPD.RSDV.GD.ZS",
+  "use": "India: research and development spending, World Bank (latest years)"
+}

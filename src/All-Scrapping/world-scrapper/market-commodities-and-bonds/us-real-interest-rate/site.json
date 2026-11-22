@@ -1,0 +1,7 @@
+{
+  "name": "US: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:FR.INR.RINR",
+  "use": "US: real interest rate, World Bank"
+}

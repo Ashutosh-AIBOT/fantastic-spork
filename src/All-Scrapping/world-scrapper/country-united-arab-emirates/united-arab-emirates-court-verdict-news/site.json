@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates court verdict",
+  "use": "English news articles about \"United Arab Emirates court verdict\", newest first (GDELT)"
+}

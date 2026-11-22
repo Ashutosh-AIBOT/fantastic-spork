@@ -1,0 +1,7 @@
+{
+  "name": "Tether Gold on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Tether%20Gold",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SE.SEC.ENRR",
+  "use": "Germany: secondary school enrolment, World Bank (latest years)"
+}

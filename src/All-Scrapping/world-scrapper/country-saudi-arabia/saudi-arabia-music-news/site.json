@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia music",
+  "use": "English news articles about \"Saudi Arabia music\", newest first (GDELT)"
+}

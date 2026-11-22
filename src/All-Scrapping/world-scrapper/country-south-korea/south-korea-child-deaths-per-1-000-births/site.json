@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SH.DYN.MORT",
+  "use": "South Korea: child deaths per 1,000 births, World Bank (latest years)"
+}

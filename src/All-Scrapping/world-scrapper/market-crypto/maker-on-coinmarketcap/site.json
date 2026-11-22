@@ -1,0 +1,7 @@
+{
+  "name": "Maker on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/maker/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

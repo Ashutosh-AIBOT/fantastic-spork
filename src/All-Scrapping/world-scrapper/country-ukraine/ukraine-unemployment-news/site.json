@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine unemployment",
+  "use": "English news articles about \"Ukraine unemployment\", newest first (GDELT)"
+}

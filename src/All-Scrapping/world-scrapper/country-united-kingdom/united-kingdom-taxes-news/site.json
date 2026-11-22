@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom taxes",
+  "use": "English news articles about \"United Kingdom taxes\", newest first (GDELT)"
+}

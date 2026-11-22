@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:GC.DOD.TOTL.GD.ZS",
+  "use": "Turkey: government debt, World Bank (latest years)"
+}

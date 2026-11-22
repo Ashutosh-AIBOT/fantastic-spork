@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:NY.GDP.MKTP.KD.ZG",
+  "use": "Pakistan: GDP growth, World Bank (latest years)"
+}

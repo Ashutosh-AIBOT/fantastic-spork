@@ -1,0 +1,7 @@
+{
+  "name": "Japan poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan poverty",
+  "use": "English news articles about \"Japan poverty\", newest first (GDELT)"
+}

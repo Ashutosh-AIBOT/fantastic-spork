@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan protest",
+  "use": "English news articles about \"Pakistan protest\", newest first (GDELT)"
+}

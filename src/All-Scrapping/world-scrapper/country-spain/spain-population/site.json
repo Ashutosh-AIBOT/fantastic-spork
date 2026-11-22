@@ -1,0 +1,7 @@
+{
+  "name": "Spain: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.POP.TOTL",
+  "use": "Spain: population, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey tariffs",
+  "use": "English news articles about \"Turkey tariffs\", newest first (GDELT)"
+}

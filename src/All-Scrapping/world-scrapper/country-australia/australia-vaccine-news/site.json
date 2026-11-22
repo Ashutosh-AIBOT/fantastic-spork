@@ -1,0 +1,7 @@
+{
+  "name": "Australia vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia vaccine",
+  "use": "English news articles about \"Australia vaccine\", newest first (GDELT)"
+}

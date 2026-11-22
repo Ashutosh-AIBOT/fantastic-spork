@@ -1,0 +1,7 @@
+{
+  "name": "Russia foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia foreign policy",
+  "use": "English news articles about \"Russia foreign policy\", newest first (GDELT)"
+}

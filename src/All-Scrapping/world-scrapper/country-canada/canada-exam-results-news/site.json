@@ -1,0 +1,7 @@
+{
+  "name": "Canada exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada exam results",
+  "use": "English news articles about \"Canada exam results\", newest first (GDELT)"
+}

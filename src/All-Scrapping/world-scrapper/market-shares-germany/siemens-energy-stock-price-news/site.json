@@ -1,0 +1,7 @@
+{
+  "name": "Siemens Energy stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Siemens Energy stock price",
+  "use": "English news articles about \"Siemens Energy stock price\", newest first (GDELT)"
+}

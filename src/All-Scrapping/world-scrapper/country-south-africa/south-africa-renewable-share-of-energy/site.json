@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:EG.FEC.RNEW.ZS",
+  "use": "South Africa: renewable share of energy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ICICI Bank stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ICICI Bank stock price",
+  "use": "English news articles about \"ICICI Bank stock price\", newest first (GDELT)"
+}

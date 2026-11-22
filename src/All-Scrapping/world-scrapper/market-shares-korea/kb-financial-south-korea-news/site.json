@@ -1,0 +1,7 @@
+{
+  "name": "KB Financial South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:KB Financial South Korea",
+  "use": "English news articles about \"KB Financial South Korea\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Immutable: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/immutable",
+  "kind": "api",
+  "ref": "spot:IMX",
+  "use": "IMX in US dollars on Coinbase"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:BN.CAB.XOKA.GD.ZS",
+  "use": "Spain: current account balance, World Bank (latest years)"
+}

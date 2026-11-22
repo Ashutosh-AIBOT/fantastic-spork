@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SH.XPD.CHEX.GD.ZS",
+  "use": "Egypt: health spending, World Bank (latest years)"
+}

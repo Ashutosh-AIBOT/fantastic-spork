@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SE.SEC.ENRR",
+  "use": "Brazil: secondary school enrolment, World Bank (latest years)"
+}

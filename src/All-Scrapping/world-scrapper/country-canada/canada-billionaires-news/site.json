@@ -1,0 +1,7 @@
+{
+  "name": "Canada billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada billionaires",
+  "use": "English news articles about \"Canada billionaires\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: Google Gemini",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Google Gemini",
+  "use": "English news articles about \"Google Gemini\", newest first (GDELT)"
+}

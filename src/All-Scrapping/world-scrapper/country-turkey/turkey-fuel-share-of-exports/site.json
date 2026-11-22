@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:TX.VAL.FUEL.ZS.UN",
+  "use": "Turkey: fuel share of exports, World Bank (latest years)"
+}

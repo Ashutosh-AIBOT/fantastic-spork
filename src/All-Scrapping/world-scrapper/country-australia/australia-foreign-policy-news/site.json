@@ -1,0 +1,7 @@
+{
+  "name": "Australia foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia foreign policy",
+  "use": "English news articles about \"Australia foreign policy\", newest first (GDELT)"
+}

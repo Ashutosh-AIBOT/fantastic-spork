@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:CM.MKT.LCAP.CD",
+  "use": "Netherlands: value of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Tether Gold: price and market data",
+  "url": "https://coinpaprika.com/coin/xaut-tether-gold/",
+  "kind": "api",
+  "ref": "coin:xaut-tether-gold",
+  "use": "Tether Gold: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

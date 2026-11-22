@@ -1,0 +1,7 @@
+{
+  "name": "Spain: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.DYN.TFRT.IN",
+  "use": "Spain: children per woman, World Bank (latest years)"
+}

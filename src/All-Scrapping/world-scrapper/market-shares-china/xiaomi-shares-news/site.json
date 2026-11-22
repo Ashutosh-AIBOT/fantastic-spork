@@ -1,0 +1,7 @@
+{
+  "name": "Xiaomi shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Xiaomi shares",
+  "use": "English news articles about \"Xiaomi shares\", newest first (GDELT)"
+}

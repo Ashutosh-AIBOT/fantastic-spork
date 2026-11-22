@@ -1,0 +1,7 @@
+{
+  "name": "Emirates NBD Saudi Arabia and the Gulf: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Emirates NBD Saudi Arabia and the Gulf",
+  "use": "English news articles about \"Emirates NBD Saudi Arabia and the Gulf\", newest first (GDELT)"
+}

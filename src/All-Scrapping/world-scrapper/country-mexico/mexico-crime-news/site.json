@@ -1,0 +1,7 @@
+{
+  "name": "Mexico crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico crime",
+  "use": "English news articles about \"Mexico crime\", newest first (GDELT)"
+}

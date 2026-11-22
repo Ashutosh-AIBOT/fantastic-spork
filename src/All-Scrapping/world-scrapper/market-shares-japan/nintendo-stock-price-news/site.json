@@ -1,0 +1,7 @@
+{
+  "name": "Nintendo stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nintendo stock price",
+  "use": "English news articles about \"Nintendo stock price\", newest first (GDELT)"
+}

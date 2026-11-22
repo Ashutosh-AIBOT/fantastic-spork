@@ -1,0 +1,7 @@
+{
+  "name": "HDFC Bank results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HDFC Bank results earnings",
+  "use": "English news articles about \"HDFC Bank results earnings\", newest first (GDELT)"
+}

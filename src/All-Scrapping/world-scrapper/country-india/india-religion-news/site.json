@@ -1,0 +1,7 @@
+{
+  "name": "India religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India religion",
+  "use": "English news articles about \"India religion\", newest first (GDELT)"
+}

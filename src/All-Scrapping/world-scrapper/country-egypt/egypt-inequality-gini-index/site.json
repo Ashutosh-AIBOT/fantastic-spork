@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SI.POV.GINI",
+  "use": "Egypt: inequality (Gini index), World Bank (latest years)"
+}

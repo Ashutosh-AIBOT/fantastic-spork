@@ -1,0 +1,7 @@
+{
+  "name": "France education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France education",
+  "use": "English news articles about \"France education\", newest first (GDELT)"
+}

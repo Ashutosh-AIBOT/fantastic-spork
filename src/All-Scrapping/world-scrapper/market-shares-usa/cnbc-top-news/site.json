@@ -1,0 +1,7 @@
+{
+  "name": "CNBC Top News",
+  "url": "https://www.cnbc.com/",
+  "kind": "feed",
+  "ref": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+  "use": "CNBC Top News: the latest posts (feed)"
+}

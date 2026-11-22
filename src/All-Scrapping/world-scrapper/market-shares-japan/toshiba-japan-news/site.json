@@ -1,0 +1,7 @@
+{
+  "name": "Toshiba Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Toshiba Japan",
+  "use": "English news articles about \"Toshiba Japan\", newest first (GDELT)"
+}

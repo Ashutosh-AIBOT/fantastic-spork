@@ -1,0 +1,7 @@
+{
+  "name": "India: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SN.ITK.DEFC.ZS",
+  "use": "India: people who are undernourished, World Bank (latest years)"
+}

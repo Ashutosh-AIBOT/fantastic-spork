@@ -1,0 +1,7 @@
+{
+  "name": "Australia GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia GDP growth",
+  "use": "English news articles about \"Australia GDP growth\", newest first (GDELT)"
+}

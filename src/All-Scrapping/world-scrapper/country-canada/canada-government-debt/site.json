@@ -1,0 +1,7 @@
+{
+  "name": "Canada: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:GC.DOD.TOTL.GD.ZS",
+  "use": "Canada: government debt, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh shipping port",
+  "use": "English news articles about \"Bangladesh shipping port\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Dai on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/dai/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

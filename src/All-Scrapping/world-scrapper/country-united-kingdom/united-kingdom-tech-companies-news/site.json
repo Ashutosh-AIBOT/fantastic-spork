@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom tech companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom tech companies",
+  "use": "English news articles about \"United Kingdom tech companies\", newest first (GDELT)"
+}

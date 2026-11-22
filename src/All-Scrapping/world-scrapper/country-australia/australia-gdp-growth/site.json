@@ -1,0 +1,7 @@
+{
+  "name": "Australia: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:NY.GDP.MKTP.KD.ZG",
+  "use": "Australia: GDP growth, World Bank (latest years)"
+}

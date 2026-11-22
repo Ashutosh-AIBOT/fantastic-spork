@@ -1,0 +1,7 @@
+{
+  "name": "Japan layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan layoffs",
+  "use": "English news articles about \"Japan layoffs\", newest first (GDELT)"
+}

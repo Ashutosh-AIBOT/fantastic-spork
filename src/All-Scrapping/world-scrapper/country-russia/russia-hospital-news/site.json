@@ -1,0 +1,7 @@
+{
+  "name": "Russia hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia hospital",
+  "use": "English news articles about \"Russia hospital\", newest first (GDELT)"
+}

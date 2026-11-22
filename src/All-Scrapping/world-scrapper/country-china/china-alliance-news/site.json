@@ -1,0 +1,7 @@
+{
+  "name": "China alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China alliance",
+  "use": "English news articles about \"China alliance\", newest first (GDELT)"
+}

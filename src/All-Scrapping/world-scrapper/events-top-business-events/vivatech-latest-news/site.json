@@ -1,0 +1,7 @@
+{
+  "name": "VivaTech: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:VivaTech",
+  "use": "English news articles about \"VivaTech\", newest first (GDELT)"
+}

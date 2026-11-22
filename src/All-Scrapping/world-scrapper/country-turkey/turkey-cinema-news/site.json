@@ -1,0 +1,7 @@
+{
+  "name": "Turkey cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey cinema",
+  "use": "English news articles about \"Turkey cinema\", newest first (GDELT)"
+}

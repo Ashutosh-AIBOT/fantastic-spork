@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SL.UEM.1524.ZS",
+  "use": "South Korea: youth unemployment, World Bank (latest years)"
+}

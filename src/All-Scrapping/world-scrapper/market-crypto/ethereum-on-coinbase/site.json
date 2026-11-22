@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum on Coinbase",
+  "url": "https://www.coinbase.com/price/ethereum",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

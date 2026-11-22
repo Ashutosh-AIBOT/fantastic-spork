@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:IC.TAX.TOTL.CP.ZS",
+  "use": "Turkey: total tax rate of companies, World Bank (latest years)"
+}

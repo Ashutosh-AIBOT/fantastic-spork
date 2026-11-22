@@ -1,0 +1,7 @@
+{
+  "name": "Spain billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain billionaires",
+  "use": "English news articles about \"Spain billionaires\", newest first (GDELT)"
+}

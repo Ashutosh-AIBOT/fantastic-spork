@@ -1,0 +1,7 @@
+{
+  "name": "South Africa oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa oil and gas",
+  "use": "English news articles about \"South Africa oil and gas\", newest first (GDELT)"
+}

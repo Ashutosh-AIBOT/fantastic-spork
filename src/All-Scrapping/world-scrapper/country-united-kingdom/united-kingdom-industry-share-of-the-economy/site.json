@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:NV.IND.TOTL.ZS",
+  "use": "United Kingdom: industry share of the economy, World Bank (latest years)"
+}

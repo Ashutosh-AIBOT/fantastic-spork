@@ -1,0 +1,7 @@
+{
+  "name": "Italy exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy exports",
+  "use": "English news articles about \"Italy exports\", newest first (GDELT)"
+}

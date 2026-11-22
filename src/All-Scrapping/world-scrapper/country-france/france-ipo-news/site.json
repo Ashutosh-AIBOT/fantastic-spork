@@ -1,0 +1,7 @@
+{
+  "name": "France IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France IPO",
+  "use": "English news articles about \"France IPO\", newest first (GDELT)"
+}

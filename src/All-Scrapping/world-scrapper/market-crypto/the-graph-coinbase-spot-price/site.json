@@ -1,0 +1,7 @@
+{
+  "name": "The Graph: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/the-graph",
+  "kind": "api",
+  "ref": "spot:GRT",
+  "use": "GRT in US dollars on Coinbase"
+}

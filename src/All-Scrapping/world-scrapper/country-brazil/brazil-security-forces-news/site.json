@@ -1,0 +1,7 @@
+{
+  "name": "Brazil security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil security forces",
+  "use": "English news articles about \"Brazil security forces\", newest first (GDELT)"
+}

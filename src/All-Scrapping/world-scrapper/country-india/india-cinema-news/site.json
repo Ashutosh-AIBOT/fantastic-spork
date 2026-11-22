@@ -1,0 +1,7 @@
+{
+  "name": "India cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India cinema",
+  "use": "English news articles about \"India cinema\", newest first (GDELT)"
+}

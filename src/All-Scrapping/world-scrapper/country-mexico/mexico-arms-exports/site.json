@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:MS.MIL.XPRT.KD",
+  "use": "Mexico: arms exports, World Bank (latest years)"
+}

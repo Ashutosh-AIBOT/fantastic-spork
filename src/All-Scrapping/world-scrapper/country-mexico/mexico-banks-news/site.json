@@ -1,0 +1,7 @@
+{
+  "name": "Mexico banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico banks",
+  "use": "English news articles about \"Mexico banks\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel military",
+  "use": "English news articles about \"Israel military\", newest first (GDELT)"
+}

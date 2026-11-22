@@ -1,0 +1,7 @@
+{
+  "name": "Bonk crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bonk crypto",
+  "use": "English news articles about \"Bonk crypto\", newest first (GDELT)"
+}

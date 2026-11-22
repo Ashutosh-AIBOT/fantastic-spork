@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:TM.VAL.FOOD.ZS.UN",
+  "use": "Netherlands: food share of imports, World Bank (latest years)"
+}

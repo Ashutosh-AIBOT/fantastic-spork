@@ -1,0 +1,7 @@
+{
+  "name": "Russia religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia religion",
+  "use": "English news articles about \"Russia religion\", newest first (GDELT)"
+}

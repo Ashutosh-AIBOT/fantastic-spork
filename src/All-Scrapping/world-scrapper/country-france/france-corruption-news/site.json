@@ -1,0 +1,7 @@
+{
+  "name": "France corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France corruption",
+  "use": "English news articles about \"France corruption\", newest first (GDELT)"
+}

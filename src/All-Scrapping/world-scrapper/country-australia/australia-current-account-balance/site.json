@@ -1,0 +1,7 @@
+{
+  "name": "Australia: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:BN.CAB.XOKA.GD.ZS",
+  "use": "Australia: current account balance, World Bank (latest years)"
+}

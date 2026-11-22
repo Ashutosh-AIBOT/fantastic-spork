@@ -1,0 +1,7 @@
+{
+  "name": "DEV Community",
+  "url": "https://dev.to/",
+  "kind": "feed",
+  "ref": "https://dev.to/feed",
+  "use": "DEV Community: the latest posts (feed)"
+}

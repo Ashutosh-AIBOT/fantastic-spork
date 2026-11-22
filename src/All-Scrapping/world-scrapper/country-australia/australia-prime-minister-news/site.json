@@ -1,0 +1,7 @@
+{
+  "name": "Australia prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia prime minister",
+  "use": "English news articles about \"Australia prime minister\", newest first (GDELT)"
+}

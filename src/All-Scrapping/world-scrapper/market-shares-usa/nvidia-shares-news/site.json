@@ -1,0 +1,7 @@
+{
+  "name": "NVIDIA shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NVIDIA shares",
+  "use": "English news articles about \"NVIDIA shares\", newest first (GDELT)"
+}

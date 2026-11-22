@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan vaccine",
+  "use": "English news articles about \"Pakistan vaccine\", newest first (GDELT)"
+}

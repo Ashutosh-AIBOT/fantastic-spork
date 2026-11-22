@@ -1,0 +1,7 @@
+{
+  "name": "Volkswagen Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Volkswagen Germany",
+  "use": "English news articles about \"Volkswagen Germany\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:AG.LND.FRST.ZS",
+  "use": "United Arab Emirates: forest area, World Bank (latest years)"
+}

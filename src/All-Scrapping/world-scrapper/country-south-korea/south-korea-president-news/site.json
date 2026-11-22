@@ -1,0 +1,7 @@
+{
+  "name": "South Korea president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea president",
+  "use": "English news articles about \"South Korea president\", newest first (GDELT)"
+}

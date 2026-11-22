@@ -1,0 +1,7 @@
+{
+  "name": "China Mobile results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China Mobile results earnings",
+  "use": "English news articles about \"China Mobile results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Deliveroo United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deliveroo United Kingdom",
+  "use": "English news articles about \"Deliveroo United Kingdom\", newest first (GDELT)"
+}

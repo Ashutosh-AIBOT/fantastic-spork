@@ -1,0 +1,7 @@
+{
+  "name": "Italy: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SM.POP.NETM",
+  "use": "Italy: net migration, World Bank (latest years)"
+}

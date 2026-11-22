@@ -1,0 +1,7 @@
+{
+  "name": "Spain budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain budget",
+  "use": "English news articles about \"Spain budget\", newest first (GDELT)"
+}

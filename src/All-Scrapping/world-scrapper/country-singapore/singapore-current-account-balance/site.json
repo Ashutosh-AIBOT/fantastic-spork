@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:BN.CAB.XOKA.GD.ZS",
+  "use": "Singapore: current account balance, World Bank (latest years)"
+}

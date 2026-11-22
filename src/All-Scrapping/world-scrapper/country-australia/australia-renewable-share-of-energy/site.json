@@ -1,0 +1,7 @@
+{
+  "name": "Australia: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:EG.FEC.RNEW.ZS",
+  "use": "Australia: renewable share of energy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ESMO: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ESMO",
+  "use": "English news articles about \"ESMO\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany energy",
+  "use": "English news articles about \"Germany energy\", newest first (GDELT)"
+}

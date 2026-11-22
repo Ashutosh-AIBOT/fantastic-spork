@@ -1,0 +1,7 @@
+{
+  "name": "France: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.URB.TOTL.IN.ZS",
+  "use": "France: people in cities, World Bank (latest years)"
+}

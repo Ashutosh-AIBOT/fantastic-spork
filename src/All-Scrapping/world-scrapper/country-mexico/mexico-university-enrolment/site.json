@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SE.TER.ENRR",
+  "use": "Mexico: university enrolment, World Bank (latest years)"
+}

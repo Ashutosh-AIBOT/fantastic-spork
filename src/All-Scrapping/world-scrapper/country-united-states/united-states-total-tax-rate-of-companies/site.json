@@ -1,0 +1,7 @@
+{
+  "name": "United States: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:IC.TAX.TOTL.CP.ZS",
+  "use": "United States: total tax rate of companies, World Bank (latest years)"
+}

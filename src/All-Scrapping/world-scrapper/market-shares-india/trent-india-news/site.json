@@ -1,0 +1,7 @@
+{
+  "name": "Trent India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Trent India",
+  "use": "English news articles about \"Trent India\", newest first (GDELT)"
+}

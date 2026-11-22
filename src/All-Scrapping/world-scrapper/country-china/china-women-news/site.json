@@ -1,0 +1,7 @@
+{
+  "name": "China women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China women",
+  "use": "English news articles about \"China women\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Eternal (Zomato) shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Eternal (Zomato) shares",
+  "use": "English news articles about \"Eternal (Zomato) shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ocado on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Ocado",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

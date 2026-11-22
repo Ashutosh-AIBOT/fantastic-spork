@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia food shortage",
+  "use": "English news articles about \"Indonesia food shortage\", newest first (GDELT)"
+}

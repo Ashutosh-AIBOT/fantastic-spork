@@ -1,0 +1,7 @@
+{
+  "name": "Australia medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia medicine drugs",
+  "use": "English news articles about \"Australia medicine drugs\", newest first (GDELT)"
+}

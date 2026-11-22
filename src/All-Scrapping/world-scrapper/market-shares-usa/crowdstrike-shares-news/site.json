@@ -1,0 +1,7 @@
+{
+  "name": "CrowdStrike shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CrowdStrike shares",
+  "use": "English news articles about \"CrowdStrike shares\", newest first (GDELT)"
+}

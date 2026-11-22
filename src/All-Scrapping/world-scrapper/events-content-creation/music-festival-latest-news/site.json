@@ -1,0 +1,7 @@
+{
+  "name": "music festival: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:music festival",
+  "use": "English news articles about \"music festival\", newest first (GDELT)"
+}

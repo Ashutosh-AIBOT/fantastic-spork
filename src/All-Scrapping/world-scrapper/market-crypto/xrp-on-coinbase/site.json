@@ -1,0 +1,7 @@
+{
+  "name": "XRP on Coinbase",
+  "url": "https://www.coinbase.com/price/xrp",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

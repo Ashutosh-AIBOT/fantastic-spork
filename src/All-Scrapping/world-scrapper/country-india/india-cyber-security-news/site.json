@@ -1,0 +1,7 @@
+{
+  "name": "India cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India cyber security",
+  "use": "English news articles about \"India cyber security\", newest first (GDELT)"
+}

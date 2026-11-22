@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:BX.KLT.DINV.CD.WD",
+  "use": "Egypt: foreign investment coming in, World Bank (latest years)"
+}

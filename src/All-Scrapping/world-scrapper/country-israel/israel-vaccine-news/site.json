@@ -1,0 +1,7 @@
+{
+  "name": "Israel vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel vaccine",
+  "use": "English news articles about \"Israel vaccine\", newest first (GDELT)"
+}

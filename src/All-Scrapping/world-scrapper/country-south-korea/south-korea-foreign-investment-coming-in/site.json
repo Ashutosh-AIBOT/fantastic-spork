@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:BX.KLT.DINV.CD.WD",
+  "use": "South Korea: foreign investment coming in, World Bank (latest years)"
+}

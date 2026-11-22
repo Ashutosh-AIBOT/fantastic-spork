@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SM.POP.NETM",
+  "use": "Bangladesh: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh healthcare system",
+  "use": "English news articles about \"Bangladesh healthcare system\", newest first (GDELT)"
+}

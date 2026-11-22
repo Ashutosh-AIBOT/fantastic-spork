@@ -1,0 +1,7 @@
+{
+  "name": "Israel defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel defence deal",
+  "use": "English news articles about \"Israel defence deal\", newest first (GDELT)"
+}

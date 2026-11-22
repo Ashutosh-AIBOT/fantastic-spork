@@ -1,0 +1,7 @@
+{
+  "name": "France tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France tourism",
+  "use": "English news articles about \"France tourism\", newest first (GDELT)"
+}

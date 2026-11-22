@@ -1,0 +1,7 @@
+{
+  "name": "First Digital USD FDUSD price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:First Digital USD FDUSD price",
+  "use": "English news articles about \"First Digital USD FDUSD price\", newest first (GDELT)"
+}

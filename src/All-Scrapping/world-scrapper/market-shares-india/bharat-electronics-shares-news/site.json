@@ -1,0 +1,7 @@
+{
+  "name": "Bharat Electronics shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bharat Electronics shares",
+  "use": "English news articles about \"Bharat Electronics shares\", newest first (GDELT)"
+}

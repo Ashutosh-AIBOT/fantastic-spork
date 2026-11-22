@@ -1,0 +1,7 @@
+{
+  "name": "Coinbase United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coinbase United States",
+  "use": "English news articles about \"Coinbase United States\", newest first (GDELT)"
+}

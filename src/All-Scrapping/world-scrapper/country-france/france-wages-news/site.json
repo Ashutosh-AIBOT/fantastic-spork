@@ -1,0 +1,7 @@
+{
+  "name": "France wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France wages",
+  "use": "English news articles about \"France wages\", newest first (GDELT)"
+}

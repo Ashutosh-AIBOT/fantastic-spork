@@ -1,0 +1,7 @@
+{
+  "name": "China: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SN.ITK.DEFC.ZS",
+  "use": "China: people who are undernourished, World Bank (latest years)"
+}

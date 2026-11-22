@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.DYN.IMRT.IN",
+  "use": "Mexico: baby deaths per 1,000 births, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada wages",
+  "use": "English news articles about \"Canada wages\", newest first (GDELT)"
+}

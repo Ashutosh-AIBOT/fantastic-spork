@@ -1,0 +1,7 @@
+{
+  "name": "Trent results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Trent results earnings",
+  "use": "English news articles about \"Trent results earnings\", newest first (GDELT)"
+}

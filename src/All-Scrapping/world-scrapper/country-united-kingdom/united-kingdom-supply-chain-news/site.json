@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom supply chain",
+  "use": "English news articles about \"United Kingdom supply chain\", newest first (GDELT)"
+}

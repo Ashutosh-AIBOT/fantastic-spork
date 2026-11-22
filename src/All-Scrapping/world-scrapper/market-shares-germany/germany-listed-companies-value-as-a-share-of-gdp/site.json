@@ -1,0 +1,7 @@
+{
+  "name": "Germany: listed companies value as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:CM.MKT.LCAP.GD.ZS",
+  "use": "Germany, World Bank: listed companies value as a share of GDP"
+}

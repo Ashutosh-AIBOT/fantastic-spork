@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.DYN.LE00.IN",
+  "use": "Indonesia: life expectancy, World Bank (latest years)"
+}

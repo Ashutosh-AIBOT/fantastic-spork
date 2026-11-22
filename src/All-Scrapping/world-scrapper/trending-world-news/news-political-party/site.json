@@ -1,0 +1,7 @@
+{
+  "name": "News: political party",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:political party",
+  "use": "English news articles about \"political party\", newest first (GDELT)"
+}

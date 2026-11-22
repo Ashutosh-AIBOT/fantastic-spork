@@ -1,0 +1,7 @@
+{
+  "name": "Israel crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel crime",
+  "use": "English news articles about \"Israel crime\", newest first (GDELT)"
+}

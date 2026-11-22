@@ -1,0 +1,7 @@
+{
+  "name": "China: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:MS.MIL.XPND.GD.ZS",
+  "use": "China: military spending as a share of GDP, World Bank (latest years)"
+}

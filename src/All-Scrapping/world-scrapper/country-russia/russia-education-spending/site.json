@@ -1,0 +1,7 @@
+{
+  "name": "Russia: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SE.XPD.TOTL.GD.ZS",
+  "use": "Russia: education spending, World Bank (latest years)"
+}

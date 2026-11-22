@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria president",
+  "use": "English news articles about \"Nigeria president\", newest first (GDELT)"
+}

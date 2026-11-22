@@ -1,0 +1,7 @@
+{
+  "name": "NEAR Protocol: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/near-protocol",
+  "kind": "api",
+  "ref": "spot:NEAR",
+  "use": "NEAR in US dollars on Coinbase"
+}

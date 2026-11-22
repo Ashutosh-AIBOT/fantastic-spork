@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh music",
+  "use": "English news articles about \"Bangladesh music\", newest first (GDELT)"
+}

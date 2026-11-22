@@ -1,0 +1,7 @@
+{
+  "name": "Canada: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:CM.MKT.LCAP.GD.ZS",
+  "use": "Canada: listed companies as a share of GDP, World Bank (latest years)"
+}

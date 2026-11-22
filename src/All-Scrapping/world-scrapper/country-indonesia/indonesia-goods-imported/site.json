@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:TM.VAL.MRCH.CD.WT",
+  "use": "Indonesia: goods imported, World Bank (latest years)"
+}

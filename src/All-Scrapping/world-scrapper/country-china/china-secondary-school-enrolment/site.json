@@ -1,0 +1,7 @@
+{
+  "name": "China: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SE.SEC.ENRR",
+  "use": "China: secondary school enrolment, World Bank (latest years)"
+}

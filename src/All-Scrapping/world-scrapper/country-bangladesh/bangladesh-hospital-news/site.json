@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh hospital",
+  "use": "English news articles about \"Bangladesh hospital\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico fuel shortage",
+  "use": "English news articles about \"Mexico fuel shortage\", newest first (GDELT)"
+}

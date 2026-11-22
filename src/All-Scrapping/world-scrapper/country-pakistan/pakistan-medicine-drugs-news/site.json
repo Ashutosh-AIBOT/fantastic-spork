@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan medicine drugs",
+  "use": "English news articles about \"Pakistan medicine drugs\", newest first (GDELT)"
+}

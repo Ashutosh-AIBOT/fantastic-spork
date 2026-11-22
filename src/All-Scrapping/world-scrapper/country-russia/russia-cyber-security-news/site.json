@@ -1,0 +1,7 @@
+{
+  "name": "Russia cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia cyber security",
+  "use": "English news articles about \"Russia cyber security\", newest first (GDELT)"
+}

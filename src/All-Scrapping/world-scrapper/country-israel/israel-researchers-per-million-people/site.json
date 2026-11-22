@@ -1,0 +1,7 @@
+{
+  "name": "Israel: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.POP.SCIE.RD.P6",
+  "use": "Israel: researchers per million people, World Bank (latest years)"
+}

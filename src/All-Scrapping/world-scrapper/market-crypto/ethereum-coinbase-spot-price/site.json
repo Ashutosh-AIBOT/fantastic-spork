@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/ethereum",
+  "kind": "api",
+  "ref": "spot:ETH",
+  "use": "ETH in US dollars on Coinbase"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Samsung Biologics stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Samsung Biologics stock price",
+  "use": "English news articles about \"Samsung Biologics stock price\", newest first (GDELT)"
+}

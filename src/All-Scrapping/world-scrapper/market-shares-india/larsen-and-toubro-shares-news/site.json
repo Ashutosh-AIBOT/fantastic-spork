@@ -1,0 +1,7 @@
+{
+  "name": "Larsen and Toubro shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Larsen and Toubro shares",
+  "use": "English news articles about \"Larsen and Toubro shares\", newest first (GDELT)"
+}

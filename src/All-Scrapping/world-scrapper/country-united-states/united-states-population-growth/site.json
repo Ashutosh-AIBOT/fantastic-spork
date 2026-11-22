@@ -1,0 +1,7 @@
+{
+  "name": "United States: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.POP.GROW",
+  "use": "United States: population growth, World Bank (latest years)"
+}

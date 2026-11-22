@@ -1,0 +1,7 @@
+{
+  "name": "Naver results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Naver results earnings",
+  "use": "English news articles about \"Naver results earnings\", newest first (GDELT)"
+}

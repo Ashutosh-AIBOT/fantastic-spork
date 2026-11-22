@@ -1,0 +1,7 @@
+{
+  "name": "South Korea electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea electricity",
+  "use": "English news articles about \"South Korea electricity\", newest first (GDELT)"
+}

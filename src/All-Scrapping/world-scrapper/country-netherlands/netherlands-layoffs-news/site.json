@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands layoffs",
+  "use": "English news articles about \"Netherlands layoffs\", newest first (GDELT)"
+}

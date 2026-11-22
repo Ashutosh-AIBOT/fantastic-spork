@@ -1,0 +1,7 @@
+{
+  "name": "Crunchbase News",
+  "url": "https://news.crunchbase.com/",
+  "kind": "feed",
+  "ref": "https://news.crunchbase.com/feed/",
+  "use": "Crunchbase News: the latest posts (feed)"
+}

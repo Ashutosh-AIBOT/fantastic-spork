@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom parliament",
+  "use": "English news articles about \"United Kingdom parliament\", newest first (GDELT)"
+}

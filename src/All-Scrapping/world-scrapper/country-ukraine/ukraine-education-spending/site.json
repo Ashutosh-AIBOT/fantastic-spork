@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SE.XPD.TOTL.GD.ZS",
+  "use": "Ukraine: education spending, World Bank (latest years)"
+}

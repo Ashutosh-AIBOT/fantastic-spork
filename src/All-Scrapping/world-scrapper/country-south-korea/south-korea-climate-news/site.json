@@ -1,0 +1,7 @@
+{
+  "name": "South Korea climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea climate",
+  "use": "English news articles about \"South Korea climate\", newest first (GDELT)"
+}

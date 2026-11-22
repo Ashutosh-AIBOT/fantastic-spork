@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:BN.CAB.XOKA.GD.ZS",
+  "use": "Netherlands: current account balance, World Bank (latest years)"
+}

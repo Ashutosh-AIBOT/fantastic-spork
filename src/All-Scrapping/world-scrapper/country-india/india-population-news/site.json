@@ -1,0 +1,7 @@
+{
+  "name": "India population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India population",
+  "use": "English news articles about \"India population\", newest first (GDELT)"
+}

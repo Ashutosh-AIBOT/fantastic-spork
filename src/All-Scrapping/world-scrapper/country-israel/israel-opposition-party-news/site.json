@@ -1,0 +1,7 @@
+{
+  "name": "Israel opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel opposition party",
+  "use": "English news articles about \"Israel opposition party\", newest first (GDELT)"
+}

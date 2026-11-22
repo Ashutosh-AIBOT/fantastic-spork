@@ -1,0 +1,7 @@
+{
+  "name": "Bittensor crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bittensor crypto",
+  "use": "English news articles about \"Bittensor crypto\", newest first (GDELT)"
+}

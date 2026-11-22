@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SH.MED.PHYS.ZS",
+  "use": "United Arab Emirates: doctors per 1,000 people, World Bank (latest years)"
+}

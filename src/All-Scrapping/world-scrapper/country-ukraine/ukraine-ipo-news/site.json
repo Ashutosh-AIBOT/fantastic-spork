@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine IPO",
+  "use": "English news articles about \"Ukraine IPO\", newest first (GDELT)"
+}

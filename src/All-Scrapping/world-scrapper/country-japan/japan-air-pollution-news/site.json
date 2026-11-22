@@ -1,0 +1,7 @@
+{
+  "name": "Japan air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan air pollution",
+  "use": "English news articles about \"Japan air pollution\", newest first (GDELT)"
+}

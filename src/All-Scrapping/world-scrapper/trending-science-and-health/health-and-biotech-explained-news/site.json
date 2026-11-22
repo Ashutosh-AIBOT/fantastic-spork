@@ -1,0 +1,7 @@
+{
+  "name": "Health and Biotech explained: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Health and Biotech explained",
+  "use": "English news articles about \"Health and Biotech explained\", newest first (GDELT)"
+}

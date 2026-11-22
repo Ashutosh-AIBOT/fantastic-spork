@@ -1,0 +1,7 @@
+{
+  "name": "Spain inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain inflation",
+  "use": "English news articles about \"Spain inflation\", newest first (GDELT)"
+}

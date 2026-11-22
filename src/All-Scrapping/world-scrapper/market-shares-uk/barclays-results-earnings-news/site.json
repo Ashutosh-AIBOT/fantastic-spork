@@ -1,0 +1,7 @@
+{
+  "name": "Barclays results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Barclays results earnings",
+  "use": "English news articles about \"Barclays results earnings\", newest first (GDELT)"
+}

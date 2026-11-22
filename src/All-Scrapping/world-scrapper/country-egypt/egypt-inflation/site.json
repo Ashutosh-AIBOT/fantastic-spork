@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:FP.CPI.TOTL.ZG",
+  "use": "Egypt: inflation, World Bank (latest years)"
+}

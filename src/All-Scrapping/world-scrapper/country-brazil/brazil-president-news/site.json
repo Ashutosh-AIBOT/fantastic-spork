@@ -1,0 +1,7 @@
+{
+  "name": "Brazil president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil president",
+  "use": "English news articles about \"Brazil president\", newest first (GDELT)"
+}

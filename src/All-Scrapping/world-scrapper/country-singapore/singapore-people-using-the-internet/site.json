@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:IT.NET.USER.ZS",
+  "use": "Singapore: people using the internet, World Bank (latest years)"
+}

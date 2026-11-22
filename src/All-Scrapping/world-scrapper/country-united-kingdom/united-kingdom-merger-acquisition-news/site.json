@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom merger acquisition",
+  "use": "English news articles about \"United Kingdom merger acquisition\", newest first (GDELT)"
+}

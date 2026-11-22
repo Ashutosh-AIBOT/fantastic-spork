@@ -1,0 +1,7 @@
+{
+  "name": "The Jerusalem Post",
+  "url": "https://www.jpost.com/",
+  "kind": "feed",
+  "ref": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
+  "use": "The Jerusalem Post: the latest posts (feed)"
+}

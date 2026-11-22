@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:FP.CPI.TOTL.ZG",
+  "use": "Turkey: inflation, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:VC.BTL.DEAT",
+  "use": "South Africa: deaths in battles, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Fast Company",
+  "url": "https://www.fastcompany.com/",
+  "kind": "feed",
+  "ref": "https://www.fastcompany.com/latest/rss",
+  "use": "Fast Company: the latest posts (feed)"
+}

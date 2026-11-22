@@ -1,0 +1,7 @@
+{
+  "name": "Rivian results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rivian results earnings",
+  "use": "English news articles about \"Rivian results earnings\", newest first (GDELT)"
+}

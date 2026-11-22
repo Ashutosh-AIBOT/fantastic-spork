@@ -1,0 +1,7 @@
+{
+  "name": "Singapore semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore semiconductor",
+  "use": "English news articles about \"Singapore semiconductor\", newest first (GDELT)"
+}

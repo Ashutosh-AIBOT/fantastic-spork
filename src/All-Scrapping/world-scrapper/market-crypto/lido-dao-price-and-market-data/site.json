@@ -1,0 +1,7 @@
+{
+  "name": "Lido DAO: price and market data",
+  "url": "https://coinpaprika.com/coin/ldo-lido-dao/",
+  "kind": "api",
+  "ref": "coin:ldo-lido-dao",
+  "use": "Lido DAO: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom central bank",
+  "use": "English news articles about \"United Kingdom central bank\", newest first (GDELT)"
+}

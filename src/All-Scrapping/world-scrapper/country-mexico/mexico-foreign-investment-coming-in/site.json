@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:BX.KLT.DINV.CD.WD",
+  "use": "Mexico: foreign investment coming in, World Bank (latest years)"
+}

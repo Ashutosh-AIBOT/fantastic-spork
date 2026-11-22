@@ -1,0 +1,7 @@
+{
+  "name": "Canada medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada medicine drugs",
+  "use": "English news articles about \"Canada medicine drugs\", newest first (GDELT)"
+}

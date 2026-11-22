@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria government",
+  "use": "English news articles about \"Nigeria government\", newest first (GDELT)"
+}

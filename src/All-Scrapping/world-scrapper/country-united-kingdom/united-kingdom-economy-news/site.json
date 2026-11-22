@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom economy",
+  "use": "English news articles about \"United Kingdom economy\", newest first (GDELT)"
+}

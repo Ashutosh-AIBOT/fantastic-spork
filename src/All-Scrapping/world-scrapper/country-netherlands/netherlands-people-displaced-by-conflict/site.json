@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:VC.IDP.NWCV",
+  "use": "Netherlands: people displaced by conflict, World Bank (latest years)"
+}

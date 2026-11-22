@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Aeronautics India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hindustan Aeronautics India",
+  "use": "English news articles about \"Hindustan Aeronautics India\", newest first (GDELT)"
+}

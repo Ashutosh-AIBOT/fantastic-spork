@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:MS.MIL.XPND.CD",
+  "use": "Turkey: military spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia police arrest",
+  "use": "English news articles about \"Saudi Arabia police arrest\", newest first (GDELT)"
+}

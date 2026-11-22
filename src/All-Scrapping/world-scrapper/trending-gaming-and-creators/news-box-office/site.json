@@ -1,0 +1,7 @@
+{
+  "name": "News: box office",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:box office",
+  "use": "English news articles about \"box office\", newest first (GDELT)"
+}

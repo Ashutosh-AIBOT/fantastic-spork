@@ -1,0 +1,7 @@
+{
+  "name": "Canada hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada hospital",
+  "use": "English news articles about \"Canada hospital\", newest first (GDELT)"
+}

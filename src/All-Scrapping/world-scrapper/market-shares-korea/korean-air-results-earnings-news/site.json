@@ -1,0 +1,7 @@
+{
+  "name": "Korean Air results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Korean Air results earnings",
+  "use": "English news articles about \"Korean Air results earnings\", newest first (GDELT)"
+}

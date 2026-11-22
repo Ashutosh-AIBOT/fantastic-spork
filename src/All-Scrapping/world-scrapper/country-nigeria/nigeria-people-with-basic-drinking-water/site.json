@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SH.H2O.BASW.ZS",
+  "use": "Nigeria: people with basic drinking water, World Bank (latest years)"
+}

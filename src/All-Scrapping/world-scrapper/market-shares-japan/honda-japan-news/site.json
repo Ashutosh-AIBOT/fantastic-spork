@@ -1,0 +1,7 @@
+{
+  "name": "Honda Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Honda Japan",
+  "use": "English news articles about \"Honda Japan\", newest first (GDELT)"
+}

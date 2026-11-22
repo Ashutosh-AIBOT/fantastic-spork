@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:NY.GDP.MKTP.CD",
+  "use": "Egypt: GDP, World Bank (latest years)"
+}

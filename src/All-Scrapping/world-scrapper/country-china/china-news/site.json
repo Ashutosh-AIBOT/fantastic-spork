@@ -1,0 +1,7 @@
+{
+  "name": "China: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China",
+  "use": "English news articles about \"China\", newest first (GDELT)"
+}

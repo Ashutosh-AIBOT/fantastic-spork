@@ -1,0 +1,7 @@
+{
+  "name": "Optimism on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/optimism/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

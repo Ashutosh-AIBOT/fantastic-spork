@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:NV.IND.TOTL.ZS",
+  "use": "Turkey: industry share of the economy, World Bank (latest years)"
+}

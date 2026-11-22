@@ -1,0 +1,7 @@
+{
+  "name": "space conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:space conference",
+  "use": "English news articles about \"space conference\", newest first (GDELT)"
+}

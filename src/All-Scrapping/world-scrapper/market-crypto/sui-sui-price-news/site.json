@@ -1,0 +1,7 @@
+{
+  "name": "Sui SUI price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sui SUI price",
+  "use": "English news articles about \"Sui SUI price\", newest first (GDELT)"
+}

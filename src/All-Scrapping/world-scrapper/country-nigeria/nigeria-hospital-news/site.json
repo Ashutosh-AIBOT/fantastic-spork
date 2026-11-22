@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria hospital",
+  "use": "English news articles about \"Nigeria hospital\", newest first (GDELT)"
+}

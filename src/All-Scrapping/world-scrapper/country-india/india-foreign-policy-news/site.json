@@ -1,0 +1,7 @@
+{
+  "name": "India foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India foreign policy",
+  "use": "English news articles about \"India foreign policy\", newest first (GDELT)"
+}

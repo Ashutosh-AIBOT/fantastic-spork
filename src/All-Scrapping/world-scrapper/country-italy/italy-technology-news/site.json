@@ -1,0 +1,7 @@
+{
+  "name": "Italy technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy technology",
+  "use": "English news articles about \"Italy technology\", newest first (GDELT)"
+}

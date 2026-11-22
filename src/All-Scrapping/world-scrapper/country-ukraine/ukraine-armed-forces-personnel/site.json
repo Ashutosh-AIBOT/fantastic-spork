@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:MS.MIL.TOTL.P1",
+  "use": "Ukraine: armed forces personnel, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore food shortage",
+  "use": "English news articles about \"Singapore food shortage\", newest first (GDELT)"
+}

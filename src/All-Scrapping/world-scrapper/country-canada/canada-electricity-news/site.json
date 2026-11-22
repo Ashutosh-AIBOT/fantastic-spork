@@ -1,0 +1,7 @@
+{
+  "name": "Canada electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada electricity",
+  "use": "English news articles about \"Canada electricity\", newest first (GDELT)"
+}

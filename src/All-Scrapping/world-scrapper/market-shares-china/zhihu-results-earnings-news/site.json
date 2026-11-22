@@ -1,0 +1,7 @@
+{
+  "name": "Zhihu results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zhihu results earnings",
+  "use": "English news articles about \"Zhihu results earnings\", newest first (GDELT)"
+}

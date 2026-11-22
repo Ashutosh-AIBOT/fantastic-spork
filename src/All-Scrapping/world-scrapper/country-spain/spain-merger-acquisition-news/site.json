@@ -1,0 +1,7 @@
+{
+  "name": "Spain merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain merger acquisition",
+  "use": "English news articles about \"Spain merger acquisition\", newest first (GDELT)"
+}

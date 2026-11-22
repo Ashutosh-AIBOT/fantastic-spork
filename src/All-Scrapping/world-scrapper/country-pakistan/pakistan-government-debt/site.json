@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:GC.DOD.TOTL.GD.ZS",
+  "use": "Pakistan: government debt, World Bank (latest years)"
+}

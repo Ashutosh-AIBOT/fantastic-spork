@@ -1,0 +1,7 @@
+{
+  "name": "South Africa exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa exam results",
+  "use": "English news articles about \"South Africa exam results\", newest first (GDELT)"
+}

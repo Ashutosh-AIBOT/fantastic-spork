@@ -1,0 +1,7 @@
+{
+  "name": "Hyundai Motor stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hyundai Motor stock price",
+  "use": "English news articles about \"Hyundai Motor stock price\", newest first (GDELT)"
+}

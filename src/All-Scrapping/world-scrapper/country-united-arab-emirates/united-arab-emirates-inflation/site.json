@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:FP.CPI.TOTL.ZG",
+  "use": "United Arab Emirates: inflation, World Bank (latest years)"
+}

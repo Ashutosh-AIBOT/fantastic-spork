@@ -1,0 +1,7 @@
+{
+  "name": "Canada: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:AG.LND.FRST.ZS",
+  "use": "Canada: forest area, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Tether Gold XAUT news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tether Gold XAUT news",
+  "use": "English news articles about \"Tether Gold XAUT news\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "NIO on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/NIO",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia unemployment",
+  "use": "English news articles about \"Australia unemployment\", newest first (GDELT)"
+}

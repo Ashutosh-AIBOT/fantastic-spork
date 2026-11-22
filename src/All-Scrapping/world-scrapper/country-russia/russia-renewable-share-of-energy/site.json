@@ -1,0 +1,7 @@
+{
+  "name": "Russia: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:EG.FEC.RNEW.ZS",
+  "use": "Russia: renewable share of energy, World Bank (latest years)"
+}

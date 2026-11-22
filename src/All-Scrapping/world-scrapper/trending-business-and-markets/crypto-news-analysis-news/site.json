@@ -1,0 +1,7 @@
+{
+  "name": "Crypto news analysis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Crypto news analysis",
+  "use": "English news articles about \"Crypto news analysis\", newest first (GDELT)"
+}

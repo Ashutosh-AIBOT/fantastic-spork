@@ -1,0 +1,7 @@
+{
+  "name": "NCSoft results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NCSoft results earnings",
+  "use": "English news articles about \"NCSoft results earnings\", newest first (GDELT)"
+}

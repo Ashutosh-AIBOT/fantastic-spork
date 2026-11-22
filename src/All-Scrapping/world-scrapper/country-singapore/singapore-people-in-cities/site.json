@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SP.URB.TOTL.IN.ZS",
+  "use": "Singapore: people in cities, World Bank (latest years)"
+}

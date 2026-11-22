@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine medicine drugs",
+  "use": "English news articles about \"Ukraine medicine drugs\", newest first (GDELT)"
+}

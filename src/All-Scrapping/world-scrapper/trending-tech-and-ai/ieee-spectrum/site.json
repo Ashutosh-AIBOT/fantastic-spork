@@ -1,0 +1,7 @@
+{
+  "name": "IEEE Spectrum",
+  "url": "https://spectrum.ieee.org/",
+  "kind": "feed",
+  "ref": "https://spectrum.ieee.org/feeds/feed.rss",
+  "use": "IEEE Spectrum: the latest posts (feed)"
+}

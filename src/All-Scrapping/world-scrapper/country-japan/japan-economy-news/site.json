@@ -1,0 +1,7 @@
+{
+  "name": "Japan economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan economy",
+  "use": "English news articles about \"Japan economy\", newest first (GDELT)"
+}

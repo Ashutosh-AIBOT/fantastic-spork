@@ -1,0 +1,7 @@
+{
+  "name": "South Africa parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa parliament",
+  "use": "English news articles about \"South Africa parliament\", newest first (GDELT)"
+}

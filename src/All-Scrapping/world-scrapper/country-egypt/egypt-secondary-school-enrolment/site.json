@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SE.SEC.ENRR",
+  "use": "Egypt: secondary school enrolment, World Bank (latest years)"
+}

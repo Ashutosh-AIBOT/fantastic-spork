@@ -1,0 +1,7 @@
+{
+  "name": "South Africa music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa music",
+  "use": "English news articles about \"South Africa music\", newest first (GDELT)"
+}

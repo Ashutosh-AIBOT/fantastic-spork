@@ -1,0 +1,7 @@
+{
+  "name": "Israel religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel religion",
+  "use": "English news articles about \"Israel religion\", newest first (GDELT)"
+}

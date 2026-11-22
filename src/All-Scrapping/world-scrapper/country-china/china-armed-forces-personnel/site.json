@@ -1,0 +1,7 @@
+{
+  "name": "China: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:MS.MIL.TOTL.P1",
+  "use": "China: armed forces personnel, World Bank (latest years)"
+}

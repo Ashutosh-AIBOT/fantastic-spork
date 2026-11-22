@@ -1,0 +1,7 @@
+{
+  "name": "India: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:MS.MIL.XPND.CD",
+  "use": "India: military spending, World Bank (latest years)"
+}

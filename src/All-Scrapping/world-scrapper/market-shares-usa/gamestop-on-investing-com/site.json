@@ -1,0 +1,7 @@
+{
+  "name": "GameStop on Investing.com",
+  "url": "https://www.investing.com/search/?q=GameStop",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

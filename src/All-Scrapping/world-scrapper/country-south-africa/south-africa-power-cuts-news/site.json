@@ -1,0 +1,7 @@
+{
+  "name": "South Africa power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa power cuts",
+  "use": "English news articles about \"South Africa power cuts\", newest first (GDELT)"
+}

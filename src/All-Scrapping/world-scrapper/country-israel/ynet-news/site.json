@@ -1,0 +1,7 @@
+{
+  "name": "Ynet News",
+  "url": "https://www.ynetnews.com/",
+  "kind": "feed",
+  "ref": "https://www.ynetnews.com/Integration/StoryRss3082.xml",
+  "use": "Ynet News: the latest posts (feed)"
+}

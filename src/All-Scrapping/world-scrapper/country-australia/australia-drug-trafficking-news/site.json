@@ -1,0 +1,7 @@
+{
+  "name": "Australia drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia drug trafficking",
+  "use": "English news articles about \"Australia drug trafficking\", newest first (GDELT)"
+}

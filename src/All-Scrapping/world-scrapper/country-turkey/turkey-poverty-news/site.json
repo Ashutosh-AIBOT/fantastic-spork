@@ -1,0 +1,7 @@
+{
+  "name": "Turkey poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey poverty",
+  "use": "English news articles about \"Turkey poverty\", newest first (GDELT)"
+}

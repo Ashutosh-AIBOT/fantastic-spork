@@ -1,0 +1,7 @@
+{
+  "name": "Spain: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:CM.MKT.LDOM.NO",
+  "use": "Spain: number of listed companies, World Bank (latest years)"
+}

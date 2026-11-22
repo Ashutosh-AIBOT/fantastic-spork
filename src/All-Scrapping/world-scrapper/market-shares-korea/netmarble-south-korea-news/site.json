@@ -1,0 +1,7 @@
+{
+  "name": "Netmarble South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netmarble South Korea",
+  "use": "English news articles about \"Netmarble South Korea\", newest first (GDELT)"
+}

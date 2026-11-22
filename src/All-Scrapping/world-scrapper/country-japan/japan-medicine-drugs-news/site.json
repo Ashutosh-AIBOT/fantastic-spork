@@ -1,0 +1,7 @@
+{
+  "name": "Japan medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan medicine drugs",
+  "use": "English news articles about \"Japan medicine drugs\", newest first (GDELT)"
+}

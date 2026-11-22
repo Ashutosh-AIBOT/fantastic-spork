@@ -1,22 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { buildSystemData } from '../../../src/main/system/system-tree'
-import { buildCompaniesData, buildLeadersData } from '../../../src/main/system/leaders-tree'
-import { COMPANIES_IDS, DOMAINS_LORD_IDS, LEADERS_IDS, seedSystemUsers } from '../../../src/main/system/seed'
+import { BOARD_USERS } from '../../../src/shared/system'
+import { buildBoardData, buildCompaniesData, buildLeadersData } from '../../../src/main/system/leaders-tree'
+import { boardIds, COMPANIES_IDS, DOMAINS_LORD_IDS, LEADERS_IDS, seedSystemUsers } from '../../../src/main/system/seed'
 import { inWorld, setSpace, setSystemUser, setWorld, systemUserOf, type SystemUser } from '../../../src/main/world'
 
-const users = [{ user: 'domains-lord' as SystemUser, data: buildSystemData(), ids: DOMAINS_LORD_IDS }, { user: 'world-leaders' as SystemUser, data: buildLeadersData(), ids: LEADERS_IDS }, { user: 'world-companies' as SystemUser, data: buildCompaniesData(), ids: COMPANIES_IDS }]
+const users = [{ user: 'domains-lord' as SystemUser, data: buildSystemData(), ids: DOMAINS_LORD_IDS }, { user: 'world-leaders' as SystemUser, data: buildLeadersData(), ids: LEADERS_IDS }, { user: 'world-companies' as SystemUser, data: buildCompaniesData(), ids: COMPANIES_IDS }, ...BOARD_USERS.map((b) => ({ user: b.id as SystemUser, data: buildBoardData(b), ids: boardIds(b.prefix) }))]
 
-describe('the three system users, from their real data', () => {
+describe('the nine system users, from their real data', () => {
   it('every card belongs to exactly one user, ids never collide between users, and each card sits in a workspace of its own user', () => {
     const seen = new Map<string, SystemUser>()
     for (const u of users) {
-      expect(u.data.tree.cards).toBeGreaterThan(100)
+      expect(u.data.tree.cards).toBeGreaterThan(8)
       for (const w of u.data.tree.workspaces) for (const c of w.cards) {
         expect(systemUserOf({ id: c.id }), c.id).toBe(u.user); expect(seen.has(c.id), `${c.id} in two users`).toBe(false); seen.set(c.id, u.user)
         expect(systemUserOf({ id: u.ids.company(w.group) }), c.id).toBe(u.user); expect(systemUserOf({ id: u.ids.profile(w.group, c.domain) }), c.id).toBe(u.user)
       }
     }
-    expect(new Set(seen.values()).size).toBe(3)
+    expect(new Set(seen.values()).size).toBe(9)
   })
   it('a profile only has cards of its own workspace, and every workspace has an Observer of the same user', async () => {
     const stored = { companies: [] as Array<{ id: string }>, profiles: [] as Array<{ id: string; companyId: string; observer?: boolean }>, cards: [] as Array<{ id: string; companyId?: string; profileId?: string }> }

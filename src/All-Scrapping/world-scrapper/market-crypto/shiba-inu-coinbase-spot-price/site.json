@@ -1,0 +1,7 @@
+{
+  "name": "Shiba Inu: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/shiba-inu",
+  "kind": "api",
+  "ref": "spot:SHIB",
+  "use": "SHIB in US dollars on Coinbase"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine artificial intelligence",
+  "use": "English news articles about \"Ukraine artificial intelligence\", newest first (GDELT)"
+}

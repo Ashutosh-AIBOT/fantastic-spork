@@ -1,0 +1,7 @@
+{
+  "name": "Mexico gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico gaming esports",
+  "use": "English news articles about \"Mexico gaming esports\", newest first (GDELT)"
+}

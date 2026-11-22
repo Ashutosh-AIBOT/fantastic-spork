@@ -1,0 +1,7 @@
+{
+  "name": "BAE Systems United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BAE Systems United Kingdom",
+  "use": "English news articles about \"BAE Systems United Kingdom\", newest first (GDELT)"
+}

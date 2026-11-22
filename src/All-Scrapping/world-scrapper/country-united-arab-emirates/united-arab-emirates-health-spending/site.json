@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SH.XPD.CHEX.GD.ZS",
+  "use": "United Arab Emirates: health spending, World Bank (latest years)"
+}

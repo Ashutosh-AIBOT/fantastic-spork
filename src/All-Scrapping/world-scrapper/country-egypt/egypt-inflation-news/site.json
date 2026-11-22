@@ -1,0 +1,7 @@
+{
+  "name": "Egypt inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt inflation",
+  "use": "English news articles about \"Egypt inflation\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:NV.IND.TOTL.ZS",
+  "use": "Russia: industry share of the economy, World Bank (latest years)"
+}

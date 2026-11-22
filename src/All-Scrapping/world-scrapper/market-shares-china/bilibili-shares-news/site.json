@@ -1,0 +1,7 @@
+{
+  "name": "Bilibili shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bilibili shares",
+  "use": "English news articles about \"Bilibili shares\", newest first (GDELT)"
+}

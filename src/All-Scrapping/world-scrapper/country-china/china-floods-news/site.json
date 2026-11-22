@@ -1,0 +1,7 @@
+{
+  "name": "China floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China floods",
+  "use": "English news articles about \"China floods\", newest first (GDELT)"
+}

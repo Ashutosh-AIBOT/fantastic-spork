@@ -1,0 +1,7 @@
+{
+  "name": "Turkey electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey electricity",
+  "use": "English news articles about \"Turkey electricity\", newest first (GDELT)"
+}

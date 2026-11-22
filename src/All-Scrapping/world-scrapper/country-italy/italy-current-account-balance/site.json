@@ -1,0 +1,7 @@
+{
+  "name": "Italy: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:BN.CAB.XOKA.GD.ZS",
+  "use": "Italy: current account balance, World Bank (latest years)"
+}

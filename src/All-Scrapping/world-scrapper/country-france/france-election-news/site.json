@@ -1,0 +1,7 @@
+{
+  "name": "France election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France election",
+  "use": "English news articles about \"France election\", newest first (GDELT)"
+}

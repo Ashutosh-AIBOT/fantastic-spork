@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria corruption",
+  "use": "English news articles about \"Nigeria corruption\", newest first (GDELT)"
+}

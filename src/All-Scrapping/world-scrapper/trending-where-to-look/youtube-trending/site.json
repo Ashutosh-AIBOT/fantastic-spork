@@ -1,0 +1,7 @@
+{
+  "name": "YouTube Trending",
+  "url": "https://www.youtube.com/feed/trending",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

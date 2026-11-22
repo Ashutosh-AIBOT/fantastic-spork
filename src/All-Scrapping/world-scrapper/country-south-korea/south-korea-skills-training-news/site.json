@@ -1,0 +1,7 @@
+{
+  "name": "South Korea skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea skills training",
+  "use": "English news articles about \"South Korea skills training\", newest first (GDELT)"
+}

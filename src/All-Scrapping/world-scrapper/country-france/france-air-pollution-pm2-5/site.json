@@ -1,0 +1,7 @@
+{
+  "name": "France: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:EN.ATM.PM25.MC.M3",
+  "use": "France: air pollution (PM2.5), World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India Energy Week: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India Energy Week",
+  "use": "English news articles about \"India Energy Week\", newest first (GDELT)"
+}

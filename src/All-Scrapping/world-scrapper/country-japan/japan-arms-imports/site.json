@@ -1,0 +1,7 @@
+{
+  "name": "Japan: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:MS.MIL.MPRT.KD",
+  "use": "Japan: arms imports, World Bank (latest years)"
+}

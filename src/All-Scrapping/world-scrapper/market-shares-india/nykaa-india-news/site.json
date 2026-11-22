@@ -1,0 +1,7 @@
+{
+  "name": "Nykaa India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nykaa India",
+  "use": "English news articles about \"Nykaa India\", newest first (GDELT)"
+}

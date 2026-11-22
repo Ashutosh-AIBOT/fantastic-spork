@@ -1,0 +1,7 @@
+{
+  "name": "Turkey vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey vaccine",
+  "use": "English news articles about \"Turkey vaccine\", newest first (GDELT)"
+}

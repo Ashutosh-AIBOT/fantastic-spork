@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates protest",
+  "use": "English news articles about \"United Arab Emirates protest\", newest first (GDELT)"
+}

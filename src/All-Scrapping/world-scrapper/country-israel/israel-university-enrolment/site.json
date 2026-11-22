@@ -1,0 +1,7 @@
+{
+  "name": "Israel: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SE.TER.ENRR",
+  "use": "Israel: university enrolment, World Bank (latest years)"
+}

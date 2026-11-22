@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria budget",
+  "use": "English news articles about \"Nigeria budget\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: military",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:military",
+  "use": "English news articles about \"military\", newest first (GDELT)"
+}

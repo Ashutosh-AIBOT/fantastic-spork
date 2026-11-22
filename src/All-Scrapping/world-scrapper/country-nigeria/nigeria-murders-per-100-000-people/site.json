@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:VC.IHR.PSRC.P5",
+  "use": "Nigeria: murders per 100,000 people, World Bank (latest years)"
+}

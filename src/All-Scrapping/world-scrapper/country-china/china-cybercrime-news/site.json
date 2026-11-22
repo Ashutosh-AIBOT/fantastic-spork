@@ -1,0 +1,7 @@
+{
+  "name": "China cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China cybercrime",
+  "use": "English news articles about \"China cybercrime\", newest first (GDELT)"
+}

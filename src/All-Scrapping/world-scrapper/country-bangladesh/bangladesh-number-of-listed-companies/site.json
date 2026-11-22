@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:CM.MKT.LDOM.NO",
+  "use": "Bangladesh: number of listed companies, World Bank (latest years)"
+}

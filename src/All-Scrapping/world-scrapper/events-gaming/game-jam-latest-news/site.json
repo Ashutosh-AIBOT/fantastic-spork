@@ -1,0 +1,7 @@
+{
+  "name": "game jam: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:game jam",
+  "use": "English news articles about \"game jam\", newest first (GDELT)"
+}

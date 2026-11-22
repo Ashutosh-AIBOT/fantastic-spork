@@ -1,0 +1,7 @@
+{
+  "name": "SK Hynix South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SK Hynix South Korea",
+  "use": "English news articles about \"SK Hynix South Korea\", newest first (GDELT)"
+}

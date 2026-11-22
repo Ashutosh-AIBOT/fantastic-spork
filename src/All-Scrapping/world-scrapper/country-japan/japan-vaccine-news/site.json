@@ -1,0 +1,7 @@
+{
+  "name": "Japan vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan vaccine",
+  "use": "English news articles about \"Japan vaccine\", newest first (GDELT)"
+}

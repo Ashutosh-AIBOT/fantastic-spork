@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates alliance",
+  "use": "English news articles about \"United Arab Emirates alliance\", newest first (GDELT)"
+}

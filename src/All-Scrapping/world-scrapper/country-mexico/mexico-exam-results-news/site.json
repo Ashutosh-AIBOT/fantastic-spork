@@ -1,0 +1,7 @@
+{
+  "name": "Mexico exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico exam results",
+  "use": "English news articles about \"Mexico exam results\", newest first (GDELT)"
+}

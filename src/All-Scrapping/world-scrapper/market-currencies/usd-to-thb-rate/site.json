@@ -1,0 +1,7 @@
+{
+  "name": "USD to THB: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:USD:THB",
+  "use": "1 USD in THB, European Central Bank reference rate (daily)"
+}

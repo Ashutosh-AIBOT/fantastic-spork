@@ -1,0 +1,7 @@
+{
+  "name": "Israel murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel murder",
+  "use": "English news articles about \"Israel murder\", newest first (GDELT)"
+}

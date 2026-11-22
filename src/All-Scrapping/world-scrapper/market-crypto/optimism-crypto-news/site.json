@@ -1,0 +1,7 @@
+{
+  "name": "Optimism crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Optimism crypto",
+  "use": "English news articles about \"Optimism crypto\", newest first (GDELT)"
+}

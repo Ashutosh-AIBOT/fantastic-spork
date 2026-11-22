@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:TX.VAL.MRCH.CD.WT",
+  "use": "Ukraine: goods exported, World Bank (latest years)"
+}

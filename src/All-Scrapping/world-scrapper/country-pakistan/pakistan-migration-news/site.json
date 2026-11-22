@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan migration",
+  "use": "English news articles about \"Pakistan migration\", newest first (GDELT)"
+}

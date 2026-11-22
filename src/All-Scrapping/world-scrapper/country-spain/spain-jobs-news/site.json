@@ -1,0 +1,7 @@
+{
+  "name": "Spain jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain jobs",
+  "use": "English news articles about \"Spain jobs\", newest first (GDELT)"
+}

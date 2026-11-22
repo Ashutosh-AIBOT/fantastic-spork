@@ -1,0 +1,7 @@
+{
+  "name": "Coinbase shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coinbase shares",
+  "use": "English news articles about \"Coinbase shares\", newest first (GDELT)"
+}

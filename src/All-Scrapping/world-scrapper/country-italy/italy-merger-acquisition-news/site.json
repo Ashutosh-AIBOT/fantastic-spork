@@ -1,0 +1,7 @@
+{
+  "name": "Italy merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy merger acquisition",
+  "use": "English news articles about \"Italy merger acquisition\", newest first (GDELT)"
+}

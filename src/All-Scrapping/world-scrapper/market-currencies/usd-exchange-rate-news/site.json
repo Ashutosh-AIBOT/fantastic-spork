@@ -1,0 +1,7 @@
+{
+  "name": "USD exchange rate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:USD exchange rate",
+  "use": "English news articles about \"USD exchange rate\", newest first (GDELT)"
+}

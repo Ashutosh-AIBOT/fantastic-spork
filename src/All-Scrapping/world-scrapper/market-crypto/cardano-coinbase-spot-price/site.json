@@ -1,0 +1,7 @@
+{
+  "name": "Cardano: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/cardano",
+  "kind": "api",
+  "ref": "spot:ADA",
+  "use": "ADA in US dollars on Coinbase"
+}

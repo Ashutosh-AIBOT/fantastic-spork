@@ -1,0 +1,7 @@
+{
+  "name": "Salesforce on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Salesforce",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

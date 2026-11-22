@@ -1,0 +1,7 @@
+{
+  "name": "Injective INJ price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Injective INJ price",
+  "use": "English news articles about \"Injective INJ price\", newest first (GDELT)"
+}

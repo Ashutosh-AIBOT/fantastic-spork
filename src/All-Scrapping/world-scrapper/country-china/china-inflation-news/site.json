@@ -1,0 +1,7 @@
+{
+  "name": "China inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China inflation",
+  "use": "English news articles about \"China inflation\", newest first (GDELT)"
+}

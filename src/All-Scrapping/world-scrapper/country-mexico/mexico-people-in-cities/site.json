@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.URB.TOTL.IN.ZS",
+  "use": "Mexico: people in cities, World Bank (latest years)"
+}

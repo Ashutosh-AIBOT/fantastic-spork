@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:BN.CAB.XOKA.GD.ZS",
+  "use": "Indonesia: current account balance, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:NE.EXP.GNFS.ZS",
+  "use": "Singapore: exports as a share of GDP, World Bank (latest years)"
+}

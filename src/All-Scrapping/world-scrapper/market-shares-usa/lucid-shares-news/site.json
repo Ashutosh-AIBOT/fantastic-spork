@@ -1,0 +1,7 @@
+{
+  "name": "Lucid shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lucid shares",
+  "use": "English news articles about \"Lucid shares\", newest first (GDELT)"
+}

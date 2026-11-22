@@ -1,0 +1,7 @@
+{
+  "name": "Japan protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan protest",
+  "use": "English news articles about \"Japan protest\", newest first (GDELT)"
+}

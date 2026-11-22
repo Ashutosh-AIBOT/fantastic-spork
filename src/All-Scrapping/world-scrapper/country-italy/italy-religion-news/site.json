@@ -1,0 +1,7 @@
+{
+  "name": "Italy religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy religion",
+  "use": "English news articles about \"Italy religion\", newest first (GDELT)"
+}

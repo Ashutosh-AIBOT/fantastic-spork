@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SH.STA.SMSS.ZS",
+  "use": "Mexico: people with safe sanitation, World Bank (latest years)"
+}

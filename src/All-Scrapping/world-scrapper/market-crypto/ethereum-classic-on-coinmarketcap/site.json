@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum Classic on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/ethereum-classic/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

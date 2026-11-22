@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SL.TLF.CACT.ZS",
+  "use": "South Africa: people working or looking for work, World Bank (latest years)"
+}

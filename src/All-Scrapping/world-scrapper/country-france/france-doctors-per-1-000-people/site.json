@@ -1,0 +1,7 @@
+{
+  "name": "France: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SH.MED.PHYS.ZS",
+  "use": "France: doctors per 1,000 people, World Bank (latest years)"
+}

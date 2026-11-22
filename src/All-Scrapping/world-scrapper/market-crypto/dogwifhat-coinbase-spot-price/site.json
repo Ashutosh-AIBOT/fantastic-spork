@@ -1,0 +1,7 @@
+{
+  "name": "dogwifhat: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/dogwifhat",
+  "kind": "api",
+  "ref": "spot:WIF",
+  "use": "WIF in US dollars on Coinbase"
+}

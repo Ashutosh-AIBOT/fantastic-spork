@@ -1,0 +1,7 @@
+{
+  "name": "France parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France parliament",
+  "use": "English news articles about \"France parliament\", newest first (GDELT)"
+}

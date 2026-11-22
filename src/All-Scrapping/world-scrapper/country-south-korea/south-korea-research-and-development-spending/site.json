@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:GB.XPD.RSDV.GD.ZS",
+  "use": "South Korea: research and development spending, World Bank (latest years)"
+}

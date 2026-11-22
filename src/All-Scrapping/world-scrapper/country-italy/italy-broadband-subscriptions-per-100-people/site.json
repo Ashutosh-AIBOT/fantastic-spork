@@ -1,0 +1,7 @@
+{
+  "name": "Italy: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:IT.NET.BBND.P2",
+  "use": "Italy: broadband subscriptions per 100 people, World Bank (latest years)"
+}

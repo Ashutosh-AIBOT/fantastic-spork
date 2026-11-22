@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SP.DYN.TFRT.IN",
+  "use": "Ukraine: children per woman, World Bank (latest years)"
+}

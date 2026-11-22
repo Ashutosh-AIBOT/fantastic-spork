@@ -1,0 +1,7 @@
+{
+  "name": "South Korea tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea tourism",
+  "use": "English news articles about \"South Korea tourism\", newest first (GDELT)"
+}

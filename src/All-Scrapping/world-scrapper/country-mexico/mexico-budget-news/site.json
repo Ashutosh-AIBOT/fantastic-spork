@@ -1,0 +1,7 @@
+{
+  "name": "Mexico budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico budget",
+  "use": "English news articles about \"Mexico budget\", newest first (GDELT)"
+}

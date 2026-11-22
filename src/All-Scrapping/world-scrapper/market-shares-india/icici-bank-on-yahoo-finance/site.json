@@ -1,0 +1,7 @@
+{
+  "name": "ICICI Bank on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/ICICIBANK",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

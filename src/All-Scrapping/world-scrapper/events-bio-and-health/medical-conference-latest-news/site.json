@@ -1,0 +1,7 @@
+{
+  "name": "medical conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:medical conference",
+  "use": "English news articles about \"medical conference\", newest first (GDELT)"
+}

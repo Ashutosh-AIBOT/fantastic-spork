@@ -1,0 +1,7 @@
+{
+  "name": "Canada breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada breaking news",
+  "use": "English news articles about \"Canada breaking news\", newest first (GDELT)"
+}

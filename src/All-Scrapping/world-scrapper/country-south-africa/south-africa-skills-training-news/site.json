@@ -1,0 +1,7 @@
+{
+  "name": "South Africa skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa skills training",
+  "use": "English news articles about \"South Africa skills training\", newest first (GDELT)"
+}

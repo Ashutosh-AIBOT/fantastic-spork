@@ -1,0 +1,7 @@
+{
+  "name": "NCSoft shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NCSoft shares",
+  "use": "English news articles about \"NCSoft shares\", newest first (GDELT)"
+}

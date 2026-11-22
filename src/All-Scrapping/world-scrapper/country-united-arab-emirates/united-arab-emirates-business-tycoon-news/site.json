@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates business tycoon",
+  "use": "English news articles about \"United Arab Emirates business tycoon\", newest first (GDELT)"
+}

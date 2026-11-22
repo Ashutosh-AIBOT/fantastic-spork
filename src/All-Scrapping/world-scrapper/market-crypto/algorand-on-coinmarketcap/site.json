@@ -1,0 +1,7 @@
+{
+  "name": "Algorand on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/algorand/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

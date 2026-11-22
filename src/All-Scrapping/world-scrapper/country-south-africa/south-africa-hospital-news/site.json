@@ -1,0 +1,7 @@
+{
+  "name": "South Africa hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa hospital",
+  "use": "English news articles about \"South Africa hospital\", newest first (GDELT)"
+}

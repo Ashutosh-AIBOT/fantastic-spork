@@ -1,0 +1,7 @@
+{
+  "name": "United States: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SH.STA.SMSS.ZS",
+  "use": "United States: people with safe sanitation, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel shortage",
+  "use": "English news articles about \"Israel shortage\", newest first (GDELT)"
+}

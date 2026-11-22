@@ -1,0 +1,7 @@
+{
+  "name": "Italy layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy layoffs",
+  "use": "English news articles about \"Italy layoffs\", newest first (GDELT)"
+}

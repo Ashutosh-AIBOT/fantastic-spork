@@ -1,0 +1,7 @@
+{
+  "name": "HDFC Bank India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HDFC Bank India",
+  "use": "English news articles about \"HDFC Bank India\", newest first (GDELT)"
+}

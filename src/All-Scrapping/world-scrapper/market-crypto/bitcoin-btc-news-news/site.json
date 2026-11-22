@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin BTC news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bitcoin BTC news",
+  "use": "English news articles about \"Bitcoin BTC news\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Nissan shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nissan shares",
+  "use": "English news articles about \"Nissan shares\", newest first (GDELT)"
+}

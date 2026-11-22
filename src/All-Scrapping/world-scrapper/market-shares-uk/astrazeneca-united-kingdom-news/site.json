@@ -1,0 +1,7 @@
+{
+  "name": "AstraZeneca United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AstraZeneca United Kingdom",
+  "use": "English news articles about \"AstraZeneca United Kingdom\", newest first (GDELT)"
+}

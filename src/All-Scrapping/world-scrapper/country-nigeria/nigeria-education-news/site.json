@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria education",
+  "use": "English news articles about \"Nigeria education\", newest first (GDELT)"
+}

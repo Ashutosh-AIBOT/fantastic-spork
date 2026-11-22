@@ -1,0 +1,7 @@
+{
+  "name": "rice export: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:rice export",
+  "use": "English news articles about \"rice export\", newest first (GDELT)"
+}

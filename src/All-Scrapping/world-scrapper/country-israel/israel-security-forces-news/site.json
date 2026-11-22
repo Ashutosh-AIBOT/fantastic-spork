@@ -1,0 +1,7 @@
+{
+  "name": "Israel security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel security forces",
+  "use": "English news articles about \"Israel security forces\", newest first (GDELT)"
+}

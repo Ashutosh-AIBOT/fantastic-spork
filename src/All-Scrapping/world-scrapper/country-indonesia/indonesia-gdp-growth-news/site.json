@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia GDP growth",
+  "use": "English news articles about \"Indonesia GDP growth\", newest first (GDELT)"
+}

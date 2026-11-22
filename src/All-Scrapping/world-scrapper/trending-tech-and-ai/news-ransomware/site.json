@@ -1,0 +1,7 @@
+{
+  "name": "News: ransomware",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ransomware",
+  "use": "English news articles about \"ransomware\", newest first (GDELT)"
+}

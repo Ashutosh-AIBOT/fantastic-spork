@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:EN.ATM.CO2E.PC",
+  "use": "Singapore: carbon dioxide per person, World Bank (latest years)"
+}

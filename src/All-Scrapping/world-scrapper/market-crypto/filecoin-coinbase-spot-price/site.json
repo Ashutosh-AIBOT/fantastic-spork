@@ -1,0 +1,7 @@
+{
+  "name": "Filecoin: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/filecoin",
+  "kind": "api",
+  "ref": "spot:FIL",
+  "use": "FIL in US dollars on Coinbase"
+}

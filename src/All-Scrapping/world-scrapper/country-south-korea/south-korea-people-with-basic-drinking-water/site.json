@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SH.H2O.BASW.ZS",
+  "use": "South Korea: people with basic drinking water, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan sports",
+  "use": "English news articles about \"Pakistan sports\", newest first (GDELT)"
+}

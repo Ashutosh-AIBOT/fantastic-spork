@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:IC.TAX.TOTL.CP.ZS",
+  "use": "Ukraine: total tax rate of companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:MS.MIL.TOTL.P1",
+  "use": "South Africa: armed forces personnel, World Bank (latest years)"
+}

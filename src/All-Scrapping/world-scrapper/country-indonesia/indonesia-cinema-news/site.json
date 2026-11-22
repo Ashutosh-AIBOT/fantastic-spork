@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia cinema",
+  "use": "English news articles about \"Indonesia cinema\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia news today",
+  "use": "English news articles about \"Indonesia news today\", newest first (GDELT)"
+}

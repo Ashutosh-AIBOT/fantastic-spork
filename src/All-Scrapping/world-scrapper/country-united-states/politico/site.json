@@ -1,0 +1,7 @@
+{
+  "name": "Politico",
+  "url": "https://rss.politico.com/",
+  "kind": "feed",
+  "ref": "https://rss.politico.com/politics-news.xml",
+  "use": "Politico: the latest posts (feed)"
+}

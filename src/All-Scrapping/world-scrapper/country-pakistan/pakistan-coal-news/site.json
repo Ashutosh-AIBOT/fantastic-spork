@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan coal",
+  "use": "English news articles about \"Pakistan coal\", newest first (GDELT)"
+}

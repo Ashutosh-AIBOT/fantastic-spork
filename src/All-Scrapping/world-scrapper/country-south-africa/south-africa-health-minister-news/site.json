@@ -1,0 +1,7 @@
+{
+  "name": "South Africa health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa health minister",
+  "use": "English news articles about \"South Africa health minister\", newest first (GDELT)"
+}

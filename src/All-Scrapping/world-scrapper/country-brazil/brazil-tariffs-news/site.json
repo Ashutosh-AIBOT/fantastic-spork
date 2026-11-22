@@ -1,0 +1,7 @@
+{
+  "name": "Brazil tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil tariffs",
+  "use": "English news articles about \"Brazil tariffs\", newest first (GDELT)"
+}

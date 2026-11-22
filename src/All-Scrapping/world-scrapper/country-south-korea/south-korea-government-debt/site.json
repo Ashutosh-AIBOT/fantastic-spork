@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:GC.DOD.TOTL.GD.ZS",
+  "use": "South Korea: government debt, World Bank (latest years)"
+}

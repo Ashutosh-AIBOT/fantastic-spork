@@ -1,0 +1,7 @@
+{
+  "name": "China: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:VC.BTL.DEAT",
+  "use": "China: deaths in battles, World Bank (latest years)"
+}

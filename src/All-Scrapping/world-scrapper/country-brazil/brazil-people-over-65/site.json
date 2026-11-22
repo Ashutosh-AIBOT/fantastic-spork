@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.POP.65UP.TO.ZS",
+  "use": "Brazil: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt skills training",
+  "use": "English news articles about \"Egypt skills training\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:NY.GDP.MKTP.KD.ZG",
+  "use": "Brazil: GDP growth, World Bank (latest years)"
+}

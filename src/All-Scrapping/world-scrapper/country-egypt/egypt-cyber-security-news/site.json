@@ -1,0 +1,7 @@
+{
+  "name": "Egypt cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt cyber security",
+  "use": "English news articles about \"Egypt cyber security\", newest first (GDELT)"
+}

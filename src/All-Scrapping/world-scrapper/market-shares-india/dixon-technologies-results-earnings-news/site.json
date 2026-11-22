@@ -1,0 +1,7 @@
+{
+  "name": "Dixon Technologies results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dixon Technologies results earnings",
+  "use": "English news articles about \"Dixon Technologies results earnings\", newest first (GDELT)"
+}

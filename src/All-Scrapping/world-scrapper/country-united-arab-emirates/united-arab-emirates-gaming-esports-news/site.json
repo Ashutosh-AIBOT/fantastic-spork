@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates gaming esports",
+  "use": "English news articles about \"United Arab Emirates gaming esports\", newest first (GDELT)"
+}

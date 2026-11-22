@@ -1,0 +1,7 @@
+{
+  "name": "Dai crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dai crypto",
+  "use": "English news articles about \"Dai crypto\", newest first (GDELT)"
+}

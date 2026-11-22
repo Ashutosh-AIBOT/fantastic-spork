@@ -1,0 +1,7 @@
+{
+  "name": "Maker: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/maker",
+  "kind": "api",
+  "ref": "spot:MKR",
+  "use": "MKR in US dollars on Coinbase"
+}

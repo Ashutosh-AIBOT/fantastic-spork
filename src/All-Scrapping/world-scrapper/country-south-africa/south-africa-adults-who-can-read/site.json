@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SE.ADT.LITR.ZS",
+  "use": "South Africa: adults who can read, World Bank (latest years)"
+}

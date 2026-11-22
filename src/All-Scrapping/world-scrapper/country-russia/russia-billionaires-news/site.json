@@ -1,0 +1,7 @@
+{
+  "name": "Russia billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia billionaires",
+  "use": "English news articles about \"Russia billionaires\", newest first (GDELT)"
+}

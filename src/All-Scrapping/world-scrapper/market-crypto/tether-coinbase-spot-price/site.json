@@ -1,0 +1,7 @@
+{
+  "name": "Tether: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/tether",
+  "kind": "api",
+  "ref": "spot:USDT",
+  "use": "USDT in US dollars on Coinbase"
+}

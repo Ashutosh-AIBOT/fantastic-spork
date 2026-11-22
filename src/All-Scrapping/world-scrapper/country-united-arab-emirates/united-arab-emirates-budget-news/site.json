@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates budget",
+  "use": "English news articles about \"United Arab Emirates budget\", newest first (GDELT)"
+}

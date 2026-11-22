@@ -1,0 +1,7 @@
+{
+  "name": "News: World Cup",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:World Cup",
+  "use": "English news articles about \"World Cup\", newest first (GDELT)"
+}

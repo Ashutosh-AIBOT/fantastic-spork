@@ -1,0 +1,7 @@
+{
+  "name": "Treasury yields: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Treasury yields",
+  "use": "English news articles about \"Treasury yields\", newest first (GDELT)"
+}

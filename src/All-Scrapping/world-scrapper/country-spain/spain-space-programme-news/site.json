@@ -1,0 +1,7 @@
+{
+  "name": "Spain space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain space programme",
+  "use": "English news articles about \"Spain space programme\", newest first (GDELT)"
+}

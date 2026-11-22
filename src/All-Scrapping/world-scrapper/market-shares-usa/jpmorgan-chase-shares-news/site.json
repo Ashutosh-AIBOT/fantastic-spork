@@ -1,0 +1,7 @@
+{
+  "name": "JPMorgan Chase shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JPMorgan Chase shares",
+  "use": "English news articles about \"JPMorgan Chase shares\", newest first (GDELT)"
+}

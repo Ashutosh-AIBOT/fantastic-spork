@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh medicine drugs",
+  "use": "English news articles about \"Bangladesh medicine drugs\", newest first (GDELT)"
+}

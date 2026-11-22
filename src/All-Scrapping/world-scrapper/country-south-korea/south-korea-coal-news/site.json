@@ -1,0 +1,7 @@
+{
+  "name": "South Korea coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea coal",
+  "use": "English news articles about \"South Korea coal\", newest first (GDELT)"
+}

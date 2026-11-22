@@ -1,0 +1,7 @@
+{
+  "name": "MarketWatch Market Pulse",
+  "url": "https://feeds.content.dowjones.io/",
+  "kind": "feed",
+  "ref": "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
+  "use": "MarketWatch Market Pulse: the latest posts (feed)"
+}

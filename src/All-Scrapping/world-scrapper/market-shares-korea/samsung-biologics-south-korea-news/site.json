@@ -1,0 +1,7 @@
+{
+  "name": "Samsung Biologics South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Samsung Biologics South Korea",
+  "use": "English news articles about \"Samsung Biologics South Korea\", newest first (GDELT)"
+}

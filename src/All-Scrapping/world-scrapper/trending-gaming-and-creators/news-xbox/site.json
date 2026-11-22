@@ -1,0 +1,7 @@
+{
+  "name": "News: Xbox",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Xbox",
+  "use": "English news articles about \"Xbox\", newest first (GDELT)"
+}

@@ -14,6 +14,7 @@ import { probePageFromEnv } from './page-probe'
 import { leaderLoader } from '../../All-Scrapping/shared-leader-readers'
 import { jobLoader } from '../../All-Scrapping/jobs-scrapper/shared-job-readers'
 import { leadLoader } from '../../All-Scrapping/leads-scrapper/shared-lead-readers'
+import { boardLoader } from '../../All-Scrapping/shared-board-readers'
 import { openKvAt } from '../storage/sqlite-kv'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
@@ -21,7 +22,7 @@ import { traceHub } from '../trace'
 
 const loaders: Record<string, () => Promise<unknown>> = { ...sourceSites, ...jobSites }
 /** The reader of a website: its own module, or (the researched cards of a World Leaders person) one made from its id. */
-const loaderOf = (id: string): (() => Promise<unknown>) | undefined => loaders[id] ?? leaderLoader(id) ?? jobLoader(id) ?? leadLoader(id)
+const loaderOf = (id: string): (() => Promise<unknown>) | undefined => loaders[id] ?? leaderLoader(id) ?? jobLoader(id) ?? leadLoader(id) ?? boardLoader(id)
 const FEEDS = new Set(['weworkremotely', 'arxiv-org', 'himalayas'])
 /** How a site is read: a feed, a public API, or its server-rendered listing page. */
 const RUNG = (id: string): 'api' | 'feed' | 'listing' | 'browser' => (FEEDS.has(id) ? 'feed' : id === 'naukri' ? 'browser' : id === 'internshala' ? 'listing' : 'api')

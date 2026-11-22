@@ -1,0 +1,7 @@
+{
+  "name": "Turkey religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey religion",
+  "use": "English news articles about \"Turkey religion\", newest first (GDELT)"
+}

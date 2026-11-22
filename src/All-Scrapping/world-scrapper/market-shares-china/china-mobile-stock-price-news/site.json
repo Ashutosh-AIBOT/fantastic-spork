@@ -1,0 +1,7 @@
+{
+  "name": "China Mobile stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China Mobile stock price",
+  "use": "English news articles about \"China Mobile stock price\", newest first (GDELT)"
+}

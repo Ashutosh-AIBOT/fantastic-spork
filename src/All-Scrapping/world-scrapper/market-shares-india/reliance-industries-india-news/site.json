@@ -1,0 +1,7 @@
+{
+  "name": "Reliance Industries India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Reliance Industries India",
+  "use": "English news articles about \"Reliance Industries India\", newest first (GDELT)"
+}

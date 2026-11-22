@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan terror attack",
+  "use": "English news articles about \"Pakistan terror attack\", newest first (GDELT)"
+}

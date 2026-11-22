@@ -1,0 +1,7 @@
+{
+  "name": "United States digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States digital economy",
+  "use": "English news articles about \"United States digital economy\", newest first (GDELT)"
+}

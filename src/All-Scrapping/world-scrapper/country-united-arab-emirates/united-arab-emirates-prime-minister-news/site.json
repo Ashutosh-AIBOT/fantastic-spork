@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates prime minister",
+  "use": "English news articles about \"United Arab Emirates prime minister\", newest first (GDELT)"
+}

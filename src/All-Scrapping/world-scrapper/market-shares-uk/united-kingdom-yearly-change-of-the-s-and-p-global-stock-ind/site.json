@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:CM.MKT.INDX.ZG",
+  "use": "United Kingdom, World Bank: yearly change of the S&P Global stock index"
+}

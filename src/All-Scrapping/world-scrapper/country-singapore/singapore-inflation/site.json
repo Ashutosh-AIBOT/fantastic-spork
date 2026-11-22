@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:FP.CPI.TOTL.ZG",
+  "use": "Singapore: inflation, World Bank (latest years)"
+}

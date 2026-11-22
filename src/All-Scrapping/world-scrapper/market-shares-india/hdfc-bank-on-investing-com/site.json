@@ -1,0 +1,7 @@
+{
+  "name": "HDFC Bank on Investing.com",
+  "url": "https://www.investing.com/search/?q=HDFC%20Bank",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

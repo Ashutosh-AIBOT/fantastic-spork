@@ -1,0 +1,7 @@
+{
+  "name": "Japan: value of shares traded as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.TRAD.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:CM.MKT.TRAD.GD.ZS",
+  "use": "Japan, World Bank: value of shares traded as a share of GDP"
+}

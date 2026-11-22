@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria water crisis",
+  "use": "English news articles about \"Nigeria water crisis\", newest first (GDELT)"
+}

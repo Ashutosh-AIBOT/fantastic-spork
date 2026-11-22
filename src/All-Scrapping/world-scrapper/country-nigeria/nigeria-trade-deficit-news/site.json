@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria trade deficit",
+  "use": "English news articles about \"Nigeria trade deficit\", newest first (GDELT)"
+}

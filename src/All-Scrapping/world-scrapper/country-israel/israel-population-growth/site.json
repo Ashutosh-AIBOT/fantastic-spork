@@ -1,0 +1,7 @@
+{
+  "name": "Israel: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.POP.GROW",
+  "use": "Israel: population growth, World Bank (latest years)"
+}

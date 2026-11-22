@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom diplomacy",
+  "use": "English news articles about \"United Kingdom diplomacy\", newest first (GDELT)"
+}

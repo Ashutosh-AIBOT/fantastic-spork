@@ -1,0 +1,7 @@
+{
+  "name": "United States: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SL.UEM.1524.ZS",
+  "use": "United States: youth unemployment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia jobs",
+  "use": "English news articles about \"Saudi Arabia jobs\", newest first (GDELT)"
+}

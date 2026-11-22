@@ -1,0 +1,7 @@
+{
+  "name": "IGN",
+  "url": "https://feeds.feedburner.com/",
+  "kind": "feed",
+  "ref": "https://feeds.feedburner.com/ign/all",
+  "use": "IGN: the latest posts (feed)"
+}

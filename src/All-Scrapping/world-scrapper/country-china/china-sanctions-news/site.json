@@ -1,0 +1,7 @@
+{
+  "name": "China sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China sanctions",
+  "use": "English news articles about \"China sanctions\", newest first (GDELT)"
+}

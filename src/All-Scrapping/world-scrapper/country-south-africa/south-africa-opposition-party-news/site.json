@@ -1,0 +1,7 @@
+{
+  "name": "South Africa opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa opposition party",
+  "use": "English news articles about \"South Africa opposition party\", newest first (GDELT)"
+}

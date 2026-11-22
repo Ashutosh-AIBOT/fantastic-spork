@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:NY.GNP.PCAP.CD",
+  "use": "Mexico: income per person, World Bank (latest years)"
+}

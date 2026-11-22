@@ -1,0 +1,7 @@
+{
+  "name": "stock market crash: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:stock market crash",
+  "use": "English news articles about \"stock market crash\", newest first (GDELT)"
+}

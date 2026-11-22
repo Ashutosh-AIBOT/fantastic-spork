@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:MS.MIL.XPND.GD.ZS",
+  "use": "South Africa: military spending as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Sony Group stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sony Group stock price",
+  "use": "English news articles about \"Sony Group stock price\", newest first (GDELT)"
+}

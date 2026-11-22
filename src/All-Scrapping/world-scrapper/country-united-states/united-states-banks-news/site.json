@@ -1,0 +1,7 @@
+{
+  "name": "United States banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States banks",
+  "use": "English news articles about \"United States banks\", newest first (GDELT)"
+}

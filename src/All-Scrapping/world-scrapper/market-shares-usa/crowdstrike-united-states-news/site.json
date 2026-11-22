@@ -1,0 +1,7 @@
+{
+  "name": "CrowdStrike United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CrowdStrike United States",
+  "use": "English news articles about \"CrowdStrike United States\", newest first (GDELT)"
+}

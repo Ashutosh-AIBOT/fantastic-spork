@@ -1,0 +1,7 @@
+{
+  "name": "Ethena USDe USDE news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ethena USDe USDE news",
+  "use": "English news articles about \"Ethena USDe USDE news\", newest first (GDELT)"
+}

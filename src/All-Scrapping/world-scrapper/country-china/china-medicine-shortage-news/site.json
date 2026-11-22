@@ -1,0 +1,7 @@
+{
+  "name": "China medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China medicine shortage",
+  "use": "English news articles about \"China medicine shortage\", newest first (GDELT)"
+}

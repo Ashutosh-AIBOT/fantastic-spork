@@ -1,0 +1,7 @@
+{
+  "name": "Canada: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:CM.MKT.LCAP.CD",
+  "use": "Canada: value of listed companies, World Bank (latest years)"
+}

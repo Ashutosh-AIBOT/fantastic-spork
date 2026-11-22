@@ -1,0 +1,7 @@
+{
+  "name": "Canada drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada drug trafficking",
+  "use": "English news articles about \"Canada drug trafficking\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:MS.MIL.XPND.CD",
+  "use": "Spain: military spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt housing crisis",
+  "use": "English news articles about \"Egypt housing crisis\", newest first (GDELT)"
+}

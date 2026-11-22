@@ -1,0 +1,7 @@
+{
+  "name": "India: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SP.DYN.TFRT.IN",
+  "use": "India: children per woman, World Bank (latest years)"
+}

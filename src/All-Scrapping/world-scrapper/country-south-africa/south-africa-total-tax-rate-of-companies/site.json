@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:IC.TAX.TOTL.CP.ZS",
+  "use": "South Africa: total tax rate of companies, World Bank (latest years)"
+}

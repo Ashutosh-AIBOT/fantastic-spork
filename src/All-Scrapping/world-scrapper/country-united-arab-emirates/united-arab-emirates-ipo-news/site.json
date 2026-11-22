@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates IPO",
+  "use": "English news articles about \"United Arab Emirates IPO\", newest first (GDELT)"
+}

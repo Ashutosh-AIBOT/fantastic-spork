@@ -1,0 +1,7 @@
+{
+  "name": "Spain poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain poverty",
+  "use": "English news articles about \"Spain poverty\", newest first (GDELT)"
+}

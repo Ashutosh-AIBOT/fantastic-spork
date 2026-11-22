@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom housing crisis",
+  "use": "English news articles about \"United Kingdom housing crisis\", newest first (GDELT)"
+}

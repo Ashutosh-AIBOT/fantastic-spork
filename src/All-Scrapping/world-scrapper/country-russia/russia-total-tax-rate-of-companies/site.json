@@ -1,0 +1,7 @@
+{
+  "name": "Russia: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:IC.TAX.TOTL.CP.ZS",
+  "use": "Russia: total tax rate of companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India: value of shares traded as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.TRAD.GD.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:CM.MKT.TRAD.GD.ZS",
+  "use": "India, World Bank: value of shares traded as a share of GDP"
+}

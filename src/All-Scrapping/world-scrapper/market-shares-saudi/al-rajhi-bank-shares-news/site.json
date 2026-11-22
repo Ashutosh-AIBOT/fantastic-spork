@@ -1,0 +1,7 @@
+{
+  "name": "Al Rajhi Bank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Al Rajhi Bank shares",
+  "use": "English news articles about \"Al Rajhi Bank shares\", newest first (GDELT)"
+}

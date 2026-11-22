@@ -1,0 +1,7 @@
+{
+  "name": "South Africa trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa trade deal",
+  "use": "English news articles about \"South Africa trade deal\", newest first (GDELT)"
+}

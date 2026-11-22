@@ -1,0 +1,7 @@
+{
+  "name": "Canada government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada government",
+  "use": "English news articles about \"Canada government\", newest first (GDELT)"
+}

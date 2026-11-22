@@ -1,0 +1,7 @@
+{
+  "name": "Israel border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel border",
+  "use": "English news articles about \"Israel border\", newest first (GDELT)"
+}

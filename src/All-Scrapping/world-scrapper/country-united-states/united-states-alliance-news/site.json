@@ -1,0 +1,7 @@
+{
+  "name": "United States alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States alliance",
+  "use": "English news articles about \"United States alliance\", newest first (GDELT)"
+}

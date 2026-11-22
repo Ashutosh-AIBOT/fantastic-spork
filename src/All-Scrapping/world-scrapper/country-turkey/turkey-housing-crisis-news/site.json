@@ -1,0 +1,7 @@
+{
+  "name": "Turkey housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey housing crisis",
+  "use": "English news articles about \"Turkey housing crisis\", newest first (GDELT)"
+}

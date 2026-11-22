@@ -1,0 +1,7 @@
+{
+  "name": "Australia inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia inflation",
+  "use": "English news articles about \"Australia inflation\", newest first (GDELT)"
+}

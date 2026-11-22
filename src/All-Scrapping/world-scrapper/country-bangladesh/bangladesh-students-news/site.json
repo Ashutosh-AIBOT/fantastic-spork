@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh students",
+  "use": "English news articles about \"Bangladesh students\", newest first (GDELT)"
+}

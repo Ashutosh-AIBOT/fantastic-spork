@@ -1,0 +1,7 @@
+{
+  "name": "Hacker News: front page",
+  "url": "https://news.ycombinator.com/",
+  "kind": "api",
+  "ref": "trend:hn-front",
+  "use": "What the Hacker News community upvotes now (Hacker News search API)"
+}

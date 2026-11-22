@@ -1,0 +1,7 @@
+{
+  "name": "Canada robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada robbery theft",
+  "use": "English news articles about \"Canada robbery theft\", newest first (GDELT)"
+}

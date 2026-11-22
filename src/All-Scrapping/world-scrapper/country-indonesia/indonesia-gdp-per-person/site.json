@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:NY.GDP.PCAP.CD",
+  "use": "Indonesia: GDP per person, World Bank (latest years)"
+}

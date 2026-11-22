@@ -1,0 +1,7 @@
+{
+  "name": "United States vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States vaccine",
+  "use": "English news articles about \"United States vaccine\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Square Enix stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Square Enix stock price",
+  "use": "English news articles about \"Square Enix stock price\", newest first (GDELT)"
+}

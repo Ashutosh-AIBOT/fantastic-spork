@@ -1,0 +1,7 @@
+{
+  "name": "Germany: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:VC.IHR.PSRC.P5",
+  "use": "Germany: murders per 100,000 people, World Bank (latest years)"
+}

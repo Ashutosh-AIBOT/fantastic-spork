@@ -1,0 +1,7 @@
+{
+  "name": "Australia hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia hospital",
+  "use": "English news articles about \"Australia hospital\", newest first (GDELT)"
+}

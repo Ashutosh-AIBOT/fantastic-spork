@@ -1,0 +1,7 @@
+{
+  "name": "Mexico economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico economy",
+  "use": "English news articles about \"Mexico economy\", newest first (GDELT)"
+}

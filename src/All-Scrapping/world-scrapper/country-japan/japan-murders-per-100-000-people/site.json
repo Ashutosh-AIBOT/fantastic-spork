@@ -1,0 +1,7 @@
+{
+  "name": "Japan: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:VC.IHR.PSRC.P5",
+  "use": "Japan: murders per 100,000 people, World Bank (latest years)"
+}

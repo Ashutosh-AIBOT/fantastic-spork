@@ -1,0 +1,7 @@
+{
+  "name": "Canada jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada jobs",
+  "use": "English news articles about \"Canada jobs\", newest first (GDELT)"
+}

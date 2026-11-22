@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands drug trafficking",
+  "use": "English news articles about \"Netherlands drug trafficking\", newest first (GDELT)"
+}

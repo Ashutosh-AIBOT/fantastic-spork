@@ -1,0 +1,7 @@
+{
+  "name": "Toshiba shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Toshiba shares",
+  "use": "English news articles about \"Toshiba shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:AG.LND.FRST.ZS",
+  "use": "Japan: forest area, World Bank (latest years)"
+}

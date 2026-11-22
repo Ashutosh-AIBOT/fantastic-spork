@@ -1,0 +1,7 @@
+{
+  "name": "South Africa vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa vaccine",
+  "use": "English news articles about \"South Africa vaccine\", newest first (GDELT)"
+}

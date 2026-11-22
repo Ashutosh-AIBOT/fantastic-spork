@@ -1,0 +1,7 @@
+{
+  "name": "Keyence shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Keyence shares",
+  "use": "English news articles about \"Keyence shares\", newest first (GDELT)"
+}

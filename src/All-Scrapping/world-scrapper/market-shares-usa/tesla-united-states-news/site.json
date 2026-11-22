@@ -1,0 +1,7 @@
+{
+  "name": "Tesla United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesla United States",
+  "use": "English news articles about \"Tesla United States\", newest first (GDELT)"
+}

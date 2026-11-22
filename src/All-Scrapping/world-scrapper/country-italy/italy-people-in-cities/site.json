@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SP.URB.TOTL.IN.ZS",
+  "use": "Italy: people in cities, World Bank (latest years)"
+}

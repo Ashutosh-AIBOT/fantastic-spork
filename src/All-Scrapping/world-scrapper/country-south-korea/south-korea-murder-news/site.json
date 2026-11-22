@@ -1,0 +1,7 @@
+{
+  "name": "South Korea murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea murder",
+  "use": "English news articles about \"South Korea murder\", newest first (GDELT)"
+}

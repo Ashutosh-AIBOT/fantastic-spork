@@ -1,0 +1,7 @@
+{
+  "name": "Mexico GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico GDP growth",
+  "use": "English news articles about \"Mexico GDP growth\", newest first (GDELT)"
+}

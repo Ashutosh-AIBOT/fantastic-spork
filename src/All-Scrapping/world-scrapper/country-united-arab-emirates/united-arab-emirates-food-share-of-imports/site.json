@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:TM.VAL.FOOD.ZS.UN",
+  "use": "United Arab Emirates: food share of imports, World Bank (latest years)"
+}

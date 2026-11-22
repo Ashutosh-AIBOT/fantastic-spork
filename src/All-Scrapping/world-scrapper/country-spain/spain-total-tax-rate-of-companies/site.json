@@ -1,0 +1,7 @@
+{
+  "name": "Spain: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:IC.TAX.TOTL.CP.ZS",
+  "use": "Spain: total tax rate of companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: Instagram",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Instagram",
+  "use": "English news articles about \"Instagram\", newest first (GDELT)"
+}

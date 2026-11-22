@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom food shortage",
+  "use": "English news articles about \"United Kingdom food shortage\", newest first (GDELT)"
+}

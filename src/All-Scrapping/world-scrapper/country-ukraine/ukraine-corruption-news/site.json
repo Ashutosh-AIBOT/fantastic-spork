@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine corruption",
+  "use": "English news articles about \"Ukraine corruption\", newest first (GDELT)"
+}

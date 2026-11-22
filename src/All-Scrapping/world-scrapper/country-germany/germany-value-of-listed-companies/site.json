@@ -1,0 +1,7 @@
+{
+  "name": "Germany: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:CM.MKT.LCAP.CD",
+  "use": "Germany: value of listed companies, World Bank (latest years)"
+}

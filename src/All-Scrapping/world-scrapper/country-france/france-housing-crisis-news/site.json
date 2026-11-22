@@ -1,0 +1,7 @@
+{
+  "name": "France housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France housing crisis",
+  "use": "English news articles about \"France housing crisis\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil health",
+  "use": "English news articles about \"Brazil health\", newest first (GDELT)"
+}

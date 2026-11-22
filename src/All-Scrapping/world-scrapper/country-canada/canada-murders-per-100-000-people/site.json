@@ -1,0 +1,7 @@
+{
+  "name": "Canada: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:VC.IHR.PSRC.P5",
+  "use": "Canada: murders per 100,000 people, World Bank (latest years)"
+}

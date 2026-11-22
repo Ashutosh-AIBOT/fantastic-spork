@@ -1,0 +1,7 @@
+{
+  "name": "News: NVIDIA",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NVIDIA",
+  "use": "English news articles about \"NVIDIA\", newest first (GDELT)"
+}

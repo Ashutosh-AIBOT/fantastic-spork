@@ -1,0 +1,7 @@
+{
+  "name": "Japan: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:MS.MIL.XPND.CD",
+  "use": "Japan: military spending, World Bank (latest years)"
+}

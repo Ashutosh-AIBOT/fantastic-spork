@@ -1,0 +1,7 @@
+{
+  "name": "Mexico layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico layoffs hiring",
+  "use": "English news articles about \"Mexico layoffs hiring\", newest first (GDELT)"
+}

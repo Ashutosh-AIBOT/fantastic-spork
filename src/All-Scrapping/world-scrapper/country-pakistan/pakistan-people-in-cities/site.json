@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.URB.TOTL.IN.ZS",
+  "use": "Pakistan: people in cities, World Bank (latest years)"
+}

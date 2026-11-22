@@ -1,0 +1,7 @@
+{
+  "name": "Brazil oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil oil and gas",
+  "use": "English news articles about \"Brazil oil and gas\", newest first (GDELT)"
+}

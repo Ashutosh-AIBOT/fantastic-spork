@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:CM.MKT.LDOM.NO",
+  "use": "Mexico: number of listed companies, World Bank (latest years)"
+}

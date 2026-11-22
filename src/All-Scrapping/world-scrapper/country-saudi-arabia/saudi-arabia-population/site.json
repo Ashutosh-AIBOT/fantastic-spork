@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SP.POP.TOTL",
+  "use": "Saudi Arabia: population, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:IT.CEL.SETS.P2",
+  "use": "Egypt: mobile phones per 100 people, World Bank (latest years)"
+}

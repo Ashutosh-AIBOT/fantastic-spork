@@ -1,0 +1,7 @@
+{
+  "name": "France: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SE.TER.ENRR",
+  "use": "France: university enrolment, World Bank (latest years)"
+}

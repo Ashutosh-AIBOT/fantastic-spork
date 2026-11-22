@@ -1,0 +1,7 @@
+{
+  "name": "LG Energy Solution stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:LG Energy Solution stock price",
+  "use": "English news articles about \"LG Energy Solution stock price\", newest first (GDELT)"
+}

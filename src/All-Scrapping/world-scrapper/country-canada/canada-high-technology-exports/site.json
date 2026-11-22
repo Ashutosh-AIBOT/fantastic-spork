@@ -1,0 +1,7 @@
+{
+  "name": "Canada: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:TX.VAL.TECH.MF.ZS",
+  "use": "Canada: high-technology exports, World Bank (latest years)"
+}

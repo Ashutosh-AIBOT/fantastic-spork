@@ -1,0 +1,7 @@
+{
+  "name": "Turkey wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey wages",
+  "use": "English news articles about \"Turkey wages\", newest first (GDELT)"
+}

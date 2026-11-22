@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.DYN.TFRT.IN",
+  "use": "Mexico: children per woman, World Bank (latest years)"
+}

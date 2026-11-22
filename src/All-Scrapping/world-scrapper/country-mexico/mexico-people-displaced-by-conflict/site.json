@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:VC.IDP.NWCV",
+  "use": "Mexico: people displaced by conflict, World Bank (latest years)"
+}

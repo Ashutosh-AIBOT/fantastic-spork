@@ -1,0 +1,7 @@
+{
+  "name": "Italy health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy health minister",
+  "use": "English news articles about \"Italy health minister\", newest first (GDELT)"
+}

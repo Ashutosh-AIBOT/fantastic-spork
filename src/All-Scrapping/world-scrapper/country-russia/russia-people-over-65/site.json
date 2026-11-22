@@ -1,0 +1,7 @@
+{
+  "name": "Russia: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.POP.65UP.TO.ZS",
+  "use": "Russia: people over 65, World Bank (latest years)"
+}

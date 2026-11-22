@@ -1,0 +1,7 @@
+{
+  "name": "Spain president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain president",
+  "use": "English news articles about \"Spain president\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BAE Systems shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BAE Systems shares",
+  "use": "English news articles about \"BAE Systems shares\", newest first (GDELT)"
+}

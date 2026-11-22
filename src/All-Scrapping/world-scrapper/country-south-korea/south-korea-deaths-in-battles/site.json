@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:VC.BTL.DEAT",
+  "use": "South Korea: deaths in battles, World Bank (latest years)"
+}

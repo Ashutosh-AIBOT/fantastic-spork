@@ -1,0 +1,7 @@
+{
+  "name": "India: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SE.ADT.LITR.ZS",
+  "use": "India: adults who can read, World Bank (latest years)"
+}

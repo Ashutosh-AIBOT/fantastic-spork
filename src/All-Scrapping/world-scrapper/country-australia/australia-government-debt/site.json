@@ -1,0 +1,7 @@
+{
+  "name": "Australia: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:GC.DOD.TOTL.GD.ZS",
+  "use": "Australia: government debt, World Bank (latest years)"
+}

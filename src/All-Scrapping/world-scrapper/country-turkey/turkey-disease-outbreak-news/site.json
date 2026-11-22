@@ -1,0 +1,7 @@
+{
+  "name": "Turkey disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey disease outbreak",
+  "use": "English news articles about \"Turkey disease outbreak\", newest first (GDELT)"
+}

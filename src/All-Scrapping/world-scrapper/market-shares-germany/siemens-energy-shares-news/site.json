@@ -1,0 +1,7 @@
+{
+  "name": "Siemens Energy shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Siemens Energy shares",
+  "use": "English news articles about \"Siemens Energy shares\", newest first (GDELT)"
+}

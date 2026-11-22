@@ -1,0 +1,7 @@
+{
+  "name": "Reliance Industries shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Reliance Industries shares",
+  "use": "English news articles about \"Reliance Industries shares\", newest first (GDELT)"
+}

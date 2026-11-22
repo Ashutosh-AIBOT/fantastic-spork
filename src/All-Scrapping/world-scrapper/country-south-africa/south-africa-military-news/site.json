@@ -1,0 +1,7 @@
+{
+  "name": "South Africa military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa military",
+  "use": "English news articles about \"South Africa military\", newest first (GDELT)"
+}

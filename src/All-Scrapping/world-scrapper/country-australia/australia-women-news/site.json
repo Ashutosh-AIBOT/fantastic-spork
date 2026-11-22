@@ -1,0 +1,7 @@
+{
+  "name": "Australia women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia women",
+  "use": "English news articles about \"Australia women\", newest first (GDELT)"
+}

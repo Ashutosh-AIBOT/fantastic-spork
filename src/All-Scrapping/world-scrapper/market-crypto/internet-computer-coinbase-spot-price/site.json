@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/internet-computer",
+  "kind": "api",
+  "ref": "spot:ICP",
+  "use": "ICP in US dollars on Coinbase"
+}

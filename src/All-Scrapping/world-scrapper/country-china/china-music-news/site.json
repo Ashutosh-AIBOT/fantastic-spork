@@ -1,0 +1,7 @@
+{
+  "name": "China music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China music",
+  "use": "English news articles about \"China music\", newest first (GDELT)"
+}

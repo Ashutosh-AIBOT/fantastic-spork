@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine president",
+  "use": "English news articles about \"Ukraine president\", newest first (GDELT)"
+}

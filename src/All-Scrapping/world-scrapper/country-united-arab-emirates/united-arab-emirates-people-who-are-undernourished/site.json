@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SN.ITK.DEFC.ZS",
+  "use": "United Arab Emirates: people who are undernourished, World Bank (latest years)"
+}

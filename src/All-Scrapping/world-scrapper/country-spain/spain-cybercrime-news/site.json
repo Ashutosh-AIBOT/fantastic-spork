@@ -1,0 +1,7 @@
+{
+  "name": "Spain cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain cybercrime",
+  "use": "English news articles about \"Spain cybercrime\", newest first (GDELT)"
+}

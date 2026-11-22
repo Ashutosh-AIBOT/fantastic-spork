@@ -1,0 +1,7 @@
+{
+  "name": "Italy supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy supply chain",
+  "use": "English news articles about \"Italy supply chain\", newest first (GDELT)"
+}

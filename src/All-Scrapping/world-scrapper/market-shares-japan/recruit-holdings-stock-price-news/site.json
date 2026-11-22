@@ -1,0 +1,7 @@
+{
+  "name": "Recruit Holdings stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Recruit Holdings stock price",
+  "use": "English news articles about \"Recruit Holdings stock price\", newest first (GDELT)"
+}

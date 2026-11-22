@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:EG.FEC.RNEW.ZS",
+  "use": "Indonesia: renewable share of energy, World Bank (latest years)"
+}

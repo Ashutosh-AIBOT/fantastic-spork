@@ -1,0 +1,7 @@
+{
+  "name": "Israel police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel police arrest",
+  "use": "English news articles about \"Israel police arrest\", newest first (GDELT)"
+}

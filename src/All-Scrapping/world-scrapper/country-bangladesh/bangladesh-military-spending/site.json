@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:MS.MIL.XPND.CD",
+  "use": "Bangladesh: military spending, World Bank (latest years)"
+}

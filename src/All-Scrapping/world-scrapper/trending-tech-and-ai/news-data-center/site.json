@@ -1,0 +1,7 @@
+{
+  "name": "News: data center",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:data center",
+  "use": "English news articles about \"data center\", newest first (GDELT)"
+}

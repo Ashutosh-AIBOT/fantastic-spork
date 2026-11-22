@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: general",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:general",
+  "use": "Upcoming general conferences with dates, city and call for papers (public tech-conferences data)"
+}

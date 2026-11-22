@@ -1,0 +1,7 @@
+{
+  "name": "France: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:VC.IHR.PSRC.P5",
+  "use": "France: murders per 100,000 people, World Bank (latest years)"
+}

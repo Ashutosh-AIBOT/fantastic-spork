@@ -1,0 +1,7 @@
+{
+  "name": "Israel gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel gaming esports",
+  "use": "English news articles about \"Israel gaming esports\", newest first (GDELT)"
+}

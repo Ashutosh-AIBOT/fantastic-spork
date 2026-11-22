@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SL.UEM.1524.ZS",
+  "use": "Saudi Arabia: youth unemployment, World Bank (latest years)"
+}

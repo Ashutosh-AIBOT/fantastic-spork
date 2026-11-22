@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:EG.ELC.ACCS.ZS",
+  "use": "Saudi Arabia: people with electricity, World Bank (latest years)"
+}

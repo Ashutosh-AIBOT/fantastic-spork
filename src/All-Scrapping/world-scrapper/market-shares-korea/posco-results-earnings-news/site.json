@@ -1,0 +1,7 @@
+{
+  "name": "POSCO results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:POSCO results earnings",
+  "use": "English news articles about \"POSCO results earnings\", newest first (GDELT)"
+}

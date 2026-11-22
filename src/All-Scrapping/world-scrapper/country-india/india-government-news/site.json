@@ -1,0 +1,7 @@
+{
+  "name": "India government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India government",
+  "use": "English news articles about \"India government\", newest first (GDELT)"
+}

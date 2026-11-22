@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:EN.ATM.CO2E.PC",
+  "use": "Egypt: carbon dioxide per person, World Bank (latest years)"
+}

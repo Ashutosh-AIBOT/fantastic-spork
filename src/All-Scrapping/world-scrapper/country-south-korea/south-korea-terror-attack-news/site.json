@@ -1,0 +1,7 @@
+{
+  "name": "South Korea terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea terror attack",
+  "use": "English news articles about \"South Korea terror attack\", newest first (GDELT)"
+}

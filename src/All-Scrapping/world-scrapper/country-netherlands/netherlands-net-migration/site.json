@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SM.POP.NETM",
+  "use": "Netherlands: net migration, World Bank (latest years)"
+}

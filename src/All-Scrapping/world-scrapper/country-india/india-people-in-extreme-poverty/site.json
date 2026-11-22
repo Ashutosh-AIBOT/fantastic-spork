@@ -1,0 +1,7 @@
+{
+  "name": "India: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SI.POV.DDAY",
+  "use": "India: people in extreme poverty, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey education",
+  "use": "English news articles about \"Turkey education\", newest first (GDELT)"
+}

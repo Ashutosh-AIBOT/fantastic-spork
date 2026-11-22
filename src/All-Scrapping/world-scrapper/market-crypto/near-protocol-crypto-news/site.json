@@ -1,0 +1,7 @@
+{
+  "name": "NEAR Protocol crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NEAR Protocol crypto",
+  "use": "English news articles about \"NEAR Protocol crypto\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Aptos: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/aptos",
+  "kind": "api",
+  "ref": "spot:APT",
+  "use": "APT in US dollars on Coinbase"
+}

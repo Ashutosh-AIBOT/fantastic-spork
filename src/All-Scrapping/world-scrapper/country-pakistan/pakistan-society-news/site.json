@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan society",
+  "use": "English news articles about \"Pakistan society\", newest first (GDELT)"
+}

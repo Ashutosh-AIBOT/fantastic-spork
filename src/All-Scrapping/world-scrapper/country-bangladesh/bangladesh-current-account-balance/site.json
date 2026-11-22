@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:BN.CAB.XOKA.GD.ZS",
+  "use": "Bangladesh: current account balance, World Bank (latest years)"
+}

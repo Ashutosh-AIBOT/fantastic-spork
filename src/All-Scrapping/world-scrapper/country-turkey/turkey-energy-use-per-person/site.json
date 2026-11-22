@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:EG.USE.PCAP.KG.OE",
+  "use": "Turkey: energy use per person, World Bank (latest years)"
+}

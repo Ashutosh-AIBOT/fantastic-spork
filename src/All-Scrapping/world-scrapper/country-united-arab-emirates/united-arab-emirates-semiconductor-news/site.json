@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates semiconductor",
+  "use": "English news articles about \"United Arab Emirates semiconductor\", newest first (GDELT)"
+}

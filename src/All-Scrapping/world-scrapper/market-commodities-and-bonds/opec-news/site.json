@@ -1,0 +1,7 @@
+{
+  "name": "OPEC: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:OPEC",
+  "use": "English news articles about \"OPEC\", newest first (GDELT)"
+}

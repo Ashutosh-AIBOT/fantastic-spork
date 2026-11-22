@@ -1,0 +1,7 @@
+{
+  "name": "Arbitrum crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Arbitrum crypto",
+  "use": "English news articles about \"Arbitrum crypto\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SP.URB.TOTL.IN.ZS",
+  "use": "Japan: people in cities, World Bank (latest years)"
+}

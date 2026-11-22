@@ -1,0 +1,7 @@
+{
+  "name": "India military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India military",
+  "use": "English news articles about \"India military\", newest first (GDELT)"
+}

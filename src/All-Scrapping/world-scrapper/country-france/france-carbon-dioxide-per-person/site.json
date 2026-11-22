@@ -1,0 +1,7 @@
+{
+  "name": "France: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:EN.ATM.CO2E.PC",
+  "use": "France: carbon dioxide per person, World Bank (latest years)"
+}

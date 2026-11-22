@@ -1,0 +1,7 @@
+{
+  "name": "BAE Systems results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BAE Systems results earnings",
+  "use": "English news articles about \"BAE Systems results earnings\", newest first (GDELT)"
+}

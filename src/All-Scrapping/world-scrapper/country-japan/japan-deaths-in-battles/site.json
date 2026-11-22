@@ -1,0 +1,7 @@
+{
+  "name": "Japan: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:VC.BTL.DEAT",
+  "use": "Japan: deaths in battles, World Bank (latest years)"
+}

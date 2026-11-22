@@ -1,0 +1,7 @@
+{
+  "name": "United States heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States heatwave",
+  "use": "English news articles about \"United States heatwave\", newest first (GDELT)"
+}

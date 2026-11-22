@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: listed companies value as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:CM.MKT.LCAP.GD.ZS",
+  "use": "South Korea, World Bank: listed companies value as a share of GDP"
+}

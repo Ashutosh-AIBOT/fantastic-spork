@@ -1,0 +1,7 @@
+{
+  "name": "Brazil banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil banks",
+  "use": "English news articles about \"Brazil banks\", newest first (GDELT)"
+}

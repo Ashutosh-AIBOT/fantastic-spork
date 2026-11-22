@@ -1,0 +1,7 @@
+{
+  "name": "India: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SE.TER.ENRR",
+  "use": "India: university enrolment, World Bank (latest years)"
+}

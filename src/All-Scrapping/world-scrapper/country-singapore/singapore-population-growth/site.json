@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SP.POP.GROW",
+  "use": "Singapore: population growth, World Bank (latest years)"
+}

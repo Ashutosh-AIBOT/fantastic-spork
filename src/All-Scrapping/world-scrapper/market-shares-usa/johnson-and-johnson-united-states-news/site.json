@@ -1,0 +1,7 @@
+{
+  "name": "Johnson and Johnson United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Johnson and Johnson United States",
+  "use": "English news articles about \"Johnson and Johnson United States\", newest first (GDELT)"
+}

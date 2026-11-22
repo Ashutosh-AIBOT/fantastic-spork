@@ -1,0 +1,7 @@
+{
+  "name": "Darktrace on Google Finance",
+  "url": "https://www.google.com/finance/?q=DARK",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

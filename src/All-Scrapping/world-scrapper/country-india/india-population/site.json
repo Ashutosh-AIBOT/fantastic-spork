@@ -1,0 +1,7 @@
+{
+  "name": "India: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SP.POP.TOTL",
+  "use": "India: population, World Bank (latest years)"
+}

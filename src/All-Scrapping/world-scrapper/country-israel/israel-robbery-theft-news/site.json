@@ -1,0 +1,7 @@
+{
+  "name": "Israel robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel robbery theft",
+  "use": "English news articles about \"Israel robbery theft\", newest first (GDELT)"
+}

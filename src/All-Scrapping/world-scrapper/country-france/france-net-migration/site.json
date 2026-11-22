@@ -1,0 +1,7 @@
+{
+  "name": "France: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SM.POP.NETM",
+  "use": "France: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:EN.ATM.CO2E.PC",
+  "use": "Turkey: carbon dioxide per person, World Bank (latest years)"
+}

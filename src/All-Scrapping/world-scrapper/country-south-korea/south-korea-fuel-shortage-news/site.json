@@ -1,0 +1,7 @@
+{
+  "name": "South Korea fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea fuel shortage",
+  "use": "English news articles about \"South Korea fuel shortage\", newest first (GDELT)"
+}

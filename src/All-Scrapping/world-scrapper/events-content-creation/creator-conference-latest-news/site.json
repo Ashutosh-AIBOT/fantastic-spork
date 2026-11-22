@@ -1,0 +1,7 @@
+{
+  "name": "creator conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:creator conference",
+  "use": "English news articles about \"creator conference\", newest first (GDELT)"
+}

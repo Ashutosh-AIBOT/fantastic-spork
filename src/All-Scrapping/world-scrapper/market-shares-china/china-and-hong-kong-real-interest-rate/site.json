@@ -1,0 +1,7 @@
+{
+  "name": "China and Hong Kong: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:FR.INR.RINR",
+  "use": "China and Hong Kong, World Bank: real interest rate"
+}

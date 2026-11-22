@@ -1,0 +1,7 @@
+{
+  "name": "Australia disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia disease outbreak",
+  "use": "English news articles about \"Australia disease outbreak\", newest first (GDELT)"
+}

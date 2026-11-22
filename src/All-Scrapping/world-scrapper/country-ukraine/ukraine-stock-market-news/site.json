@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine stock market",
+  "use": "English news articles about \"Ukraine stock market\", newest first (GDELT)"
+}

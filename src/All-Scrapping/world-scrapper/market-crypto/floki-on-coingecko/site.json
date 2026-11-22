@@ -1,0 +1,7 @@
+{
+  "name": "FLOKI on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=FLOKI",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

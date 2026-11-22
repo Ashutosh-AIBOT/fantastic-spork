@@ -1,0 +1,7 @@
+{
+  "name": "France: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:NE.IMP.GNFS.ZS",
+  "use": "France: imports as a share of GDP, World Bank (latest years)"
+}

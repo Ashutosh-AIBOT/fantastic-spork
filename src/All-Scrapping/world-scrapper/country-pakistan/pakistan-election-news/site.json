@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan election",
+  "use": "English news articles about \"Pakistan election\", newest first (GDELT)"
+}

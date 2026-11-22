@@ -1,0 +1,7 @@
+{
+  "name": "Oscars",
+  "url": "https://www.oscars.org/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: official event site: open it for dates, venue and tickets"
+}

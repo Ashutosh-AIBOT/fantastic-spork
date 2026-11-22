@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands minister announces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands minister announces",
+  "use": "English news articles about \"Netherlands minister announces\", newest first (GDELT)"
+}

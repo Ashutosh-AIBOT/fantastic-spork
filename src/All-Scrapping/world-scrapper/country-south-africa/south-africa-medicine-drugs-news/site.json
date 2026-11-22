@@ -1,0 +1,7 @@
+{
+  "name": "South Africa medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa medicine drugs",
+  "use": "English news articles about \"South Africa medicine drugs\", newest first (GDELT)"
+}

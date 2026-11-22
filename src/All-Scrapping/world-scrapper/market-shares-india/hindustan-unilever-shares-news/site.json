@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Unilever shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hindustan Unilever shares",
+  "use": "English news articles about \"Hindustan Unilever shares\", newest first (GDELT)"
+}

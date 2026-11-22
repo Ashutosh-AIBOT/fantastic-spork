@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh banks",
+  "use": "English news articles about \"Bangladesh banks\", newest first (GDELT)"
+}

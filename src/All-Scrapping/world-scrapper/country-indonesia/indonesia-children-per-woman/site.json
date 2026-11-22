@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.DYN.TFRT.IN",
+  "use": "Indonesia: children per woman, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Xiaomi results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Xiaomi results earnings",
+  "use": "English news articles about \"Xiaomi results earnings\", newest first (GDELT)"
+}

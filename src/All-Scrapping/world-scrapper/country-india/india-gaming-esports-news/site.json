@@ -1,0 +1,7 @@
+{
+  "name": "India gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India gaming esports",
+  "use": "English news articles about \"India gaming esports\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India space programme",
+  "use": "English news articles about \"India space programme\", newest first (GDELT)"
+}

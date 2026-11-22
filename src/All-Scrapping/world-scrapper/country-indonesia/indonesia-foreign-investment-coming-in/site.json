@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:BX.KLT.DINV.CD.WD",
+  "use": "Indonesia: foreign investment coming in, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "TikTok Discover",
+  "url": "https://www.tiktok.com/discover",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

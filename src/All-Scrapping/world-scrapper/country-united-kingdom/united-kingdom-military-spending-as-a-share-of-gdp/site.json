@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:MS.MIL.XPND.GD.ZS",
+  "use": "United Kingdom: military spending as a share of GDP, World Bank (latest years)"
+}

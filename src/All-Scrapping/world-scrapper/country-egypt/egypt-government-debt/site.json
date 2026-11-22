@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:GC.DOD.TOTL.GD.ZS",
+  "use": "Egypt: government debt, World Bank (latest years)"
+}

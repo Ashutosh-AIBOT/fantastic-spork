@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria cinema",
+  "use": "English news articles about \"Nigeria cinema\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "EUR to JPY: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:JPY",
+  "use": "1 EUR in JPY, European Central Bank reference rate (daily)"
+}

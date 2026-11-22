@@ -1,0 +1,7 @@
+{
+  "name": "Russia: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:TX.VAL.MANF.ZS.UN",
+  "use": "Russia: manufactured goods share of exports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa taxes",
+  "use": "English news articles about \"South Africa taxes\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Toshiba stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Toshiba stock price",
+  "use": "English news articles about \"Toshiba stock price\", newest first (GDELT)"
+}

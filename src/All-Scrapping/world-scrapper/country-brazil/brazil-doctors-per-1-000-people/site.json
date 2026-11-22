@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SH.MED.PHYS.ZS",
+  "use": "Brazil: doctors per 1,000 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China skills training",
+  "use": "English news articles about \"China skills training\", newest first (GDELT)"
+}

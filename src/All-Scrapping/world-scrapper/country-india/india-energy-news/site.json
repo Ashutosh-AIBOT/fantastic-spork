@@ -1,0 +1,7 @@
+{
+  "name": "India energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India energy",
+  "use": "English news articles about \"India energy\", newest first (GDELT)"
+}

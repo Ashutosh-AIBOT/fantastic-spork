@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:CM.MKT.LCAP.CD",
+  "use": "Nigeria: value of listed companies, World Bank (latest years)"
+}

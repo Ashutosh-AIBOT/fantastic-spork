@@ -1,0 +1,7 @@
+{
+  "name": "France strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France strike",
+  "use": "English news articles about \"France strike\", newest first (GDELT)"
+}

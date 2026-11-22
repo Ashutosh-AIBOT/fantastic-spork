@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands diplomacy",
+  "use": "English news articles about \"Netherlands diplomacy\", newest first (GDELT)"
+}

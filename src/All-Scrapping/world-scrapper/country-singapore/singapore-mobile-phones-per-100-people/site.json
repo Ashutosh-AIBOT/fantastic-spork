@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:IT.CEL.SETS.P2",
+  "use": "Singapore: mobile phones per 100 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BMW stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BMW stock price",
+  "use": "English news articles about \"BMW stock price\", newest first (GDELT)"
+}

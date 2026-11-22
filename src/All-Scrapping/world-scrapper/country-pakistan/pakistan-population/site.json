@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.POP.TOTL",
+  "use": "Pakistan: population, World Bank (latest years)"
+}

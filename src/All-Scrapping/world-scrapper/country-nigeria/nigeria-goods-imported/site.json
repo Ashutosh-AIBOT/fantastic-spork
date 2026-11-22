@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:TM.VAL.MRCH.CD.WT",
+  "use": "Nigeria: goods imported, World Bank (latest years)"
+}

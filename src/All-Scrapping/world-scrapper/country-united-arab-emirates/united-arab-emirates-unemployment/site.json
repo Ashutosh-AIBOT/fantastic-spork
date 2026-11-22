@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SL.UEM.TOTL.ZS",
+  "use": "United Arab Emirates: unemployment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan prime minister",
+  "use": "English news articles about \"Japan prime minister\", newest first (GDELT)"
+}

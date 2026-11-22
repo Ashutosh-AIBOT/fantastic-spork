@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.DYN.IMRT.IN",
+  "use": "Indonesia: baby deaths per 1,000 births, World Bank (latest years)"
+}

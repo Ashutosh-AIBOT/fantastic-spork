@@ -1,0 +1,7 @@
+{
+  "name": "Russia: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:NE.EXP.GNFS.ZS",
+  "use": "Russia: exports as a share of GDP, World Bank (latest years)"
+}

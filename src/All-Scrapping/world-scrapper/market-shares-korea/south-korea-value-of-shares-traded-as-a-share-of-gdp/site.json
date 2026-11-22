@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: value of shares traded as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.TRAD.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:CM.MKT.TRAD.GD.ZS",
+  "use": "South Korea, World Bank: value of shares traded as a share of GDP"
+}

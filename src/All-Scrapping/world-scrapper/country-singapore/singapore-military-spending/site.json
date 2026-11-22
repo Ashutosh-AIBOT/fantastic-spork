@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:MS.MIL.XPND.CD",
+  "use": "Singapore: military spending, World Bank (latest years)"
+}

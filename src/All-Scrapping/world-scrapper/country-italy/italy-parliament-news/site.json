@@ -1,0 +1,7 @@
+{
+  "name": "Italy parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy parliament",
+  "use": "English news articles about \"Italy parliament\", newest first (GDELT)"
+}

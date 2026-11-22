@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia healthcare system",
+  "use": "English news articles about \"Saudi Arabia healthcare system\", newest first (GDELT)"
+}

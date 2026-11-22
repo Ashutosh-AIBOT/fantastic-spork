@@ -1,0 +1,7 @@
+{
+  "name": "Japan: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:EN.ATM.CO2E.PC",
+  "use": "Japan: carbon dioxide per person, World Bank (latest years)"
+}

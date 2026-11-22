@@ -1,0 +1,7 @@
+{
+  "name": "Apple on Investing.com",
+  "url": "https://www.investing.com/search/?q=Apple",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

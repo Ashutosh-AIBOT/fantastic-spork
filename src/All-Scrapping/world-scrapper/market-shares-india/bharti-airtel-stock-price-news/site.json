@@ -1,0 +1,7 @@
+{
+  "name": "Bharti Airtel stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bharti Airtel stock price",
+  "use": "English news articles about \"Bharti Airtel stock price\", newest first (GDELT)"
+}

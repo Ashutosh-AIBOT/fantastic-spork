@@ -1,0 +1,7 @@
+{
+  "name": "India poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India poverty",
+  "use": "English news articles about \"India poverty\", newest first (GDELT)"
+}

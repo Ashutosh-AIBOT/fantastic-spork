@@ -1,0 +1,7 @@
+{
+  "name": "PAX Gold: price and market data",
+  "url": "https://coinpaprika.com/coin/paxg-pax-gold/",
+  "kind": "api",
+  "ref": "coin:paxg-pax-gold",
+  "use": "PAX Gold: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "NCSoft South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NCSoft South Korea",
+  "use": "English news articles about \"NCSoft South Korea\", newest first (GDELT)"
+}

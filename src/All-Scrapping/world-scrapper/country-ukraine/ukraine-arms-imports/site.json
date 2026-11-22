@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:MS.MIL.MPRT.KD",
+  "use": "Ukraine: arms imports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:NE.EXP.GNFS.ZS",
+  "use": "South Africa: exports as a share of GDP, World Bank (latest years)"
+}

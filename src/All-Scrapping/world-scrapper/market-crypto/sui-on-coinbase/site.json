@@ -1,0 +1,7 @@
+{
+  "name": "Sui on Coinbase",
+  "url": "https://www.coinbase.com/price/sui",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey power cuts",
+  "use": "English news articles about \"Turkey power cuts\", newest first (GDELT)"
+}

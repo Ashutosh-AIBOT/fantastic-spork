@@ -1,0 +1,7 @@
+{
+  "name": "Seeking Alpha Market Currents",
+  "url": "https://seekingalpha.com/",
+  "kind": "feed",
+  "ref": "https://seekingalpha.com/market_currents.xml",
+  "use": "Seeking Alpha Market Currents: the latest posts (feed)"
+}

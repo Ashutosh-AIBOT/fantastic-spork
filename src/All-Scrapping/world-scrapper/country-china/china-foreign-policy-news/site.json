@@ -1,0 +1,7 @@
+{
+  "name": "China foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China foreign policy",
+  "use": "English news articles about \"China foreign policy\", newest first (GDELT)"
+}

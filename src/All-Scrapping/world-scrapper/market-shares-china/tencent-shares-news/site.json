@@ -1,0 +1,7 @@
+{
+  "name": "Tencent shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tencent shares",
+  "use": "English news articles about \"Tencent shares\", newest first (GDELT)"
+}

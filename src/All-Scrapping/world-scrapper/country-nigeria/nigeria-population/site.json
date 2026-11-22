@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.POP.TOTL",
+  "use": "Nigeria: population, World Bank (latest years)"
+}

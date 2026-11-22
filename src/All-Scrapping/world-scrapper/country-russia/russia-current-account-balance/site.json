@@ -1,0 +1,7 @@
+{
+  "name": "Russia: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:BN.CAB.XOKA.GD.ZS",
+  "use": "Russia: current account balance, World Bank (latest years)"
+}

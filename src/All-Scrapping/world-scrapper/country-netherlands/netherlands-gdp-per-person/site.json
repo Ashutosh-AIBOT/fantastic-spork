@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:NY.GDP.PCAP.CD",
+  "use": "Netherlands: GDP per person, World Bank (latest years)"
+}

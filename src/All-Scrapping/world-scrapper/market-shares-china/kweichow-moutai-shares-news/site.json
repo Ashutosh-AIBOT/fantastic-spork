@@ -1,0 +1,7 @@
+{
+  "name": "Kweichow Moutai shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kweichow Moutai shares",
+  "use": "English news articles about \"Kweichow Moutai shares\", newest first (GDELT)"
+}

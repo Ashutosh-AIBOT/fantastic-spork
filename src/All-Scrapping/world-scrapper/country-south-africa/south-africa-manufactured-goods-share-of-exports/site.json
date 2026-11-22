@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:TX.VAL.MANF.ZS.UN",
+  "use": "South Africa: manufactured goods share of exports, World Bank (latest years)"
+}

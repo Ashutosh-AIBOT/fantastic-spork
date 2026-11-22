@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:EG.USE.PCAP.KG.OE",
+  "use": "South Korea: energy use per person, World Bank (latest years)"
+}

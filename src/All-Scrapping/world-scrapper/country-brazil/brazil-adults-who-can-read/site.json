@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SE.ADT.LITR.ZS",
+  "use": "Brazil: adults who can read, World Bank (latest years)"
+}

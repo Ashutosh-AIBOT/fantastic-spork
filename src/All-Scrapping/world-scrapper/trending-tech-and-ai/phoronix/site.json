@@ -1,0 +1,7 @@
+{
+  "name": "Phoronix",
+  "url": "https://www.phoronix.com/",
+  "kind": "feed",
+  "ref": "https://www.phoronix.com/rss.php",
+  "use": "Phoronix: the latest posts (feed)"
+}

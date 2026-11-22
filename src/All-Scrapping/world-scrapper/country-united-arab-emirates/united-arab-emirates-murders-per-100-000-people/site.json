@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:VC.IHR.PSRC.P5",
+  "use": "United Arab Emirates: murders per 100,000 people, World Bank (latest years)"
+}

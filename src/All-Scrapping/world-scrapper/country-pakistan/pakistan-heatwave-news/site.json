@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan heatwave",
+  "use": "English news articles about \"Pakistan heatwave\", newest first (GDELT)"
+}

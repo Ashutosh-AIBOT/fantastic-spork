@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.DYN.TFRT.IN",
+  "use": "Brazil: children per woman, World Bank (latest years)"
+}

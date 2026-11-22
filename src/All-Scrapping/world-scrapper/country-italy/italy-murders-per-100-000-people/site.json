@@ -1,0 +1,7 @@
+{
+  "name": "Italy: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:VC.IHR.PSRC.P5",
+  "use": "Italy: murders per 100,000 people, World Bank (latest years)"
+}

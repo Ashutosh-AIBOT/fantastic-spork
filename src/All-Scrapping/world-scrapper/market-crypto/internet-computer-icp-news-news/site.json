@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer ICP news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Internet Computer ICP news",
+  "use": "English news articles about \"Internet Computer ICP news\", newest first (GDELT)"
+}

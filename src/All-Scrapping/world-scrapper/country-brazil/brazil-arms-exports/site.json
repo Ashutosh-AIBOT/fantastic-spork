@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:MS.MIL.XPRT.KD",
+  "use": "Brazil: arms exports, World Bank (latest years)"
+}

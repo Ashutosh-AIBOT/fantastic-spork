@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:NY.GNP.PCAP.CD",
+  "use": "Bangladesh: income per person, World Bank (latest years)"
+}

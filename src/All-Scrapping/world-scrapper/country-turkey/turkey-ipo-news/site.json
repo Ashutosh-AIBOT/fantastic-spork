@@ -1,0 +1,7 @@
+{
+  "name": "Turkey IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey IPO",
+  "use": "English news articles about \"Turkey IPO\", newest first (GDELT)"
+}

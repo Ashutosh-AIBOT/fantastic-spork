@@ -1,0 +1,7 @@
+{
+  "name": "News: carbon emissions",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:carbon emissions",
+  "use": "English news articles about \"carbon emissions\", newest first (GDELT)"
+}

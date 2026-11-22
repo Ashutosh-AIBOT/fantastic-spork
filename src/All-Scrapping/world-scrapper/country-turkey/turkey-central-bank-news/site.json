@@ -1,0 +1,7 @@
+{
+  "name": "Turkey central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey central bank",
+  "use": "English news articles about \"Turkey central bank\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan supply chain",
+  "use": "English news articles about \"Pakistan supply chain\", newest first (GDELT)"
+}

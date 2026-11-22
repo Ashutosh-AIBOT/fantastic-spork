@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:NE.EXP.GNFS.ZS",
+  "use": "United Arab Emirates: exports as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Trent shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Trent shares",
+  "use": "English news articles about \"Trent shares\", newest first (GDELT)"
+}

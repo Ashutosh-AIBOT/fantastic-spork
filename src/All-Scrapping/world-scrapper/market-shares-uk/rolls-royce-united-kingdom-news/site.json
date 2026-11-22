@@ -1,0 +1,7 @@
+{
+  "name": "Rolls-Royce United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rolls-Royce United Kingdom",
+  "use": "English news articles about \"Rolls-Royce United Kingdom\", newest first (GDELT)"
+}

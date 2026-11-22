@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:TX.VAL.MRCH.CD.WT",
+  "use": "Turkey: goods exported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:GB.XPD.RSDV.GD.ZS",
+  "use": "Japan: research and development spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BAE Systems stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BAE Systems stock price",
+  "use": "English news articles about \"BAE Systems stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pepe on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/pepe/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

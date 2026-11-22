@@ -1,0 +1,7 @@
+{
+  "name": "France: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:IT.NET.BBND.P2",
+  "use": "France: broadband subscriptions per 100 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil exam results",
+  "use": "English news articles about \"Brazil exam results\", newest first (GDELT)"
+}

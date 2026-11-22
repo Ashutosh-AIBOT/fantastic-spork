@@ -1,0 +1,7 @@
+{
+  "name": "Israel water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel water crisis",
+  "use": "English news articles about \"Israel water crisis\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Tokyo Game Show: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tokyo Game Show",
+  "use": "English news articles about \"Tokyo Game Show\", newest first (GDELT)"
+}

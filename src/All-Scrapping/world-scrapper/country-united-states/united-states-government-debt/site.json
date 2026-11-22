@@ -1,0 +1,7 @@
+{
+  "name": "United States: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:GC.DOD.TOTL.GD.ZS",
+  "use": "United States: government debt, World Bank (latest years)"
+}

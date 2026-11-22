@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom corruption",
+  "use": "English news articles about \"United Kingdom corruption\", newest first (GDELT)"
+}

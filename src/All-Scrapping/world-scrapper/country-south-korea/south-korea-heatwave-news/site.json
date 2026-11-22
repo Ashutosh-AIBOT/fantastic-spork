@@ -1,0 +1,7 @@
+{
+  "name": "South Korea heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea heatwave",
+  "use": "English news articles about \"South Korea heatwave\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Artificial Intelligence",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.AI",
+  "use": "arXiv: Artificial Intelligence: the latest posts (feed)"
+}

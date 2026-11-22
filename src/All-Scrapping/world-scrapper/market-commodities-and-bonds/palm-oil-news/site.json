@@ -1,0 +1,7 @@
+{
+  "name": "palm oil: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:palm oil",
+  "use": "English news articles about \"palm oil\", newest first (GDELT)"
+}

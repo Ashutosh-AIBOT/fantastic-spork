@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.POP.GROW",
+  "use": "Indonesia: population growth, World Bank (latest years)"
+}

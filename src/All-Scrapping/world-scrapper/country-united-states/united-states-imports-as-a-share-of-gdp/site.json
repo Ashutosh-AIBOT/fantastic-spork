@@ -1,0 +1,7 @@
+{
+  "name": "United States: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:NE.IMP.GNFS.ZS",
+  "use": "United States: imports as a share of GDP, World Bank (latest years)"
+}

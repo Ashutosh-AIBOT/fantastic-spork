@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Distributed Computing",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.DC",
+  "use": "arXiv: Distributed Computing: the latest posts (feed)"
+}

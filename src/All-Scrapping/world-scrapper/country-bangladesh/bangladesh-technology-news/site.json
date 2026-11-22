@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh technology",
+  "use": "English news articles about \"Bangladesh technology\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SL.UEM.TOTL.ZS",
+  "use": "Netherlands: unemployment, World Bank (latest years)"
+}

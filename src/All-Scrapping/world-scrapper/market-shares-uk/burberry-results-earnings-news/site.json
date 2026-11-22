@@ -1,0 +1,7 @@
+{
+  "name": "Burberry results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Burberry results earnings",
+  "use": "English news articles about \"Burberry results earnings\", newest first (GDELT)"
+}

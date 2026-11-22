@@ -1,0 +1,7 @@
+{
+  "name": "France exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France exam results",
+  "use": "English news articles about \"France exam results\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:IC.TAX.TOTL.CP.ZS",
+  "use": "India: total tax rate of companies, World Bank (latest years)"
+}

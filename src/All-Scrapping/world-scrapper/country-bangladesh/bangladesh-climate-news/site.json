@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh climate",
+  "use": "English news articles about \"Bangladesh climate\", newest first (GDELT)"
+}

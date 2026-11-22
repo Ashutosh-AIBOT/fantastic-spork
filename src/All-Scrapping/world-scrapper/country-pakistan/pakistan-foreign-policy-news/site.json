@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan foreign policy",
+  "use": "English news articles about \"Pakistan foreign policy\", newest first (GDELT)"
+}

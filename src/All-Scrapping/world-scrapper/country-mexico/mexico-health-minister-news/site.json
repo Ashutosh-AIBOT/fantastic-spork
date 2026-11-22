@@ -1,0 +1,7 @@
+{
+  "name": "Mexico health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico health minister",
+  "use": "English news articles about \"Mexico health minister\", newest first (GDELT)"
+}

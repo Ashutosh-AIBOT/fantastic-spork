@@ -1,0 +1,7 @@
+{
+  "name": "France: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:BN.CAB.XOKA.GD.ZS",
+  "use": "France: current account balance, World Bank (latest years)"
+}

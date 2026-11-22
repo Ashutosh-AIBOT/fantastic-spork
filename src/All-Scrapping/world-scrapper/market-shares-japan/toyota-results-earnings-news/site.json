@@ -1,0 +1,7 @@
+{
+  "name": "Toyota results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Toyota results earnings",
+  "use": "English news articles about \"Toyota results earnings\", newest first (GDELT)"
+}

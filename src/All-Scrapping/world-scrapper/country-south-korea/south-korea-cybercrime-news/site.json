@@ -1,0 +1,7 @@
+{
+  "name": "South Korea cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea cybercrime",
+  "use": "English news articles about \"South Korea cybercrime\", newest first (GDELT)"
+}

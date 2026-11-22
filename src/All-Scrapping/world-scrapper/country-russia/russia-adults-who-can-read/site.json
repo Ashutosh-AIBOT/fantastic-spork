@@ -1,0 +1,7 @@
+{
+  "name": "Russia: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SE.ADT.LITR.ZS",
+  "use": "Russia: adults who can read, World Bank (latest years)"
+}

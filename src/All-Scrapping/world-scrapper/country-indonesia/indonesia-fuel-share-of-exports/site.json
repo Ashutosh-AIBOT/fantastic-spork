@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:TX.VAL.FUEL.ZS.UN",
+  "use": "Indonesia: fuel share of exports, World Bank (latest years)"
+}

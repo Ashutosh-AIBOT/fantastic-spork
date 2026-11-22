@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.POP.TOTL",
+  "use": "Brazil: population, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India court verdict",
+  "use": "English news articles about \"India court verdict\", newest first (GDELT)"
+}

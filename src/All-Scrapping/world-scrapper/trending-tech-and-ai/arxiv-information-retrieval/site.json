@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Information Retrieval",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.IR",
+  "use": "arXiv: Information Retrieval: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SI.POV.DDAY",
+  "use": "China: people in extreme poverty, World Bank (latest years)"
+}

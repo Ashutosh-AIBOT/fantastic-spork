@@ -1,0 +1,7 @@
+{
+  "name": "Australia: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:NE.EXP.GNFS.ZS",
+  "use": "Australia: exports as a share of GDP, World Bank (latest years)"
+}

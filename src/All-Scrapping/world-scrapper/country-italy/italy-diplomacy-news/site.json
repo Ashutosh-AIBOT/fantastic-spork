@@ -1,0 +1,7 @@
+{
+  "name": "Italy diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy diplomacy",
+  "use": "English news articles about \"Italy diplomacy\", newest first (GDELT)"
+}

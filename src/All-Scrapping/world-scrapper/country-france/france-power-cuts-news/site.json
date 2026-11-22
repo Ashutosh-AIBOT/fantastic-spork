@@ -1,0 +1,7 @@
+{
+  "name": "France power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France power cuts",
+  "use": "English news articles about \"France power cuts\", newest first (GDELT)"
+}

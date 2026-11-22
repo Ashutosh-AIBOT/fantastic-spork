@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:FS.AST.PRVT.GD.ZS",
+  "use": "South Korea: bank credit to business, World Bank (latest years)"
+}

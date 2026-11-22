@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:TM.VAL.MRCH.CD.WT",
+  "use": "Singapore: goods imported, World Bank (latest years)"
+}

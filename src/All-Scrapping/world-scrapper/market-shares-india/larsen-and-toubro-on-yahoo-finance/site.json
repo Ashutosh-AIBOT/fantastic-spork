@@ -1,0 +1,7 @@
+{
+  "name": "Larsen and Toubro on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/LT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

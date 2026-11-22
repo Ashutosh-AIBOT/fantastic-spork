@@ -1,0 +1,7 @@
+{
+  "name": "Bloomberg Markets",
+  "url": "https://feeds.bloomberg.com/",
+  "kind": "feed",
+  "ref": "https://feeds.bloomberg.com/markets/news.rss",
+  "use": "Bloomberg Markets: the latest posts (feed)"
+}

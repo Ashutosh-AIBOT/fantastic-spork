@@ -1,0 +1,7 @@
+{
+  "name": "Italy fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy fuel shortage",
+  "use": "English news articles about \"Italy fuel shortage\", newest first (GDELT)"
+}

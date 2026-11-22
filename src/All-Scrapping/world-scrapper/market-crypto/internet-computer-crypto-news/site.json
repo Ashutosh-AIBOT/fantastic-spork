@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Internet Computer crypto",
+  "use": "English news articles about \"Internet Computer crypto\", newest first (GDELT)"
+}

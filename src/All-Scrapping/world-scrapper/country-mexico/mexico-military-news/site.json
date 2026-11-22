@@ -1,0 +1,7 @@
+{
+  "name": "Mexico military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico military",
+  "use": "English news articles about \"Mexico military\", newest first (GDELT)"
+}

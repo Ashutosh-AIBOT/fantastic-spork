@@ -1,0 +1,7 @@
+{
+  "name": "SoftBank Group stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SoftBank Group stock price",
+  "use": "English news articles about \"SoftBank Group stock price\", newest first (GDELT)"
+}

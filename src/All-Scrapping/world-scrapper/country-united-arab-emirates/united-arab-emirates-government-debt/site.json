@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:GC.DOD.TOTL.GD.ZS",
+  "use": "United Arab Emirates: government debt, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:NE.EXP.GNFS.ZS",
+  "use": "Brazil: exports as a share of GDP, World Bank (latest years)"
+}

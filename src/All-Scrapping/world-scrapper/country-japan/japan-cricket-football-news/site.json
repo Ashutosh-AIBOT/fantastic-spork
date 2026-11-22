@@ -1,0 +1,7 @@
+{
+  "name": "Japan cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan cricket football",
+  "use": "English news articles about \"Japan cricket football\", newest first (GDELT)"
+}

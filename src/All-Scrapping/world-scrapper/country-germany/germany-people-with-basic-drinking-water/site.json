@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SH.H2O.BASW.ZS",
+  "use": "Germany: people with basic drinking water, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France shipping port",
+  "use": "English news articles about \"France shipping port\", newest first (GDELT)"
+}

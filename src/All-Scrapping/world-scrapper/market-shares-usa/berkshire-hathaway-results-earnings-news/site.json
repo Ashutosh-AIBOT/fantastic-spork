@@ -1,0 +1,7 @@
+{
+  "name": "Berkshire Hathaway results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Berkshire Hathaway results earnings",
+  "use": "English news articles about \"Berkshire Hathaway results earnings\", newest first (GDELT)"
+}

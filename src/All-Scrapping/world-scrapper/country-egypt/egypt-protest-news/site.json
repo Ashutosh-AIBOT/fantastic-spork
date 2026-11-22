@@ -1,0 +1,7 @@
+{
+  "name": "Egypt protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt protest",
+  "use": "English news articles about \"Egypt protest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States GDP growth",
+  "use": "English news articles about \"United States GDP growth\", newest first (GDELT)"
+}

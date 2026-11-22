@@ -1,0 +1,7 @@
+{
+  "name": "Time",
+  "url": "https://time.com/",
+  "kind": "feed",
+  "ref": "https://time.com/feed/",
+  "use": "Time: the latest posts (feed)"
+}

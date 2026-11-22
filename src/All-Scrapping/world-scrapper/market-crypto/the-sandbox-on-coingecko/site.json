@@ -1,0 +1,7 @@
+{
+  "name": "The Sandbox on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=The%20Sandbox",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

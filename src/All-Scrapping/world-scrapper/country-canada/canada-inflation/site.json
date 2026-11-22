@@ -1,0 +1,7 @@
+{
+  "name": "Canada: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:FP.CPI.TOTL.ZG",
+  "use": "Canada: inflation, World Bank (latest years)"
+}

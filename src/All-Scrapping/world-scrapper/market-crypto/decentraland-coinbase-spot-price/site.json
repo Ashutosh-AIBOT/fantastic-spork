@@ -1,0 +1,7 @@
+{
+  "name": "Decentraland: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/decentraland",
+  "kind": "api",
+  "ref": "spot:MANA",
+  "use": "MANA in US dollars on Coinbase"
+}

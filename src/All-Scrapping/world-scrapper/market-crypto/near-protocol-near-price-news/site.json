@@ -1,0 +1,7 @@
+{
+  "name": "NEAR Protocol NEAR price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NEAR Protocol NEAR price",
+  "use": "English news articles about \"NEAR Protocol NEAR price\", newest first (GDELT)"
+}

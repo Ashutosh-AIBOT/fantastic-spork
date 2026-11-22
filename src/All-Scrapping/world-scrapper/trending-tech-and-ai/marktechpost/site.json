@@ -1,0 +1,7 @@
+{
+  "name": "MarkTechPost",
+  "url": "https://www.marktechpost.com/",
+  "kind": "feed",
+  "ref": "https://www.marktechpost.com/feed/",
+  "use": "MarkTechPost: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom price rise",
+  "use": "English news articles about \"United Kingdom price rise\", newest first (GDELT)"
+}

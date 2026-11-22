@@ -1,0 +1,7 @@
+{
+  "name": "Alphabet (Google) shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alphabet (Google) shares",
+  "use": "English news articles about \"Alphabet (Google) shares\", newest first (GDELT)"
+}

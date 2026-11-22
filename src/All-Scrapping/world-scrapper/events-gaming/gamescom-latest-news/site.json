@@ -1,0 +1,7 @@
+{
+  "name": "Gamescom: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Gamescom",
+  "use": "English news articles about \"Gamescom\", newest first (GDELT)"
+}

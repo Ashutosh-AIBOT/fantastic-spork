@@ -1,0 +1,7 @@
+{
+  "name": "South Korea renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea renewable energy",
+  "use": "English news articles about \"South Korea renewable energy\", newest first (GDELT)"
+}

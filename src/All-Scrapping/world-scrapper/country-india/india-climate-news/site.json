@@ -1,0 +1,7 @@
+{
+  "name": "India climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India climate",
+  "use": "English news articles about \"India climate\", newest first (GDELT)"
+}

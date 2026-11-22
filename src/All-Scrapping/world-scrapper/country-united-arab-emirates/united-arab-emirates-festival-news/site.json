@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates festival",
+  "use": "English news articles about \"United Arab Emirates festival\", newest first (GDELT)"
+}

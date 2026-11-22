@@ -1,0 +1,7 @@
+{
+  "name": "China: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:GB.XPD.RSDV.GD.ZS",
+  "use": "China: research and development spending, World Bank (latest years)"
+}

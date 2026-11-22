@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SL.UEM.1524.ZS",
+  "use": "Ukraine: youth unemployment, World Bank (latest years)"
+}

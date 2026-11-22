@@ -1,0 +1,7 @@
+{
+  "name": "Italy unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy unemployment",
+  "use": "English news articles about \"Italy unemployment\", newest first (GDELT)"
+}

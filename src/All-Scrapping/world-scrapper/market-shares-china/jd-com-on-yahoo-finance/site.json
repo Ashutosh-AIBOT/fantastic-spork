@@ -1,0 +1,7 @@
+{
+  "name": "JD.com on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/JD",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

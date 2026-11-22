@@ -1,0 +1,7 @@
+{
+  "name": "Naver South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Naver South Korea",
+  "use": "English news articles about \"Naver South Korea\", newest first (GDELT)"
+}

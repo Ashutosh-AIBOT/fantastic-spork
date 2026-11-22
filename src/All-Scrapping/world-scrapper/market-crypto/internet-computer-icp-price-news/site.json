@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer ICP price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Internet Computer ICP price",
+  "use": "English news articles about \"Internet Computer ICP price\", newest first (GDELT)"
+}

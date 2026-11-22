@@ -1,0 +1,7 @@
+{
+  "name": "Turkey exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey exam results",
+  "use": "English news articles about \"Turkey exam results\", newest first (GDELT)"
+}

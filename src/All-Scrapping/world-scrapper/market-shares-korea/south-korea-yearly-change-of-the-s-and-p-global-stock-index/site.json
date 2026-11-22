@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:CM.MKT.INDX.ZG",
+  "use": "South Korea, World Bank: yearly change of the S&P Global stock index"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:BN.CAB.XOKA.GD.ZS",
+  "use": "United Arab Emirates: current account balance, World Bank (latest years)"
+}

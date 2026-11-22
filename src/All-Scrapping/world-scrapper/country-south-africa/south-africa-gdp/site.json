@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:NY.GDP.MKTP.CD",
+  "use": "South Africa: GDP, World Bank (latest years)"
+}

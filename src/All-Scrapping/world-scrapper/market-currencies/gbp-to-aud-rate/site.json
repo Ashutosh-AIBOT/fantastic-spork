@@ -1,0 +1,7 @@
+{
+  "name": "GBP to AUD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:AUD",
+  "use": "1 GBP in AUD, European Central Bank reference rate (daily)"
+}

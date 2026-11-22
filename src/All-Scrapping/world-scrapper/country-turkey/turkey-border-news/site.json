@@ -1,0 +1,7 @@
+{
+  "name": "Turkey border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey border",
+  "use": "English news articles about \"Turkey border\", newest first (GDELT)"
+}

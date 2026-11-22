@@ -1,0 +1,7 @@
+{
+  "name": "Israel population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel population",
+  "use": "English news articles about \"Israel population\", newest first (GDELT)"
+}

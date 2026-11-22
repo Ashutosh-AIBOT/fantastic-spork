@@ -1,0 +1,7 @@
+{
+  "name": "central bank interest rate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:central bank interest rate",
+  "use": "English news articles about \"central bank interest rate\", newest first (GDELT)"
+}

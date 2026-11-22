@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:IC.TAX.TOTL.CP.ZS",
+  "use": "Indonesia: total tax rate of companies, World Bank (latest years)"
+}

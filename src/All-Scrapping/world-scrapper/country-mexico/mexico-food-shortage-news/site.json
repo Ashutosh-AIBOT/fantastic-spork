@@ -1,0 +1,7 @@
+{
+  "name": "Mexico food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico food shortage",
+  "use": "English news articles about \"Mexico food shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SXSW: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SXSW",
+  "use": "English news articles about \"SXSW\", newest first (GDELT)"
+}

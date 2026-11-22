@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:CM.MKT.LCAP.GD.ZS",
+  "use": "South Africa: listed companies as a share of GDP, World Bank (latest years)"
+}

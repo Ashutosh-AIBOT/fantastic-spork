@@ -1,0 +1,7 @@
+{
+  "name": "South Africa cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa cricket football",
+  "use": "English news articles about \"South Africa cricket football\", newest first (GDELT)"
+}

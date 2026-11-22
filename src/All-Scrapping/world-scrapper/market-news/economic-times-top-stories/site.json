@@ -1,0 +1,7 @@
+{
+  "name": "Economic Times: Top Stories",
+  "url": "https://economictimes.indiatimes.com/",
+  "kind": "feed",
+  "ref": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
+  "use": "Economic Times: Top Stories: the latest posts (feed)"
+}

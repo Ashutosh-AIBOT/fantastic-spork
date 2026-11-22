@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { BOARD_USERS } from '../../shared/system'
 
 export type LeaderKind = 'life' | 'money' | 'business' | 'study' | 'overview' | 'funding' | 'growth' | 'team'
 export interface LeaderEntry { year: number; kind: LeaderKind; title: string; source: string; note?: string }
@@ -31,5 +32,8 @@ export const loadLeads = (file: string = fileOf('world-leads.json')): LeadersFil
 export interface BoardSiteRec { name: string; kind: string; ref: string; url: string }
 export const jobSites = (): Record<string, BoardSiteRec> => loadJobs().people as unknown as Record<string, BoardSiteRec>
 export const leadSites = (): Record<string, BoardSiteRec> => loadLeads().people as unknown as Record<string, BoardSiteRec>
+/** The tree and websites of any board user by its id prefix (`tr`, `es`, `mk`, `cn`, `jb`, `ld`). */
+export const loadBoard = (prefix: string): LeadersFile => loadLeaders(fileOf(BOARD_USERS.find((b) => b.prefix === prefix)?.file ?? `world-${prefix}.json`))
+export const boardSites = (prefix: string): Record<string, BoardSiteRec> => loadBoard(prefix).people as unknown as Record<string, BoardSiteRec>
 /** The data of a website by the start of its id: `wl-` World Leaders, `wc-` World Companies. */
 export const dataOf = (prefix: string): LeadersFile => (prefix === 'wc' ? loadCompanies() : loadLeaders())

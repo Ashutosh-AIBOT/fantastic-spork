@@ -1,0 +1,7 @@
+{
+  "name": "Australia music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia music",
+  "use": "English news articles about \"Australia music\", newest first (GDELT)"
+}

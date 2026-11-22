@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SE.TER.ENRR",
+  "use": "Saudi Arabia: university enrolment, World Bank (latest years)"
+}

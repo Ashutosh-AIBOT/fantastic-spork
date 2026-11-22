@@ -1,0 +1,7 @@
+{
+  "name": "Infosys India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Infosys India",
+  "use": "English news articles about \"Infosys India\", newest first (GDELT)"
+}

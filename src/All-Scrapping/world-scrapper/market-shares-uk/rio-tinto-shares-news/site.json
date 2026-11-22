@@ -1,0 +1,7 @@
+{
+  "name": "Rio Tinto shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rio Tinto shares",
+  "use": "English news articles about \"Rio Tinto shares\", newest first (GDELT)"
+}

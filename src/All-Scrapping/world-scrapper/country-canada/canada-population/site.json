@@ -1,0 +1,7 @@
+{
+  "name": "Canada: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.POP.TOTL",
+  "use": "Canada: population, World Bank (latest years)"
+}

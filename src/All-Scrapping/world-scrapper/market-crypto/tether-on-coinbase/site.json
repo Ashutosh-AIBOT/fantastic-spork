@@ -1,0 +1,7 @@
+{
+  "name": "Tether on Coinbase",
+  "url": "https://www.coinbase.com/price/tether",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

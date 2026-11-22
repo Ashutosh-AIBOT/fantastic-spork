@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan digital economy",
+  "use": "English news articles about \"Pakistan digital economy\", newest first (GDELT)"
+}

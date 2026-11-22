@@ -1,0 +1,7 @@
+{
+  "name": "IMDb Trending",
+  "url": "https://www.imdb.com/chart/moviemeter/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

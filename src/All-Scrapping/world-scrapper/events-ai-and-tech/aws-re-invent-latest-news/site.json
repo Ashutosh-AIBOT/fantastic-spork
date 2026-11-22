@@ -1,0 +1,7 @@
+{
+  "name": "AWS re:Invent: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AWS re:Invent",
+  "use": "English news articles about \"AWS re:Invent\", newest first (GDELT)"
+}

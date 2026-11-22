@@ -1,0 +1,7 @@
+{
+  "name": "HYBE South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HYBE South Korea",
+  "use": "English news articles about \"HYBE South Korea\", newest first (GDELT)"
+}

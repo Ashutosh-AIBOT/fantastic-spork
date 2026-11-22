@@ -1,0 +1,7 @@
+{
+  "name": "climate week: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:climate week",
+  "use": "English news articles about \"climate week\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:VC.IDP.NWCV",
+  "use": "Egypt: people displaced by conflict, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:EG.ELC.ACCS.ZS",
+  "use": "Egypt: people with electricity, World Bank (latest years)"
+}

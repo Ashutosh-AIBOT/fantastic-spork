@@ -1,0 +1,7 @@
+{
+  "name": "Israel foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel foreign policy",
+  "use": "English news articles about \"Israel foreign policy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Optimism OP news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Optimism OP news",
+  "use": "English news articles about \"Optimism OP news\", newest first (GDELT)"
+}

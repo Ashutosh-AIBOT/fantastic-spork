@@ -1,0 +1,7 @@
+{
+  "name": "Tata Power results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Power results earnings",
+  "use": "English news articles about \"Tata Power results earnings\", newest first (GDELT)"
+}

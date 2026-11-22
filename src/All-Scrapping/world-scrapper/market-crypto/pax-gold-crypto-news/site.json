@@ -1,0 +1,7 @@
+{
+  "name": "PAX Gold crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PAX Gold crypto",
+  "use": "English news articles about \"PAX Gold crypto\", newest first (GDELT)"
+}

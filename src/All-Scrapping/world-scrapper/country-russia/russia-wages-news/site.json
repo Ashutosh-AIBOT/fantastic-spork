@@ -1,0 +1,7 @@
+{
+  "name": "Russia wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia wages",
+  "use": "English news articles about \"Russia wages\", newest first (GDELT)"
+}

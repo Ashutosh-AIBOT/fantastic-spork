@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:BN.CAB.XOKA.GD.ZS",
+  "use": "South Africa: current account balance, World Bank (latest years)"
+}

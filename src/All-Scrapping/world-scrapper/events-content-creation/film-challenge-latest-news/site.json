@@ -1,0 +1,7 @@
+{
+  "name": "film challenge: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:film challenge",
+  "use": "English news articles about \"film challenge\", newest first (GDELT)"
+}

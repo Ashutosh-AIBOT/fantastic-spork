@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:EN.ATM.PM25.MC.M3",
+  "use": "Netherlands: air pollution (PM2.5), World Bank (latest years)"
+}

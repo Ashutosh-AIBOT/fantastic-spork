@@ -1,0 +1,7 @@
+{
+  "name": "Australia society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia society",
+  "use": "English news articles about \"Australia society\", newest first (GDELT)"
+}

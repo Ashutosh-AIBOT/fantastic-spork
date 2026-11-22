@@ -1,0 +1,7 @@
+{
+  "name": "Brazil diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil diplomacy",
+  "use": "English news articles about \"Brazil diplomacy\", newest first (GDELT)"
+}

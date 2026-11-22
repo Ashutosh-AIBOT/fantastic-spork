@@ -1,0 +1,7 @@
+{
+  "name": "China defence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China defence",
+  "use": "English news articles about \"China defence\", newest first (GDELT)"
+}

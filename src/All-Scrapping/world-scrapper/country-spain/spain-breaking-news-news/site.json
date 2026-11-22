@@ -1,0 +1,7 @@
+{
+  "name": "Spain breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain breaking news",
+  "use": "English news articles about \"Spain breaking news\", newest first (GDELT)"
+}

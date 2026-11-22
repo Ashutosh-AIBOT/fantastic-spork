@@ -1,0 +1,7 @@
+{
+  "name": "Canada: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SH.XPD.CHEX.GD.ZS",
+  "use": "Canada: health spending, World Bank (latest years)"
+}

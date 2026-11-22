@@ -1,0 +1,7 @@
+{
+  "name": "China terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China terror attack",
+  "use": "English news articles about \"China terror attack\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea floods",
+  "use": "English news articles about \"South Korea floods\", newest first (GDELT)"
+}

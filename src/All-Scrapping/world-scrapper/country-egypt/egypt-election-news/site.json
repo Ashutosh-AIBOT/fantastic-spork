@@ -1,0 +1,7 @@
+{
+  "name": "Egypt election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt election",
+  "use": "English news articles about \"Egypt election\", newest first (GDELT)"
+}

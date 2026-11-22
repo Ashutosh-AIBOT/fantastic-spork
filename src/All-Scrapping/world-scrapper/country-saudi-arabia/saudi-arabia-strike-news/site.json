@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia strike",
+  "use": "English news articles about \"Saudi Arabia strike\", newest first (GDELT)"
+}

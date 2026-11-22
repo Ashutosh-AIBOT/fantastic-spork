@@ -1,0 +1,7 @@
+{
+  "name": "France fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France fuel shortage",
+  "use": "English news articles about \"France fuel shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain wages",
+  "use": "English news articles about \"Spain wages\", newest first (GDELT)"
+}

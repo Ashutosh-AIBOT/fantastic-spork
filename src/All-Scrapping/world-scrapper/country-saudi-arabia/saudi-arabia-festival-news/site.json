@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia festival",
+  "use": "English news articles about \"Saudi Arabia festival\", newest first (GDELT)"
+}

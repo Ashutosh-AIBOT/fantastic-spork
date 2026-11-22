@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SI.POV.DDAY",
+  "use": "Spain: people in extreme poverty, World Bank (latest years)"
+}

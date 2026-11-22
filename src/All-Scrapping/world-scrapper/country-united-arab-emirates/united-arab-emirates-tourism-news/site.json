@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates tourism",
+  "use": "English news articles about \"United Arab Emirates tourism\", newest first (GDELT)"
+}

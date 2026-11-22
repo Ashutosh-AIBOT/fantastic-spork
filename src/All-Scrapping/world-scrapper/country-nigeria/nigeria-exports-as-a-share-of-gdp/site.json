@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:NE.EXP.GNFS.ZS",
+  "use": "Nigeria: exports as a share of GDP, World Bank (latest years)"
+}

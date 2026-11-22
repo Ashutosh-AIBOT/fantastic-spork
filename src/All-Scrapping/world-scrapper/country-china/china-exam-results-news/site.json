@@ -1,0 +1,7 @@
+{
+  "name": "China exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China exam results",
+  "use": "English news articles about \"China exam results\", newest first (GDELT)"
+}

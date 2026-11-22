@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SH.MED.PHYS.ZS",
+  "use": "Ukraine: doctors per 1,000 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia festival",
+  "use": "English news articles about \"Australia festival\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BASF stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BASF stock price",
+  "use": "English news articles about \"BASF stock price\", newest first (GDELT)"
+}

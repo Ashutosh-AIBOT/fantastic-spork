@@ -1,0 +1,7 @@
+{
+  "name": "India exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India exports",
+  "use": "English news articles about \"India exports\", newest first (GDELT)"
+}

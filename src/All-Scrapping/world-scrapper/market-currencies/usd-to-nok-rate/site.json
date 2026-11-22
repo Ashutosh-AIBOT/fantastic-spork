@@ -1,0 +1,7 @@
+{
+  "name": "USD to NOK: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:USD:NOK",
+  "use": "1 USD in NOK, European Central Bank reference rate (daily)"
+}

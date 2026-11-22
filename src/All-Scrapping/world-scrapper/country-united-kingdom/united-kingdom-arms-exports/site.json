@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:MS.MIL.XPRT.KD",
+  "use": "United Kingdom: arms exports, World Bank (latest years)"
+}

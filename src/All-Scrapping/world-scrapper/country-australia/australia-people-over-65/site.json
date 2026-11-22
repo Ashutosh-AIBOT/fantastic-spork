@@ -1,0 +1,7 @@
+{
+  "name": "Australia: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.POP.65UP.TO.ZS",
+  "use": "Australia: people over 65, World Bank (latest years)"
+}

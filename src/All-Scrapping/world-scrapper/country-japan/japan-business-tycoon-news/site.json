@@ -1,0 +1,7 @@
+{
+  "name": "Japan business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan business tycoon",
+  "use": "English news articles about \"Japan business tycoon\", newest first (GDELT)"
+}

@@ -1,7 +1,7 @@
 import { parseLeaderSite } from './leader-facts'
 
 export type { LeadersFile, LeaderPerson, LeaderField } from './leader-data'
-export { jobSites, leadSites, loadCompanies, loadJobs, loadLeaders, loadLeads } from './leader-data'
+export { boardSites, loadBoard, jobSites, leadSites, loadCompanies, loadJobs, loadLeaders, loadLeads } from './leader-data'
 export type { BoardSiteRec } from './leader-data'
 export { parseLeaderSite } from './leader-facts'
 

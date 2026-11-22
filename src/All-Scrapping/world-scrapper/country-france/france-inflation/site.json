@@ -1,0 +1,7 @@
+{
+  "name": "France: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:FP.CPI.TOTL.ZG",
+  "use": "France: inflation, World Bank (latest years)"
+}

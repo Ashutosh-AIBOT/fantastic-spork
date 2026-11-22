@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SP.DYN.LE00.IN",
+  "use": "Ukraine: life expectancy, World Bank (latest years)"
+}

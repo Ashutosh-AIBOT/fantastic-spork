@@ -1,0 +1,7 @@
+{
+  "name": "TwitchCon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TwitchCon",
+  "use": "English news articles about \"TwitchCon\", newest first (GDELT)"
+}

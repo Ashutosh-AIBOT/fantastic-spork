@@ -1,0 +1,7 @@
+{
+  "name": "South Korea food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea food shortage",
+  "use": "English news articles about \"South Korea food shortage\", newest first (GDELT)"
+}

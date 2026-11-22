@@ -1,0 +1,7 @@
+{
+  "name": "Paris Air Show: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Paris Air Show",
+  "use": "English news articles about \"Paris Air Show\", newest first (GDELT)"
+}

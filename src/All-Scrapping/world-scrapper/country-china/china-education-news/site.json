@@ -1,0 +1,7 @@
+{
+  "name": "China education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China education",
+  "use": "English news articles about \"China education\", newest first (GDELT)"
+}

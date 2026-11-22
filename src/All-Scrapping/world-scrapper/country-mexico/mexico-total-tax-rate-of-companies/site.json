@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:IC.TAX.TOTL.CP.ZS",
+  "use": "Mexico: total tax rate of companies, World Bank (latest years)"
+}

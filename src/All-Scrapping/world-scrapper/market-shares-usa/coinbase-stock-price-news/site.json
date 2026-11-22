@@ -1,0 +1,7 @@
+{
+  "name": "Coinbase stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coinbase stock price",
+  "use": "English news articles about \"Coinbase stock price\", newest first (GDELT)"
+}

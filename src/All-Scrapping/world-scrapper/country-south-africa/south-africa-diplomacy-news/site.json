@@ -1,0 +1,7 @@
+{
+  "name": "South Africa diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa diplomacy",
+  "use": "English news articles about \"South Africa diplomacy\", newest first (GDELT)"
+}

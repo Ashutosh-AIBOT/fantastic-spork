@@ -1,0 +1,7 @@
+{
+  "name": "China: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SI.POV.GINI",
+  "use": "China: inequality (Gini index), World Bank (latest years)"
+}

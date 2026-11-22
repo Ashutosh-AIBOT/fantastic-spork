@@ -1,0 +1,7 @@
+{
+  "name": "Turkey medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey medicine shortage",
+  "use": "English news articles about \"Turkey medicine shortage\", newest first (GDELT)"
+}

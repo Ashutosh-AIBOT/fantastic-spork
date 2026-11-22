@@ -1,0 +1,7 @@
+{
+  "name": "Canada tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada tourism",
+  "use": "English news articles about \"Canada tourism\", newest first (GDELT)"
+}

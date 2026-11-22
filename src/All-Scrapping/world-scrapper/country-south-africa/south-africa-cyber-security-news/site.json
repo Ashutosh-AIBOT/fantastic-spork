@@ -1,0 +1,7 @@
+{
+  "name": "South Africa cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa cyber security",
+  "use": "English news articles about \"South Africa cyber security\", newest first (GDELT)"
+}

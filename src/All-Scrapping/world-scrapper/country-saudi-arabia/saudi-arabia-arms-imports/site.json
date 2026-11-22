@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:MS.MIL.MPRT.KD",
+  "use": "Saudi Arabia: arms imports, World Bank (latest years)"
+}

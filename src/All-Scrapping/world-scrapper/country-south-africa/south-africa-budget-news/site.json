@@ -1,0 +1,7 @@
+{
+  "name": "South Africa budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa budget",
+  "use": "English news articles about \"South Africa budget\", newest first (GDELT)"
+}

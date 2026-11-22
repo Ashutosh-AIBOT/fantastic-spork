@@ -1,0 +1,7 @@
+{
+  "name": "Spain food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain food",
+  "use": "English news articles about \"Spain food\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:MS.MIL.XPND.CD",
+  "use": "Egypt: military spending, World Bank (latest years)"
+}

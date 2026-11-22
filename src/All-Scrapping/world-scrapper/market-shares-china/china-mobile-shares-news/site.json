@@ -1,0 +1,7 @@
+{
+  "name": "China Mobile shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China Mobile shares",
+  "use": "English news articles about \"China Mobile shares\", newest first (GDELT)"
+}

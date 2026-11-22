@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands billionaires",
+  "use": "English news articles about \"Netherlands billionaires\", newest first (GDELT)"
+}

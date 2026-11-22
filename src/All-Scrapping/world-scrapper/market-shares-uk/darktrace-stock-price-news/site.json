@@ -1,0 +1,7 @@
+{
+  "name": "Darktrace stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Darktrace stock price",
+  "use": "English news articles about \"Darktrace stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Decentraland crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Decentraland crypto",
+  "use": "English news articles about \"Decentraland crypto\", newest first (GDELT)"
+}

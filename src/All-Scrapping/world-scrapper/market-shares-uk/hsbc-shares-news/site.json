@@ -1,0 +1,7 @@
+{
+  "name": "HSBC shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HSBC shares",
+  "use": "English news articles about \"HSBC shares\", newest first (GDELT)"
+}

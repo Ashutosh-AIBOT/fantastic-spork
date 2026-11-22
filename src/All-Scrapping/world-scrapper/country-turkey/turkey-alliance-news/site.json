@@ -1,0 +1,7 @@
+{
+  "name": "Turkey alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey alliance",
+  "use": "English news articles about \"Turkey alliance\", newest first (GDELT)"
+}

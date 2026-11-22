@@ -1,0 +1,7 @@
+{
+  "name": "Spain: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:NE.IMP.GNFS.ZS",
+  "use": "Spain: imports as a share of GDP, World Bank (latest years)"
+}

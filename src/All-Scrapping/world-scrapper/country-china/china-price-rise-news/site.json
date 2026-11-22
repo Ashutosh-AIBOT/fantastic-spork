@@ -1,0 +1,7 @@
+{
+  "name": "China price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China price rise",
+  "use": "English news articles about \"China price rise\", newest first (GDELT)"
+}

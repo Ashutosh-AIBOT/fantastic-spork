@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SN.ITK.DEFC.ZS",
+  "use": "Germany: people who are undernourished, World Bank (latest years)"
+}

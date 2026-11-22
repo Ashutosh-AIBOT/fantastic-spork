@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates renewable energy",
+  "use": "English news articles about \"United Arab Emirates renewable energy\", newest first (GDELT)"
+}

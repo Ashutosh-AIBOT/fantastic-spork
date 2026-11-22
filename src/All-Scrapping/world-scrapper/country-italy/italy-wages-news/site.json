@@ -1,0 +1,7 @@
+{
+  "name": "Italy wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy wages",
+  "use": "English news articles about \"Italy wages\", newest first (GDELT)"
+}

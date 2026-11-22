@@ -1,0 +1,7 @@
+{
+  "name": "Canada: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:NV.IND.TOTL.ZS",
+  "use": "Canada: industry share of the economy, World Bank (latest years)"
+}

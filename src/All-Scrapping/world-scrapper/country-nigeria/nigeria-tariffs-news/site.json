@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria tariffs",
+  "use": "English news articles about \"Nigeria tariffs\", newest first (GDELT)"
+}

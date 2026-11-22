@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates youth",
+  "use": "English news articles about \"United Arab Emirates youth\", newest first (GDELT)"
+}

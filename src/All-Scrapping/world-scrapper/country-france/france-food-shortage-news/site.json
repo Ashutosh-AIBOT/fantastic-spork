@@ -1,0 +1,7 @@
+{
+  "name": "France food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France food shortage",
+  "use": "English news articles about \"France food shortage\", newest first (GDELT)"
+}

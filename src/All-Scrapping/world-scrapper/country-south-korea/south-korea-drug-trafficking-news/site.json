@@ -1,0 +1,7 @@
+{
+  "name": "South Korea drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea drug trafficking",
+  "use": "English news articles about \"South Korea drug trafficking\", newest first (GDELT)"
+}

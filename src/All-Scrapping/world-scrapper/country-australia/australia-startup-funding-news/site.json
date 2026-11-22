@@ -1,0 +1,7 @@
+{
+  "name": "Australia startup funding: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia startup funding",
+  "use": "English news articles about \"Australia startup funding\", newest first (GDELT)"
+}

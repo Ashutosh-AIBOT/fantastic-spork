@@ -1,0 +1,7 @@
+{
+  "name": "Spain disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain disease outbreak",
+  "use": "English news articles about \"Spain disease outbreak\", newest first (GDELT)"
+}

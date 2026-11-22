@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh budget",
+  "use": "English news articles about \"Bangladesh budget\", newest first (GDELT)"
+}

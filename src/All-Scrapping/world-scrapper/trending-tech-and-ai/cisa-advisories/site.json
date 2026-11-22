@@ -1,0 +1,7 @@
+{
+  "name": "CISA Advisories",
+  "url": "https://www.cisa.gov/",
+  "kind": "feed",
+  "ref": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+  "use": "CISA Advisories: the latest posts (feed)"
+}

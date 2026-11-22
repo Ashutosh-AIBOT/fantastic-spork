@@ -1,0 +1,7 @@
+{
+  "name": "Canada: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:BX.KLT.DINV.CD.WD",
+  "use": "Canada: foreign investment coming in, World Bank (latest years)"
+}

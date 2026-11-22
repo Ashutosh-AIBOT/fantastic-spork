@@ -1,0 +1,7 @@
+{
+  "name": "Render on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/render/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

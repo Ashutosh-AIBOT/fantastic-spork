@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:MS.MIL.MPRT.KD",
+  "use": "Pakistan: arms imports, World Bank (latest years)"
+}

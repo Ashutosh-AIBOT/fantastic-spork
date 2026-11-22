@@ -1,0 +1,7 @@
+{
+  "name": "Canada military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada military",
+  "use": "English news articles about \"Canada military\", newest first (GDELT)"
+}

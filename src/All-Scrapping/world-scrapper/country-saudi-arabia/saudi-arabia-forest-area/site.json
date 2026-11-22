@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:AG.LND.FRST.ZS",
+  "use": "Saudi Arabia: forest area, World Bank (latest years)"
+}

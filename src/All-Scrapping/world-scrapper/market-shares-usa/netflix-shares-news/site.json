@@ -1,0 +1,7 @@
+{
+  "name": "Netflix shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netflix shares",
+  "use": "English news articles about \"Netflix shares\", newest first (GDELT)"
+}

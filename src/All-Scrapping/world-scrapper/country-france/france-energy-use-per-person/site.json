@@ -1,0 +1,7 @@
+{
+  "name": "France: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:EG.USE.PCAP.KG.OE",
+  "use": "France: energy use per person, World Bank (latest years)"
+}

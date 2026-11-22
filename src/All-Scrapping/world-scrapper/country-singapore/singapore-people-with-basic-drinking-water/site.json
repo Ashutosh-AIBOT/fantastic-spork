@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SH.H2O.BASW.ZS",
+  "use": "Singapore: people with basic drinking water, World Bank (latest years)"
+}

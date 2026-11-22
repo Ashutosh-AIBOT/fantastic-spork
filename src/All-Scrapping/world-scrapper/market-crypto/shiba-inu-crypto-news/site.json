@@ -1,0 +1,7 @@
+{
+  "name": "Shiba Inu crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shiba Inu crypto",
+  "use": "English news articles about \"Shiba Inu crypto\", newest first (GDELT)"
+}

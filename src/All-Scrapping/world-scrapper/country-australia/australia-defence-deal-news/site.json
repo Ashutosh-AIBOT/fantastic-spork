@@ -1,0 +1,7 @@
+{
+  "name": "Australia defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia defence deal",
+  "use": "English news articles about \"Australia defence deal\", newest first (GDELT)"
+}

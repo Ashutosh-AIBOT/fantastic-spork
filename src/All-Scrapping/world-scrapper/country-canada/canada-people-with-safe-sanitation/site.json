@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SH.STA.SMSS.ZS",
+  "use": "Canada: people with safe sanitation, World Bank (latest years)"
+}

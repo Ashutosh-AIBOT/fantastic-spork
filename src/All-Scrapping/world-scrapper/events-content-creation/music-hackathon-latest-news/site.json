@@ -1,0 +1,7 @@
+{
+  "name": "music hackathon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:music hackathon",
+  "use": "English news articles about \"music hackathon\", newest first (GDELT)"
+}

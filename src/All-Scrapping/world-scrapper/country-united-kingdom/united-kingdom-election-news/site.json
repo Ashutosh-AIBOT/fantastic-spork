@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom election",
+  "use": "English news articles about \"United Kingdom election\", newest first (GDELT)"
+}

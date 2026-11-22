@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SI.POV.GINI",
+  "use": "Turkey: inequality (Gini index), World Bank (latest years)"
+}

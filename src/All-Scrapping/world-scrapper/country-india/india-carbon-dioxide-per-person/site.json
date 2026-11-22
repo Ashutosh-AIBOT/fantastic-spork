@@ -1,0 +1,7 @@
+{
+  "name": "India: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:EN.ATM.CO2E.PC",
+  "use": "India: carbon dioxide per person, World Bank (latest years)"
+}

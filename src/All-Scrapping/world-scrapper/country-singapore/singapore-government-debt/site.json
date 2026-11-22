@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:GC.DOD.TOTL.GD.ZS",
+  "use": "Singapore: government debt, World Bank (latest years)"
+}

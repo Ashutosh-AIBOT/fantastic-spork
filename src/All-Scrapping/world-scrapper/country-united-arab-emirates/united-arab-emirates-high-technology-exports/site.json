@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:TX.VAL.TECH.MF.ZS",
+  "use": "United Arab Emirates: high-technology exports, World Bank (latest years)"
+}

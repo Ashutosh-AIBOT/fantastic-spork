@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:TX.VAL.TECH.MF.ZS",
+  "use": "Nigeria: high-technology exports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SK Hynix stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SK Hynix stock price",
+  "use": "English news articles about \"SK Hynix stock price\", newest first (GDELT)"
+}

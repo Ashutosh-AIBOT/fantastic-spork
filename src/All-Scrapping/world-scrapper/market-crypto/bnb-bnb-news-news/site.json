@@ -1,0 +1,7 @@
+{
+  "name": "BNB BNB news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BNB BNB news",
+  "use": "English news articles about \"BNB BNB news\", newest first (GDELT)"
+}

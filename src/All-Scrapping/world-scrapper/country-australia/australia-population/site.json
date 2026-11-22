@@ -1,0 +1,7 @@
+{
+  "name": "Australia: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.POP.TOTL",
+  "use": "Australia: population, World Bank (latest years)"
+}

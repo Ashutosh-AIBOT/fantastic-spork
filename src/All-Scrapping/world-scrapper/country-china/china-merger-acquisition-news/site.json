@@ -1,0 +1,7 @@
+{
+  "name": "China merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China merger acquisition",
+  "use": "English news articles about \"China merger acquisition\", newest first (GDELT)"
+}

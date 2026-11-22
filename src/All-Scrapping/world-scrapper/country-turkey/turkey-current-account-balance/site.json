@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:BN.CAB.XOKA.GD.ZS",
+  "use": "Turkey: current account balance, World Bank (latest years)"
+}

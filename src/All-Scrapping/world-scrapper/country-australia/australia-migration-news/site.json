@@ -1,0 +1,7 @@
+{
+  "name": "Australia migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia migration",
+  "use": "English news articles about \"Australia migration\", newest first (GDELT)"
+}

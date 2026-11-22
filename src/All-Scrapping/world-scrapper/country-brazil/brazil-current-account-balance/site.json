@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:BN.CAB.XOKA.GD.ZS",
+  "use": "Brazil: current account balance, World Bank (latest years)"
+}

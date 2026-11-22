@@ -1,0 +1,7 @@
+{
+  "name": "China tech startups: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China tech startups",
+  "use": "English news articles about \"China tech startups\", newest first (GDELT)"
+}

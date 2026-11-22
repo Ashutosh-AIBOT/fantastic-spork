@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.POP.GROW",
+  "use": "Nigeria: population growth, World Bank (latest years)"
+}

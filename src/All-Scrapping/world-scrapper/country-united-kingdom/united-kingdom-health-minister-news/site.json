@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom health minister",
+  "use": "English news articles about \"United Kingdom health minister\", newest first (GDELT)"
+}

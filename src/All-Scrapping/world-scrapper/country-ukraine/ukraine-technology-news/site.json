@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine technology",
+  "use": "English news articles about \"Ukraine technology\", newest first (GDELT)"
+}

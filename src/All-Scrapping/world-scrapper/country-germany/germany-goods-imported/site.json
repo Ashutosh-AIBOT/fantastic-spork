@@ -1,0 +1,7 @@
+{
+  "name": "Germany: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:TM.VAL.MRCH.CD.WT",
+  "use": "Germany: goods imported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SH.MED.PHYS.ZS",
+  "use": "Turkey: doctors per 1,000 people, World Bank (latest years)"
+}

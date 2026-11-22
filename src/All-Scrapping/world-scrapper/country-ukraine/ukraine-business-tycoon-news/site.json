@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine business tycoon",
+  "use": "English news articles about \"Ukraine business tycoon\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:MS.MIL.MPRT.KD",
+  "use": "Israel: arms imports, World Bank (latest years)"
+}

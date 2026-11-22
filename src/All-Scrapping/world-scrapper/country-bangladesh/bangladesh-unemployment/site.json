@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SL.UEM.TOTL.ZS",
+  "use": "Bangladesh: unemployment, World Bank (latest years)"
+}

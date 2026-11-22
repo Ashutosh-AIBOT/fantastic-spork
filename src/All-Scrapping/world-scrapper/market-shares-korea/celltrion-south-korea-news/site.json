@@ -1,0 +1,7 @@
+{
+  "name": "Celltrion South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Celltrion South Korea",
+  "use": "English news articles about \"Celltrion South Korea\", newest first (GDELT)"
+}

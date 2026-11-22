@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:GC.DOD.TOTL.GD.ZS",
+  "use": "Netherlands: government debt, World Bank (latest years)"
+}

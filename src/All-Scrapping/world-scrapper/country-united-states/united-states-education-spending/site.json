@@ -1,0 +1,7 @@
+{
+  "name": "United States: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SE.XPD.TOTL.GD.ZS",
+  "use": "United States: education spending, World Bank (latest years)"
+}

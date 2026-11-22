@@ -1,0 +1,7 @@
+{
+  "name": "India tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India tariffs",
+  "use": "English news articles about \"India tariffs\", newest first (GDELT)"
+}

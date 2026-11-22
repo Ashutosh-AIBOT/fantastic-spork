@@ -1,0 +1,7 @@
+{
+  "name": "Japan: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SI.POV.GINI",
+  "use": "Japan: inequality (Gini index), World Bank (latest years)"
+}

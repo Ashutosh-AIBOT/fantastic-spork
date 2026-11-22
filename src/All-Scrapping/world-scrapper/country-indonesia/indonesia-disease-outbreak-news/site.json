@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia disease outbreak",
+  "use": "English news articles about \"Indonesia disease outbreak\", newest first (GDELT)"
+}

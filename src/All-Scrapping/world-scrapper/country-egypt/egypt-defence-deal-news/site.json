@@ -1,0 +1,7 @@
+{
+  "name": "Egypt defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt defence deal",
+  "use": "English news articles about \"Egypt defence deal\", newest first (GDELT)"
+}

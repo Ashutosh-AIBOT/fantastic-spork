@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine renewable energy",
+  "use": "English news articles about \"Ukraine renewable energy\", newest first (GDELT)"
+}

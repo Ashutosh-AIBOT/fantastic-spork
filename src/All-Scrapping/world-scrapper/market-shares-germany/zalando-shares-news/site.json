@@ -1,0 +1,7 @@
+{
+  "name": "Zalando shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zalando shares",
+  "use": "English news articles about \"Zalando shares\", newest first (GDELT)"
+}

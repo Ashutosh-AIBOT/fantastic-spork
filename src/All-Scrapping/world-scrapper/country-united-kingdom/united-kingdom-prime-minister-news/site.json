@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom prime minister",
+  "use": "English news articles about \"United Kingdom prime minister\", newest first (GDELT)"
+}

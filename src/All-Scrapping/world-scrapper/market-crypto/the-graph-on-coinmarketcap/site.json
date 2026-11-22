@@ -1,0 +1,7 @@
+{
+  "name": "The Graph on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/the-graph/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

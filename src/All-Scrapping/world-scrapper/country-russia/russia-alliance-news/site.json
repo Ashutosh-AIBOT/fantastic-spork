@@ -1,0 +1,7 @@
+{
+  "name": "Russia alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia alliance",
+  "use": "English news articles about \"Russia alliance\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy space programme",
+  "use": "English news articles about \"Italy space programme\", newest first (GDELT)"
+}

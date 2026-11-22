@@ -1,0 +1,7 @@
+{
+  "name": "Nasdaq: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nasdaq",
+  "use": "English news articles about \"Nasdaq\", newest first (GDELT)"
+}

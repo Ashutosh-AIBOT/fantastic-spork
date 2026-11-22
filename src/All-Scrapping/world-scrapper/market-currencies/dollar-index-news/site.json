@@ -1,0 +1,7 @@
+{
+  "name": "dollar index: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:dollar index",
+  "use": "English news articles about \"dollar index\", newest first (GDELT)"
+}

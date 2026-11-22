@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Telekom results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Telekom results earnings",
+  "use": "English news articles about \"Deutsche Telekom results earnings\", newest first (GDELT)"
+}

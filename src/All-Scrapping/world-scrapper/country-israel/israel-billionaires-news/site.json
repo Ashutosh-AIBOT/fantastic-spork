@@ -1,0 +1,7 @@
+{
+  "name": "Israel billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel billionaires",
+  "use": "English news articles about \"Israel billionaires\", newest first (GDELT)"
+}

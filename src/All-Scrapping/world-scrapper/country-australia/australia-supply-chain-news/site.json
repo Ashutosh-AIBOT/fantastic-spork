@@ -1,0 +1,7 @@
+{
+  "name": "Australia supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia supply chain",
+  "use": "English news articles about \"Australia supply chain\", newest first (GDELT)"
+}

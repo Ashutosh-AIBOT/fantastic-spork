@@ -1,0 +1,7 @@
+{
+  "name": "Spain: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:NY.GNP.PCAP.CD",
+  "use": "Spain: income per person, World Bank (latest years)"
+}

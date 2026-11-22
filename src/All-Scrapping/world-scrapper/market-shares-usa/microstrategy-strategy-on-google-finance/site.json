@@ -1,0 +1,7 @@
+{
+  "name": "MicroStrategy (Strategy) on Google Finance",
+  "url": "https://www.google.com/finance/?q=MSTR",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "EUR to SGD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:SGD",
+  "use": "1 EUR in SGD, European Central Bank reference rate (daily)"
+}

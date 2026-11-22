@@ -1,0 +1,7 @@
+{
+  "name": "News: GitHub",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GitHub",
+  "use": "English news articles about \"GitHub\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands tariffs",
+  "use": "English news articles about \"Netherlands tariffs\", newest first (GDELT)"
+}

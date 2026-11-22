@@ -1,0 +1,7 @@
+{
+  "name": "Russia health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia health minister",
+  "use": "English news articles about \"Russia health minister\", newest first (GDELT)"
+}

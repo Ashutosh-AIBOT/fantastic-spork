@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria court verdict",
+  "use": "English news articles about \"Nigeria court verdict\", newest first (GDELT)"
+}

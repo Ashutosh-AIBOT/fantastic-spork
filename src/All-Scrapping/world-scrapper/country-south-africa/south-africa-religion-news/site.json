@@ -1,0 +1,7 @@
+{
+  "name": "South Africa religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa religion",
+  "use": "English news articles about \"South Africa religion\", newest first (GDELT)"
+}

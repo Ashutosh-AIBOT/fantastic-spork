@@ -1,0 +1,7 @@
+{
+  "name": "SABIC results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SABIC results earnings",
+  "use": "English news articles about \"SABIC results earnings\", newest first (GDELT)"
+}

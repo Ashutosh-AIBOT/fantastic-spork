@@ -1,0 +1,7 @@
+{
+  "name": "Australia poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia poverty",
+  "use": "English news articles about \"Australia poverty\", newest first (GDELT)"
+}

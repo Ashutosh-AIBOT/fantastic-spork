@@ -1,0 +1,7 @@
+{
+  "name": "Kakao results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kakao results earnings",
+  "use": "English news articles about \"Kakao results earnings\", newest first (GDELT)"
+}

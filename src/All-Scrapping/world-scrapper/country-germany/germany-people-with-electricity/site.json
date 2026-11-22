@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:EG.ELC.ACCS.ZS",
+  "use": "Germany: people with electricity, World Bank (latest years)"
+}

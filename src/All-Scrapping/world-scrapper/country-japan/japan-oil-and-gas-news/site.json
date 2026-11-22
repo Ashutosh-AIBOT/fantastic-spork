@@ -1,0 +1,7 @@
+{
+  "name": "Japan oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan oil and gas",
+  "use": "English news articles about \"Japan oil and gas\", newest first (GDELT)"
+}

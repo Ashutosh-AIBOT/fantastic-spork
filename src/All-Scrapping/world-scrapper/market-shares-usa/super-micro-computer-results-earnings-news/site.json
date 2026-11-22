@@ -1,0 +1,7 @@
+{
+  "name": "Super Micro Computer results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Super Micro Computer results earnings",
+  "use": "English news articles about \"Super Micro Computer results earnings\", newest first (GDELT)"
+}

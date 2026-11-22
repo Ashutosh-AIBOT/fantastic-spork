@@ -1,0 +1,7 @@
+{
+  "name": "France: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.DYN.IMRT.IN",
+  "use": "France: baby deaths per 1,000 births, World Bank (latest years)"
+}

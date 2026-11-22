@@ -1,0 +1,7 @@
+{
+  "name": "China tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China tariffs",
+  "use": "English news articles about \"China tariffs\", newest first (GDELT)"
+}

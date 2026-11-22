@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:EG.USE.PCAP.KG.OE",
+  "use": "Pakistan: energy use per person, World Bank (latest years)"
+}

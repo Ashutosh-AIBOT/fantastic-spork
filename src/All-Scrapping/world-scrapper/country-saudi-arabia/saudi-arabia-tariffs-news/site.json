@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia tariffs",
+  "use": "English news articles about \"Saudi Arabia tariffs\", newest first (GDELT)"
+}

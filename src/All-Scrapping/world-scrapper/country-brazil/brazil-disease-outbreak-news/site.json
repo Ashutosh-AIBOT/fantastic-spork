@@ -1,0 +1,7 @@
+{
+  "name": "Brazil disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil disease outbreak",
+  "use": "English news articles about \"Brazil disease outbreak\", newest first (GDELT)"
+}

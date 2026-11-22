@@ -1,0 +1,7 @@
+{
+  "name": "India: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SH.STA.SMSS.ZS",
+  "use": "India: people with safe sanitation, World Bank (latest years)"
+}

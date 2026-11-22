@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SH.XPD.CHEX.GD.ZS",
+  "use": "South Korea: health spending, World Bank (latest years)"
+}

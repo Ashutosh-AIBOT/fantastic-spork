@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:EN.ATM.PM25.MC.M3",
+  "use": "South Africa: air pollution (PM2.5), World Bank (latest years)"
+}

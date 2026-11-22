@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom opposition party",
+  "use": "English news articles about \"United Kingdom opposition party\", newest first (GDELT)"
+}

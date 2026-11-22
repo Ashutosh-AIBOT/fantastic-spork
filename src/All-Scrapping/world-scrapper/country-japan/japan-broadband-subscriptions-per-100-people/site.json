@@ -1,0 +1,7 @@
+{
+  "name": "Japan: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:IT.NET.BBND.P2",
+  "use": "Japan: broadband subscriptions per 100 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Amazon results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Amazon results earnings",
+  "use": "English news articles about \"Amazon results earnings\", newest first (GDELT)"
+}

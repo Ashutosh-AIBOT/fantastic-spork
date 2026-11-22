@@ -1,0 +1,7 @@
+{
+  "name": "News: hurricane",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:hurricane",
+  "use": "English news articles about \"hurricane\", newest first (GDELT)"
+}

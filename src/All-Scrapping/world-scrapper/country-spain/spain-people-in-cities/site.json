@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.URB.TOTL.IN.ZS",
+  "use": "Spain: people in cities, World Bank (latest years)"
+}

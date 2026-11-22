@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:NY.GDP.MKTP.KD.ZG",
+  "use": "Netherlands: GDP growth, World Bank (latest years)"
+}

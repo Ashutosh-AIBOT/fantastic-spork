@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:VC.BTL.DEAT",
+  "use": "Indonesia: deaths in battles, World Bank (latest years)"
+}

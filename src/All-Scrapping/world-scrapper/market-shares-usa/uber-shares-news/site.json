@@ -1,0 +1,7 @@
+{
+  "name": "Uber shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Uber shares",
+  "use": "English news articles about \"Uber shares\", newest first (GDELT)"
+}

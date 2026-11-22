@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:EN.ATM.PM25.MC.M3",
+  "use": "Bangladesh: air pollution (PM2.5), World Bank (latest years)"
+}

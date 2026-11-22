@@ -1,0 +1,7 @@
+{
+  "name": "China healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China healthcare system",
+  "use": "English news articles about \"China healthcare system\", newest first (GDELT)"
+}

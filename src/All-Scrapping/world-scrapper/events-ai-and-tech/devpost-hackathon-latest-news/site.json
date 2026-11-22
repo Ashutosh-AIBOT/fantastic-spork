@@ -1,0 +1,7 @@
+{
+  "name": "Devpost hackathon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Devpost hackathon",
+  "use": "English news articles about \"Devpost hackathon\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine tech companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine tech companies",
+  "use": "English news articles about \"Ukraine tech companies\", newest first (GDELT)"
+}

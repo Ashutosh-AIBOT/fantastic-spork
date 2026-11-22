@@ -1,0 +1,7 @@
+{
+  "name": "News: Anthropic",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Anthropic",
+  "use": "English news articles about \"Anthropic\", newest first (GDELT)"
+}

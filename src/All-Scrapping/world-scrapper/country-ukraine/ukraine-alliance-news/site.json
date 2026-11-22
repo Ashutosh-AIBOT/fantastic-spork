@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine alliance",
+  "use": "English news articles about \"Ukraine alliance\", newest first (GDELT)"
+}

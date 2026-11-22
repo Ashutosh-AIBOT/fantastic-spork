@@ -1,0 +1,7 @@
+{
+  "name": "POSCO on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=POSCO",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

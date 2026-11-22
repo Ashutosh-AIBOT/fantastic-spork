@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands export ban: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands export ban",
+  "use": "English news articles about \"Netherlands export ban\", newest first (GDELT)"
+}

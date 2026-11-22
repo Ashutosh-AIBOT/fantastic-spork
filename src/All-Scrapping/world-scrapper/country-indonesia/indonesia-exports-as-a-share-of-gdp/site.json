@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:NE.EXP.GNFS.ZS",
+  "use": "Indonesia: exports as a share of GDP, World Bank (latest years)"
+}

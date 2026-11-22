@@ -1,0 +1,7 @@
+{
+  "name": "Russia cost of living: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia cost of living",
+  "use": "English news articles about \"Russia cost of living\", newest first (GDELT)"
+}

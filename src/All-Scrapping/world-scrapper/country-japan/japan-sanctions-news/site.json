@@ -1,0 +1,7 @@
+{
+  "name": "Japan sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan sanctions",
+  "use": "English news articles about \"Japan sanctions\", newest first (GDELT)"
+}

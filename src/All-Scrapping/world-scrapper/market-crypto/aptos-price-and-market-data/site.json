@@ -1,0 +1,7 @@
+{
+  "name": "Aptos: price and market data",
+  "url": "https://coinpaprika.com/coin/apt-aptos/",
+  "kind": "api",
+  "ref": "coin:apt-aptos",
+  "use": "Aptos: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

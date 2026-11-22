@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands cinema",
+  "use": "English news articles about \"Netherlands cinema\", newest first (GDELT)"
+}

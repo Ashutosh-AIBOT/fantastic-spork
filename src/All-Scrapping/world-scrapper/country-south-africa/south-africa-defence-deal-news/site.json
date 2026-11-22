@@ -1,0 +1,7 @@
+{
+  "name": "South Africa defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa defence deal",
+  "use": "English news articles about \"South Africa defence deal\", newest first (GDELT)"
+}

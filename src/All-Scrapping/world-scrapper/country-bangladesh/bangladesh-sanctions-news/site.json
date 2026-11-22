@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh sanctions",
+  "use": "English news articles about \"Bangladesh sanctions\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil election",
+  "use": "English news articles about \"Brazil election\", newest first (GDELT)"
+}

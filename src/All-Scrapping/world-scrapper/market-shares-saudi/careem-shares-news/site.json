@@ -1,0 +1,7 @@
+{
+  "name": "Careem shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Careem shares",
+  "use": "English news articles about \"Careem shares\", newest first (GDELT)"
+}

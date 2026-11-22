@@ -1,0 +1,7 @@
+{
+  "name": "Snowflake results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Snowflake results earnings",
+  "use": "English news articles about \"Snowflake results earnings\", newest first (GDELT)"
+}

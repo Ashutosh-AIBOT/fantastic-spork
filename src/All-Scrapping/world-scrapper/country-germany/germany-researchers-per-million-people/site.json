@@ -1,0 +1,7 @@
+{
+  "name": "Germany: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.POP.SCIE.RD.P6",
+  "use": "Germany: researchers per million people, World Bank (latest years)"
+}

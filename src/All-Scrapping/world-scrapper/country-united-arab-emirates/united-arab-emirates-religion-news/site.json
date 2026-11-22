@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates religion",
+  "use": "English news articles about \"United Arab Emirates religion\", newest first (GDELT)"
+}

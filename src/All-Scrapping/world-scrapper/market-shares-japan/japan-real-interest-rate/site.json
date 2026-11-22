@@ -1,0 +1,7 @@
+{
+  "name": "Japan: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:FR.INR.RINR",
+  "use": "Japan, World Bank: real interest rate"
+}

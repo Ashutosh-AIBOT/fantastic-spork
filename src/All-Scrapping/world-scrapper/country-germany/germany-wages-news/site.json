@@ -1,0 +1,7 @@
+{
+  "name": "Germany wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany wages",
+  "use": "English news articles about \"Germany wages\", newest first (GDELT)"
+}

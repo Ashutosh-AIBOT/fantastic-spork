@@ -1,0 +1,7 @@
+{
+  "name": "Canada women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada women",
+  "use": "English news articles about \"Canada women\", newest first (GDELT)"
+}

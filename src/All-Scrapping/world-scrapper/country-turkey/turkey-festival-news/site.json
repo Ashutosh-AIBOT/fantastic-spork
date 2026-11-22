@@ -1,0 +1,7 @@
+{
+  "name": "Turkey festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey festival",
+  "use": "English news articles about \"Turkey festival\", newest first (GDELT)"
+}

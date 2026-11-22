@@ -1,0 +1,7 @@
+{
+  "name": "Netflix stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netflix stock price",
+  "use": "English news articles about \"Netflix stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "FLOKI: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/floki",
+  "kind": "api",
+  "ref": "spot:FLOKI",
+  "use": "FLOKI in US dollars on Coinbase"
+}

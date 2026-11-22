@@ -1,0 +1,7 @@
+{
+  "name": "startup conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:startup conference",
+  "use": "English news articles about \"startup conference\", newest first (GDELT)"
+}

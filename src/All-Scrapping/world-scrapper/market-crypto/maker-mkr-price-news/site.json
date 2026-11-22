@@ -1,0 +1,7 @@
+{
+  "name": "Maker MKR price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Maker MKR price",
+  "use": "English news articles about \"Maker MKR price\", newest first (GDELT)"
+}

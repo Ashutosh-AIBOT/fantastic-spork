@@ -1,0 +1,7 @@
+{
+  "name": "China wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China wages",
+  "use": "English news articles about \"China wages\", newest first (GDELT)"
+}

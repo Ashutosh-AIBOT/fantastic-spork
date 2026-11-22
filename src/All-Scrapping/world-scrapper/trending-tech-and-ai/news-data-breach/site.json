@@ -1,0 +1,7 @@
+{
+  "name": "News: data breach",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:data breach",
+  "use": "English news articles about \"data breach\", newest first (GDELT)"
+}

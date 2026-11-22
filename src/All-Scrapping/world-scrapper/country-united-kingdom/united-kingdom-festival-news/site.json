@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom festival",
+  "use": "English news articles about \"United Kingdom festival\", newest first (GDELT)"
+}

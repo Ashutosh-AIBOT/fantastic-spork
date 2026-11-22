@@ -1,0 +1,7 @@
+{
+  "name": "South Africa protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa protest",
+  "use": "English news articles about \"South Africa protest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Monero XMR price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Monero XMR price",
+  "use": "English news articles about \"Monero XMR price\", newest first (GDELT)"
+}

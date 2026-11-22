@@ -1,4 +1,4 @@
-import type { SystemTree } from '../../system'
+import type { SystemTree, SystemUserId } from '../../system'
 import type {
   CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
@@ -26,7 +26,7 @@ export interface CollectionsApi {
   countryRefresh: () => Promise<CollectionsResult<CountryRefreshResult>>
   systemActive: (on: boolean) => Promise<CollectionsResult<{ changed: boolean }>>
   /** Tell main which world is chosen (Earthly Being, WorldEScrapers or Voids Plans); the lists then show only that world's workspaces, profiles, cards and people, and only those of the chosen space (Working Space or My Companies). `changed` means the screen must reload its lists. */
-  setWorld: (world: 'earth' | 'system' | 'void-plans', space?: 'workspace' | 'companies', user?: 'domains-lord' | 'world-leaders' | 'world-companies' | 'jobs-scrapper' | 'leads-scrapper') => Promise<CollectionsResult<{ changed: boolean }>>
+  setWorld: (world: 'earth' | 'system' | 'void-plans', space?: 'workspace' | 'companies', user?: SystemUserId) => Promise<CollectionsResult<{ changed: boolean }>>
   /** Every link of one website from the sources. */
   scrapingLinks: (siteId: string) => Promise<CollectionsResult<ScrapingLink[]>>
   /** Stored items from the websites a card follows, newest first. */

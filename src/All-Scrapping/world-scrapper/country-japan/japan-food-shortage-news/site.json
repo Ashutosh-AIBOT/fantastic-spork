@@ -1,0 +1,7 @@
+{
+  "name": "Japan food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan food shortage",
+  "use": "English news articles about \"Japan food shortage\", newest first (GDELT)"
+}

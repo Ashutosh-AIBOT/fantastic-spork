@@ -1,0 +1,7 @@
+{
+  "name": "XPeng results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:XPeng results earnings",
+  "use": "English news articles about \"XPeng results earnings\", newest first (GDELT)"
+}

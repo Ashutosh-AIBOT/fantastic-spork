@@ -1,0 +1,7 @@
+{
+  "name": "India: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:IT.NET.USER.ZS",
+  "use": "India: people using the internet, World Bank (latest years)"
+}

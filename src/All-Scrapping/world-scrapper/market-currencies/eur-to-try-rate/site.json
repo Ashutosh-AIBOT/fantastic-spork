@@ -1,0 +1,7 @@
+{
+  "name": "EUR to TRY: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:TRY",
+  "use": "1 EUR in TRY, European Central Bank reference rate (daily)"
+}

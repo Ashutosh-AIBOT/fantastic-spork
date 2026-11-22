@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia taxes",
+  "use": "English news articles about \"Saudi Arabia taxes\", newest first (GDELT)"
+}

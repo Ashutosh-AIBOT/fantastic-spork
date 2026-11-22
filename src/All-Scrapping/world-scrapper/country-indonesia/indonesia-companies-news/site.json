@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia companies",
+  "use": "English news articles about \"Indonesia companies\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "fintech festival: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:fintech festival",
+  "use": "English news articles about \"fintech festival\", newest first (GDELT)"
+}

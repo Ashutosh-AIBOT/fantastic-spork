@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Statistics ML",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/stat.ML",
+  "use": "arXiv: Statistics ML: the latest posts (feed)"
+}

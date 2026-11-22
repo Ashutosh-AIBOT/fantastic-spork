@@ -1,0 +1,7 @@
+{
+  "name": "China: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:EG.ELC.ACCS.ZS",
+  "use": "China: people with electricity, World Bank (latest years)"
+}

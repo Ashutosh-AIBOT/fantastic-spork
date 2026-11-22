@@ -1,0 +1,7 @@
+{
+  "name": "Japan supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan supply chain",
+  "use": "English news articles about \"Japan supply chain\", newest first (GDELT)"
+}

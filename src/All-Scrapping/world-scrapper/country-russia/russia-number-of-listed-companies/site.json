@@ -1,0 +1,7 @@
+{
+  "name": "Russia: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:CM.MKT.LDOM.NO",
+  "use": "Russia: number of listed companies, World Bank (latest years)"
+}

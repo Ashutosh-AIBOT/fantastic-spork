@@ -1,0 +1,7 @@
+{
+  "name": "News: biotech funding",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:biotech funding",
+  "use": "English news articles about \"biotech funding\", newest first (GDELT)"
+}

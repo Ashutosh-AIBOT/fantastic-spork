@@ -1,0 +1,7 @@
+{
+  "name": "India coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India coal",
+  "use": "English news articles about \"India coal\", newest first (GDELT)"
+}

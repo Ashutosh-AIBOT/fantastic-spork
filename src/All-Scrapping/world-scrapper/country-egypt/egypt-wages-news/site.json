@@ -1,0 +1,7 @@
+{
+  "name": "Egypt wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt wages",
+  "use": "English news articles about \"Egypt wages\", newest first (GDELT)"
+}

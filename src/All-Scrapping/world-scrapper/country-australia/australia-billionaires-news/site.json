@@ -1,0 +1,7 @@
+{
+  "name": "Australia billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia billionaires",
+  "use": "English news articles about \"Australia billionaires\", newest first (GDELT)"
+}

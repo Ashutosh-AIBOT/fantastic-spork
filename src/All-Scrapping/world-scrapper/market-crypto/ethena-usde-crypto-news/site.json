@@ -1,0 +1,7 @@
+{
+  "name": "Ethena USDe crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ethena USDe crypto",
+  "use": "English news articles about \"Ethena USDe crypto\", newest first (GDELT)"
+}

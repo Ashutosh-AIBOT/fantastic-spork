@@ -1,0 +1,7 @@
+{
+  "name": "News: telescope discovery",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:telescope discovery",
+  "use": "English news articles about \"telescope discovery\", newest first (GDELT)"
+}

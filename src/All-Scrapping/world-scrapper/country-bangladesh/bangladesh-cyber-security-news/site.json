@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh cyber security",
+  "use": "English news articles about \"Bangladesh cyber security\", newest first (GDELT)"
+}

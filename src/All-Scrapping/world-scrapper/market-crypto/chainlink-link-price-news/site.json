@@ -1,0 +1,7 @@
+{
+  "name": "Chainlink LINK price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Chainlink LINK price",
+  "use": "English news articles about \"Chainlink LINK price\", newest first (GDELT)"
+}

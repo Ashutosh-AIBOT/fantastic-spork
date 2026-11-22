@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria latest",
+  "use": "English news articles about \"Nigeria latest\", newest first (GDELT)"
+}

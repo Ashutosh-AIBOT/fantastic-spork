@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom trade deficit",
+  "use": "English news articles about \"United Kingdom trade deficit\", newest first (GDELT)"
+}

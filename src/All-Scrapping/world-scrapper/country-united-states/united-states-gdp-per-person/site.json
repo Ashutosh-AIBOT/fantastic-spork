@@ -1,0 +1,7 @@
+{
+  "name": "United States: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:NY.GDP.PCAP.CD",
+  "use": "United States: GDP per person, World Bank (latest years)"
+}

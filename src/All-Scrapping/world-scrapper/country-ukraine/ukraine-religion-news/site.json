@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine religion",
+  "use": "English news articles about \"Ukraine religion\", newest first (GDELT)"
+}

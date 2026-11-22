@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SP.DYN.TFRT.IN",
+  "use": "Saudi Arabia: children per woman, World Bank (latest years)"
+}

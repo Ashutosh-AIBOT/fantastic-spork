@@ -1,0 +1,7 @@
+{
+  "name": "United States: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:BN.CAB.XOKA.GD.ZS",
+  "use": "United States: current account balance, World Bank (latest years)"
+}

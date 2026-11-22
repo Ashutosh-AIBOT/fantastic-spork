@@ -1,0 +1,7 @@
+{
+  "name": "India: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:VC.IDP.NWCV",
+  "use": "India: people displaced by conflict, World Bank (latest years)"
+}

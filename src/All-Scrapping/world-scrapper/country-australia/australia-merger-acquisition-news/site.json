@@ -1,0 +1,7 @@
+{
+  "name": "Australia merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia merger acquisition",
+  "use": "English news articles about \"Australia merger acquisition\", newest first (GDELT)"
+}

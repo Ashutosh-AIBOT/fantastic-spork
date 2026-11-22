@@ -1,0 +1,7 @@
+{
+  "name": "The Atlantic",
+  "url": "https://www.theatlantic.com/",
+  "kind": "feed",
+  "ref": "https://www.theatlantic.com/feed/all/",
+  "use": "The Atlantic: the latest posts (feed)"
+}

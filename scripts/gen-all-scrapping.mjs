@@ -13,6 +13,10 @@ import { CATEGORIES } from './data/world-leaders.mjs'
 import { COMPANY_DOMAINS } from './data/world-companies.mjs'
 import { JOB_WORKSPACES } from './data/world-jobs.mjs'
 import { LEAD_WORKSPACES } from './data/world-leads.mjs'
+import { TRENDING_WORKSPACES } from './data/world-trending.mjs'
+import { EVENTS_WORKSPACES } from './data/world-events.mjs'
+import { MARKET_WORKSPACES } from './data/world-market.mjs'
+import { COUNTRY_WORKSPACES } from './data/world-country-news.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ALL = join(ROOT, 'src/All-Scrapping')
@@ -100,12 +104,13 @@ export function renderCompanies(domains) {
 }
 
 /** The boards (Jobs Scrapper, Leads Scrapper): their workspaces and websites, which have a power each (`jobs-<workspace>`, `leads-<workspace>`) on the Add Power page. */
-const BOARD_ROOTS = [{ dir: 'jobs-scrapper', power: 'jobs', title: 'Jobs Scrapper', workspaces: JOB_WORKSPACES }, { dir: 'leads-scrapper', power: 'leads', title: 'Leads Scrapper', workspaces: LEAD_WORKSPACES }]
+const BOARD_ROOTS = [{ dir: 'jobs-scrapper', power: 'jobs', title: 'Jobs Scrapper', workspaces: JOB_WORKSPACES }, { dir: 'leads-scrapper', power: 'leads', title: 'Leads Scrapper', workspaces: LEAD_WORKSPACES }, { dir: 'world-scrapper', power: 'world', title: 'World Scrapper (Trending, Events, Market, Country News)', workspaces: [...TRENDING_WORKSPACES, ...EVENTS_WORKSPACES, ...MARKET_WORKSPACES, ...COUNTRY_WORKSPACES] }]
 const BOARD_KEYS = new Map(BOARD_ROOTS.map((b) => [b.dir, new Set(b.workspaces.map((w) => w.key))]))
 export function renderBoards() {
   const files = {}; const catalog = []
   for (const b of BOARD_ROOTS) {
     const root = `src/All-Scrapping/${b.dir}`
+    if (b.dir === 'world-scrapper') files[`${root}/AGENTS.md`] = agents('world-scrapper', 'The workspaces of the Trending, Events, Market and Country News users of WorldEScrapers: one folder for each workspace, one folder for each website of it. Add a whole workspace to a project card with its power (world-<workspace>) on the Add Power page.', ['Folders here are generated from `scripts/data/world-trending.mjs`, `world-events.mjs`, `world-market.mjs` and `world-country-news.mjs` by `scripts/gen-all-scrapping.mjs`; edit the data files, not the folders.', 'The code that reads them is in `src/All-Scrapping/shared-board-readers` (hidden).'], 'npx vitest run tests/unit/all-scrapping.test.ts')
     for (const w of b.workspaces) {
       const seen = new Set(); const sites = []
       for (const x of w.sites) { const f = slug(x.name, 60); if (seen.has(f)) continue; seen.add(f); sites.push({ ...x, folder: f }) }
@@ -118,7 +123,7 @@ export function renderBoards() {
       catalog.push({ id: `${b.power}-${w.key}`, name: w.title, group: b.power, count: sites.length })
     }
   }
-  files['src/All-Scrapping/boards.generated.ts'] = HEADER + `export interface BoardPower { id: string; name: string; group: 'jobs' | 'leads'; count: number }\nexport const BOARD_POWERS: BoardPower[] = ${lines(catalog)}\n`
+  files['src/All-Scrapping/boards.generated.ts'] = HEADER + `export interface BoardPower { id: string; name: string; group: 'jobs' | 'leads' | 'world'; count: number }\nexport const BOARD_POWERS: BoardPower[] = ${lines(catalog)}\n`
   return files
 }
 
@@ -138,7 +143,7 @@ function powerOf(rel) {
   if (p[0] === 'jobs-scrapper' && p.length === 2 && p[1] === 'naukri') return p[1] // the Naukri suite lives in the jobs scrapper, a section of its own
   if (isDomainGroup(p) && p.length === 3) return `domain-${p[2].slice(0, 3)}`
   if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`
-  if (p.length === 2 && BOARD_KEYS.get(p[0])?.has(p[1])) return `${p[0] === 'jobs-scrapper' ? 'jobs' : 'leads'}-${p[1]}` // a workspace of the Jobs or Leads Scrapper
+  if (p.length === 2 && BOARD_KEYS.get(p[0])?.has(p[1])) return `${BOARD_ROOTS.find((b) => b.dir === p[0]).power}-${p[1]}` // a workspace of the Jobs or Leads Scrapper
   return undefined
 }
 /** Folders that hold a family's own code, not something to switch on: never shown on the Add Power page. */
@@ -167,7 +172,7 @@ export function scanTree(dir = ALL, rel = '') {
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
   if (files.length && !leafData && !isItem) node.f = files
   else if (isDomainGroup(p) && p.length === 3 && files.includes('websites.json')) node.f = ['websites.json'] // the one file of a domain: every website with its links
-  const ORDER = ['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies']
+  const ORDER = ['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'world-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies']
   // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
   const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
   const rank = (x) => (rel === '' ? ORDER.indexOf(x) : rel === 'world-leaders' ? (PIN.includes(x) ? PIN.indexOf(x) : PIN.length) : 0)

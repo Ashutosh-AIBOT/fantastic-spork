@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SP.DYN.IMRT.IN",
+  "use": "Singapore: baby deaths per 1,000 births, World Bank (latest years)"
+}

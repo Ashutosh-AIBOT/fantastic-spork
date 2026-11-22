@@ -1,0 +1,7 @@
+{
+  "name": "South Korea war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea war",
+  "use": "English news articles about \"South Korea war\", newest first (GDELT)"
+}

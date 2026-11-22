@@ -1,0 +1,7 @@
+{
+  "name": "China: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.DYN.LE00.IN",
+  "use": "China: life expectancy, World Bank (latest years)"
+}

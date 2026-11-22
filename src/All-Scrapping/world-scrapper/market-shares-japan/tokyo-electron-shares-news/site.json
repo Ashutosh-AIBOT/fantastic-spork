@@ -1,0 +1,7 @@
+{
+  "name": "Tokyo Electron shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tokyo Electron shares",
+  "use": "English news articles about \"Tokyo Electron shares\", newest first (GDELT)"
+}

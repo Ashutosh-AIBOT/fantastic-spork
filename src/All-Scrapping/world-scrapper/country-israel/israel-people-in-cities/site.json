@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.URB.TOTL.IN.ZS",
+  "use": "Israel: people in cities, World Bank (latest years)"
+}

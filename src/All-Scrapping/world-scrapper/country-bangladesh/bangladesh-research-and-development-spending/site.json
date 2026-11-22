@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:GB.XPD.RSDV.GD.ZS",
+  "use": "Bangladesh: research and development spending, World Bank (latest years)"
+}

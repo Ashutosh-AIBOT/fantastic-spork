@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh GDP growth",
+  "use": "English news articles about \"Bangladesh GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt society",
+  "use": "English news articles about \"Egypt society\", newest first (GDELT)"
+}

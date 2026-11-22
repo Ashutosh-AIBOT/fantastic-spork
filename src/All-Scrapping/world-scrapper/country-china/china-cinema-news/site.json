@@ -1,0 +1,7 @@
+{
+  "name": "China cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China cinema",
+  "use": "English news articles about \"China cinema\", newest first (GDELT)"
+}

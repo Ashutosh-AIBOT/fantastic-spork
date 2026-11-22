@@ -1,0 +1,7 @@
+{
+  "name": "Darktrace results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Darktrace results earnings",
+  "use": "English news articles about \"Darktrace results earnings\", newest first (GDELT)"
+}

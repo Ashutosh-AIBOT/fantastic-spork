@@ -1,0 +1,7 @@
+{
+  "name": "Japan: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:EG.USE.PCAP.KG.OE",
+  "use": "Japan: energy use per person, World Bank (latest years)"
+}

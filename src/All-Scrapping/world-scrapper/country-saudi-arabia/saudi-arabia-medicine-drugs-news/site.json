@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia medicine drugs",
+  "use": "English news articles about \"Saudi Arabia medicine drugs\", newest first (GDELT)"
+}

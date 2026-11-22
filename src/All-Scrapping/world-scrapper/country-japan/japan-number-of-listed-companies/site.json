@@ -1,0 +1,7 @@
+{
+  "name": "Japan: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:CM.MKT.LDOM.NO",
+  "use": "Japan: number of listed companies, World Bank (latest years)"
+}

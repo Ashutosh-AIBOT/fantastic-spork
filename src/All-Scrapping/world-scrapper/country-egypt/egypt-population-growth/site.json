@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.POP.GROW",
+  "use": "Egypt: population growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SH.H2O.BASW.ZS",
+  "use": "India: people with basic drinking water, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel alliance",
+  "use": "English news articles about \"Israel alliance\", newest first (GDELT)"
+}

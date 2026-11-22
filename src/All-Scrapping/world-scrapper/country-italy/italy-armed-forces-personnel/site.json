@@ -1,0 +1,7 @@
+{
+  "name": "Italy: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:MS.MIL.TOTL.P1",
+  "use": "Italy: armed forces personnel, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SH.XPD.CHEX.GD.ZS",
+  "use": "United States: health spending, World Bank (latest years)"
+}

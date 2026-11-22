@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:EG.ELC.ACCS.ZS",
+  "use": "Turkey: people with electricity, World Bank (latest years)"
+}

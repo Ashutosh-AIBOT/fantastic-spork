@@ -1,0 +1,7 @@
+{
+  "name": "Egypt murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt murder",
+  "use": "English news articles about \"Egypt murder\", newest first (GDELT)"
+}

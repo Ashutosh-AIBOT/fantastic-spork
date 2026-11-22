@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:NV.IND.TOTL.ZS",
+  "use": "Egypt: industry share of the economy, World Bank (latest years)"
+}

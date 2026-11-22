@@ -1,0 +1,7 @@
+{
+  "name": "Canada banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada banks",
+  "use": "English news articles about \"Canada banks\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SP.POP.TOTL",
+  "use": "Bangladesh: population, World Bank (latest years)"
+}

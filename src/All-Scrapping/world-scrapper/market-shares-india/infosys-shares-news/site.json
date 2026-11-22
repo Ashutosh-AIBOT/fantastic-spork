@@ -1,0 +1,7 @@
+{
+  "name": "Infosys shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Infosys shares",
+  "use": "English news articles about \"Infosys shares\", newest first (GDELT)"
+}

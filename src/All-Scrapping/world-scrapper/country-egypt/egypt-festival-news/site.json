@@ -1,0 +1,7 @@
+{
+  "name": "Egypt festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt festival",
+  "use": "English news articles about \"Egypt festival\", newest first (GDELT)"
+}

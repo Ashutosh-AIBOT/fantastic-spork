@@ -1,0 +1,7 @@
+{
+  "name": "TechCrunch",
+  "url": "https://techcrunch.com/",
+  "kind": "feed",
+  "ref": "https://techcrunch.com/feed/",
+  "use": "TechCrunch: the latest posts (feed)"
+}

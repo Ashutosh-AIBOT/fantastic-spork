@@ -1,0 +1,7 @@
+{
+  "name": "South Korea foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea foreign policy",
+  "use": "English news articles about \"South Korea foreign policy\", newest first (GDELT)"
+}

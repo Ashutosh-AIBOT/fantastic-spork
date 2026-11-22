@@ -1,0 +1,7 @@
+{
+  "name": "News: Mars mission",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mars mission",
+  "use": "English news articles about \"Mars mission\", newest first (GDELT)"
+}

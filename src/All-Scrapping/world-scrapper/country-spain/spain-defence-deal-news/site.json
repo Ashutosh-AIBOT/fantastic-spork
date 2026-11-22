@@ -1,0 +1,7 @@
+{
+  "name": "Spain defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain defence deal",
+  "use": "English news articles about \"Spain defence deal\", newest first (GDELT)"
+}

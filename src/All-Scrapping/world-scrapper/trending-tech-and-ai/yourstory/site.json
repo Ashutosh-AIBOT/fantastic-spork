@@ -1,0 +1,7 @@
+{
+  "name": "YourStory",
+  "url": "https://yourstory.com/",
+  "kind": "feed",
+  "ref": "https://yourstory.com/feed",
+  "use": "YourStory: the latest posts (feed)"
+}

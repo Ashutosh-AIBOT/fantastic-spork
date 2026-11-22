@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia semiconductor",
+  "use": "English news articles about \"Saudi Arabia semiconductor\", newest first (GDELT)"
+}

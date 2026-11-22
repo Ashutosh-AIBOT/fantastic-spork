@@ -1,0 +1,7 @@
+{
+  "name": "Tata Consultancy Services India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Consultancy Services India",
+  "use": "English news articles about \"Tata Consultancy Services India\", newest first (GDELT)"
+}

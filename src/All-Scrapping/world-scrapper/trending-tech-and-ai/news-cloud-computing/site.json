@@ -1,0 +1,7 @@
+{
+  "name": "News: cloud computing",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:cloud computing",
+  "use": "English news articles about \"cloud computing\", newest first (GDELT)"
+}

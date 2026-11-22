@@ -1,0 +1,7 @@
+{
+  "name": "Spain trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain trade deal",
+  "use": "English news articles about \"Spain trade deal\", newest first (GDELT)"
+}

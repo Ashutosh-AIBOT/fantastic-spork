@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SH.XPD.CHEX.GD.ZS",
+  "use": "Bangladesh: health spending, World Bank (latest years)"
+}

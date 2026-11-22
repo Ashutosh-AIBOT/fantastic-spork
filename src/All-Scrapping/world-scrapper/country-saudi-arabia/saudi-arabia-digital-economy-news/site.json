@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia digital economy",
+  "use": "English news articles about \"Saudi Arabia digital economy\", newest first (GDELT)"
+}

@@ -3,7 +3,8 @@ import type { DashboardProject } from '../../shared/dashboard-contract'
 import { buildIndex, rowOn, summarize, toggle, type Overrides, type ScopeIndex } from '../../shared/scraping'
 import { setPower } from '../../shared/powers'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
-import { loadCompanies, loadJobs, loadLeaders, loadLeads } from '../../All-Scrapping/shared-leader-readers'
+import { loadBoard, loadCompanies, loadLeaders } from '../../All-Scrapping/shared-leader-readers'
+import { BOARD_USERS, userById } from '../../shared/system'
 import { hintOf, loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { SystemCards } from '../system/system-cards'
@@ -37,7 +38,7 @@ export const scopeIndex = (): ScopeIndex => {
   const { membership, rows } = readRows()
   for (const r of rows) metas.set(r.id, r)
   // The people of World Leaders and the companies of World Companies are domains too (numbered from 1000, in groups after the knowledge domains), so their websites are switched and scheduled like any other.
-  const people = [...loadLeaders().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `World Leaders: ${f.title}` }))), ...loadCompanies().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `World Companies: ${f.title}` }))), ...loadJobs().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `Jobs Scrapper: ${f.title}` }))), ...loadLeads().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `Leads Scrapper: ${f.title}` })))]
+  const people = [...loadLeaders().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `World Leaders: ${f.title}` }))), ...loadCompanies().fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `World Companies: ${f.title}` }))), ...BOARD_USERS.flatMap((b) => loadBoard(b.prefix).fields.flatMap((f) => f.people.map((p) => ({ n: p.domain, group: `${userById(b.id).name}: ${f.title}` }))))]
   return (cached = buildIndex([...DOMAINS, ...people], registry.sites, membership, rows))
 }
 

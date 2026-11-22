@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/internet-computer/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

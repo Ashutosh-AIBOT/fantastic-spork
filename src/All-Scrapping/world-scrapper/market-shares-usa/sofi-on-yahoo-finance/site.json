@@ -1,0 +1,7 @@
+{
+  "name": "SoFi on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SOFI",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

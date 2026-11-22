@@ -1,0 +1,7 @@
+{
+  "name": "ARM Holdings results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ARM Holdings results earnings",
+  "use": "English news articles about \"ARM Holdings results earnings\", newest first (GDELT)"
+}

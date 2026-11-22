@@ -1,0 +1,7 @@
+{
+  "name": "Israel: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SI.POV.GINI",
+  "use": "Israel: inequality (Gini index), World Bank (latest years)"
+}

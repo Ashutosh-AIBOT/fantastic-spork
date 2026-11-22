@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan war",
+  "use": "English news articles about \"Pakistan war\", newest first (GDELT)"
+}

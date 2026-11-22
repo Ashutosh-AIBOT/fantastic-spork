@@ -1,0 +1,7 @@
+{
+  "name": "Polkadot crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Polkadot crypto",
+  "use": "English news articles about \"Polkadot crypto\", newest first (GDELT)"
+}

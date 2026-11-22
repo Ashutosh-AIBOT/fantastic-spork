@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria stock market",
+  "use": "English news articles about \"Nigeria stock market\", newest first (GDELT)"
+}

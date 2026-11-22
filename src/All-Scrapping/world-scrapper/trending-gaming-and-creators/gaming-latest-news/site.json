@@ -1,0 +1,7 @@
+{
+  "name": "Gaming latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Gaming latest",
+  "use": "English news articles about \"Gaming latest\", newest first (GDELT)"
+}

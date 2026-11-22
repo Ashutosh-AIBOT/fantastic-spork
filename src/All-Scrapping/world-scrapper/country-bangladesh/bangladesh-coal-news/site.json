@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh coal",
+  "use": "English news articles about \"Bangladesh coal\", newest first (GDELT)"
+}

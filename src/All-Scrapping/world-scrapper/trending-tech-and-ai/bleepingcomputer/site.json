@@ -1,0 +1,7 @@
+{
+  "name": "BleepingComputer",
+  "url": "https://www.bleepingcomputer.com/",
+  "kind": "feed",
+  "ref": "https://www.bleepingcomputer.com/feed/",
+  "use": "BleepingComputer: the latest posts (feed)"
+}

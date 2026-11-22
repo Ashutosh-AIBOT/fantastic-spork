@@ -1,0 +1,7 @@
+{
+  "name": "Dogecoin DOGE price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dogecoin DOGE price",
+  "use": "English news articles about \"Dogecoin DOGE price\", newest first (GDELT)"
+}

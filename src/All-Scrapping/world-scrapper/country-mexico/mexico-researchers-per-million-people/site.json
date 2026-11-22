@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.POP.SCIE.RD.P6",
+  "use": "Mexico: researchers per million people, World Bank (latest years)"
+}

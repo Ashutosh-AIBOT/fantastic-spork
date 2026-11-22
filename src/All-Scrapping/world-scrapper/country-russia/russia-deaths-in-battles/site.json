@@ -1,0 +1,7 @@
+{
+  "name": "Russia: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:VC.BTL.DEAT",
+  "use": "Russia: deaths in battles, World Bank (latest years)"
+}

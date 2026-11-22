@@ -1,0 +1,7 @@
+{
+  "name": "News: cyber attack",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:cyber attack",
+  "use": "English news articles about \"cyber attack\", newest first (GDELT)"
+}

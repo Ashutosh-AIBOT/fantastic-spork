@@ -1,0 +1,7 @@
+{
+  "name": "Turkey banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey banks",
+  "use": "English news articles about \"Turkey banks\", newest first (GDELT)"
+}

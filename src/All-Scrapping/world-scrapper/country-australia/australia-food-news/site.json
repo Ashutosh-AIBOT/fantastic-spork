@@ -1,0 +1,7 @@
+{
+  "name": "Australia food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia food",
+  "use": "English news articles about \"Australia food\", newest first (GDELT)"
+}

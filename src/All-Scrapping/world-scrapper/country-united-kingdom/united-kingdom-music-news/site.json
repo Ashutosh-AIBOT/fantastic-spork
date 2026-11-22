@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom music",
+  "use": "English news articles about \"United Kingdom music\", newest first (GDELT)"
+}

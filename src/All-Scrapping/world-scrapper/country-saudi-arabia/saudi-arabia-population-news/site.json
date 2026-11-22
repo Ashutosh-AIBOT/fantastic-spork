@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia population",
+  "use": "English news articles about \"Saudi Arabia population\", newest first (GDELT)"
+}

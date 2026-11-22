@@ -1,0 +1,7 @@
+{
+  "name": "United States stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States stock market",
+  "use": "English news articles about \"United States stock market\", newest first (GDELT)"
+}

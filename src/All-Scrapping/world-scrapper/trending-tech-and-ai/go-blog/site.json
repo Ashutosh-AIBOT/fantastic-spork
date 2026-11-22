@@ -1,0 +1,7 @@
+{
+  "name": "Go Blog",
+  "url": "https://go.dev/",
+  "kind": "feed",
+  "ref": "https://go.dev/blog/feed.atom",
+  "use": "Go Blog: the latest posts (feed)"
+}

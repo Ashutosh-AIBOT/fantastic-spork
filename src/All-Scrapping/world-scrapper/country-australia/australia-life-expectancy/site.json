@@ -1,0 +1,7 @@
+{
+  "name": "Australia: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.DYN.LE00.IN",
+  "use": "Australia: life expectancy, World Bank (latest years)"
+}

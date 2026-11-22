@@ -1,0 +1,7 @@
+{
+  "name": "South Africa startup funding: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa startup funding",
+  "use": "English news articles about \"South Africa startup funding\", newest first (GDELT)"
+}

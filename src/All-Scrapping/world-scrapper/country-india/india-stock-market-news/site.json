@@ -1,0 +1,7 @@
+{
+  "name": "India stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India stock market",
+  "use": "English news articles about \"India stock market\", newest first (GDELT)"
+}

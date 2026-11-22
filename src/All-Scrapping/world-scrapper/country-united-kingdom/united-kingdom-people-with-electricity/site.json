@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:EG.ELC.ACCS.ZS",
+  "use": "United Kingdom: people with electricity, World Bank (latest years)"
+}

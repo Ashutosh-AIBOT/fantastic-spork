@@ -1,0 +1,7 @@
+{
+  "name": "Rivian shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rivian shares",
+  "use": "English news articles about \"Rivian shares\", newest first (GDELT)"
+}

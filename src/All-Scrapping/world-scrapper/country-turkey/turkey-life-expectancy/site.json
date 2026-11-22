@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.DYN.LE00.IN",
+  "use": "Turkey: life expectancy, World Bank (latest years)"
+}

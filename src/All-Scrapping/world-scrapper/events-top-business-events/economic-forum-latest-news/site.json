@@ -1,0 +1,7 @@
+{
+  "name": "economic forum: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:economic forum",
+  "use": "English news articles about \"economic forum\", newest first (GDELT)"
+}

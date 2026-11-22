@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:NY.GDP.MKTP.CD",
+  "use": "Turkey: GDP, World Bank (latest years)"
+}

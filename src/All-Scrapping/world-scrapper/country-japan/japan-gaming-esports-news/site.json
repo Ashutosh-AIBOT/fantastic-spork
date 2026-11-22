@@ -1,0 +1,7 @@
+{
+  "name": "Japan gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan gaming esports",
+  "use": "English news articles about \"Japan gaming esports\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:BX.KLT.DINV.CD.WD",
+  "use": "Russia: foreign investment coming in, World Bank (latest years)"
+}

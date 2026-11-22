@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:BX.KLT.DINV.CD.WD",
+  "use": "Nigeria: foreign investment coming in, World Bank (latest years)"
+}

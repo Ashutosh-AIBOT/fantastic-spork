@@ -1,0 +1,7 @@
+{
+  "name": "South Korea medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea medicine shortage",
+  "use": "English news articles about \"South Korea medicine shortage\", newest first (GDELT)"
+}

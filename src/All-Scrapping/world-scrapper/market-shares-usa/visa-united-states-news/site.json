@@ -1,0 +1,7 @@
+{
+  "name": "Visa United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Visa United States",
+  "use": "English news articles about \"Visa United States\", newest first (GDELT)"
+}

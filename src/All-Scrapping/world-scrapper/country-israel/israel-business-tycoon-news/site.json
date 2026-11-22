@@ -1,0 +1,7 @@
+{
+  "name": "Israel business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel business tycoon",
+  "use": "English news articles about \"Israel business tycoon\", newest first (GDELT)"
+}

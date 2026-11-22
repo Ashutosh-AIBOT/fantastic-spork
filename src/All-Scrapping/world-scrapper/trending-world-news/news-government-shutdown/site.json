@@ -1,0 +1,7 @@
+{
+  "name": "News: government shutdown",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:government shutdown",
+  "use": "English news articles about \"government shutdown\", newest first (GDELT)"
+}

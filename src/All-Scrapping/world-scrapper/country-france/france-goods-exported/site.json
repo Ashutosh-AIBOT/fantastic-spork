@@ -1,0 +1,7 @@
+{
+  "name": "France: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:TX.VAL.MRCH.CD.WT",
+  "use": "France: goods exported, World Bank (latest years)"
+}

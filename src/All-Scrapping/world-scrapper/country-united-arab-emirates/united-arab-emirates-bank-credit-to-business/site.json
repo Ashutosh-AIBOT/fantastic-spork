@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:FS.AST.PRVT.GD.ZS",
+  "use": "United Arab Emirates: bank credit to business, World Bank (latest years)"
+}

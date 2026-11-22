@@ -1,0 +1,7 @@
+{
+  "name": "Brazil heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil heatwave",
+  "use": "English news articles about \"Brazil heatwave\", newest first (GDELT)"
+}

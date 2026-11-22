@@ -1,0 +1,7 @@
+{
+  "name": "Talabat stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Talabat stock price",
+  "use": "English news articles about \"Talabat stock price\", newest first (GDELT)"
+}

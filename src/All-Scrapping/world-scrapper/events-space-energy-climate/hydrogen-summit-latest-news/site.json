@@ -1,0 +1,7 @@
+{
+  "name": "hydrogen summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:hydrogen summit",
+  "use": "English news articles about \"hydrogen summit\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy music",
+  "use": "English news articles about \"Italy music\", newest first (GDELT)"
+}

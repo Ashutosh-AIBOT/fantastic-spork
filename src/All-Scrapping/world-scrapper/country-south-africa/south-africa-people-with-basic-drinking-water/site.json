@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SH.H2O.BASW.ZS",
+  "use": "South Africa: people with basic drinking water, World Bank (latest years)"
+}

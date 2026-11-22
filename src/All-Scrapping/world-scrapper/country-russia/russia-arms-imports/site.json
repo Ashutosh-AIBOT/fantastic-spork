@@ -1,0 +1,7 @@
+{
+  "name": "Russia: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:MS.MIL.MPRT.KD",
+  "use": "Russia: arms imports, World Bank (latest years)"
+}

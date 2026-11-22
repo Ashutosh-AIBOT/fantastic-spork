@@ -1,0 +1,7 @@
+{
+  "name": "Canada: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:NE.IMP.GNFS.ZS",
+  "use": "Canada: imports as a share of GDP, World Bank (latest years)"
+}

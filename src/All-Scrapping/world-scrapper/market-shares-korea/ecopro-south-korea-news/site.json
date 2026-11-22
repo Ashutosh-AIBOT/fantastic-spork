@@ -1,0 +1,7 @@
+{
+  "name": "Ecopro South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ecopro South Korea",
+  "use": "English news articles about \"Ecopro South Korea\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:NE.IMP.GNFS.ZS",
+  "use": "Bangladesh: imports as a share of GDP, World Bank (latest years)"
+}

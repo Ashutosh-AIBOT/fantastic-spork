@@ -1,0 +1,7 @@
+{
+  "name": "Pidilite Industries India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pidilite Industries India",
+  "use": "English news articles about \"Pidilite Industries India\", newest first (GDELT)"
+}

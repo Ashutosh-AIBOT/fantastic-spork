@@ -1,0 +1,7 @@
+{
+  "name": "Baidu on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/BIDU",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

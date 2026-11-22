@@ -1,0 +1,7 @@
+{
+  "name": "Rakuten shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rakuten shares",
+  "use": "English news articles about \"Rakuten shares\", newest first (GDELT)"
+}

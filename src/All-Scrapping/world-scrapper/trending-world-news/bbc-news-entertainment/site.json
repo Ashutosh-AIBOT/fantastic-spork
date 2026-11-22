@@ -1,0 +1,7 @@
+{
+  "name": "BBC News: Entertainment",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+  "use": "BBC News: Entertainment: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy health",
+  "use": "English news articles about \"Italy health\", newest first (GDELT)"
+}

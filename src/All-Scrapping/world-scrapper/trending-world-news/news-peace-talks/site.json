@@ -1,0 +1,7 @@
+{
+  "name": "News: peace talks",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:peace talks",
+  "use": "English news articles about \"peace talks\", newest first (GDELT)"
+}

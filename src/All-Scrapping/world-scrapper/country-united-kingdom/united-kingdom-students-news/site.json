@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom students",
+  "use": "English news articles about \"United Kingdom students\", newest first (GDELT)"
+}

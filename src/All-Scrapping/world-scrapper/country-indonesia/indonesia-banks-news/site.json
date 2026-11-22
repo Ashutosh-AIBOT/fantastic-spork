@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia banks",
+  "use": "English news articles about \"Indonesia banks\", newest first (GDELT)"
+}

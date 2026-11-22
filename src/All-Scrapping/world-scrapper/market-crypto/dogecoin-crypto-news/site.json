@@ -1,0 +1,7 @@
+{
+  "name": "Dogecoin crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dogecoin crypto",
+  "use": "English news articles about \"Dogecoin crypto\", newest first (GDELT)"
+}

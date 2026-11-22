@@ -1,0 +1,7 @@
+{
+  "name": "Turkey women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey women",
+  "use": "English news articles about \"Turkey women\", newest first (GDELT)"
+}

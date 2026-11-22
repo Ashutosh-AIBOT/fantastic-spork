@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SM.POP.NETM",
+  "use": "United Arab Emirates: net migration, World Bank (latest years)"
+}

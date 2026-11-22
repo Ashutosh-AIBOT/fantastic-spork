@@ -1,0 +1,7 @@
+{
+  "name": "Arab News",
+  "url": "https://www.arabnews.com/",
+  "kind": "feed",
+  "ref": "https://www.arabnews.com/rss.xml",
+  "use": "Arab News: the latest posts (feed)"
+}

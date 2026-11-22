@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia society",
+  "use": "English news articles about \"Indonesia society\", newest first (GDELT)"
+}

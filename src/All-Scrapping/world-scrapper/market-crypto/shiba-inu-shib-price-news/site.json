@@ -1,0 +1,7 @@
+{
+  "name": "Shiba Inu SHIB price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shiba Inu SHIB price",
+  "use": "English news articles about \"Shiba Inu SHIB price\", newest first (GDELT)"
+}

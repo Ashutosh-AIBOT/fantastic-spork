@@ -1,0 +1,7 @@
+{
+  "name": "Australia: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.URB.TOTL.IN.ZS",
+  "use": "Australia: people in cities, World Bank (latest years)"
+}

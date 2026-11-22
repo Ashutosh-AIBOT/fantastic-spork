@@ -1,0 +1,7 @@
+{
+  "name": "Japan tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan tourism",
+  "use": "English news articles about \"Japan tourism\", newest first (GDELT)"
+}

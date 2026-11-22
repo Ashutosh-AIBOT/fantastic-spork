@@ -1,0 +1,7 @@
+{
+  "name": "China: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SH.STA.SMSS.ZS",
+  "use": "China: people with safe sanitation, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.DYN.IMRT.IN",
+  "use": "Pakistan: baby deaths per 1,000 births, World Bank (latest years)"
+}

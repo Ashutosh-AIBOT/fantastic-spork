@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands semiconductor",
+  "use": "English news articles about \"Netherlands semiconductor\", newest first (GDELT)"
+}

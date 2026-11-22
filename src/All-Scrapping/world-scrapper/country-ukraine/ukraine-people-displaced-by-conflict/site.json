@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:VC.IDP.NWCV",
+  "use": "Ukraine: people displaced by conflict, World Bank (latest years)"
+}

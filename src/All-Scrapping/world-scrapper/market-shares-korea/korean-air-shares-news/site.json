@@ -1,0 +1,7 @@
+{
+  "name": "Korean Air shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Korean Air shares",
+  "use": "English news articles about \"Korean Air shares\", newest first (GDELT)"
+}

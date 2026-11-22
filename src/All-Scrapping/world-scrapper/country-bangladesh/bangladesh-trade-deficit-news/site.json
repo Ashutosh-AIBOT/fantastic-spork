@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh trade deficit",
+  "use": "English news articles about \"Bangladesh trade deficit\", newest first (GDELT)"
+}

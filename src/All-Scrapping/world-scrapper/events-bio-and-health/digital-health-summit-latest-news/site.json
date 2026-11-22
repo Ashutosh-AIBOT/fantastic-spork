@@ -1,0 +1,7 @@
+{
+  "name": "digital health summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:digital health summit",
+  "use": "English news articles about \"digital health summit\", newest first (GDELT)"
+}

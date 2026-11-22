@@ -1,0 +1,7 @@
+{
+  "name": "Australia layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia layoffs",
+  "use": "English news articles about \"Australia layoffs\", newest first (GDELT)"
+}

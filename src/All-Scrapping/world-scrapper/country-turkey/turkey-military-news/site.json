@@ -1,0 +1,7 @@
+{
+  "name": "Turkey military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey military",
+  "use": "English news articles about \"Turkey military\", newest first (GDELT)"
+}

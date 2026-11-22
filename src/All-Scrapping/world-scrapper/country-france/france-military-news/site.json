@@ -1,0 +1,7 @@
+{
+  "name": "France military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France military",
+  "use": "English news articles about \"France military\", newest first (GDELT)"
+}

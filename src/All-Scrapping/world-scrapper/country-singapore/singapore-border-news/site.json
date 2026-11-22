@@ -1,0 +1,7 @@
+{
+  "name": "Singapore border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore border",
+  "use": "English news articles about \"Singapore border\", newest first (GDELT)"
+}

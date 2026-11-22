@@ -1,0 +1,7 @@
+{
+  "name": "Tata Power India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Power India",
+  "use": "English news articles about \"Tata Power India\", newest first (GDELT)"
+}

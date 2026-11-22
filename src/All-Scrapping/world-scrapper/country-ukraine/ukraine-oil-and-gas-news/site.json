@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine oil and gas",
+  "use": "English news articles about \"Ukraine oil and gas\", newest first (GDELT)"
+}

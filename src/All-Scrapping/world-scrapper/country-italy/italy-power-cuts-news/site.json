@@ -1,0 +1,7 @@
+{
+  "name": "Italy power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy power cuts",
+  "use": "English news articles about \"Italy power cuts\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine murder",
+  "use": "English news articles about \"Ukraine murder\", newest first (GDELT)"
+}

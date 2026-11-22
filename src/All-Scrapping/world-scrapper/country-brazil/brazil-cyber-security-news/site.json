@@ -1,0 +1,7 @@
+{
+  "name": "Brazil cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil cyber security",
+  "use": "English news articles about \"Brazil cyber security\", newest first (GDELT)"
+}

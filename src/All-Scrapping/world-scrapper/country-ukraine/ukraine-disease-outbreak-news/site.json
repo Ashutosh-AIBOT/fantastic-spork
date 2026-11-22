@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine disease outbreak",
+  "use": "English news articles about \"Ukraine disease outbreak\", newest first (GDELT)"
+}

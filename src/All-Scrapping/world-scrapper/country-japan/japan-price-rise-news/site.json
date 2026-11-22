@@ -1,0 +1,7 @@
+{
+  "name": "Japan price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan price rise",
+  "use": "English news articles about \"Japan price rise\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: ios",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:ios",
+  "use": "Upcoming ios conferences with dates, city and call for papers (public tech-conferences data)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia war",
+  "use": "English news articles about \"Saudi Arabia war\", newest first (GDELT)"
+}

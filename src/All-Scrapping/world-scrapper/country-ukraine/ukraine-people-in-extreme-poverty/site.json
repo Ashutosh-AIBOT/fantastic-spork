@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SI.POV.DDAY",
+  "use": "Ukraine: people in extreme poverty, World Bank (latest years)"
+}

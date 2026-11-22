@@ -1,0 +1,7 @@
+{
+  "name": "Israel: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:MS.MIL.XPND.CD",
+  "use": "Israel: military spending, World Bank (latest years)"
+}

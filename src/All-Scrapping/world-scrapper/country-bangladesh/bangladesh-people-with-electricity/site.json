@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:EG.ELC.ACCS.ZS",
+  "use": "Bangladesh: people with electricity, World Bank (latest years)"
+}

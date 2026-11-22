@@ -1,0 +1,7 @@
+{
+  "name": "NCSoft stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NCSoft stock price",
+  "use": "English news articles about \"NCSoft stock price\", newest first (GDELT)"
+}

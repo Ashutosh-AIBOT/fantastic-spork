@@ -1,0 +1,7 @@
+{
+  "name": "Russia top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia top company earnings",
+  "use": "English news articles about \"Russia top company earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Nykaa on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Nykaa",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

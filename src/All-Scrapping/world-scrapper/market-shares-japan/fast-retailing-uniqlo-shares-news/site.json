@@ -1,0 +1,7 @@
+{
+  "name": "Fast Retailing (Uniqlo) shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Fast Retailing (Uniqlo) shares",
+  "use": "English news articles about \"Fast Retailing (Uniqlo) shares\", newest first (GDELT)"
+}

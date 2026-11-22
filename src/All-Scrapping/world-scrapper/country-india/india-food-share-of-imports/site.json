@@ -1,0 +1,7 @@
+{
+  "name": "India: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:TM.VAL.FOOD.ZS.UN",
+  "use": "India: food share of imports, World Bank (latest years)"
+}

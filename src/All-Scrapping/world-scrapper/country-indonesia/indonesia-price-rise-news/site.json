@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia price rise",
+  "use": "English news articles about \"Indonesia price rise\", newest first (GDELT)"
+}

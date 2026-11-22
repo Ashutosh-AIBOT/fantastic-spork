@@ -1,0 +1,7 @@
+{
+  "name": "Porsche shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Porsche shares",
+  "use": "English news articles about \"Porsche shares\", newest first (GDELT)"
+}

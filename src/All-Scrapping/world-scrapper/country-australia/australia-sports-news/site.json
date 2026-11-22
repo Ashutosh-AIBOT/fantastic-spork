@@ -1,0 +1,7 @@
+{
+  "name": "Australia sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia sports",
+  "use": "English news articles about \"Australia sports\", newest first (GDELT)"
+}

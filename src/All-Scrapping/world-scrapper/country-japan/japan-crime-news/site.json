@@ -1,0 +1,7 @@
+{
+  "name": "Japan crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan crime",
+  "use": "English news articles about \"Japan crime\", newest first (GDELT)"
+}

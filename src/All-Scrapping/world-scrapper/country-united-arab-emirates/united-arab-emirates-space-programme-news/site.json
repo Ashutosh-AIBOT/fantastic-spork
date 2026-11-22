@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates space programme",
+  "use": "English news articles about \"United Arab Emirates space programme\", newest first (GDELT)"
+}

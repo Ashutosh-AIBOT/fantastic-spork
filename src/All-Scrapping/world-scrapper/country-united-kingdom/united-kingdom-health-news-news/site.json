@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom health news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom health news",
+  "use": "English news articles about \"United Kingdom health news\", newest first (GDELT)"
+}

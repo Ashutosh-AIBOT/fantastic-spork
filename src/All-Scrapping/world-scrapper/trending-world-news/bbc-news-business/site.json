@@ -1,0 +1,7 @@
+{
+  "name": "BBC News: Business",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/business/rss.xml",
+  "use": "BBC News: Business: the latest posts (feed)"
+}

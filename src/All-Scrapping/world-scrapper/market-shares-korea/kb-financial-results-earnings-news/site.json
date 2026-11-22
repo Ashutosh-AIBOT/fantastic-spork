@@ -1,0 +1,7 @@
+{
+  "name": "KB Financial results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:KB Financial results earnings",
+  "use": "English news articles about \"KB Financial results earnings\", newest first (GDELT)"
+}

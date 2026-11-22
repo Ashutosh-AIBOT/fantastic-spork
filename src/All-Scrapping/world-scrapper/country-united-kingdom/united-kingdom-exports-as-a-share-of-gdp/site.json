@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:NE.EXP.GNFS.ZS",
+  "use": "United Kingdom: exports as a share of GDP, World Bank (latest years)"
+}

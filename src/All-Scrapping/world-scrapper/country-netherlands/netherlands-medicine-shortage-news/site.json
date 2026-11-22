@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands medicine shortage",
+  "use": "English news articles about \"Netherlands medicine shortage\", newest first (GDELT)"
+}

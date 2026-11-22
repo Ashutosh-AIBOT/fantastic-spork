@@ -1,0 +1,7 @@
+{
+  "name": "South Korea gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea gaming esports",
+  "use": "English news articles about \"South Korea gaming esports\", newest first (GDELT)"
+}

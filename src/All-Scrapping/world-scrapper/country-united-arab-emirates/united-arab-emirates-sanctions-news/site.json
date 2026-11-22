@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates sanctions",
+  "use": "English news articles about \"United Arab Emirates sanctions\", newest first (GDELT)"
+}

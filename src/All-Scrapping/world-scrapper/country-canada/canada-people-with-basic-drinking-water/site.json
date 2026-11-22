@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SH.H2O.BASW.ZS",
+  "use": "Canada: people with basic drinking water, World Bank (latest years)"
+}

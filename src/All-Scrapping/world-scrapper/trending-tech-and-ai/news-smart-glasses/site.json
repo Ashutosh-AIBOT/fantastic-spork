@@ -1,0 +1,7 @@
+{
+  "name": "News: smart glasses",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:smart glasses",
+  "use": "English news articles about \"smart glasses\", newest first (GDELT)"
+}

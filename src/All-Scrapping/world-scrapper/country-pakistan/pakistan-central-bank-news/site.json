@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan central bank",
+  "use": "English news articles about \"Pakistan central bank\", newest first (GDELT)"
+}

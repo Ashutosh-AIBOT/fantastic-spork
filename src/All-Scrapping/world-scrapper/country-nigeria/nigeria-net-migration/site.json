@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SM.POP.NETM",
+  "use": "Nigeria: net migration, World Bank (latest years)"
+}

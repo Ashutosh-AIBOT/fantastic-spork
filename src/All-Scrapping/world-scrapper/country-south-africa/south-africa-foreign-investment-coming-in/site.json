@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:BX.KLT.DINV.CD.WD",
+  "use": "South Africa: foreign investment coming in, World Bank (latest years)"
+}

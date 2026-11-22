@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SI.POV.DDAY",
+  "use": "Netherlands: people in extreme poverty, World Bank (latest years)"
+}

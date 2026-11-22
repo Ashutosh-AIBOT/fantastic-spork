@@ -1,0 +1,7 @@
+{
+  "name": "Singapore space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore space programme",
+  "use": "English news articles about \"Singapore space programme\", newest first (GDELT)"
+}

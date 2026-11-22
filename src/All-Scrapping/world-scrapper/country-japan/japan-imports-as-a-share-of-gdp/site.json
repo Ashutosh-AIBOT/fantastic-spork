@@ -1,0 +1,7 @@
+{
+  "name": "Japan: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:NE.IMP.GNFS.ZS",
+  "use": "Japan: imports as a share of GDP, World Bank (latest years)"
+}

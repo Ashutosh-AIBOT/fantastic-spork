@@ -1,0 +1,7 @@
+{
+  "name": "dogwifhat crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:dogwifhat crypto",
+  "use": "English news articles about \"dogwifhat crypto\", newest first (GDELT)"
+}

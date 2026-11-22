@@ -1,0 +1,7 @@
+{
+  "name": "Adidas shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adidas shares",
+  "use": "English news articles about \"Adidas shares\", newest first (GDELT)"
+}

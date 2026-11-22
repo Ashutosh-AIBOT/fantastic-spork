@@ -1,0 +1,7 @@
+{
+  "name": "Bittensor on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Bittensor",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

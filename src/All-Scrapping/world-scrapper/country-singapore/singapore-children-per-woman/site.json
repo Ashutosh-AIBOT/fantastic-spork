@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SP.DYN.TFRT.IN",
+  "use": "Singapore: children per woman, World Bank (latest years)"
+}

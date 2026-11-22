@@ -1,0 +1,7 @@
+{
+  "name": "Celltrion results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Celltrion results earnings",
+  "use": "English news articles about \"Celltrion results earnings\", newest first (GDELT)"
+}

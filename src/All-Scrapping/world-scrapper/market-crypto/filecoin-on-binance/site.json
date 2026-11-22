@@ -1,0 +1,7 @@
+{
+  "name": "Filecoin on Binance",
+  "url": "https://www.binance.com/en/trade/FIL_USDT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

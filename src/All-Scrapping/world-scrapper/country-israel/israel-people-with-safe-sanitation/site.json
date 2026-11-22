@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SH.STA.SMSS.ZS",
+  "use": "Israel: people with safe sanitation, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "government bond auction: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:government bond auction",
+  "use": "English news articles about \"government bond auction\", newest first (GDELT)"
+}

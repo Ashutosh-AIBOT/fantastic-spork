@@ -1,0 +1,7 @@
+{
+  "name": "ARM Holdings shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ARM Holdings shares",
+  "use": "English news articles about \"ARM Holdings shares\", newest first (GDELT)"
+}

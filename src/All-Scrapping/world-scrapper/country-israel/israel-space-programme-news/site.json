@@ -1,0 +1,7 @@
+{
+  "name": "Israel space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel space programme",
+  "use": "English news articles about \"Israel space programme\", newest first (GDELT)"
+}

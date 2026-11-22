@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:MS.MIL.XPND.CD",
+  "use": "Brazil: military spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia election",
+  "use": "English news articles about \"Russia election\", newest first (GDELT)"
+}

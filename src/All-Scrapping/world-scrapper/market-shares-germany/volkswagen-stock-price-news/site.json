@@ -1,0 +1,7 @@
+{
+  "name": "Volkswagen stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Volkswagen stock price",
+  "use": "English news articles about \"Volkswagen stock price\", newest first (GDELT)"
+}

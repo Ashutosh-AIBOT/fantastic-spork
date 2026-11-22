@@ -1,0 +1,7 @@
+{
+  "name": "Entrepreneur",
+  "url": "https://www.entrepreneur.com/",
+  "kind": "feed",
+  "ref": "https://www.entrepreneur.com/latest.rss",
+  "use": "Entrepreneur: the latest posts (feed)"
+}

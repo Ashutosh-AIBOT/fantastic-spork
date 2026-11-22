@@ -1,0 +1,7 @@
+{
+  "name": "Cosmos crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Cosmos crypto",
+  "use": "English news articles about \"Cosmos crypto\", newest first (GDELT)"
+}

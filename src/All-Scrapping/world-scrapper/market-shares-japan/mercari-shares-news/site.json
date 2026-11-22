@@ -1,0 +1,7 @@
+{
+  "name": "Mercari shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercari shares",
+  "use": "English news articles about \"Mercari shares\", newest first (GDELT)"
+}

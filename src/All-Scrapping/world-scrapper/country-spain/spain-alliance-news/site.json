@@ -1,0 +1,7 @@
+{
+  "name": "Spain alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain alliance",
+  "use": "English news articles about \"Spain alliance\", newest first (GDELT)"
+}

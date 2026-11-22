@@ -1,0 +1,7 @@
+{
+  "name": "India exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India exam results",
+  "use": "English news articles about \"India exam results\", newest first (GDELT)"
+}

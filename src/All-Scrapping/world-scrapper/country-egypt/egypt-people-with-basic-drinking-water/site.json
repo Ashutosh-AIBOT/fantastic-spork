@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SH.H2O.BASW.ZS",
+  "use": "Egypt: people with basic drinking water, World Bank (latest years)"
+}

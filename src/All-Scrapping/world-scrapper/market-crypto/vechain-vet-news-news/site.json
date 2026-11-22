@@ -1,0 +1,7 @@
+{
+  "name": "VeChain VET news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:VeChain VET news",
+  "use": "English news articles about \"VeChain VET news\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "TradingEconomics Commodities",
+  "url": "https://tradingeconomics.com/commodities",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login"
+}

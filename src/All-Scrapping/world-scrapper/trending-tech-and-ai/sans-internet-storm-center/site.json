@@ -1,0 +1,7 @@
+{
+  "name": "SANS Internet Storm Center",
+  "url": "https://isc.sans.edu/",
+  "kind": "feed",
+  "ref": "https://isc.sans.edu/rssfeed.xml",
+  "use": "SANS Internet Storm Center: the latest posts (feed)"
+}

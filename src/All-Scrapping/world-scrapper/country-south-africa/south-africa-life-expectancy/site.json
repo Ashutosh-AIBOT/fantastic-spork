@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SP.DYN.LE00.IN",
+  "use": "South Africa: life expectancy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey semiconductor",
+  "use": "English news articles about \"Turkey semiconductor\", newest first (GDELT)"
+}

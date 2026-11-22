@@ -1,0 +1,7 @@
+{
+  "name": "Pidilite Industries results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pidilite Industries results earnings",
+  "use": "English news articles about \"Pidilite Industries results earnings\", newest first (GDELT)"
+}

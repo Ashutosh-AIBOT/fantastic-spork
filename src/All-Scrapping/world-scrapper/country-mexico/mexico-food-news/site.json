@@ -1,0 +1,7 @@
+{
+  "name": "Mexico food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico food",
+  "use": "English news articles about \"Mexico food\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SE.SEC.ENRR",
+  "use": "Pakistan: secondary school enrolment, World Bank (latest years)"
+}

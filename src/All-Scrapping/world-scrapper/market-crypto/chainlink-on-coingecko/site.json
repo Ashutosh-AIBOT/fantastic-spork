@@ -1,0 +1,7 @@
+{
+  "name": "Chainlink on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Chainlink",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

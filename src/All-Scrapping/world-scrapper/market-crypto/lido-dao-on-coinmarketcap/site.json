@@ -1,0 +1,7 @@
+{
+  "name": "Lido DAO on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/lido-dao/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

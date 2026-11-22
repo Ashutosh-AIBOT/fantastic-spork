@@ -1,0 +1,7 @@
+{
+  "name": "Mercedes-Benz results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercedes-Benz results earnings",
+  "use": "English news articles about \"Mercedes-Benz results earnings\", newest first (GDELT)"
+}

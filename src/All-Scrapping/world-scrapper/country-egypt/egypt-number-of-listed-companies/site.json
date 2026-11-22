@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:CM.MKT.LDOM.NO",
+  "use": "Egypt: number of listed companies, World Bank (latest years)"
+}

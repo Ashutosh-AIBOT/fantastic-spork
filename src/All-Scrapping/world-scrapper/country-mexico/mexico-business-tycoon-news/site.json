@@ -1,0 +1,7 @@
+{
+  "name": "Mexico business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico business tycoon",
+  "use": "English news articles about \"Mexico business tycoon\", newest first (GDELT)"
+}

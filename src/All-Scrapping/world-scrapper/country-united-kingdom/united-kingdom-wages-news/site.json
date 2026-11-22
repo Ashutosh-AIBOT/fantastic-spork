@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom wages",
+  "use": "English news articles about \"United Kingdom wages\", newest first (GDELT)"
+}

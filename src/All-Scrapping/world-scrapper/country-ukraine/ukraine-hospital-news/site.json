@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine hospital",
+  "use": "English news articles about \"Ukraine hospital\", newest first (GDELT)"
+}

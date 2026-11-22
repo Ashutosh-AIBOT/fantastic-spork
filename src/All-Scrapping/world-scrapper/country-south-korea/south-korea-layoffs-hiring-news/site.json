@@ -1,0 +1,7 @@
+{
+  "name": "South Korea layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea layoffs hiring",
+  "use": "English news articles about \"South Korea layoffs hiring\", newest first (GDELT)"
+}

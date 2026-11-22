@@ -1,0 +1,7 @@
+{
+  "name": "Shopify United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shopify United States",
+  "use": "English news articles about \"Shopify United States\", newest first (GDELT)"
+}

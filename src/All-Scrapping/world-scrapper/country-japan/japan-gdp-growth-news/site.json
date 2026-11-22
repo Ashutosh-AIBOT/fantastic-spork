@@ -1,0 +1,7 @@
+{
+  "name": "Japan GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan GDP growth",
+  "use": "English news articles about \"Japan GDP growth\", newest first (GDELT)"
+}

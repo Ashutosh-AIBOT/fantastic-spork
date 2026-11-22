@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Machine Learning",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.LG",
+  "use": "arXiv: Machine Learning: the latest posts (feed)"
+}

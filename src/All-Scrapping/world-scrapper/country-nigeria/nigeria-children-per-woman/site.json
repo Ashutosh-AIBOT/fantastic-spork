@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.DYN.TFRT.IN",
+  "use": "Nigeria: children per woman, World Bank (latest years)"
+}

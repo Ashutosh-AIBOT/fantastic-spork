@@ -1,0 +1,7 @@
+{
+  "name": "Spain robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain robbery theft",
+  "use": "English news articles about \"Spain robbery theft\", newest first (GDELT)"
+}

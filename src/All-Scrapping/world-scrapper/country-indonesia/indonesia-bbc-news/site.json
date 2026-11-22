@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: BBC News",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+  "use": "Indonesia: BBC News: the latest posts (feed)"
+}

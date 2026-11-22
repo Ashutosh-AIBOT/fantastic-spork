@@ -1,0 +1,7 @@
+{
+  "name": "Canada gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada gaming esports",
+  "use": "English news articles about \"Canada gaming esports\", newest first (GDELT)"
+}

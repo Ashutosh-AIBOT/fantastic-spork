@@ -1,0 +1,7 @@
+{
+  "name": "Italy education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy education",
+  "use": "English news articles about \"Italy education\", newest first (GDELT)"
+}

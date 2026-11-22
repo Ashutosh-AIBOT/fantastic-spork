@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Aeronautics results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hindustan Aeronautics results earnings",
+  "use": "English news articles about \"Hindustan Aeronautics results earnings\", newest first (GDELT)"
+}

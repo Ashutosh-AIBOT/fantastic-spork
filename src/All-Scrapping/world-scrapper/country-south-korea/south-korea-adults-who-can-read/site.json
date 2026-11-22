@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SE.ADT.LITR.ZS",
+  "use": "South Korea: adults who can read, World Bank (latest years)"
+}

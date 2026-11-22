@@ -1,0 +1,7 @@
+{
+  "name": "Germany: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.DYN.TFRT.IN",
+  "use": "Germany: children per woman, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kiplinger",
+  "url": "https://www.kiplinger.com/",
+  "kind": "feed",
+  "ref": "https://www.kiplinger.com/feed/all",
+  "use": "Kiplinger: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "CrowdStrike results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CrowdStrike results earnings",
+  "use": "English news articles about \"CrowdStrike results earnings\", newest first (GDELT)"
+}

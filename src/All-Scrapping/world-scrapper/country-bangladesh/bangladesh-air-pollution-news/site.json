@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh air pollution",
+  "use": "English news articles about \"Bangladesh air pollution\", newest first (GDELT)"
+}

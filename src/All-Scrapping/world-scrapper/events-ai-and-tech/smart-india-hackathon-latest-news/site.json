@@ -1,0 +1,7 @@
+{
+  "name": "Smart India Hackathon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Smart India Hackathon",
+  "use": "English news articles about \"Smart India Hackathon\", newest first (GDELT)"
+}

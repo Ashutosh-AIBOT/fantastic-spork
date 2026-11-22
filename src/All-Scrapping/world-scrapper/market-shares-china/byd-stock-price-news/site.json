@@ -1,0 +1,7 @@
+{
+  "name": "BYD stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BYD stock price",
+  "use": "English news articles about \"BYD stock price\", newest first (GDELT)"
+}

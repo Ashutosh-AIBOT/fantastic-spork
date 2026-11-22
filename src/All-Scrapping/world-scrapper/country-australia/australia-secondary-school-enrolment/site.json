@@ -1,0 +1,7 @@
+{
+  "name": "Australia: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SE.SEC.ENRR",
+  "use": "Australia: secondary school enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kakao South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kakao South Korea",
+  "use": "English news articles about \"Kakao South Korea\", newest first (GDELT)"
+}

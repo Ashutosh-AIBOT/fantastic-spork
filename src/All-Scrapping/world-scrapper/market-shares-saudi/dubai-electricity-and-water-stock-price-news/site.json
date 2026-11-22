@@ -1,0 +1,7 @@
+{
+  "name": "Dubai Electricity and Water stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dubai Electricity and Water stock price",
+  "use": "English news articles about \"Dubai Electricity and Water stock price\", newest first (GDELT)"
+}

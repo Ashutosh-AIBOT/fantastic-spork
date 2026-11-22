@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan gaming esports",
+  "use": "English news articles about \"Pakistan gaming esports\", newest first (GDELT)"
+}

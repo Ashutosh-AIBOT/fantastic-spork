@@ -1,0 +1,7 @@
+{
+  "name": "South Africa election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa election",
+  "use": "English news articles about \"South Africa election\", newest first (GDELT)"
+}

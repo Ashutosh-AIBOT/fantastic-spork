@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine tourism",
+  "use": "English news articles about \"Ukraine tourism\", newest first (GDELT)"
+}

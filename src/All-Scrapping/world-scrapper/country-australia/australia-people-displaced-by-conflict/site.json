@@ -1,0 +1,7 @@
+{
+  "name": "Australia: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:VC.IDP.NWCV",
+  "use": "Australia: people displaced by conflict, World Bank (latest years)"
+}

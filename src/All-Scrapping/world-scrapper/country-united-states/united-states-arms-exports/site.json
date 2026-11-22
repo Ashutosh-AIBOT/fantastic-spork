@@ -1,0 +1,7 @@
+{
+  "name": "United States: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:MS.MIL.XPRT.KD",
+  "use": "United States: arms exports, World Bank (latest years)"
+}

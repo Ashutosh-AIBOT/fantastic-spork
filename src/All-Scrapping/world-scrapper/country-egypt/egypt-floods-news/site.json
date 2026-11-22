@@ -1,0 +1,7 @@
+{
+  "name": "Egypt floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt floods",
+  "use": "English news articles about \"Egypt floods\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Arbitrum ARB news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Arbitrum ARB news",
+  "use": "English news articles about \"Arbitrum ARB news\", newest first (GDELT)"
+}

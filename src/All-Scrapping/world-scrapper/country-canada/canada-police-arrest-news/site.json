@@ -1,0 +1,7 @@
+{
+  "name": "Canada police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada police arrest",
+  "use": "English news articles about \"Canada police arrest\", newest first (GDELT)"
+}

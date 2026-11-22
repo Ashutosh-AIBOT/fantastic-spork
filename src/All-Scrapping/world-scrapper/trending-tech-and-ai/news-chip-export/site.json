@@ -1,0 +1,7 @@
+{
+  "name": "News: chip export",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:chip export",
+  "use": "English news articles about \"chip export\", newest first (GDELT)"
+}

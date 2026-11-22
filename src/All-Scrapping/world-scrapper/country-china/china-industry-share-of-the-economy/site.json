@@ -1,0 +1,7 @@
+{
+  "name": "China: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:NV.IND.TOTL.ZS",
+  "use": "China: industry share of the economy, World Bank (latest years)"
+}

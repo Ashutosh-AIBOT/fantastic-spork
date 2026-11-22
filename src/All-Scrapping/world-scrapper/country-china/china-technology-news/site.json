@@ -1,0 +1,7 @@
+{
+  "name": "China technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China technology",
+  "use": "English news articles about \"China technology\", newest first (GDELT)"
+}

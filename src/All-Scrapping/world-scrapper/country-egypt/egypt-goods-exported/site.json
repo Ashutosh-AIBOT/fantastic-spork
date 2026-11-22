@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:TX.VAL.MRCH.CD.WT",
+  "use": "Egypt: goods exported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Alphabet (Google) results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alphabet (Google) results earnings",
+  "use": "English news articles about \"Alphabet (Google) results earnings\", newest first (GDELT)"
+}

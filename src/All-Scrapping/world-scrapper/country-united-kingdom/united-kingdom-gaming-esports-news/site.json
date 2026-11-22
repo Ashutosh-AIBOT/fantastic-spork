@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom gaming esports",
+  "use": "English news articles about \"United Kingdom gaming esports\", newest first (GDELT)"
+}

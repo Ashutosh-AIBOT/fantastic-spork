@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom tariffs",
+  "use": "English news articles about \"United Kingdom tariffs\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: BBC News",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
+  "use": "Mexico: BBC News: the latest posts (feed)"
+}

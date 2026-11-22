@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia skills training",
+  "use": "English news articles about \"Saudi Arabia skills training\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy protest",
+  "use": "English news articles about \"Italy protest\", newest first (GDELT)"
+}

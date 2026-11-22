@@ -1,0 +1,7 @@
+{
+  "name": "Uniswap UNI price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Uniswap UNI price",
+  "use": "English news articles about \"Uniswap UNI price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SL.UEM.TOTL.ZS",
+  "use": "China: unemployment, World Bank (latest years)"
+}

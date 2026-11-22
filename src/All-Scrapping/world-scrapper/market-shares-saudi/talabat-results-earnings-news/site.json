@@ -1,0 +1,7 @@
+{
+  "name": "Talabat results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Talabat results earnings",
+  "use": "English news articles about \"Talabat results earnings\", newest first (GDELT)"
+}

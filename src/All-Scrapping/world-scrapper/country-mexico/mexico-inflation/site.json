@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:FP.CPI.TOTL.ZG",
+  "use": "Mexico: inflation, World Bank (latest years)"
+}

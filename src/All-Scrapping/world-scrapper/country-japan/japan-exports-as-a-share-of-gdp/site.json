@@ -1,0 +1,7 @@
+{
+  "name": "Japan: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:NE.EXP.GNFS.ZS",
+  "use": "Japan: exports as a share of GDP, World Bank (latest years)"
+}

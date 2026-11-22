@@ -1,0 +1,7 @@
+{
+  "name": "United States murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States murder",
+  "use": "English news articles about \"United States murder\", newest first (GDELT)"
+}

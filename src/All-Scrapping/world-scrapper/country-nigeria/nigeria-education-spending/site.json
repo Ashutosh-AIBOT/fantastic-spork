@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SE.XPD.TOTL.GD.ZS",
+  "use": "Nigeria: education spending, World Bank (latest years)"
+}

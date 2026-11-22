@@ -1,0 +1,7 @@
+{
+  "name": "Berkshire Hathaway on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/BRK-B",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

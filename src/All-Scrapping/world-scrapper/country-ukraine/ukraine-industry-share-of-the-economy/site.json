@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:NV.IND.TOTL.ZS",
+  "use": "Ukraine: industry share of the economy, World Bank (latest years)"
+}

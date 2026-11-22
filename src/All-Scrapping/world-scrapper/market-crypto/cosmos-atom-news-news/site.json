@@ -1,0 +1,7 @@
+{
+  "name": "Cosmos ATOM news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Cosmos ATOM news",
+  "use": "English news articles about \"Cosmos ATOM news\", newest first (GDELT)"
+}

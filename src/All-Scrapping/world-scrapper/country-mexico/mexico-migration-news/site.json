@@ -1,0 +1,7 @@
+{
+  "name": "Mexico migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico migration",
+  "use": "English news articles about \"Mexico migration\", newest first (GDELT)"
+}

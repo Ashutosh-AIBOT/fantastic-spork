@@ -1,0 +1,7 @@
+{
+  "name": "Japan trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan trade agreement",
+  "use": "English news articles about \"Japan trade agreement\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:VC.IDP.NWCV",
+  "use": "Germany: people displaced by conflict, World Bank (latest years)"
+}

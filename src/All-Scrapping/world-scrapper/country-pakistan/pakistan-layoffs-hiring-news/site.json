@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan layoffs hiring",
+  "use": "English news articles about \"Pakistan layoffs hiring\", newest first (GDELT)"
+}

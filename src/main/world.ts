@@ -1,3 +1,4 @@
+import { boardUserOf, SYSTEM_USERS, type SystemUserId } from '../shared/system'
 /** Which world is chosen in the Observatory: Earthly Being (`earth`), WorldEScrapers (`system`, items with ids `sys-`) or Voids Plans (`void-plans`, workspaces with ids `vp-`; its profiles and cards belong to such a workspace). Every list shows one world only; the shared catalogs (Add Power, domains, countries) are the same in all. */
 export type World = 'earth' | 'system' | 'void-plans'
 let current: World = 'earth'
@@ -31,20 +32,18 @@ export function personOf(item: { id: string; companyId?: string | null }): strin
   return token || null
 }
 /** Inside the system's world there are two users: Domains-Lord (the websites of the knowledge domains) and World Leaders (a workspace for each field, a profile for each person); only the chosen one's items are shown. */
-export type SystemUser = 'domains-lord' | 'world-leaders' | 'world-companies' | 'jobs-scrapper' | 'leads-scrapper'
+export type SystemUser = SystemUserId
 let currentUser: SystemUser = 'domains-lord'
 export const systemUserNow = (): SystemUser => currentUser
 /** Returns true when the choice changed. */
 export function setSystemUser(u: SystemUser): boolean { const changed = currentUser !== u; currentUser = u; return changed }
-export const asSystemUser = (v: unknown): SystemUser => (v === 'world-leaders' || v === 'world-companies' || v === 'jobs-scrapper' || v === 'leads-scrapper' ? v : 'domains-lord')
+export const asSystemUser = (v: unknown): SystemUser => (typeof v === 'string' && SYSTEM_USERS.some((u) => u.id === v) ? (v as SystemUser) : 'domains-lord')
 /** World Leaders items: its workspaces `sys-co-wl-`, profiles `sys-pr-wl-`, observers `sys-ob-wl-`, and its cards (a person is a domain numbered from 1000: `sys-1000-...`). */
 const isLeadersId = (id: string): boolean => /^sys-(co|pr|ob)-wl-/.test(id) || /^sys-1\d{3}-/.test(id)
 /** World Companies items: `sys-co-wc-`, `sys-pr-wc-`, `sys-ob-wc-`, and its cards (a company is a domain numbered from 2000: `sys-2000-...`). */
 const isCompaniesId = (id: string): boolean => /^sys-(co|pr|ob)-wc-/.test(id) || /^sys-2\d{3}-/.test(id)
-/** Jobs Scrapper items: `sys-co-jb-`, `sys-pr-jb-`, `sys-ob-jb-`, and cards `sys-3NNN-` (a website is a domain numbered from 3000). Leads Scrapper: `-ld-` and `sys-4NNN-`. */
-const isJobsId = (id: string): boolean => /^sys-(co|pr|ob)-jb-/.test(id) || /^sys-3\d{3}-/.test(id)
-const isLeadsId = (id: string): boolean => /^sys-(co|pr|ob)-ld-/.test(id) || /^sys-4\d{3}-/.test(id)
-export const systemUserOf = (item: { id: string }): SystemUser => (isLeadersId(item.id) ? 'world-leaders' : isCompaniesId(item.id) ? 'world-companies' : isJobsId(item.id) ? 'jobs-scrapper' : isLeadsId(item.id) ? 'leads-scrapper' : 'domains-lord')
+/** The board users (Jobs, Leads, Trending, Events, Market, Country News) are told apart by the prefix in their ids and by the first digit of their domain numbers (see shared/system/board-users.ts). */
+export const systemUserOf = (item: { id: string }): SystemUser => (isLeadersId(item.id) ? 'world-leaders' : isCompaniesId(item.id) ? 'world-companies' : boardUserOf(item.id)?.id ?? 'domains-lord')
 export const isSystemId = (id: unknown): boolean => typeof id === 'string' && id.startsWith('sys-')
 /** The world of an item: the system's items by their own id, the others by the workspace they are in (a workspace by its own id). */
 export function worldOf(item: { id: string; companyId?: string | null }): World {

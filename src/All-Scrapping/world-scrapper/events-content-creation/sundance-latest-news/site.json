@@ -1,0 +1,7 @@
+{
+  "name": "Sundance: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sundance",
+  "use": "English news articles about \"Sundance\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Decentraland MANA news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Decentraland MANA news",
+  "use": "English news articles about \"Decentraland MANA news\", newest first (GDELT)"
+}

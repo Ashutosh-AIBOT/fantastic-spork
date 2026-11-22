@@ -1,0 +1,7 @@
+{
+  "name": "Tesla shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesla shares",
+  "use": "English news articles about \"Tesla shares\", newest first (GDELT)"
+}

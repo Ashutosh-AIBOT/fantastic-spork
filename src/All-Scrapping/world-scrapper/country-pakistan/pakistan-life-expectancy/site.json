@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.DYN.LE00.IN",
+  "use": "Pakistan: life expectancy, World Bank (latest years)"
+}

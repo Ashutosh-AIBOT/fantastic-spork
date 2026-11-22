@@ -1,0 +1,7 @@
+{
+  "name": "Tether on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/tether/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

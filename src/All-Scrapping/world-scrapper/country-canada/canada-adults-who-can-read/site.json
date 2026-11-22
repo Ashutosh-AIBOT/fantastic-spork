@@ -1,0 +1,7 @@
+{
+  "name": "Canada: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SE.ADT.LITR.ZS",
+  "use": "Canada: adults who can read, World Bank (latest years)"
+}

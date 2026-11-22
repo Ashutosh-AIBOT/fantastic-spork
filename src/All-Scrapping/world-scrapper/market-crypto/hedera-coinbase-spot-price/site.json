@@ -1,0 +1,7 @@
+{
+  "name": "Hedera: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/hedera",
+  "kind": "api",
+  "ref": "spot:HBAR",
+  "use": "HBAR in US dollars on Coinbase"
+}

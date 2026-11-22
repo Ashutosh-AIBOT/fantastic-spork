@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:EN.ATM.CO2E.PC",
+  "use": "Netherlands: carbon dioxide per person, World Bank (latest years)"
+}

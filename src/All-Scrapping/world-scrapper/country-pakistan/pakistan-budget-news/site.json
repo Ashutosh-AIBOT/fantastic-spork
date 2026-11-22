@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan budget",
+  "use": "English news articles about \"Pakistan budget\", newest first (GDELT)"
+}

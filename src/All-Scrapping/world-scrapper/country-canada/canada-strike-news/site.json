@@ -1,0 +1,7 @@
+{
+  "name": "Canada strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada strike",
+  "use": "English news articles about \"Canada strike\", newest first (GDELT)"
+}

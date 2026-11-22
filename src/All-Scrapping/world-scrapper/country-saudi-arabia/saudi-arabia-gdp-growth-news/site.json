@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia GDP growth",
+  "use": "English news articles about \"Saudi Arabia GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:MS.MIL.XPRT.KD",
+  "use": "Egypt: arms exports, World Bank (latest years)"
+}

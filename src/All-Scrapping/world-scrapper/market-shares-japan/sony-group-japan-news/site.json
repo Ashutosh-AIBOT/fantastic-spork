@@ -1,0 +1,7 @@
+{
+  "name": "Sony Group Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sony Group Japan",
+  "use": "English news articles about \"Sony Group Japan\", newest first (GDELT)"
+}

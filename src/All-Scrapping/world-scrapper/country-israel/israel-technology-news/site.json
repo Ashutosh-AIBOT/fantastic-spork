@@ -1,0 +1,7 @@
+{
+  "name": "Israel technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel technology",
+  "use": "English news articles about \"Israel technology\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SN.ITK.DEFC.ZS",
+  "use": "Singapore: people who are undernourished, World Bank (latest years)"
+}

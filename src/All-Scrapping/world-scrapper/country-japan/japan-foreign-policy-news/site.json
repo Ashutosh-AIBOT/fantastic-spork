@@ -1,0 +1,7 @@
+{
+  "name": "Japan foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan foreign policy",
+  "use": "English news articles about \"Japan foreign policy\", newest first (GDELT)"
+}

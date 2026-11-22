@@ -1,0 +1,7 @@
+{
+  "name": "Mexico health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico health",
+  "use": "English news articles about \"Mexico health\", newest first (GDELT)"
+}

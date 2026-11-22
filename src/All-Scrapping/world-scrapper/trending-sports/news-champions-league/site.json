@@ -1,0 +1,7 @@
+{
+  "name": "News: Champions League",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Champions League",
+  "use": "English news articles about \"Champions League\", newest first (GDELT)"
+}

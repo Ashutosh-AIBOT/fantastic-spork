@@ -1,0 +1,7 @@
+{
+  "name": "China disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China disease outbreak",
+  "use": "English news articles about \"China disease outbreak\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia central bank",
+  "use": "English news articles about \"Russia central bank\", newest first (GDELT)"
+}

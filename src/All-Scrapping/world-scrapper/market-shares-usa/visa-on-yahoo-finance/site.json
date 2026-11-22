@@ -1,0 +1,7 @@
+{
+  "name": "Visa on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/V",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

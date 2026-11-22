@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan exports",
+  "use": "English news articles about \"Pakistan exports\", newest first (GDELT)"
+}

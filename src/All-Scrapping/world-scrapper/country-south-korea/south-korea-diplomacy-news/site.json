@@ -1,0 +1,7 @@
+{
+  "name": "South Korea diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea diplomacy",
+  "use": "English news articles about \"South Korea diplomacy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan wages",
+  "use": "English news articles about \"Japan wages\", newest first (GDELT)"
+}

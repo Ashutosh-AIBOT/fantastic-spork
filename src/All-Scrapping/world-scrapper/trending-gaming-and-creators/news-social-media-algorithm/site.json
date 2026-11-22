@@ -1,0 +1,7 @@
+{
+  "name": "News: social media algorithm",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:social media algorithm",
+  "use": "English news articles about \"social media algorithm\", newest first (GDELT)"
+}

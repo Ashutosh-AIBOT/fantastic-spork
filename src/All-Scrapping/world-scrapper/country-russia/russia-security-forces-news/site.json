@@ -1,0 +1,7 @@
+{
+  "name": "Russia security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia security forces",
+  "use": "English news articles about \"Russia security forces\", newest first (GDELT)"
+}

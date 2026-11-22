@@ -1,0 +1,7 @@
+{
+  "name": "Russia merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia merger acquisition",
+  "use": "English news articles about \"Russia merger acquisition\", newest first (GDELT)"
+}

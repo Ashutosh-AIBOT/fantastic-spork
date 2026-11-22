@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:TM.VAL.MRCH.CD.WT",
+  "use": "Saudi Arabia: goods imported, World Bank (latest years)"
+}

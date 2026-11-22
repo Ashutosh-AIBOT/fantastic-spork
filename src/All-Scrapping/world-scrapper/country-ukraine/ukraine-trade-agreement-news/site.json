@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine trade agreement",
+  "use": "English news articles about \"Ukraine trade agreement\", newest first (GDELT)"
+}

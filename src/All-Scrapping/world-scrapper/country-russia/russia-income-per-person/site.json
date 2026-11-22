@@ -1,0 +1,7 @@
+{
+  "name": "Russia: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:NY.GNP.PCAP.CD",
+  "use": "Russia: income per person, World Bank (latest years)"
+}

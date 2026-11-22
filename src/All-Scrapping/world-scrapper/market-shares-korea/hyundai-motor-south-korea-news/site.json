@@ -1,0 +1,7 @@
+{
+  "name": "Hyundai Motor South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hyundai Motor South Korea",
+  "use": "English news articles about \"Hyundai Motor South Korea\", newest first (GDELT)"
+}

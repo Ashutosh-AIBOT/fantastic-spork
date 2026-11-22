@@ -1,0 +1,7 @@
+{
+  "name": "Japan unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan unemployment",
+  "use": "English news articles about \"Japan unemployment\", newest first (GDELT)"
+}

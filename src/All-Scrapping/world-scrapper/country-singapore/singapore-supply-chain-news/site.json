@@ -1,0 +1,7 @@
+{
+  "name": "Singapore supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore supply chain",
+  "use": "English news articles about \"Singapore supply chain\", newest first (GDELT)"
+}

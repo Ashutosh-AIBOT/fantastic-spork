@@ -1,0 +1,7 @@
+{
+  "name": "Israel: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:FS.AST.PRVT.GD.ZS",
+  "use": "Israel: bank credit to business, World Bank (latest years)"
+}

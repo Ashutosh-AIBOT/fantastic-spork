@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SH.DYN.MORT",
+  "use": "United Arab Emirates: child deaths per 1,000 births, World Bank (latest years)"
+}

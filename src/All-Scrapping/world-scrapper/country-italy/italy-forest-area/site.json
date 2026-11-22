@@ -1,0 +1,7 @@
+{
+  "name": "Italy: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:AG.LND.FRST.ZS",
+  "use": "Italy: forest area, World Bank (latest years)"
+}

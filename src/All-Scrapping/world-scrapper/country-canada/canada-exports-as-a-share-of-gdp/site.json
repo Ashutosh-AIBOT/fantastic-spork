@@ -1,0 +1,7 @@
+{
+  "name": "Canada: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:NE.EXP.GNFS.ZS",
+  "use": "Canada: exports as a share of GDP, World Bank (latest years)"
+}

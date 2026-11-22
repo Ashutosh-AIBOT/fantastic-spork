@@ -1,0 +1,7 @@
+{
+  "name": "stock market today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:stock market today",
+  "use": "English news articles about \"stock market today\", newest first (GDELT)"
+}

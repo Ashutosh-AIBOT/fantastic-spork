@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia terror attack",
+  "use": "English news articles about \"Saudi Arabia terror attack\", newest first (GDELT)"
+}

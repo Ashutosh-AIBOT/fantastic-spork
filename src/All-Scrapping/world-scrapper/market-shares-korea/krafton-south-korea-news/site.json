@@ -1,0 +1,7 @@
+{
+  "name": "Krafton South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Krafton South Korea",
+  "use": "English news articles about \"Krafton South Korea\", newest first (GDELT)"
+}

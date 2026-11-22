@@ -1,0 +1,7 @@
+{
+  "name": "News: AI regulation",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AI regulation",
+  "use": "English news articles about \"AI regulation\", newest first (GDELT)"
+}

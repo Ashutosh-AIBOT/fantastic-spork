@@ -1,0 +1,7 @@
+{
+  "name": "United States: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.URB.TOTL.IN.ZS",
+  "use": "United States: people in cities, World Bank (latest years)"
+}

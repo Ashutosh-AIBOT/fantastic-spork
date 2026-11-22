@@ -1,0 +1,7 @@
+{
+  "name": "France: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:NY.GDP.MKTP.KD.ZG",
+  "use": "France: GDP growth, World Bank (latest years)"
+}

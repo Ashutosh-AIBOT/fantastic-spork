@@ -1,0 +1,7 @@
+{
+  "name": "Yonhap News",
+  "url": "https://en.yna.co.kr/",
+  "kind": "feed",
+  "ref": "https://en.yna.co.kr/RSS/news.xml",
+  "use": "Yonhap News: the latest posts (feed)"
+}

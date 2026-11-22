@@ -1,0 +1,7 @@
+{
+  "name": "Zhihu shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zhihu shares",
+  "use": "English news articles about \"Zhihu shares\", newest first (GDELT)"
+}

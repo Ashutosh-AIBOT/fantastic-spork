@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia water crisis",
+  "use": "English news articles about \"Indonesia water crisis\", newest first (GDELT)"
+}

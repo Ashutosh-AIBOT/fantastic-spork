@@ -1,0 +1,7 @@
+{
+  "name": "X (Twitter) Trending",
+  "url": "https://x.com/explore/tabs/trending",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: X forbids automated reading"
+}

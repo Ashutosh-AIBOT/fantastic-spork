@@ -1,0 +1,7 @@
+{
+  "name": "South Korea supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea supply chain",
+  "use": "English news articles about \"South Korea supply chain\", newest first (GDELT)"
+}

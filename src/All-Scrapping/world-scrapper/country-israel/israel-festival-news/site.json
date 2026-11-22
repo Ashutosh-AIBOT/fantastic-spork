@@ -1,0 +1,7 @@
+{
+  "name": "Israel festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel festival",
+  "use": "English news articles about \"Israel festival\", newest first (GDELT)"
+}

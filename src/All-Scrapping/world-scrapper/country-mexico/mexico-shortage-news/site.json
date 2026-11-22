@@ -1,0 +1,7 @@
+{
+  "name": "Mexico shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico shortage",
+  "use": "English news articles about \"Mexico shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SP.POP.SCIE.RD.P6",
+  "use": "Singapore: researchers per million people, World Bank (latest years)"
+}

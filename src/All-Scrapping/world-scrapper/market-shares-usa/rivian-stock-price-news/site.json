@@ -1,0 +1,7 @@
+{
+  "name": "Rivian stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rivian stock price",
+  "use": "English news articles about \"Rivian stock price\", newest first (GDELT)"
+}

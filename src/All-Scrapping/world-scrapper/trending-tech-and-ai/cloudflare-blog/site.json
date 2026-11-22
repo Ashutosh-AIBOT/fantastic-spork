@@ -1,0 +1,7 @@
+{
+  "name": "Cloudflare Blog",
+  "url": "https://blog.cloudflare.com/",
+  "kind": "feed",
+  "ref": "https://blog.cloudflare.com/rss/",
+  "use": "Cloudflare Blog: the latest posts (feed)"
+}

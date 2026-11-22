@@ -1,0 +1,7 @@
+{
+  "name": "South Korea health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea health minister",
+  "use": "English news articles about \"South Korea health minister\", newest first (GDELT)"
+}

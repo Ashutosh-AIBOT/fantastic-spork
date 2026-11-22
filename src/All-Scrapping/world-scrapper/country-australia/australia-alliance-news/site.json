@@ -1,0 +1,7 @@
+{
+  "name": "Australia alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia alliance",
+  "use": "English news articles about \"Australia alliance\", newest first (GDELT)"
+}

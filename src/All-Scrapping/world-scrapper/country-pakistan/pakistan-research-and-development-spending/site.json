@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:GB.XPD.RSDV.GD.ZS",
+  "use": "Pakistan: research and development spending, World Bank (latest years)"
+}

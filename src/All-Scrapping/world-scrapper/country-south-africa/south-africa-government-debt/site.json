@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:GC.DOD.TOTL.GD.ZS",
+  "use": "South Africa: government debt, World Bank (latest years)"
+}

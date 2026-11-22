@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:NY.GDP.PCAP.CD",
+  "use": "Brazil: GDP per person, World Bank (latest years)"
+}

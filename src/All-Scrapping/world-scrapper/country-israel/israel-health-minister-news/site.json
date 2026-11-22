@@ -1,0 +1,7 @@
+{
+  "name": "Israel health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel health minister",
+  "use": "English news articles about \"Israel health minister\", newest first (GDELT)"
+}

@@ -94,11 +94,11 @@ describe('Add Power page', () => {
     const tree = () => screen.getByRole('tree')
     const select = (name: string) => fireEvent.click(within(tree()).getByText(name))
 
-    it('shows All-Scrapping at the top, then its eight folders in the sidebar, in order', async () => {
+    it('shows All-Scrapping at the top, then its nine folders in the sidebar, in order', async () => {
       await open()
       expect(screen.getByTestId('all-scrapping-banner').textContent).toMatch(/All-Scrapping/); expect(screen.getByTestId('all-scrapping-banner').textContent).toMatch(/\d+ of \d+ powers on/)
       const top = [...tree().querySelectorAll(':scope > li > ul > li > .powers-node .powers-group-title')].map((n) => n.textContent)
-      expect(top).toEqual(['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
+      expect(top).toEqual(['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'world-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
     })
     it('opens on suites-collection / full-control and lists the four suites with switches, the folders inside the suite are not powers', async () => {
       await open()

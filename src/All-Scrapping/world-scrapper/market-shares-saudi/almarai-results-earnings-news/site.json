@@ -1,0 +1,7 @@
+{
+  "name": "Almarai results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Almarai results earnings",
+  "use": "English news articles about \"Almarai results earnings\", newest first (GDELT)"
+}

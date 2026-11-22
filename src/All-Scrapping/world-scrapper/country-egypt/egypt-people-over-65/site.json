@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.POP.65UP.TO.ZS",
+  "use": "Egypt: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PDD Holdings results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PDD Holdings results earnings",
+  "use": "English news articles about \"PDD Holdings results earnings\", newest first (GDELT)"
+}

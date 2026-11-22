@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia food",
+  "use": "English news articles about \"Saudi Arabia food\", newest first (GDELT)"
+}

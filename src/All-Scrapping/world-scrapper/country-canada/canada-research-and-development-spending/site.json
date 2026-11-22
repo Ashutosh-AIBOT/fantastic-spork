@@ -1,0 +1,7 @@
+{
+  "name": "Canada: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:GB.XPD.RSDV.GD.ZS",
+  "use": "Canada: research and development spending, World Bank (latest years)"
+}

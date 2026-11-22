@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SP.POP.65UP.TO.ZS",
+  "use": "Bangladesh: people over 65, World Bank (latest years)"
+}

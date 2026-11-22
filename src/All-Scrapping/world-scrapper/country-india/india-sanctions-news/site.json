@@ -1,0 +1,7 @@
+{
+  "name": "India sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India sanctions",
+  "use": "English news articles about \"India sanctions\", newest first (GDELT)"
+}

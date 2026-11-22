@@ -1,0 +1,7 @@
+{
+  "name": "Canada: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.POP.GROW",
+  "use": "Canada: population growth, World Bank (latest years)"
+}

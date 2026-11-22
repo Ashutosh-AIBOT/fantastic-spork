@@ -1,0 +1,7 @@
+{
+  "name": "China coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China coal",
+  "use": "English news articles about \"China coal\", newest first (GDELT)"
+}

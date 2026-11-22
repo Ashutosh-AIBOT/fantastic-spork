@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: typescript",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:typescript",
+  "use": "Upcoming typescript conferences with dates, city and call for papers (public tech-conferences data)"
+}

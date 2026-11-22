@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia parliament",
+  "use": "English news articles about \"Saudi Arabia parliament\", newest first (GDELT)"
+}

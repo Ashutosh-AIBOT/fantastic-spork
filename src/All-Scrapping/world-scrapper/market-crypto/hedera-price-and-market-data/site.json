@@ -1,0 +1,7 @@
+{
+  "name": "Hedera: price and market data",
+  "url": "https://coinpaprika.com/coin/hbar-hedera-hashgraph/",
+  "kind": "api",
+  "ref": "coin:hbar-hedera-hashgraph",
+  "use": "Hedera: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

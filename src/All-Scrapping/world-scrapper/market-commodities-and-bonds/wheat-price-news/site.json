@@ -1,0 +1,7 @@
+{
+  "name": "wheat price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:wheat price",
+  "use": "English news articles about \"wheat price\", newest first (GDELT)"
+}

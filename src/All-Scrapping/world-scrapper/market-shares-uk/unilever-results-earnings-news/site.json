@@ -1,0 +1,7 @@
+{
+  "name": "Unilever results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Unilever results earnings",
+  "use": "English news articles about \"Unilever results earnings\", newest first (GDELT)"
+}

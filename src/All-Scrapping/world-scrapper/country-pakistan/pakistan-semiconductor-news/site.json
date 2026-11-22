@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan semiconductor",
+  "use": "English news articles about \"Pakistan semiconductor\", newest first (GDELT)"
+}

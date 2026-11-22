@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:IT.NET.USER.ZS",
+  "use": "United Kingdom: people using the internet, World Bank (latest years)"
+}

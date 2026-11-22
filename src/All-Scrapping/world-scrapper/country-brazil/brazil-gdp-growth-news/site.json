@@ -1,0 +1,7 @@
+{
+  "name": "Brazil GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil GDP growth",
+  "use": "English news articles about \"Brazil GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India trade deficit",
+  "use": "English news articles about \"India trade deficit\", newest first (GDELT)"
+}

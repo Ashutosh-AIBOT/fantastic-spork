@@ -1,0 +1,7 @@
+{
+  "name": "Australia taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia taxes",
+  "use": "English news articles about \"Australia taxes\", newest first (GDELT)"
+}

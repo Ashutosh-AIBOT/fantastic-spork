@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom renewable energy",
+  "use": "English news articles about \"United Kingdom renewable energy\", newest first (GDELT)"
+}

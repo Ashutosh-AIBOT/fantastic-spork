@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: android",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:android",
+  "use": "Upcoming android conferences with dates, city and call for papers (public tech-conferences data)"
+}

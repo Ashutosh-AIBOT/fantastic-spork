@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum Classic: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/ethereum-classic",
+  "kind": "api",
+  "ref": "spot:ETC",
+  "use": "ETC in US dollars on Coinbase"
+}

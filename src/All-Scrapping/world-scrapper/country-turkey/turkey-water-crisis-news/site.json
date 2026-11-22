@@ -1,0 +1,7 @@
+{
+  "name": "Turkey water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey water crisis",
+  "use": "English news articles about \"Turkey water crisis\", newest first (GDELT)"
+}

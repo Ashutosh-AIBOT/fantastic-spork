@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine cricket football",
+  "use": "English news articles about \"Ukraine cricket football\", newest first (GDELT)"
+}

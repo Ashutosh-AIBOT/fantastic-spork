@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan disease outbreak",
+  "use": "English news articles about \"Pakistan disease outbreak\", newest first (GDELT)"
+}

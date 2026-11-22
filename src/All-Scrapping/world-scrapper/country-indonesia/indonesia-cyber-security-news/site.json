@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia cyber security",
+  "use": "English news articles about \"Indonesia cyber security\", newest first (GDELT)"
+}

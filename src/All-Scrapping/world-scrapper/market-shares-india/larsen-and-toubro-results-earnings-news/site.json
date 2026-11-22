@@ -1,0 +1,7 @@
+{
+  "name": "Larsen and Toubro results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Larsen and Toubro results earnings",
+  "use": "English news articles about \"Larsen and Toubro results earnings\", newest first (GDELT)"
+}

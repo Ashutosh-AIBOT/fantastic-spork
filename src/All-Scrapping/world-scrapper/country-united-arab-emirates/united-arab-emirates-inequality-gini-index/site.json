@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SI.POV.GINI",
+  "use": "United Arab Emirates: inequality (Gini index), World Bank (latest years)"
+}

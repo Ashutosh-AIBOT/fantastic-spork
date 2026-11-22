@@ -1,0 +1,7 @@
+{
+  "name": "natural gas price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:natural gas price",
+  "use": "English news articles about \"natural gas price\", newest first (GDELT)"
+}

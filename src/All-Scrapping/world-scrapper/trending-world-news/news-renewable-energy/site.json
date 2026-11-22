@@ -1,0 +1,7 @@
+{
+  "name": "News: renewable energy",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:renewable energy",
+  "use": "English news articles about \"renewable energy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa climate",
+  "use": "English news articles about \"South Africa climate\", newest first (GDELT)"
+}

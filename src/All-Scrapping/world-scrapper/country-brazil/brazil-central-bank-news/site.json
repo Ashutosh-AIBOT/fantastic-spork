@@ -1,0 +1,7 @@
+{
+  "name": "Brazil central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil central bank",
+  "use": "English news articles about \"Brazil central bank\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SH.DYN.MORT",
+  "use": "Saudi Arabia: child deaths per 1,000 births, World Bank (latest years)"
+}

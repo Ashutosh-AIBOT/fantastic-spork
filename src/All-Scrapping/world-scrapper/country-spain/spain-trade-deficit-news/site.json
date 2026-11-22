@@ -1,0 +1,7 @@
+{
+  "name": "Spain trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain trade deficit",
+  "use": "English news articles about \"Spain trade deficit\", newest first (GDELT)"
+}

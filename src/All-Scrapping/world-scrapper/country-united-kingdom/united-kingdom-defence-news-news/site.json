@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom defence news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom defence news",
+  "use": "English news articles about \"United Kingdom defence news\", newest first (GDELT)"
+}

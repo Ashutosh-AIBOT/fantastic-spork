@@ -1,0 +1,7 @@
+{
+  "name": "China central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China central bank",
+  "use": "English news articles about \"China central bank\", newest first (GDELT)"
+}

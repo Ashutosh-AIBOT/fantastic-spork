@@ -1,0 +1,7 @@
+{
+  "name": "Immutable on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Immutable",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

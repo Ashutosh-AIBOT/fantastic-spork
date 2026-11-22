@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:MS.MIL.XPND.CD",
+  "use": "United Kingdom: military spending, World Bank (latest years)"
+}

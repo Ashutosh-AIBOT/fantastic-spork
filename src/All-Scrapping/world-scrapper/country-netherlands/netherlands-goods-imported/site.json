@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:TM.VAL.MRCH.CD.WT",
+  "use": "Netherlands: goods imported, World Bank (latest years)"
+}

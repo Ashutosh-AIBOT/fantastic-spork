@@ -1,0 +1,7 @@
+{
+  "name": "Spain military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain military",
+  "use": "English news articles about \"Spain military\", newest first (GDELT)"
+}

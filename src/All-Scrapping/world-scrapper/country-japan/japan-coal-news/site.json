@@ -1,0 +1,7 @@
+{
+  "name": "Japan coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan coal",
+  "use": "English news articles about \"Japan coal\", newest first (GDELT)"
+}

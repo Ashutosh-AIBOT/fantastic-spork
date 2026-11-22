@@ -1,0 +1,7 @@
+{
+  "name": "The Daily Star",
+  "url": "https://www.thedailystar.net/",
+  "kind": "feed",
+  "ref": "https://www.thedailystar.net/frontpage/rss.xml",
+  "use": "The Daily Star: the latest posts (feed)"
+}

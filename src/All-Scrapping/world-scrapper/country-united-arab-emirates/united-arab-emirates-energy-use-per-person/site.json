@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:EG.USE.PCAP.KG.OE",
+  "use": "United Arab Emirates: energy use per person, World Bank (latest years)"
+}

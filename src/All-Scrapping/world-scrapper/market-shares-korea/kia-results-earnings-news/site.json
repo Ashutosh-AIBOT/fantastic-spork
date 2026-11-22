@@ -1,0 +1,7 @@
+{
+  "name": "Kia results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kia results earnings",
+  "use": "English news articles about \"Kia results earnings\", newest first (GDELT)"
+}

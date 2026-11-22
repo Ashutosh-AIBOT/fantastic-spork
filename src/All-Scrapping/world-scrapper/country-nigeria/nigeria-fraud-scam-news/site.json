@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria fraud scam",
+  "use": "English news articles about \"Nigeria fraud scam\", newest first (GDELT)"
+}

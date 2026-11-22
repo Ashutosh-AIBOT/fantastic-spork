@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SE.TER.ENRR",
+  "use": "Turkey: university enrolment, World Bank (latest years)"
+}

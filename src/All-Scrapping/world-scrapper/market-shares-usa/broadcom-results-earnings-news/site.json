@@ -1,0 +1,7 @@
+{
+  "name": "Broadcom results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Broadcom results earnings",
+  "use": "English news articles about \"Broadcom results earnings\", newest first (GDELT)"
+}

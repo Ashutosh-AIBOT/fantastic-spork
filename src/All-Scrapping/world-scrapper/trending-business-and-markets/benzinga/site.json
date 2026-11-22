@@ -1,0 +1,7 @@
+{
+  "name": "Benzinga",
+  "url": "https://www.benzinga.com/",
+  "kind": "feed",
+  "ref": "https://www.benzinga.com/feed",
+  "use": "Benzinga: the latest posts (feed)"
+}

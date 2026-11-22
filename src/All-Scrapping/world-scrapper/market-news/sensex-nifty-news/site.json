@@ -1,0 +1,7 @@
+{
+  "name": "Sensex Nifty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sensex Nifty",
+  "use": "English news articles about \"Sensex Nifty\", newest first (GDELT)"
+}

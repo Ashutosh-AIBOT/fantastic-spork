@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Computation and Language",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.CL",
+  "use": "arXiv: Computation and Language: the latest posts (feed)"
+}

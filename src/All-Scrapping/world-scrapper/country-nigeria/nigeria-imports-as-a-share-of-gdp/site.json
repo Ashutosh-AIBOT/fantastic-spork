@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:NE.IMP.GNFS.ZS",
+  "use": "Nigeria: imports as a share of GDP, World Bank (latest years)"
+}

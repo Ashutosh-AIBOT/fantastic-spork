@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands migration",
+  "use": "English news articles about \"Netherlands migration\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netflix results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netflix results earnings",
+  "use": "English news articles about \"Netflix results earnings\", newest first (GDELT)"
+}

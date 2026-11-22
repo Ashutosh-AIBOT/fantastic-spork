@@ -1,0 +1,7 @@
+{
+  "name": "India budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India budget",
+  "use": "English news articles about \"India budget\", newest first (GDELT)"
+}

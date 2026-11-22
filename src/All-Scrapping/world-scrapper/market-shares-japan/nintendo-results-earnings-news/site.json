@@ -1,0 +1,7 @@
+{
+  "name": "Nintendo results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nintendo results earnings",
+  "use": "English news articles about \"Nintendo results earnings\", newest first (GDELT)"
+}

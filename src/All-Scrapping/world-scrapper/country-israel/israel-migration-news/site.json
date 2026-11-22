@@ -1,0 +1,7 @@
+{
+  "name": "Israel migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel migration",
+  "use": "English news articles about \"Israel migration\", newest first (GDELT)"
+}

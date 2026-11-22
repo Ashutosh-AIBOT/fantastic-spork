@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:NE.IMP.GNFS.ZS",
+  "use": "Ukraine: imports as a share of GDP, World Bank (latest years)"
+}

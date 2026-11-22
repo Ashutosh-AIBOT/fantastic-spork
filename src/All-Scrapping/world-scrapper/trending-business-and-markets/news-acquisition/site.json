@@ -1,0 +1,7 @@
+{
+  "name": "News: acquisition",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:acquisition",
+  "use": "English news articles about \"acquisition\", newest first (GDELT)"
+}

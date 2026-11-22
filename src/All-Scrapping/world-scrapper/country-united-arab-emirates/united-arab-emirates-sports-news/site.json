@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates sports",
+  "use": "English news articles about \"United Arab Emirates sports\", newest first (GDELT)"
+}

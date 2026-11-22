@@ -1,0 +1,7 @@
+{
+  "name": "Germany imports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany imports",
+  "use": "English news articles about \"Germany imports\", newest first (GDELT)"
+}

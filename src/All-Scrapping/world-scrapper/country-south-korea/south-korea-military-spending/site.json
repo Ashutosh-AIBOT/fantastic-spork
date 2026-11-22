@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:MS.MIL.XPND.CD",
+  "use": "South Korea: military spending, World Bank (latest years)"
+}

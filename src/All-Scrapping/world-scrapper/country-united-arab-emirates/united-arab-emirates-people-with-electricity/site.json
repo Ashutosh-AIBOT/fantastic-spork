@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:EG.ELC.ACCS.ZS",
+  "use": "United Arab Emirates: people with electricity, World Bank (latest years)"
+}

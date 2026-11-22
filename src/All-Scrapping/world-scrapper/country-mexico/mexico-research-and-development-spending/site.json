@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:GB.XPD.RSDV.GD.ZS",
+  "use": "Mexico: research and development spending, World Bank (latest years)"
+}

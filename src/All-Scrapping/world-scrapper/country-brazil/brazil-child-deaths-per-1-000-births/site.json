@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SH.DYN.MORT",
+  "use": "Brazil: child deaths per 1,000 births, World Bank (latest years)"
+}

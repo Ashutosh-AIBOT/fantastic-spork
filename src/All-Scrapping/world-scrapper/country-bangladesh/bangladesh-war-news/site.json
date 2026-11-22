@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh war",
+  "use": "English news articles about \"Bangladesh war\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil defence deal",
+  "use": "English news articles about \"Brazil defence deal\", newest first (GDELT)"
+}

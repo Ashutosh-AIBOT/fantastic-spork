@@ -1,0 +1,7 @@
+{
+  "name": "South Korea migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea migration",
+  "use": "English news articles about \"South Korea migration\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "TrueUSD on CoinPaprika",
+  "url": "https://coinpaprika.com/coin/tusd-trueusd/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: the page of the data that is read"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands border",
+  "use": "English news articles about \"Netherlands border\", newest first (GDELT)"
+}

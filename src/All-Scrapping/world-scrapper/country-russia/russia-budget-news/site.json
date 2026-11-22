@@ -1,0 +1,7 @@
+{
+  "name": "Russia budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia budget",
+  "use": "English news articles about \"Russia budget\", newest first (GDELT)"
+}

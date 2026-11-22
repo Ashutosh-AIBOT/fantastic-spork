@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:MS.MIL.TOTL.P1",
+  "use": "Saudi Arabia: armed forces personnel, World Bank (latest years)"
+}

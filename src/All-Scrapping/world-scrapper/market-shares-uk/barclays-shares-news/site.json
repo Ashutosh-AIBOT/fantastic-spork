@@ -1,0 +1,7 @@
+{
+  "name": "Barclays shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Barclays shares",
+  "use": "English news articles about \"Barclays shares\", newest first (GDELT)"
+}

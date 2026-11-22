@@ -1,0 +1,7 @@
+{
+  "name": "Brazil air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil air pollution",
+  "use": "English news articles about \"Brazil air pollution\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bayer stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bayer stock price",
+  "use": "English news articles about \"Bayer stock price\", newest first (GDELT)"
+}

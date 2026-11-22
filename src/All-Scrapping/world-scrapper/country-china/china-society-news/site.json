@@ -1,0 +1,7 @@
+{
+  "name": "China society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China society",
+  "use": "English news articles about \"China society\", newest first (GDELT)"
+}

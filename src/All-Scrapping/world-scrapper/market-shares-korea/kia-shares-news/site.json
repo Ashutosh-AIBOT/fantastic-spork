@@ -1,0 +1,7 @@
+{
+  "name": "Kia shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kia shares",
+  "use": "English news articles about \"Kia shares\", newest first (GDELT)"
+}

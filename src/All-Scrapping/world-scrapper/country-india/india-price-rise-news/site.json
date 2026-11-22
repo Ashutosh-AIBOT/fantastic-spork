@@ -1,0 +1,7 @@
+{
+  "name": "India price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India price rise",
+  "use": "English news articles about \"India price rise\", newest first (GDELT)"
+}

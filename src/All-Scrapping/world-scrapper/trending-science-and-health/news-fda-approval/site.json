@@ -1,0 +1,7 @@
+{
+  "name": "News: FDA approval",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:FDA approval",
+  "use": "English news articles about \"FDA approval\", newest first (GDELT)"
+}

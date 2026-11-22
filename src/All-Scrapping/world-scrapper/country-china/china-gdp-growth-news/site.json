@@ -1,0 +1,7 @@
+{
+  "name": "China GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China GDP growth",
+  "use": "English news articles about \"China GDP growth\", newest first (GDELT)"
+}

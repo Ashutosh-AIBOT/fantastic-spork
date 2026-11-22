@@ -1,0 +1,7 @@
+{
+  "name": "Canada: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:IT.CEL.SETS.P2",
+  "use": "Canada: mobile phones per 100 people, World Bank (latest years)"
+}

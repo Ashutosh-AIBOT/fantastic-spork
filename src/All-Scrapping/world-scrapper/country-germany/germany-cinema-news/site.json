@@ -1,0 +1,7 @@
+{
+  "name": "Germany cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany cinema",
+  "use": "English news articles about \"Germany cinema\", newest first (GDELT)"
+}

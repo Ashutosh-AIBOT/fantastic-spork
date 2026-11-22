@@ -1,0 +1,7 @@
+{
+  "name": "Australia imports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia imports",
+  "use": "English news articles about \"Australia imports\", newest first (GDELT)"
+}

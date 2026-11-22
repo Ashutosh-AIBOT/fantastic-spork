@@ -1,0 +1,7 @@
+{
+  "name": "Australia electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia electricity",
+  "use": "English news articles about \"Australia electricity\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea trade deficit",
+  "use": "English news articles about \"South Korea trade deficit\", newest first (GDELT)"
+}

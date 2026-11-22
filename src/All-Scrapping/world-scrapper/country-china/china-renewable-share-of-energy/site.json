@@ -1,0 +1,7 @@
+{
+  "name": "China: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:EG.FEC.RNEW.ZS",
+  "use": "China: renewable share of energy, World Bank (latest years)"
+}

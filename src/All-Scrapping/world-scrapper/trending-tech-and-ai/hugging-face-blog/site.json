@@ -1,0 +1,7 @@
+{
+  "name": "Hugging Face Blog",
+  "url": "https://huggingface.co/",
+  "kind": "feed",
+  "ref": "https://huggingface.co/blog/feed.xml",
+  "use": "Hugging Face Blog: the latest posts (feed)"
+}

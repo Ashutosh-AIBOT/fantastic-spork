@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:GC.DOD.TOTL.GD.ZS",
+  "use": "Indonesia: government debt, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Rheinmetall shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rheinmetall shares",
+  "use": "English news articles about \"Rheinmetall shares\", newest first (GDELT)"
+}

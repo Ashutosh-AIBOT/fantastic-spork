@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SH.XPD.CHEX.GD.ZS",
+  "use": "Turkey: health spending, World Bank (latest years)"
+}

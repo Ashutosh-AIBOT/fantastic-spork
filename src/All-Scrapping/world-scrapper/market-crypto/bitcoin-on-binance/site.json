@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin on Binance",
+  "url": "https://www.binance.com/en/trade/BTC_USDT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

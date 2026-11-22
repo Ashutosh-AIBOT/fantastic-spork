@@ -1,0 +1,7 @@
+{
+  "name": "Maaden results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Maaden results earnings",
+  "use": "English news articles about \"Maaden results earnings\", newest first (GDELT)"
+}

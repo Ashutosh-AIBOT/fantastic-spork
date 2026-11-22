@@ -1,0 +1,7 @@
+{
+  "name": "United States air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States air pollution",
+  "use": "English news articles about \"United States air pollution\", newest first (GDELT)"
+}

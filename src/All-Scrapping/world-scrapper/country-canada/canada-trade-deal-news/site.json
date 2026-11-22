@@ -1,0 +1,7 @@
+{
+  "name": "Canada trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada trade deal",
+  "use": "English news articles about \"Canada trade deal\", newest first (GDELT)"
+}

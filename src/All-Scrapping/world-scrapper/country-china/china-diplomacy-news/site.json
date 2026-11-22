@@ -1,0 +1,7 @@
+{
+  "name": "China diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China diplomacy",
+  "use": "English news articles about \"China diplomacy\", newest first (GDELT)"
+}

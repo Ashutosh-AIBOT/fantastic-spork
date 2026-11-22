@@ -1,0 +1,7 @@
+{
+  "name": "Australia power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia power cuts",
+  "use": "English news articles about \"Australia power cuts\", newest first (GDELT)"
+}

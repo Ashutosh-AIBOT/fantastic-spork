@@ -1,0 +1,7 @@
+{
+  "name": "Rust Blog",
+  "url": "https://blog.rust-lang.org/",
+  "kind": "feed",
+  "ref": "https://blog.rust-lang.org/feed.xml",
+  "use": "Rust Blog: the latest posts (feed)"
+}

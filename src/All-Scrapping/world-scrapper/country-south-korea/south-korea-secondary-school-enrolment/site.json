@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SE.SEC.ENRR",
+  "use": "South Korea: secondary school enrolment, World Bank (latest years)"
+}

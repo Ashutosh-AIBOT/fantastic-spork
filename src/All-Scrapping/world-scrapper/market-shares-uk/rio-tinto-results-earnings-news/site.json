@@ -1,0 +1,7 @@
+{
+  "name": "Rio Tinto results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rio Tinto results earnings",
+  "use": "English news articles about \"Rio Tinto results earnings\", newest first (GDELT)"
+}

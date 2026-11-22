@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:EG.FEC.RNEW.ZS",
+  "use": "Mexico: renewable share of energy, World Bank (latest years)"
+}

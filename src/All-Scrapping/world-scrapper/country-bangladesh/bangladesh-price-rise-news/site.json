@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh price rise",
+  "use": "English news articles about \"Bangladesh price rise\", newest first (GDELT)"
+}

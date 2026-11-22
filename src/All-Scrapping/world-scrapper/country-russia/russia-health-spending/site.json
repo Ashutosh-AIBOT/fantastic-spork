@@ -1,0 +1,7 @@
+{
+  "name": "Russia: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SH.XPD.CHEX.GD.ZS",
+  "use": "Russia: health spending, World Bank (latest years)"
+}

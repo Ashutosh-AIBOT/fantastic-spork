@@ -1,0 +1,7 @@
+{
+  "name": "Japan climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan climate",
+  "use": "English news articles about \"Japan climate\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SH.MED.PHYS.ZS",
+  "use": "Saudi Arabia: doctors per 1,000 people, World Bank (latest years)"
+}

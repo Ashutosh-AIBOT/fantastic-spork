@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:VC.IDP.NWCV",
+  "use": "Italy: people displaced by conflict, World Bank (latest years)"
+}

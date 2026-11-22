@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan space programme",
+  "use": "English news articles about \"Pakistan space programme\", newest first (GDELT)"
+}

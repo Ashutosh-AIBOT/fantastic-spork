@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine tariffs",
+  "use": "English news articles about \"Ukraine tariffs\", newest first (GDELT)"
+}

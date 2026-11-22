@@ -1,0 +1,7 @@
+{
+  "name": "Mexico renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico renewable energy",
+  "use": "English news articles about \"Mexico renewable energy\", newest first (GDELT)"
+}

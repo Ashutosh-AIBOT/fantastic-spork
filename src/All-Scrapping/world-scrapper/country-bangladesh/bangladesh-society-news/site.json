@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh society",
+  "use": "English news articles about \"Bangladesh society\", newest first (GDELT)"
+}

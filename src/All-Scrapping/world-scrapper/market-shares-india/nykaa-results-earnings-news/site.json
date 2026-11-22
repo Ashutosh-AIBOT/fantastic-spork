@@ -1,0 +1,7 @@
+{
+  "name": "Nykaa results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nykaa results earnings",
+  "use": "English news articles about \"Nykaa results earnings\", newest first (GDELT)"
+}

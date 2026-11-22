@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SI.POV.GINI",
+  "use": "Nigeria: inequality (Gini index), World Bank (latest years)"
+}

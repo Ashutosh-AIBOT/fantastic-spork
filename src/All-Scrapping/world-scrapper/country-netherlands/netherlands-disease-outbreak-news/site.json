@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands disease outbreak",
+  "use": "English news articles about \"Netherlands disease outbreak\", newest first (GDELT)"
+}

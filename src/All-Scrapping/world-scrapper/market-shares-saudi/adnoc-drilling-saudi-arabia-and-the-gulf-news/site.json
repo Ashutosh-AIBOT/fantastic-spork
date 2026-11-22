@@ -1,0 +1,7 @@
+{
+  "name": "ADNOC Drilling Saudi Arabia and the Gulf: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ADNOC Drilling Saudi Arabia and the Gulf",
+  "use": "English news articles about \"ADNOC Drilling Saudi Arabia and the Gulf\", newest first (GDELT)"
+}

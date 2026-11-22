@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia health minister",
+  "use": "English news articles about \"Saudi Arabia health minister\", newest first (GDELT)"
+}

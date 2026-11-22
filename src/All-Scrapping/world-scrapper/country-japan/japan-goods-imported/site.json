@@ -1,0 +1,7 @@
+{
+  "name": "Japan: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:TM.VAL.MRCH.CD.WT",
+  "use": "Japan: goods imported, World Bank (latest years)"
+}

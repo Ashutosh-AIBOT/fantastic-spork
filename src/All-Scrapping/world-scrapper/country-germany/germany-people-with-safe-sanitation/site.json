@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SH.STA.SMSS.ZS",
+  "use": "Germany: people with safe sanitation, World Bank (latest years)"
+}

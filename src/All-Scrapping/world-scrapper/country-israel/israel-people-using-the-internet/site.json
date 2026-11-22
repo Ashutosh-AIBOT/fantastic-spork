@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:IT.NET.USER.ZS",
+  "use": "Israel: people using the internet, World Bank (latest years)"
+}

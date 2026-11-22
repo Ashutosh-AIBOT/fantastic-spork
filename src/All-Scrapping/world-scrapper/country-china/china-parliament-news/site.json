@@ -1,0 +1,7 @@
+{
+  "name": "China parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China parliament",
+  "use": "English news articles about \"China parliament\", newest first (GDELT)"
+}

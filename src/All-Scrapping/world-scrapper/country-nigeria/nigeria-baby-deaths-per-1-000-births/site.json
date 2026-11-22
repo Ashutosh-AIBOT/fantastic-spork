@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.DYN.IMRT.IN",
+  "use": "Nigeria: baby deaths per 1,000 births, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:EG.FEC.RNEW.ZS",
+  "use": "Spain: renewable share of energy, World Bank (latest years)"
+}

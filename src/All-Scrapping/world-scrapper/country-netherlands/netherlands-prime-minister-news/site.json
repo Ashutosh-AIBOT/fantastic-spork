@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands prime minister",
+  "use": "English news articles about \"Netherlands prime minister\", newest first (GDELT)"
+}

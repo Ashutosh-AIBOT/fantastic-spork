@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:MS.MIL.XPND.CD",
+  "use": "Indonesia: military spending, World Bank (latest years)"
+}

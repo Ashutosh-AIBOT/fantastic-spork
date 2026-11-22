@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SE.XPD.TOTL.GD.ZS",
+  "use": "Pakistan: education spending, World Bank (latest years)"
+}

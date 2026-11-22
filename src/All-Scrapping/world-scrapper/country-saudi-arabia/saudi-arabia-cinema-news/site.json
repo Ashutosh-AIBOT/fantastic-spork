@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia cinema",
+  "use": "English news articles about \"Saudi Arabia cinema\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India women",
+  "use": "English news articles about \"India women\", newest first (GDELT)"
+}

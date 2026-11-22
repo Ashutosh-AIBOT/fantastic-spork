@@ -1,0 +1,7 @@
+{
+  "name": "Mexico university: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico university",
+  "use": "English news articles about \"Mexico university\", newest first (GDELT)"
+}

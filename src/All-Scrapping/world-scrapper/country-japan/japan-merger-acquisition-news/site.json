@@ -1,0 +1,7 @@
+{
+  "name": "Japan merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan merger acquisition",
+  "use": "English news articles about \"Japan merger acquisition\", newest first (GDELT)"
+}

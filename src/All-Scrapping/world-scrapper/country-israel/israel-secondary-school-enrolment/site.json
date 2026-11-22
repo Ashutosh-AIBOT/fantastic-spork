@@ -1,0 +1,7 @@
+{
+  "name": "Israel: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SE.SEC.ENRR",
+  "use": "Israel: secondary school enrolment, World Bank (latest years)"
+}

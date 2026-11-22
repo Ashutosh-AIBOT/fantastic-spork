@@ -1,0 +1,7 @@
+{
+  "name": "HYBE results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HYBE results earnings",
+  "use": "English news articles about \"HYBE results earnings\", newest first (GDELT)"
+}

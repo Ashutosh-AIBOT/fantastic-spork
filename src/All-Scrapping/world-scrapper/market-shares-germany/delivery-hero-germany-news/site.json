@@ -1,0 +1,7 @@
+{
+  "name": "Delivery Hero Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Delivery Hero Germany",
+  "use": "English news articles about \"Delivery Hero Germany\", newest first (GDELT)"
+}

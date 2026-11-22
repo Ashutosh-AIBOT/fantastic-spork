@@ -1,0 +1,7 @@
+{
+  "name": "Singapore fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore fuel shortage",
+  "use": "English news articles about \"Singapore fuel shortage\", newest first (GDELT)"
+}

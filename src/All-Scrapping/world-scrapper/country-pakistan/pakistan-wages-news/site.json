@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan wages",
+  "use": "English news articles about \"Pakistan wages\", newest first (GDELT)"
+}

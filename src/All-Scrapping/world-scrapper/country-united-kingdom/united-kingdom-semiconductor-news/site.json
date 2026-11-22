@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom semiconductor",
+  "use": "English news articles about \"United Kingdom semiconductor\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:MS.MIL.TOTL.P1",
+  "use": "Australia: armed forces personnel, World Bank (latest years)"
+}

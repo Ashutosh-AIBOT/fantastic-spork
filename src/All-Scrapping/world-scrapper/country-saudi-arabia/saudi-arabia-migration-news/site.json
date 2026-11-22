@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia migration",
+  "use": "English news articles about \"Saudi Arabia migration\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:MS.MIL.MPRT.KD",
+  "use": "Singapore: arms imports, World Bank (latest years)"
+}

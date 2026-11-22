@@ -1,0 +1,7 @@
+{
+  "name": "United States fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States fuel shortage",
+  "use": "English news articles about \"United States fuel shortage\", newest first (GDELT)"
+}

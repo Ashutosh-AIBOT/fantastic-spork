@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:NY.GDP.PCAP.CD",
+  "use": "United Kingdom: GDP per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy cybercrime",
+  "use": "English news articles about \"Italy cybercrime\", newest first (GDELT)"
+}

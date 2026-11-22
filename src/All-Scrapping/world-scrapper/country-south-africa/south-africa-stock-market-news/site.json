@@ -1,0 +1,7 @@
+{
+  "name": "South Africa stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa stock market",
+  "use": "English news articles about \"South Africa stock market\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India economy",
+  "use": "English news articles about \"India economy\", newest first (GDELT)"
+}

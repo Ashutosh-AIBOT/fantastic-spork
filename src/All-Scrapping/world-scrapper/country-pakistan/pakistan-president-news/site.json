@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan president",
+  "use": "English news articles about \"Pakistan president\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain food shortage",
+  "use": "English news articles about \"Spain food shortage\", newest first (GDELT)"
+}

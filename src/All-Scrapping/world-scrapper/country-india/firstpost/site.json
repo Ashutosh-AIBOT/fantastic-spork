@@ -1,0 +1,7 @@
+{
+  "name": "Firstpost",
+  "url": "https://www.firstpost.com/",
+  "kind": "feed",
+  "ref": "https://www.firstpost.com/commonfeeds/v1/mfp/rss/india.xml",
+  "use": "Firstpost: the latest posts (feed)"
+}

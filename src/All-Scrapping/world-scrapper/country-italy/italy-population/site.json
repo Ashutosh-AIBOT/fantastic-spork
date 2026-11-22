@@ -1,0 +1,7 @@
+{
+  "name": "Italy: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SP.POP.TOTL",
+  "use": "Italy: population, World Bank (latest years)"
+}

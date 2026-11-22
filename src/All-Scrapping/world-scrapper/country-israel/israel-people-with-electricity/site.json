@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:EG.ELC.ACCS.ZS",
+  "use": "Israel: people with electricity, World Bank (latest years)"
+}

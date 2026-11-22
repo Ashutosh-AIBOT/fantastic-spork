@@ -1,0 +1,7 @@
+{
+  "name": "Egypt robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt robbery theft",
+  "use": "English news articles about \"Egypt robbery theft\", newest first (GDELT)"
+}

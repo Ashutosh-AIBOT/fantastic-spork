@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:CM.MKT.LDOM.NO",
+  "use": "Nigeria: number of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:EN.ATM.CO2E.PC",
+  "use": "Pakistan: carbon dioxide per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States opposition party",
+  "use": "English news articles about \"United States opposition party\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Porsche Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Porsche Germany",
+  "use": "English news articles about \"Porsche Germany\", newest first (GDELT)"
+}

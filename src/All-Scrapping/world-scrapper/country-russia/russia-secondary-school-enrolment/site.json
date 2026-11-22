@@ -1,0 +1,7 @@
+{
+  "name": "Russia: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SE.SEC.ENRR",
+  "use": "Russia: secondary school enrolment, World Bank (latest years)"
+}

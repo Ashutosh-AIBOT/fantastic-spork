@@ -1,0 +1,7 @@
+{
+  "name": "Canada: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:BN.CAB.XOKA.GD.ZS",
+  "use": "Canada: current account balance, World Bank (latest years)"
+}

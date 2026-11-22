@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands crime",
+  "use": "English news articles about \"Netherlands crime\", newest first (GDELT)"
+}

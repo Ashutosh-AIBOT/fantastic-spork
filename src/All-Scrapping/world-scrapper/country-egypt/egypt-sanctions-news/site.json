@@ -1,0 +1,7 @@
+{
+  "name": "Egypt sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt sanctions",
+  "use": "English news articles about \"Egypt sanctions\", newest first (GDELT)"
+}

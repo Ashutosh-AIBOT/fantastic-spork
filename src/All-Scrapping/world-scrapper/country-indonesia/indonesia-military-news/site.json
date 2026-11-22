@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia military",
+  "use": "English news articles about \"Indonesia military\", newest first (GDELT)"
+}

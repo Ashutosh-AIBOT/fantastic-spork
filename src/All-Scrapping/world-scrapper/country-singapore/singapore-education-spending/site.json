@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SE.XPD.TOTL.GD.ZS",
+  "use": "Singapore: education spending, World Bank (latest years)"
+}

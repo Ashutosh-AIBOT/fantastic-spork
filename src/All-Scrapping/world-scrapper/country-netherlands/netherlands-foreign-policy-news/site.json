@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands foreign policy",
+  "use": "English news articles about \"Netherlands foreign policy\", newest first (GDELT)"
+}

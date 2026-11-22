@@ -1,0 +1,7 @@
+{
+  "name": "Germany people: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany people",
+  "use": "English news articles about \"Germany people\", newest first (GDELT)"
+}

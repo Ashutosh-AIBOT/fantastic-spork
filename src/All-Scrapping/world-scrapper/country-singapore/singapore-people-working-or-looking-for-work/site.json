@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SL.TLF.CACT.ZS",
+  "use": "Singapore: people working or looking for work, World Bank (latest years)"
+}

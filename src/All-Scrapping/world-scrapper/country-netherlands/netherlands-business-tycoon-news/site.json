@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands business tycoon",
+  "use": "English news articles about \"Netherlands business tycoon\", newest first (GDELT)"
+}

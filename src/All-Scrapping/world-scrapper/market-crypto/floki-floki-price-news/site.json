@@ -1,0 +1,7 @@
+{
+  "name": "FLOKI FLOKI price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:FLOKI FLOKI price",
+  "use": "English news articles about \"FLOKI FLOKI price\", newest first (GDELT)"
+}

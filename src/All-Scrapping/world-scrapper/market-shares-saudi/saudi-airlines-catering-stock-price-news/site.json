@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Airlines Catering stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Airlines Catering stock price",
+  "use": "English news articles about \"Saudi Airlines Catering stock price\", newest first (GDELT)"
+}

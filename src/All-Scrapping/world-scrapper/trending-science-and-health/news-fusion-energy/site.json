@@ -1,0 +1,7 @@
+{
+  "name": "News: fusion energy",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:fusion energy",
+  "use": "English news articles about \"fusion energy\", newest first (GDELT)"
+}

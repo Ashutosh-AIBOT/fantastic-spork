@@ -1,0 +1,7 @@
+{
+  "name": "Zalando stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zalando stock price",
+  "use": "English news articles about \"Zalando stock price\", newest first (GDELT)"
+}

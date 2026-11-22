@@ -1,0 +1,7 @@
+{
+  "name": "Singapore oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore oil and gas",
+  "use": "English news articles about \"Singapore oil and gas\", newest first (GDELT)"
+}

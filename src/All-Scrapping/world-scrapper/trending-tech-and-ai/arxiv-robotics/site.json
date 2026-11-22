@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Robotics",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.RO",
+  "use": "arXiv: Robotics: the latest posts (feed)"
+}

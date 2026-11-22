@@ -1,0 +1,7 @@
+{
+  "name": "Bonk: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/bonk",
+  "kind": "api",
+  "ref": "spot:BONK",
+  "use": "BONK in US dollars on Coinbase"
+}

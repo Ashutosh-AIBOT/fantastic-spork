@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:BN.CAB.XOKA.GD.ZS",
+  "use": "South Korea: current account balance, World Bank (latest years)"
+}

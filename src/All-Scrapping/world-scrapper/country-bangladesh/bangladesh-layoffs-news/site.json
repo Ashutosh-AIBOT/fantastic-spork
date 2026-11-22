@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh layoffs",
+  "use": "English news articles about \"Bangladesh layoffs\", newest first (GDELT)"
+}

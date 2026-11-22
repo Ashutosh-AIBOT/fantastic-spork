@@ -1,0 +1,7 @@
+{
+  "name": "MicroStrategy (Strategy) stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:MicroStrategy (Strategy) stock price",
+  "use": "English news articles about \"MicroStrategy (Strategy) stock price\", newest first (GDELT)"
+}

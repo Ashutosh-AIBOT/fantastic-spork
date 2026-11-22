@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:VC.IHR.PSRC.P5",
+  "use": "Bangladesh: murders per 100,000 people, World Bank (latest years)"
+}

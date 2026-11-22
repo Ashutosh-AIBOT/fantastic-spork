@@ -1,0 +1,7 @@
+{
+  "name": "India music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India music",
+  "use": "English news articles about \"India music\", newest first (GDELT)"
+}

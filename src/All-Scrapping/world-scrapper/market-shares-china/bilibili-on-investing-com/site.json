@@ -1,0 +1,7 @@
+{
+  "name": "Bilibili on Investing.com",
+  "url": "https://www.investing.com/search/?q=Bilibili",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

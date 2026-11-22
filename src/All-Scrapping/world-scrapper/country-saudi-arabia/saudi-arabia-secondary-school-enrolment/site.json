@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SE.SEC.ENRR",
+  "use": "Saudi Arabia: secondary school enrolment, World Bank (latest years)"
+}

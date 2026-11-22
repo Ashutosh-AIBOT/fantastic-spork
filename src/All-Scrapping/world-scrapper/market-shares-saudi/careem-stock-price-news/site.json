@@ -1,0 +1,7 @@
+{
+  "name": "Careem stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Careem stock price",
+  "use": "English news articles about \"Careem stock price\", newest first (GDELT)"
+}

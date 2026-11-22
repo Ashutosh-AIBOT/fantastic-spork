@@ -1,0 +1,7 @@
+{
+  "name": "Brazil water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil water crisis",
+  "use": "English news articles about \"Brazil water crisis\", newest first (GDELT)"
+}

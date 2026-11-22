@@ -1,0 +1,7 @@
+{
+  "name": "GSK United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GSK United Kingdom",
+  "use": "English news articles about \"GSK United Kingdom\", newest first (GDELT)"
+}

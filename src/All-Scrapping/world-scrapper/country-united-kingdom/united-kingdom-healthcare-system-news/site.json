@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom healthcare system",
+  "use": "English news articles about \"United Kingdom healthcare system\", newest first (GDELT)"
+}

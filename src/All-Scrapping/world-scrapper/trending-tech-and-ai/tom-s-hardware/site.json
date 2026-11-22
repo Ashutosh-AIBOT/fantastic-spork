@@ -1,0 +1,7 @@
+{
+  "name": "Tom's Hardware",
+  "url": "https://www.tomshardware.com/",
+  "kind": "feed",
+  "ref": "https://www.tomshardware.com/feeds/all",
+  "use": "Tom's Hardware: the latest posts (feed)"
+}

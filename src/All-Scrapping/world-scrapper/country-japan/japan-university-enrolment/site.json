@@ -1,0 +1,7 @@
+{
+  "name": "Japan: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SE.TER.ENRR",
+  "use": "Japan: university enrolment, World Bank (latest years)"
+}

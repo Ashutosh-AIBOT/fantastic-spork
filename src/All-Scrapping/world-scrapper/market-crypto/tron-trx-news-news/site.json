@@ -1,0 +1,7 @@
+{
+  "name": "TRON TRX news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TRON TRX news",
+  "use": "English news articles about \"TRON TRX news\", newest first (GDELT)"
+}

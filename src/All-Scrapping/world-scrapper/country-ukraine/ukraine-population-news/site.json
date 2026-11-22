@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine population",
+  "use": "English news articles about \"Ukraine population\", newest first (GDELT)"
+}

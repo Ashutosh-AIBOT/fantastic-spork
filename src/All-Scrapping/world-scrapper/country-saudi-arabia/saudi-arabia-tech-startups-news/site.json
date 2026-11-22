@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia tech startups: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia tech startups",
+  "use": "English news articles about \"Saudi Arabia tech startups\", newest first (GDELT)"
+}

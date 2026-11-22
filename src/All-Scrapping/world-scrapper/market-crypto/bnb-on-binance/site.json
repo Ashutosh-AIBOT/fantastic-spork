@@ -1,0 +1,7 @@
+{
+  "name": "BNB on Binance",
+  "url": "https://www.binance.com/en/trade/BNB_USDT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

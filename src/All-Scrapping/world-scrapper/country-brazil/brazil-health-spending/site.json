@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SH.XPD.CHEX.GD.ZS",
+  "use": "Brazil: health spending, World Bank (latest years)"
+}

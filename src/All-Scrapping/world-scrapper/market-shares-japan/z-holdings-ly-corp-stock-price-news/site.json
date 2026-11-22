@@ -1,0 +1,7 @@
+{
+  "name": "Z Holdings (LY Corp) stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Z Holdings (LY Corp) stock price",
+  "use": "English news articles about \"Z Holdings (LY Corp) stock price\", newest first (GDELT)"
+}

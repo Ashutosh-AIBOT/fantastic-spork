@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates shipping port",
+  "use": "English news articles about \"United Arab Emirates shipping port\", newest first (GDELT)"
+}

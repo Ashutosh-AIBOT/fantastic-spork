@@ -1,0 +1,7 @@
+{
+  "name": "China protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China protest",
+  "use": "English news articles about \"China protest\", newest first (GDELT)"
+}

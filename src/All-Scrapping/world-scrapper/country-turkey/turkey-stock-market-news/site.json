@@ -1,0 +1,7 @@
+{
+  "name": "Turkey stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey stock market",
+  "use": "English news articles about \"Turkey stock market\", newest first (GDELT)"
+}

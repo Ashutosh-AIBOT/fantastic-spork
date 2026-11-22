@@ -1,0 +1,7 @@
+{
+  "name": "BMW shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BMW shares",
+  "use": "English news articles about \"BMW shares\", newest first (GDELT)"
+}

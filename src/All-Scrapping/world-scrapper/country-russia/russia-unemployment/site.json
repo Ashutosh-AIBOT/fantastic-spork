@@ -1,0 +1,7 @@
+{
+  "name": "Russia: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SL.UEM.TOTL.ZS",
+  "use": "Russia: unemployment, World Bank (latest years)"
+}

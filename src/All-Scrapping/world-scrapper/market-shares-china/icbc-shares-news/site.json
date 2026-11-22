@@ -1,0 +1,7 @@
+{
+  "name": "ICBC shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ICBC shares",
+  "use": "English news articles about \"ICBC shares\", newest first (GDELT)"
+}

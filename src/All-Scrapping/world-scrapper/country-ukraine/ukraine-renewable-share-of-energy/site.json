@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:EG.FEC.RNEW.ZS",
+  "use": "Ukraine: renewable share of energy, World Bank (latest years)"
+}

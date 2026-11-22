@@ -1,0 +1,7 @@
+{
+  "name": "Russia parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia parliament",
+  "use": "English news articles about \"Russia parliament\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria tourism",
+  "use": "English news articles about \"Nigeria tourism\", newest first (GDELT)"
+}

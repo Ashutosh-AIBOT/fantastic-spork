@@ -1,0 +1,7 @@
+{
+  "name": "Broadcom stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Broadcom stock price",
+  "use": "English news articles about \"Broadcom stock price\", newest first (GDELT)"
+}

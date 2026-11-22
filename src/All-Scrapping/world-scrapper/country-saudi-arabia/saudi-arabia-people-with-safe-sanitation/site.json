@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SH.STA.SMSS.ZS",
+  "use": "Saudi Arabia: people with safe sanitation, World Bank (latest years)"
+}

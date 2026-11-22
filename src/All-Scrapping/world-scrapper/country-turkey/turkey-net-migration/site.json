@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SM.POP.NETM",
+  "use": "Turkey: net migration, World Bank (latest years)"
+}

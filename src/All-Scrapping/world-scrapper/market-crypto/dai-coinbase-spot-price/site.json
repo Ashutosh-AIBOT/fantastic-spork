@@ -1,0 +1,7 @@
+{
+  "name": "Dai: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/dai",
+  "kind": "api",
+  "ref": "spot:DAI",
+  "use": "DAI in US dollars on Coinbase"
+}

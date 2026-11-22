@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh opposition party",
+  "use": "English news articles about \"Bangladesh opposition party\", newest first (GDELT)"
+}

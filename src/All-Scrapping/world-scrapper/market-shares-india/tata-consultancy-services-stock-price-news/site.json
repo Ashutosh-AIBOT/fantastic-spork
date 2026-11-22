@@ -1,0 +1,7 @@
+{
+  "name": "Tata Consultancy Services stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Consultancy Services stock price",
+  "use": "English news articles about \"Tata Consultancy Services stock price\", newest first (GDELT)"
+}

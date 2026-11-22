@@ -1,0 +1,7 @@
+{
+  "name": "India skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India skills training",
+  "use": "English news articles about \"India skills training\", newest first (GDELT)"
+}

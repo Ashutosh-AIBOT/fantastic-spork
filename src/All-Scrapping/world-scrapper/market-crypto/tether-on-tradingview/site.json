@@ -1,0 +1,7 @@
+{
+  "name": "Tether on TradingView",
+  "url": "https://www.tradingview.com/symbols/USDTUSD/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

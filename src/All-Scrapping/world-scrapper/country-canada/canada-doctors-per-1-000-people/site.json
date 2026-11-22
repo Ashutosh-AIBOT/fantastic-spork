@@ -1,0 +1,7 @@
+{
+  "name": "Canada: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SH.MED.PHYS.ZS",
+  "use": "Canada: doctors per 1,000 people, World Bank (latest years)"
+}

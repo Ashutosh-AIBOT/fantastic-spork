@@ -1,0 +1,7 @@
+{
+  "name": "coffee price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:coffee price",
+  "use": "English news articles about \"coffee price\", newest first (GDELT)"
+}

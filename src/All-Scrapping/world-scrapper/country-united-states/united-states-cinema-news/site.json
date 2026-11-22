@@ -1,0 +1,7 @@
+{
+  "name": "United States cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States cinema",
+  "use": "English news articles about \"United States cinema\", newest first (GDELT)"
+}

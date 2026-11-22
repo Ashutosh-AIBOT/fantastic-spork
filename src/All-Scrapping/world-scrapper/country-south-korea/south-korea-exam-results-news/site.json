@@ -1,0 +1,7 @@
+{
+  "name": "South Korea exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea exam results",
+  "use": "English news articles about \"South Korea exam results\", newest first (GDELT)"
+}

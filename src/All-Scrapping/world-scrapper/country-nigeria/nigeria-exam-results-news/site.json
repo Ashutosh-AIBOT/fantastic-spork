@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria exam results",
+  "use": "English news articles about \"Nigeria exam results\", newest first (GDELT)"
+}

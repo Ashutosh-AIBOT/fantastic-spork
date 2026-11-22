@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia and the Gulf: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:FR.INR.RINR",
+  "use": "Saudi Arabia and the Gulf, World Bank: real interest rate"
+}

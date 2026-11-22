@@ -1,0 +1,7 @@
+{
+  "name": "Israel cost of living: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel cost of living",
+  "use": "English news articles about \"Israel cost of living\", newest first (GDELT)"
+}

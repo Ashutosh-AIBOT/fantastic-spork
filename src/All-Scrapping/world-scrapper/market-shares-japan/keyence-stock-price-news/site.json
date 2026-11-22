@@ -1,0 +1,7 @@
+{
+  "name": "Keyence stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Keyence stock price",
+  "use": "English news articles about \"Keyence stock price\", newest first (GDELT)"
+}

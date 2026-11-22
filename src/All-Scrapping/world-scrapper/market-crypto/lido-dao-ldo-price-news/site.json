@@ -1,0 +1,7 @@
+{
+  "name": "Lido DAO LDO price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lido DAO LDO price",
+  "use": "English news articles about \"Lido DAO LDO price\", newest first (GDELT)"
+}

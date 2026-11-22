@@ -1,0 +1,7 @@
+{
+  "name": "ICICI Bank on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=ICICI%20Bank",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

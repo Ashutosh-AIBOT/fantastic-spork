@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates migration",
+  "use": "English news articles about \"United Arab Emirates migration\", newest first (GDELT)"
+}

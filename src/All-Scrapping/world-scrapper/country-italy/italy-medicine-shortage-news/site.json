@@ -1,0 +1,7 @@
+{
+  "name": "Italy medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy medicine shortage",
+  "use": "English news articles about \"Italy medicine shortage\", newest first (GDELT)"
+}

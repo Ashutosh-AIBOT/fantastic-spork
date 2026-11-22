@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SH.STA.SMSS.ZS",
+  "use": "South Africa: people with safe sanitation, World Bank (latest years)"
+}

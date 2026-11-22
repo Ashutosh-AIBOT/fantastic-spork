@@ -1,0 +1,7 @@
+{
+  "name": "France: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:MS.MIL.TOTL.P1",
+  "use": "France: armed forces personnel, World Bank (latest years)"
+}

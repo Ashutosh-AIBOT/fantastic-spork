@@ -1,0 +1,7 @@
+{
+  "name": "Snowflake United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Snowflake United States",
+  "use": "English news articles about \"Snowflake United States\", newest first (GDELT)"
+}

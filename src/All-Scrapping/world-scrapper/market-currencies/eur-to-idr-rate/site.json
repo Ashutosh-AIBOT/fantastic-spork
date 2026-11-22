@@ -1,0 +1,7 @@
+{
+  "name": "EUR to IDR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:IDR",
+  "use": "1 EUR in IDR, European Central Bank reference rate (daily)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "GBP to ZAR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:ZAR",
+  "use": "1 GBP in ZAR, European Central Bank reference rate (daily)"
+}

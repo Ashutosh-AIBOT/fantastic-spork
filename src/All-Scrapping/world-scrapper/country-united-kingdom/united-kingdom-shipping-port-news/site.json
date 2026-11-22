@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom shipping port",
+  "use": "English news articles about \"United Kingdom shipping port\", newest first (GDELT)"
+}

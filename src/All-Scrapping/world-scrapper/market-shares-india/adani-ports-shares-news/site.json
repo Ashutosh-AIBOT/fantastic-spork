@@ -1,0 +1,7 @@
+{
+  "name": "Adani Ports shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adani Ports shares",
+  "use": "English news articles about \"Adani Ports shares\", newest first (GDELT)"
+}

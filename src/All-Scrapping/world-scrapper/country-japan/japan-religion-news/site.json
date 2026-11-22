@@ -1,0 +1,7 @@
+{
+  "name": "Japan religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan religion",
+  "use": "English news articles about \"Japan religion\", newest first (GDELT)"
+}

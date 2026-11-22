@@ -1,0 +1,7 @@
+{
+  "name": "Emirates NBD stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Emirates NBD stock price",
+  "use": "English news articles about \"Emirates NBD stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:NY.GDP.PCAP.CD",
+  "use": "China: GDP per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:IT.CEL.SETS.P2",
+  "use": "Spain: mobile phones per 100 people, World Bank (latest years)"
+}

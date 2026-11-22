@@ -1,0 +1,7 @@
+{
+  "name": "Kuaishou stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kuaishou stock price",
+  "use": "English news articles about \"Kuaishou stock price\", newest first (GDELT)"
+}

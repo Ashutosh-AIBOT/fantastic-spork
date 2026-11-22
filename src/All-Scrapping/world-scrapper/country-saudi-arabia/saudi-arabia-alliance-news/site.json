@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia alliance",
+  "use": "English news articles about \"Saudi Arabia alliance\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:MS.MIL.XPND.CD",
+  "use": "China: military spending, World Bank (latest years)"
+}

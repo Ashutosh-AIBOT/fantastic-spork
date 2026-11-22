@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands central bank",
+  "use": "English news articles about \"Netherlands central bank\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan court verdict",
+  "use": "English news articles about \"Japan court verdict\", newest first (GDELT)"
+}

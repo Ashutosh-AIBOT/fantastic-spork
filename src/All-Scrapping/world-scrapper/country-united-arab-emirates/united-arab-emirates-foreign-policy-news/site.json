@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates foreign policy",
+  "use": "English news articles about \"United Arab Emirates foreign policy\", newest first (GDELT)"
+}

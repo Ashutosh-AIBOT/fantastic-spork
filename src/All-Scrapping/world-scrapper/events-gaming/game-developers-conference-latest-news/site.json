@@ -1,0 +1,7 @@
+{
+  "name": "game developers conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:game developers conference",
+  "use": "English news articles about \"game developers conference\", newest first (GDELT)"
+}

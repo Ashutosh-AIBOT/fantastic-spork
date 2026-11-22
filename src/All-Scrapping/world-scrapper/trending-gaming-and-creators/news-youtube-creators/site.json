@@ -1,0 +1,7 @@
+{
+  "name": "News: YouTube creators",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:YouTube creators",
+  "use": "English news articles about \"YouTube creators\", newest first (GDELT)"
+}

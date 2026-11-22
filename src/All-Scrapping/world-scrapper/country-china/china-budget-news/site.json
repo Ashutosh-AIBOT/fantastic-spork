@@ -1,0 +1,7 @@
+{
+  "name": "China budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China budget",
+  "use": "English news articles about \"China budget\", newest first (GDELT)"
+}

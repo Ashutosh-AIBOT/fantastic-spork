@@ -1,0 +1,7 @@
+{
+  "name": "United States: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.POP.65UP.TO.ZS",
+  "use": "United States: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada companies",
+  "use": "English news articles about \"Canada companies\", newest first (GDELT)"
+}

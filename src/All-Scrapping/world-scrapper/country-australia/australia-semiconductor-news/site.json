@@ -1,0 +1,7 @@
+{
+  "name": "Australia semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia semiconductor",
+  "use": "English news articles about \"Australia semiconductor\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SM.POP.NETM",
+  "use": "South Korea: net migration, World Bank (latest years)"
+}

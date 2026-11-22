@@ -1,0 +1,7 @@
+{
+  "name": "HDFC Bank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HDFC Bank shares",
+  "use": "English news articles about \"HDFC Bank shares\", newest first (GDELT)"
+}

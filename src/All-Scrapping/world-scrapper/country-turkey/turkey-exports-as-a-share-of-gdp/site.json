@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:NE.EXP.GNFS.ZS",
+  "use": "Turkey: exports as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates poverty",
+  "use": "English news articles about \"United Arab Emirates poverty\", newest first (GDELT)"
+}

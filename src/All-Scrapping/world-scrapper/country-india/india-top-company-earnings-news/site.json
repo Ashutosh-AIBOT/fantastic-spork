@@ -1,0 +1,7 @@
+{
+  "name": "India top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India top company earnings",
+  "use": "English news articles about \"India top company earnings\", newest first (GDELT)"
+}

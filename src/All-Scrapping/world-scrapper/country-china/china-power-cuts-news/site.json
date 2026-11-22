@@ -1,0 +1,7 @@
+{
+  "name": "China power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China power cuts",
+  "use": "English news articles about \"China power cuts\", newest first (GDELT)"
+}

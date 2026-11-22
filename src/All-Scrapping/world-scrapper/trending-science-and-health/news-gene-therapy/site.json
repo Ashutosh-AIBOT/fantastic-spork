@@ -1,0 +1,7 @@
+{
+  "name": "News: gene therapy",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:gene therapy",
+  "use": "English news articles about \"gene therapy\", newest first (GDELT)"
+}

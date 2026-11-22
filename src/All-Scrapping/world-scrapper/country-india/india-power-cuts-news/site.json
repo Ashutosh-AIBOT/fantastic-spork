@@ -1,0 +1,7 @@
+{
+  "name": "India power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India power cuts",
+  "use": "English news articles about \"India power cuts\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SP.DYN.LE00.IN",
+  "use": "Japan: life expectancy, World Bank (latest years)"
+}

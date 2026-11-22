@@ -1,0 +1,7 @@
+{
+  "name": "Li Auto shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Li Auto shares",
+  "use": "English news articles about \"Li Auto shares\", newest first (GDELT)"
+}

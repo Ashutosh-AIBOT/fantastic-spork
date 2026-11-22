@@ -1,0 +1,7 @@
+{
+  "name": "Australia price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia price rise",
+  "use": "English news articles about \"Australia price rise\", newest first (GDELT)"
+}

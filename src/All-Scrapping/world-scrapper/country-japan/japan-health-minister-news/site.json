@@ -1,0 +1,7 @@
+{
+  "name": "Japan health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan health minister",
+  "use": "English news articles about \"Japan health minister\", newest first (GDELT)"
+}

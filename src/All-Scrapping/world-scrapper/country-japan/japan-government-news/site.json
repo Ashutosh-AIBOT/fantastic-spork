@@ -1,0 +1,7 @@
+{
+  "name": "Japan government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan government",
+  "use": "English news articles about \"Japan government\", newest first (GDELT)"
+}

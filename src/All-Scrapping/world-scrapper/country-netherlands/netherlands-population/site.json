@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.POP.TOTL",
+  "use": "Netherlands: population, World Bank (latest years)"
+}

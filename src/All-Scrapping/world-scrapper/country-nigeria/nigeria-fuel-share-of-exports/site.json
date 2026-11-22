@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:TX.VAL.FUEL.ZS.UN",
+  "use": "Nigeria: fuel share of exports, World Bank (latest years)"
+}

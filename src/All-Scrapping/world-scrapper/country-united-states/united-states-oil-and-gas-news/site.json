@@ -1,0 +1,7 @@
+{
+  "name": "United States oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States oil and gas",
+  "use": "English news articles about \"United States oil and gas\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:AG.LND.FRST.ZS",
+  "use": "United States: forest area, World Bank (latest years)"
+}

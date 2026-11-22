@@ -1,0 +1,7 @@
+{
+  "name": "South Korea sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea sports",
+  "use": "English news articles about \"South Korea sports\", newest first (GDELT)"
+}

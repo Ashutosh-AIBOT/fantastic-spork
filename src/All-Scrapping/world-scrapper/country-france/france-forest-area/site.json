@@ -1,0 +1,7 @@
+{
+  "name": "France: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:AG.LND.FRST.ZS",
+  "use": "France: forest area, World Bank (latest years)"
+}

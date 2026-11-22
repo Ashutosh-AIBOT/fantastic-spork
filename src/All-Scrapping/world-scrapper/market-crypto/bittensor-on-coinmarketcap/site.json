@@ -1,0 +1,7 @@
+{
+  "name": "Bittensor on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/bittensor/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

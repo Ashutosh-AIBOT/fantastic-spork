@@ -1,0 +1,7 @@
+{
+  "name": "Spain election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain election",
+  "use": "English news articles about \"Spain election\", newest first (GDELT)"
+}

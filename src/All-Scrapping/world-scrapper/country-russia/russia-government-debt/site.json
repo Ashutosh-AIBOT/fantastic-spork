@@ -1,0 +1,7 @@
+{
+  "name": "Russia: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:GC.DOD.TOTL.GD.ZS",
+  "use": "Russia: government debt, World Bank (latest years)"
+}

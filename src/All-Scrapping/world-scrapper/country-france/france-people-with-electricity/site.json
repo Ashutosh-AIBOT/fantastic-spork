@@ -1,0 +1,7 @@
+{
+  "name": "France: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:EG.ELC.ACCS.ZS",
+  "use": "France: people with electricity, World Bank (latest years)"
+}

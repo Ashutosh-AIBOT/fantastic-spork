@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:EG.ELC.ACCS.ZS",
+  "use": "Mexico: people with electricity, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Vodafone stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Vodafone stock price",
+  "use": "English news articles about \"Vodafone stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine strike",
+  "use": "English news articles about \"Ukraine strike\", newest first (GDELT)"
+}

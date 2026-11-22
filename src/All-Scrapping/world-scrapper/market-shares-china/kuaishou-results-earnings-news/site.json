@@ -1,0 +1,7 @@
+{
+  "name": "Kuaishou results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kuaishou results earnings",
+  "use": "English news articles about \"Kuaishou results earnings\", newest first (GDELT)"
+}

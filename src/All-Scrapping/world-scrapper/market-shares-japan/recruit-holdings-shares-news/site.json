@@ -1,0 +1,7 @@
+{
+  "name": "Recruit Holdings shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Recruit Holdings shares",
+  "use": "English news articles about \"Recruit Holdings shares\", newest first (GDELT)"
+}

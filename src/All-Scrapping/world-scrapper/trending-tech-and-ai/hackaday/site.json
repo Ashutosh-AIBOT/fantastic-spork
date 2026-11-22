@@ -1,0 +1,7 @@
+{
+  "name": "Hackaday",
+  "url": "https://hackaday.com/",
+  "kind": "feed",
+  "ref": "https://hackaday.com/feed/",
+  "use": "Hackaday: the latest posts (feed)"
+}

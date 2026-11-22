@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SH.XPD.CHEX.GD.ZS",
+  "use": "Saudi Arabia: health spending, World Bank (latest years)"
+}

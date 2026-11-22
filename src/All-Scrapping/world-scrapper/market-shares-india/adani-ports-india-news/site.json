@@ -1,0 +1,7 @@
+{
+  "name": "Adani Ports India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adani Ports India",
+  "use": "English news articles about \"Adani Ports India\", newest first (GDELT)"
+}

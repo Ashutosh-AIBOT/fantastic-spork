@@ -1,0 +1,7 @@
+{
+  "name": "Polkadot DOT price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Polkadot DOT price",
+  "use": "English news articles about \"Polkadot DOT price\", newest first (GDELT)"
+}

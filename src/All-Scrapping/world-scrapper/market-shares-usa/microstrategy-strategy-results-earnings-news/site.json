@@ -1,0 +1,7 @@
+{
+  "name": "MicroStrategy (Strategy) results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:MicroStrategy (Strategy) results earnings",
+  "use": "English news articles about \"MicroStrategy (Strategy) results earnings\", newest first (GDELT)"
+}

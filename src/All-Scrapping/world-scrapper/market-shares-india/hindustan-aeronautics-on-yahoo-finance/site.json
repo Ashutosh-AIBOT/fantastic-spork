@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Aeronautics on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/HAL",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

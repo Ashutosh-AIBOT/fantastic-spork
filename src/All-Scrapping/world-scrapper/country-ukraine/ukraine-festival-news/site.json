@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine festival",
+  "use": "English news articles about \"Ukraine festival\", newest first (GDELT)"
+}

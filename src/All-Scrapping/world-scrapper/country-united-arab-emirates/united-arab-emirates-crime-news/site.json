@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates crime",
+  "use": "English news articles about \"United Arab Emirates crime\", newest first (GDELT)"
+}

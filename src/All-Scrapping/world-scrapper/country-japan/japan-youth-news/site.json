@@ -1,0 +1,7 @@
+{
+  "name": "Japan youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan youth",
+  "use": "English news articles about \"Japan youth\", newest first (GDELT)"
+}

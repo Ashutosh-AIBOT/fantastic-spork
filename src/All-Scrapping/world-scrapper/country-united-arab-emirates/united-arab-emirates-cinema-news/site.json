@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates cinema",
+  "use": "English news articles about \"United Arab Emirates cinema\", newest first (GDELT)"
+}

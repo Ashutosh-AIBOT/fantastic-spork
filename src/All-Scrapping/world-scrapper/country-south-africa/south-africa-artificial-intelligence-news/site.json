@@ -1,0 +1,7 @@
+{
+  "name": "South Africa artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa artificial intelligence",
+  "use": "English news articles about \"South Africa artificial intelligence\", newest first (GDELT)"
+}

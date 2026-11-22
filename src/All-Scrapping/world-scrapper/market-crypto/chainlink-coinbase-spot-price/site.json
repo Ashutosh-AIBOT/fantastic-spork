@@ -1,0 +1,7 @@
+{
+  "name": "Chainlink: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/chainlink",
+  "kind": "api",
+  "ref": "spot:LINK",
+  "use": "LINK in US dollars on Coinbase"
+}

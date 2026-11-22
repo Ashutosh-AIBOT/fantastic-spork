@@ -1,0 +1,7 @@
+{
+  "name": "Brazil floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil floods",
+  "use": "English news articles about \"Brazil floods\", newest first (GDELT)"
+}

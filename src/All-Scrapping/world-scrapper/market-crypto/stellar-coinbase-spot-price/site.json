@@ -1,0 +1,7 @@
+{
+  "name": "Stellar: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/stellar",
+  "kind": "api",
+  "ref": "spot:XLM",
+  "use": "XLM in US dollars on Coinbase"
+}

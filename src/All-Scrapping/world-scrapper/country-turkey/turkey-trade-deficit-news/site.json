@@ -1,0 +1,7 @@
+{
+  "name": "Turkey trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey trade deficit",
+  "use": "English news articles about \"Turkey trade deficit\", newest first (GDELT)"
+}

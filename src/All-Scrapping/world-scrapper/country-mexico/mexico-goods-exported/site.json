@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:TX.VAL.MRCH.CD.WT",
+  "use": "Mexico: goods exported, World Bank (latest years)"
+}

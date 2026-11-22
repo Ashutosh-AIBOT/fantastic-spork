@@ -1,0 +1,7 @@
+{
+  "name": "Snowflake on Google Finance",
+  "url": "https://www.google.com/finance/?q=SNOW",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

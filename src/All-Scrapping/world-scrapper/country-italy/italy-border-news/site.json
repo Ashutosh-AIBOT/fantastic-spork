@@ -1,0 +1,7 @@
+{
+  "name": "Italy border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy border",
+  "use": "English news articles about \"Italy border\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SI.POV.DDAY",
+  "use": "United States: people in extreme poverty, World Bank (latest years)"
+}

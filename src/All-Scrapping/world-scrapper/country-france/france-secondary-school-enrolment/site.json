@@ -1,0 +1,7 @@
+{
+  "name": "France: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SE.SEC.ENRR",
+  "use": "France: secondary school enrolment, World Bank (latest years)"
+}

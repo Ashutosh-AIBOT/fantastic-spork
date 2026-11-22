@@ -1,0 +1,7 @@
+{
+  "name": "Japan: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:EG.ELC.ACCS.ZS",
+  "use": "Japan: people with electricity, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan stock market",
+  "use": "English news articles about \"Japan stock market\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Zalando Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zalando Germany",
+  "use": "English news articles about \"Zalando Germany\", newest first (GDELT)"
+}

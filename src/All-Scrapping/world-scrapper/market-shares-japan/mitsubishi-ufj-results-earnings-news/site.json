@@ -1,0 +1,7 @@
+{
+  "name": "Mitsubishi UFJ results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mitsubishi UFJ results earnings",
+  "use": "English news articles about \"Mitsubishi UFJ results earnings\", newest first (GDELT)"
+}

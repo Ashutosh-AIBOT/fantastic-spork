@@ -1,0 +1,7 @@
+{
+  "name": "Egypt medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt medicine shortage",
+  "use": "English news articles about \"Egypt medicine shortage\", newest first (GDELT)"
+}

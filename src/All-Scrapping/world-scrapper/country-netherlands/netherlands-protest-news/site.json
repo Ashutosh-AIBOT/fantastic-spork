@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands protest",
+  "use": "English news articles about \"Netherlands protest\", newest first (GDELT)"
+}

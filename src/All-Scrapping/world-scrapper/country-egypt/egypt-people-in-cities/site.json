@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.URB.TOTL.IN.ZS",
+  "use": "Egypt: people in cities, World Bank (latest years)"
+}

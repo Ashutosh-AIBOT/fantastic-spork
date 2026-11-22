@@ -1,0 +1,7 @@
+{
+  "name": "Japan central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan central bank",
+  "use": "English news articles about \"Japan central bank\", newest first (GDELT)"
+}

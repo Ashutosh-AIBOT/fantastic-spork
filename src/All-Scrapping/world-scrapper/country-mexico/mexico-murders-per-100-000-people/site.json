@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:VC.IHR.PSRC.P5",
+  "use": "Mexico: murders per 100,000 people, World Bank (latest years)"
+}

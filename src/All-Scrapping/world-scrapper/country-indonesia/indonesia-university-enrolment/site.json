@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SE.TER.ENRR",
+  "use": "Indonesia: university enrolment, World Bank (latest years)"
+}

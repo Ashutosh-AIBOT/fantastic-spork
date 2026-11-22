@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:AG.LND.FRST.ZS",
+  "use": "Mexico: forest area, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States startup funding: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States startup funding",
+  "use": "English news articles about \"United States startup funding\", newest first (GDELT)"
+}

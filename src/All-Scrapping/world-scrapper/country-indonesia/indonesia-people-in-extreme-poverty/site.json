@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SI.POV.DDAY",
+  "use": "Indonesia: people in extreme poverty, World Bank (latest years)"
+}

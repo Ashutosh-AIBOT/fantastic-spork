@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:CM.MKT.LCAP.CD",
+  "use": "Indonesia: value of listed companies, World Bank (latest years)"
+}

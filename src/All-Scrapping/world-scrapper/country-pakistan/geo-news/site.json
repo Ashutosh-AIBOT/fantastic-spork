@@ -1,0 +1,7 @@
+{
+  "name": "Geo News",
+  "url": "https://www.geo.tv/",
+  "kind": "feed",
+  "ref": "https://www.geo.tv/rss/1/1",
+  "use": "Geo News: the latest posts (feed)"
+}

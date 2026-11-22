@@ -1,0 +1,7 @@
+{
+  "name": "Delivery Hero results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Delivery Hero results earnings",
+  "use": "English news articles about \"Delivery Hero results earnings\", newest first (GDELT)"
+}

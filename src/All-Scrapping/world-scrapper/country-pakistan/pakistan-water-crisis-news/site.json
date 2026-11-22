@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan water crisis",
+  "use": "English news articles about \"Pakistan water crisis\", newest first (GDELT)"
+}

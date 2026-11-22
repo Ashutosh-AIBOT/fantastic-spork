@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia gaming esports",
+  "use": "English news articles about \"Saudi Arabia gaming esports\", newest first (GDELT)"
+}

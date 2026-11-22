@@ -1,0 +1,7 @@
+{
+  "name": "film festival: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:film festival",
+  "use": "English news articles about \"film festival\", newest first (GDELT)"
+}

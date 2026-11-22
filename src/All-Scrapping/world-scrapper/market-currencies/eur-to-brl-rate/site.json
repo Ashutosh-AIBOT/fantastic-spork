@@ -1,0 +1,7 @@
+{
+  "name": "EUR to BRL: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:BRL",
+  "use": "1 EUR in BRL, European Central Bank reference rate (daily)"
+}

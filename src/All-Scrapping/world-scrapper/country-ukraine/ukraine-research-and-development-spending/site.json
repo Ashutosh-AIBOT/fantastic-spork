@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:GB.XPD.RSDV.GD.ZS",
+  "use": "Ukraine: research and development spending, World Bank (latest years)"
+}

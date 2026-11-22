@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: farm goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.AGRI.ZS.UN?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:TX.VAL.AGRI.ZS.UN",
+  "use": "Brazil: farm goods share of exports, World Bank (latest years)"
+}

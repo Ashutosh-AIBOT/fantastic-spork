@@ -1,0 +1,7 @@
+{
+  "name": "Business Recorder",
+  "url": "https://www.brecorder.com/",
+  "kind": "feed",
+  "ref": "https://www.brecorder.com/feeds/latest-news",
+  "use": "Business Recorder: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:NY.GDP.MKTP.CD",
+  "use": "Canada: GDP, World Bank (latest years)"
+}

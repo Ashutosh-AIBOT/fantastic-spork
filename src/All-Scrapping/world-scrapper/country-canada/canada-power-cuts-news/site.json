@@ -1,0 +1,7 @@
+{
+  "name": "Canada power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada power cuts",
+  "use": "English news articles about \"Canada power cuts\", newest first (GDELT)"
+}

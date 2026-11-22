@@ -1,0 +1,7 @@
+{
+  "name": "EUR to SEK: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:SEK",
+  "use": "1 EUR in SEK, European Central Bank reference rate (daily)"
+}

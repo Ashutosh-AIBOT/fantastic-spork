@@ -1,0 +1,7 @@
+{
+  "name": "Japan: farm goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.AGRI.ZS.UN?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:TX.VAL.AGRI.ZS.UN",
+  "use": "Japan: farm goods share of exports, World Bank (latest years)"
+}

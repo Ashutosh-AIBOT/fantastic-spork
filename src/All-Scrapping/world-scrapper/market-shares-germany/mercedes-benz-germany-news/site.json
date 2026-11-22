@@ -1,0 +1,7 @@
+{
+  "name": "Mercedes-Benz Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercedes-Benz Germany",
+  "use": "English news articles about \"Mercedes-Benz Germany\", newest first (GDELT)"
+}

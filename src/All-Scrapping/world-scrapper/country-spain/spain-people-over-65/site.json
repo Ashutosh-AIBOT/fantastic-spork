@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.POP.65UP.TO.ZS",
+  "use": "Spain: people over 65, World Bank (latest years)"
+}

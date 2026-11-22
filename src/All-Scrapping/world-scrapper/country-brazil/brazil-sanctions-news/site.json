@@ -1,0 +1,7 @@
+{
+  "name": "Brazil sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil sanctions",
+  "use": "English news articles about \"Brazil sanctions\", newest first (GDELT)"
+}

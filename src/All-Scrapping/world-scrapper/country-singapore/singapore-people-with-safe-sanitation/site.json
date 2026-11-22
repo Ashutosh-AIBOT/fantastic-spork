@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SH.STA.SMSS.ZS",
+  "use": "Singapore: people with safe sanitation, World Bank (latest years)"
+}

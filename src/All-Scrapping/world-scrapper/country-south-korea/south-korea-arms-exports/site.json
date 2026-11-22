@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:MS.MIL.XPRT.KD",
+  "use": "South Korea: arms exports, World Bank (latest years)"
+}

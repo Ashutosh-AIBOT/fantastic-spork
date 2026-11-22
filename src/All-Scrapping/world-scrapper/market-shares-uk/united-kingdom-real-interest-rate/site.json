@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:FR.INR.RINR",
+  "use": "United Kingdom, World Bank: real interest rate"
+}

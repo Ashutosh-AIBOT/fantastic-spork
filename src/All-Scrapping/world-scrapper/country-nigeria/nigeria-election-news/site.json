@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria election",
+  "use": "English news articles about \"Nigeria election\", newest first (GDELT)"
+}

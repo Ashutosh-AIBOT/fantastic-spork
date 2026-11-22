@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:EG.ELC.ACCS.ZS",
+  "use": "Italy: people with electricity, World Bank (latest years)"
+}

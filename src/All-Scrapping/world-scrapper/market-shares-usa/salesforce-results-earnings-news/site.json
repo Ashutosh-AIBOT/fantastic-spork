@@ -1,0 +1,7 @@
+{
+  "name": "Salesforce results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Salesforce results earnings",
+  "use": "English news articles about \"Salesforce results earnings\", newest first (GDELT)"
+}

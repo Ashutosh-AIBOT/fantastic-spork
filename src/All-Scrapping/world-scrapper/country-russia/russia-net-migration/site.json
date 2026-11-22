@@ -1,0 +1,7 @@
+{
+  "name": "Russia: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SM.POP.NETM",
+  "use": "Russia: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia cybercrime",
+  "use": "English news articles about \"Australia cybercrime\", newest first (GDELT)"
+}

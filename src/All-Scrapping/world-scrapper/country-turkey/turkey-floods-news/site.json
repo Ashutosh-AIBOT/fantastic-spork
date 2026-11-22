@@ -1,0 +1,7 @@
+{
+  "name": "Turkey floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey floods",
+  "use": "English news articles about \"Turkey floods\", newest first (GDELT)"
+}

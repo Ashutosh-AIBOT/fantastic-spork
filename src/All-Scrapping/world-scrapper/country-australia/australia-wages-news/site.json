@@ -1,0 +1,7 @@
+{
+  "name": "Australia wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia wages",
+  "use": "English news articles about \"Australia wages\", newest first (GDELT)"
+}

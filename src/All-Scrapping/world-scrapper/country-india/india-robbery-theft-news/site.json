@@ -1,0 +1,7 @@
+{
+  "name": "India robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India robbery theft",
+  "use": "English news articles about \"India robbery theft\", newest first (GDELT)"
+}

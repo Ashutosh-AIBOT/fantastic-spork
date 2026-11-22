@@ -1,0 +1,7 @@
+{
+  "name": "Mexico foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico foreign policy",
+  "use": "English news articles about \"Mexico foreign policy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.POP.TOTL",
+  "use": "United States: population, World Bank (latest years)"
+}

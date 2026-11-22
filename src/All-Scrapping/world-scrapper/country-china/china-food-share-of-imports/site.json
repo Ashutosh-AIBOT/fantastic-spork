@@ -1,0 +1,7 @@
+{
+  "name": "China: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:TM.VAL.FOOD.ZS.UN",
+  "use": "China: food share of imports, World Bank (latest years)"
+}

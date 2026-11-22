@@ -1,0 +1,7 @@
+{
+  "name": "South Africa president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa president",
+  "use": "English news articles about \"South Africa president\", newest first (GDELT)"
+}

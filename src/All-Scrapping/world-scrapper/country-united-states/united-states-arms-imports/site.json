@@ -1,0 +1,7 @@
+{
+  "name": "United States: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:MS.MIL.MPRT.KD",
+  "use": "United States: arms imports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:EG.USE.PCAP.KG.OE",
+  "use": "United Kingdom: energy use per person, World Bank (latest years)"
+}

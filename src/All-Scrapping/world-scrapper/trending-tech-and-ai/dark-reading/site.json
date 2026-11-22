@@ -1,0 +1,7 @@
+{
+  "name": "Dark Reading",
+  "url": "https://www.darkreading.com/",
+  "kind": "feed",
+  "ref": "https://www.darkreading.com/rss.xml",
+  "use": "Dark Reading: the latest posts (feed)"
+}

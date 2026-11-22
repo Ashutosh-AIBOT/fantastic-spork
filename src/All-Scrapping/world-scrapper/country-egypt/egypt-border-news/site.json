@@ -1,0 +1,7 @@
+{
+  "name": "Egypt border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt border",
+  "use": "English news articles about \"Egypt border\", newest first (GDELT)"
+}

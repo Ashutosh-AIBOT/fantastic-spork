@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:CM.MKT.LCAP.CD",
+  "use": "Egypt: value of listed companies, World Bank (latest years)"
+}

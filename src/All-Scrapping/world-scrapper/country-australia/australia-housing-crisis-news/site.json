@@ -1,0 +1,7 @@
+{
+  "name": "Australia housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia housing crisis",
+  "use": "English news articles about \"Australia housing crisis\", newest first (GDELT)"
+}

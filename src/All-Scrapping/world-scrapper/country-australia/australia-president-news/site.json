@@ -1,0 +1,7 @@
+{
+  "name": "Australia president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia president",
+  "use": "English news articles about \"Australia president\", newest first (GDELT)"
+}

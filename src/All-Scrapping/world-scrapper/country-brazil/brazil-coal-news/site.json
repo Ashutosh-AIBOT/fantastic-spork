@@ -1,0 +1,7 @@
+{
+  "name": "Brazil coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil coal",
+  "use": "English news articles about \"Brazil coal\", newest first (GDELT)"
+}

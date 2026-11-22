@@ -1,0 +1,7 @@
+{
+  "name": "JPMorgan Chase United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JPMorgan Chase United States",
+  "use": "English news articles about \"JPMorgan Chase United States\", newest first (GDELT)"
+}

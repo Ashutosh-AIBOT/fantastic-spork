@@ -1,0 +1,7 @@
+{
+  "name": "USD to ZAR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:USD:ZAR",
+  "use": "1 USD in ZAR, European Central Bank reference rate (daily)"
+}

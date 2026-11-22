@@ -1,0 +1,7 @@
+{
+  "name": "Samsung Electronics South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Samsung Electronics South Korea",
+  "use": "English news articles about \"Samsung Electronics South Korea\", newest first (GDELT)"
+}

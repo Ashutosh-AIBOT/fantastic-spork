@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:VC.IDP.NWCV",
+  "use": "Spain: people displaced by conflict, World Bank (latest years)"
+}

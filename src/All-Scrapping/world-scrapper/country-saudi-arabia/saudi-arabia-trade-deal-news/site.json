@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia trade deal",
+  "use": "English news articles about \"Saudi Arabia trade deal\", newest first (GDELT)"
+}

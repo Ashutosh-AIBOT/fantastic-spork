@@ -1,0 +1,7 @@
+{
+  "name": "Sui: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/sui",
+  "kind": "api",
+  "ref": "spot:SUI",
+  "use": "SUI in US dollars on Coinbase"
+}

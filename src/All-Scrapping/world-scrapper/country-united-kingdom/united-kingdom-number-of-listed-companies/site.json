@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:CM.MKT.LDOM.NO",
+  "use": "United Kingdom: number of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands women",
+  "use": "English news articles about \"Netherlands women\", newest first (GDELT)"
+}

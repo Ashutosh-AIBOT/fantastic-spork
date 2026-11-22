@@ -1,0 +1,7 @@
+{
+  "name": "Rheinmetall Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rheinmetall Germany",
+  "use": "English news articles about \"Rheinmetall Germany\", newest first (GDELT)"
+}

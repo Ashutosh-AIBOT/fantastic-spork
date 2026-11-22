@@ -1,0 +1,7 @@
+{
+  "name": "SoFi stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SoFi stock price",
+  "use": "English news articles about \"SoFi stock price\", newest first (GDELT)"
+}

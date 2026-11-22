@@ -1,0 +1,7 @@
+{
+  "name": "News: TikTok",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TikTok",
+  "use": "English news articles about \"TikTok\", newest first (GDELT)"
+}

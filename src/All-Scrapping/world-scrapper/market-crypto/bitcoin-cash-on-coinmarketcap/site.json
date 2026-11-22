@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin Cash on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/bitcoin-cash/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

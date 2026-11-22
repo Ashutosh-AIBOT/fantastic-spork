@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia sports",
+  "use": "English news articles about \"Saudi Arabia sports\", newest first (GDELT)"
+}

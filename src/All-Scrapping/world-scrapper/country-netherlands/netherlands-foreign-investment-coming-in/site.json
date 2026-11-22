@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:BX.KLT.DINV.CD.WD",
+  "use": "Netherlands: foreign investment coming in, World Bank (latest years)"
+}

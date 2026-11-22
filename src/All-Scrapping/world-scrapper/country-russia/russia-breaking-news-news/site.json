@@ -1,0 +1,7 @@
+{
+  "name": "Russia breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia breaking news",
+  "use": "English news articles about \"Russia breaking news\", newest first (GDELT)"
+}

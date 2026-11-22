@@ -1,0 +1,7 @@
+{
+  "name": "Content Creation and Media explained: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Content Creation and Media explained",
+  "use": "English news articles about \"Content Creation and Media explained\", newest first (GDELT)"
+}

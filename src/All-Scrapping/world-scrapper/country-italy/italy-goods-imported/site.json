@@ -1,0 +1,7 @@
+{
+  "name": "Italy: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:TM.VAL.MRCH.CD.WT",
+  "use": "Italy: goods imported, World Bank (latest years)"
+}

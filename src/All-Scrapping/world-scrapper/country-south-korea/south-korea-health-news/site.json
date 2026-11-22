@@ -1,0 +1,7 @@
+{
+  "name": "South Korea health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea health",
+  "use": "English news articles about \"South Korea health\", newest first (GDELT)"
+}

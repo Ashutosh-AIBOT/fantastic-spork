@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SI.POV.GINI",
+  "use": "Saudi Arabia: inequality (Gini index), World Bank (latest years)"
+}

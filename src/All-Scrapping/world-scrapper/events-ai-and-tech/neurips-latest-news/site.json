@@ -1,0 +1,7 @@
+{
+  "name": "NeurIPS: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NeurIPS",
+  "use": "English news articles about \"NeurIPS\", newest first (GDELT)"
+}

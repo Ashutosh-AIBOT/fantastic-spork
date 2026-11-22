@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh murder",
+  "use": "English news articles about \"Bangladesh murder\", newest first (GDELT)"
+}

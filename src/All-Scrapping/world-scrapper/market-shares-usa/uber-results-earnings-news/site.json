@@ -1,0 +1,7 @@
+{
+  "name": "Uber results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Uber results earnings",
+  "use": "English news articles about \"Uber results earnings\", newest first (GDELT)"
+}

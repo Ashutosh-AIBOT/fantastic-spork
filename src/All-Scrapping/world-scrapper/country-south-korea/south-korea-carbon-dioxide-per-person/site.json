@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:EN.ATM.CO2E.PC",
+  "use": "South Korea: carbon dioxide per person, World Bank (latest years)"
+}

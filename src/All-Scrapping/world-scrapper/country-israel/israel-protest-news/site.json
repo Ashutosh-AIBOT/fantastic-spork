@@ -1,0 +1,7 @@
+{
+  "name": "Israel protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel protest",
+  "use": "English news articles about \"Israel protest\", newest first (GDELT)"
+}

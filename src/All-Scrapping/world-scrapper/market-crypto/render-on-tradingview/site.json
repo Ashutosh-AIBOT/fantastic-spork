@@ -1,0 +1,7 @@
+{
+  "name": "Render on TradingView",
+  "url": "https://www.tradingview.com/symbols/RENDERUSD/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

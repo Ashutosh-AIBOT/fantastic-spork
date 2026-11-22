@@ -1,0 +1,7 @@
+{
+  "name": "Russia technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia technology",
+  "use": "English news articles about \"Russia technology\", newest first (GDELT)"
+}

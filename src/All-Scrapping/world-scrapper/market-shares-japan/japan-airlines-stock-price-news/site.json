@@ -1,0 +1,7 @@
+{
+  "name": "Japan Airlines stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan Airlines stock price",
+  "use": "English news articles about \"Japan Airlines stock price\", newest first (GDELT)"
+}

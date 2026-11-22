@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SI.POV.GINI",
+  "use": "Ukraine: inequality (Gini index), World Bank (latest years)"
+}

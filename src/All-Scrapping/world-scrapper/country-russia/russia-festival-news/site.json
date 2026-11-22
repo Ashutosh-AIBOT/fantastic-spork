@@ -1,0 +1,7 @@
+{
+  "name": "Russia festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia festival",
+  "use": "English news articles about \"Russia festival\", newest first (GDELT)"
+}

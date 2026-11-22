@@ -1,0 +1,7 @@
+{
+  "name": "Meta Platforms on Google Finance",
+  "url": "https://www.google.com/finance/?q=META",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

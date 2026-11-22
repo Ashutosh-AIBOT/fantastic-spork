@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan price rise",
+  "use": "English news articles about \"Pakistan price rise\", newest first (GDELT)"
+}

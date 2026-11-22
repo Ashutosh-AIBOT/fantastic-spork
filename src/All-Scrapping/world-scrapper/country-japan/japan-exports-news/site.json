@@ -1,0 +1,7 @@
+{
+  "name": "Japan exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan exports",
+  "use": "English news articles about \"Japan exports\", newest first (GDELT)"
+}

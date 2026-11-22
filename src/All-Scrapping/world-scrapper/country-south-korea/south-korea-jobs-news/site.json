@@ -1,0 +1,7 @@
+{
+  "name": "South Korea jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea jobs",
+  "use": "English news articles about \"South Korea jobs\", newest first (GDELT)"
+}

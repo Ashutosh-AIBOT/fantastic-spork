@@ -1,0 +1,7 @@
+{
+  "name": "Canada: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SE.XPD.TOTL.GD.ZS",
+  "use": "Canada: education spending, World Bank (latest years)"
+}

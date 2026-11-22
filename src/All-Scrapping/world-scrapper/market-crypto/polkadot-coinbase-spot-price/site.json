@@ -1,0 +1,7 @@
+{
+  "name": "Polkadot: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/polkadot",
+  "kind": "api",
+  "ref": "spot:DOT",
+  "use": "DOT in US dollars on Coinbase"
+}

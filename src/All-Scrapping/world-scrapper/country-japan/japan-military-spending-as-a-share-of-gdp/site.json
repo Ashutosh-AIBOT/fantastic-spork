@@ -1,0 +1,7 @@
+{
+  "name": "Japan: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:MS.MIL.XPND.GD.ZS",
+  "use": "Japan: military spending as a share of GDP, World Bank (latest years)"
+}

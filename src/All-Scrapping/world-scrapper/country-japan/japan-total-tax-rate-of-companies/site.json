@@ -1,0 +1,7 @@
+{
+  "name": "Japan: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:IC.TAX.TOTL.CP.ZS",
+  "use": "Japan: total tax rate of companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.POP.TOTL",
+  "use": "Egypt: population, World Bank (latest years)"
+}

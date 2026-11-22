@@ -1,0 +1,7 @@
+{
+  "name": "Egypt healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt healthcare system",
+  "use": "English news articles about \"Egypt healthcare system\", newest first (GDELT)"
+}

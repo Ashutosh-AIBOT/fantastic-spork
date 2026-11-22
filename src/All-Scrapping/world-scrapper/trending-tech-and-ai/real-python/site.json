@@ -1,0 +1,7 @@
+{
+  "name": "Real Python",
+  "url": "https://realpython.com/",
+  "kind": "feed",
+  "ref": "https://realpython.com/atom.xml",
+  "use": "Real Python: the latest posts (feed)"
+}

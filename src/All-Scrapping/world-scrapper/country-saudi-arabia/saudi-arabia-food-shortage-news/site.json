@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia food shortage",
+  "use": "English news articles about \"Saudi Arabia food shortage\", newest first (GDELT)"
+}

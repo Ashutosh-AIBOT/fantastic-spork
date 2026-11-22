@@ -1,0 +1,7 @@
+{
+  "name": "HYBE shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HYBE shares",
+  "use": "English news articles about \"HYBE shares\", newest first (GDELT)"
+}

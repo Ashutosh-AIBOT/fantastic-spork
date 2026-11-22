@@ -1,0 +1,7 @@
+{
+  "name": "Letterboxd Popular",
+  "url": "https://letterboxd.com/films/popular/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

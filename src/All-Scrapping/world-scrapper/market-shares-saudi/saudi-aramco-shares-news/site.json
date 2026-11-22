@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Aramco shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Aramco shares",
+  "use": "English news articles about \"Saudi Aramco shares\", newest first (GDELT)"
+}

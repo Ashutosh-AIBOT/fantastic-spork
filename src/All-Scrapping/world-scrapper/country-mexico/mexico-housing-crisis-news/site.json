@@ -1,0 +1,7 @@
+{
+  "name": "Mexico housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico housing crisis",
+  "use": "English news articles about \"Mexico housing crisis\", newest first (GDELT)"
+}

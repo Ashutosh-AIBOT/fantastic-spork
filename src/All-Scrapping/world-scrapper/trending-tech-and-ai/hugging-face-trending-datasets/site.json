@@ -1,0 +1,7 @@
+{
+  "name": "Hugging Face: trending datasets",
+  "url": "https://huggingface.co/datasets?sort=trending",
+  "kind": "api",
+  "ref": "trend:hf-datasets",
+  "use": "The datasets trending now"
+}

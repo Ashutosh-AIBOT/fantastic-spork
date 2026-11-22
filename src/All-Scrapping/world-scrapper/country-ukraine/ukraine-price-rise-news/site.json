@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine price rise",
+  "use": "English news articles about \"Ukraine price rise\", newest first (GDELT)"
+}

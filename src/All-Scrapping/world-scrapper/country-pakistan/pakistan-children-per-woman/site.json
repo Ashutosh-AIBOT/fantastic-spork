@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.DYN.TFRT.IN",
+  "use": "Pakistan: children per woman, World Bank (latest years)"
+}

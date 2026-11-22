@@ -1,0 +1,7 @@
+{
+  "name": "Nissan stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nissan stock price",
+  "use": "English news articles about \"Nissan stock price\", newest first (GDELT)"
+}

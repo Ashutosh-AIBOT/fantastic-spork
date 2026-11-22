@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:TM.VAL.FOOD.ZS.UN",
+  "use": "Brazil: food share of imports, World Bank (latest years)"
+}

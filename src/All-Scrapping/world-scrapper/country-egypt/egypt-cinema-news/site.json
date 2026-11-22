@@ -1,0 +1,7 @@
+{
+  "name": "Egypt cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt cinema",
+  "use": "English news articles about \"Egypt cinema\", newest first (GDELT)"
+}

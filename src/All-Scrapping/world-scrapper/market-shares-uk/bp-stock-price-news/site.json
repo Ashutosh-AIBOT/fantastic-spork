@@ -1,0 +1,7 @@
+{
+  "name": "BP stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BP stock price",
+  "use": "English news articles about \"BP stock price\", newest first (GDELT)"
+}

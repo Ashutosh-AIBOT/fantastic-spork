@@ -1,0 +1,7 @@
+{
+  "name": "South Korea space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea space programme",
+  "use": "English news articles about \"South Korea space programme\", newest first (GDELT)"
+}

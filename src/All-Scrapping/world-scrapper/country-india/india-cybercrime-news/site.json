@@ -1,0 +1,7 @@
+{
+  "name": "India cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India cybercrime",
+  "use": "English news articles about \"India cybercrime\", newest first (GDELT)"
+}

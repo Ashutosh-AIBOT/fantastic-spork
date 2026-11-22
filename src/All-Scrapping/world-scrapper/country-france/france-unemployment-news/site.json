@@ -1,0 +1,7 @@
+{
+  "name": "France unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France unemployment",
+  "use": "English news articles about \"France unemployment\", newest first (GDELT)"
+}

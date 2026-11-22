@@ -1,0 +1,7 @@
+{
+  "name": "South Africa students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa students",
+  "use": "English news articles about \"South Africa students\", newest first (GDELT)"
+}

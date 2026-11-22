@@ -1,0 +1,7 @@
+{
+  "name": "Brazil foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil foreign policy",
+  "use": "English news articles about \"Brazil foreign policy\", newest first (GDELT)"
+}

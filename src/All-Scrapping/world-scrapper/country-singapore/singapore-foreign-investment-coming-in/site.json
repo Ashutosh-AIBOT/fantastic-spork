@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:BX.KLT.DINV.CD.WD",
+  "use": "Singapore: foreign investment coming in, World Bank (latest years)"
+}

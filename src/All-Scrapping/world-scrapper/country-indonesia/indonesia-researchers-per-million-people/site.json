@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.POP.SCIE.RD.P6",
+  "use": "Indonesia: researchers per million people, World Bank (latest years)"
+}

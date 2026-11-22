@@ -1,0 +1,7 @@
+{
+  "name": "Canada: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:MS.MIL.MPRT.KD",
+  "use": "Canada: arms imports, World Bank (latest years)"
+}

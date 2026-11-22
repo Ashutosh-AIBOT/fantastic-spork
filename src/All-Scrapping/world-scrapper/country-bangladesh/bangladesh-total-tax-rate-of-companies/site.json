@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:IC.TAX.TOTL.CP.ZS",
+  "use": "Bangladesh: total tax rate of companies, World Bank (latest years)"
+}

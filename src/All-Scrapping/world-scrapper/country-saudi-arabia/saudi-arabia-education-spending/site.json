@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SE.XPD.TOTL.GD.ZS",
+  "use": "Saudi Arabia: education spending, World Bank (latest years)"
+}

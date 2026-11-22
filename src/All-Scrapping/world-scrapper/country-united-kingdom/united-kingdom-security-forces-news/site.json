@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom security forces",
+  "use": "English news articles about \"United Kingdom security forces\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Coupang stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coupang stock price",
+  "use": "English news articles about \"Coupang stock price\", newest first (GDELT)"
+}

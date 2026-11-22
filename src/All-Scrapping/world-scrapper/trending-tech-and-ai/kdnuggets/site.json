@@ -1,0 +1,7 @@
+{
+  "name": "KDnuggets",
+  "url": "https://www.kdnuggets.com/",
+  "kind": "feed",
+  "ref": "https://www.kdnuggets.com/feed",
+  "use": "KDnuggets: the latest posts (feed)"
+}

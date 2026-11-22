@@ -1,0 +1,7 @@
+{
+  "name": "Chainlink on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/chainlink/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

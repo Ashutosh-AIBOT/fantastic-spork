@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SE.TER.ENRR",
+  "use": "United Kingdom: university enrolment, World Bank (latest years)"
+}

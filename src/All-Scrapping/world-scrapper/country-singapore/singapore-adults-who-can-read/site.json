@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SE.ADT.LITR.ZS",
+  "use": "Singapore: adults who can read, World Bank (latest years)"
+}

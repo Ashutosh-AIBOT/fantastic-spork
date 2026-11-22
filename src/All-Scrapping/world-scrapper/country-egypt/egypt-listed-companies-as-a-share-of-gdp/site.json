@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:CM.MKT.LCAP.GD.ZS",
+  "use": "Egypt: listed companies as a share of GDP, World Bank (latest years)"
+}

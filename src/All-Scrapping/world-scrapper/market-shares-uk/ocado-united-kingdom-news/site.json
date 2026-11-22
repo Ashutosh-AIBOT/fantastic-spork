@@ -1,0 +1,7 @@
+{
+  "name": "Ocado United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ocado United Kingdom",
+  "use": "English news articles about \"Ocado United Kingdom\", newest first (GDELT)"
+}

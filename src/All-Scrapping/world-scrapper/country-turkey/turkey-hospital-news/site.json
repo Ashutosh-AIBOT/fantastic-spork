@@ -1,0 +1,7 @@
+{
+  "name": "Turkey hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey hospital",
+  "use": "English news articles about \"Turkey hospital\", newest first (GDELT)"
+}

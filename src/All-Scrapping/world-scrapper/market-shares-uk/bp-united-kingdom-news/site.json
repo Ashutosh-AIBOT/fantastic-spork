@@ -1,0 +1,7 @@
+{
+  "name": "BP United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BP United Kingdom",
+  "use": "English news articles about \"BP United Kingdom\", newest first (GDELT)"
+}

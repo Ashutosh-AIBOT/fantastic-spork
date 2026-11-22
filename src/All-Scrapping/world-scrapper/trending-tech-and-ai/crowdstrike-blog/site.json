@@ -1,0 +1,7 @@
+{
+  "name": "CrowdStrike Blog",
+  "url": "https://www.crowdstrike.com/",
+  "kind": "feed",
+  "ref": "https://www.crowdstrike.com/blog/feed/",
+  "use": "CrowdStrike Blog: the latest posts (feed)"
+}

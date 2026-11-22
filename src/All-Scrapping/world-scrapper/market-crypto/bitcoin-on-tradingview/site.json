@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin on TradingView",
+  "url": "https://www.tradingview.com/symbols/BTCUSD/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

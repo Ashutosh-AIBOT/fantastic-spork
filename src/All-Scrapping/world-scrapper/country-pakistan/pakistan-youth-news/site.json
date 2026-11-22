@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan youth",
+  "use": "English news articles about \"Pakistan youth\", newest first (GDELT)"
+}

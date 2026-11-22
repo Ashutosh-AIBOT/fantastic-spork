@@ -1,0 +1,7 @@
+{
+  "name": "Japan energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan energy",
+  "use": "English news articles about \"Japan energy\", newest first (GDELT)"
+}

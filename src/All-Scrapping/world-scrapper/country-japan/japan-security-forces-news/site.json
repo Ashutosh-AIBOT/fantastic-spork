@@ -1,0 +1,7 @@
+{
+  "name": "Japan security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan security forces",
+  "use": "English news articles about \"Japan security forces\", newest first (GDELT)"
+}

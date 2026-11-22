@@ -1,0 +1,7 @@
+{
+  "name": "Shopify stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shopify stock price",
+  "use": "English news articles about \"Shopify stock price\", newest first (GDELT)"
+}

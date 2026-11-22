@@ -1,0 +1,7 @@
+{
+  "name": "South Africa shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa shortage",
+  "use": "English news articles about \"South Africa shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Vodafone shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Vodafone shares",
+  "use": "English news articles about \"Vodafone shares\", newest first (GDELT)"
+}

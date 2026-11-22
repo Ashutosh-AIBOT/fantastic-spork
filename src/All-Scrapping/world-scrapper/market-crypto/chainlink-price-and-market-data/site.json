@@ -1,0 +1,7 @@
+{
+  "name": "Chainlink: price and market data",
+  "url": "https://coinpaprika.com/coin/link-chainlink/",
+  "kind": "api",
+  "ref": "coin:link-chainlink",
+  "use": "Chainlink: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

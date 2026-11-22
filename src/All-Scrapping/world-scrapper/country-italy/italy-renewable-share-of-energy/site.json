@@ -1,0 +1,7 @@
+{
+  "name": "Italy: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:EG.FEC.RNEW.ZS",
+  "use": "Italy: renewable share of energy, World Bank (latest years)"
+}

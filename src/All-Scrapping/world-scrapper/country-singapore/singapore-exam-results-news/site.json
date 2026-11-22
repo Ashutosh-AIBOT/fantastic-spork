@@ -1,0 +1,7 @@
+{
+  "name": "Singapore exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore exam results",
+  "use": "English news articles about \"Singapore exam results\", newest first (GDELT)"
+}

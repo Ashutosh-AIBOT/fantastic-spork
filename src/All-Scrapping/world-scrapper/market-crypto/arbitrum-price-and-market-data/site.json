@@ -1,0 +1,7 @@
+{
+  "name": "Arbitrum: price and market data",
+  "url": "https://coinpaprika.com/coin/arb-arbitrum/",
+  "kind": "api",
+  "ref": "coin:arb-arbitrum",
+  "use": "Arbitrum: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

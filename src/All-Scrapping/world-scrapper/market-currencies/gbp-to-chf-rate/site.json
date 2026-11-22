@@ -1,0 +1,7 @@
+{
+  "name": "GBP to CHF: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:CHF",
+  "use": "1 GBP in CHF, European Central Bank reference rate (daily)"
+}

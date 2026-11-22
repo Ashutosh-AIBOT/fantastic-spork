@@ -1,0 +1,7 @@
+{
+  "name": "Mexico religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico religion",
+  "use": "English news articles about \"Mexico religion\", newest first (GDELT)"
+}

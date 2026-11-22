@@ -1,0 +1,7 @@
+{
+  "name": "USD Coin: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/usd-coin",
+  "kind": "api",
+  "ref": "spot:USDC",
+  "use": "USDC in US dollars on Coinbase"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SH.MED.BEDS.ZS",
+  "use": "Bangladesh: hospital beds per 1,000 people, World Bank (latest years)"
+}

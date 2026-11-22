@@ -1,0 +1,7 @@
+{
+  "name": "India medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India medicine drugs",
+  "use": "English news articles about \"India medicine drugs\", newest first (GDELT)"
+}

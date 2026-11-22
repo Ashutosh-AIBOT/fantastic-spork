@@ -1,0 +1,7 @@
+{
+  "name": "Israel: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:NY.GDP.MKTP.CD",
+  "use": "Israel: GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt fuel shortage",
+  "use": "English news articles about \"Egypt fuel shortage\", newest first (GDELT)"
+}

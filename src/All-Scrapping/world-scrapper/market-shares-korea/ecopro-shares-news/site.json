@@ -1,0 +1,7 @@
+{
+  "name": "Ecopro shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ecopro shares",
+  "use": "English news articles about \"Ecopro shares\", newest first (GDELT)"
+}

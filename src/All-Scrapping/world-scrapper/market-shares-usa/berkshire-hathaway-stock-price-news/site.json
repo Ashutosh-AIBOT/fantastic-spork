@@ -1,0 +1,7 @@
+{
+  "name": "Berkshire Hathaway stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Berkshire Hathaway stock price",
+  "use": "English news articles about \"Berkshire Hathaway stock price\", newest first (GDELT)"
+}

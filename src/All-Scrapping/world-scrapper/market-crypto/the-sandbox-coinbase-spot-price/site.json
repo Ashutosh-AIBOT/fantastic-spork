@@ -1,0 +1,7 @@
+{
+  "name": "The Sandbox: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/the-sandbox",
+  "kind": "api",
+  "ref": "spot:SAND",
+  "use": "SAND in US dollars on Coinbase"
+}

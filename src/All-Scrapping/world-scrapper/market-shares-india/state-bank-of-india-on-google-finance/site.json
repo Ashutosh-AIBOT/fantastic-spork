@@ -1,0 +1,7 @@
+{
+  "name": "State Bank of India on Google Finance",
+  "url": "https://www.google.com/finance/?q=SBIN",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

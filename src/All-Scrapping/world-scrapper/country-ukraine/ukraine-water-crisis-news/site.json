@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine water crisis",
+  "use": "English news articles about \"Ukraine water crisis\", newest first (GDELT)"
+}

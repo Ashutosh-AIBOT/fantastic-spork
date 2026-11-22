@@ -1,0 +1,7 @@
+{
+  "name": "Solana on Coinbase",
+  "url": "https://www.coinbase.com/price/solana",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

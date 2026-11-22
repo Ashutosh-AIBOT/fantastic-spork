@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia and the Gulf: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:CM.MKT.INDX.ZG",
+  "use": "Saudi Arabia and the Gulf, World Bank: yearly change of the S&P Global stock index"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:BN.CAB.XOKA.GD.ZS",
+  "use": "Egypt: current account balance, World Bank (latest years)"
+}

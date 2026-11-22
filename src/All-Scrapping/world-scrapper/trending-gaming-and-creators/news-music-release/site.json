@@ -1,0 +1,7 @@
+{
+  "name": "News: music release",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:music release",
+  "use": "English news articles about \"music release\", newest first (GDELT)"
+}

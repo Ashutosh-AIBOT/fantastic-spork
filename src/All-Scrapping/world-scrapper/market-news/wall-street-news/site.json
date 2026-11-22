@@ -1,0 +1,7 @@
+{
+  "name": "Wall Street: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Wall Street",
+  "use": "English news articles about \"Wall Street\", newest first (GDELT)"
+}

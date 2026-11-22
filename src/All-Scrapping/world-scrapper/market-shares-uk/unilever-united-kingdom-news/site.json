@@ -1,0 +1,7 @@
+{
+  "name": "Unilever United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Unilever United Kingdom",
+  "use": "English news articles about \"Unilever United Kingdom\", newest first (GDELT)"
+}

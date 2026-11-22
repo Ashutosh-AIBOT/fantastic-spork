@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:VC.BTL.DEAT",
+  "use": "Saudi Arabia: deaths in battles, World Bank (latest years)"
+}

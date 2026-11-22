@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom migration",
+  "use": "English news articles about \"United Kingdom migration\", newest first (GDELT)"
+}

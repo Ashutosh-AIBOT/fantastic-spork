@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine floods",
+  "use": "English news articles about \"Ukraine floods\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Allianz stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Allianz stock price",
+  "use": "English news articles about \"Allianz stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:TX.VAL.MRCH.CD.WT",
+  "use": "Italy: goods exported, World Bank (latest years)"
+}

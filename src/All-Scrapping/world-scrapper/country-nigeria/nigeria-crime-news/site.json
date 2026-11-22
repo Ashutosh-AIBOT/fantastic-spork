@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria crime",
+  "use": "English news articles about \"Nigeria crime\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SE.SEC.ENRR",
+  "use": "Indonesia: secondary school enrolment, World Bank (latest years)"
+}

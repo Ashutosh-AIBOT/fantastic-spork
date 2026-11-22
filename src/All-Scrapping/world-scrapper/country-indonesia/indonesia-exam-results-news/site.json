@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia exam results",
+  "use": "English news articles about \"Indonesia exam results\", newest first (GDELT)"
+}

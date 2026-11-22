@@ -1,0 +1,7 @@
+{
+  "name": "China: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:NE.IMP.GNFS.ZS",
+  "use": "China: imports as a share of GDP, World Bank (latest years)"
+}

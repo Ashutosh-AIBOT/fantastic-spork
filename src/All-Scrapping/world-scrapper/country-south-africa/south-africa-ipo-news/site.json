@@ -1,0 +1,7 @@
+{
+  "name": "South Africa IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa IPO",
+  "use": "English news articles about \"South Africa IPO\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan power cuts",
+  "use": "English news articles about \"Pakistan power cuts\", newest first (GDELT)"
+}

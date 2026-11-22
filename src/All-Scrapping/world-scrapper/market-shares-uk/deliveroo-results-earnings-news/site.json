@@ -1,0 +1,7 @@
+{
+  "name": "Deliveroo results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deliveroo results earnings",
+  "use": "English news articles about \"Deliveroo results earnings\", newest first (GDELT)"
+}

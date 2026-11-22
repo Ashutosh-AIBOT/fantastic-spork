@@ -1,0 +1,7 @@
+{
+  "name": "China: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.URB.TOTL.IN.ZS",
+  "use": "China: people in cities, World Bank (latest years)"
+}

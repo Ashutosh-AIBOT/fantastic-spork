@@ -1,0 +1,7 @@
+{
+  "name": "Spain: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SM.POP.NETM",
+  "use": "Spain: net migration, World Bank (latest years)"
+}

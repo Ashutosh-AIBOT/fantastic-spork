@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia unemployment",
+  "use": "English news articles about \"Saudi Arabia unemployment\", newest first (GDELT)"
+}

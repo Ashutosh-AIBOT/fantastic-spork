@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:CM.MKT.LCAP.CD",
+  "use": "Ukraine: value of listed companies, World Bank (latest years)"
+}

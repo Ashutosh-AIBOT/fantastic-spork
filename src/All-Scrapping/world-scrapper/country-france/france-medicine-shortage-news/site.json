@@ -1,0 +1,7 @@
+{
+  "name": "France medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France medicine shortage",
+  "use": "English news articles about \"France medicine shortage\", newest first (GDELT)"
+}

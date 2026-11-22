@@ -1,0 +1,7 @@
+{
+  "name": "Italy vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy vaccine",
+  "use": "English news articles about \"Italy vaccine\", newest first (GDELT)"
+}

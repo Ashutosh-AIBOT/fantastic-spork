@@ -1,0 +1,7 @@
+{
+  "name": "Canada shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada shipping port",
+  "use": "English news articles about \"Canada shipping port\", newest first (GDELT)"
+}

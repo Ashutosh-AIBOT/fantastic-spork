@@ -1,0 +1,7 @@
+{
+  "name": "Spain sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain sports",
+  "use": "English news articles about \"Spain sports\", newest first (GDELT)"
+}

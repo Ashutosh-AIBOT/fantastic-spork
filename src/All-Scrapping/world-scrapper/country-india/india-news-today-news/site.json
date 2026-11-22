@@ -1,0 +1,7 @@
+{
+  "name": "India news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India news today",
+  "use": "English news articles about \"India news today\", newest first (GDELT)"
+}

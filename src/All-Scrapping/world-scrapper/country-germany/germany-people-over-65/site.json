@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.POP.65UP.TO.ZS",
+  "use": "Germany: people over 65, World Bank (latest years)"
+}

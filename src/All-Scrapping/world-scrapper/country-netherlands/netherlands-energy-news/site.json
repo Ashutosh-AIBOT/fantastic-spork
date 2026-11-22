@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands energy",
+  "use": "English news articles about \"Netherlands energy\", newest first (GDELT)"
+}

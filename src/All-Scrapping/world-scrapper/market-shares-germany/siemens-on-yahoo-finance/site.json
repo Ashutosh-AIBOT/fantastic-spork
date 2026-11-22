@@ -1,0 +1,7 @@
+{
+  "name": "Siemens on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SIE",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

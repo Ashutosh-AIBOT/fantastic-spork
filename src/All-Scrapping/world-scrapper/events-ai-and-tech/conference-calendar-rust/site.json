@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: rust",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:rust",
+  "use": "Upcoming rust conferences with dates, city and call for papers (public tech-conferences data)"
+}

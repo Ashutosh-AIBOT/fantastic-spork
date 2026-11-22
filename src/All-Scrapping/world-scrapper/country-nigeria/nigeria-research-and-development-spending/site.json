@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:GB.XPD.RSDV.GD.ZS",
+  "use": "Nigeria: research and development spending, World Bank (latest years)"
+}

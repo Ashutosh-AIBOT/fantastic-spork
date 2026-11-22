@@ -1,0 +1,7 @@
+{
+  "name": "Mexico climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico climate",
+  "use": "English news articles about \"Mexico climate\", newest first (GDELT)"
+}

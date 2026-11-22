@@ -1,0 +1,7 @@
+{
+  "name": "Brazil prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil prime minister",
+  "use": "English news articles about \"Brazil prime minister\", newest first (GDELT)"
+}

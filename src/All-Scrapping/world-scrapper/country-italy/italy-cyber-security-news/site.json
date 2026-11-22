@@ -1,0 +1,7 @@
+{
+  "name": "Italy cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy cyber security",
+  "use": "English news articles about \"Italy cyber security\", newest first (GDELT)"
+}

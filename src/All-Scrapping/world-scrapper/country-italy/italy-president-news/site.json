@@ -1,0 +1,7 @@
+{
+  "name": "Italy president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy president",
+  "use": "English news articles about \"Italy president\", newest first (GDELT)"
+}

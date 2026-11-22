@@ -1,0 +1,7 @@
+{
+  "name": "Canada: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:EG.FEC.RNEW.ZS",
+  "use": "Canada: renewable share of energy, World Bank (latest years)"
+}

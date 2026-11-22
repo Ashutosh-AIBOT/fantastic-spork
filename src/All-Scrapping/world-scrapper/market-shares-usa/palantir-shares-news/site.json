@@ -1,0 +1,7 @@
+{
+  "name": "Palantir shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Palantir shares",
+  "use": "English news articles about \"Palantir shares\", newest first (GDELT)"
+}

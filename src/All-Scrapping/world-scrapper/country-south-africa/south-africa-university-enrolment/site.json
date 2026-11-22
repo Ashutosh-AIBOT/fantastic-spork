@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SE.TER.ENRR",
+  "use": "South Africa: university enrolment, World Bank (latest years)"
+}

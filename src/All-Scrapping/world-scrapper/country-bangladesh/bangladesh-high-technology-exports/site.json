@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:TX.VAL.TECH.MF.ZS",
+  "use": "Bangladesh: high-technology exports, World Bank (latest years)"
+}

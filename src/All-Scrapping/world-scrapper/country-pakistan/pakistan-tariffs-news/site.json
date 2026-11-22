@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan tariffs",
+  "use": "English news articles about \"Pakistan tariffs\", newest first (GDELT)"
+}

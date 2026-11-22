@@ -1,0 +1,7 @@
+{
+  "name": "India people: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India people",
+  "use": "English news articles about \"India people\", newest first (GDELT)"
+}

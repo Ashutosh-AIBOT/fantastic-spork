@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:MS.MIL.XPND.CD",
+  "use": "Netherlands: military spending, World Bank (latest years)"
+}

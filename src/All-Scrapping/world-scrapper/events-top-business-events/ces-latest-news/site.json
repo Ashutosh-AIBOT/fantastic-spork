@@ -1,0 +1,7 @@
+{
+  "name": "CES: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CES",
+  "use": "English news articles about \"CES\", newest first (GDELT)"
+}

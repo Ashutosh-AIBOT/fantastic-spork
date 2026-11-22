@@ -1,0 +1,7 @@
+{
+  "name": "News: public health",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:public health",
+  "use": "English news articles about \"public health\", newest first (GDELT)"
+}

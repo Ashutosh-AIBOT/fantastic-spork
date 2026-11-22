@@ -1,0 +1,7 @@
+{
+  "name": "Italy migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy migration",
+  "use": "English news articles about \"Italy migration\", newest first (GDELT)"
+}

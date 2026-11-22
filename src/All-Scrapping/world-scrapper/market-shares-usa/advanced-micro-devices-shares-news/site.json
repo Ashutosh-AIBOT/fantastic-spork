@@ -1,0 +1,7 @@
+{
+  "name": "Advanced Micro Devices shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Advanced Micro Devices shares",
+  "use": "English news articles about \"Advanced Micro Devices shares\", newest first (GDELT)"
+}

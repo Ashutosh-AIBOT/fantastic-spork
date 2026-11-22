@@ -1,0 +1,7 @@
+{
+  "name": "India: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:NE.IMP.GNFS.ZS",
+  "use": "India: imports as a share of GDP, World Bank (latest years)"
+}

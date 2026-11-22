@@ -1,0 +1,7 @@
+{
+  "name": "Krafton shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Krafton shares",
+  "use": "English news articles about \"Krafton shares\", newest first (GDELT)"
+}

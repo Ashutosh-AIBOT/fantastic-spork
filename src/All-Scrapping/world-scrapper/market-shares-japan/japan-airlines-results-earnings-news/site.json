@@ -1,0 +1,7 @@
+{
+  "name": "Japan Airlines results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan Airlines results earnings",
+  "use": "English news articles about \"Japan Airlines results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia startup funding: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia startup funding",
+  "use": "English news articles about \"Russia startup funding\", newest first (GDELT)"
+}

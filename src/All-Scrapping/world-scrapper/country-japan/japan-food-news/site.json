@@ -1,0 +1,7 @@
+{
+  "name": "Japan food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan food",
+  "use": "English news articles about \"Japan food\", newest first (GDELT)"
+}

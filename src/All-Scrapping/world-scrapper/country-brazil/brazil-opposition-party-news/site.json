@@ -1,0 +1,7 @@
+{
+  "name": "Brazil opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil opposition party",
+  "use": "English news articles about \"Brazil opposition party\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:VC.IDP.NWCV",
+  "use": "Japan: people displaced by conflict, World Bank (latest years)"
+}

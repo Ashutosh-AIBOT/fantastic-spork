@@ -1,0 +1,7 @@
+{
+  "name": "Canada: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.DYN.TFRT.IN",
+  "use": "Canada: children per woman, World Bank (latest years)"
+}

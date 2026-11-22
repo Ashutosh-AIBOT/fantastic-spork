@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh unemployment",
+  "use": "English news articles about \"Bangladesh unemployment\", newest first (GDELT)"
+}

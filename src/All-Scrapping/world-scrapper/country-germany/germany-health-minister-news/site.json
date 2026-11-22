@@ -1,0 +1,7 @@
+{
+  "name": "Germany health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany health minister",
+  "use": "English news articles about \"Germany health minister\", newest first (GDELT)"
+}

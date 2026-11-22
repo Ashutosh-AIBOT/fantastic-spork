@@ -1,0 +1,7 @@
+{
+  "name": "Israel: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:GB.XPD.RSDV.GD.ZS",
+  "use": "Israel: research and development spending, World Bank (latest years)"
+}

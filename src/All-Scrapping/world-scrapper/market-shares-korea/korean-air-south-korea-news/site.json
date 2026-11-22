@@ -1,0 +1,7 @@
+{
+  "name": "Korean Air South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Korean Air South Korea",
+  "use": "English news articles about \"Korean Air South Korea\", newest first (GDELT)"
+}

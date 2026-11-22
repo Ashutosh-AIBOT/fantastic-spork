@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SH.XPD.CHEX.GD.ZS",
+  "use": "South Africa: health spending, World Bank (latest years)"
+}

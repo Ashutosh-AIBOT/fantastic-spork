@@ -1,0 +1,7 @@
+{
+  "name": "Canada economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada economy",
+  "use": "English news articles about \"Canada economy\", newest first (GDELT)"
+}

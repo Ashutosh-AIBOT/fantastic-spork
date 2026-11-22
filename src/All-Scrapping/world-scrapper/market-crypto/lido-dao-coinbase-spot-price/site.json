@@ -1,0 +1,7 @@
+{
+  "name": "Lido DAO: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/lido-dao",
+  "kind": "api",
+  "ref": "spot:LDO",
+  "use": "LDO in US dollars on Coinbase"
+}

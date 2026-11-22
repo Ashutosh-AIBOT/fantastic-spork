@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:EN.ATM.CO2E.PC",
+  "use": "United Arab Emirates: carbon dioxide per person, World Bank (latest years)"
+}

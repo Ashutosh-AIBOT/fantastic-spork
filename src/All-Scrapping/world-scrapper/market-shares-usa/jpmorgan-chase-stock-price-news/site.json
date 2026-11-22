@@ -1,0 +1,7 @@
+{
+  "name": "JPMorgan Chase stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JPMorgan Chase stock price",
+  "use": "English news articles about \"JPMorgan Chase stock price\", newest first (GDELT)"
+}

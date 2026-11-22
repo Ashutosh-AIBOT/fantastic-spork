@@ -1,0 +1,7 @@
+{
+  "name": "United States: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:EG.FEC.RNEW.ZS",
+  "use": "United States: renewable share of energy, World Bank (latest years)"
+}

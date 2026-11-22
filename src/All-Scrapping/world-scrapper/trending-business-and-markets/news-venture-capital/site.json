@@ -1,0 +1,7 @@
+{
+  "name": "News: venture capital",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:venture capital",
+  "use": "English news articles about \"venture capital\", newest first (GDELT)"
+}

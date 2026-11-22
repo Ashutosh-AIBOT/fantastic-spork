@@ -1,0 +1,7 @@
+{
+  "name": "Australia renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia renewable energy",
+  "use": "English news articles about \"Australia renewable energy\", newest first (GDELT)"
+}

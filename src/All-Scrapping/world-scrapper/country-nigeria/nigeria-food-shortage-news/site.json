@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria food shortage",
+  "use": "English news articles about \"Nigeria food shortage\", newest first (GDELT)"
+}

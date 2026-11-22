@@ -1,0 +1,7 @@
+{
+  "name": "India: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SL.UEM.TOTL.ZS",
+  "use": "India: unemployment, World Bank (latest years)"
+}

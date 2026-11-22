@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SP.DYN.TFRT.IN",
+  "use": "South Africa: children per woman, World Bank (latest years)"
+}

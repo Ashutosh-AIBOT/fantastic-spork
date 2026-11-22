@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan opposition party",
+  "use": "English news articles about \"Pakistan opposition party\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia terror attack",
+  "use": "English news articles about \"Russia terror attack\", newest first (GDELT)"
+}

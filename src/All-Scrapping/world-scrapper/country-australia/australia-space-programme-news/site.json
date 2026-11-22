@@ -1,0 +1,7 @@
+{
+  "name": "Australia space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia space programme",
+  "use": "English news articles about \"Australia space programme\", newest first (GDELT)"
+}

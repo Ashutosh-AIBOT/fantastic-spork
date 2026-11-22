@@ -1,0 +1,7 @@
+{
+  "name": "Egypt power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt power cuts",
+  "use": "English news articles about \"Egypt power cuts\", newest first (GDELT)"
+}

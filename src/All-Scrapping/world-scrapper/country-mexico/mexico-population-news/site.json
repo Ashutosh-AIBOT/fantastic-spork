@@ -1,0 +1,7 @@
+{
+  "name": "Mexico population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico population",
+  "use": "English news articles about \"Mexico population\", newest first (GDELT)"
+}

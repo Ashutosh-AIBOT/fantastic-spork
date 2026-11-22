@@ -1,0 +1,7 @@
+{
+  "name": "Russia: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:TM.VAL.MRCH.CD.WT",
+  "use": "Russia: goods imported, World Bank (latest years)"
+}

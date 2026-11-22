@@ -1,0 +1,7 @@
+{
+  "name": "India health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India health minister",
+  "use": "English news articles about \"India health minister\", newest first (GDELT)"
+}

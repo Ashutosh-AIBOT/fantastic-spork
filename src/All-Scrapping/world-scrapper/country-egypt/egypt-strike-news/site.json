@@ -1,0 +1,7 @@
+{
+  "name": "Egypt strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt strike",
+  "use": "English news articles about \"Egypt strike\", newest first (GDELT)"
+}

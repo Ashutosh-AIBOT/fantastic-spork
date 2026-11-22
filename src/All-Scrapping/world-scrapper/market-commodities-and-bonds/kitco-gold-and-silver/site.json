@@ -1,0 +1,7 @@
+{
+  "name": "Kitco (gold and silver)",
+  "url": "https://www.kitco.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

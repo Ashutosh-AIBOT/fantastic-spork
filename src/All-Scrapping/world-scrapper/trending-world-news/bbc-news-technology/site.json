@@ -1,0 +1,7 @@
+{
+  "name": "BBC News: Technology",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+  "use": "BBC News: Technology: the latest posts (feed)"
+}

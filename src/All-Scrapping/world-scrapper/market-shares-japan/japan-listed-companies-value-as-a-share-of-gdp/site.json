@@ -1,0 +1,7 @@
+{
+  "name": "Japan: listed companies value as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:CM.MKT.LCAP.GD.ZS",
+  "use": "Japan, World Bank: listed companies value as a share of GDP"
+}

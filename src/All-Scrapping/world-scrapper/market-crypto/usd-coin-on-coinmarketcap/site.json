@@ -1,0 +1,7 @@
+{
+  "name": "USD Coin on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/usd-coin/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

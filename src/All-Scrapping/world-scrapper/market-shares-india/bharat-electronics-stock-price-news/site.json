@@ -1,0 +1,7 @@
+{
+  "name": "Bharat Electronics stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bharat Electronics stock price",
+  "use": "English news articles about \"Bharat Electronics stock price\", newest first (GDELT)"
+}

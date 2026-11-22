@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates tech companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates tech companies",
+  "use": "English news articles about \"United Arab Emirates tech companies\", newest first (GDELT)"
+}

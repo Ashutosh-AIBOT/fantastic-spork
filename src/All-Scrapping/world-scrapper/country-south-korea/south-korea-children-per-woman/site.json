@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SP.DYN.TFRT.IN",
+  "use": "South Korea: children per woman, World Bank (latest years)"
+}

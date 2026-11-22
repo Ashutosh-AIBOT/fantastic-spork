@@ -1,0 +1,7 @@
+{
+  "name": "Siemens Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Siemens Germany",
+  "use": "English news articles about \"Siemens Germany\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: election",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:election",
+  "use": "English news articles about \"election\", newest first (GDELT)"
+}

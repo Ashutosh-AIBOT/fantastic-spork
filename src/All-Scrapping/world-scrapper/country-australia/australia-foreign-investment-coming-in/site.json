@@ -1,0 +1,7 @@
+{
+  "name": "Australia: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:BX.KLT.DINV.CD.WD",
+  "use": "Australia: foreign investment coming in, World Bank (latest years)"
+}

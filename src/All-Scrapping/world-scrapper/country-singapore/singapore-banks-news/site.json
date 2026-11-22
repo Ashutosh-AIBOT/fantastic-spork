@@ -1,0 +1,7 @@
+{
+  "name": "Singapore banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore banks",
+  "use": "English news articles about \"Singapore banks\", newest first (GDELT)"
+}

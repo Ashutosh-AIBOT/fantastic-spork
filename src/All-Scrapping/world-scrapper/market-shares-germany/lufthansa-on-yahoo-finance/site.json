@@ -1,0 +1,7 @@
+{
+  "name": "Lufthansa on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/LHA",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

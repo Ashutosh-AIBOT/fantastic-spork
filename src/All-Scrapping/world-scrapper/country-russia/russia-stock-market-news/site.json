@@ -1,0 +1,7 @@
+{
+  "name": "Russia stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia stock market",
+  "use": "English news articles about \"Russia stock market\", newest first (GDELT)"
+}

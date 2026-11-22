@@ -1,0 +1,7 @@
+{
+  "name": "Russia electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia electricity",
+  "use": "English news articles about \"Russia electricity\", newest first (GDELT)"
+}

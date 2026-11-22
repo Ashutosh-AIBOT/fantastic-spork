@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands sports",
+  "use": "English news articles about \"Netherlands sports\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China supply chain",
+  "use": "English news articles about \"China supply chain\", newest first (GDELT)"
+}

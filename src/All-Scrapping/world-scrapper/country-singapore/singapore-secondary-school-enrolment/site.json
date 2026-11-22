@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SE.SEC.ENRR",
+  "use": "Singapore: secondary school enrolment, World Bank (latest years)"
+}

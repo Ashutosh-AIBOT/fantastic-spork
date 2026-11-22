@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Aramco Saudi Arabia and the Gulf: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Aramco Saudi Arabia and the Gulf",
+  "use": "English news articles about \"Saudi Aramco Saudi Arabia and the Gulf\", newest first (GDELT)"
+}

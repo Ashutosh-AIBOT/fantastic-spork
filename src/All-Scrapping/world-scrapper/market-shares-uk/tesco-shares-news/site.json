@@ -1,0 +1,7 @@
+{
+  "name": "Tesco shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesco shares",
+  "use": "English news articles about \"Tesco shares\", newest first (GDELT)"
+}

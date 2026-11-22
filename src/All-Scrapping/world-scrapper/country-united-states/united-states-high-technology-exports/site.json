@@ -1,0 +1,7 @@
+{
+  "name": "United States: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:TX.VAL.TECH.MF.ZS",
+  "use": "United States: high-technology exports, World Bank (latest years)"
+}

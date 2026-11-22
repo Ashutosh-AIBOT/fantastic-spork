@@ -1,0 +1,7 @@
+{
+  "name": "Nissan results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nissan results earnings",
+  "use": "English news articles about \"Nissan results earnings\", newest first (GDELT)"
+}

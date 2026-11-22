@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: farm goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.AGRI.ZS.UN?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:TX.VAL.AGRI.ZS.UN",
+  "use": "Ukraine: farm goods share of exports, World Bank (latest years)"
+}

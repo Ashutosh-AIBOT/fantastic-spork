@@ -1,0 +1,7 @@
+{
+  "name": "GSK stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GSK stock price",
+  "use": "English news articles about \"GSK stock price\", newest first (GDELT)"
+}

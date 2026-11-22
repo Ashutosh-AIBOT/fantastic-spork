@@ -1,0 +1,7 @@
+{
+  "name": "Mexico stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico stock market",
+  "use": "English news articles about \"Mexico stock market\", newest first (GDELT)"
+}

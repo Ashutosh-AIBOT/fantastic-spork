@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: farm goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.AGRI.ZS.UN?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:TX.VAL.AGRI.ZS.UN",
+  "use": "Turkey: farm goods share of exports, World Bank (latest years)"
+}

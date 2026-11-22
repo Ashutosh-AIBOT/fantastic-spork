@@ -1,0 +1,7 @@
+{
+  "name": "United States supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States supply chain",
+  "use": "English news articles about \"United States supply chain\", newest first (GDELT)"
+}

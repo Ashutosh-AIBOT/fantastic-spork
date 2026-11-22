@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:MS.MIL.XPND.CD",
+  "use": "United Arab Emirates: military spending, World Bank (latest years)"
+}

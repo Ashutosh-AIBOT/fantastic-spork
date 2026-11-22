@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SE.TER.ENRR",
+  "use": "Singapore: university enrolment, World Bank (latest years)"
+}

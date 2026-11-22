@@ -1,0 +1,7 @@
+{
+  "name": "Italy food shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy food shortage",
+  "use": "English news articles about \"Italy food shortage\", newest first (GDELT)"
+}

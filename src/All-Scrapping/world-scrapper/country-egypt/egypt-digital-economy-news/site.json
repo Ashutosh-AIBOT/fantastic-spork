@@ -1,0 +1,7 @@
+{
+  "name": "Egypt digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt digital economy",
+  "use": "English news articles about \"Egypt digital economy\", newest first (GDELT)"
+}

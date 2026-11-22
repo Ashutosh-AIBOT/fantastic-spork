@@ -1,0 +1,7 @@
+{
+  "name": "Alibaba stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alibaba stock price",
+  "use": "English news articles about \"Alibaba stock price\", newest first (GDELT)"
+}

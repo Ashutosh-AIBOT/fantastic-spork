@@ -1,0 +1,7 @@
+{
+  "name": "France: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:GC.DOD.TOTL.GD.ZS",
+  "use": "France: government debt, World Bank (latest years)"
+}

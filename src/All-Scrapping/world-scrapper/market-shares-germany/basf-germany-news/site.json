@@ -1,0 +1,7 @@
+{
+  "name": "BASF Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BASF Germany",
+  "use": "English news articles about \"BASF Germany\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:VC.IHR.PSRC.P5",
+  "use": "Australia: murders per 100,000 people, World Bank (latest years)"
+}

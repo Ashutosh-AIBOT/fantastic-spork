@@ -1,0 +1,7 @@
+{
+  "name": "Japan jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan jobs",
+  "use": "English news articles about \"Japan jobs\", newest first (GDELT)"
+}

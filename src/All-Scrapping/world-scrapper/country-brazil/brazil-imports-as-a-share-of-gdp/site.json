@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:NE.IMP.GNFS.ZS",
+  "use": "Brazil: imports as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain society",
+  "use": "English news articles about \"Spain society\", newest first (GDELT)"
+}

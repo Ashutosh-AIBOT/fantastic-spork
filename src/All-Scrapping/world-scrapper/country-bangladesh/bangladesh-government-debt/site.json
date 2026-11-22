@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:GC.DOD.TOTL.GD.ZS",
+  "use": "Bangladesh: government debt, World Bank (latest years)"
+}

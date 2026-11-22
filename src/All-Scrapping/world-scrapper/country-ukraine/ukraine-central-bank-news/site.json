@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine central bank",
+  "use": "English news articles about \"Ukraine central bank\", newest first (GDELT)"
+}

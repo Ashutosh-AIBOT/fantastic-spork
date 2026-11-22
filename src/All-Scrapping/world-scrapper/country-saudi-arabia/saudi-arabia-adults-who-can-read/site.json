@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SE.ADT.LITR.ZS",
+  "use": "Saudi Arabia: adults who can read, World Bank (latest years)"
+}

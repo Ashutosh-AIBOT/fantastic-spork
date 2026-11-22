@@ -1,0 +1,7 @@
+{
+  "name": "HSBC United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HSBC United Kingdom",
+  "use": "English news articles about \"HSBC United Kingdom\", newest first (GDELT)"
+}

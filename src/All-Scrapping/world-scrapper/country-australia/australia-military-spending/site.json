@@ -1,0 +1,7 @@
+{
+  "name": "Australia: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:MS.MIL.XPND.CD",
+  "use": "Australia: military spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:NY.GDP.MKTP.KD.ZG",
+  "use": "United States: GDP growth, World Bank (latest years)"
+}

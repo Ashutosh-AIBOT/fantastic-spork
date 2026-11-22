@@ -1,0 +1,7 @@
+{
+  "name": "Adani Ports results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adani Ports results earnings",
+  "use": "English news articles about \"Adani Ports results earnings\", newest first (GDELT)"
+}

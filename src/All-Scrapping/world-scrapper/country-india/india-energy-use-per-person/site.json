@@ -1,0 +1,7 @@
+{
+  "name": "India: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:EG.USE.PCAP.KG.OE",
+  "use": "India: energy use per person, World Bank (latest years)"
+}

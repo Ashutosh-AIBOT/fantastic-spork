@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan shipping port",
+  "use": "English news articles about \"Pakistan shipping port\", newest first (GDELT)"
+}

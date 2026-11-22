@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SM.POP.NETM",
+  "use": "United Kingdom: net migration, World Bank (latest years)"
+}

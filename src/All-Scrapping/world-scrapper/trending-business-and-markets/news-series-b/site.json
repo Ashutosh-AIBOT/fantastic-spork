@@ -1,0 +1,7 @@
+{
+  "name": "News: Series B",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Series B",
+  "use": "English news articles about \"Series B\", newest first (GDELT)"
+}

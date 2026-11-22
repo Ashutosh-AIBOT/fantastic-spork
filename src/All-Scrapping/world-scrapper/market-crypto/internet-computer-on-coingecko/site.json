@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Internet%20Computer",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:AG.LND.FRST.ZS",
+  "use": "South Africa: forest area, World Bank (latest years)"
+}

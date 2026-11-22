@@ -1,0 +1,7 @@
+{
+  "name": "Palantir stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Palantir stock price",
+  "use": "English news articles about \"Palantir stock price\", newest first (GDELT)"
+}

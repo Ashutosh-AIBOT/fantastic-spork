@@ -1,0 +1,7 @@
+{
+  "name": "India crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India crime",
+  "use": "English news articles about \"India crime\", newest first (GDELT)"
+}

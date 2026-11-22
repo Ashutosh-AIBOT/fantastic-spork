@@ -1,0 +1,7 @@
+{
+  "name": "Shin-Etsu Chemical Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shin-Etsu Chemical Japan",
+  "use": "English news articles about \"Shin-Etsu Chemical Japan\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:EG.FEC.RNEW.ZS",
+  "use": "France: renewable share of energy, World Bank (latest years)"
+}

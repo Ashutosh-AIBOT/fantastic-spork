@@ -1,0 +1,7 @@
+{
+  "name": "BBC News: Science",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+  "use": "BBC News: Science: the latest posts (feed)"
+}

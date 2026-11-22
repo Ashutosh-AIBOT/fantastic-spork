@@ -1,0 +1,7 @@
+{
+  "name": "India inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India inflation",
+  "use": "English news articles about \"India inflation\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh prime minister",
+  "use": "English news articles about \"Bangladesh prime minister\", newest first (GDELT)"
+}

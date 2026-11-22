@@ -1,0 +1,7 @@
+{
+  "name": "SoftBank Group results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SoftBank Group results earnings",
+  "use": "English news articles about \"SoftBank Group results earnings\", newest first (GDELT)"
+}

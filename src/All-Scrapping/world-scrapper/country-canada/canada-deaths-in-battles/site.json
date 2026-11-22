@@ -1,0 +1,7 @@
+{
+  "name": "Canada: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:VC.BTL.DEAT",
+  "use": "Canada: deaths in battles, World Bank (latest years)"
+}

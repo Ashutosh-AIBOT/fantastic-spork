@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan artificial intelligence",
+  "use": "English news articles about \"Pakistan artificial intelligence\", newest first (GDELT)"
+}

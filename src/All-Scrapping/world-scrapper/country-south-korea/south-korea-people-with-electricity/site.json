@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:EG.ELC.ACCS.ZS",
+  "use": "South Korea: people with electricity, World Bank (latest years)"
+}

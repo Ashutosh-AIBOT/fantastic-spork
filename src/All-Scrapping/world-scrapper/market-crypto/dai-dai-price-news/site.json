@@ -1,0 +1,7 @@
+{
+  "name": "Dai DAI price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dai DAI price",
+  "use": "English news articles about \"Dai DAI price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia sanctions",
+  "use": "English news articles about \"Australia sanctions\", newest first (GDELT)"
+}

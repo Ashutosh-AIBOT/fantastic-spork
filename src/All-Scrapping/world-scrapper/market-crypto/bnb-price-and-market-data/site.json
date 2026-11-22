@@ -1,0 +1,7 @@
+{
+  "name": "BNB: price and market data",
+  "url": "https://coinpaprika.com/coin/bnb-binance-coin/",
+  "kind": "api",
+  "ref": "coin:bnb-binance-coin",
+  "use": "BNB: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

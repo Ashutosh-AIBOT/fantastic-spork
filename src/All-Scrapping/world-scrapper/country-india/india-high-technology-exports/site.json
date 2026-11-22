@@ -1,0 +1,7 @@
+{
+  "name": "India: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:TX.VAL.TECH.MF.ZS",
+  "use": "India: high-technology exports, World Bank (latest years)"
+}

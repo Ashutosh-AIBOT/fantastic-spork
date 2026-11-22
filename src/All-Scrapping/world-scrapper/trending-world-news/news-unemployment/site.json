@@ -1,0 +1,7 @@
+{
+  "name": "News: unemployment",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:unemployment",
+  "use": "English news articles about \"unemployment\", newest first (GDELT)"
+}

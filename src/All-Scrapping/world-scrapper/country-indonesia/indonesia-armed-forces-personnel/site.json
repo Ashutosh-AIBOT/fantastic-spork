@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:MS.MIL.TOTL.P1",
+  "use": "Indonesia: armed forces personnel, World Bank (latest years)"
+}

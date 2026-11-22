@@ -1,0 +1,7 @@
+{
+  "name": "Turkey renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey renewable energy",
+  "use": "English news articles about \"Turkey renewable energy\", newest first (GDELT)"
+}

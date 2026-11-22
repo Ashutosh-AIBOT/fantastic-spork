@@ -1,0 +1,7 @@
+{
+  "name": "USD Coin crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:USD Coin crypto",
+  "use": "English news articles about \"USD Coin crypto\", newest first (GDELT)"
+}

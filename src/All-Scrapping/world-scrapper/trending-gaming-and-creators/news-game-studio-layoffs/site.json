@@ -1,0 +1,7 @@
+{
+  "name": "News: game studio layoffs",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:game studio layoffs",
+  "use": "English news articles about \"game studio layoffs\", newest first (GDELT)"
+}

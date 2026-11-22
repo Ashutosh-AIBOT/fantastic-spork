@@ -1,0 +1,7 @@
+{
+  "name": "AstraZeneca stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AstraZeneca stock price",
+  "use": "English news articles about \"AstraZeneca stock price\", newest first (GDELT)"
+}

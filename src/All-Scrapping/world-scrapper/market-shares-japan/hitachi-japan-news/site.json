@@ -1,0 +1,7 @@
+{
+  "name": "Hitachi Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hitachi Japan",
+  "use": "English news articles about \"Hitachi Japan\", newest first (GDELT)"
+}

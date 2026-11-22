@@ -1,0 +1,7 @@
+{
+  "name": "PetroChina China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PetroChina China and Hong Kong",
+  "use": "English news articles about \"PetroChina China and Hong Kong\", newest first (GDELT)"
+}

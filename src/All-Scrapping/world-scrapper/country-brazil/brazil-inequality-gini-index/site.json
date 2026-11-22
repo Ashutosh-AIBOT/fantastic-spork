@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SI.POV.GINI",
+  "use": "Brazil: inequality (Gini index), World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PAX Gold on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/pax-gold/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

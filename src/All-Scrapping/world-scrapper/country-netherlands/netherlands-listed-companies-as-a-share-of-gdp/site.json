@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:CM.MKT.LCAP.GD.ZS",
+  "use": "Netherlands: listed companies as a share of GDP, World Bank (latest years)"
+}

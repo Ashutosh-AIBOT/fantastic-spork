@@ -1,0 +1,7 @@
+{
+  "name": "Li Auto on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/LI",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

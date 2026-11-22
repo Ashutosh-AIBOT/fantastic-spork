@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine trade deficit",
+  "use": "English news articles about \"Ukraine trade deficit\", newest first (GDELT)"
+}

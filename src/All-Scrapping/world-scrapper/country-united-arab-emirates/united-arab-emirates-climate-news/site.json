@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates climate",
+  "use": "English news articles about \"United Arab Emirates climate\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:BX.KLT.DINV.CD.WD",
+  "use": "Bangladesh: foreign investment coming in, World Bank (latest years)"
+}

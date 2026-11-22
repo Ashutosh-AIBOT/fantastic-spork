@@ -1,0 +1,7 @@
+{
+  "name": "JD.com on Google Finance",
+  "url": "https://www.google.com/finance/?q=JD",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

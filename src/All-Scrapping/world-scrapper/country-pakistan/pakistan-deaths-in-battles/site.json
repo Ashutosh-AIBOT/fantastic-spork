@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:VC.BTL.DEAT",
+  "use": "Pakistan: deaths in battles, World Bank (latest years)"
+}

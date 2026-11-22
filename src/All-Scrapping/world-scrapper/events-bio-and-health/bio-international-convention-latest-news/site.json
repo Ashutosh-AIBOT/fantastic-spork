@@ -1,0 +1,7 @@
+{
+  "name": "BIO International Convention: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BIO International Convention",
+  "use": "English news articles about \"BIO International Convention\", newest first (GDELT)"
+}

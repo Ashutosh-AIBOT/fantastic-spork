@@ -1,0 +1,7 @@
+{
+  "name": "India: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:BX.KLT.DINV.CD.WD",
+  "use": "India: foreign investment coming in, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Microsoft United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Microsoft United States",
+  "use": "English news articles about \"Microsoft United States\", newest first (GDELT)"
+}

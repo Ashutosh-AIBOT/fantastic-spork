@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:EN.ATM.CO2E.PC",
+  "use": "Indonesia: carbon dioxide per person, World Bank (latest years)"
+}

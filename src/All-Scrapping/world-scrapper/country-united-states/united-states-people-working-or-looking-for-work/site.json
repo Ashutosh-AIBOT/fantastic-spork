@@ -1,0 +1,7 @@
+{
+  "name": "United States: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SL.TLF.CACT.ZS",
+  "use": "United States: people working or looking for work, World Bank (latest years)"
+}

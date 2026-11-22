@@ -1,0 +1,7 @@
+{
+  "name": "Baidu results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Baidu results earnings",
+  "use": "English news articles about \"Baidu results earnings\", newest first (GDELT)"
+}

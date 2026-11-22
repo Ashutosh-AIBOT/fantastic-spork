@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:NY.GNP.PCAP.CD",
+  "use": "Nigeria: income per person, World Bank (latest years)"
+}

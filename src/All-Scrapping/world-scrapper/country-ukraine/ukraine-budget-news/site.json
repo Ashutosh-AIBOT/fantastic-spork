@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine budget",
+  "use": "English news articles about \"Ukraine budget\", newest first (GDELT)"
+}

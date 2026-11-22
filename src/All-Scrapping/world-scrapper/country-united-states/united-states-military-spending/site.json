@@ -1,0 +1,7 @@
+{
+  "name": "United States: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:MS.MIL.XPND.CD",
+  "use": "United States: military spending, World Bank (latest years)"
+}

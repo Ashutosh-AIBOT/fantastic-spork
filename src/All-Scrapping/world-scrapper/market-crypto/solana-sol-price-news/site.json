@@ -1,0 +1,7 @@
+{
+  "name": "Solana SOL price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Solana SOL price",
+  "use": "English news articles about \"Solana SOL price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:FP.CPI.TOTL.ZG",
+  "use": "Germany: inflation, World Bank (latest years)"
+}

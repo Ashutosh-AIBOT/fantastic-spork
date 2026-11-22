@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.POP.65UP.TO.ZS",
+  "use": "Turkey: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain cricket football",
+  "use": "English news articles about \"Spain cricket football\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Persistent Systems results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Persistent Systems results earnings",
+  "use": "English news articles about \"Persistent Systems results earnings\", newest first (GDELT)"
+}

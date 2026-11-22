@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SI.POV.DDAY",
+  "use": "Israel: people in extreme poverty, World Bank (latest years)"
+}

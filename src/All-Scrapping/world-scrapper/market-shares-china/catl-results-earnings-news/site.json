@@ -1,0 +1,7 @@
+{
+  "name": "CATL results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CATL results earnings",
+  "use": "English news articles about \"CATL results earnings\", newest first (GDELT)"
+}

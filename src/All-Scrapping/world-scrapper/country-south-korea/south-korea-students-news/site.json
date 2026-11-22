@@ -1,0 +1,7 @@
+{
+  "name": "South Korea students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea students",
+  "use": "English news articles about \"South Korea students\", newest first (GDELT)"
+}

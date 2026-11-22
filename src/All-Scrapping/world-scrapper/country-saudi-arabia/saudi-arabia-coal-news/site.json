@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia coal",
+  "use": "English news articles about \"Saudi Arabia coal\", newest first (GDELT)"
+}

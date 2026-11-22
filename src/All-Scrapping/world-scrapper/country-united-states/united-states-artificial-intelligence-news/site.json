@@ -1,0 +1,7 @@
+{
+  "name": "United States artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States artificial intelligence",
+  "use": "English news articles about \"United States artificial intelligence\", newest first (GDELT)"
+}

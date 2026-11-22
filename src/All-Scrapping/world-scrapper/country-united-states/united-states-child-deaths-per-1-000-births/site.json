@@ -1,0 +1,7 @@
+{
+  "name": "United States: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SH.DYN.MORT",
+  "use": "United States: child deaths per 1,000 births, World Bank (latest years)"
+}

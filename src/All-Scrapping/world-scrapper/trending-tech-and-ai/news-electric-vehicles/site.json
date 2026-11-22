@@ -1,0 +1,7 @@
+{
+  "name": "News: electric vehicles",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:electric vehicles",
+  "use": "English news articles about \"electric vehicles\", newest first (GDELT)"
+}

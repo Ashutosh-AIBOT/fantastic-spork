@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands society",
+  "use": "English news articles about \"Netherlands society\", newest first (GDELT)"
+}

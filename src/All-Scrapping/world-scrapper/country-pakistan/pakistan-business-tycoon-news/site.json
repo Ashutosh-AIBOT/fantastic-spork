@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan business tycoon",
+  "use": "English news articles about \"Pakistan business tycoon\", newest first (GDELT)"
+}

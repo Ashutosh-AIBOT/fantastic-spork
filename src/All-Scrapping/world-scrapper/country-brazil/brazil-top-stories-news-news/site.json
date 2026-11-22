@@ -1,0 +1,7 @@
+{
+  "name": "Brazil top stories news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil top stories news",
+  "use": "English news articles about \"Brazil top stories news\", newest first (GDELT)"
+}

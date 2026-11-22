@@ -1,0 +1,7 @@
+{
+  "name": "Singapore energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore energy",
+  "use": "English news articles about \"Singapore energy\", newest first (GDELT)"
+}

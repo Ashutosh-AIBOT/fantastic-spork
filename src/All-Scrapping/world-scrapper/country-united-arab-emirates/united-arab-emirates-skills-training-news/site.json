@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates skills training",
+  "use": "English news articles about \"United Arab Emirates skills training\", newest first (GDELT)"
+}

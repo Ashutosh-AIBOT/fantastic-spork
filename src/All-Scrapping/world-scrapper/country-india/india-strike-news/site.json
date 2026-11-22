@@ -1,0 +1,7 @@
+{
+  "name": "India strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India strike",
+  "use": "English news articles about \"India strike\", newest first (GDELT)"
+}

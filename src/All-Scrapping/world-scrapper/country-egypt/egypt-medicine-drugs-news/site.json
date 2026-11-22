@@ -1,0 +1,7 @@
+{
+  "name": "Egypt medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt medicine drugs",
+  "use": "English news articles about \"Egypt medicine drugs\", newest first (GDELT)"
+}

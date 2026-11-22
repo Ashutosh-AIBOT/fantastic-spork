@@ -1,0 +1,7 @@
+{
+  "name": "News: seed round",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:seed round",
+  "use": "English news articles about \"seed round\", newest first (GDELT)"
+}

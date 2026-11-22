@@ -1,0 +1,7 @@
+{
+  "name": "Japan disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan disease outbreak",
+  "use": "English news articles about \"Japan disease outbreak\", newest first (GDELT)"
+}

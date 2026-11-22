@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands trade deficit",
+  "use": "English news articles about \"Netherlands trade deficit\", newest first (GDELT)"
+}

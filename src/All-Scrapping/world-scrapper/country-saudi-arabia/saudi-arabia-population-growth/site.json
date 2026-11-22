@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SP.POP.GROW",
+  "use": "Saudi Arabia: population growth, World Bank (latest years)"
+}

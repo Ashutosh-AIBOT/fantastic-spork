@@ -1,0 +1,7 @@
+{
+  "name": "South Africa murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa murder",
+  "use": "English news articles about \"South Africa murder\", newest first (GDELT)"
+}

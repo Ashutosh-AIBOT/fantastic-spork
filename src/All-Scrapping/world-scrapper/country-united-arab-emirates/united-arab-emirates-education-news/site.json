@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates education",
+  "use": "English news articles about \"United Arab Emirates education\", newest first (GDELT)"
+}

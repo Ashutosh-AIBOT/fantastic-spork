@@ -1,0 +1,7 @@
+{
+  "name": "Japan music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan music",
+  "use": "English news articles about \"Japan music\", newest first (GDELT)"
+}

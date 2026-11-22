@@ -1,0 +1,7 @@
+{
+  "name": "Japan: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:CM.MKT.INDX.ZG",
+  "use": "Japan, World Bank: yearly change of the S&P Global stock index"
+}

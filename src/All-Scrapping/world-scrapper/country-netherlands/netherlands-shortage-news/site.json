@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands shortage",
+  "use": "English news articles about \"Netherlands shortage\", newest first (GDELT)"
+}

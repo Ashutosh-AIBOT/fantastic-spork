@@ -1,0 +1,7 @@
+{
+  "name": "BP results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BP results earnings",
+  "use": "English news articles about \"BP results earnings\", newest first (GDELT)"
+}

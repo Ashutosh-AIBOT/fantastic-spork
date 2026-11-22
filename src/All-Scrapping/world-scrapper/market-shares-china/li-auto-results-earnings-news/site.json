@@ -1,0 +1,7 @@
+{
+  "name": "Li Auto results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Li Auto results earnings",
+  "use": "English news articles about \"Li Auto results earnings\", newest first (GDELT)"
+}

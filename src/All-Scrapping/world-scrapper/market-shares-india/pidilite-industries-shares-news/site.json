@@ -1,0 +1,7 @@
+{
+  "name": "Pidilite Industries shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pidilite Industries shares",
+  "use": "English news articles about \"Pidilite Industries shares\", newest first (GDELT)"
+}

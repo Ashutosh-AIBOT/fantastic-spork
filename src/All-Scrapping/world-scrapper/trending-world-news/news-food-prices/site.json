@@ -1,0 +1,7 @@
+{
+  "name": "News: food prices",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:food prices",
+  "use": "English news articles about \"food prices\", newest first (GDELT)"
+}

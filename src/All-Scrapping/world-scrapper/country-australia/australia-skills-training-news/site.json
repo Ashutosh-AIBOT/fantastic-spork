@@ -1,0 +1,7 @@
+{
+  "name": "Australia skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia skills training",
+  "use": "English news articles about \"Australia skills training\", newest first (GDELT)"
+}

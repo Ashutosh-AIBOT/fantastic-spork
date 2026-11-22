@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bitcoin conference",
+  "use": "English news articles about \"Bitcoin conference\", newest first (GDELT)"
+}

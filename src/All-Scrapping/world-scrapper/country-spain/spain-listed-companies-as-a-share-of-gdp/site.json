@@ -1,0 +1,7 @@
+{
+  "name": "Spain: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:CM.MKT.LCAP.GD.ZS",
+  "use": "Spain: listed companies as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa police arrest",
+  "use": "English news articles about \"South Africa police arrest\", newest first (GDELT)"
+}

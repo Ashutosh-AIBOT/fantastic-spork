@@ -1,0 +1,7 @@
+{
+  "name": "Lloyds Banking Group United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lloyds Banking Group United Kingdom",
+  "use": "English news articles about \"Lloyds Banking Group United Kingdom\", newest first (GDELT)"
+}

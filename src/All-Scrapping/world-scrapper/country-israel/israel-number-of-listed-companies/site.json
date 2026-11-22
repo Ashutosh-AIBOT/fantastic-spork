@@ -1,0 +1,7 @@
+{
+  "name": "Israel: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:CM.MKT.LDOM.NO",
+  "use": "Israel: number of listed companies, World Bank (latest years)"
+}

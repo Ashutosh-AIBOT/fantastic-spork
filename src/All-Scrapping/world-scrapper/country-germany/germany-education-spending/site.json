@@ -1,0 +1,7 @@
+{
+  "name": "Germany: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SE.XPD.TOTL.GD.ZS",
+  "use": "Germany: education spending, World Bank (latest years)"
+}

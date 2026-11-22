@@ -1,0 +1,7 @@
+{
+  "name": "South Korea fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea fraud scam",
+  "use": "English news articles about \"South Korea fraud scam\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: css",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:css",
+  "use": "Upcoming css conferences with dates, city and call for papers (public tech-conferences data)"
+}

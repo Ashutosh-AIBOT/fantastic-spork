@@ -1,0 +1,7 @@
+{
+  "name": "Spain air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain air pollution",
+  "use": "English news articles about \"Spain air pollution\", newest first (GDELT)"
+}

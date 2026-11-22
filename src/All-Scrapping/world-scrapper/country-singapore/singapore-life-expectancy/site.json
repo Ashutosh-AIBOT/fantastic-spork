@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SP.DYN.LE00.IN",
+  "use": "Singapore: life expectancy, World Bank (latest years)"
+}

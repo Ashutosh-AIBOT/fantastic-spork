@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SI.POV.DDAY",
+  "use": "Nigeria: people in extreme poverty, World Bank (latest years)"
+}

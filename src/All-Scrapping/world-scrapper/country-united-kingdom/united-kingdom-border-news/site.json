@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom border",
+  "use": "English news articles about \"United Kingdom border\", newest first (GDELT)"
+}

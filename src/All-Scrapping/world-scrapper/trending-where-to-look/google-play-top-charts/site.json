@@ -1,0 +1,7 @@
+{
+  "name": "Google Play Top Charts",
+  "url": "https://play.google.com/store/apps/top",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

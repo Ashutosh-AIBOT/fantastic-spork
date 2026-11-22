@@ -1,0 +1,7 @@
+{
+  "name": "Lucid stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lucid stock price",
+  "use": "English news articles about \"Lucid stock price\", newest first (GDELT)"
+}

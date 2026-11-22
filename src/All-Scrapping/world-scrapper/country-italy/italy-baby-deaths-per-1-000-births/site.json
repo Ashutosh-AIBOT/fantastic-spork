@@ -1,0 +1,7 @@
+{
+  "name": "Italy: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SP.DYN.IMRT.IN",
+  "use": "Italy: baby deaths per 1,000 births, World Bank (latest years)"
+}

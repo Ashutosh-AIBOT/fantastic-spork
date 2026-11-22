@@ -1,0 +1,7 @@
+{
+  "name": "HYBE stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HYBE stock price",
+  "use": "English news articles about \"HYBE stock price\", newest first (GDELT)"
+}

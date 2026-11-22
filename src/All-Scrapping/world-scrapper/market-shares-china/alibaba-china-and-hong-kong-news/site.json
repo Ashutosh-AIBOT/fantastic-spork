@@ -1,0 +1,7 @@
+{
+  "name": "Alibaba China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alibaba China and Hong Kong",
+  "use": "English news articles about \"Alibaba China and Hong Kong\", newest first (GDELT)"
+}

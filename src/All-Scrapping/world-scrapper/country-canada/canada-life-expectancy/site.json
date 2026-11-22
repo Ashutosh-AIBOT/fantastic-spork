@@ -1,0 +1,7 @@
+{
+  "name": "Canada: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.DYN.LE00.IN",
+  "use": "Canada: life expectancy, World Bank (latest years)"
+}

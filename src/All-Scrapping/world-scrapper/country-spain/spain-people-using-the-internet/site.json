@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:IT.NET.USER.ZS",
+  "use": "Spain: people using the internet, World Bank (latest years)"
+}

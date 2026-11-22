@@ -1,0 +1,7 @@
+{
+  "name": "News: creator economy",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:creator economy",
+  "use": "English news articles about \"creator economy\", newest first (GDELT)"
+}

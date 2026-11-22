@@ -1,0 +1,7 @@
+{
+  "name": "News: Alzheimer's",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alzheimer's",
+  "use": "English news articles about \"Alzheimer's\", newest first (GDELT)"
+}

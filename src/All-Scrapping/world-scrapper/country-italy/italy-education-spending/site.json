@@ -1,0 +1,7 @@
+{
+  "name": "Italy: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SE.XPD.TOTL.GD.ZS",
+  "use": "Italy: education spending, World Bank (latest years)"
+}

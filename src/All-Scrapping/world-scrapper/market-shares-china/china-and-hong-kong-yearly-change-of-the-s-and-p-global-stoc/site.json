@@ -1,0 +1,7 @@
+{
+  "name": "China and Hong Kong: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:CM.MKT.INDX.ZG",
+  "use": "China and Hong Kong, World Bank: yearly change of the S&P Global stock index"
+}

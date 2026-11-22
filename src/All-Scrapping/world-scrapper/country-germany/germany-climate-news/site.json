@@ -1,0 +1,7 @@
+{
+  "name": "Germany climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany climate",
+  "use": "English news articles about \"Germany climate\", newest first (GDELT)"
+}

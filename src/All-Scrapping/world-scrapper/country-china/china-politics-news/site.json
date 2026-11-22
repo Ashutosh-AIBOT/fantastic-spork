@@ -1,0 +1,7 @@
+{
+  "name": "China politics: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China politics",
+  "use": "English news articles about \"China politics\", newest first (GDELT)"
+}

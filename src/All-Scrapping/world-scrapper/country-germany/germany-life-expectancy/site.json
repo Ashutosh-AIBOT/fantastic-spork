@@ -1,0 +1,7 @@
+{
+  "name": "Germany: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.DYN.LE00.IN",
+  "use": "Germany: life expectancy, World Bank (latest years)"
+}

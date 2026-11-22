@@ -1,0 +1,7 @@
+{
+  "name": "Oscars: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Oscars",
+  "use": "English news articles about \"Oscars\", newest first (GDELT)"
+}

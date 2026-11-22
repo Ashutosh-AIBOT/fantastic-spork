@@ -1,0 +1,7 @@
+{
+  "name": "HSBC stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HSBC stock price",
+  "use": "English news articles about \"HSBC stock price\", newest first (GDELT)"
+}

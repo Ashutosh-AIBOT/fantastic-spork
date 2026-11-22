@@ -1,0 +1,7 @@
+{
+  "name": "United States: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:CM.MKT.LCAP.CD",
+  "use": "United States: value of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Square Enix Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Square Enix Japan",
+  "use": "English news articles about \"Square Enix Japan\", newest first (GDELT)"
+}

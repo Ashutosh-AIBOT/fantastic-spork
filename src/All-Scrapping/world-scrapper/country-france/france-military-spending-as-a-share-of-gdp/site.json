@@ -1,0 +1,7 @@
+{
+  "name": "France: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:MS.MIL.XPND.GD.ZS",
+  "use": "France: military spending as a share of GDP, World Bank (latest years)"
+}

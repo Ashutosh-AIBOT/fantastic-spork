@@ -1,0 +1,7 @@
+{
+  "name": "Bayer shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bayer shares",
+  "use": "English news articles about \"Bayer shares\", newest first (GDELT)"
+}

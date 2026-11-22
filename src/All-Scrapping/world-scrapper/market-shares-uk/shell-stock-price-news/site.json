@@ -1,0 +1,7 @@
+{
+  "name": "Shell stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shell stock price",
+  "use": "English news articles about \"Shell stock price\", newest first (GDELT)"
+}

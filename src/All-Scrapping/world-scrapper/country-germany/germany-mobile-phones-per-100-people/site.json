@@ -1,0 +1,7 @@
+{
+  "name": "Germany: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:IT.CEL.SETS.P2",
+  "use": "Germany: mobile phones per 100 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: clinical trial",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:clinical trial",
+  "use": "English news articles about \"clinical trial\", newest first (GDELT)"
+}

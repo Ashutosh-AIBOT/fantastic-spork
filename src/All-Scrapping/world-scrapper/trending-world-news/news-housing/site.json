@@ -1,0 +1,7 @@
+{
+  "name": "News: housing",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:housing",
+  "use": "English news articles about \"housing\", newest first (GDELT)"
+}

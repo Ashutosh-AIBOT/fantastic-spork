@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin Cash: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/bitcoin-cash",
+  "kind": "api",
+  "ref": "spot:BCH",
+  "use": "BCH in US dollars on Coinbase"
+}

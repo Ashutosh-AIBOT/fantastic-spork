@@ -1,0 +1,7 @@
+{
+  "name": "Netmarble stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netmarble stock price",
+  "use": "English news articles about \"Netmarble stock price\", newest first (GDELT)"
+}

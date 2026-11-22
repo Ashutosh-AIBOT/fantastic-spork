@@ -1,0 +1,7 @@
+{
+  "name": "Meta Platforms stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Meta Platforms stock price",
+  "use": "English news articles about \"Meta Platforms stock price\", newest first (GDELT)"
+}

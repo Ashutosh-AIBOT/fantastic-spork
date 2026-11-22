@@ -1,0 +1,7 @@
+{
+  "name": "Australia: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:CM.MKT.LCAP.CD",
+  "use": "Australia: value of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel trade deficit",
+  "use": "English news articles about \"Israel trade deficit\", newest first (GDELT)"
+}

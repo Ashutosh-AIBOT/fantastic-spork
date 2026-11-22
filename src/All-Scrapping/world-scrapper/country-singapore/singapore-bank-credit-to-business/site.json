@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:FS.AST.PRVT.GD.ZS",
+  "use": "Singapore: bank credit to business, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SE.TER.ENRR",
+  "use": "Canada: university enrolment, World Bank (latest years)"
+}

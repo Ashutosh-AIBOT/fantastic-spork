@@ -1,0 +1,7 @@
+{
+  "name": "Japan strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan strike",
+  "use": "English news articles about \"Japan strike\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan corruption",
+  "use": "English news articles about \"Japan corruption\", newest first (GDELT)"
+}

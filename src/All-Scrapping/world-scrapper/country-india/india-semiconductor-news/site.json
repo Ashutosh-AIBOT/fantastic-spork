@@ -1,0 +1,7 @@
+{
+  "name": "India semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India semiconductor",
+  "use": "English news articles about \"India semiconductor\", newest first (GDELT)"
+}

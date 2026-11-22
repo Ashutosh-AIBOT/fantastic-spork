@@ -1,0 +1,7 @@
+{
+  "name": "Celltrion shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Celltrion shares",
+  "use": "English news articles about \"Celltrion shares\", newest first (GDELT)"
+}

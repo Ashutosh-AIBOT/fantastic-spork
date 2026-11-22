@@ -1,0 +1,7 @@
+{
+  "name": "Xiaomi China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Xiaomi China and Hong Kong",
+  "use": "English news articles about \"Xiaomi China and Hong Kong\", newest first (GDELT)"
+}

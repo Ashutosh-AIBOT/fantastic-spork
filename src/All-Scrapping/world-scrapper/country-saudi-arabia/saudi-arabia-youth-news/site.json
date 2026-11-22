@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia youth",
+  "use": "English news articles about \"Saudi Arabia youth\", newest first (GDELT)"
+}

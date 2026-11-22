@@ -1,0 +1,7 @@
+{
+  "name": "Germany: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:TX.VAL.MRCH.CD.WT",
+  "use": "Germany: goods exported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia sanctions",
+  "use": "English news articles about \"Indonesia sanctions\", newest first (GDELT)"
+}

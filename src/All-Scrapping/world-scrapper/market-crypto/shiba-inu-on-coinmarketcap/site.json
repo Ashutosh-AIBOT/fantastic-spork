@@ -1,0 +1,7 @@
+{
+  "name": "Shiba Inu on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/shiba-inu/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

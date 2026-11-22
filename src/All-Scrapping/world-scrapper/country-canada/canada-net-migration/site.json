@@ -1,0 +1,7 @@
+{
+  "name": "Canada: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SM.POP.NETM",
+  "use": "Canada: net migration, World Bank (latest years)"
+}

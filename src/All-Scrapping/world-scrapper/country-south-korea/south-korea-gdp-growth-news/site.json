@@ -1,0 +1,7 @@
+{
+  "name": "South Korea GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea GDP growth",
+  "use": "English news articles about \"South Korea GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SE.TER.ENRR",
+  "use": "Italy: university enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France opposition party",
+  "use": "English news articles about \"France opposition party\", newest first (GDELT)"
+}

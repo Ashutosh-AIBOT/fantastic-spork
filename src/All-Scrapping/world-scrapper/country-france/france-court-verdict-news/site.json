@@ -1,0 +1,7 @@
+{
+  "name": "France court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France court verdict",
+  "use": "English news articles about \"France court verdict\", newest first (GDELT)"
+}

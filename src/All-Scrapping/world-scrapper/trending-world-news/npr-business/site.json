@@ -1,0 +1,7 @@
+{
+  "name": "NPR Business",
+  "url": "https://feeds.npr.org/",
+  "kind": "feed",
+  "ref": "https://feeds.npr.org/1006/rss.xml",
+  "use": "NPR Business: the latest posts (feed)"
+}

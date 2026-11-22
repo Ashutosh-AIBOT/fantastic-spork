@@ -1,0 +1,7 @@
+{
+  "name": "Sanrio results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sanrio results earnings",
+  "use": "English news articles about \"Sanrio results earnings\", newest first (GDELT)"
+}

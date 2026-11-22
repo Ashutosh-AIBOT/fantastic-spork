@@ -1,0 +1,7 @@
+{
+  "name": "News: drought",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:drought",
+  "use": "English news articles about \"drought\", newest first (GDELT)"
+}

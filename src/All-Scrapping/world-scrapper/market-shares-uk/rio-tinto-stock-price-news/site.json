@@ -1,0 +1,7 @@
+{
+  "name": "Rio Tinto stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rio Tinto stock price",
+  "use": "English news articles about \"Rio Tinto stock price\", newest first (GDELT)"
+}

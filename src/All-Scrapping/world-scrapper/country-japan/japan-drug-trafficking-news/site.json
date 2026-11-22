@@ -1,0 +1,7 @@
+{
+  "name": "Japan drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan drug trafficking",
+  "use": "English news articles about \"Japan drug trafficking\", newest first (GDELT)"
+}

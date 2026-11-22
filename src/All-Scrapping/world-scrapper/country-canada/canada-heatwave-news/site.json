@@ -1,0 +1,7 @@
+{
+  "name": "Canada heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada heatwave",
+  "use": "English news articles about \"Canada heatwave\", newest first (GDELT)"
+}

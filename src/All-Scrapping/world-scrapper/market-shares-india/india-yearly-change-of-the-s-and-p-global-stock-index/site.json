@@ -1,0 +1,7 @@
+{
+  "name": "India: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:CM.MKT.INDX.ZG",
+  "use": "India, World Bank: yearly change of the S&P Global stock index"
+}

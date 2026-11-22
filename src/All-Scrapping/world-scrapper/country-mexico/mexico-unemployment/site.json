@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SL.UEM.TOTL.ZS",
+  "use": "Mexico: unemployment, World Bank (latest years)"
+}

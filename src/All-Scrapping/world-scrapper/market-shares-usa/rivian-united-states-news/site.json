@@ -1,0 +1,7 @@
+{
+  "name": "Rivian United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rivian United States",
+  "use": "English news articles about \"Rivian United States\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:TX.VAL.TECH.MF.ZS",
+  "use": "Italy: high-technology exports, World Bank (latest years)"
+}

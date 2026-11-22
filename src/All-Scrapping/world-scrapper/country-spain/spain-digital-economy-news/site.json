@@ -1,0 +1,7 @@
+{
+  "name": "Spain digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain digital economy",
+  "use": "English news articles about \"Spain digital economy\", newest first (GDELT)"
+}

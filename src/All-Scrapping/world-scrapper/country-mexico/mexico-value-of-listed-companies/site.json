@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:CM.MKT.LCAP.CD",
+  "use": "Mexico: value of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: memecoin",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:memecoin",
+  "use": "English news articles about \"memecoin\", newest first (GDELT)"
+}

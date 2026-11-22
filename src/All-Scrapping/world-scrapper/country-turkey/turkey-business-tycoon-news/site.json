@@ -1,0 +1,7 @@
+{
+  "name": "Turkey business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey business tycoon",
+  "use": "English news articles about \"Turkey business tycoon\", newest first (GDELT)"
+}

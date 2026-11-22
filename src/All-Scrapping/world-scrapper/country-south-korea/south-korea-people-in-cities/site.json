@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SP.URB.TOTL.IN.ZS",
+  "use": "South Korea: people in cities, World Bank (latest years)"
+}

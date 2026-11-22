@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:VC.IDP.NWCV",
+  "use": "Indonesia: people displaced by conflict, World Bank (latest years)"
+}

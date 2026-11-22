@@ -1,0 +1,7 @@
+{
+  "name": "Germany trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany trade agreement",
+  "use": "English news articles about \"Germany trade agreement\", newest first (GDELT)"
+}

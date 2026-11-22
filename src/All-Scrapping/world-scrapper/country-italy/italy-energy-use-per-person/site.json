@@ -1,0 +1,7 @@
+{
+  "name": "Italy: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:EG.USE.PCAP.KG.OE",
+  "use": "Italy: energy use per person, World Bank (latest years)"
+}

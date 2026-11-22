@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.DYN.TFRT.IN",
+  "use": "Turkey: children per woman, World Bank (latest years)"
+}

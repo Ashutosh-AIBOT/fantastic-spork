@@ -1,0 +1,7 @@
+{
+  "name": "Australia strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia strike",
+  "use": "English news articles about \"Australia strike\", newest first (GDELT)"
+}

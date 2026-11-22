@@ -1,0 +1,7 @@
+{
+  "name": "Algorand ALGO news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Algorand ALGO news",
+  "use": "English news articles about \"Algorand ALGO news\", newest first (GDELT)"
+}

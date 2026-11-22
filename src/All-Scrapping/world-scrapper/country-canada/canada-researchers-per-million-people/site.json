@@ -1,0 +1,7 @@
+{
+  "name": "Canada: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.POP.SCIE.RD.P6",
+  "use": "Canada: researchers per million people, World Bank (latest years)"
+}

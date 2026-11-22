@@ -1,0 +1,7 @@
+{
+  "name": "Mitsubishi UFJ stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mitsubishi UFJ stock price",
+  "use": "English news articles about \"Mitsubishi UFJ stock price\", newest first (GDELT)"
+}

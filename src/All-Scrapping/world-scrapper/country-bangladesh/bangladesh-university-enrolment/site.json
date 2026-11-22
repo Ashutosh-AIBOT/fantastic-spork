@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SE.TER.ENRR",
+  "use": "Bangladesh: university enrolment, World Bank (latest years)"
+}

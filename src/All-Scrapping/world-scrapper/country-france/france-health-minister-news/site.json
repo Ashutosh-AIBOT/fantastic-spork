@@ -1,0 +1,7 @@
+{
+  "name": "France health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France health minister",
+  "use": "English news articles about \"France health minister\", newest first (GDELT)"
+}

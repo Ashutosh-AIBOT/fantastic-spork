@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates hospital",
+  "use": "English news articles about \"United Arab Emirates hospital\", newest first (GDELT)"
+}

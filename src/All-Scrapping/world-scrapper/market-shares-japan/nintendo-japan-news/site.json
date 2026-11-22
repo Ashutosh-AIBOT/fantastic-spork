@@ -1,0 +1,7 @@
+{
+  "name": "Nintendo Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nintendo Japan",
+  "use": "English news articles about \"Nintendo Japan\", newest first (GDELT)"
+}

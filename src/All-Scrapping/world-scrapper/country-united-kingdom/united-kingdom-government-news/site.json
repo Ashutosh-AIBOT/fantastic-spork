@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom government",
+  "use": "English news articles about \"United Kingdom government\", newest first (GDELT)"
+}

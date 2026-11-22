@@ -1,0 +1,7 @@
+{
+  "name": "Russia fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia fuel shortage",
+  "use": "English news articles about \"Russia fuel shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico war",
+  "use": "English news articles about \"Mexico war\", newest first (GDELT)"
+}

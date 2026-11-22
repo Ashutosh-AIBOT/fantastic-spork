@@ -1,0 +1,7 @@
+{
+  "name": "Brazil semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil semiconductor",
+  "use": "English news articles about \"Brazil semiconductor\", newest first (GDELT)"
+}

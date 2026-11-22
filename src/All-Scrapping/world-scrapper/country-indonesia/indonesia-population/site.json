@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.POP.TOTL",
+  "use": "Indonesia: population, World Bank (latest years)"
+}

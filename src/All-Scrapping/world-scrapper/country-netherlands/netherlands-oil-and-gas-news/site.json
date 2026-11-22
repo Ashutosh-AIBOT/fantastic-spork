@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands oil and gas",
+  "use": "English news articles about \"Netherlands oil and gas\", newest first (GDELT)"
+}

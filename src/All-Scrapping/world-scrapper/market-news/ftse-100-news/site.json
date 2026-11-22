@@ -1,0 +1,7 @@
+{
+  "name": "FTSE 100: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:FTSE 100",
+  "use": "English news articles about \"FTSE 100\", newest first (GDELT)"
+}

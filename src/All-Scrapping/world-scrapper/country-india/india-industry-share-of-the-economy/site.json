@@ -1,0 +1,7 @@
+{
+  "name": "India: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:NV.IND.TOTL.ZS",
+  "use": "India: industry share of the economy, World Bank (latest years)"
+}

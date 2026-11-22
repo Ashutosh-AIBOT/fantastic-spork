@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SP.POP.TOTL",
+  "use": "South Korea: population, World Bank (latest years)"
+}

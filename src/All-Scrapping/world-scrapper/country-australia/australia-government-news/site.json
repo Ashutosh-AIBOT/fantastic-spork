@@ -1,0 +1,7 @@
+{
+  "name": "Australia government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia government",
+  "use": "English news articles about \"Australia government\", newest first (GDELT)"
+}

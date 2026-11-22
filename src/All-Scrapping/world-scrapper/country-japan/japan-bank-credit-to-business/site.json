@@ -1,0 +1,7 @@
+{
+  "name": "Japan: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:FS.AST.PRVT.GD.ZS",
+  "use": "Japan: bank credit to business, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia power cuts",
+  "use": "English news articles about \"Saudi Arabia power cuts\", newest first (GDELT)"
+}

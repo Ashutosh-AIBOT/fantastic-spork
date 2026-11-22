@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.URB.TOTL.IN.ZS",
+  "use": "Indonesia: people in cities, World Bank (latest years)"
+}

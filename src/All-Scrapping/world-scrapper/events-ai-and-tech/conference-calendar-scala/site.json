@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: scala",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:scala",
+  "use": "Upcoming scala conferences with dates, city and call for papers (public tech-conferences data)"
+}

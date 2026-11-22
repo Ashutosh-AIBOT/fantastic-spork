@@ -1,0 +1,7 @@
+{
+  "name": "Japan: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:BN.CAB.XOKA.GD.ZS",
+  "use": "Japan: current account balance, World Bank (latest years)"
+}

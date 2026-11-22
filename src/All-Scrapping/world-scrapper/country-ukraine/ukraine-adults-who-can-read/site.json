@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SE.ADT.LITR.ZS",
+  "use": "Ukraine: adults who can read, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China vaccine",
+  "use": "English news articles about \"China vaccine\", newest first (GDELT)"
+}

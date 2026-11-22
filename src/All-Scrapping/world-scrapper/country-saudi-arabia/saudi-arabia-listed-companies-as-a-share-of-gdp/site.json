@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:CM.MKT.LCAP.GD.ZS",
+  "use": "Saudi Arabia: listed companies as a share of GDP, World Bank (latest years)"
+}

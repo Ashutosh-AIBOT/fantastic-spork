@@ -1,0 +1,7 @@
+{
+  "name": "Italy budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy budget",
+  "use": "English news articles about \"Italy budget\", newest first (GDELT)"
+}

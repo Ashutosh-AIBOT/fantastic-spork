@@ -1,0 +1,7 @@
+{
+  "name": "Tencent stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tencent stock price",
+  "use": "English news articles about \"Tencent stock price\", newest first (GDELT)"
+}

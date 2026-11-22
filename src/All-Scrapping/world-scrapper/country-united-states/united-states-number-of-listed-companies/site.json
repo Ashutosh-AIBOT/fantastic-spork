@@ -1,0 +1,7 @@
+{
+  "name": "United States: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:CM.MKT.LDOM.NO",
+  "use": "United States: number of listed companies, World Bank (latest years)"
+}

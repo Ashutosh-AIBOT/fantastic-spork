@@ -1,0 +1,7 @@
+{
+  "name": "Injective: price and market data",
+  "url": "https://coinpaprika.com/coin/inj-injective-protocol/",
+  "kind": "api",
+  "ref": "coin:inj-injective-protocol",
+  "use": "Injective: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

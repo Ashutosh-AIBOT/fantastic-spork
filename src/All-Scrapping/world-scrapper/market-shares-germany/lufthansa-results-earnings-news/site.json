@@ -1,0 +1,7 @@
+{
+  "name": "Lufthansa results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lufthansa results earnings",
+  "use": "English news articles about \"Lufthansa results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia news today",
+  "use": "English news articles about \"Russia news today\", newest first (GDELT)"
+}

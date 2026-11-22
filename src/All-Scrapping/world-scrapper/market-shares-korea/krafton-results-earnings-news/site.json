@@ -1,0 +1,7 @@
+{
+  "name": "Krafton results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Krafton results earnings",
+  "use": "English news articles about \"Krafton results earnings\", newest first (GDELT)"
+}

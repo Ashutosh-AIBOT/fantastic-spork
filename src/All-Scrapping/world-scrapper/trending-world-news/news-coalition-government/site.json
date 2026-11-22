@@ -1,0 +1,7 @@
+{
+  "name": "News: coalition government",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:coalition government",
+  "use": "English news articles about \"coalition government\", newest first (GDELT)"
+}

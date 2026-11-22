@@ -1,0 +1,7 @@
+{
+  "name": "EUR to CHF: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:CHF",
+  "use": "1 EUR in CHF, European Central Bank reference rate (daily)"
+}

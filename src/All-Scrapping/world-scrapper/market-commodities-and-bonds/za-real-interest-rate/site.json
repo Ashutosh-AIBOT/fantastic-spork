@@ -1,0 +1,7 @@
+{
+  "name": "ZA: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:FR.INR.RINR",
+  "use": "ZA: real interest rate, World Bank"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt heatwave",
+  "use": "English news articles about \"Egypt heatwave\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:FS.AST.PRVT.GD.ZS",
+  "use": "Mexico: bank credit to business, World Bank (latest years)"
+}

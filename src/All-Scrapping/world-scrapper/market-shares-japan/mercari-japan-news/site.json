@@ -1,0 +1,7 @@
+{
+  "name": "Mercari Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercari Japan",
+  "use": "English news articles about \"Mercari Japan\", newest first (GDELT)"
+}

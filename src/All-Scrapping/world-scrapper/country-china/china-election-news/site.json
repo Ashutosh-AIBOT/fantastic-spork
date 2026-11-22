@@ -1,0 +1,7 @@
+{
+  "name": "China election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China election",
+  "use": "English news articles about \"China election\", newest first (GDELT)"
+}

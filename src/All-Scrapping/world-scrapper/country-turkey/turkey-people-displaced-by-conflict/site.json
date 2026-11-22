@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:VC.IDP.NWCV",
+  "use": "Turkey: people displaced by conflict, World Bank (latest years)"
+}

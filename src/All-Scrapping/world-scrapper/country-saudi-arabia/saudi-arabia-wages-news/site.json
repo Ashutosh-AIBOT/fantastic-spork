@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia wages",
+  "use": "English news articles about \"Saudi Arabia wages\", newest first (GDELT)"
+}

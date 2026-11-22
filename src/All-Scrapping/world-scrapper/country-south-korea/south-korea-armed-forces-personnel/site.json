@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:MS.MIL.TOTL.P1",
+  "use": "South Korea: armed forces personnel, World Bank (latest years)"
+}

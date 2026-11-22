@@ -1,0 +1,7 @@
+{
+  "name": "Italy: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:CM.MKT.LCAP.CD",
+  "use": "Italy: value of listed companies, World Bank (latest years)"
+}

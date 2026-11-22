@@ -1,0 +1,7 @@
+{
+  "name": "News: new species",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:new species",
+  "use": "English news articles about \"new species\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan imports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan imports",
+  "use": "English news articles about \"Japan imports\", newest first (GDELT)"
+}

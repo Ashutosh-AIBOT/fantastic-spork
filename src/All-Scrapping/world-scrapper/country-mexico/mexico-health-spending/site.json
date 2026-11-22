@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SH.XPD.CHEX.GD.ZS",
+  "use": "Mexico: health spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SP.POP.65UP.TO.ZS",
+  "use": "Indonesia: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea latest",
+  "use": "English news articles about \"South Korea latest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:CM.MKT.LDOM.NO",
+  "use": "South Africa: number of listed companies, World Bank (latest years)"
+}

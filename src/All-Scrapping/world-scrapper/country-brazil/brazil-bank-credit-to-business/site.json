@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:FS.AST.PRVT.GD.ZS",
+  "use": "Brazil: bank credit to business, World Bank (latest years)"
+}

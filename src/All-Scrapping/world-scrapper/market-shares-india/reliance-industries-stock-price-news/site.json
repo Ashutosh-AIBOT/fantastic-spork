@@ -1,0 +1,7 @@
+{
+  "name": "Reliance Industries stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Reliance Industries stock price",
+  "use": "English news articles about \"Reliance Industries stock price\", newest first (GDELT)"
+}

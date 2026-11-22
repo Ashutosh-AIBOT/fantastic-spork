@@ -1,0 +1,7 @@
+{
+  "name": "South Africa robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa robbery theft",
+  "use": "English news articles about \"South Africa robbery theft\", newest first (GDELT)"
+}

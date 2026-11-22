@@ -1,0 +1,7 @@
+{
+  "name": "China robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China robbery theft",
+  "use": "English news articles about \"China robbery theft\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:MS.MIL.XPND.GD.ZS",
+  "use": "Turkey: military spending as a share of GDP, World Bank (latest years)"
+}

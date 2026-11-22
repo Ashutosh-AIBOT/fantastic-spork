@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:BX.KLT.DINV.CD.WD",
+  "use": "Turkey: foreign investment coming in, World Bank (latest years)"
+}

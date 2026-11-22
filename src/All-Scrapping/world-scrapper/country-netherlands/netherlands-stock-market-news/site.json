@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands stock market",
+  "use": "English news articles about \"Netherlands stock market\", newest first (GDELT)"
+}

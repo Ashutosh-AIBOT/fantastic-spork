@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates water crisis",
+  "use": "English news articles about \"United Arab Emirates water crisis\", newest first (GDELT)"
+}

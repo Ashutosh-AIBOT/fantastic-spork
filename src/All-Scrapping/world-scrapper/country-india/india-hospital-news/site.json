@@ -1,0 +1,7 @@
+{
+  "name": "India hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India hospital",
+  "use": "English news articles about \"India hospital\", newest first (GDELT)"
+}

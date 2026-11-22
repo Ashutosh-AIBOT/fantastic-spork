@@ -1,0 +1,7 @@
+{
+  "name": "Canada prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada prime minister",
+  "use": "English news articles about \"Canada prime minister\", newest first (GDELT)"
+}

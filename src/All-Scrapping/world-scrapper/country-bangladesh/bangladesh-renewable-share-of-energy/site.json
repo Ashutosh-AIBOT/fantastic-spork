@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:EG.FEC.RNEW.ZS",
+  "use": "Bangladesh: renewable share of energy, World Bank (latest years)"
+}

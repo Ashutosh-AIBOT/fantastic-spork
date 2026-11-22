@@ -1,0 +1,7 @@
+{
+  "name": "Egypt trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt trade deal",
+  "use": "English news articles about \"Egypt trade deal\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:MS.MIL.TOTL.P1",
+  "use": "Russia: armed forces personnel, World Bank (latest years)"
+}

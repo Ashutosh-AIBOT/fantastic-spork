@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia security forces",
+  "use": "English news articles about \"Indonesia security forces\", newest first (GDELT)"
+}

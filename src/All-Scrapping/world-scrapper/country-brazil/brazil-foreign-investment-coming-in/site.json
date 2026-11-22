@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:BX.KLT.DINV.CD.WD",
+  "use": "Brazil: foreign investment coming in, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia taxes",
+  "use": "English news articles about \"Russia taxes\", newest first (GDELT)"
+}

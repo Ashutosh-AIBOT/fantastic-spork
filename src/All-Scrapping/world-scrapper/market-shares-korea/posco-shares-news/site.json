@@ -1,0 +1,7 @@
+{
+  "name": "POSCO shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:POSCO shares",
+  "use": "English news articles about \"POSCO shares\", newest first (GDELT)"
+}

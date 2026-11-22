@@ -1,0 +1,7 @@
+{
+  "name": "United States: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SH.H2O.BASW.ZS",
+  "use": "United States: people with basic drinking water, World Bank (latest years)"
+}

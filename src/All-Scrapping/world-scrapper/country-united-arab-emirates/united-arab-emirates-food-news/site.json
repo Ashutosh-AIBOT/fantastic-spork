@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates food",
+  "use": "English news articles about \"United Arab Emirates food\", newest first (GDELT)"
+}

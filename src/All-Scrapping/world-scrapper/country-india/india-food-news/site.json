@@ -1,0 +1,7 @@
+{
+  "name": "India food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India food",
+  "use": "English news articles about \"India food\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore women",
+  "use": "English news articles about \"Singapore women\", newest first (GDELT)"
+}

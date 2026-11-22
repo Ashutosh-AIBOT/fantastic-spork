@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan robbery theft",
+  "use": "English news articles about \"Pakistan robbery theft\", newest first (GDELT)"
+}

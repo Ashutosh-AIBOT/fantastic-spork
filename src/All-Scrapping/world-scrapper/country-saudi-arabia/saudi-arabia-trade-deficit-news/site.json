@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia trade deficit",
+  "use": "English news articles about \"Saudi Arabia trade deficit\", newest first (GDELT)"
+}

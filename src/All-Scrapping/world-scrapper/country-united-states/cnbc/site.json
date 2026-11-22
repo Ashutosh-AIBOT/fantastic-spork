@@ -1,0 +1,7 @@
+{
+  "name": "CNBC",
+  "url": "https://www.cnbc.com/",
+  "kind": "feed",
+  "ref": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+  "use": "CNBC: the latest posts (feed)"
+}

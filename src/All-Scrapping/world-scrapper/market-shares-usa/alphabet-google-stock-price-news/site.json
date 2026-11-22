@@ -1,0 +1,7 @@
+{
+  "name": "Alphabet (Google) stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alphabet (Google) stock price",
+  "use": "English news articles about \"Alphabet (Google) stock price\", newest first (GDELT)"
+}

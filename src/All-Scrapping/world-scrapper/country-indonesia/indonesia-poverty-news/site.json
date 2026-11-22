@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia poverty",
+  "use": "English news articles about \"Indonesia poverty\", newest first (GDELT)"
+}

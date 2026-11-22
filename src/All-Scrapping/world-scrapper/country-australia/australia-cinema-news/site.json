@@ -1,0 +1,7 @@
+{
+  "name": "Australia cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia cinema",
+  "use": "English news articles about \"Australia cinema\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan trade deal",
+  "use": "English news articles about \"Pakistan trade deal\", newest first (GDELT)"
+}

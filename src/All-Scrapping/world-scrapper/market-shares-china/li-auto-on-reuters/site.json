@@ -1,0 +1,7 @@
+{
+  "name": "Li Auto on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Li%20Auto",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

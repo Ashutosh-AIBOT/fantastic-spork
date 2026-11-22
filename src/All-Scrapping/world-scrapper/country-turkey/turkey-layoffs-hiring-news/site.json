@@ -1,0 +1,7 @@
+{
+  "name": "Turkey layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey layoffs hiring",
+  "use": "English news articles about \"Turkey layoffs hiring\", newest first (GDELT)"
+}

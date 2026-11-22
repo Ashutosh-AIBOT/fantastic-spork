@@ -1,0 +1,7 @@
+{
+  "name": "News: Steam",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Steam",
+  "use": "English news articles about \"Steam\", newest first (GDELT)"
+}

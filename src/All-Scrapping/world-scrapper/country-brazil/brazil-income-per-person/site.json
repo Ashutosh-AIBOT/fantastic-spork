@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:NY.GNP.PCAP.CD",
+  "use": "Brazil: income per person, World Bank (latest years)"
+}

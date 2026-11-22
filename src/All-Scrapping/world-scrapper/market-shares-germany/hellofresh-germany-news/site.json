@@ -1,0 +1,7 @@
+{
+  "name": "HelloFresh Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HelloFresh Germany",
+  "use": "English news articles about \"HelloFresh Germany\", newest first (GDELT)"
+}

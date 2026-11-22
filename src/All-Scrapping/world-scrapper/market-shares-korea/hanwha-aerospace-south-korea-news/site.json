@@ -1,0 +1,7 @@
+{
+  "name": "Hanwha Aerospace South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hanwha Aerospace South Korea",
+  "use": "English news articles about \"Hanwha Aerospace South Korea\", newest first (GDELT)"
+}

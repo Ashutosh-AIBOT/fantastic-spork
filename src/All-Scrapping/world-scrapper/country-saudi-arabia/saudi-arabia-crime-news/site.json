@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia crime",
+  "use": "English news articles about \"Saudi Arabia crime\", newest first (GDELT)"
+}

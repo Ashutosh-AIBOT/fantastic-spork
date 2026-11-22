@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine healthcare system",
+  "use": "English news articles about \"Ukraine healthcare system\", newest first (GDELT)"
+}

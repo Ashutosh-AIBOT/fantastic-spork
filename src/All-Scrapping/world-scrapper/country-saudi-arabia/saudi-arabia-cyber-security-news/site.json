@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia cyber security",
+  "use": "English news articles about \"Saudi Arabia cyber security\", newest first (GDELT)"
+}

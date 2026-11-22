@@ -1,0 +1,7 @@
+{
+  "name": "TRON TRX price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TRON TRX price",
+  "use": "English news articles about \"TRON TRX price\", newest first (GDELT)"
+}

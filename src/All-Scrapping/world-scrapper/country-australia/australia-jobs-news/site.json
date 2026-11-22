@@ -1,0 +1,7 @@
+{
+  "name": "Australia jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia jobs",
+  "use": "English news articles about \"Australia jobs\", newest first (GDELT)"
+}

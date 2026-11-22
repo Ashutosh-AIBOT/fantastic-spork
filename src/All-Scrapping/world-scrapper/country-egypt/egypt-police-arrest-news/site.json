@@ -1,0 +1,7 @@
+{
+  "name": "Egypt police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt police arrest",
+  "use": "English news articles about \"Egypt police arrest\", newest first (GDELT)"
+}

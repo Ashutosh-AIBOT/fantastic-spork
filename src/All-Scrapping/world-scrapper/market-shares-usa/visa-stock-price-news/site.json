@@ -1,0 +1,7 @@
+{
+  "name": "Visa stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Visa stock price",
+  "use": "English news articles about \"Visa stock price\", newest first (GDELT)"
+}

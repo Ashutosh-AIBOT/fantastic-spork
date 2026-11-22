@@ -1,0 +1,7 @@
+{
+  "name": "News: Intel",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Intel",
+  "use": "English news articles about \"Intel\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Diageo stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Diageo stock price",
+  "use": "English news articles about \"Diageo stock price\", newest first (GDELT)"
+}

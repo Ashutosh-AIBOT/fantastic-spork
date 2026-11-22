@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:GC.DOD.TOTL.GD.ZS",
+  "use": "Brazil: government debt, World Bank (latest years)"
+}

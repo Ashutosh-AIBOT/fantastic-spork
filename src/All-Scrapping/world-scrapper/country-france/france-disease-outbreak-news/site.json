@@ -1,0 +1,7 @@
+{
+  "name": "France disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France disease outbreak",
+  "use": "English news articles about \"France disease outbreak\", newest first (GDELT)"
+}

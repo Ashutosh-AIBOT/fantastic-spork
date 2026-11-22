@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:TM.VAL.MRCH.CD.WT",
+  "use": "United Kingdom: goods imported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SM.POP.NETM",
+  "use": "Singapore: net migration, World Bank (latest years)"
+}

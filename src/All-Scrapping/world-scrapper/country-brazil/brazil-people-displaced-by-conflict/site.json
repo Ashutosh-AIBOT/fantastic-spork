@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:VC.IDP.NWCV",
+  "use": "Brazil: people displaced by conflict, World Bank (latest years)"
+}

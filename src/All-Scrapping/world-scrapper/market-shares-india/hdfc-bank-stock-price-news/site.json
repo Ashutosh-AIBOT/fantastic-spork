@@ -1,0 +1,7 @@
+{
+  "name": "HDFC Bank stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HDFC Bank stock price",
+  "use": "English news articles about \"HDFC Bank stock price\", newest first (GDELT)"
+}

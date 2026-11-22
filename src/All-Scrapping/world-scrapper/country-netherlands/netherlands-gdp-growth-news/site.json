@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands GDP growth",
+  "use": "English news articles about \"Netherlands GDP growth\", newest first (GDELT)"
+}

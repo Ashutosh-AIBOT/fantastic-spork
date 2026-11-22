@@ -1,0 +1,7 @@
+{
+  "name": "ZDNet",
+  "url": "https://www.zdnet.com/",
+  "kind": "feed",
+  "ref": "https://www.zdnet.com/news/rss.xml",
+  "use": "ZDNet: the latest posts (feed)"
+}

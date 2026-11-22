@@ -1,0 +1,7 @@
+{
+  "name": "Immutable on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/immutable/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

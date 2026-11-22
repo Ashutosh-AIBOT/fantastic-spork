@@ -1,0 +1,7 @@
+{
+  "name": "Spotify Charts",
+  "url": "https://charts.spotify.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Snowflake stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Snowflake stock price",
+  "use": "English news articles about \"Snowflake stock price\", newest first (GDELT)"
+}

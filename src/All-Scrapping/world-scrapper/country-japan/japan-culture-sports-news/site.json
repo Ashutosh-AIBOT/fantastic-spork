@@ -1,0 +1,7 @@
+{
+  "name": "Japan culture, sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan culture, sports",
+  "use": "English news articles about \"Japan culture, sports\", newest first (GDELT)"
+}

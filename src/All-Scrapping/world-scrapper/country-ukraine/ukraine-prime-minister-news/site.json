@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine prime minister",
+  "use": "English news articles about \"Ukraine prime minister\", newest first (GDELT)"
+}

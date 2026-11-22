@@ -1,0 +1,7 @@
+{
+  "name": "ANSA English",
+  "url": "https://www.ansa.it/",
+  "kind": "feed",
+  "ref": "https://www.ansa.it/english/news/english_nr_rss.xml",
+  "use": "ANSA English: the latest posts (feed)"
+}

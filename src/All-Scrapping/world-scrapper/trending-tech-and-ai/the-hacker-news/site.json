@@ -1,0 +1,7 @@
+{
+  "name": "The Hacker News",
+  "url": "https://feeds.feedburner.com/",
+  "kind": "feed",
+  "ref": "https://feeds.feedburner.com/TheHackersNews",
+  "use": "The Hacker News: the latest posts (feed)"
+}

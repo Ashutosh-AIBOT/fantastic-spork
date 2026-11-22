@@ -1,0 +1,7 @@
+{
+  "name": "Australia war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia war",
+  "use": "English news articles about \"Australia war\", newest first (GDELT)"
+}

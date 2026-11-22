@@ -1,0 +1,7 @@
+{
+  "name": "Lucid results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lucid results earnings",
+  "use": "English news articles about \"Lucid results earnings\", newest first (GDELT)"
+}

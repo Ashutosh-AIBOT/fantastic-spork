@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.URB.TOTL.IN.ZS",
+  "use": "Brazil: people in cities, World Bank (latest years)"
+}

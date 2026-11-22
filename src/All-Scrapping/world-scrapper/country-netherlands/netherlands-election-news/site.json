@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands election",
+  "use": "English news articles about \"Netherlands election\", newest first (GDELT)"
+}

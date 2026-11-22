@@ -1,0 +1,7 @@
+{
+  "name": "India: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:MS.MIL.TOTL.P1",
+  "use": "India: armed forces personnel, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:MS.MIL.TOTL.P1",
+  "use": "Netherlands: armed forces personnel, World Bank (latest years)"
+}

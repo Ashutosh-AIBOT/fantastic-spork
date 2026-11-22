@@ -1,0 +1,7 @@
+{
+  "name": "Australia: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:VC.BTL.DEAT",
+  "use": "Australia: deaths in battles, World Bank (latest years)"
+}

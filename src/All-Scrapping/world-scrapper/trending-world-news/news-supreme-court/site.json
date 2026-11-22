@@ -1,0 +1,7 @@
+{
+  "name": "News: supreme court",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:supreme court",
+  "use": "English news articles about \"supreme court\", newest first (GDELT)"
+}

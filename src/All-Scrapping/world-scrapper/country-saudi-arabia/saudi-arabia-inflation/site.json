@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:FP.CPI.TOTL.ZG",
+  "use": "Saudi Arabia: inflation, World Bank (latest years)"
+}

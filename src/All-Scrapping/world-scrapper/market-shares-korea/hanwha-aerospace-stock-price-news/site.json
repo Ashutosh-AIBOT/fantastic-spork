@@ -1,0 +1,7 @@
+{
+  "name": "Hanwha Aerospace stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hanwha Aerospace stock price",
+  "use": "English news articles about \"Hanwha Aerospace stock price\", newest first (GDELT)"
+}

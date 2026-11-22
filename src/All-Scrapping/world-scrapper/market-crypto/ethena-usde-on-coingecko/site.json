@@ -1,0 +1,7 @@
+{
+  "name": "Ethena USDe on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Ethena%20USDe",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

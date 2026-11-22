@@ -1,0 +1,7 @@
+{
+  "name": "News: programming language",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:programming language",
+  "use": "English news articles about \"programming language\", newest first (GDELT)"
+}

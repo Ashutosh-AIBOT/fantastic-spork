@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SI.POV.DDAY",
+  "use": "Germany: people in extreme poverty, World Bank (latest years)"
+}

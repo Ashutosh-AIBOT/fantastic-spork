@@ -1,0 +1,7 @@
+{
+  "name": "Germany: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:CM.MKT.INDX.ZG",
+  "use": "Germany, World Bank: yearly change of the S&P Global stock index"
+}

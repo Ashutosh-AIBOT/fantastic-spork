@@ -1,0 +1,7 @@
+{
+  "name": "France artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France artificial intelligence",
+  "use": "English news articles about \"France artificial intelligence\", newest first (GDELT)"
+}

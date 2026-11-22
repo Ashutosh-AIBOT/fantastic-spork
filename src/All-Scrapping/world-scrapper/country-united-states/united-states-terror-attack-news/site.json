@@ -1,0 +1,7 @@
+{
+  "name": "United States terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States terror attack",
+  "use": "English news articles about \"United States terror attack\", newest first (GDELT)"
+}

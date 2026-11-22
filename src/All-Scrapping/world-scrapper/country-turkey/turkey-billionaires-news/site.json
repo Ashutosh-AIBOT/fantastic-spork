@@ -1,0 +1,7 @@
+{
+  "name": "Turkey billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey billionaires",
+  "use": "English news articles about \"Turkey billionaires\", newest first (GDELT)"
+}

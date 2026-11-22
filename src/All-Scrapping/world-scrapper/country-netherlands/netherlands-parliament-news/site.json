@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands parliament",
+  "use": "English news articles about \"Netherlands parliament\", newest first (GDELT)"
+}

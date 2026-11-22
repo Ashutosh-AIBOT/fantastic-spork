@@ -1,0 +1,7 @@
+{
+  "name": "China: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:MS.MIL.MPRT.KD",
+  "use": "China: arms imports, World Bank (latest years)"
+}

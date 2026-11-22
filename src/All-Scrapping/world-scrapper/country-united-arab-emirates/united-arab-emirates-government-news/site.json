@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates government",
+  "use": "English news articles about \"United Arab Emirates government\", newest first (GDELT)"
+}

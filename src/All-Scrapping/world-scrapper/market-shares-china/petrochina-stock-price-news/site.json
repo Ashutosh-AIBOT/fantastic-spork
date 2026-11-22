@@ -1,0 +1,7 @@
+{
+  "name": "PetroChina stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PetroChina stock price",
+  "use": "English news articles about \"PetroChina stock price\", newest first (GDELT)"
+}

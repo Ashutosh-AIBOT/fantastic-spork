@@ -1,0 +1,7 @@
+{
+  "name": "Turkey healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey healthcare system",
+  "use": "English news articles about \"Turkey healthcare system\", newest first (GDELT)"
+}

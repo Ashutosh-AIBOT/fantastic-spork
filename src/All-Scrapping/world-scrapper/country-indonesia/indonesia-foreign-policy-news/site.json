@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia foreign policy",
+  "use": "English news articles about \"Indonesia foreign policy\", newest first (GDELT)"
+}

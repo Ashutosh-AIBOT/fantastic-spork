@@ -1,0 +1,7 @@
+{
+  "name": "China: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:TX.VAL.TECH.MF.ZS",
+  "use": "China: high-technology exports, World Bank (latest years)"
+}

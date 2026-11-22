@@ -1,0 +1,7 @@
+{
+  "name": "India corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India corruption",
+  "use": "English news articles about \"India corruption\", newest first (GDELT)"
+}

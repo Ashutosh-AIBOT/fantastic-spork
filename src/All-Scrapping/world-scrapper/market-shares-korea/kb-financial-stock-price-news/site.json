@@ -1,0 +1,7 @@
+{
+  "name": "KB Financial stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:KB Financial stock price",
+  "use": "English news articles about \"KB Financial stock price\", newest first (GDELT)"
+}

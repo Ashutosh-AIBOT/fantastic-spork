@@ -1,0 +1,7 @@
+{
+  "name": "Canada: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:CM.MKT.LDOM.NO",
+  "use": "Canada: number of listed companies, World Bank (latest years)"
+}

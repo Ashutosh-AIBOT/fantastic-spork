@@ -1,0 +1,7 @@
+{
+  "name": "Saudi National Bank results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi National Bank results earnings",
+  "use": "English news articles about \"Saudi National Bank results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain corruption",
+  "use": "English news articles about \"Spain corruption\", newest first (GDELT)"
+}

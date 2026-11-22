@@ -1,0 +1,7 @@
+{
+  "name": "XRP on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/xrp/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

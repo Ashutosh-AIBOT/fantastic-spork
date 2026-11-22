@@ -1,0 +1,7 @@
+{
+  "name": "SK Hynix shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SK Hynix shares",
+  "use": "English news articles about \"SK Hynix shares\", newest first (GDELT)"
+}

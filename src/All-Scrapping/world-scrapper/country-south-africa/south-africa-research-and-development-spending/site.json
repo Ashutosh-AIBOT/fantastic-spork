@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:GB.XPD.RSDV.GD.ZS",
+  "use": "South Africa: research and development spending, World Bank (latest years)"
+}

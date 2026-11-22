@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: listed companies value as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:CM.MKT.LCAP.GD.ZS",
+  "use": "United Kingdom, World Bank: listed companies value as a share of GDP"
+}

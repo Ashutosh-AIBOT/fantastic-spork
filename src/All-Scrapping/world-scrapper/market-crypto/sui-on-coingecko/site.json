@@ -1,0 +1,7 @@
+{
+  "name": "Sui on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Sui",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

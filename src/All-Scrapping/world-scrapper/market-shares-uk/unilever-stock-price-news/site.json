@@ -1,0 +1,7 @@
+{
+  "name": "Unilever stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Unilever stock price",
+  "use": "English news articles about \"Unilever stock price\", newest first (GDELT)"
+}

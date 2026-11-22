@@ -1,0 +1,7 @@
+{
+  "name": "Egypt climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt climate",
+  "use": "English news articles about \"Egypt climate\", newest first (GDELT)"
+}

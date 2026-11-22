@@ -1,0 +1,7 @@
+{
+  "name": "United States: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SE.TER.ENRR",
+  "use": "United States: university enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands president",
+  "use": "English news articles about \"Netherlands president\", newest first (GDELT)"
+}

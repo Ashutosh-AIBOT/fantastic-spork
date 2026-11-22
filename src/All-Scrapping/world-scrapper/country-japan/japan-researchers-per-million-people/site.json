@@ -1,0 +1,7 @@
+{
+  "name": "Japan: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SP.POP.SCIE.RD.P6",
+  "use": "Japan: researchers per million people, World Bank (latest years)"
+}

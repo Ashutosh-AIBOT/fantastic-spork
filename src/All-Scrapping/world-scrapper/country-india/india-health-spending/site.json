@@ -1,0 +1,7 @@
+{
+  "name": "India: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SH.XPD.CHEX.GD.ZS",
+  "use": "India: health spending, World Bank (latest years)"
+}

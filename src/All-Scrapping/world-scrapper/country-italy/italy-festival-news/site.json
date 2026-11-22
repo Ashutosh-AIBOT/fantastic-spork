@@ -1,0 +1,7 @@
+{
+  "name": "Italy festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy festival",
+  "use": "English news articles about \"Italy festival\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "VeChain: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/vechain",
+  "kind": "api",
+  "ref": "spot:VET",
+  "use": "VET in US dollars on Coinbase"
+}

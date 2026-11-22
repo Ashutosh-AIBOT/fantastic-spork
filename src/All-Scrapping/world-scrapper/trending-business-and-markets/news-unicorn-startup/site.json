@@ -1,0 +1,7 @@
+{
+  "name": "News: unicorn startup",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:unicorn startup",
+  "use": "English news articles about \"unicorn startup\", newest first (GDELT)"
+}

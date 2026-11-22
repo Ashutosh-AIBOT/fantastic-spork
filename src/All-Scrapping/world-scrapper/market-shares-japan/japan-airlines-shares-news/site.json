@@ -1,0 +1,7 @@
+{
+  "name": "Japan Airlines shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan Airlines shares",
+  "use": "English news articles about \"Japan Airlines shares\", newest first (GDELT)"
+}

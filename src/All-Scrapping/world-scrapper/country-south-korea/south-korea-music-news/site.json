@@ -1,0 +1,7 @@
+{
+  "name": "South Korea music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea music",
+  "use": "English news articles about \"South Korea music\", newest first (GDELT)"
+}

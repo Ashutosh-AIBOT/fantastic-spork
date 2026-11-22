@@ -1,0 +1,7 @@
+{
+  "name": "GameStop United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GameStop United States",
+  "use": "English news articles about \"GameStop United States\", newest first (GDELT)"
+}

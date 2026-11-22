@@ -1,0 +1,7 @@
+{
+  "name": "South Korea budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea budget",
+  "use": "English news articles about \"South Korea budget\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Al Rajhi Bank stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Al Rajhi Bank stock price",
+  "use": "English news articles about \"Al Rajhi Bank stock price\", newest first (GDELT)"
+}

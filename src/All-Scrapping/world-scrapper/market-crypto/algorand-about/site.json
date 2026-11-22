@@ -1,0 +1,7 @@
+{
+  "name": "Algorand: about",
+  "url": "https://coinpaprika.com/coin/algo-algorand/",
+  "kind": "api",
+  "ref": "coin-info:algo-algorand",
+  "use": "Algorand: what it is (proof-of-stake network), when it began, team, whitepaper and links (CoinPaprika)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Berkshire Hathaway United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Berkshire Hathaway United States",
+  "use": "English news articles about \"Berkshire Hathaway United States\", newest first (GDELT)"
+}

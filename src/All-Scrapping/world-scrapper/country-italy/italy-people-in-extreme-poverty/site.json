@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SI.POV.DDAY",
+  "use": "Italy: people in extreme poverty, World Bank (latest years)"
+}

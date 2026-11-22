@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia and the Gulf: market value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:CM.MKT.LCAP.CD",
+  "use": "Saudi Arabia and the Gulf, World Bank: market value of listed companies"
+}

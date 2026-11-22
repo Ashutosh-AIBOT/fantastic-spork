@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:TX.VAL.MRCH.CD.WT",
+  "use": "Nigeria: goods exported, World Bank (latest years)"
+}

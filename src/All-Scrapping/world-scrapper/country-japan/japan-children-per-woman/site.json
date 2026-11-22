@@ -1,0 +1,7 @@
+{
+  "name": "Japan: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SP.DYN.TFRT.IN",
+  "use": "Japan: children per woman, World Bank (latest years)"
+}

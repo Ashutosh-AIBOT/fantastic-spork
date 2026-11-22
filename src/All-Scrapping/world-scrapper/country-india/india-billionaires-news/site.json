@@ -1,0 +1,7 @@
+{
+  "name": "India billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India billionaires",
+  "use": "English news articles about \"India billionaires\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom disease outbreak",
+  "use": "English news articles about \"United Kingdom disease outbreak\", newest first (GDELT)"
+}

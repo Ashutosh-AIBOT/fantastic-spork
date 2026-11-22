@@ -1,0 +1,7 @@
+{
+  "name": "India fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India fuel shortage",
+  "use": "English news articles about \"India fuel shortage\", newest first (GDELT)"
+}

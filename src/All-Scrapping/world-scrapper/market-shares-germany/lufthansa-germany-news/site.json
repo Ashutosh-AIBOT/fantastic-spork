@@ -1,0 +1,7 @@
+{
+  "name": "Lufthansa Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lufthansa Germany",
+  "use": "English news articles about \"Lufthansa Germany\", newest first (GDELT)"
+}

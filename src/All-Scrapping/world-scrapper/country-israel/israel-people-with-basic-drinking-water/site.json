@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SH.H2O.BASW.ZS",
+  "use": "Israel: people with basic drinking water, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey cyber security",
+  "use": "English news articles about \"Turkey cyber security\", newest first (GDELT)"
+}

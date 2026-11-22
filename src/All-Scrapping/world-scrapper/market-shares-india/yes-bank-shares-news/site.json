@@ -1,0 +1,7 @@
+{
+  "name": "Yes Bank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Yes Bank shares",
+  "use": "English news articles about \"Yes Bank shares\", newest first (GDELT)"
+}

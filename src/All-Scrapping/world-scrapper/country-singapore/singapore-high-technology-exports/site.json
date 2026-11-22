@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:TX.VAL.TECH.MF.ZS",
+  "use": "Singapore: high-technology exports, World Bank (latest years)"
+}

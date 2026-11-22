@@ -1,0 +1,7 @@
+{
+  "name": "South Korea cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea cricket football",
+  "use": "English news articles about \"South Korea cricket football\", newest first (GDELT)"
+}

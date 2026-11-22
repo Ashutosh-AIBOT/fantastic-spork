@@ -1,0 +1,7 @@
+{
+  "name": "France business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France business tycoon",
+  "use": "English news articles about \"France business tycoon\", newest first (GDELT)"
+}

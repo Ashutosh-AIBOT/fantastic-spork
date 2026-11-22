@@ -1,0 +1,7 @@
+{
+  "name": "Israel: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:TX.VAL.MANF.ZS.UN",
+  "use": "Israel: manufactured goods share of exports, World Bank (latest years)"
+}

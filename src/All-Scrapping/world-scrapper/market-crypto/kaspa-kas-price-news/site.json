@@ -1,0 +1,7 @@
+{
+  "name": "Kaspa KAS price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kaspa KAS price",
+  "use": "English news articles about \"Kaspa KAS price\", newest first (GDELT)"
+}

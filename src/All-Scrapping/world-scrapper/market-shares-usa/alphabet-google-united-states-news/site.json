@@ -1,0 +1,7 @@
+{
+  "name": "Alphabet (Google) United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alphabet (Google) United States",
+  "use": "English news articles about \"Alphabet (Google) United States\", newest first (GDELT)"
+}

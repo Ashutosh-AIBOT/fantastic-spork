@@ -1,0 +1,7 @@
+{
+  "name": "Microsoft stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Microsoft stock price",
+  "use": "English news articles about \"Microsoft stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:IT.NET.USER.ZS",
+  "use": "Bangladesh: people using the internet, World Bank (latest years)"
+}

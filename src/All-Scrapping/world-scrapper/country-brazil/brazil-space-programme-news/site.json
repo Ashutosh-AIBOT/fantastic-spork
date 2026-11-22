@@ -1,0 +1,7 @@
+{
+  "name": "Brazil space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil space programme",
+  "use": "English news articles about \"Brazil space programme\", newest first (GDELT)"
+}

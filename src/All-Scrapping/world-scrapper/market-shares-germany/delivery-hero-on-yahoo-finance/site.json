@@ -1,0 +1,7 @@
+{
+  "name": "Delivery Hero on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/DHER",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

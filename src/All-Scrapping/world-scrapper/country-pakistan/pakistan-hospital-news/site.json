@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan hospital",
+  "use": "English news articles about \"Pakistan hospital\", newest first (GDELT)"
+}

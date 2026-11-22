@@ -1,0 +1,7 @@
+{
+  "name": "Spain: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SE.XPD.TOTL.GD.ZS",
+  "use": "Spain: education spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan heatwave",
+  "use": "English news articles about \"Japan heatwave\", newest first (GDELT)"
+}

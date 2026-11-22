@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia prime minister",
+  "use": "English news articles about \"Saudi Arabia prime minister\", newest first (GDELT)"
+}

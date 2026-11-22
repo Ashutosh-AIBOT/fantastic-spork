@@ -1,0 +1,7 @@
+{
+  "name": "Amazon on Google Finance",
+  "url": "https://www.google.com/finance/?q=AMZN",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

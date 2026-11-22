@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom cyber security",
+  "use": "English news articles about \"United Kingdom cyber security\", newest first (GDELT)"
+}

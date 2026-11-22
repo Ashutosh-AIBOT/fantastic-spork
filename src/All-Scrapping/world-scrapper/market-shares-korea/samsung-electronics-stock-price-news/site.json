@@ -1,0 +1,7 @@
+{
+  "name": "Samsung Electronics stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Samsung Electronics stock price",
+  "use": "English news articles about \"Samsung Electronics stock price\", newest first (GDELT)"
+}

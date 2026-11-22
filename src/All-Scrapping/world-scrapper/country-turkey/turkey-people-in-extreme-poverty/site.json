@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SI.POV.DDAY",
+  "use": "Turkey: people in extreme poverty, World Bank (latest years)"
+}

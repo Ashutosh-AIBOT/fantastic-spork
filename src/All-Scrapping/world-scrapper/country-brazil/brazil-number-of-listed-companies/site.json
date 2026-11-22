@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:CM.MKT.LDOM.NO",
+  "use": "Brazil: number of listed companies, World Bank (latest years)"
+}

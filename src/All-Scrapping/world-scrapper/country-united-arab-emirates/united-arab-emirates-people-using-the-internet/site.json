@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:IT.NET.USER.ZS",
+  "use": "United Arab Emirates: people using the internet, World Bank (latest years)"
+}

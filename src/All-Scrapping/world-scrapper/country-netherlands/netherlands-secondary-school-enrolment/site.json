@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SE.SEC.ENRR",
+  "use": "Netherlands: secondary school enrolment, World Bank (latest years)"
+}

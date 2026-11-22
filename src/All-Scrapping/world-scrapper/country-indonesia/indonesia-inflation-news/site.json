@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia inflation",
+  "use": "English news articles about \"Indonesia inflation\", newest first (GDELT)"
+}

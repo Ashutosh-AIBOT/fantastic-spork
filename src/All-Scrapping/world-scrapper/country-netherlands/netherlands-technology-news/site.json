@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands technology",
+  "use": "English news articles about \"Netherlands technology\", newest first (GDELT)"
+}

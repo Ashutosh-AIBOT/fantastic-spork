@@ -1,0 +1,7 @@
+{
+  "name": "France: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.DYN.LE00.IN",
+  "use": "France: life expectancy, World Bank (latest years)"
+}

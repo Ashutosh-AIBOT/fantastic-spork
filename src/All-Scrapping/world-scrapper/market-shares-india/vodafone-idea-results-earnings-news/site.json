@@ -1,0 +1,7 @@
+{
+  "name": "Vodafone Idea results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Vodafone Idea results earnings",
+  "use": "English news articles about \"Vodafone Idea results earnings\", newest first (GDELT)"
+}

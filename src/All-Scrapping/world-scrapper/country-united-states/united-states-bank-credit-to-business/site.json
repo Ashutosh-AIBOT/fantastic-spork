@@ -1,0 +1,7 @@
+{
+  "name": "United States: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:FS.AST.PRVT.GD.ZS",
+  "use": "United States: bank credit to business, World Bank (latest years)"
+}

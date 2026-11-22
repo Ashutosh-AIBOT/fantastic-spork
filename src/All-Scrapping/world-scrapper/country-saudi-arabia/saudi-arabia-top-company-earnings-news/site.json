@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia top company earnings",
+  "use": "English news articles about \"Saudi Arabia top company earnings\", newest first (GDELT)"
+}

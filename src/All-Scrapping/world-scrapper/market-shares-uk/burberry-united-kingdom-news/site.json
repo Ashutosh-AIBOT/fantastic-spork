@@ -1,0 +1,7 @@
+{
+  "name": "Burberry United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Burberry United Kingdom",
+  "use": "English news articles about \"Burberry United Kingdom\", newest first (GDELT)"
+}

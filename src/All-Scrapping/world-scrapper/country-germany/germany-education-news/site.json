@@ -1,0 +1,7 @@
+{
+  "name": "Germany education: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany education",
+  "use": "English news articles about \"Germany education\", newest first (GDELT)"
+}

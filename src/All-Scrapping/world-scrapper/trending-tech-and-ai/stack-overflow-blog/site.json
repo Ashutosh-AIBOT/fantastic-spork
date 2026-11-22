@@ -1,0 +1,7 @@
+{
+  "name": "Stack Overflow Blog",
+  "url": "https://stackoverflow.blog/",
+  "kind": "feed",
+  "ref": "https://stackoverflow.blog/feed/",
+  "use": "Stack Overflow Blog: the latest posts (feed)"
+}

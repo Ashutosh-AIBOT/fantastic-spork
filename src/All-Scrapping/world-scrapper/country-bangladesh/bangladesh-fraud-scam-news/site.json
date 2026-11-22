@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh fraud scam",
+  "use": "English news articles about \"Bangladesh fraud scam\", newest first (GDELT)"
+}

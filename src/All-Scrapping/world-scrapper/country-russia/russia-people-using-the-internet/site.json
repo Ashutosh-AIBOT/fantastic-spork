@@ -1,0 +1,7 @@
+{
+  "name": "Russia: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:IT.NET.USER.ZS",
+  "use": "Russia: people using the internet, World Bank (latest years)"
+}

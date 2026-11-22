@@ -1,0 +1,7 @@
+{
+  "name": "Lufthansa stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lufthansa stock price",
+  "use": "English news articles about \"Lufthansa stock price\", newest first (GDELT)"
+}

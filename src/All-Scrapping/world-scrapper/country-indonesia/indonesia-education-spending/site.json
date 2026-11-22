@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SE.XPD.TOTL.GD.ZS",
+  "use": "Indonesia: education spending, World Bank (latest years)"
+}

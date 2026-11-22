@@ -1,0 +1,7 @@
+{
+  "name": "GSK on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/GSK",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:EN.ATM.CO2E.PC",
+  "use": "Canada: carbon dioxide per person, World Bank (latest years)"
+}

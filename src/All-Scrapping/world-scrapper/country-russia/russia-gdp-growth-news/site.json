@@ -1,0 +1,7 @@
+{
+  "name": "Russia GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia GDP growth",
+  "use": "English news articles about \"Russia GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy tariffs",
+  "use": "English news articles about \"Italy tariffs\", newest first (GDELT)"
+}

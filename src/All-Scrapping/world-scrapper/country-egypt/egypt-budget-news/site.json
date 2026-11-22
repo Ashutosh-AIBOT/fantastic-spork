@@ -1,0 +1,7 @@
+{
+  "name": "Egypt budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt budget",
+  "use": "English news articles about \"Egypt budget\", newest first (GDELT)"
+}

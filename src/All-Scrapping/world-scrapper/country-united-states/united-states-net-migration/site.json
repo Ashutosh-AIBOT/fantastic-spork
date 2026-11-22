@@ -1,0 +1,7 @@
+{
+  "name": "United States: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SM.POP.NETM",
+  "use": "United States: net migration, World Bank (latest years)"
+}

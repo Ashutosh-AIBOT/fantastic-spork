@@ -1,0 +1,7 @@
+{
+  "name": "PetroChina shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PetroChina shares",
+  "use": "English news articles about \"PetroChina shares\", newest first (GDELT)"
+}

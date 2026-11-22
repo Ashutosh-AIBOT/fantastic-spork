@@ -1,0 +1,7 @@
+{
+  "name": "Hitachi shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hitachi shares",
+  "use": "English news articles about \"Hitachi shares\", newest first (GDELT)"
+}

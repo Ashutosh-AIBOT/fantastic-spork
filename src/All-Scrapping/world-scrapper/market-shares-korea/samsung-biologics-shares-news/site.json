@@ -1,0 +1,7 @@
+{
+  "name": "Samsung Biologics shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Samsung Biologics shares",
+  "use": "English news articles about \"Samsung Biologics shares\", newest first (GDELT)"
+}

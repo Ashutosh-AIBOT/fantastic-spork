@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan health",
+  "use": "English news articles about \"Pakistan health\", newest first (GDELT)"
+}

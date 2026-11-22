@@ -1,0 +1,7 @@
+{
+  "name": "China layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China layoffs",
+  "use": "English news articles about \"China layoffs\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: ISRO",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ISRO",
+  "use": "English news articles about \"ISRO\", newest first (GDELT)"
+}

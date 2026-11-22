@@ -1,0 +1,7 @@
+{
+  "name": "POSCO South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:POSCO South Korea",
+  "use": "English news articles about \"POSCO South Korea\", newest first (GDELT)"
+}

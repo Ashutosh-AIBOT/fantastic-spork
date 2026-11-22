@@ -1,0 +1,7 @@
+{
+  "name": "Germany alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany alliance",
+  "use": "English news articles about \"Germany alliance\", newest first (GDELT)"
+}

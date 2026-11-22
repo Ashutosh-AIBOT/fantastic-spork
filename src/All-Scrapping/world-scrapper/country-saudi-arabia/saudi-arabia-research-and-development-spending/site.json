@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:GB.XPD.RSDV.GD.ZS",
+  "use": "Saudi Arabia: research and development spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: football transfer",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:football transfer",
+  "use": "English news articles about \"football transfer\", newest first (GDELT)"
+}

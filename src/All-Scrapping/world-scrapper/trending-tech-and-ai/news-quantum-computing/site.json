@@ -1,0 +1,7 @@
+{
+  "name": "News: quantum computing",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:quantum computing",
+  "use": "English news articles about \"quantum computing\", newest first (GDELT)"
+}

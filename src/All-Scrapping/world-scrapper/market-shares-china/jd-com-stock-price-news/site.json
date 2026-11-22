@@ -1,0 +1,7 @@
+{
+  "name": "JD.com stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JD.com stock price",
+  "use": "English news articles about \"JD.com stock price\", newest first (GDELT)"
+}

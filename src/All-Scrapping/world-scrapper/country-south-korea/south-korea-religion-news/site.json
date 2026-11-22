@@ -1,0 +1,7 @@
+{
+  "name": "South Korea religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea religion",
+  "use": "English news articles about \"South Korea religion\", newest first (GDELT)"
+}

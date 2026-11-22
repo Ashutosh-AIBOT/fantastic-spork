@@ -1,0 +1,7 @@
+{
+  "name": "Brazil youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil youth",
+  "use": "English news articles about \"Brazil youth\", newest first (GDELT)"
+}

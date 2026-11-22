@@ -1,0 +1,7 @@
+{
+  "name": "Haaretz",
+  "url": "https://www.haaretz.com/",
+  "kind": "feed",
+  "ref": "https://www.haaretz.com/srv/haaretz-latest-headlines",
+  "use": "Haaretz: the latest posts (feed)"
+}

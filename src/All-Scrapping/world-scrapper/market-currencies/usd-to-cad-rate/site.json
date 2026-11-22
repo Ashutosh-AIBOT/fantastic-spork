@@ -1,0 +1,7 @@
+{
+  "name": "USD to CAD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:USD:CAD",
+  "use": "1 USD in CAD, European Central Bank reference rate (daily)"
+}

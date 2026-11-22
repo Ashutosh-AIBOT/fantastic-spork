@@ -1,0 +1,7 @@
+{
+  "name": "Italy court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy court verdict",
+  "use": "English news articles about \"Italy court verdict\", newest first (GDELT)"
+}

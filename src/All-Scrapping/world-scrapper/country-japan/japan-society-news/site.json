@@ -1,0 +1,7 @@
+{
+  "name": "Japan society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan society",
+  "use": "English news articles about \"Japan society\", newest first (GDELT)"
+}

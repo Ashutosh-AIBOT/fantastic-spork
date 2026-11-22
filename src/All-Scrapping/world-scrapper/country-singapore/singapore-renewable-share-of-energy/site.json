@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:EG.FEC.RNEW.ZS",
+  "use": "Singapore: renewable share of energy, World Bank (latest years)"
+}

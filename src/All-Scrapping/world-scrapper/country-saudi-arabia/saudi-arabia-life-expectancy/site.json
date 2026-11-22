@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SP.DYN.LE00.IN",
+  "use": "Saudi Arabia: life expectancy, World Bank (latest years)"
+}

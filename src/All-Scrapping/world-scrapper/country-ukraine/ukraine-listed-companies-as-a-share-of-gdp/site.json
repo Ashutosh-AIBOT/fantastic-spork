@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:CM.MKT.LCAP.GD.ZS",
+  "use": "Ukraine: listed companies as a share of GDP, World Bank (latest years)"
+}

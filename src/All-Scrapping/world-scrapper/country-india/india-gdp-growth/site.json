@@ -1,0 +1,7 @@
+{
+  "name": "India: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:NY.GDP.MKTP.KD.ZG",
+  "use": "India: GDP growth, World Bank (latest years)"
+}

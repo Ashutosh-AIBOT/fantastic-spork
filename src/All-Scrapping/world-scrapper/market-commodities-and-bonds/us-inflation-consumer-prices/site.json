@@ -1,0 +1,7 @@
+{
+  "name": "US: inflation (consumer prices)",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:FP.CPI.TOTL.ZG",
+  "use": "US: inflation, World Bank"
+}

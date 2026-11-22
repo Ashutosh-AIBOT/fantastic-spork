@@ -1,0 +1,7 @@
+{
+  "name": "Wise stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Wise stock price",
+  "use": "English news articles about \"Wise stock price\", newest first (GDELT)"
+}

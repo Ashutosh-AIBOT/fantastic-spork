@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SI.POV.GINI",
+  "use": "Mexico: inequality (Gini index), World Bank (latest years)"
+}

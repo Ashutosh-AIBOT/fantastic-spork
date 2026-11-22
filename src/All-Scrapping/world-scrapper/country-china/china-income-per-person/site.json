@@ -1,0 +1,7 @@
+{
+  "name": "China: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:NY.GNP.PCAP.CD",
+  "use": "China: income per person, World Bank (latest years)"
+}

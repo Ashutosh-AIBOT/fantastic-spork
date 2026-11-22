@@ -1,0 +1,7 @@
+{
+  "name": "Delivery Hero shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Delivery Hero shares",
+  "use": "English news articles about \"Delivery Hero shares\", newest first (GDELT)"
+}

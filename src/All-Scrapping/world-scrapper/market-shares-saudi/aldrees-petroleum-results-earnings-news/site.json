@@ -1,0 +1,7 @@
+{
+  "name": "Aldrees Petroleum results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Aldrees Petroleum results earnings",
+  "use": "English news articles about \"Aldrees Petroleum results earnings\", newest first (GDELT)"
+}

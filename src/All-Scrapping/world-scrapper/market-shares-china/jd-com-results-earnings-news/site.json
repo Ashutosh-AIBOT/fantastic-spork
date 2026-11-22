@@ -1,0 +1,7 @@
+{
+  "name": "JD.com results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JD.com results earnings",
+  "use": "English news articles about \"JD.com results earnings\", newest first (GDELT)"
+}

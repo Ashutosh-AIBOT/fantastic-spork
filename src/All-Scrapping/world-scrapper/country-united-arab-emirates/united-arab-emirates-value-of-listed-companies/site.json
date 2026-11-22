@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:CM.MKT.LCAP.CD",
+  "use": "United Arab Emirates: value of listed companies, World Bank (latest years)"
+}

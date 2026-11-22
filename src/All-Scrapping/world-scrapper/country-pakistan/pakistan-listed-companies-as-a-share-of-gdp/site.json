@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:CM.MKT.LCAP.GD.ZS",
+  "use": "Pakistan: listed companies as a share of GDP, World Bank (latest years)"
+}

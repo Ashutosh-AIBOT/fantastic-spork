@@ -1,0 +1,7 @@
+{
+  "name": "South Africa renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa renewable energy",
+  "use": "English news articles about \"South Africa renewable energy\", newest first (GDELT)"
+}

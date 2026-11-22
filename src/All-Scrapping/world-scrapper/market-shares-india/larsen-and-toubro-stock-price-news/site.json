@@ -1,0 +1,7 @@
+{
+  "name": "Larsen and Toubro stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Larsen and Toubro stock price",
+  "use": "English news articles about \"Larsen and Toubro stock price\", newest first (GDELT)"
+}

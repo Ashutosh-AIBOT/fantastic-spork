@@ -1,0 +1,7 @@
+{
+  "name": "Spain: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SE.TER.ENRR",
+  "use": "Spain: university enrolment, World Bank (latest years)"
+}

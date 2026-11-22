@@ -1,0 +1,7 @@
+{
+  "name": "Singapore budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore budget",
+  "use": "English news articles about \"Singapore budget\", newest first (GDELT)"
+}

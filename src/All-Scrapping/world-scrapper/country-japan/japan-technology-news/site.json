@@ -1,0 +1,7 @@
+{
+  "name": "Japan technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan technology",
+  "use": "English news articles about \"Japan technology\", newest first (GDELT)"
+}

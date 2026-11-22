@@ -1,0 +1,7 @@
+{
+  "name": "Japan exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan exam results",
+  "use": "English news articles about \"Japan exam results\", newest first (GDELT)"
+}

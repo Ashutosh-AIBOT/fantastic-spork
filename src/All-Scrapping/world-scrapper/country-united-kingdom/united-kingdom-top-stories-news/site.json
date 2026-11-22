@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom top stories: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom top stories",
+  "use": "English news articles about \"United Kingdom top stories\", newest first (GDELT)"
+}

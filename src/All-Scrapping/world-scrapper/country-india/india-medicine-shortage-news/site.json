@@ -1,0 +1,7 @@
+{
+  "name": "India medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India medicine shortage",
+  "use": "English news articles about \"India medicine shortage\", newest first (GDELT)"
+}

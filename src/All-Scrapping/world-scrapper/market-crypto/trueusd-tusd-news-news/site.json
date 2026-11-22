@@ -1,0 +1,7 @@
+{
+  "name": "TrueUSD TUSD news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TrueUSD TUSD news",
+  "use": "English news articles about \"TrueUSD TUSD news\", newest first (GDELT)"
+}

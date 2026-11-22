@@ -1,0 +1,7 @@
+{
+  "name": "Australia: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:IT.CEL.SETS.P2",
+  "use": "Australia: mobile phones per 100 people, World Bank (latest years)"
+}

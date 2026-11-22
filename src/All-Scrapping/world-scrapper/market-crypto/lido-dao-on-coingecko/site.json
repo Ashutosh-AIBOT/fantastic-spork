@@ -1,0 +1,7 @@
+{
+  "name": "Lido DAO on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Lido%20DAO",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

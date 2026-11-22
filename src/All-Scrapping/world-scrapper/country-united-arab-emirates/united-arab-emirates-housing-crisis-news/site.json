@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates housing crisis",
+  "use": "English news articles about \"United Arab Emirates housing crisis\", newest first (GDELT)"
+}

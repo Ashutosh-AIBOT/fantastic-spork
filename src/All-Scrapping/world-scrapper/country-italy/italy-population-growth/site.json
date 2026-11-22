@@ -1,0 +1,7 @@
+{
+  "name": "Italy: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SP.POP.GROW",
+  "use": "Italy: population growth, World Bank (latest years)"
+}

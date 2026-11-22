@@ -1,0 +1,7 @@
+{
+  "name": "South Korea tech startups: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea tech startups",
+  "use": "English news articles about \"South Korea tech startups\", newest first (GDELT)"
+}

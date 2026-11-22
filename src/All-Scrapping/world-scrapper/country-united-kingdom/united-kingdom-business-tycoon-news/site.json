@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom business tycoon",
+  "use": "English news articles about \"United Kingdom business tycoon\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea housing crisis",
+  "use": "English news articles about \"South Korea housing crisis\", newest first (GDELT)"
+}

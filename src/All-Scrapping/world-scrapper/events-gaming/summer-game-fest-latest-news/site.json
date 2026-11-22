@@ -1,0 +1,7 @@
+{
+  "name": "Summer Game Fest: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Summer Game Fest",
+  "use": "English news articles about \"Summer Game Fest\", newest first (GDELT)"
+}

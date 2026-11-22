@@ -1,0 +1,7 @@
+{
+  "name": "Singapore students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore students",
+  "use": "English news articles about \"Singapore students\", newest first (GDELT)"
+}

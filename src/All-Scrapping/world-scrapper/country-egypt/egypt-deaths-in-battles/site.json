@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:VC.BTL.DEAT",
+  "use": "Egypt: deaths in battles, World Bank (latest years)"
+}

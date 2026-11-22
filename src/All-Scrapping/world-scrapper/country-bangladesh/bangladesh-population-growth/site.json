@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SP.POP.GROW",
+  "use": "Bangladesh: population growth, World Bank (latest years)"
+}

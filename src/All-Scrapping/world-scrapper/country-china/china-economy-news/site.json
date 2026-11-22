@@ -1,0 +1,7 @@
+{
+  "name": "China economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China economy",
+  "use": "English news articles about \"China economy\", newest first (GDELT)"
+}

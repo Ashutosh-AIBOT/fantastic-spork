@@ -1,0 +1,7 @@
+{
+  "name": "South Korea power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea power cuts",
+  "use": "English news articles about \"South Korea power cuts\", newest first (GDELT)"
+}

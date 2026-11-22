@@ -1,0 +1,7 @@
+{
+  "name": "Australia IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia IPO",
+  "use": "English news articles about \"Australia IPO\", newest first (GDELT)"
+}

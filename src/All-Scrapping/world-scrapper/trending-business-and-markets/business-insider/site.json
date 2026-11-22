@@ -1,0 +1,7 @@
+{
+  "name": "Business Insider",
+  "url": "https://feeds.businessinsider.com/",
+  "kind": "feed",
+  "ref": "https://feeds.businessinsider.com/custom/all",
+  "use": "Business Insider: the latest posts (feed)"
+}

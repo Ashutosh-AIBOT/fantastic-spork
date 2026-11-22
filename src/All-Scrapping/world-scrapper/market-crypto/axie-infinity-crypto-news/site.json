@@ -1,0 +1,7 @@
+{
+  "name": "Axie Infinity crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Axie Infinity crypto",
+  "use": "English news articles about \"Axie Infinity crypto\", newest first (GDELT)"
+}

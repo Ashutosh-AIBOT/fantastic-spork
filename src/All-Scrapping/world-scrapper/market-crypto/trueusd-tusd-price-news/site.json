@@ -1,0 +1,7 @@
+{
+  "name": "TrueUSD TUSD price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TrueUSD TUSD price",
+  "use": "English news articles about \"TrueUSD TUSD price\", newest first (GDELT)"
+}

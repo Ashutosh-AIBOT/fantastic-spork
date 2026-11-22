@@ -1,0 +1,7 @@
+{
+  "name": "Saudi National Bank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi National Bank shares",
+  "use": "English news articles about \"Saudi National Bank shares\", newest first (GDELT)"
+}

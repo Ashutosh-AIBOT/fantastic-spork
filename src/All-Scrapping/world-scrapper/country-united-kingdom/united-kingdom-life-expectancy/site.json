@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SP.DYN.LE00.IN",
+  "use": "United Kingdom: life expectancy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil climate",
+  "use": "English news articles about \"Brazil climate\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada coal",
+  "use": "English news articles about \"Canada coal\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:NY.GDP.PCAP.CD",
+  "use": "Russia: GDP per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Alibaba results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alibaba results earnings",
+  "use": "English news articles about \"Alibaba results earnings\", newest first (GDELT)"
+}

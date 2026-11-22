@@ -1,0 +1,7 @@
+{
+  "name": "Russia: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:AG.LND.FRST.ZS",
+  "use": "Russia: forest area, World Bank (latest years)"
+}

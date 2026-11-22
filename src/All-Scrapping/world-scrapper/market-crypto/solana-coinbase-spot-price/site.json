@@ -1,0 +1,7 @@
+{
+  "name": "Solana: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/solana",
+  "kind": "api",
+  "ref": "spot:SOL",
+  "use": "SOL in US dollars on Coinbase"
+}

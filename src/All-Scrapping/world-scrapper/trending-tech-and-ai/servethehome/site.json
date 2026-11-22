@@ -1,0 +1,7 @@
+{
+  "name": "ServeTheHome",
+  "url": "https://www.servethehome.com/",
+  "kind": "feed",
+  "ref": "https://www.servethehome.com/feed/",
+  "use": "ServeTheHome: the latest posts (feed)"
+}

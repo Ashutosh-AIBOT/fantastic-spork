@@ -1,0 +1,7 @@
+{
+  "name": "China: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.POP.65UP.TO.ZS",
+  "use": "China: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom population",
+  "use": "English news articles about \"United Kingdom population\", newest first (GDELT)"
+}

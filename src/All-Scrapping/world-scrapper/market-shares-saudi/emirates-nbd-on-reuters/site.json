@@ -1,0 +1,7 @@
+{
+  "name": "Emirates NBD on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Emirates%20NBD",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

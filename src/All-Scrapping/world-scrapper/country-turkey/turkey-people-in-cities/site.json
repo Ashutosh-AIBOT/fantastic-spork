@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.URB.TOTL.IN.ZS",
+  "use": "Turkey: people in cities, World Bank (latest years)"
+}

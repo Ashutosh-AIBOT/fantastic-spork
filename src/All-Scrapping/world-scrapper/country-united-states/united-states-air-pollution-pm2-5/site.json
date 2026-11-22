@@ -1,0 +1,7 @@
+{
+  "name": "United States: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:EN.ATM.PM25.MC.M3",
+  "use": "United States: air pollution (PM2.5), World Bank (latest years)"
+}

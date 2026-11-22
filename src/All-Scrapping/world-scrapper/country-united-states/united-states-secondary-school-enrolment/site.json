@@ -1,0 +1,7 @@
+{
+  "name": "United States: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SE.SEC.ENRR",
+  "use": "United States: secondary school enrolment, World Bank (latest years)"
+}

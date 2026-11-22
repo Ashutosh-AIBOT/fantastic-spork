@@ -1,0 +1,7 @@
+{
+  "name": "GSK results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GSK results earnings",
+  "use": "English news articles about \"GSK results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: java",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:java",
+  "use": "Upcoming java conferences with dates, city and call for papers (public tech-conferences data)"
+}

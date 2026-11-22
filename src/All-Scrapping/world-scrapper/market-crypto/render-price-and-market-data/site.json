@@ -1,0 +1,7 @@
+{
+  "name": "Render: price and market data",
+  "url": "https://coinpaprika.com/coin/rndr-render-token/",
+  "kind": "api",
+  "ref": "coin:rndr-render-token",
+  "use": "Render: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

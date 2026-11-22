@@ -1,0 +1,7 @@
+{
+  "name": "Brazil festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil festival",
+  "use": "English news articles about \"Brazil festival\", newest first (GDELT)"
+}

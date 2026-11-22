@@ -1,0 +1,7 @@
+{
+  "name": "RBI repo rate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:RBI repo rate",
+  "use": "English news articles about \"RBI repo rate\", newest first (GDELT)"
+}

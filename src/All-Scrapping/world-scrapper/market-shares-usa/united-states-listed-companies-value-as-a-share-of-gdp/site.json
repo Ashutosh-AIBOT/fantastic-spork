@@ -1,0 +1,7 @@
+{
+  "name": "United States: listed companies value as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:CM.MKT.LCAP.GD.ZS",
+  "use": "United States, World Bank: listed companies value as a share of GDP"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Monero XMR news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Monero XMR news",
+  "use": "English news articles about \"Monero XMR news\", newest first (GDELT)"
+}

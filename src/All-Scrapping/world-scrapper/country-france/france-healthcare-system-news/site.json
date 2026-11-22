@@ -1,0 +1,7 @@
+{
+  "name": "France healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France healthcare system",
+  "use": "English news articles about \"France healthcare system\", newest first (GDELT)"
+}

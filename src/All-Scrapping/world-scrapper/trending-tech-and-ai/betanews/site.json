@@ -1,0 +1,7 @@
+{
+  "name": "BetaNews",
+  "url": "https://betanews.com/",
+  "kind": "feed",
+  "ref": "https://betanews.com/feed/",
+  "use": "BetaNews: the latest posts (feed)"
+}

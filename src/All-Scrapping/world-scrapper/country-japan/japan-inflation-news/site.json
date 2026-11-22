@@ -1,0 +1,7 @@
+{
+  "name": "Japan inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan inflation",
+  "use": "English news articles about \"Japan inflation\", newest first (GDELT)"
+}

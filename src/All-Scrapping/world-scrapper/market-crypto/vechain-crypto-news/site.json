@@ -1,0 +1,7 @@
+{
+  "name": "VeChain crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:VeChain crypto",
+  "use": "English news articles about \"VeChain crypto\", newest first (GDELT)"
+}

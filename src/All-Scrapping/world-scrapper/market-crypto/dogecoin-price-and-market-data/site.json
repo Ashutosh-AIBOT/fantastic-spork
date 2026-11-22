@@ -1,0 +1,7 @@
+{
+  "name": "Dogecoin: price and market data",
+  "url": "https://coinpaprika.com/coin/doge-dogecoin/",
+  "kind": "api",
+  "ref": "coin:doge-dogecoin",
+  "use": "Dogecoin: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

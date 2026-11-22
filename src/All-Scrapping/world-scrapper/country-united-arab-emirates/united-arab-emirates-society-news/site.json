@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates society",
+  "use": "English news articles about \"United Arab Emirates society\", newest first (GDELT)"
+}

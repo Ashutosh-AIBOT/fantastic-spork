@@ -1,0 +1,7 @@
+{
+  "name": "Lufthansa shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lufthansa shares",
+  "use": "English news articles about \"Lufthansa shares\", newest first (GDELT)"
+}

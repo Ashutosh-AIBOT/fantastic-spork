@@ -1,0 +1,7 @@
+{
+  "name": "Japan robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan robbery theft",
+  "use": "English news articles about \"Japan robbery theft\", newest first (GDELT)"
+}

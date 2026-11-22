@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine university: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine university",
+  "use": "English news articles about \"Ukraine university\", newest first (GDELT)"
+}

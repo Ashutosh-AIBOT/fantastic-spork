@@ -1,0 +1,7 @@
+{
+  "name": "China culture, sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China culture, sports",
+  "use": "English news articles about \"China culture, sports\", newest first (GDELT)"
+}

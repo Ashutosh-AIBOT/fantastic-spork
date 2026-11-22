@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates exports",
+  "use": "English news articles about \"United Arab Emirates exports\", newest first (GDELT)"
+}

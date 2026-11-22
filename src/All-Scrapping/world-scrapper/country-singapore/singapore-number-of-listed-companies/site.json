@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:CM.MKT.LDOM.NO",
+  "use": "Singapore: number of listed companies, World Bank (latest years)"
+}

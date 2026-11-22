@@ -1,0 +1,7 @@
+{
+  "name": "Web Summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Web Summit",
+  "use": "English news articles about \"Web Summit\", newest first (GDELT)"
+}

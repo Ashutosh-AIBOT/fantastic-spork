@@ -1,0 +1,7 @@
+{
+  "name": "Italy news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy news today",
+  "use": "English news articles about \"Italy news today\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:VC.IHR.PSRC.P5",
+  "use": "Brazil: murders per 100,000 people, World Bank (latest years)"
+}

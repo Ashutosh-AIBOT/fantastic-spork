@@ -1,0 +1,7 @@
+{
+  "name": "Spain cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain cinema",
+  "use": "English news articles about \"Spain cinema\", newest first (GDELT)"
+}

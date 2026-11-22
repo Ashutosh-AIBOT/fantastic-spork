@@ -1,0 +1,7 @@
+{
+  "name": "South Africa air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa air pollution",
+  "use": "English news articles about \"South Africa air pollution\", newest first (GDELT)"
+}

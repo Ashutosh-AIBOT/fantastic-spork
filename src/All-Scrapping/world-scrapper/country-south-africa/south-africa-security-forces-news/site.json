@@ -1,0 +1,7 @@
+{
+  "name": "South Africa security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa security forces",
+  "use": "English news articles about \"South Africa security forces\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:VC.IHR.PSRC.P5",
+  "use": "Russia: murders per 100,000 people, World Bank (latest years)"
+}

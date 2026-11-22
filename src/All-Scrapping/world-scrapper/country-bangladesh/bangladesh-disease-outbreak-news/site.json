@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh disease outbreak",
+  "use": "English news articles about \"Bangladesh disease outbreak\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: python",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:python",
+  "use": "Upcoming python conferences with dates, city and call for papers (public tech-conferences data)"
+}

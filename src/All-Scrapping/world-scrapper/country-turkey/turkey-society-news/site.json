@@ -1,0 +1,7 @@
+{
+  "name": "Turkey society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey society",
+  "use": "English news articles about \"Turkey society\", newest first (GDELT)"
+}

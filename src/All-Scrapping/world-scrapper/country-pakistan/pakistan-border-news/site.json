@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan border",
+  "use": "English news articles about \"Pakistan border\", newest first (GDELT)"
+}

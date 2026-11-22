@@ -1,0 +1,7 @@
+{
+  "name": "Coinbase results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coinbase results earnings",
+  "use": "English news articles about \"Coinbase results earnings\", newest first (GDELT)"
+}

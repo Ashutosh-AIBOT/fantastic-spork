@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates security forces",
+  "use": "English news articles about \"United Arab Emirates security forces\", newest first (GDELT)"
+}

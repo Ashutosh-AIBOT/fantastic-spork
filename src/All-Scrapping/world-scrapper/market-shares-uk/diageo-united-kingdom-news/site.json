@@ -1,0 +1,7 @@
+{
+  "name": "Diageo United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Diageo United Kingdom",
+  "use": "English news articles about \"Diageo United Kingdom\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada foreign policy",
+  "use": "English news articles about \"Canada foreign policy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: refugees",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:refugees",
+  "use": "English news articles about \"refugees\", newest first (GDELT)"
+}

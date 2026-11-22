@@ -1,0 +1,7 @@
+{
+  "name": "Singapore medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore medicine shortage",
+  "use": "English news articles about \"Singapore medicine shortage\", newest first (GDELT)"
+}

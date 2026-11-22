@@ -1,0 +1,7 @@
+{
+  "name": "France stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France stock market",
+  "use": "English news articles about \"France stock market\", newest first (GDELT)"
+}

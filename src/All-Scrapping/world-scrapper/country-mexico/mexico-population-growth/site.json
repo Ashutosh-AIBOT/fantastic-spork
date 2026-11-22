@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.POP.GROW",
+  "use": "Mexico: population growth, World Bank (latest years)"
+}

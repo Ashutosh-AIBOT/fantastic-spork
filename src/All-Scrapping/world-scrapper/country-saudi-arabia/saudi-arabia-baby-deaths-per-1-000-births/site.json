@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SP.DYN.IMRT.IN",
+  "use": "Saudi Arabia: baby deaths per 1,000 births, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SI.POV.GINI",
+  "use": "Indonesia: inequality (Gini index), World Bank (latest years)"
+}

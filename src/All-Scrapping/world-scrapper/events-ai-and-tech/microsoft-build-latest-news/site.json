@@ -1,0 +1,7 @@
+{
+  "name": "Microsoft Build: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Microsoft Build",
+  "use": "English news articles about \"Microsoft Build\", newest first (GDELT)"
+}

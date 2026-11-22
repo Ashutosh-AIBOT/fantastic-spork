@@ -1,0 +1,7 @@
+{
+  "name": "Russia exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia exam results",
+  "use": "English news articles about \"Russia exam results\", newest first (GDELT)"
+}

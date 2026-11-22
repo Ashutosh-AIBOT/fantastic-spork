@@ -1,0 +1,7 @@
+{
+  "name": "Singapore war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore war",
+  "use": "English news articles about \"Singapore war\", newest first (GDELT)"
+}

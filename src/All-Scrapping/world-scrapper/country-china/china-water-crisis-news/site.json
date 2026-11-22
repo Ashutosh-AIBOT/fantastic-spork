@@ -1,0 +1,7 @@
+{
+  "name": "China water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China water crisis",
+  "use": "English news articles about \"China water crisis\", newest first (GDELT)"
+}

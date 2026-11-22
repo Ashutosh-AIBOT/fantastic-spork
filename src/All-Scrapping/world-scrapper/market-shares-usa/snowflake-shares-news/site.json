@@ -1,0 +1,7 @@
+{
+  "name": "Snowflake shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Snowflake shares",
+  "use": "English news articles about \"Snowflake shares\", newest first (GDELT)"
+}

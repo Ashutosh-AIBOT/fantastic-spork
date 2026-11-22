@@ -1,0 +1,7 @@
+{
+  "name": "NPR Technology",
+  "url": "https://feeds.npr.org/",
+  "kind": "feed",
+  "ref": "https://feeds.npr.org/1019/rss.xml",
+  "use": "NPR Technology: the latest posts (feed)"
+}

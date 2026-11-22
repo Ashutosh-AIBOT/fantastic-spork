@@ -1,0 +1,7 @@
+{
+  "name": "EUR to HKD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:HKD",
+  "use": "1 EUR in HKD, European Central Bank reference rate (daily)"
+}

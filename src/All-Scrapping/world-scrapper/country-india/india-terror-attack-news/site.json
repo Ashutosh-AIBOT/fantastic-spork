@@ -1,0 +1,7 @@
+{
+  "name": "India terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India terror attack",
+  "use": "English news articles about \"India terror attack\", newest first (GDELT)"
+}

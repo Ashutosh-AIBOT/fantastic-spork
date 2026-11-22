@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:MS.MIL.XPND.CD",
+  "use": "Nigeria: military spending, World Bank (latest years)"
+}

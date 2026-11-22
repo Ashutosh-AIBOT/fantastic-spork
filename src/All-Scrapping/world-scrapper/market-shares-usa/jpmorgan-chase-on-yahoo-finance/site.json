@@ -1,0 +1,7 @@
+{
+  "name": "JPMorgan Chase on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/JPM",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada music",
+  "use": "English news articles about \"Canada music\", newest first (GDELT)"
+}

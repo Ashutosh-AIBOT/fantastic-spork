@@ -1,0 +1,7 @@
+{
+  "name": "ICBC results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ICBC results earnings",
+  "use": "English news articles about \"ICBC results earnings\", newest first (GDELT)"
+}

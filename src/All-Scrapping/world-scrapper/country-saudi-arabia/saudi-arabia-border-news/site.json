@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia border",
+  "use": "English news articles about \"Saudi Arabia border\", newest first (GDELT)"
+}

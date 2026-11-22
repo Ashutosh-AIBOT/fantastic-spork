@@ -1,0 +1,7 @@
+{
+  "name": "South Korea police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea police arrest",
+  "use": "English news articles about \"South Korea police arrest\", newest first (GDELT)"
+}

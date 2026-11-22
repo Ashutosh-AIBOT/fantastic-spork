@@ -1,0 +1,7 @@
+{
+  "name": "Aptos crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Aptos crypto",
+  "use": "English news articles about \"Aptos crypto\", newest first (GDELT)"
+}

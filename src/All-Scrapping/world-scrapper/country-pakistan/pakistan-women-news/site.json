@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan women",
+  "use": "English news articles about \"Pakistan women\", newest first (GDELT)"
+}

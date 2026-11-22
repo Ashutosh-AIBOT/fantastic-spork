@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:IC.TAX.TOTL.CP.ZS",
+  "use": "United Arab Emirates: total tax rate of companies, World Bank (latest years)"
+}

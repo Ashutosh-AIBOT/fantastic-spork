@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:TX.VAL.TECH.MF.ZS",
+  "use": "Turkey: high-technology exports, World Bank (latest years)"
+}

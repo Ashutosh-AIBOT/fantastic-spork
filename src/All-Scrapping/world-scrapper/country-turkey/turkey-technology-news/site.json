@@ -1,0 +1,7 @@
+{
+  "name": "Turkey technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey technology",
+  "use": "English news articles about \"Turkey technology\", newest first (GDELT)"
+}

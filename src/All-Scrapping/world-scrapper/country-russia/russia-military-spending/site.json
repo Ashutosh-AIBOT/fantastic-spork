@@ -1,0 +1,7 @@
+{
+  "name": "Russia: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:MS.MIL.XPND.CD",
+  "use": "Russia: military spending, World Bank (latest years)"
+}

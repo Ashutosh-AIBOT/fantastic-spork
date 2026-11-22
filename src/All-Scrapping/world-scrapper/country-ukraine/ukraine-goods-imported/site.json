@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:TM.VAL.MRCH.CD.WT",
+  "use": "Ukraine: goods imported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:VC.IDP.NWCV",
+  "use": "Pakistan: people displaced by conflict, World Bank (latest years)"
+}

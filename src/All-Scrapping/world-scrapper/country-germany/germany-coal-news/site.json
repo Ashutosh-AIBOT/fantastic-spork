@@ -1,0 +1,7 @@
+{
+  "name": "Germany coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany coal",
+  "use": "English news articles about \"Germany coal\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "EUR exchange rate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:EUR exchange rate",
+  "use": "English news articles about \"EUR exchange rate\", newest first (GDELT)"
+}

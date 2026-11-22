@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands air pollution",
+  "use": "English news articles about \"Netherlands air pollution\", newest first (GDELT)"
+}

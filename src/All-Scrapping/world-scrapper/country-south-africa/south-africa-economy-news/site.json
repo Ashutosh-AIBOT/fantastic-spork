@@ -1,0 +1,7 @@
+{
+  "name": "South Africa economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa economy",
+  "use": "English news articles about \"South Africa economy\", newest first (GDELT)"
+}

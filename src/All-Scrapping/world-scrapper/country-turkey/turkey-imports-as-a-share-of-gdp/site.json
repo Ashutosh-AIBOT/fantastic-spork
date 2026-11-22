@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:NE.IMP.GNFS.ZS",
+  "use": "Turkey: imports as a share of GDP, World Bank (latest years)"
+}

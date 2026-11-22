@@ -1,0 +1,7 @@
+{
+  "name": "copper price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:copper price",
+  "use": "English news articles about \"copper price\", newest first (GDELT)"
+}

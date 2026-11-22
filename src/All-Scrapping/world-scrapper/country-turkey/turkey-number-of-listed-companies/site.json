@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:CM.MKT.LDOM.NO",
+  "use": "Turkey: number of listed companies, World Bank (latest years)"
+}

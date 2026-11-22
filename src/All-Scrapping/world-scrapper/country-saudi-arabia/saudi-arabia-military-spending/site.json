@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:MS.MIL.XPND.CD",
+  "use": "Saudi Arabia: military spending, World Bank (latest years)"
+}

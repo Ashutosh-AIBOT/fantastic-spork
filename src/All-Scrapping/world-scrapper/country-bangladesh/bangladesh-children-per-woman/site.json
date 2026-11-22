@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SP.DYN.TFRT.IN",
+  "use": "Bangladesh: children per woman, World Bank (latest years)"
+}

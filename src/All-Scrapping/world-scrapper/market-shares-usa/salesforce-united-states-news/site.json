@@ -1,0 +1,7 @@
+{
+  "name": "Salesforce United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Salesforce United States",
+  "use": "English news articles about \"Salesforce United States\", newest first (GDELT)"
+}

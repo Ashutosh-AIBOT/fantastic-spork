@@ -1,0 +1,7 @@
+{
+  "name": "Japan: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:EG.FEC.RNEW.ZS",
+  "use": "Japan: renewable share of energy, World Bank (latest years)"
+}

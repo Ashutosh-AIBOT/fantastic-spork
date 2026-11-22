@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Bank stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Bank stock price",
+  "use": "English news articles about \"Deutsche Bank stock price\", newest first (GDELT)"
+}

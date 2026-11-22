@@ -1,0 +1,7 @@
+{
+  "name": "Optimism on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Optimism",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

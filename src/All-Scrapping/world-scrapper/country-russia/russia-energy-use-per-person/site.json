@@ -1,0 +1,7 @@
+{
+  "name": "Russia: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:EG.USE.PCAP.KG.OE",
+  "use": "Russia: energy use per person, World Bank (latest years)"
+}

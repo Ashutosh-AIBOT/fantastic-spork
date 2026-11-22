@@ -1,0 +1,7 @@
+{
+  "name": "gold price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:gold price",
+  "use": "English news articles about \"gold price\", newest first (GDELT)"
+}

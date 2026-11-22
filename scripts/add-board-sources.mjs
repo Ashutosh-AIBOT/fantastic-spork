@@ -11,6 +11,10 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { JOB_WORKSPACES } from './data/world-jobs.mjs'
 import { LEAD_WORKSPACES } from './data/world-leads.mjs'
+import { TRENDING_WORKSPACES } from './data/world-trending.mjs'
+import { EVENTS_WORKSPACES } from './data/world-events.mjs'
+import { MARKET_WORKSPACES } from './data/world-market.mjs'
+import { COUNTRY_WORKSPACES } from './data/world-country-news.mjs'
 import { slug } from './gen-all-scrapping.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -19,6 +23,10 @@ const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const hostOf = (u) => new URL(u).hostname.toLowerCase().replace(/^www\./, '')
 export const BOARDS = {
   jobs: { prefix: 'jb', base: 3000, workspaces: JOB_WORKSPACES, latest: '1. Latest jobs', links: '2. Website and links', file: 'resources/world-jobs.json', times: { api: 24, feed: 24, ats: 8 } },
+  trending: { prefix: 'tr', base: 5000, workspaces: TRENDING_WORKSPACES, latest: '1. Latest', links: '2. Links', file: 'resources/world-trending.json', times: { api: 24, feed: 24, ats: 8 } },
+  events: { prefix: 'es', base: 6000, workspaces: EVENTS_WORKSPACES, latest: '1. Latest', links: '2. Links', file: 'resources/world-events.json', times: { api: 6, feed: 6, ats: 6 } },
+  market: { prefix: 'mk', base: 7000, workspaces: MARKET_WORKSPACES, latest: '1. Latest', links: '2. Links', file: 'resources/world-market.json', times: { api: 24, feed: 24, ats: 8 } },
+  'country-news': { prefix: 'cn', base: 8000, workspaces: COUNTRY_WORKSPACES, latest: '1. Latest', links: '2. Links', file: 'resources/world-country-news.json', times: { api: 4, feed: 24, ats: 4 } },
   leads: { prefix: 'ld', base: 4000, workspaces: LEAD_WORKSPACES, latest: '1. Latest leads', links: '2. Website and links', file: 'resources/world-leads.json', times: { api: 12, feed: 6, ats: 6 } }
 }
 
@@ -38,7 +46,7 @@ export function sitesOf(board, s) {
 /** A website of the new model: { id, name, url, use, host, status, hint } (a link-only website is status 'tool'). */
 export function siteRecord(board, s) {
   const b = BOARDS[board]; const id = `${b.prefix}-${slug(s.name, 60)}`; const reads = s.kind !== 'link'
-  const hint = reads ? { note: s.use, schedule: { timesPerDay: b.times[s.kind] ?? 6, windowStartHour: 0, windowEndHour: 24 }, ...(/^https?:/.test(s.ref) ? { feedUrl: s.ref } : {}) } : { reason: s.use }
+  const hint = reads ? { note: s.use, schedule: { timesPerDay: s.perDay ?? b.times[s.kind] ?? 6, windowStartHour: 0, windowEndHour: 24 }, ...(/^https?:/.test(s.ref) ? { feedUrl: s.ref } : {}) } : { reason: s.use }
   return { id, name: s.name, url: s.url, use: s.use, section: '', host: hostOf(s.url), status: reads ? 'pending' : 'tool', hint, feed: /^https?:/.test(s.ref) }
 }
 const sectionNo = (section) => Number(/^\d+/.exec(section)?.[0] ?? 0)
@@ -52,7 +60,7 @@ export function collect(board) {
       for (const pr of w.profiles) {
         const sl = slug(pr.name, 60); if (seen.has(sl)) continue; seen.add(sl); const domain = b.base + n++
         const cards = pr.cards.map((c) => ({ section: c.section, sites: [...new Map(c.sites.map((x) => [slug(x.name, 60), x])).values()] }))
-        for (const c of cards) for (const x of c.sites) { const k = slug(x.name, 60); if (people[k] && people[k].url !== x.url) throw new Error(`two websites share the id ${b.prefix}-${k}: ${people[k].url} and ${x.url}`); people[k] ??= { name: x.name, kind: x.kind, ref: x.ref, url: x.url } }
+        for (const c of cards) for (const x of c.sites) { const k = slug(x.name, 60); if (people[k] && (people[k].url !== x.url || people[k].kind !== x.kind || people[k].ref !== x.ref)) throw new Error(`two websites share the id ${b.prefix}-${k}: ${people[k].kind} ${people[k].url} and ${x.kind} ${x.url}`); people[k] ??= { name: x.name, kind: x.kind, ref: x.ref, url: x.url } }
         list.push({ slug: sl, name: pr.name, role: pr.role, country: '', domain, cards })
       }
     } else for (const s of w.sites) { const sl = slug(s.name, 60); if (seen.has(sl)) continue; seen.add(sl); const domain = b.base + n++; people[sl] = { name: s.name, kind: s.kind, ref: s.ref, url: s.url }; list.push({ slug: sl, name: s.name, role: s.use, country: '', domain, site: s }) }

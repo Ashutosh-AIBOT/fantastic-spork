@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:MS.MIL.MPRT.KD",
+  "use": "South Africa: arms imports, World Bank (latest years)"
+}

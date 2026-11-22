@@ -1,0 +1,7 @@
+{
+  "name": "Canada: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:TX.VAL.FUEL.ZS.UN",
+  "use": "Canada: fuel share of exports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pidilite Industries stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pidilite Industries stock price",
+  "use": "English news articles about \"Pidilite Industries stock price\", newest first (GDELT)"
+}

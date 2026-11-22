@@ -1,0 +1,7 @@
+{
+  "name": "Wired: AI",
+  "url": "https://www.wired.com/",
+  "kind": "feed",
+  "ref": "https://www.wired.com/feed/tag/ai/latest/rss",
+  "use": "Wired: AI: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil taxes",
+  "use": "English news articles about \"Brazil taxes\", newest first (GDELT)"
+}

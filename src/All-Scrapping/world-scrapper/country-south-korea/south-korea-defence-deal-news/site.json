@@ -1,0 +1,7 @@
+{
+  "name": "South Korea defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea defence deal",
+  "use": "English news articles about \"South Korea defence deal\", newest first (GDELT)"
+}

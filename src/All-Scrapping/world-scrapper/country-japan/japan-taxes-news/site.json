@@ -1,0 +1,7 @@
+{
+  "name": "Japan taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan taxes",
+  "use": "English news articles about \"Japan taxes\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada news today",
+  "use": "English news articles about \"Canada news today\", newest first (GDELT)"
+}

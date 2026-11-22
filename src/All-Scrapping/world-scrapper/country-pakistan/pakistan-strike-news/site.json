@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan strike",
+  "use": "English news articles about \"Pakistan strike\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: oil price",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:oil price",
+  "use": "English news articles about \"oil price\", newest first (GDELT)"
+}

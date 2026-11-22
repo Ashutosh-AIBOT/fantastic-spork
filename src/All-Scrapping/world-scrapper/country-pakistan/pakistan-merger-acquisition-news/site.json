@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan merger acquisition",
+  "use": "English news articles about \"Pakistan merger acquisition\", newest first (GDELT)"
+}

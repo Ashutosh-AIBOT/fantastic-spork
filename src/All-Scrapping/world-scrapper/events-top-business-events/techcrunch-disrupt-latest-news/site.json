@@ -1,0 +1,7 @@
+{
+  "name": "TechCrunch Disrupt: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TechCrunch Disrupt",
+  "use": "English news articles about \"TechCrunch Disrupt\", newest first (GDELT)"
+}

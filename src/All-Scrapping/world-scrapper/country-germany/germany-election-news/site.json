@@ -1,0 +1,7 @@
+{
+  "name": "Germany election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany election",
+  "use": "English news articles about \"Germany election\", newest first (GDELT)"
+}

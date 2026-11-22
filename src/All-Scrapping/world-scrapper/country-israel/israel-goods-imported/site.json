@@ -1,0 +1,7 @@
+{
+  "name": "Israel: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:TM.VAL.MRCH.CD.WT",
+  "use": "Israel: goods imported, World Bank (latest years)"
+}

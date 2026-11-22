@@ -1,0 +1,7 @@
+{
+  "name": "Australia: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SH.STA.SMSS.ZS",
+  "use": "Australia: people with safe sanitation, World Bank (latest years)"
+}

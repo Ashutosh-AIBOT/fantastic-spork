@@ -1,0 +1,7 @@
+{
+  "name": "India wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India wages",
+  "use": "English news articles about \"India wages\", newest first (GDELT)"
+}

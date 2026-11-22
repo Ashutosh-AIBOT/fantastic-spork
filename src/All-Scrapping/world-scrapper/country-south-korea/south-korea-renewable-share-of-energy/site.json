@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:EG.FEC.RNEW.ZS",
+  "use": "South Korea: renewable share of energy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.POP.SCIE.RD.P6",
+  "use": "Russia: researchers per million people, World Bank (latest years)"
+}

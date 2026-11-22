@@ -1,0 +1,7 @@
+{
+  "name": "Italy trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy trade deficit",
+  "use": "English news articles about \"Italy trade deficit\", newest first (GDELT)"
+}

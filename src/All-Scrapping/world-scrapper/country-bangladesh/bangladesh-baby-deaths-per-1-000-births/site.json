@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SP.DYN.IMRT.IN",
+  "use": "Bangladesh: baby deaths per 1,000 births, World Bank (latest years)"
+}

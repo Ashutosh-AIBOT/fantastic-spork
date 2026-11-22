@@ -1,0 +1,7 @@
+{
+  "name": "South Korea robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea robbery theft",
+  "use": "English news articles about \"South Korea robbery theft\", newest first (GDELT)"
+}

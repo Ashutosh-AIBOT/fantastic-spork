@@ -1,0 +1,7 @@
+{
+  "name": "Russia: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SE.TER.ENRR",
+  "use": "Russia: university enrolment, World Bank (latest years)"
+}

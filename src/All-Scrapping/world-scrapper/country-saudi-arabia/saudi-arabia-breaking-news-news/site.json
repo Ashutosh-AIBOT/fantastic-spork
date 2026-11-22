@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia breaking news",
+  "use": "English news articles about \"Saudi Arabia breaking news\", newest first (GDELT)"
+}

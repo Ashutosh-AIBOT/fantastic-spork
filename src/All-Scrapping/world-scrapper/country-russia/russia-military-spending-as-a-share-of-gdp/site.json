@@ -1,0 +1,7 @@
+{
+  "name": "Russia: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:MS.MIL.XPND.GD.ZS",
+  "use": "Russia: military spending as a share of GDP, World Bank (latest years)"
+}

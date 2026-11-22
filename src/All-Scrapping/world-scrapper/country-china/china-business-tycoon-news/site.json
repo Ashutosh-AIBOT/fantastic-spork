@@ -1,0 +1,7 @@
+{
+  "name": "China business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China business tycoon",
+  "use": "English news articles about \"China business tycoon\", newest first (GDELT)"
+}

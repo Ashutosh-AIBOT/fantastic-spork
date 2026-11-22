@@ -1,0 +1,7 @@
+{
+  "name": "China fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China fuel shortage",
+  "use": "English news articles about \"China fuel shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy society",
+  "use": "English news articles about \"Italy society\", newest first (GDELT)"
+}

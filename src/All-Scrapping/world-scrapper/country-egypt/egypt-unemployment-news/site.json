@@ -1,0 +1,7 @@
+{
+  "name": "Egypt unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt unemployment",
+  "use": "English news articles about \"Egypt unemployment\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea vaccine",
+  "use": "English news articles about \"South Korea vaccine\", newest first (GDELT)"
+}

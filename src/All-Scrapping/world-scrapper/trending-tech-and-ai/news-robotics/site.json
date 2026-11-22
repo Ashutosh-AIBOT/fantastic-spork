@@ -1,0 +1,7 @@
+{
+  "name": "News: robotics",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:robotics",
+  "use": "English news articles about \"robotics\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mobile World Congress: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mobile World Congress",
+  "use": "English news articles about \"Mobile World Congress\", newest first (GDELT)"
+}

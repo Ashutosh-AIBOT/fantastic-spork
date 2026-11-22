@@ -1,0 +1,7 @@
+{
+  "name": "BAIR Blog",
+  "url": "https://bair.berkeley.edu/",
+  "kind": "feed",
+  "ref": "https://bair.berkeley.edu/blog/feed.xml",
+  "use": "BAIR Blog: the latest posts (feed)"
+}

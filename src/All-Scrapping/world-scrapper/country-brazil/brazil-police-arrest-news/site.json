@@ -1,0 +1,7 @@
+{
+  "name": "Brazil police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil police arrest",
+  "use": "English news articles about \"Brazil police arrest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SoFi shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SoFi shares",
+  "use": "English news articles about \"SoFi shares\", newest first (GDELT)"
+}

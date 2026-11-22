@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SE.SEC.ENRR",
+  "use": "Turkey: secondary school enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany medicine drugs",
+  "use": "English news articles about \"Germany medicine drugs\", newest first (GDELT)"
+}

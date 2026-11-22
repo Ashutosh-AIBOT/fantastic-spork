@@ -1,0 +1,7 @@
+{
+  "name": "Bharat Electronics India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bharat Electronics India",
+  "use": "English news articles about \"Bharat Electronics India\", newest first (GDELT)"
+}

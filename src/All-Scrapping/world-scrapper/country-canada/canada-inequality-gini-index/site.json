@@ -1,0 +1,7 @@
+{
+  "name": "Canada: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SI.POV.GINI",
+  "use": "Canada: inequality (Gini index), World Bank (latest years)"
+}

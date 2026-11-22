@@ -1,0 +1,7 @@
+{
+  "name": "Japan diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan diplomacy",
+  "use": "English news articles about \"Japan diplomacy\", newest first (GDELT)"
+}

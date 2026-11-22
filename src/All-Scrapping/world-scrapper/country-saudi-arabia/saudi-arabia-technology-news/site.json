@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia technology: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia technology",
+  "use": "English news articles about \"Saudi Arabia technology\", newest first (GDELT)"
+}

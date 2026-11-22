@@ -1,0 +1,7 @@
+{
+  "name": "Yes Bank India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Yes Bank India",
+  "use": "English news articles about \"Yes Bank India\", newest first (GDELT)"
+}

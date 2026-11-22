@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:NY.GNP.PCAP.CD",
+  "use": "Saudi Arabia: income per person, World Bank (latest years)"
+}

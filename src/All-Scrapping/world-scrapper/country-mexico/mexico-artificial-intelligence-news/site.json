@@ -1,0 +1,7 @@
+{
+  "name": "Mexico artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico artificial intelligence",
+  "use": "English news articles about \"Mexico artificial intelligence\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Aldrees Petroleum shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Aldrees Petroleum shares",
+  "use": "English news articles about \"Aldrees Petroleum shares\", newest first (GDELT)"
+}

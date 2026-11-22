@@ -1,0 +1,7 @@
+{
+  "name": "GBP to CAD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:CAD",
+  "use": "1 GBP in CAD, European Central Bank reference rate (daily)"
+}

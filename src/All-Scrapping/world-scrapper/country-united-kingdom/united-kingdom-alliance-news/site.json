@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom alliance",
+  "use": "English news articles about \"United Kingdom alliance\", newest first (GDELT)"
+}

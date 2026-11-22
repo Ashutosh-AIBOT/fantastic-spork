@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine billionaires",
+  "use": "English news articles about \"Ukraine billionaires\", newest first (GDELT)"
+}

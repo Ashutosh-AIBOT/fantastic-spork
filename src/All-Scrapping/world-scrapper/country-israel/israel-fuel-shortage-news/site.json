@@ -1,0 +1,7 @@
+{
+  "name": "Israel fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel fuel shortage",
+  "use": "English news articles about \"Israel fuel shortage\", newest first (GDELT)"
+}

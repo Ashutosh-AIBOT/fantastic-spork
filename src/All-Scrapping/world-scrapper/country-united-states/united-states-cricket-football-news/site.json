@@ -1,0 +1,7 @@
+{
+  "name": "United States cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States cricket football",
+  "use": "English news articles about \"United States cricket football\", newest first (GDELT)"
+}

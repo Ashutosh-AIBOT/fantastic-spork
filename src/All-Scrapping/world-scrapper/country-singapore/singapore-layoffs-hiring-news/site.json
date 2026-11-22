@@ -1,0 +1,7 @@
+{
+  "name": "Singapore layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore layoffs hiring",
+  "use": "English news articles about \"Singapore layoffs hiring\", newest first (GDELT)"
+}

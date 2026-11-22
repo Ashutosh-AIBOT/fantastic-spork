@@ -1,0 +1,7 @@
+{
+  "name": "Israel war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel war",
+  "use": "English news articles about \"Israel war\", newest first (GDELT)"
+}

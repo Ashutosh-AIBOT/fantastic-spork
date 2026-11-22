@@ -1,0 +1,7 @@
+{
+  "name": "France: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SE.ADT.LITR.ZS",
+  "use": "France: adults who can read, World Bank (latest years)"
+}

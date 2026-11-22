@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:FP.CPI.TOTL.ZG",
+  "use": "United Kingdom: inflation, World Bank (latest years)"
+}

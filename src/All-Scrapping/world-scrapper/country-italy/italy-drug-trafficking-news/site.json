@@ -1,0 +1,7 @@
+{
+  "name": "Italy drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy drug trafficking",
+  "use": "English news articles about \"Italy drug trafficking\", newest first (GDELT)"
+}

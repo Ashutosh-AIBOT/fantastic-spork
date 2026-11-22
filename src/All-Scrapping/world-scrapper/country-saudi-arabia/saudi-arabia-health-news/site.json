@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia health",
+  "use": "English news articles about \"Saudi Arabia health\", newest first (GDELT)"
+}

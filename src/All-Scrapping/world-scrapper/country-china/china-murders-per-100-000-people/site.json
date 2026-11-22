@@ -1,0 +1,7 @@
+{
+  "name": "China: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:VC.IHR.PSRC.P5",
+  "use": "China: murders per 100,000 people, World Bank (latest years)"
+}

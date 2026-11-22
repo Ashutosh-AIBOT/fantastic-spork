@@ -1,0 +1,7 @@
+{
+  "name": "United States: yearly change of the S&P Global stock index",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.INDX.ZG?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:CM.MKT.INDX.ZG",
+  "use": "United States, World Bank: yearly change of the S&P Global stock index"
+}

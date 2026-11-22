@@ -1,0 +1,7 @@
+{
+  "name": "Italy cost of living: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy cost of living",
+  "use": "English news articles about \"Italy cost of living\", newest first (GDELT)"
+}

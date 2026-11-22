@@ -1,0 +1,7 @@
+{
+  "name": "GBP to MXN: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:MXN",
+  "use": "1 GBP in MXN, European Central Bank reference rate (daily)"
+}

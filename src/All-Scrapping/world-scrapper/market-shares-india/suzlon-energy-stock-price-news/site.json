@@ -1,0 +1,7 @@
+{
+  "name": "Suzlon Energy stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Suzlon Energy stock price",
+  "use": "English news articles about \"Suzlon Energy stock price\", newest first (GDELT)"
+}

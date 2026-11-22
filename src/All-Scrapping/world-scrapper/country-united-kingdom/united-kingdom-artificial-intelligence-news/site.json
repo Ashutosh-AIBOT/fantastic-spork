@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom artificial intelligence",
+  "use": "English news articles about \"United Kingdom artificial intelligence\", newest first (GDELT)"
+}

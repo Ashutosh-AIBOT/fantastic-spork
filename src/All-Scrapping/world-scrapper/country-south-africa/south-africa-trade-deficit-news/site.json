@@ -1,0 +1,7 @@
+{
+  "name": "South Africa trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa trade deficit",
+  "use": "English news articles about \"South Africa trade deficit\", newest first (GDELT)"
+}

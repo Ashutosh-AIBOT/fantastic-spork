@@ -1,0 +1,7 @@
+{
+  "name": "Japan: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:GC.DOD.TOTL.GD.ZS",
+  "use": "Japan: government debt, World Bank (latest years)"
+}

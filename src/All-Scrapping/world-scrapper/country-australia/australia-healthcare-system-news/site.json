@@ -1,0 +1,7 @@
+{
+  "name": "Australia healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia healthcare system",
+  "use": "English news articles about \"Australia healthcare system\", newest first (GDELT)"
+}

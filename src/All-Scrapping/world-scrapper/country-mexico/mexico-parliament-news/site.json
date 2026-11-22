@@ -1,0 +1,7 @@
+{
+  "name": "Mexico parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico parliament",
+  "use": "English news articles about \"Mexico parliament\", newest first (GDELT)"
+}

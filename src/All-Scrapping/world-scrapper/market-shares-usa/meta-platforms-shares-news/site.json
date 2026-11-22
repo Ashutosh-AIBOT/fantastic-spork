@@ -1,0 +1,7 @@
+{
+  "name": "Meta Platforms shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Meta Platforms shares",
+  "use": "English news articles about \"Meta Platforms shares\", newest first (GDELT)"
+}

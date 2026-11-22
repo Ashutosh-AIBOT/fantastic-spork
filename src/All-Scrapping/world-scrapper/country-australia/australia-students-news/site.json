@@ -1,0 +1,7 @@
+{
+  "name": "Australia students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia students",
+  "use": "English news articles about \"Australia students\", newest first (GDELT)"
+}

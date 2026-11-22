@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:EG.USE.PCAP.KG.OE",
+  "use": "Nigeria: energy use per person, World Bank (latest years)"
+}

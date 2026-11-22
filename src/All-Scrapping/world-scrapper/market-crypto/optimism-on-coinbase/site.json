@@ -1,0 +1,7 @@
+{
+  "name": "Optimism on Coinbase",
+  "url": "https://www.coinbase.com/price/optimism",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

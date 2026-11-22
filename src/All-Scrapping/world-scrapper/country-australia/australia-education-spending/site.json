@@ -1,0 +1,7 @@
+{
+  "name": "Australia: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SE.XPD.TOTL.GD.ZS",
+  "use": "Australia: education spending, World Bank (latest years)"
+}

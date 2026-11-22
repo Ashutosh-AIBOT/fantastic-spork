@@ -1,0 +1,7 @@
+{
+  "name": "South Africa court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa court verdict",
+  "use": "English news articles about \"South Africa court verdict\", newest first (GDELT)"
+}

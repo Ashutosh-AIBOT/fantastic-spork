@@ -1,0 +1,7 @@
+{
+  "name": "Mercari on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/4385",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

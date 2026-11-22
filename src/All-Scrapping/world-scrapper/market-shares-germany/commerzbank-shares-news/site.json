@@ -1,0 +1,7 @@
+{
+  "name": "Commerzbank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Commerzbank shares",
+  "use": "English news articles about \"Commerzbank shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany central bank",
+  "use": "English news articles about \"Germany central bank\", newest first (GDELT)"
+}

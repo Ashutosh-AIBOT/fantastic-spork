@@ -1,0 +1,7 @@
+{
+  "name": "CATL shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CATL shares",
+  "use": "English news articles about \"CATL shares\", newest first (GDELT)"
+}

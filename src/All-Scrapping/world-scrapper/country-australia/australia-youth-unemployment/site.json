@@ -1,0 +1,7 @@
+{
+  "name": "Australia: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SL.UEM.1524.ZS",
+  "use": "Australia: youth unemployment, World Bank (latest years)"
+}

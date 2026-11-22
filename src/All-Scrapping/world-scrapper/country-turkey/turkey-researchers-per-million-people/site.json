@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.POP.SCIE.RD.P6",
+  "use": "Turkey: researchers per million people, World Bank (latest years)"
+}

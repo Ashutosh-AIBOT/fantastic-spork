@@ -1,0 +1,7 @@
+{
+  "name": "USD to GBP: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:USD:GBP",
+  "use": "1 USD in GBP, European Central Bank reference rate (daily)"
+}

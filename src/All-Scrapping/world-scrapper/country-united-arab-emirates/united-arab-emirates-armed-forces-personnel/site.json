@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:MS.MIL.TOTL.P1",
+  "use": "United Arab Emirates: armed forces personnel, World Bank (latest years)"
+}

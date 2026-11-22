@@ -1,0 +1,7 @@
+{
+  "name": "South Korea protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea protest",
+  "use": "English news articles about \"South Korea protest\", newest first (GDELT)"
+}

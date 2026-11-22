@@ -1,0 +1,7 @@
+{
+  "name": "BASF shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BASF shares",
+  "use": "English news articles about \"BASF shares\", newest first (GDELT)"
+}

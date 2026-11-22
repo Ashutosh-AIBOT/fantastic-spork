@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SL.UEM.1524.ZS",
+  "use": "Nigeria: youth unemployment, World Bank (latest years)"
+}

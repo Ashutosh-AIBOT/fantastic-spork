@@ -1,0 +1,7 @@
+{
+  "name": "Bittensor on Coinbase",
+  "url": "https://www.coinbase.com/price/bittensor",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine protest",
+  "use": "English news articles about \"Ukraine protest\", newest first (GDELT)"
+}

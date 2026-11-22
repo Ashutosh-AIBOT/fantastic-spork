@@ -1,0 +1,7 @@
+{
+  "name": "Brazil cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil cinema",
+  "use": "English news articles about \"Brazil cinema\", newest first (GDELT)"
+}

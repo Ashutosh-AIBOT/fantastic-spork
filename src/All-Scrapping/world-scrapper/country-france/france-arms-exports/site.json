@@ -1,0 +1,7 @@
+{
+  "name": "France: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:MS.MIL.XPRT.KD",
+  "use": "France: arms exports, World Bank (latest years)"
+}

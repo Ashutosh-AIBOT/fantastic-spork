@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:AG.LND.FRST.ZS",
+  "use": "Egypt: forest area, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia central bank",
+  "use": "English news articles about \"Australia central bank\", newest first (GDELT)"
+}

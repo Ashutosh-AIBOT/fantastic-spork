@@ -1,0 +1,7 @@
+{
+  "name": "China: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.DYN.IMRT.IN",
+  "use": "China: baby deaths per 1,000 births, World Bank (latest years)"
+}

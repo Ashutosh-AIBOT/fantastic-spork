@@ -1,0 +1,7 @@
+{
+  "name": "China drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China drug trafficking",
+  "use": "English news articles about \"China drug trafficking\", newest first (GDELT)"
+}

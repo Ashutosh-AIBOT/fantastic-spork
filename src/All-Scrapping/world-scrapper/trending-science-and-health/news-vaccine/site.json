@@ -1,0 +1,7 @@
+{
+  "name": "News: vaccine",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:vaccine",
+  "use": "English news articles about \"vaccine\", newest first (GDELT)"
+}

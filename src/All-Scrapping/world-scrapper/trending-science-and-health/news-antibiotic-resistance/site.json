@@ -1,0 +1,7 @@
+{
+  "name": "News: antibiotic resistance",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:antibiotic resistance",
+  "use": "English news articles about \"antibiotic resistance\", newest first (GDELT)"
+}

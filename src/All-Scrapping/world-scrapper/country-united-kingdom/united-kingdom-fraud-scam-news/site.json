@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom fraud scam",
+  "use": "English news articles about \"United Kingdom fraud scam\", newest first (GDELT)"
+}

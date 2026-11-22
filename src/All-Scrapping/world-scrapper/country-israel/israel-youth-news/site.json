@@ -1,0 +1,7 @@
+{
+  "name": "Israel youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel youth",
+  "use": "English news articles about \"Israel youth\", newest first (GDELT)"
+}

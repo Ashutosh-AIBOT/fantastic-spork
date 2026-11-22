@@ -1,0 +1,7 @@
+{
+  "name": "Darktrace shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Darktrace shares",
+  "use": "English news articles about \"Darktrace shares\", newest first (GDELT)"
+}

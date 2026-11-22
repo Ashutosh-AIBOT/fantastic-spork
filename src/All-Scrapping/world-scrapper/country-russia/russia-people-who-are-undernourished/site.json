@@ -1,0 +1,7 @@
+{
+  "name": "Russia: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SN.ITK.DEFC.ZS",
+  "use": "Russia: people who are undernourished, World Bank (latest years)"
+}

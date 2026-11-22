@@ -1,0 +1,7 @@
+{
+  "name": "Rivian on Google Finance",
+  "url": "https://www.google.com/finance/?q=RIVN",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

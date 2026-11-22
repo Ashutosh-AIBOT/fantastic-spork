@@ -1,0 +1,7 @@
+{
+  "name": "India air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India air pollution",
+  "use": "English news articles about \"India air pollution\", newest first (GDELT)"
+}

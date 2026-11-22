@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:FP.CPI.TOTL.ZG",
+  "use": "Pakistan: inflation, World Bank (latest years)"
+}

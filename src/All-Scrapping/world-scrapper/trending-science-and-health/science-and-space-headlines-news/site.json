@@ -1,0 +1,7 @@
+{
+  "name": "Science and Space headlines: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Science and Space headlines",
+  "use": "English news articles about \"Science and Space headlines\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SE.ADT.LITR.ZS",
+  "use": "Israel: adults who can read, World Bank (latest years)"
+}

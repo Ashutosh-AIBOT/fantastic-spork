@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:IT.NET.USER.ZS",
+  "use": "Saudi Arabia: people using the internet, World Bank (latest years)"
+}

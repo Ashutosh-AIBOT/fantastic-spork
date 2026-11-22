@@ -1,0 +1,7 @@
+{
+  "name": "United States: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.DYN.TFRT.IN",
+  "use": "United States: children per woman, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Lloyds Banking Group stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lloyds Banking Group stock price",
+  "use": "English news articles about \"Lloyds Banking Group stock price\", newest first (GDELT)"
+}

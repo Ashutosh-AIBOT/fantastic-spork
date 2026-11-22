@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SP.POP.SCIE.RD.P6",
+  "use": "United Arab Emirates: researchers per million people, World Bank (latest years)"
+}

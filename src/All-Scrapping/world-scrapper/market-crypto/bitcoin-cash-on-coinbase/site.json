@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin Cash on Coinbase",
+  "url": "https://www.coinbase.com/price/bitcoin-cash",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

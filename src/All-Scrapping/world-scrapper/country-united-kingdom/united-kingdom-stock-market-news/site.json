@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom stock market",
+  "use": "English news articles about \"United Kingdom stock market\", newest first (GDELT)"
+}

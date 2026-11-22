@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: value of shares traded as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.TRAD.GD.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:CM.MKT.TRAD.GD.ZS",
+  "use": "United Kingdom, World Bank: value of shares traded as a share of GDP"
+}

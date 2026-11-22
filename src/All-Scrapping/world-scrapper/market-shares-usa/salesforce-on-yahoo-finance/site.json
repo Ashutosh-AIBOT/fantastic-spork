@@ -1,0 +1,7 @@
+{
+  "name": "Salesforce on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/CRM",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

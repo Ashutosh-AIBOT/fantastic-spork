@@ -1,0 +1,7 @@
+{
+  "name": "Kia stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kia stock price",
+  "use": "English news articles about \"Kia stock price\", newest first (GDELT)"
+}

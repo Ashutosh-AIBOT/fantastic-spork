@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine fraud scam",
+  "use": "English news articles about \"Ukraine fraud scam\", newest first (GDELT)"
+}

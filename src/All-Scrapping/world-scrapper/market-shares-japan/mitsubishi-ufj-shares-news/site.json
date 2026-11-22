@@ -1,0 +1,7 @@
+{
+  "name": "Mitsubishi UFJ shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mitsubishi UFJ shares",
+  "use": "English news articles about \"Mitsubishi UFJ shares\", newest first (GDELT)"
+}

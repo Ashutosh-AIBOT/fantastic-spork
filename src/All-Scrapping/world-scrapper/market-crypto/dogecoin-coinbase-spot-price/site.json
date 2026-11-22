@@ -1,0 +1,7 @@
+{
+  "name": "Dogecoin: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/dogecoin",
+  "kind": "api",
+  "ref": "spot:DOGE",
+  "use": "DOGE in US dollars on Coinbase"
+}

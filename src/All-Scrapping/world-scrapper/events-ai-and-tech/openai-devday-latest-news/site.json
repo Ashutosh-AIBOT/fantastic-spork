@@ -1,0 +1,7 @@
+{
+  "name": "OpenAI DevDay: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:OpenAI DevDay",
+  "use": "English news articles about \"OpenAI DevDay\", newest first (GDELT)"
+}

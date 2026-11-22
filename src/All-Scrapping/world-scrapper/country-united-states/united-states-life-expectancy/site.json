@@ -1,0 +1,7 @@
+{
+  "name": "United States: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SP.DYN.LE00.IN",
+  "use": "United States: life expectancy, World Bank (latest years)"
+}

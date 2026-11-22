@@ -1,0 +1,7 @@
+{
+  "name": "Russia women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia women",
+  "use": "English news articles about \"Russia women\", newest first (GDELT)"
+}

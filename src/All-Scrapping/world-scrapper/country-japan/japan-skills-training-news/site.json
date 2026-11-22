@@ -1,0 +1,7 @@
+{
+  "name": "Japan skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan skills training",
+  "use": "English news articles about \"Japan skills training\", newest first (GDELT)"
+}

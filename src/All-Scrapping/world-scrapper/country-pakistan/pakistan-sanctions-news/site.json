@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan sanctions",
+  "use": "English news articles about \"Pakistan sanctions\", newest first (GDELT)"
+}

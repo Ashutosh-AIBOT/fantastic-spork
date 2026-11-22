@@ -1,0 +1,7 @@
+{
+  "name": "Australia: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.POP.GROW",
+  "use": "Australia: population growth, World Bank (latest years)"
+}

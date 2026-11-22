@@ -1,0 +1,7 @@
+{
+  "name": "Russia: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:VC.IDP.NWCV",
+  "use": "Russia: people displaced by conflict, World Bank (latest years)"
+}

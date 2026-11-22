@@ -1,0 +1,7 @@
+{
+  "name": "South Africa price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa price rise",
+  "use": "English news articles about \"South Africa price rise\", newest first (GDELT)"
+}

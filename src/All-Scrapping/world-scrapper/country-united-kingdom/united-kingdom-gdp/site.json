@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:NY.GDP.MKTP.CD",
+  "use": "United Kingdom: GDP, World Bank (latest years)"
+}

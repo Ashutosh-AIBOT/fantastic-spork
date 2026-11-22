@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:AG.LND.FRST.ZS",
+  "use": "Nigeria: forest area, World Bank (latest years)"
+}

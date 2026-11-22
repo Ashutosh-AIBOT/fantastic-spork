@@ -1,0 +1,7 @@
+{
+  "name": "Germany taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany taxes",
+  "use": "English news articles about \"Germany taxes\", newest first (GDELT)"
+}

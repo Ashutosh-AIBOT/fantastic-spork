@@ -1,0 +1,7 @@
+{
+  "name": "Australia medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia medicine shortage",
+  "use": "English news articles about \"Australia medicine shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Hang Seng: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hang Seng",
+  "use": "English news articles about \"Hang Seng\", newest first (GDELT)"
+}

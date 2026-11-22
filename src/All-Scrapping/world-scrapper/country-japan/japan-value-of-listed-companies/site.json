@@ -1,0 +1,7 @@
+{
+  "name": "Japan: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:CM.MKT.LCAP.CD",
+  "use": "Japan: value of listed companies, World Bank (latest years)"
+}

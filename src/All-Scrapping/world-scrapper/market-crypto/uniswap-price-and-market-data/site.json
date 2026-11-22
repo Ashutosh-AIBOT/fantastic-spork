@@ -1,0 +1,7 @@
+{
+  "name": "Uniswap: price and market data",
+  "url": "https://coinpaprika.com/coin/uni-uniswap/",
+  "kind": "api",
+  "ref": "coin:uni-uniswap",
+  "use": "Uniswap: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

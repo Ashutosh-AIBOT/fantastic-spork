@@ -1,0 +1,7 @@
+{
+  "name": "Money20/20: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Money20/20",
+  "use": "English news articles about \"Money20/20\", newest first (GDELT)"
+}

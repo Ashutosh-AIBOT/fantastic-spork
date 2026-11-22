@@ -1,0 +1,7 @@
+{
+  "name": "React Blog",
+  "url": "https://react.dev/",
+  "kind": "feed",
+  "ref": "https://react.dev/rss.xml",
+  "use": "React Blog: the latest posts (feed)"
+}

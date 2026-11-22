@@ -1,0 +1,7 @@
+{
+  "name": "South Korea business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea business tycoon",
+  "use": "English news articles about \"South Korea business tycoon\", newest first (GDELT)"
+}

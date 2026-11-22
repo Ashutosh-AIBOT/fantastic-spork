@@ -1,0 +1,7 @@
+{
+  "name": "Comic-Con: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Comic-Con",
+  "use": "English news articles about \"Comic-Con\", newest first (GDELT)"
+}

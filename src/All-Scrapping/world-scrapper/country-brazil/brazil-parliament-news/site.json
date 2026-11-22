@@ -1,0 +1,7 @@
+{
+  "name": "Brazil parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil parliament",
+  "use": "English news articles about \"Brazil parliament\", newest first (GDELT)"
+}

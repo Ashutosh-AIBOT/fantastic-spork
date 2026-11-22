@@ -1,0 +1,7 @@
+{
+  "name": "Japan: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SH.STA.SMSS.ZS",
+  "use": "Japan: people with safe sanitation, World Bank (latest years)"
+}

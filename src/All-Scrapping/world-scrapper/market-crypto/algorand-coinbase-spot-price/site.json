@@ -1,0 +1,7 @@
+{
+  "name": "Algorand: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/algorand",
+  "kind": "api",
+  "ref": "spot:ALGO",
+  "use": "ALGO in US dollars on Coinbase"
+}

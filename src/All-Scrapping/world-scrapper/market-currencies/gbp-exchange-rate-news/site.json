@@ -1,0 +1,7 @@
+{
+  "name": "GBP exchange rate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GBP exchange rate",
+  "use": "English news articles about \"GBP exchange rate\", newest first (GDELT)"
+}

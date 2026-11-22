@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:EG.USE.PCAP.KG.OE",
+  "use": "Brazil: energy use per person, World Bank (latest years)"
+}

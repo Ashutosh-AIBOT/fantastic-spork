@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria society",
+  "use": "English news articles about \"Nigeria society\", newest first (GDELT)"
+}

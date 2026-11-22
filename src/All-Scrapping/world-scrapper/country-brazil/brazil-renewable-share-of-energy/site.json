@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:EG.FEC.RNEW.ZS",
+  "use": "Brazil: renewable share of energy, World Bank (latest years)"
+}

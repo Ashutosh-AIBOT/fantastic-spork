@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine air pollution",
+  "use": "English news articles about \"Ukraine air pollution\", newest first (GDELT)"
+}

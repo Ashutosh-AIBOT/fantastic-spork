@@ -1,0 +1,7 @@
+{
+  "name": "Italy renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy renewable energy",
+  "use": "English news articles about \"Italy renewable energy\", newest first (GDELT)"
+}

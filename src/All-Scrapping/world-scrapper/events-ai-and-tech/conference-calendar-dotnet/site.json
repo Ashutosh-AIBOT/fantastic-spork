@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: dotnet",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:dotnet",
+  "use": "Upcoming dotnet conferences with dates, city and call for papers (public tech-conferences data)"
+}

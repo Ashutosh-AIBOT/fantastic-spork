@@ -1,0 +1,7 @@
+{
+  "name": "Israel: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:VC.BTL.DEAT",
+  "use": "Israel: deaths in battles, World Bank (latest years)"
+}

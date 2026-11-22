@@ -1,0 +1,7 @@
+{
+  "name": "Turkey budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey budget",
+  "use": "English news articles about \"Turkey budget\", newest first (GDELT)"
+}

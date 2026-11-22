@@ -1,0 +1,7 @@
+{
+  "name": "China: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.POP.TOTL",
+  "use": "China: population, World Bank (latest years)"
+}

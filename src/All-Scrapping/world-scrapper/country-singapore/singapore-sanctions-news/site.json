@@ -1,0 +1,7 @@
+{
+  "name": "Singapore sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore sanctions",
+  "use": "English news articles about \"Singapore sanctions\", newest first (GDELT)"
+}

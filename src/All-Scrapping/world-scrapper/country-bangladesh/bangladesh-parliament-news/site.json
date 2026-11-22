@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh parliament",
+  "use": "English news articles about \"Bangladesh parliament\", newest first (GDELT)"
+}

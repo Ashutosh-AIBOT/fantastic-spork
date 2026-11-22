@@ -1,0 +1,7 @@
+{
+  "name": "India society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India society",
+  "use": "English news articles about \"India society\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:EN.ATM.CO2E.PC",
+  "use": "Australia: carbon dioxide per person, World Bank (latest years)"
+}

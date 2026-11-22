@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia corruption",
+  "use": "English news articles about \"Saudi Arabia corruption\", newest first (GDELT)"
+}

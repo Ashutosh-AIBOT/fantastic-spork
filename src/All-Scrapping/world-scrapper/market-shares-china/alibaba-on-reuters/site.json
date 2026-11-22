@@ -1,0 +1,7 @@
+{
+  "name": "Alibaba on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Alibaba",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

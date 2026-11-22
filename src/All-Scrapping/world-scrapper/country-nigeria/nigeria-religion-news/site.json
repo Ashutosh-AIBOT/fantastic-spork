@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria religion",
+  "use": "English news articles about \"Nigeria religion\", newest first (GDELT)"
+}

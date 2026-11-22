@@ -1,0 +1,7 @@
+{
+  "name": "India jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India jobs",
+  "use": "English news articles about \"India jobs\", newest first (GDELT)"
+}

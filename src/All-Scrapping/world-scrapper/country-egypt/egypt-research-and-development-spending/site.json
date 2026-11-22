@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:GB.XPD.RSDV.GD.ZS",
+  "use": "Egypt: research and development spending, World Bank (latest years)"
+}

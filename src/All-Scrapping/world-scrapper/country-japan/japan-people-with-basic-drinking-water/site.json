@@ -1,0 +1,7 @@
+{
+  "name": "Japan: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SH.H2O.BASW.ZS",
+  "use": "Japan: people with basic drinking water, World Bank (latest years)"
+}

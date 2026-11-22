@@ -1,0 +1,7 @@
+{
+  "name": "Hedera on Coinbase",
+  "url": "https://www.coinbase.com/price/hedera",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

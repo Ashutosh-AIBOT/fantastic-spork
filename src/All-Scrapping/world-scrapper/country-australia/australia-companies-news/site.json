@@ -1,0 +1,7 @@
+{
+  "name": "Australia companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia companies",
+  "use": "English news articles about \"Australia companies\", newest first (GDELT)"
+}

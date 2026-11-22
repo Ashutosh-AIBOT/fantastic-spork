@@ -1,0 +1,7 @@
+{
+  "name": "Italy: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:MS.MIL.MPRT.KD",
+  "use": "Italy: arms imports, World Bank (latest years)"
+}

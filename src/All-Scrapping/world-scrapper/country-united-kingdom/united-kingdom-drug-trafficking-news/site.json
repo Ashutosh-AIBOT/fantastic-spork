@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom drug trafficking",
+  "use": "English news articles about \"United Kingdom drug trafficking\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Barclays United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Barclays United Kingdom",
+  "use": "English news articles about \"Barclays United Kingdom\", newest first (GDELT)"
+}

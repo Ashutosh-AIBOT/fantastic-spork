@@ -1,0 +1,7 @@
+{
+  "name": "India fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India fraud scam",
+  "use": "English news articles about \"India fraud scam\", newest first (GDELT)"
+}

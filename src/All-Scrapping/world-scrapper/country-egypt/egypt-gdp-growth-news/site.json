@@ -1,0 +1,7 @@
+{
+  "name": "Egypt GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt GDP growth",
+  "use": "English news articles about \"Egypt GDP growth\", newest first (GDELT)"
+}

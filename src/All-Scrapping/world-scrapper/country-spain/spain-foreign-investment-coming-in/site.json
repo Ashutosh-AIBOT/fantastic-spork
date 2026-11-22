@@ -1,0 +1,7 @@
+{
+  "name": "Spain: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:BX.KLT.DINV.CD.WD",
+  "use": "Spain: foreign investment coming in, World Bank (latest years)"
+}

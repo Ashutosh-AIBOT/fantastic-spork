@@ -1,0 +1,7 @@
+{
+  "name": "VeChain on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=VeChain",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

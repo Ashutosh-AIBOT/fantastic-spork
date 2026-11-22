@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom defence deal",
+  "use": "English news articles about \"United Kingdom defence deal\", newest first (GDELT)"
+}

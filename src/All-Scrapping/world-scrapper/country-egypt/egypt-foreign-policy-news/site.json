@@ -1,0 +1,7 @@
+{
+  "name": "Egypt foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt foreign policy",
+  "use": "English news articles about \"Egypt foreign policy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Hanwha Aerospace shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hanwha Aerospace shares",
+  "use": "English news articles about \"Hanwha Aerospace shares\", newest first (GDELT)"
+}

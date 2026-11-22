@@ -1,0 +1,9 @@
+# Radio Netherlands Worldwide
+
+**Purpose:** Radio Netherlands Worldwide: Radio Netherlands Worldwide: the latest posts (feed).
+
+**Rules:**
+- Read only if it allows it; a link only otherwise.
+- Generated from the data file of the board.
+
+**Test:** `npx vitest run tests/unit/all-scrapping.test.ts`

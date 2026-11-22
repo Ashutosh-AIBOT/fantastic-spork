@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands economy",
+  "use": "English news articles about \"Netherlands economy\", newest first (GDELT)"
+}

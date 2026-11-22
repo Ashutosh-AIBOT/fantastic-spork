@@ -1,0 +1,7 @@
+{
+  "name": "Spain: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:TM.VAL.FOOD.ZS.UN",
+  "use": "Spain: food share of imports, World Bank (latest years)"
+}

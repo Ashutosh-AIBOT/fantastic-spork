@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:TX.VAL.MRCH.CD.WT",
+  "use": "Singapore: goods exported, World Bank (latest years)"
+}

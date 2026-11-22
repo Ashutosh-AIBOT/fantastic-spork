@@ -1,0 +1,7 @@
+{
+  "name": "Germany renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany renewable energy",
+  "use": "English news articles about \"Germany renewable energy\", newest first (GDELT)"
+}

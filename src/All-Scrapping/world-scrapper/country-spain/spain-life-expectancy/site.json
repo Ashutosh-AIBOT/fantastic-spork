@@ -1,0 +1,7 @@
+{
+  "name": "Spain: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.DYN.LE00.IN",
+  "use": "Spain: life expectancy, World Bank (latest years)"
+}

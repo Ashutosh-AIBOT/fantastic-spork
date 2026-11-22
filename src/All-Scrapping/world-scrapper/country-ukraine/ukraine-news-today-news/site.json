@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine news today",
+  "use": "English news articles about \"Ukraine news today\", newest first (GDELT)"
+}

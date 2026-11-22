@@ -1,0 +1,7 @@
+{
+  "name": "Egypt health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt health",
+  "use": "English news articles about \"Egypt health\", newest first (GDELT)"
+}

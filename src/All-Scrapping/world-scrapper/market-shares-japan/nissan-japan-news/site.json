@@ -1,0 +1,7 @@
+{
+  "name": "Nissan Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nissan Japan",
+  "use": "English news articles about \"Nissan Japan\", newest first (GDELT)"
+}

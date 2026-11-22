@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands festival",
+  "use": "English news articles about \"Netherlands festival\", newest first (GDELT)"
+}

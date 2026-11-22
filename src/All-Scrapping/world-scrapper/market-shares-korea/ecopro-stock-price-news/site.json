@@ -1,0 +1,7 @@
+{
+  "name": "Ecopro stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ecopro stock price",
+  "use": "English news articles about \"Ecopro stock price\", newest first (GDELT)"
+}

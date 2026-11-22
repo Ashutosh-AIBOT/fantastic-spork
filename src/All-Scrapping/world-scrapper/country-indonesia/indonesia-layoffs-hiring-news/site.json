@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia layoffs hiring",
+  "use": "English news articles about \"Indonesia layoffs hiring\", newest first (GDELT)"
+}

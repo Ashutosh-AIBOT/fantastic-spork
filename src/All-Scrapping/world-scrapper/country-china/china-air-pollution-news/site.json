@@ -1,0 +1,7 @@
+{
+  "name": "China air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China air pollution",
+  "use": "English news articles about \"China air pollution\", newest first (GDELT)"
+}

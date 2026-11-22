@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia trade deficit",
+  "use": "English news articles about \"Indonesia trade deficit\", newest first (GDELT)"
+}

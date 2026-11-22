@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:NY.GDP.MKTP.KD.ZG",
+  "use": "South Korea: GDP growth, World Bank (latest years)"
+}

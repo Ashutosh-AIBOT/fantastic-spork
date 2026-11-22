@@ -1,0 +1,7 @@
+{
+  "name": "Cosmos on Binance",
+  "url": "https://www.binance.com/en/trade/ATOM_USDT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

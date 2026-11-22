@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SL.UEM.TOTL.ZS",
+  "use": "Brazil: unemployment, World Bank (latest years)"
+}

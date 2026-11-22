@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:AG.LND.FRST.ZS",
+  "use": "Pakistan: forest area, World Bank (latest years)"
+}

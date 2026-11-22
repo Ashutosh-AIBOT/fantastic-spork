@@ -1,0 +1,7 @@
+{
+  "name": "Lido DAO crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lido DAO crypto",
+  "use": "English news articles about \"Lido DAO crypto\", newest first (GDELT)"
+}

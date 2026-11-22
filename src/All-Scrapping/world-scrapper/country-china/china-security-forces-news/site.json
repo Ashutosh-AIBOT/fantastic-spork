@@ -1,0 +1,7 @@
+{
+  "name": "China security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China security forces",
+  "use": "English news articles about \"China security forces\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:AG.LND.FRST.ZS",
+  "use": "Bangladesh: forest area, World Bank (latest years)"
+}

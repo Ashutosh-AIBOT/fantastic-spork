@@ -1,0 +1,7 @@
+{
+  "name": "EUR to NZD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:NZD",
+  "use": "1 EUR in NZD, European Central Bank reference rate (daily)"
+}

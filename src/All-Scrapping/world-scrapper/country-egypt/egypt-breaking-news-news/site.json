@@ -1,0 +1,7 @@
+{
+  "name": "Egypt breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt breaking news",
+  "use": "English news articles about \"Egypt breaking news\", newest first (GDELT)"
+}

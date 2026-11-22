@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:TM.VAL.MRCH.CD.WT",
+  "use": "Pakistan: goods imported, World Bank (latest years)"
+}

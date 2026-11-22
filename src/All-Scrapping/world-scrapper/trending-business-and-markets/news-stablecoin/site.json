@@ -1,0 +1,7 @@
+{
+  "name": "News: stablecoin",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:stablecoin",
+  "use": "English news articles about \"stablecoin\", newest first (GDELT)"
+}

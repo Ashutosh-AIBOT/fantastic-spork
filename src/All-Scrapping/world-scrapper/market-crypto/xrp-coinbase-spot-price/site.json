@@ -1,0 +1,7 @@
+{
+  "name": "XRP: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/xrp",
+  "kind": "api",
+  "ref": "spot:XRP",
+  "use": "XRP in US dollars on Coinbase"
+}

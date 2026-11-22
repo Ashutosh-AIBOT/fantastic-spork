@@ -1,0 +1,7 @@
+{
+  "name": "China: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:GC.DOD.TOTL.GD.ZS",
+  "use": "China: government debt, World Bank (latest years)"
+}

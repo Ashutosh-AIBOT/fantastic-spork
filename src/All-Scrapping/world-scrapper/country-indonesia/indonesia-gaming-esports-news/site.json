@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia gaming esports",
+  "use": "English news articles about \"Indonesia gaming esports\", newest first (GDELT)"
+}

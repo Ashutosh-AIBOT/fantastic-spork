@@ -1,0 +1,7 @@
+{
+  "name": "Russia border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia border",
+  "use": "English news articles about \"Russia border\", newest first (GDELT)"
+}

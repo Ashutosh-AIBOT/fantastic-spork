@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Bank results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Bank results earnings",
+  "use": "English news articles about \"Deutsche Bank results earnings\", newest first (GDELT)"
+}

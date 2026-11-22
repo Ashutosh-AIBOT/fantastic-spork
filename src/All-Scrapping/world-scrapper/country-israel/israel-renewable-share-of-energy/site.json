@@ -1,0 +1,7 @@
+{
+  "name": "Israel: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:EG.FEC.RNEW.ZS",
+  "use": "Israel: renewable share of energy, World Bank (latest years)"
+}

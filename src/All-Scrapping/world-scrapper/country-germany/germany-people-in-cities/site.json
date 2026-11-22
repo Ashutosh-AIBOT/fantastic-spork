@@ -1,0 +1,7 @@
+{
+  "name": "Germany: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.URB.TOTL.IN.ZS",
+  "use": "Germany: people in cities, World Bank (latest years)"
+}

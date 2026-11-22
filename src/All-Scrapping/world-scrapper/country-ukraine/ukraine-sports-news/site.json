@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine sports",
+  "use": "English news articles about \"Ukraine sports\", newest first (GDELT)"
+}

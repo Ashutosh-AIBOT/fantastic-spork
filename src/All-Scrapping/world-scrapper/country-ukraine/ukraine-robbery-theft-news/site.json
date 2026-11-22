@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine robbery theft",
+  "use": "English news articles about \"Ukraine robbery theft\", newest first (GDELT)"
+}

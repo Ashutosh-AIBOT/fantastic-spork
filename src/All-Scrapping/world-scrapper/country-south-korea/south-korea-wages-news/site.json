@@ -1,0 +1,7 @@
+{
+  "name": "South Korea wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea wages",
+  "use": "English news articles about \"South Korea wages\", newest first (GDELT)"
+}

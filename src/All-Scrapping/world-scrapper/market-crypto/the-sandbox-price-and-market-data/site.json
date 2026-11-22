@@ -1,0 +1,7 @@
+{
+  "name": "The Sandbox: price and market data",
+  "url": "https://coinpaprika.com/coin/sand-the-sandbox/",
+  "kind": "api",
+  "ref": "coin:sand-the-sandbox",
+  "use": "The Sandbox: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

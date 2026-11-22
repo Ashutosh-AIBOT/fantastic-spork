@@ -1,0 +1,7 @@
+{
+  "name": "Japan billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan billionaires",
+  "use": "English news articles about \"Japan billionaires\", newest first (GDELT)"
+}

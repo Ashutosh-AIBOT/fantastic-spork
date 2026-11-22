@@ -1,0 +1,7 @@
+{
+  "name": "EUR to MYR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:MYR",
+  "use": "1 EUR in MYR, European Central Bank reference rate (daily)"
+}

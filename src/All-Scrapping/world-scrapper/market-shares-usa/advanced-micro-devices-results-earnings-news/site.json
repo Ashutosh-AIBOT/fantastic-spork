@@ -1,0 +1,7 @@
+{
+  "name": "Advanced Micro Devices results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Advanced Micro Devices results earnings",
+  "use": "English news articles about \"Advanced Micro Devices results earnings\", newest first (GDELT)"
+}

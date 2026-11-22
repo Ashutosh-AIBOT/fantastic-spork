@@ -1,0 +1,7 @@
+{
+  "name": "Australia gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia gaming esports",
+  "use": "English news articles about \"Australia gaming esports\", newest first (GDELT)"
+}

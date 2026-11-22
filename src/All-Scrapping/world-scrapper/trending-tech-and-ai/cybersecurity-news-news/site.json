@@ -1,0 +1,7 @@
+{
+  "name": "Cybersecurity news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Cybersecurity news",
+  "use": "English news articles about \"Cybersecurity news\", newest first (GDELT)"
+}

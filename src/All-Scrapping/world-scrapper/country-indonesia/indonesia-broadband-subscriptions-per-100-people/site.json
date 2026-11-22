@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:IT.NET.BBND.P2",
+  "use": "Indonesia: broadband subscriptions per 100 people, World Bank (latest years)"
+}

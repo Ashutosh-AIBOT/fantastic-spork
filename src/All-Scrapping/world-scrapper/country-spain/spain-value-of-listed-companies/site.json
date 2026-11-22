@@ -1,0 +1,7 @@
+{
+  "name": "Spain: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:CM.MKT.LCAP.CD",
+  "use": "Spain: value of listed companies, World Bank (latest years)"
+}

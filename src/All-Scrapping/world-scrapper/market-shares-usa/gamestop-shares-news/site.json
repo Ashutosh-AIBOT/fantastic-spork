@@ -1,0 +1,7 @@
+{
+  "name": "GameStop shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GameStop shares",
+  "use": "English news articles about \"GameStop shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: crypto ETF",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:crypto ETF",
+  "use": "English news articles about \"crypto ETF\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Emaar Properties stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Emaar Properties stock price",
+  "use": "English news articles about \"Emaar Properties stock price\", newest first (GDELT)"
+}

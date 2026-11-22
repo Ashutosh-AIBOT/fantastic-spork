@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates election",
+  "use": "English news articles about \"United Arab Emirates election\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PDD Holdings shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PDD Holdings shares",
+  "use": "English news articles about \"PDD Holdings shares\", newest first (GDELT)"
+}

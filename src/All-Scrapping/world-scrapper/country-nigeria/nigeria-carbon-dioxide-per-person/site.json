@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:EN.ATM.CO2E.PC",
+  "use": "Nigeria: carbon dioxide per person, World Bank (latest years)"
+}

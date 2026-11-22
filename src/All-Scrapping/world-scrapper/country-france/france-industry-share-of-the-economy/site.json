@@ -1,0 +1,7 @@
+{
+  "name": "France: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:NV.IND.TOTL.ZS",
+  "use": "France: industry share of the economy, World Bank (latest years)"
+}

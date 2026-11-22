@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Software Engineering",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.SE",
+  "use": "arXiv: Software Engineering: the latest posts (feed)"
+}

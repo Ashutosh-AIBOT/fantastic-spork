@@ -1,0 +1,7 @@
+{
+  "name": "Russia oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia oil and gas",
+  "use": "English news articles about \"Russia oil and gas\", newest first (GDELT)"
+}

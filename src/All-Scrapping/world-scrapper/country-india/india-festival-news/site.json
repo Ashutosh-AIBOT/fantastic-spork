@@ -1,0 +1,7 @@
+{
+  "name": "India festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India festival",
+  "use": "English news articles about \"India festival\", newest first (GDELT)"
+}

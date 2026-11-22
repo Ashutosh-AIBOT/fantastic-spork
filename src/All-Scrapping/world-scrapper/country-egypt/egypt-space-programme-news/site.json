@@ -1,0 +1,7 @@
+{
+  "name": "Egypt space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt space programme",
+  "use": "English news articles about \"Egypt space programme\", newest first (GDELT)"
+}

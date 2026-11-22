@@ -1,0 +1,7 @@
+{
+  "name": "Italy: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:CM.MKT.LCAP.GD.ZS",
+  "use": "Italy: listed companies as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:EG.ELC.ACCS.ZS",
+  "use": "Australia: people with electricity, World Bank (latest years)"
+}

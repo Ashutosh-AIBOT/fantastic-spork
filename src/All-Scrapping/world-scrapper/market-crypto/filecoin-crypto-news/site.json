@@ -1,0 +1,7 @@
+{
+  "name": "Filecoin crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Filecoin crypto",
+  "use": "English news articles about \"Filecoin crypto\", newest first (GDELT)"
+}

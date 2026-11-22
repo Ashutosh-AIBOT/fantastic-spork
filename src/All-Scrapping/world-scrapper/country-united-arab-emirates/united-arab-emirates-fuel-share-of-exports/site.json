@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:TX.VAL.FUEL.ZS.UN",
+  "use": "United Arab Emirates: fuel share of exports, World Bank (latest years)"
+}

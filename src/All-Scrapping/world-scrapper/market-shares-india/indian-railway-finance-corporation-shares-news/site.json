@@ -1,0 +1,7 @@
+{
+  "name": "Indian Railway Finance Corporation shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indian Railway Finance Corporation shares",
+  "use": "English news articles about \"Indian Railway Finance Corporation shares\", newest first (GDELT)"
+}

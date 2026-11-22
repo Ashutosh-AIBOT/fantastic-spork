@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { SystemUserId } from '../../../shared/system'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useProfileStore } from '../hooks/useProfiles'
 import { useCosmosInfo } from './cosmos-info'
@@ -9,7 +10,7 @@ import { useVoidUi } from './void-ui'
 
 export type WorldName = 'earth' | 'system' | 'void-plans'
 export type SpaceName = 'workspace' | 'companies'
-export type SystemUserName = 'domains-lord' | 'world-leaders' | 'world-companies' | 'jobs-scrapper' | 'leads-scrapper'
+export type SystemUserName = SystemUserId
 
 interface WorldState { world: WorldName; space: SpaceName; /** Which user of the system's world is chosen (Domains-Lord or World Leaders). */ user: SystemUserName; /** Bumped after every real switch: whatever was read for the old world is read again. */ epoch: number; /** A switch is in progress: the old screen stays until the new data is ready. */ switching: boolean; /** Main has been told the world once (the first answer is not a switch). */ ready: boolean }
 export const useWorld = create<WorldState>(() => ({ world: 'earth', space: 'workspace', user: 'domains-lord', epoch: 0, switching: false, ready: false }))

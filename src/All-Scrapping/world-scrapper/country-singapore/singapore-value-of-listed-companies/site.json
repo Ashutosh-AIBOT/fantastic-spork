@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:CM.MKT.LCAP.CD",
+  "use": "Singapore: value of listed companies, World Bank (latest years)"
+}

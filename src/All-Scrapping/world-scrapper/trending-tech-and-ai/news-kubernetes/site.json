@@ -1,0 +1,7 @@
+{
+  "name": "News: Kubernetes",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kubernetes",
+  "use": "English news articles about \"Kubernetes\", newest first (GDELT)"
+}

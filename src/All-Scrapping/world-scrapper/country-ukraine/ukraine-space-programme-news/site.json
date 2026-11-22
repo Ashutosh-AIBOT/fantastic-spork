@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine space programme",
+  "use": "English news articles about \"Ukraine space programme\", newest first (GDELT)"
+}

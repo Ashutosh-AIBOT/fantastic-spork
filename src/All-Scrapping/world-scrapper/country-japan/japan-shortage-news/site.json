@@ -1,0 +1,7 @@
+{
+  "name": "Japan shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan shortage",
+  "use": "English news articles about \"Japan shortage\", newest first (GDELT)"
+}

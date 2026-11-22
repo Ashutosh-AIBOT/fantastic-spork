@@ -1,0 +1,7 @@
+{
+  "name": "Canada: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:TX.VAL.MRCH.CD.WT",
+  "use": "Canada: goods exported, World Bank (latest years)"
+}

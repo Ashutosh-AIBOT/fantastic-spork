@@ -1,0 +1,7 @@
+{
+  "name": "China population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China population",
+  "use": "English news articles about \"China population\", newest first (GDELT)"
+}

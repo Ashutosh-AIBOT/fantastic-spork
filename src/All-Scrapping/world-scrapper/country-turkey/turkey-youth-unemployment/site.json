@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SL.UEM.1524.ZS",
+  "use": "Turkey: youth unemployment, World Bank (latest years)"
+}

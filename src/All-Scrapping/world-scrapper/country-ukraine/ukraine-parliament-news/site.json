@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine parliament",
+  "use": "English news articles about \"Ukraine parliament\", newest first (GDELT)"
+}

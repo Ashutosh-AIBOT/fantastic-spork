@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine poverty",
+  "use": "English news articles about \"Ukraine poverty\", newest first (GDELT)"
+}

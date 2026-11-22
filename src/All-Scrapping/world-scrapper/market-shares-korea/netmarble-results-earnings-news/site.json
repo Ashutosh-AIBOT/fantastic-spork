@@ -1,0 +1,7 @@
+{
+  "name": "Netmarble results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netmarble results earnings",
+  "use": "English news articles about \"Netmarble results earnings\", newest first (GDELT)"
+}

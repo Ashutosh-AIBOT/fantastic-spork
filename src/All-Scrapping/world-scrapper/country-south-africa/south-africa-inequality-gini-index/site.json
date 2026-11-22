@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SI.POV.GINI",
+  "use": "South Africa: inequality (Gini index), World Bank (latest years)"
+}

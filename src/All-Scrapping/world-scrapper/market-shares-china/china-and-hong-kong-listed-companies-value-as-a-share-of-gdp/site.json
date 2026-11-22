@@ -1,0 +1,7 @@
+{
+  "name": "China and Hong Kong: listed companies value as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:CM.MKT.LCAP.GD.ZS",
+  "use": "China and Hong Kong, World Bank: listed companies value as a share of GDP"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States religion",
+  "use": "English news articles about \"United States religion\", newest first (GDELT)"
+}

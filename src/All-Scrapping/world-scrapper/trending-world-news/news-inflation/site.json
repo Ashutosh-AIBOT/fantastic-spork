@@ -1,0 +1,7 @@
+{
+  "name": "News: inflation",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:inflation",
+  "use": "English news articles about \"inflation\", newest first (GDELT)"
+}

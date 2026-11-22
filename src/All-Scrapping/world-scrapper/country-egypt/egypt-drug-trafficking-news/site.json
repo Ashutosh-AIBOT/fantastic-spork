@@ -1,0 +1,7 @@
+{
+  "name": "Egypt drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt drug trafficking",
+  "use": "English news articles about \"Egypt drug trafficking\", newest first (GDELT)"
+}

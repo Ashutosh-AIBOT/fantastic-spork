@@ -1,0 +1,7 @@
+{
+  "name": "Barclays stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Barclays stock price",
+  "use": "English news articles about \"Barclays stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "indie game festival: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:indie game festival",
+  "use": "English news articles about \"indie game festival\", newest first (GDELT)"
+}

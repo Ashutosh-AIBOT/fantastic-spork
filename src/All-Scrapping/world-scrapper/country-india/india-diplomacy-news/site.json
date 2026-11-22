@@ -1,0 +1,7 @@
+{
+  "name": "India diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India diplomacy",
+  "use": "English news articles about \"India diplomacy\", newest first (GDELT)"
+}

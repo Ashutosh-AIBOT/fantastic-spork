@@ -1,0 +1,7 @@
+{
+  "name": "South Africa festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa festival",
+  "use": "English news articles about \"South Africa festival\", newest first (GDELT)"
+}

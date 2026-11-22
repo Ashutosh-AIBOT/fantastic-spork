@@ -1,0 +1,7 @@
+{
+  "name": "Turkey foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey foreign policy",
+  "use": "English news articles about \"Turkey foreign policy\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Darktrace United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Darktrace United Kingdom",
+  "use": "English news articles about \"Darktrace United Kingdom\", newest first (GDELT)"
+}

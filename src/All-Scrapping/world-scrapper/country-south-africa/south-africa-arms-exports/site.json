@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:MS.MIL.XPRT.KD",
+  "use": "South Africa: arms exports, World Bank (latest years)"
+}

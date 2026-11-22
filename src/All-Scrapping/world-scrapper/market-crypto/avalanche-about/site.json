@@ -1,0 +1,7 @@
+{
+  "name": "Avalanche: about",
+  "url": "https://coinpaprika.com/coin/avax-avalanche/",
+  "kind": "api",
+  "ref": "coin-info:avax-avalanche",
+  "use": "Avalanche: what it is (smart-contract network with subnets), when it began, team, whitepaper and links (CoinPaprika)"
+}

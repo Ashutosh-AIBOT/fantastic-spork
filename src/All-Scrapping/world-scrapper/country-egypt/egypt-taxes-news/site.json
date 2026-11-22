@@ -1,0 +1,7 @@
+{
+  "name": "Egypt taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt taxes",
+  "use": "English news articles about \"Egypt taxes\", newest first (GDELT)"
+}

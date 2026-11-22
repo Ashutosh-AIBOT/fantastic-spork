@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SL.UEM.TOTL.ZS",
+  "use": "Singapore: unemployment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia cybercrime",
+  "use": "English news articles about \"Russia cybercrime\", newest first (GDELT)"
+}

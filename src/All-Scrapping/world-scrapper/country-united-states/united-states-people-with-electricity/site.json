@@ -1,0 +1,7 @@
+{
+  "name": "United States: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:EG.ELC.ACCS.ZS",
+  "use": "United States: people with electricity, World Bank (latest years)"
+}

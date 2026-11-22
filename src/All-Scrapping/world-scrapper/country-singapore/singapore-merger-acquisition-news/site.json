@@ -1,0 +1,7 @@
+{
+  "name": "Singapore merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore merger acquisition",
+  "use": "English news articles about \"Singapore merger acquisition\", newest first (GDELT)"
+}

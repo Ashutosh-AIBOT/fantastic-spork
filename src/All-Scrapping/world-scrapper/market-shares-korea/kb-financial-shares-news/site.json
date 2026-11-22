@@ -1,0 +1,7 @@
+{
+  "name": "KB Financial shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:KB Financial shares",
+  "use": "English news articles about \"KB Financial shares\", newest first (GDELT)"
+}

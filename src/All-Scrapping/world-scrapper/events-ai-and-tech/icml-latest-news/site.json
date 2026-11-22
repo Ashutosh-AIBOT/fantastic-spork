@@ -1,0 +1,7 @@
+{
+  "name": "ICML: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ICML",
+  "use": "English news articles about \"ICML\", newest first (GDELT)"
+}

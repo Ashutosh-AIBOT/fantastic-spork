@@ -1,0 +1,7 @@
+{
+  "name": "Japan education news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan education news",
+  "use": "English news articles about \"Japan education news\", newest first (GDELT)"
+}

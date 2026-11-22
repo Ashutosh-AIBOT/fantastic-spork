@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:MS.MIL.MPRT.KD",
+  "use": "Turkey: arms imports, World Bank (latest years)"
+}

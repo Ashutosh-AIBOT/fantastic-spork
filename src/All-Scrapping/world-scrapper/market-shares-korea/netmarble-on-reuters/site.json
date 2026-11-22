@@ -1,0 +1,7 @@
+{
+  "name": "Netmarble on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Netmarble",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

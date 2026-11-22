@@ -1,0 +1,7 @@
+{
+  "name": "Germany top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany top company earnings",
+  "use": "English news articles about \"Germany top company earnings\", newest first (GDELT)"
+}

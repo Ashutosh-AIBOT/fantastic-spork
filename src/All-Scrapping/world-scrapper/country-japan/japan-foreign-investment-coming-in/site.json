@@ -1,0 +1,7 @@
+{
+  "name": "Japan: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:BX.KLT.DINV.CD.WD",
+  "use": "Japan: foreign investment coming in, World Bank (latest years)"
+}

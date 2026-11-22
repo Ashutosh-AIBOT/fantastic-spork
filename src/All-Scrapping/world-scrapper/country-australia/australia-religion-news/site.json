@@ -1,0 +1,7 @@
+{
+  "name": "Australia religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia religion",
+  "use": "English news articles about \"Australia religion\", newest first (GDELT)"
+}

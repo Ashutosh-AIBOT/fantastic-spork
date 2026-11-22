@@ -1,0 +1,7 @@
+{
+  "name": "India border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India border",
+  "use": "English news articles about \"India border\", newest first (GDELT)"
+}

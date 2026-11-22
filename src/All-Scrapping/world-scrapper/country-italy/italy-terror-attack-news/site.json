@@ -1,0 +1,7 @@
+{
+  "name": "Italy terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy terror attack",
+  "use": "English news articles about \"Italy terror attack\", newest first (GDELT)"
+}

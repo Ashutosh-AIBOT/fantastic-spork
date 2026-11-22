@@ -1,0 +1,7 @@
+{
+  "name": "Optimism: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/optimism",
+  "kind": "api",
+  "ref": "spot:OP",
+  "use": "OP in US dollars on Coinbase"
+}

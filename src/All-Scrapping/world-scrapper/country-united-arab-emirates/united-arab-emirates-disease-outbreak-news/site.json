@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates disease outbreak",
+  "use": "English news articles about \"United Arab Emirates disease outbreak\", newest first (GDELT)"
+}

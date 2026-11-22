@@ -1,0 +1,7 @@
+{
+  "name": "Egypt security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt security forces",
+  "use": "English news articles about \"Egypt security forces\", newest first (GDELT)"
+}

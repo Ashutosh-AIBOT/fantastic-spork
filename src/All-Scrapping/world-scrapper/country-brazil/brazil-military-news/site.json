@@ -1,0 +1,7 @@
+{
+  "name": "Brazil military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil military",
+  "use": "English news articles about \"Brazil military\", newest first (GDELT)"
+}

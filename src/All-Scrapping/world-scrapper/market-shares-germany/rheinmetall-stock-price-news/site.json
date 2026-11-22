@@ -1,0 +1,7 @@
+{
+  "name": "Rheinmetall stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rheinmetall stock price",
+  "use": "English news articles about \"Rheinmetall stock price\", newest first (GDELT)"
+}

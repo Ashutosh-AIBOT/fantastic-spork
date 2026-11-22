@@ -1,0 +1,7 @@
+{
+  "name": "United States: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:EN.ATM.CO2E.PC",
+  "use": "United States: carbon dioxide per person, World Bank (latest years)"
+}

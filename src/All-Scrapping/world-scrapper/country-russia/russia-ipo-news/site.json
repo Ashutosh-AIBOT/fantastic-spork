@@ -1,0 +1,7 @@
+{
+  "name": "Russia IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia IPO",
+  "use": "English news articles about \"Russia IPO\", newest first (GDELT)"
+}

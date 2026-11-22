@@ -1,0 +1,7 @@
+{
+  "name": "Avalanche crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Avalanche crypto",
+  "use": "English news articles about \"Avalanche crypto\", newest first (GDELT)"
+}

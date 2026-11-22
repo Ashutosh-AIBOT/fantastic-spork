@@ -1,0 +1,7 @@
+{
+  "name": "Uniswap on Coinbase",
+  "url": "https://www.coinbase.com/price/uniswap",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

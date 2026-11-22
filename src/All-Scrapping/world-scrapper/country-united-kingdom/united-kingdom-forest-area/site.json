@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:AG.LND.FRST.ZS",
+  "use": "United Kingdom: forest area, World Bank (latest years)"
+}

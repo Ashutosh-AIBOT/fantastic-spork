@@ -1,0 +1,7 @@
+{
+  "name": "SK Hynix results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SK Hynix results earnings",
+  "use": "English news articles about \"SK Hynix results earnings\", newest first (GDELT)"
+}

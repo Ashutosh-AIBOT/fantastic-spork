@@ -1,0 +1,7 @@
+{
+  "name": "EUR to PLN: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:PLN",
+  "use": "1 EUR in PLN, European Central Bank reference rate (daily)"
+}

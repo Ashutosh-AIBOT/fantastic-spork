@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:EG.USE.PCAP.KG.OE",
+  "use": "Indonesia: energy use per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:NE.IMP.GNFS.ZS",
+  "use": "United Kingdom: imports as a share of GDP, World Bank (latest years)"
+}

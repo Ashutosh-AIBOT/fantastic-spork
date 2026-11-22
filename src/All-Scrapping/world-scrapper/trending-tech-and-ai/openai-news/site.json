@@ -1,0 +1,7 @@
+{
+  "name": "OpenAI News",
+  "url": "https://openai.com/",
+  "kind": "feed",
+  "ref": "https://openai.com/news/rss.xml",
+  "use": "OpenAI News: the latest posts (feed)"
+}

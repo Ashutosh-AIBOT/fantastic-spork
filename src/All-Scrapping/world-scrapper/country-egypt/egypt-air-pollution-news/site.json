@@ -1,0 +1,7 @@
+{
+  "name": "Egypt air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt air pollution",
+  "use": "English news articles about \"Egypt air pollution\", newest first (GDELT)"
+}

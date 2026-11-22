@@ -1,0 +1,7 @@
+{
+  "name": "Mexico medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico medicine drugs",
+  "use": "English news articles about \"Mexico medicine drugs\", newest first (GDELT)"
+}

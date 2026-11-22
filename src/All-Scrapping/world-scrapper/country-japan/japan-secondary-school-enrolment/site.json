@@ -1,0 +1,7 @@
+{
+  "name": "Japan: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SE.SEC.ENRR",
+  "use": "Japan: secondary school enrolment, World Bank (latest years)"
+}

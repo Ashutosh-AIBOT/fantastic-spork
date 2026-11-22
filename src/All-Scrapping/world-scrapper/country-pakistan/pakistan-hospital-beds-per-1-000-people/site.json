@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SH.MED.BEDS.ZS",
+  "use": "Pakistan: hospital beds per 1,000 people, World Bank (latest years)"
+}

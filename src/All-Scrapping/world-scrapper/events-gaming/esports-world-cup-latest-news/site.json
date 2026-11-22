@@ -1,0 +1,7 @@
+{
+  "name": "Esports World Cup: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Esports World Cup",
+  "use": "English news articles about \"Esports World Cup\", newest first (GDELT)"
+}

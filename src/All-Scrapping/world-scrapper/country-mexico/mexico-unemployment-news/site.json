@@ -1,0 +1,7 @@
+{
+  "name": "Mexico unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico unemployment",
+  "use": "English news articles about \"Mexico unemployment\", newest first (GDELT)"
+}

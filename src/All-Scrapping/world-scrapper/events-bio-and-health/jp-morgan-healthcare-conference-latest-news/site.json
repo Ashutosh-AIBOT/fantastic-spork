@@ -1,0 +1,7 @@
+{
+  "name": "JP Morgan Healthcare Conference: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JP Morgan Healthcare Conference",
+  "use": "English news articles about \"JP Morgan Healthcare Conference\", newest first (GDELT)"
+}

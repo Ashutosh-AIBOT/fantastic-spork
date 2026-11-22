@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine gaming esports",
+  "use": "English news articles about \"Ukraine gaming esports\", newest first (GDELT)"
+}

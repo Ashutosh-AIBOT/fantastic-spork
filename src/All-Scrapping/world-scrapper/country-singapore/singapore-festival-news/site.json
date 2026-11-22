@@ -1,0 +1,7 @@
+{
+  "name": "Singapore festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore festival",
+  "use": "English news articles about \"Singapore festival\", newest first (GDELT)"
+}

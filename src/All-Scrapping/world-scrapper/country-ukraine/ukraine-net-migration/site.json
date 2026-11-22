@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SM.POP.NETM",
+  "use": "Ukraine: net migration, World Bank (latest years)"
+}

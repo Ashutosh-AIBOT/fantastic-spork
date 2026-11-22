@@ -1,0 +1,7 @@
+{
+  "name": "Visa shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Visa shares",
+  "use": "English news articles about \"Visa shares\", newest first (GDELT)"
+}

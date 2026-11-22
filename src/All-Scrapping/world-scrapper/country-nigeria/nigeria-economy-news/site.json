@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria economy",
+  "use": "English news articles about \"Nigeria economy\", newest first (GDELT)"
+}

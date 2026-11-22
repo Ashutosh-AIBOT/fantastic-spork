@@ -1,0 +1,7 @@
+{
+  "name": "Russia trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia trade deficit",
+  "use": "English news articles about \"Russia trade deficit\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan unemployment",
+  "use": "English news articles about \"Pakistan unemployment\", newest first (GDELT)"
+}

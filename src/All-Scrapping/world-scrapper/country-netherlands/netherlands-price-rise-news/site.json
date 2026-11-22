@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands price rise",
+  "use": "English news articles about \"Netherlands price rise\", newest first (GDELT)"
+}

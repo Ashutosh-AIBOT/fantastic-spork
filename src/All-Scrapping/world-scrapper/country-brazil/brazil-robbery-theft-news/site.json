@@ -1,0 +1,7 @@
+{
+  "name": "Brazil robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil robbery theft",
+  "use": "English news articles about \"Brazil robbery theft\", newest first (GDELT)"
+}

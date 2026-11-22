@@ -1,0 +1,7 @@
+{
+  "name": "USD to EUR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:USD:EUR",
+  "use": "1 USD in EUR, European Central Bank reference rate (daily)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico price rise",
+  "use": "English news articles about \"Mexico price rise\", newest first (GDELT)"
+}

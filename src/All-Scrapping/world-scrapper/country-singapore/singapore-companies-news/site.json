@@ -1,0 +1,7 @@
+{
+  "name": "Singapore companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore companies",
+  "use": "English news articles about \"Singapore companies\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil food",
+  "use": "English news articles about \"Brazil food\", newest first (GDELT)"
+}

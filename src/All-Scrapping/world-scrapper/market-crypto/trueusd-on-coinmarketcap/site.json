@@ -1,0 +1,7 @@
+{
+  "name": "TrueUSD on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/trueusd/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

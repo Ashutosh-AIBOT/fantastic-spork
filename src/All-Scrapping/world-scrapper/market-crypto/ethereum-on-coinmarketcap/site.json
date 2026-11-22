@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/ethereum/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

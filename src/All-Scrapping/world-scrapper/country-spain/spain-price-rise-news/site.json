@@ -1,0 +1,7 @@
+{
+  "name": "Spain price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain price rise",
+  "use": "English news articles about \"Spain price rise\", newest first (GDELT)"
+}

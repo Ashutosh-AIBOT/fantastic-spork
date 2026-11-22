@@ -1,0 +1,7 @@
+{
+  "name": "Hurriyet Daily News",
+  "url": "https://www.hurriyetdailynews.com/",
+  "kind": "feed",
+  "ref": "https://www.hurriyetdailynews.com/rss",
+  "use": "Hurriyet Daily News: the latest posts (feed)"
+}

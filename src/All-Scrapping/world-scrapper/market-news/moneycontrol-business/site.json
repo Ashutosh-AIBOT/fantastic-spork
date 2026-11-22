@@ -1,0 +1,7 @@
+{
+  "name": "Moneycontrol: Business",
+  "url": "https://www.moneycontrol.com/",
+  "kind": "feed",
+  "ref": "https://www.moneycontrol.com/rss/business.xml",
+  "use": "Moneycontrol: Business: the latest posts (feed)"
+}

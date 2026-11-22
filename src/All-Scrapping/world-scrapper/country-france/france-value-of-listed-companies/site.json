@@ -1,0 +1,7 @@
+{
+  "name": "France: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:CM.MKT.LCAP.CD",
+  "use": "France: value of listed companies, World Bank (latest years)"
+}

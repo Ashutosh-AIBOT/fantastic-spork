@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom medicine drugs",
+  "use": "English news articles about \"United Kingdom medicine drugs\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia inflation",
+  "use": "English news articles about \"Saudi Arabia inflation\", newest first (GDELT)"
+}

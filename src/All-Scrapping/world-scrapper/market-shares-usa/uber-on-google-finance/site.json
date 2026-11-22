@@ -1,0 +1,7 @@
+{
+  "name": "Uber on Google Finance",
+  "url": "https://www.google.com/finance/?q=UBER",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

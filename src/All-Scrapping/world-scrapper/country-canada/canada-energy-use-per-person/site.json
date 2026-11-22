@@ -1,0 +1,7 @@
+{
+  "name": "Canada: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:EG.USE.PCAP.KG.OE",
+  "use": "Canada: energy use per person, World Bank (latest years)"
+}

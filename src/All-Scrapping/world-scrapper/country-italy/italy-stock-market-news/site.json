@@ -1,0 +1,7 @@
+{
+  "name": "Italy stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy stock market",
+  "use": "English news articles about \"Italy stock market\", newest first (GDELT)"
+}

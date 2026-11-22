@@ -1,0 +1,7 @@
+{
+  "name": "Spain medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain medicine drugs",
+  "use": "English news articles about \"Spain medicine drugs\", newest first (GDELT)"
+}

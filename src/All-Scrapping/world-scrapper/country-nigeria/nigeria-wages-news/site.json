@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria wages",
+  "use": "English news articles about \"Nigeria wages\", newest first (GDELT)"
+}

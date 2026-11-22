@@ -1,0 +1,7 @@
+{
+  "name": "Canada floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada floods",
+  "use": "English news articles about \"Canada floods\", newest first (GDELT)"
+}

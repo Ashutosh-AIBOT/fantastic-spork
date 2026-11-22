@@ -1,0 +1,7 @@
+{
+  "name": "HelloFresh shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HelloFresh shares",
+  "use": "English news articles about \"HelloFresh shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SE.XPD.TOTL.GD.ZS",
+  "use": "United Arab Emirates: education spending, World Bank (latest years)"
+}

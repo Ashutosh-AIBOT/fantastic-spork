@@ -1,0 +1,7 @@
+{
+  "name": "PAX Gold: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/pax-gold",
+  "kind": "api",
+  "ref": "spot:PAXG",
+  "use": "PAXG in US dollars on Coinbase"
+}

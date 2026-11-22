@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:NV.IND.TOTL.ZS",
+  "use": "Singapore: industry share of the economy, World Bank (latest years)"
+}

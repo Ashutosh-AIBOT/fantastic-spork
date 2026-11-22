@@ -1,0 +1,7 @@
+{
+  "name": "Arbitrum on Coinbase",
+  "url": "https://www.coinbase.com/price/arbitrum",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

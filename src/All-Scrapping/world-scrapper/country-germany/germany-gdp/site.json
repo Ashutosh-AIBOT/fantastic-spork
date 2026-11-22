@@ -1,0 +1,7 @@
+{
+  "name": "Germany: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:NY.GDP.MKTP.CD",
+  "use": "Germany: GDP, World Bank (latest years)"
+}

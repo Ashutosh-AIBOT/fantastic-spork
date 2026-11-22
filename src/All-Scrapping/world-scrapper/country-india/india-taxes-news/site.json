@@ -1,0 +1,7 @@
+{
+  "name": "India taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India taxes",
+  "use": "English news articles about \"India taxes\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico cricket football",
+  "use": "English news articles about \"Mexico cricket football\", newest first (GDELT)"
+}

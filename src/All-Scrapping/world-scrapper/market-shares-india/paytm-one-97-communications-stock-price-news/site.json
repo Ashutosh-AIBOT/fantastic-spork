@@ -1,0 +1,7 @@
+{
+  "name": "Paytm (One 97 Communications) stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Paytm (One 97 Communications) stock price",
+  "use": "English news articles about \"Paytm (One 97 Communications) stock price\", newest first (GDELT)"
+}

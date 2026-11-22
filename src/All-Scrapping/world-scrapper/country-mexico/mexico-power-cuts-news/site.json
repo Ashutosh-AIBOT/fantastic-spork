@@ -1,0 +1,7 @@
+{
+  "name": "Mexico power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico power cuts",
+  "use": "English news articles about \"Mexico power cuts\", newest first (GDELT)"
+}

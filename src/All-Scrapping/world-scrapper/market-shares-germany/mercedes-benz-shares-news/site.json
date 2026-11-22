@@ -1,0 +1,7 @@
+{
+  "name": "Mercedes-Benz shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercedes-Benz shares",
+  "use": "English news articles about \"Mercedes-Benz shares\", newest first (GDELT)"
+}

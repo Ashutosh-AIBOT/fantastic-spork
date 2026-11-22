@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan military",
+  "use": "English news articles about \"Pakistan military\", newest first (GDELT)"
+}

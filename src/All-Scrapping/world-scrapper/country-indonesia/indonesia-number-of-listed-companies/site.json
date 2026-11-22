@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:CM.MKT.LDOM.NO",
+  "use": "Indonesia: number of listed companies, World Bank (latest years)"
+}

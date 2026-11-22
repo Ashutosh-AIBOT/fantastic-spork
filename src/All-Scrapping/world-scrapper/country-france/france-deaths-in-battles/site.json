@@ -1,0 +1,7 @@
+{
+  "name": "France: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:VC.BTL.DEAT",
+  "use": "France: deaths in battles, World Bank (latest years)"
+}

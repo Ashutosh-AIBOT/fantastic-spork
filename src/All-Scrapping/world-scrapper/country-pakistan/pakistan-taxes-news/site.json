@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan taxes",
+  "use": "English news articles about \"Pakistan taxes\", newest first (GDELT)"
+}

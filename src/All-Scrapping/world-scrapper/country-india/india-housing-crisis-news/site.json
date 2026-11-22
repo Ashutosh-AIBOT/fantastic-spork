@@ -1,0 +1,7 @@
+{
+  "name": "India housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India housing crisis",
+  "use": "English news articles about \"India housing crisis\", newest first (GDELT)"
+}

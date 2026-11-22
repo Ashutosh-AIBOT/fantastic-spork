@@ -1,0 +1,7 @@
+{
+  "name": "Australia: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SI.POV.DDAY",
+  "use": "Australia: people in extreme poverty, World Bank (latest years)"
+}

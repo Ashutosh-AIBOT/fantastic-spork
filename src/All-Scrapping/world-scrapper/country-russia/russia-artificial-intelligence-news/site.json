@@ -1,0 +1,7 @@
+{
+  "name": "Russia artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia artificial intelligence",
+  "use": "English news articles about \"Russia artificial intelligence\", newest first (GDELT)"
+}

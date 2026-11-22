@@ -1,0 +1,7 @@
+{
+  "name": "Russia inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia inflation",
+  "use": "English news articles about \"Russia inflation\", newest first (GDELT)"
+}

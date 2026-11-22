@@ -1,0 +1,7 @@
+{
+  "name": "Spain: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:TM.VAL.MRCH.CD.WT",
+  "use": "Spain: goods imported, World Bank (latest years)"
+}

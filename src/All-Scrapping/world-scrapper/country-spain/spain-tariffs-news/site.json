@@ -1,0 +1,7 @@
+{
+  "name": "Spain tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain tariffs",
+  "use": "English news articles about \"Spain tariffs\", newest first (GDELT)"
+}

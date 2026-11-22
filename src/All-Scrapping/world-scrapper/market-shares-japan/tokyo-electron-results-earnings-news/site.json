@@ -1,0 +1,7 @@
+{
+  "name": "Tokyo Electron results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tokyo Electron results earnings",
+  "use": "English news articles about \"Tokyo Electron results earnings\", newest first (GDELT)"
+}

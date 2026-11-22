@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates electricity",
+  "use": "English news articles about \"United Arab Emirates electricity\", newest first (GDELT)"
+}

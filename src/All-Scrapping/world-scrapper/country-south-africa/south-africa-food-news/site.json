@@ -1,0 +1,7 @@
+{
+  "name": "South Africa food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa food",
+  "use": "English news articles about \"South Africa food\", newest first (GDELT)"
+}

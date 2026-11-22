@@ -1,0 +1,7 @@
+{
+  "name": "Japan power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan power cuts",
+  "use": "English news articles about \"Japan power cuts\", newest first (GDELT)"
+}

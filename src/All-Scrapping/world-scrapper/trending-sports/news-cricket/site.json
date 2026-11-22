@@ -1,0 +1,7 @@
+{
+  "name": "News: cricket",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:cricket",
+  "use": "English news articles about \"cricket\", newest first (GDELT)"
+}

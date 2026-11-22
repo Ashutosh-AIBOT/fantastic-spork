@@ -1,0 +1,7 @@
+{
+  "name": "CME Group",
+  "url": "https://www.cmegroup.com/markets.html",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

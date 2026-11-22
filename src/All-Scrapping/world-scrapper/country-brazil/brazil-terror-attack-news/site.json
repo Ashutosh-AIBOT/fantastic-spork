@@ -1,0 +1,7 @@
+{
+  "name": "Brazil terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil terror attack",
+  "use": "English news articles about \"Brazil terror attack\", newest first (GDELT)"
+}

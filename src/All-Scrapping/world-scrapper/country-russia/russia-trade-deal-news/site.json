@@ -1,0 +1,7 @@
+{
+  "name": "Russia trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia trade deal",
+  "use": "English news articles about \"Russia trade deal\", newest first (GDELT)"
+}

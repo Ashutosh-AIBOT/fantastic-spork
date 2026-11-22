@@ -1,0 +1,7 @@
+{
+  "name": "Spain hospital: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain hospital",
+  "use": "English news articles about \"Spain hospital\", newest first (GDELT)"
+}

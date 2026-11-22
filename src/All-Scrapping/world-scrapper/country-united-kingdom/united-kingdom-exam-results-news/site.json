@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom exam results",
+  "use": "English news articles about \"United Kingdom exam results\", newest first (GDELT)"
+}

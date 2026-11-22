@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:GB.XPD.RSDV.GD.ZS",
+  "use": "United Arab Emirates: research and development spending, World Bank (latest years)"
+}

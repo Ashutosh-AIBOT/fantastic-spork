@@ -1,0 +1,7 @@
+{
+  "name": "Spain security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain security forces",
+  "use": "English news articles about \"Spain security forces\", newest first (GDELT)"
+}

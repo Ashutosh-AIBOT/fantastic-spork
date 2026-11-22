@@ -1,0 +1,7 @@
+{
+  "name": "Tata Power stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Power stock price",
+  "use": "English news articles about \"Tata Power stock price\", newest first (GDELT)"
+}

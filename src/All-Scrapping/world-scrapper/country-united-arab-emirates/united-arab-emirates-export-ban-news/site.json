@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates export ban: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates export ban",
+  "use": "English news articles about \"United Arab Emirates export ban\", newest first (GDELT)"
+}

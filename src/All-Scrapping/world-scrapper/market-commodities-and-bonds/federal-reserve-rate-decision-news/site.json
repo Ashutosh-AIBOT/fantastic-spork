@@ -1,0 +1,7 @@
+{
+  "name": "Federal Reserve rate decision: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Federal Reserve rate decision",
+  "use": "English news articles about \"Federal Reserve rate decision\", newest first (GDELT)"
+}

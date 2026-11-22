@@ -1,0 +1,7 @@
+{
+  "name": "Italy women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy women",
+  "use": "English news articles about \"Italy women\", newest first (GDELT)"
+}

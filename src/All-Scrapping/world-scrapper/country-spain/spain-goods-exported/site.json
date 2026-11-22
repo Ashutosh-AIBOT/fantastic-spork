@@ -1,0 +1,7 @@
+{
+  "name": "Spain: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:TX.VAL.MRCH.CD.WT",
+  "use": "Spain: goods exported, World Bank (latest years)"
+}

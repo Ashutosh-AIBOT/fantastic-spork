@@ -1,0 +1,7 @@
+{
+  "name": "Deliveroo stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deliveroo stock price",
+  "use": "English news articles about \"Deliveroo stock price\", newest first (GDELT)"
+}

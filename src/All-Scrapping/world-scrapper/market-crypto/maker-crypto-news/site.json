@@ -1,0 +1,7 @@
+{
+  "name": "Maker crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Maker crypto",
+  "use": "English news articles about \"Maker crypto\", newest first (GDELT)"
+}

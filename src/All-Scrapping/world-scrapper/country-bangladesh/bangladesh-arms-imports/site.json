@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:MS.MIL.MPRT.KD",
+  "use": "Bangladesh: arms imports, World Bank (latest years)"
+}

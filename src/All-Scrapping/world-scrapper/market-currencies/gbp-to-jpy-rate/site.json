@@ -1,0 +1,7 @@
+{
+  "name": "GBP to JPY: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:JPY",
+  "use": "1 GBP in JPY, European Central Bank reference rate (daily)"
+}

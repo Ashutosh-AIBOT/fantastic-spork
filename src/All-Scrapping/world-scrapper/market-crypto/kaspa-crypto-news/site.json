@@ -1,0 +1,7 @@
+{
+  "name": "Kaspa crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kaspa crypto",
+  "use": "English news articles about \"Kaspa crypto\", newest first (GDELT)"
+}

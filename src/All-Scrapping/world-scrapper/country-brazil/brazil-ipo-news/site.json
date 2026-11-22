@@ -1,0 +1,7 @@
+{
+  "name": "Brazil IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil IPO",
+  "use": "English news articles about \"Brazil IPO\", newest first (GDELT)"
+}

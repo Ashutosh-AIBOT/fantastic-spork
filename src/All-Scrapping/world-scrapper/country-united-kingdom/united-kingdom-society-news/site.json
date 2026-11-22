@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom society",
+  "use": "English news articles about \"United Kingdom society\", newest first (GDELT)"
+}

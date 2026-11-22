@@ -1,0 +1,7 @@
+{
+  "name": "Italy gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy gaming esports",
+  "use": "English news articles about \"Italy gaming esports\", newest first (GDELT)"
+}

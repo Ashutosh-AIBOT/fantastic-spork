@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SL.UEM.1524.ZS",
+  "use": "Egypt: youth unemployment, World Bank (latest years)"
+}

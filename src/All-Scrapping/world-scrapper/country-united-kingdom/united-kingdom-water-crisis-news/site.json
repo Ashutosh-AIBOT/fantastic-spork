@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom water crisis",
+  "use": "English news articles about \"United Kingdom water crisis\", newest first (GDELT)"
+}

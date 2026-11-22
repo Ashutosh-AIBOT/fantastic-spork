@@ -1,0 +1,7 @@
+{
+  "name": "ETHDenver: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ETHDenver",
+  "use": "English news articles about \"ETHDenver\", newest first (GDELT)"
+}

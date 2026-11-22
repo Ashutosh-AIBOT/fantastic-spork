@@ -1,0 +1,7 @@
+{
+  "name": "United States electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States electricity",
+  "use": "English news articles about \"United States electricity\", newest first (GDELT)"
+}

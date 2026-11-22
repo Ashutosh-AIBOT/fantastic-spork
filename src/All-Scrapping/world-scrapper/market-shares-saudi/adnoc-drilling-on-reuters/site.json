@@ -1,0 +1,7 @@
+{
+  "name": "ADNOC Drilling on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=ADNOC%20Drilling",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

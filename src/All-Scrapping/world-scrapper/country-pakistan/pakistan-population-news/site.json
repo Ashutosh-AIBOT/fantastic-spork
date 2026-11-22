@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan population",
+  "use": "English news articles about \"Pakistan population\", newest first (GDELT)"
+}

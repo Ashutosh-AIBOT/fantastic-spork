@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates medicine shortage",
+  "use": "English news articles about \"United Arab Emirates medicine shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Sony Group shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sony Group shares",
+  "use": "English news articles about \"Sony Group shares\", newest first (GDELT)"
+}

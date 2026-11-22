@@ -1,0 +1,7 @@
+{
+  "name": "BAE Systems on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/BA",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

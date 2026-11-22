@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.DYN.TFRT.IN",
+  "use": "Netherlands: children per woman, World Bank (latest years)"
+}

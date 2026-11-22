@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.DYN.LE00.IN",
+  "use": "Netherlands: life expectancy, World Bank (latest years)"
+}

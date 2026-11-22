@@ -1,0 +1,7 @@
+{
+  "name": "Litecoin: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/litecoin",
+  "kind": "api",
+  "ref": "spot:LTC",
+  "use": "LTC in US dollars on Coinbase"
+}

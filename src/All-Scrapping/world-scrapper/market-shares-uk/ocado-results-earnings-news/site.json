@@ -1,0 +1,7 @@
+{
+  "name": "Ocado results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ocado results earnings",
+  "use": "English news articles about \"Ocado results earnings\", newest first (GDELT)"
+}

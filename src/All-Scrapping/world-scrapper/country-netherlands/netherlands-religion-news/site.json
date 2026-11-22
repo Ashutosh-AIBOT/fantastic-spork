@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands religion",
+  "use": "English news articles about \"Netherlands religion\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa semiconductor: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa semiconductor",
+  "use": "English news articles about \"South Africa semiconductor\", newest first (GDELT)"
+}

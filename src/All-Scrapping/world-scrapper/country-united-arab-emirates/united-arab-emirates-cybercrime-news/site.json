@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates cybercrime",
+  "use": "English news articles about \"United Arab Emirates cybercrime\", newest first (GDELT)"
+}

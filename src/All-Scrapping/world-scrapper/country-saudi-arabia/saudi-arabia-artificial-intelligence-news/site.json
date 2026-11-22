@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia artificial intelligence",
+  "use": "English news articles about \"Saudi Arabia artificial intelligence\", newest first (GDELT)"
+}

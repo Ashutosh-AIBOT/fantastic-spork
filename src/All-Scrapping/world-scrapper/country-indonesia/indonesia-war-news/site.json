@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia war",
+  "use": "English news articles about \"Indonesia war\", newest first (GDELT)"
+}

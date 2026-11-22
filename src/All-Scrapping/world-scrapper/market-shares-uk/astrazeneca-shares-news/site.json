@@ -1,0 +1,7 @@
+{
+  "name": "AstraZeneca shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AstraZeneca shares",
+  "use": "English news articles about \"AstraZeneca shares\", newest first (GDELT)"
+}

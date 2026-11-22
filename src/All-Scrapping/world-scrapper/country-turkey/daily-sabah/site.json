@@ -1,0 +1,7 @@
+{
+  "name": "Daily Sabah",
+  "url": "https://www.dailysabah.com/",
+  "kind": "feed",
+  "ref": "https://www.dailysabah.com/rssFeed/turkey",
+  "use": "Daily Sabah: the latest posts (feed)"
+}

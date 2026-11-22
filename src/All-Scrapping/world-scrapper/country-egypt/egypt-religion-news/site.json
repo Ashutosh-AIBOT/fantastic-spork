@@ -1,0 +1,7 @@
+{
+  "name": "Egypt religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt religion",
+  "use": "English news articles about \"Egypt religion\", newest first (GDELT)"
+}

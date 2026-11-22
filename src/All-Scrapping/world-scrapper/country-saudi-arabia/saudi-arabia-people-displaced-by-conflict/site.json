@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:VC.IDP.NWCV",
+  "use": "Saudi Arabia: people displaced by conflict, World Bank (latest years)"
+}

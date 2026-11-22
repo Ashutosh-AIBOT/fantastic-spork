@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin: about",
+  "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+  "kind": "api",
+  "ref": "coin-info:btc-bitcoin",
+  "use": "Bitcoin: what it is (digital gold, the first and largest coin), when it began, team, whitepaper and links (CoinPaprika)"
+}

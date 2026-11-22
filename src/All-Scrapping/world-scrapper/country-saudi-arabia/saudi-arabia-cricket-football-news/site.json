@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia cricket football",
+  "use": "English news articles about \"Saudi Arabia cricket football\", newest first (GDELT)"
+}

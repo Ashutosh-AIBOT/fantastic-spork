@@ -1,0 +1,7 @@
+{
+  "name": "Israel fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel fraud scam",
+  "use": "English news articles about \"Israel fraud scam\", newest first (GDELT)"
+}

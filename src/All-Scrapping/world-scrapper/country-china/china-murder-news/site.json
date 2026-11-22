@@ -1,0 +1,7 @@
+{
+  "name": "China murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China murder",
+  "use": "English news articles about \"China murder\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia poverty",
+  "use": "English news articles about \"Russia poverty\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa GDP growth",
+  "use": "English news articles about \"South Africa GDP growth\", newest first (GDELT)"
+}

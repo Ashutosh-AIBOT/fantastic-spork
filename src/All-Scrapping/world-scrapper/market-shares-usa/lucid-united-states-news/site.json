@@ -1,0 +1,7 @@
+{
+  "name": "Lucid United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lucid United States",
+  "use": "English news articles about \"Lucid United States\", newest first (GDELT)"
+}

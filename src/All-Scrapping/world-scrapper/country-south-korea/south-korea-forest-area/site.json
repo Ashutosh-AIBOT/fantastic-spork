@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:AG.LND.FRST.ZS",
+  "use": "South Korea: forest area, World Bank (latest years)"
+}

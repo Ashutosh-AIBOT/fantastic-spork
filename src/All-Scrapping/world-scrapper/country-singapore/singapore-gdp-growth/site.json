@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:NY.GDP.MKTP.KD.ZG",
+  "use": "Singapore: GDP growth, World Bank (latest years)"
+}

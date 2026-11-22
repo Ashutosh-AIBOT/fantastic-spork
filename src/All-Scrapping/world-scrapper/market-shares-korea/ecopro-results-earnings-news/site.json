@@ -1,0 +1,7 @@
+{
+  "name": "Ecopro results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ecopro results earnings",
+  "use": "English news articles about \"Ecopro results earnings\", newest first (GDELT)"
+}

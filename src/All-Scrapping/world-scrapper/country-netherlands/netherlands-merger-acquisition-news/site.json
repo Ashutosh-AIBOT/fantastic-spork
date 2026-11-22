@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands merger acquisition",
+  "use": "English news articles about \"Netherlands merger acquisition\", newest first (GDELT)"
+}

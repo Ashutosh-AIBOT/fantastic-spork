@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:FP.CPI.TOTL.ZG",
+  "use": "South Korea: inflation, World Bank (latest years)"
+}

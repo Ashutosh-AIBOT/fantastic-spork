@@ -1,0 +1,7 @@
+{
+  "name": "Australia: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:NY.GDP.MKTP.CD",
+  "use": "Australia: GDP, World Bank (latest years)"
+}

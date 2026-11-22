@@ -1,0 +1,7 @@
+{
+  "name": "News: NASA",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NASA",
+  "use": "English news articles about \"NASA\", newest first (GDELT)"
+}

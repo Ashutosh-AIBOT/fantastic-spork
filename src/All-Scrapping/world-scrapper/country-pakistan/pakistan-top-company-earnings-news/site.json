@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan top company earnings",
+  "use": "English news articles about \"Pakistan top company earnings\", newest first (GDELT)"
+}

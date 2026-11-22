@@ -1,0 +1,7 @@
+{
+  "name": "Australia border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia border",
+  "use": "English news articles about \"Australia border\", newest first (GDELT)"
+}

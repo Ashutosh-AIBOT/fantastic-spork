@@ -1,0 +1,7 @@
+{
+  "name": "Filecoin on Coinbase",
+  "url": "https://www.coinbase.com/price/filecoin",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

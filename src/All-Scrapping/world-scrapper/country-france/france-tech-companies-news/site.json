@@ -1,0 +1,7 @@
+{
+  "name": "France tech companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France tech companies",
+  "use": "English news articles about \"France tech companies\", newest first (GDELT)"
+}

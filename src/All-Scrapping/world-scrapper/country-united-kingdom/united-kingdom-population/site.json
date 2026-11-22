@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SP.POP.TOTL",
+  "use": "United Kingdom: population, World Bank (latest years)"
+}

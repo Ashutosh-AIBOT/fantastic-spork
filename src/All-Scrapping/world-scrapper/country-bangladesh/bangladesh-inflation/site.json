@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:FP.CPI.TOTL.ZG",
+  "use": "Bangladesh: inflation, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.DYN.IMRT.IN",
+  "use": "Australia: baby deaths per 1,000 births, World Bank (latest years)"
+}

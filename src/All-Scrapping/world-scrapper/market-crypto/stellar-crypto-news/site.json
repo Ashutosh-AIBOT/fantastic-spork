@@ -1,0 +1,7 @@
+{
+  "name": "Stellar crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Stellar crypto",
+  "use": "English news articles about \"Stellar crypto\", newest first (GDELT)"
+}

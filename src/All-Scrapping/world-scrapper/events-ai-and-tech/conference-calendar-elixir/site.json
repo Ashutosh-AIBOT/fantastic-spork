@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: elixir",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:elixir",
+  "use": "Upcoming elixir conferences with dates, city and call for papers (public tech-conferences data)"
+}

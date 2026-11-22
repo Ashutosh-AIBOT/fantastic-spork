@@ -1,0 +1,7 @@
+{
+  "name": "News: GTA 6",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GTA 6",
+  "use": "English news articles about \"GTA 6\", newest first (GDELT)"
+}

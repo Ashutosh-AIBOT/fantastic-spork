@@ -1,0 +1,7 @@
+{
+  "name": "South Africa news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa news today",
+  "use": "English news articles about \"South Africa news today\", newest first (GDELT)"
+}

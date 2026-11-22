@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SH.MED.BEDS.ZS",
+  "use": "Ukraine: hospital beds per 1,000 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SP.POP.65UP.TO.ZS",
+  "use": "South Africa: people over 65, World Bank (latest years)"
+}

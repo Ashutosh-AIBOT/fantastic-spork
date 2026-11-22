@@ -1,0 +1,7 @@
+{
+  "name": "United States fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States fraud scam",
+  "use": "English news articles about \"United States fraud scam\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil vaccine",
+  "use": "English news articles about \"Brazil vaccine\", newest first (GDELT)"
+}

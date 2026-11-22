@@ -1,0 +1,7 @@
+{
+  "name": "Canada layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada layoffs",
+  "use": "English news articles about \"Canada layoffs\", newest first (GDELT)"
+}

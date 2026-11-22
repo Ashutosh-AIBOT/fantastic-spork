@@ -1,0 +1,7 @@
+{
+  "name": "France: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SI.POV.DDAY",
+  "use": "France: people in extreme poverty, World Bank (latest years)"
+}

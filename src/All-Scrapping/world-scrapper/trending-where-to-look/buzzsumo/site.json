@@ -1,0 +1,7 @@
+{
+  "name": "BuzzSumo",
+  "url": "https://buzzsumo.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login"
+}

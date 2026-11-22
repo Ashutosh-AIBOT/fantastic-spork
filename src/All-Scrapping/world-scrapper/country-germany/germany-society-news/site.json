@@ -1,0 +1,7 @@
+{
+  "name": "Germany society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany society",
+  "use": "English news articles about \"Germany society\", newest first (GDELT)"
+}

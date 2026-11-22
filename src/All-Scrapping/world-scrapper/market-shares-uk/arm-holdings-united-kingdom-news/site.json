@@ -1,0 +1,7 @@
+{
+  "name": "ARM Holdings United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ARM Holdings United Kingdom",
+  "use": "English news articles about \"ARM Holdings United Kingdom\", newest first (GDELT)"
+}

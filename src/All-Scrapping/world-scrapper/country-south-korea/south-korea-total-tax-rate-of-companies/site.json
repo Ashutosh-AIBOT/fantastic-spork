@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:IC.TAX.TOTL.CP.ZS",
+  "use": "South Korea: total tax rate of companies, World Bank (latest years)"
+}

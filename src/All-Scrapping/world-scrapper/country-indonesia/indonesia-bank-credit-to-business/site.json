@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:FS.AST.PRVT.GD.ZS",
+  "use": "Indonesia: bank credit to business, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ACWA Power on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=ACWA%20Power",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

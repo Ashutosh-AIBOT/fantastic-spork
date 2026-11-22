@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:AG.LND.FRST.ZS",
+  "use": "Indonesia: forest area, World Bank (latest years)"
+}

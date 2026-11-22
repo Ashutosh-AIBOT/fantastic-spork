@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine food",
+  "use": "English news articles about \"Ukraine food\", newest first (GDELT)"
+}

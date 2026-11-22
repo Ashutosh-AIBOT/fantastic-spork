@@ -1,0 +1,7 @@
+{
+  "name": "Israel: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.DYN.LE00.IN",
+  "use": "Israel: life expectancy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United States: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:MS.MIL.TOTL.P1",
+  "use": "United States: armed forces personnel, World Bank (latest years)"
+}

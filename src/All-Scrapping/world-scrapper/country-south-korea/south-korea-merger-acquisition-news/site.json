@@ -1,0 +1,7 @@
+{
+  "name": "South Korea merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea merger acquisition",
+  "use": "English news articles about \"South Korea merger acquisition\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel housing crisis",
+  "use": "English news articles about \"Israel housing crisis\", newest first (GDELT)"
+}

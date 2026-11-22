@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.POP.GROW",
+  "use": "Netherlands: population growth, World Bank (latest years)"
+}

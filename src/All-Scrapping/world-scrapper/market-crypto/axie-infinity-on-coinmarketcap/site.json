@@ -1,0 +1,7 @@
+{
+  "name": "Axie Infinity on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/axie-infinity/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

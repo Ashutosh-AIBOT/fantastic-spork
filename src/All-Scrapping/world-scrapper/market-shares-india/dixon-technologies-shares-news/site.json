@@ -1,0 +1,7 @@
+{
+  "name": "Dixon Technologies shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dixon Technologies shares",
+  "use": "English news articles about \"Dixon Technologies shares\", newest first (GDELT)"
+}

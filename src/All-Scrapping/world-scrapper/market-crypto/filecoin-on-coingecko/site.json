@@ -1,0 +1,7 @@
+{
+  "name": "Filecoin on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Filecoin",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

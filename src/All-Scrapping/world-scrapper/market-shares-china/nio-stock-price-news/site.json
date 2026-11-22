@@ -1,0 +1,7 @@
+{
+  "name": "NIO stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NIO stock price",
+  "use": "English news articles about \"NIO stock price\", newest first (GDELT)"
+}

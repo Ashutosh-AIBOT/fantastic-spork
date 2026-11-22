@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SH.H2O.BASW.ZS",
+  "use": "Ukraine: people with basic drinking water, World Bank (latest years)"
+}

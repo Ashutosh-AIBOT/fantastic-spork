@@ -1,0 +1,7 @@
+{
+  "name": "Israel budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel budget",
+  "use": "English news articles about \"Israel budget\", newest first (GDELT)"
+}

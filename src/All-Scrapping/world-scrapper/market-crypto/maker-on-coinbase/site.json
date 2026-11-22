@@ -1,0 +1,7 @@
+{
+  "name": "Maker on Coinbase",
+  "url": "https://www.coinbase.com/price/maker",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

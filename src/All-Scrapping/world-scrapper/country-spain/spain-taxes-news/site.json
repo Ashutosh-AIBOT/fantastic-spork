@@ -1,0 +1,7 @@
+{
+  "name": "Spain taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain taxes",
+  "use": "English news articles about \"Spain taxes\", newest first (GDELT)"
+}

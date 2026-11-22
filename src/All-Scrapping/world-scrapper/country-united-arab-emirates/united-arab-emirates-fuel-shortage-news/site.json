@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates fuel shortage",
+  "use": "English news articles about \"United Arab Emirates fuel shortage\", newest first (GDELT)"
+}

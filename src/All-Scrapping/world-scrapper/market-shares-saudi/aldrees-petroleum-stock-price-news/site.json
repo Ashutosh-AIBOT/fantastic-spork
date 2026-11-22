@@ -1,0 +1,7 @@
+{
+  "name": "Aldrees Petroleum stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Aldrees Petroleum stock price",
+  "use": "English news articles about \"Aldrees Petroleum stock price\", newest first (GDELT)"
+}

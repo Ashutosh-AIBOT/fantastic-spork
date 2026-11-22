@@ -1,0 +1,7 @@
+{
+  "name": "Spain festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain festival",
+  "use": "English news articles about \"Spain festival\", newest first (GDELT)"
+}

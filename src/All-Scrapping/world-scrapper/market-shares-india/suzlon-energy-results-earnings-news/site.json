@@ -1,0 +1,7 @@
+{
+  "name": "Suzlon Energy results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Suzlon Energy results earnings",
+  "use": "English news articles about \"Suzlon Energy results earnings\", newest first (GDELT)"
+}

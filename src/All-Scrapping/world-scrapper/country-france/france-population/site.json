@@ -1,0 +1,7 @@
+{
+  "name": "France: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.POP.TOTL",
+  "use": "France: population, World Bank (latest years)"
+}

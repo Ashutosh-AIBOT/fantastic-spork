@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh president",
+  "use": "English news articles about \"Bangladesh president\", newest first (GDELT)"
+}

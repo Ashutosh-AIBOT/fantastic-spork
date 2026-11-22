@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan inflation",
+  "use": "English news articles about \"Pakistan inflation\", newest first (GDELT)"
+}

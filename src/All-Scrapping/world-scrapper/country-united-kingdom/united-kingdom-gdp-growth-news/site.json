@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom GDP growth",
+  "use": "English news articles about \"United Kingdom GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Toyota stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Toyota stock price",
+  "use": "English news articles about \"Toyota stock price\", newest first (GDELT)"
+}

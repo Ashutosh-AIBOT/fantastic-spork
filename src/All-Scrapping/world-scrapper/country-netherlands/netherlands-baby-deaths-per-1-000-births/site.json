@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: baby deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.DYN.IMRT.IN",
+  "use": "Netherlands: baby deaths per 1,000 births, World Bank (latest years)"
+}

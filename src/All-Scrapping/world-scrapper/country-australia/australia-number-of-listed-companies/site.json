@@ -1,0 +1,7 @@
+{
+  "name": "Australia: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:CM.MKT.LDOM.NO",
+  "use": "Australia: number of listed companies, World Bank (latest years)"
+}

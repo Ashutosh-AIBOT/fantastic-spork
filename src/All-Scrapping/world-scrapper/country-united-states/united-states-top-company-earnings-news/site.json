@@ -1,0 +1,7 @@
+{
+  "name": "United States top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States top company earnings",
+  "use": "English news articles about \"United States top company earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Render RENDER price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Render RENDER price",
+  "use": "English news articles about \"Render RENDER price\", newest first (GDELT)"
+}

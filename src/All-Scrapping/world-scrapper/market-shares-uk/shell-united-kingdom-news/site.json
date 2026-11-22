@@ -1,0 +1,7 @@
+{
+  "name": "Shell United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shell United Kingdom",
+  "use": "English news articles about \"Shell United Kingdom\", newest first (GDELT)"
+}

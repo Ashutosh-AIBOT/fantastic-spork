@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: doctors per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.PHYS.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SH.MED.PHYS.ZS",
+  "use": "Pakistan: doctors per 1,000 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan GDP growth",
+  "use": "English news articles about \"Pakistan GDP growth\", newest first (GDELT)"
+}

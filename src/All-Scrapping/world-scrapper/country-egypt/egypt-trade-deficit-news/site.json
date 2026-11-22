@@ -1,0 +1,7 @@
+{
+  "name": "Egypt trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt trade deficit",
+  "use": "English news articles about \"Egypt trade deficit\", newest first (GDELT)"
+}

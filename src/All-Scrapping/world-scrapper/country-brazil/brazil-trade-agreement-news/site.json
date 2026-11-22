@@ -1,0 +1,7 @@
+{
+  "name": "Brazil trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil trade agreement",
+  "use": "English news articles about \"Brazil trade agreement\", newest first (GDELT)"
+}

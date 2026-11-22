@@ -1,0 +1,7 @@
+{
+  "name": "India export ban: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India export ban",
+  "use": "English news articles about \"India export ban\", newest first (GDELT)"
+}

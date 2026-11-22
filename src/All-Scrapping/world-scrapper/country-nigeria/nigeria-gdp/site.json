@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:NY.GDP.MKTP.CD",
+  "use": "Nigeria: GDP, World Bank (latest years)"
+}

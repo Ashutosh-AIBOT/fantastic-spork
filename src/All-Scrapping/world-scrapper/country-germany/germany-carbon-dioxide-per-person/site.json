@@ -1,0 +1,7 @@
+{
+  "name": "Germany: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:EN.ATM.CO2E.PC",
+  "use": "Germany: carbon dioxide per person, World Bank (latest years)"
+}

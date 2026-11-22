@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SE.ADT.LITR.ZS",
+  "use": "Netherlands: adults who can read, World Bank (latest years)"
+}

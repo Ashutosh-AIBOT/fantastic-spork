@@ -1,0 +1,7 @@
+{
+  "name": "Israel: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:MS.MIL.XPRT.KD",
+  "use": "Israel: arms exports, World Bank (latest years)"
+}

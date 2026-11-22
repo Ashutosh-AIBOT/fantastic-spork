@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: BBC News",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+  "use": "Singapore: BBC News: the latest posts (feed)"
+}

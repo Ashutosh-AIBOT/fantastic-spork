@@ -1,0 +1,7 @@
+{
+  "name": "Tesco results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesco results earnings",
+  "use": "English news articles about \"Tesco results earnings\", newest first (GDELT)"
+}

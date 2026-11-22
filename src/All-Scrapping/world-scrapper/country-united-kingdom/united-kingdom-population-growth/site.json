@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SP.POP.GROW",
+  "use": "United Kingdom: population growth, World Bank (latest years)"
+}

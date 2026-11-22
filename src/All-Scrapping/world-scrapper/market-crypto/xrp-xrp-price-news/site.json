@@ -1,0 +1,7 @@
+{
+  "name": "XRP XRP price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:XRP XRP price",
+  "use": "English news articles about \"XRP XRP price\", newest first (GDELT)"
+}

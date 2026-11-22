@@ -1,0 +1,7 @@
+{
+  "name": "Australia military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia military",
+  "use": "English news articles about \"Australia military\", newest first (GDELT)"
+}

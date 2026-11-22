@@ -1,0 +1,7 @@
+{
+  "name": "NVIDIA Blog",
+  "url": "https://blogs.nvidia.com/",
+  "kind": "feed",
+  "ref": "https://blogs.nvidia.com/feed/",
+  "use": "NVIDIA Blog: the latest posts (feed)"
+}

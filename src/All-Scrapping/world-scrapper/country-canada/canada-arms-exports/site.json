@@ -1,0 +1,7 @@
+{
+  "name": "Canada: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:MS.MIL.XPRT.KD",
+  "use": "Canada: arms exports, World Bank (latest years)"
+}

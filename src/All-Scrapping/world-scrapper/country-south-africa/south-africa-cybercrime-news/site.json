@@ -1,0 +1,7 @@
+{
+  "name": "South Africa cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa cybercrime",
+  "use": "English news articles about \"South Africa cybercrime\", newest first (GDELT)"
+}

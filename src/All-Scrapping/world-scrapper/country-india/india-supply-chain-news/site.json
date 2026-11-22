@@ -1,0 +1,7 @@
+{
+  "name": "India supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India supply chain",
+  "use": "English news articles about \"India supply chain\", newest first (GDELT)"
+}

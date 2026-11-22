@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: kotlin",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:kotlin",
+  "use": "Upcoming kotlin conferences with dates, city and call for papers (public tech-conferences data)"
+}

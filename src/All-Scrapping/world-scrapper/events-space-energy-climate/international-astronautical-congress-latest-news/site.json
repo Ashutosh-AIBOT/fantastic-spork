@@ -1,0 +1,7 @@
+{
+  "name": "International Astronautical Congress: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:International Astronautical Congress",
+  "use": "English news articles about \"International Astronautical Congress\", newest first (GDELT)"
+}

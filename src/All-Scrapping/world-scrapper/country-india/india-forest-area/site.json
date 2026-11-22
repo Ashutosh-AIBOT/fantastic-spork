@@ -1,0 +1,7 @@
+{
+  "name": "India: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:AG.LND.FRST.ZS",
+  "use": "India: forest area, World Bank (latest years)"
+}

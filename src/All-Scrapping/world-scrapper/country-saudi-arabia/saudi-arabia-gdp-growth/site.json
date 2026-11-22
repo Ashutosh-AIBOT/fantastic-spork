@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:NY.GDP.MKTP.KD.ZG",
+  "use": "Saudi Arabia: GDP growth, World Bank (latest years)"
+}

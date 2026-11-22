@@ -1,0 +1,7 @@
+{
+  "name": "Arbitrum on Binance",
+  "url": "https://www.binance.com/en/trade/ARB_USDT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

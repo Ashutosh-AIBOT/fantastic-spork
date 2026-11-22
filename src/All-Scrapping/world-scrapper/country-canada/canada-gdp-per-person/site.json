@@ -1,0 +1,7 @@
+{
+  "name": "Canada: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:NY.GDP.PCAP.CD",
+  "use": "Canada: GDP per person, World Bank (latest years)"
+}

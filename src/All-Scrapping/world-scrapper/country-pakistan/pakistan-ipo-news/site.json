@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan IPO",
+  "use": "English news articles about \"Pakistan IPO\", newest first (GDELT)"
+}

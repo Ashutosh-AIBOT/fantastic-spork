@@ -1,0 +1,7 @@
+{
+  "name": "Russia society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia society",
+  "use": "English news articles about \"Russia society\", newest first (GDELT)"
+}

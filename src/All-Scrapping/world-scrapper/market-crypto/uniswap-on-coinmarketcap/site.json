@@ -1,0 +1,7 @@
+{
+  "name": "Uniswap on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/uniswap/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

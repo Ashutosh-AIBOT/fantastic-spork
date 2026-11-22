@@ -1,0 +1,7 @@
+{
+  "name": "Italy: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:GC.DOD.TOTL.GD.ZS",
+  "use": "Italy: government debt, World Bank (latest years)"
+}

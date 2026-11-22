@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands alliance",
+  "use": "English news articles about \"Netherlands alliance\", newest first (GDELT)"
+}

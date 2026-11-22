@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: product",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:product",
+  "use": "Upcoming product conferences with dates, city and call for papers (public tech-conferences data)"
+}

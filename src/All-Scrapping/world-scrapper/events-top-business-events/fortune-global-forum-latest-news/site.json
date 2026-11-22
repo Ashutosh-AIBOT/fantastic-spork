@@ -1,0 +1,7 @@
+{
+  "name": "Fortune Global Forum: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Fortune Global Forum",
+  "use": "English news articles about \"Fortune Global Forum\", newest first (GDELT)"
+}

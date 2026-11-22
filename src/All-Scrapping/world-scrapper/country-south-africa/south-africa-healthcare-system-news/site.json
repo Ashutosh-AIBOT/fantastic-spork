@@ -1,0 +1,7 @@
+{
+  "name": "South Africa healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa healthcare system",
+  "use": "English news articles about \"South Africa healthcare system\", newest first (GDELT)"
+}

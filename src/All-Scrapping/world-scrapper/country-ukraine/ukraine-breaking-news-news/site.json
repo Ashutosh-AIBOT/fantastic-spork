@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine breaking news",
+  "use": "English news articles about \"Ukraine breaking news\", newest first (GDELT)"
+}

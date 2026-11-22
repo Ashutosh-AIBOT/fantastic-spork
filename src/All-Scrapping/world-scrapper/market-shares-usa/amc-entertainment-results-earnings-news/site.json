@@ -1,0 +1,7 @@
+{
+  "name": "AMC Entertainment results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AMC Entertainment results earnings",
+  "use": "English news articles about \"AMC Entertainment results earnings\", newest first (GDELT)"
+}

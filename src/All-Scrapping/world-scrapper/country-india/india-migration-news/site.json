@@ -1,0 +1,7 @@
+{
+  "name": "India migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India migration",
+  "use": "English news articles about \"India migration\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Shell on Google Finance",
+  "url": "https://www.google.com/finance/?q=SHEL",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

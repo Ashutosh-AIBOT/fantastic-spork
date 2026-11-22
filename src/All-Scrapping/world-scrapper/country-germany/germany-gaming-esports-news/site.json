@@ -1,0 +1,7 @@
+{
+  "name": "Germany gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany gaming esports",
+  "use": "English news articles about \"Germany gaming esports\", newest first (GDELT)"
+}

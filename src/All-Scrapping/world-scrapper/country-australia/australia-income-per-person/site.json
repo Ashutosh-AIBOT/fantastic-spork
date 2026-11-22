@@ -1,0 +1,7 @@
+{
+  "name": "Australia: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:NY.GNP.PCAP.CD",
+  "use": "Australia: income per person, World Bank (latest years)"
+}

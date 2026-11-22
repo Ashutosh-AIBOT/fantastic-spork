@@ -1,0 +1,7 @@
+{
+  "name": "Pepe: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/pepe",
+  "kind": "api",
+  "ref": "spot:PEPE",
+  "use": "PEPE in US dollars on Coinbase"
+}

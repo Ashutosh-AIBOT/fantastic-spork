@@ -1,0 +1,7 @@
+{
+  "name": "South Africa layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa layoffs hiring",
+  "use": "English news articles about \"South Africa layoffs hiring\", newest first (GDELT)"
+}

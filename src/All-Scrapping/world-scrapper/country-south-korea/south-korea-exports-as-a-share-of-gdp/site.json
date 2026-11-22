@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:NE.EXP.GNFS.ZS",
+  "use": "South Korea: exports as a share of GDP, World Bank (latest years)"
+}

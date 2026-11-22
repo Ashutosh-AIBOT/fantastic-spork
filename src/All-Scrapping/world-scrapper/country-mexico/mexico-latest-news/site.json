@@ -1,0 +1,7 @@
+{
+  "name": "Mexico latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico latest",
+  "use": "English news articles about \"Mexico latest\", newest first (GDELT)"
+}

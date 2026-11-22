@@ -1,0 +1,7 @@
+{
+  "name": "Aptos on Coinbase",
+  "url": "https://www.coinbase.com/price/aptos",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

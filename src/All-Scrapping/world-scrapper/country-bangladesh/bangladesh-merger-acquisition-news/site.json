@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh merger acquisition",
+  "use": "English news articles about \"Bangladesh merger acquisition\", newest first (GDELT)"
+}

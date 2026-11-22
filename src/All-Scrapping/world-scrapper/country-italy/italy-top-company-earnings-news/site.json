@@ -1,0 +1,7 @@
+{
+  "name": "Italy top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy top company earnings",
+  "use": "English news articles about \"Italy top company earnings\", newest first (GDELT)"
+}

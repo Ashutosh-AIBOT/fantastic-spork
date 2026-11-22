@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: real interest rate",
+  "url": "https://data.worldbank.org/indicator/FR.INR.RINR?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:FR.INR.RINR",
+  "use": "South Korea, World Bank: real interest rate"
+}

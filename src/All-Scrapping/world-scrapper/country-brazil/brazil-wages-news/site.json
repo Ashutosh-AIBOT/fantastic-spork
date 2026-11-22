@@ -1,0 +1,7 @@
+{
+  "name": "Brazil wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil wages",
+  "use": "English news articles about \"Brazil wages\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SE.XPD.TOTL.GD.ZS",
+  "use": "Egypt: education spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: NBA",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NBA",
+  "use": "English news articles about \"NBA\", newest first (GDELT)"
+}

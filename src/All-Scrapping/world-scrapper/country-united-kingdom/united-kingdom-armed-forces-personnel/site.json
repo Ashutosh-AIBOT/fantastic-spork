@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:MS.MIL.TOTL.P1",
+  "use": "United Kingdom: armed forces personnel, World Bank (latest years)"
+}

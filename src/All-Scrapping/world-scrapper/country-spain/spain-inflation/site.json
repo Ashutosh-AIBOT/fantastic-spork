@@ -1,0 +1,7 @@
+{
+  "name": "Spain: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:FP.CPI.TOTL.ZG",
+  "use": "Spain: inflation, World Bank (latest years)"
+}

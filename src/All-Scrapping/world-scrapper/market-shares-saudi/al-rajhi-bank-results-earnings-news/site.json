@@ -1,0 +1,7 @@
+{
+  "name": "Al Rajhi Bank results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Al Rajhi Bank results earnings",
+  "use": "English news articles about \"Al Rajhi Bank results earnings\", newest first (GDELT)"
+}

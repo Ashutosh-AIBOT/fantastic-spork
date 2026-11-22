@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia budget",
+  "use": "English news articles about \"Saudi Arabia budget\", newest first (GDELT)"
+}

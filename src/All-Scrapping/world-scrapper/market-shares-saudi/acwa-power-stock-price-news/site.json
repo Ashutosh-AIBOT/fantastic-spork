@@ -1,0 +1,7 @@
+{
+  "name": "ACWA Power stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ACWA Power stock price",
+  "use": "English news articles about \"ACWA Power stock price\", newest first (GDELT)"
+}

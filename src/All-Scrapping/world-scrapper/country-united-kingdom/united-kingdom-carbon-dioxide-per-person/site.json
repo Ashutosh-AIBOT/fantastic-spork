@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:EN.ATM.CO2E.PC",
+  "use": "United Kingdom: carbon dioxide per person, World Bank (latest years)"
+}

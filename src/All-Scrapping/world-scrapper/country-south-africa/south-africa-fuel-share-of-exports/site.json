@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:TX.VAL.FUEL.ZS.UN",
+  "use": "South Africa: fuel share of exports, World Bank (latest years)"
+}

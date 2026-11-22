@@ -1,0 +1,7 @@
+{
+  "name": "Japan: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:NY.GDP.MKTP.CD",
+  "use": "Japan: GDP, World Bank (latest years)"
+}

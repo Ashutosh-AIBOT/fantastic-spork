@@ -1,0 +1,7 @@
+{
+  "name": "Russia: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.DYN.TFRT.IN",
+  "use": "Russia: children per woman, World Bank (latest years)"
+}

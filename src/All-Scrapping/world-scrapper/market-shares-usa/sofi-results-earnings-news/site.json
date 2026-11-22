@@ -1,0 +1,7 @@
+{
+  "name": "SoFi results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SoFi results earnings",
+  "use": "English news articles about \"SoFi results earnings\", newest first (GDELT)"
+}

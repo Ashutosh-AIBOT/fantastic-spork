@@ -1,0 +1,7 @@
+{
+  "name": "Russia top stories: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia top stories",
+  "use": "English news articles about \"Russia top stories\", newest first (GDELT)"
+}

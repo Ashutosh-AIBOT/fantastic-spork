@@ -1,0 +1,7 @@
+{
+  "name": "SoftBank Group shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SoftBank Group shares",
+  "use": "English news articles about \"SoftBank Group shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PAX Gold PAXG price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PAX Gold PAXG price",
+  "use": "English news articles about \"PAX Gold PAXG price\", newest first (GDELT)"
+}

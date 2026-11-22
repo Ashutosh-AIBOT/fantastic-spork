@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.POP.SCIE.RD.P6",
+  "use": "Brazil: researchers per million people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:BN.CAB.XOKA.GD.ZS",
+  "use": "Nigeria: current account balance, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SE.XPD.TOTL.GD.ZS",
+  "use": "South Korea: education spending, World Bank (latest years)"
+}

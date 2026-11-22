@@ -1,0 +1,7 @@
+{
+  "name": "South Africa digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa digital economy",
+  "use": "English news articles about \"South Africa digital economy\", newest first (GDELT)"
+}

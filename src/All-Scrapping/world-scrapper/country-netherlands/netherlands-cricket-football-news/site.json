@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands cricket football",
+  "use": "English news articles about \"Netherlands cricket football\", newest first (GDELT)"
+}

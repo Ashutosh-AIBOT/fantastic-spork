@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.DYN.LE00.IN",
+  "use": "Mexico: life expectancy, World Bank (latest years)"
+}

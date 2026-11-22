@@ -1,0 +1,7 @@
+{
+  "name": "HelloFresh stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HelloFresh stock price",
+  "use": "English news articles about \"HelloFresh stock price\", newest first (GDELT)"
+}

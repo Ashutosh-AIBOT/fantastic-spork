@@ -1,0 +1,7 @@
+{
+  "name": "Kakao stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kakao stock price",
+  "use": "English news articles about \"Kakao stock price\", newest first (GDELT)"
+}

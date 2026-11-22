@@ -1,0 +1,7 @@
+{
+  "name": "News: generative AI",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:generative AI",
+  "use": "English news articles about \"generative AI\", newest first (GDELT)"
+}

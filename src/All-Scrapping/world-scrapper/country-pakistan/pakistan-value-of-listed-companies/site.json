@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:CM.MKT.LCAP.CD",
+  "use": "Pakistan: value of listed companies, World Bank (latest years)"
+}

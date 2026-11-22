@@ -1,0 +1,7 @@
+{
+  "name": "China: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:BN.CAB.XOKA.GD.ZS",
+  "use": "China: current account balance, World Bank (latest years)"
+}

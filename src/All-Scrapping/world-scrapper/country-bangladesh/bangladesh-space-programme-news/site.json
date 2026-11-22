@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh space programme",
+  "use": "English news articles about \"Bangladesh space programme\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey prime minister",
+  "use": "English news articles about \"Turkey prime minister\", newest first (GDELT)"
+}

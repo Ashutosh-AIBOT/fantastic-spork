@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:NY.GDP.MKTP.KD.ZG",
+  "use": "Indonesia: GDP growth, World Bank (latest years)"
+}

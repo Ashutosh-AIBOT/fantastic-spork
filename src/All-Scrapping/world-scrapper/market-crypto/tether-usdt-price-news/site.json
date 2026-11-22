@@ -1,0 +1,7 @@
+{
+  "name": "Tether USDT price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tether USDT price",
+  "use": "English news articles about \"Tether USDT price\", newest first (GDELT)"
+}

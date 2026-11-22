@@ -1,0 +1,7 @@
+{
+  "name": "Italy sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy sanctions",
+  "use": "English news articles about \"Italy sanctions\", newest first (GDELT)"
+}

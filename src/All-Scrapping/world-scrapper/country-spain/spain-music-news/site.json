@@ -1,0 +1,7 @@
+{
+  "name": "Spain music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain music",
+  "use": "English news articles about \"Spain music\", newest first (GDELT)"
+}

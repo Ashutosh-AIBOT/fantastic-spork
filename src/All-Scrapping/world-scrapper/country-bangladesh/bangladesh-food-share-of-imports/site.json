@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:TM.VAL.FOOD.ZS.UN",
+  "use": "Bangladesh: food share of imports, World Bank (latest years)"
+}

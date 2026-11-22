@@ -1,0 +1,7 @@
+{
+  "name": "Bilibili results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bilibili results earnings",
+  "use": "English news articles about \"Bilibili results earnings\", newest first (GDELT)"
+}

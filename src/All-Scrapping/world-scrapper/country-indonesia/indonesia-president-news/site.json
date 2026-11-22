@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia president",
+  "use": "English news articles about \"Indonesia president\", newest first (GDELT)"
+}

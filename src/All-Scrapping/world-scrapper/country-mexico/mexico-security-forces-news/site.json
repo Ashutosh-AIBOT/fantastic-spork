@@ -1,0 +1,7 @@
+{
+  "name": "Mexico security forces: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico security forces",
+  "use": "English news articles about \"Mexico security forces\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel cyber security",
+  "use": "English news articles about \"Israel cyber security\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:TX.VAL.MRCH.CD.WT",
+  "use": "United Arab Emirates: goods exported, World Bank (latest years)"
+}

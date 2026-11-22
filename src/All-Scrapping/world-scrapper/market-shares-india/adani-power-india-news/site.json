@@ -1,0 +1,7 @@
+{
+  "name": "Adani Power India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adani Power India",
+  "use": "English news articles about \"Adani Power India\", newest first (GDELT)"
+}

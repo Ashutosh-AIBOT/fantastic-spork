@@ -1,0 +1,7 @@
+{
+  "name": "TOKEN2049: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TOKEN2049",
+  "use": "English news articles about \"TOKEN2049\", newest first (GDELT)"
+}

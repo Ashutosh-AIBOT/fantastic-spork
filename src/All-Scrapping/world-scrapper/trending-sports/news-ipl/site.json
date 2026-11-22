@@ -1,0 +1,7 @@
+{
+  "name": "News: IPL",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:IPL",
+  "use": "English news articles about \"IPL\", newest first (GDELT)"
+}

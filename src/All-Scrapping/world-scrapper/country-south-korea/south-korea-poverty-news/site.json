@@ -1,0 +1,7 @@
+{
+  "name": "South Korea poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea poverty",
+  "use": "English news articles about \"South Korea poverty\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netmarble shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netmarble shares",
+  "use": "English news articles about \"Netmarble shares\", newest first (GDELT)"
+}

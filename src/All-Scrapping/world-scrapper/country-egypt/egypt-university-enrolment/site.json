@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SE.TER.ENRR",
+  "use": "Egypt: university enrolment, World Bank (latest years)"
+}

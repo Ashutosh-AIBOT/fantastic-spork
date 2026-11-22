@@ -1,0 +1,7 @@
+{
+  "name": "Russia exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia exports",
+  "use": "English news articles about \"Russia exports\", newest first (GDELT)"
+}

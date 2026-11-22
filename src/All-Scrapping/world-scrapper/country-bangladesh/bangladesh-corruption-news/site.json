@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh corruption",
+  "use": "English news articles about \"Bangladesh corruption\", newest first (GDELT)"
+}

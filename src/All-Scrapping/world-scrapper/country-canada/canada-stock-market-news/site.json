@@ -1,0 +1,7 @@
+{
+  "name": "Canada stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada stock market",
+  "use": "English news articles about \"Canada stock market\", newest first (GDELT)"
+}

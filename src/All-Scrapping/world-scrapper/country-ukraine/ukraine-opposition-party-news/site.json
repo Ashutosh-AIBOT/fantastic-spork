@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine opposition party",
+  "use": "English news articles about \"Ukraine opposition party\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia top company earnings",
+  "use": "English news articles about \"Indonesia top company earnings\", newest first (GDELT)"
+}

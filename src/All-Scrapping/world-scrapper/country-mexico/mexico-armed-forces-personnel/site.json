@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:MS.MIL.TOTL.P1",
+  "use": "Mexico: armed forces personnel, World Bank (latest years)"
+}

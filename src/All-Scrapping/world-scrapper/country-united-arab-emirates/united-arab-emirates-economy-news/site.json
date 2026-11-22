@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates economy",
+  "use": "English news articles about \"United Arab Emirates economy\", newest first (GDELT)"
+}

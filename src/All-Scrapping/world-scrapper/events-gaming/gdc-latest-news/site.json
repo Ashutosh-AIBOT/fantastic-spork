@@ -1,0 +1,7 @@
+{
+  "name": "GDC: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GDC",
+  "use": "English news articles about \"GDC\", newest first (GDELT)"
+}

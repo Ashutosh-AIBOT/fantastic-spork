@@ -1,0 +1,7 @@
+{
+  "name": "Australia air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia air pollution",
+  "use": "English news articles about \"Australia air pollution\", newest first (GDELT)"
+}

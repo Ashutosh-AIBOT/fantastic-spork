@@ -1,0 +1,7 @@
+{
+  "name": "Israel sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel sports",
+  "use": "English news articles about \"Israel sports\", newest first (GDELT)"
+}

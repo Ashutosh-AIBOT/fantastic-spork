@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands water crisis",
+  "use": "English news articles about \"Netherlands water crisis\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia robbery theft: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia robbery theft",
+  "use": "English news articles about \"Indonesia robbery theft\", newest first (GDELT)"
+}

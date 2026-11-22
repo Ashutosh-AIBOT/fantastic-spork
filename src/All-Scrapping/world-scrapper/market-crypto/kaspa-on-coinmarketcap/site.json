@@ -1,0 +1,7 @@
+{
+  "name": "Kaspa on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/kaspa/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

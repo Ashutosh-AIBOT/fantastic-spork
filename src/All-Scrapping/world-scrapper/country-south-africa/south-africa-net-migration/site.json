@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SM.POP.NETM",
+  "use": "South Africa: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan shipping port",
+  "use": "English news articles about \"Japan shipping port\", newest first (GDELT)"
+}

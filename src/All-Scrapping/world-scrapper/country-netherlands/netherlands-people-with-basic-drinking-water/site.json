@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SH.H2O.BASW.ZS",
+  "use": "Netherlands: people with basic drinking water, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SE.XPD.TOTL.GD.ZS",
+  "use": "France: education spending, World Bank (latest years)"
+}

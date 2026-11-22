@@ -1,0 +1,7 @@
+{
+  "name": "Brazil population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil population",
+  "use": "English news articles about \"Brazil population\", newest first (GDELT)"
+}

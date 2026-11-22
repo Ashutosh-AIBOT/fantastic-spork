@@ -1,0 +1,7 @@
+{
+  "name": "Australia: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:FP.CPI.TOTL.ZG",
+  "use": "Australia: inflation, World Bank (latest years)"
+}

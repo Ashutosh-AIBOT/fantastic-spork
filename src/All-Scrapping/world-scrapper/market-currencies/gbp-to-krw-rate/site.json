@@ -1,0 +1,7 @@
+{
+  "name": "GBP to KRW: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:KRW",
+  "use": "1 GBP in KRW, European Central Bank reference rate (daily)"
+}

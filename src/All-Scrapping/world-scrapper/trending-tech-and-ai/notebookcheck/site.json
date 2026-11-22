@@ -1,0 +1,7 @@
+{
+  "name": "Notebookcheck",
+  "url": "https://www.notebookcheck.net/",
+  "kind": "feed",
+  "ref": "https://www.notebookcheck.net/News.152.100.html?type=rss",
+  "use": "Notebookcheck: the latest posts (feed)"
+}

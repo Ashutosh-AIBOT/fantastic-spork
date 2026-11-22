@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.POP.65UP.TO.ZS",
+  "use": "Nigeria: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SI.POV.DDAY",
+  "use": "Bangladesh: people in extreme poverty, World Bank (latest years)"
+}

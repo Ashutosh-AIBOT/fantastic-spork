@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands tech companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands tech companies",
+  "use": "English news articles about \"Netherlands tech companies\", newest first (GDELT)"
+}

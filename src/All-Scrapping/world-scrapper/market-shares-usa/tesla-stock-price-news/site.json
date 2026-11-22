@@ -1,0 +1,7 @@
+{
+  "name": "Tesla stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesla stock price",
+  "use": "English news articles about \"Tesla stock price\", newest first (GDELT)"
+}

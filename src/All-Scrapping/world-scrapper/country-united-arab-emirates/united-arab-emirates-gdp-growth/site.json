@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:NY.GDP.MKTP.KD.ZG",
+  "use": "United Arab Emirates: GDP growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Suzlon Energy shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Suzlon Energy shares",
+  "use": "English news articles about \"Suzlon Energy shares\", newest first (GDELT)"
+}

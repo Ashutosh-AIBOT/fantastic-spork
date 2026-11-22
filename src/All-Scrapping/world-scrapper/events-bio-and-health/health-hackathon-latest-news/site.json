@@ -1,0 +1,7 @@
+{
+  "name": "health hackathon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:health hackathon",
+  "use": "English news articles about \"health hackathon\", newest first (GDELT)"
+}

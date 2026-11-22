@@ -1,0 +1,7 @@
+{
+  "name": "France trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France trade deal",
+  "use": "English news articles about \"France trade deal\", newest first (GDELT)"
+}

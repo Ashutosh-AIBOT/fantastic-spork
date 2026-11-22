@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:MS.MIL.MPRT.KD",
+  "use": "United Arab Emirates: arms imports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Davos: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Davos",
+  "use": "English news articles about \"Davos\", newest first (GDELT)"
+}

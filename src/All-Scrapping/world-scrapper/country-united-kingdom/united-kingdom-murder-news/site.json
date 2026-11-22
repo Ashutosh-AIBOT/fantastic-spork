@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom murder",
+  "use": "English news articles about \"United Kingdom murder\", newest first (GDELT)"
+}

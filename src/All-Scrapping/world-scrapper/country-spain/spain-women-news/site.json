@@ -1,0 +1,7 @@
+{
+  "name": "Spain women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain women",
+  "use": "English news articles about \"Spain women\", newest first (GDELT)"
+}

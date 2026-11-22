@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SH.XPD.CHEX.GD.ZS",
+  "use": "Nigeria: health spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel stock market",
+  "use": "English news articles about \"Israel stock market\", newest first (GDELT)"
+}

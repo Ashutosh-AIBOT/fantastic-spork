@@ -1,0 +1,7 @@
+{
+  "name": "Canada renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada renewable energy",
+  "use": "English news articles about \"Canada renewable energy\", newest first (GDELT)"
+}

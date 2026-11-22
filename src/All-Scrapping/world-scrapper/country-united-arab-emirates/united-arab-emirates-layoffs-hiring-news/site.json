@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates layoffs hiring",
+  "use": "English news articles about \"United Arab Emirates layoffs hiring\", newest first (GDELT)"
+}

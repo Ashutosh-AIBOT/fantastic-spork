@@ -1,0 +1,7 @@
+{
+  "name": "Israel layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel layoffs hiring",
+  "use": "English news articles about \"Israel layoffs hiring\", newest first (GDELT)"
+}

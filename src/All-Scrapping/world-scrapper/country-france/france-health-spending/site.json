@@ -1,0 +1,7 @@
+{
+  "name": "France: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SH.XPD.CHEX.GD.ZS",
+  "use": "France: health spending, World Bank (latest years)"
+}

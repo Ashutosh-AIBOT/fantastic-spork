@@ -1,0 +1,7 @@
+{
+  "name": "France alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France alliance",
+  "use": "English news articles about \"France alliance\", newest first (GDELT)"
+}

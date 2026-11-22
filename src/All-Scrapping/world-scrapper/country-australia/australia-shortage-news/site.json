@@ -1,0 +1,7 @@
+{
+  "name": "Australia shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia shortage",
+  "use": "English news articles about \"Australia shortage\", newest first (GDELT)"
+}

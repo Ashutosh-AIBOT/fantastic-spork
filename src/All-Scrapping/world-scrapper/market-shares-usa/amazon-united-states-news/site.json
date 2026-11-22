@@ -1,0 +1,7 @@
+{
+  "name": "Amazon United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Amazon United States",
+  "use": "English news articles about \"Amazon United States\", newest first (GDELT)"
+}

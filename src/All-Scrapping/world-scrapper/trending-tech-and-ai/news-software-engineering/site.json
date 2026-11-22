@@ -1,0 +1,7 @@
+{
+  "name": "News: software engineering",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:software engineering",
+  "use": "English news articles about \"software engineering\", newest first (GDELT)"
+}

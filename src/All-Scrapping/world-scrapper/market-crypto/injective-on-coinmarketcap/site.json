@@ -1,0 +1,7 @@
+{
+  "name": "Injective on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/injective/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

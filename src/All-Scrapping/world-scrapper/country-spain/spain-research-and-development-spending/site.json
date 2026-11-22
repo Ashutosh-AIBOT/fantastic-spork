@@ -1,0 +1,7 @@
+{
+  "name": "Spain: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:GB.XPD.RSDV.GD.ZS",
+  "use": "Spain: research and development spending, World Bank (latest years)"
+}

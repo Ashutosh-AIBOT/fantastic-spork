@@ -1,0 +1,7 @@
+{
+  "name": "CATL on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=CATL",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

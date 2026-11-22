@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:VC.BTL.DEAT",
+  "use": "Brazil: deaths in battles, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia export ban: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia export ban",
+  "use": "English news articles about \"Australia export ban\", newest first (GDELT)"
+}

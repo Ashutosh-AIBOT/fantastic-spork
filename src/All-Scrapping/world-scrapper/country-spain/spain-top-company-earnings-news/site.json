@@ -1,0 +1,7 @@
+{
+  "name": "Spain top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain top company earnings",
+  "use": "English news articles about \"Spain top company earnings\", newest first (GDELT)"
+}

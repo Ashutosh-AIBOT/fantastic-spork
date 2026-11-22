@@ -1,0 +1,7 @@
+{
+  "name": "Lloyds Banking Group results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Lloyds Banking Group results earnings",
+  "use": "English news articles about \"Lloyds Banking Group results earnings\", newest first (GDELT)"
+}

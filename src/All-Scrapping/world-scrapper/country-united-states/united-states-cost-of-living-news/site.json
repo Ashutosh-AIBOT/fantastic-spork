@@ -1,0 +1,7 @@
+{
+  "name": "United States cost of living: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States cost of living",
+  "use": "English news articles about \"United States cost of living\", newest first (GDELT)"
+}

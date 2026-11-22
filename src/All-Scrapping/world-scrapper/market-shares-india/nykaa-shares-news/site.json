@@ -1,0 +1,7 @@
+{
+  "name": "Nykaa shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nykaa shares",
+  "use": "English news articles about \"Nykaa shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt banks",
+  "use": "English news articles about \"Egypt banks\", newest first (GDELT)"
+}

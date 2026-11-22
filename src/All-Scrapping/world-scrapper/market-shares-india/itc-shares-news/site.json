@@ -1,0 +1,7 @@
+{
+  "name": "ITC shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ITC shares",
+  "use": "English news articles about \"ITC shares\", newest first (GDELT)"
+}

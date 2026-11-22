@@ -1,0 +1,7 @@
+{
+  "name": "BMW Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BMW Germany",
+  "use": "English news articles about \"BMW Germany\", newest first (GDELT)"
+}

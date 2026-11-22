@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria trade agreement",
+  "use": "English news articles about \"Nigeria trade agreement\", newest first (GDELT)"
+}

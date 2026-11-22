@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SP.URB.TOTL.IN.ZS",
+  "use": "Netherlands: people in cities, World Bank (latest years)"
+}

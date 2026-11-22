@@ -1,0 +1,7 @@
+{
+  "name": "Canada: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:MS.MIL.TOTL.P1",
+  "use": "Canada: armed forces personnel, World Bank (latest years)"
+}

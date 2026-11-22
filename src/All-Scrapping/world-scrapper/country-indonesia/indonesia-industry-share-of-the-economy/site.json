@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:NV.IND.TOTL.ZS",
+  "use": "Indonesia: industry share of the economy, World Bank (latest years)"
+}

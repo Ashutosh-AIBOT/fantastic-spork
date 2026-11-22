@@ -1,0 +1,7 @@
+{
+  "name": "France: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SH.STA.SMSS.ZS",
+  "use": "France: people with safe sanitation, World Bank (latest years)"
+}

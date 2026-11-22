@@ -1,0 +1,7 @@
+{
+  "name": "Spain: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:EG.USE.PCAP.KG.OE",
+  "use": "Spain: energy use per person, World Bank (latest years)"
+}

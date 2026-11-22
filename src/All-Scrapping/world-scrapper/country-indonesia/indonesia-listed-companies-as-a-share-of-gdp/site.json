@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:CM.MKT.LCAP.GD.ZS",
+  "use": "Indonesia: listed companies as a share of GDP, World Bank (latest years)"
+}

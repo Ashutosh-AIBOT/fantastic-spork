@@ -1,0 +1,7 @@
+{
+  "name": "Pepe crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pepe crypto",
+  "use": "English news articles about \"Pepe crypto\", newest first (GDELT)"
+}

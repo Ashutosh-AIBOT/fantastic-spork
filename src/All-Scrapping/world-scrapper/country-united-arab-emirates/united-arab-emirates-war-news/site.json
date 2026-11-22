@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates war",
+  "use": "English news articles about \"United Arab Emirates war\", newest first (GDELT)"
+}

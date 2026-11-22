@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SM.POP.NETM",
+  "use": "Pakistan: net migration, World Bank (latest years)"
+}

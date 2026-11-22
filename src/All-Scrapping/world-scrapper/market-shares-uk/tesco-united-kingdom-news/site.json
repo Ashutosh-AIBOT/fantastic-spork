@@ -1,0 +1,7 @@
+{
+  "name": "Tesco United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tesco United Kingdom",
+  "use": "English news articles about \"Tesco United Kingdom\", newest first (GDELT)"
+}

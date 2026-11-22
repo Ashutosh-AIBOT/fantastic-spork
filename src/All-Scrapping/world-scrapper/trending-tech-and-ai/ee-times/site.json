@@ -1,0 +1,7 @@
+{
+  "name": "EE Times",
+  "url": "https://www.eetimes.com/",
+  "kind": "feed",
+  "ref": "https://www.eetimes.com/feed/",
+  "use": "EE Times: the latest posts (feed)"
+}

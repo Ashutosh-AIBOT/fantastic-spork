@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh cost of living: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh cost of living",
+  "use": "English news articles about \"Bangladesh cost of living\", newest first (GDELT)"
+}

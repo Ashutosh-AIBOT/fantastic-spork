@@ -1,0 +1,7 @@
+{
+  "name": "Render: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/render",
+  "kind": "api",
+  "ref": "spot:RENDER",
+  "use": "RENDER in US dollars on Coinbase"
+}

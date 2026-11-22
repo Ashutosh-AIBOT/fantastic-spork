@@ -1,0 +1,7 @@
+{
+  "name": "South Korea IPO: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea IPO",
+  "use": "English news articles about \"South Korea IPO\", newest first (GDELT)"
+}

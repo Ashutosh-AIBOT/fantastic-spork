@@ -1,0 +1,7 @@
+{
+  "name": "News: ceasefire",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ceasefire",
+  "use": "English news articles about \"ceasefire\", newest first (GDELT)"
+}

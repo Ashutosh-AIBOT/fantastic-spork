@@ -1,0 +1,7 @@
+{
+  "name": "Fast Retailing (Uniqlo) Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Fast Retailing (Uniqlo) Japan",
+  "use": "English news articles about \"Fast Retailing (Uniqlo) Japan\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Pepe: price and market data",
+  "url": "https://coinpaprika.com/coin/pepe-pepe/",
+  "kind": "api",
+  "ref": "coin:pepe-pepe",
+  "use": "Pepe: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "WSJ Business",
+  "url": "https://feeds.content.dowjones.io/",
+  "kind": "feed",
+  "ref": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+  "use": "WSJ Business: the latest posts (feed)"
+}

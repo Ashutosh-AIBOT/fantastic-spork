@@ -1,0 +1,7 @@
+{
+  "name": "Australia protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia protest",
+  "use": "English news articles about \"Australia protest\", newest first (GDELT)"
+}

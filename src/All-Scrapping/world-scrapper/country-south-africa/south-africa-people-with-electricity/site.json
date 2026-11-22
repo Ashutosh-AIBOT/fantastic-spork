@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:EG.ELC.ACCS.ZS",
+  "use": "South Africa: people with electricity, World Bank (latest years)"
+}

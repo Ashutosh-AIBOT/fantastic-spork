@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:IT.NET.USER.ZS",
+  "use": "Ukraine: people using the internet, World Bank (latest years)"
+}

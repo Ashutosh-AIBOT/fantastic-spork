@@ -1,0 +1,7 @@
+{
+  "name": "COP climate summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:COP climate summit",
+  "use": "English news articles about \"COP climate summit\", newest first (GDELT)"
+}

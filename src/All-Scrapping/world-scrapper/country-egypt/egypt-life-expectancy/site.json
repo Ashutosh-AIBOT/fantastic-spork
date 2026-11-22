@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.DYN.LE00.IN",
+  "use": "Egypt: life expectancy, World Bank (latest years)"
+}

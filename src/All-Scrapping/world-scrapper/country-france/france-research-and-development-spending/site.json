@@ -1,0 +1,7 @@
+{
+  "name": "France: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:GB.XPD.RSDV.GD.ZS",
+  "use": "France: research and development spending, World Bank (latest years)"
+}

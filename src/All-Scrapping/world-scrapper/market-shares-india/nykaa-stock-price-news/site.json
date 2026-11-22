@@ -1,0 +1,7 @@
+{
+  "name": "Nykaa stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nykaa stock price",
+  "use": "English news articles about \"Nykaa stock price\", newest first (GDELT)"
+}

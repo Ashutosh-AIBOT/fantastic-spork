@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan latest",
+  "use": "English news articles about \"Pakistan latest\", newest first (GDELT)"
+}

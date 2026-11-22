@@ -1,0 +1,7 @@
+{
+  "name": "Vodafone on Google Finance",
+  "url": "https://www.google.com/finance/?q=VOD",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Russia coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia coal",
+  "use": "English news articles about \"Russia coal\", newest first (GDELT)"
+}

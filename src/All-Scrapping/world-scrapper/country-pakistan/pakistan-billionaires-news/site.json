@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan billionaires",
+  "use": "English news articles about \"Pakistan billionaires\", newest first (GDELT)"
+}

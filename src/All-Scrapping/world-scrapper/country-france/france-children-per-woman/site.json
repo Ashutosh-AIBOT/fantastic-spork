@@ -1,0 +1,7 @@
+{
+  "name": "France: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.DYN.TFRT.IN",
+  "use": "France: children per woman, World Bank (latest years)"
+}

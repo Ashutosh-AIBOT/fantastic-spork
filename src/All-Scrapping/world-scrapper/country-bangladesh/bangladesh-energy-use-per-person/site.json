@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:EG.USE.PCAP.KG.OE",
+  "use": "Bangladesh: energy use per person, World Bank (latest years)"
+}

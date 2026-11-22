@@ -1,0 +1,7 @@
+{
+  "name": "South Korea taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea taxes",
+  "use": "English news articles about \"South Korea taxes\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India election",
+  "use": "English news articles about \"India election\", newest first (GDELT)"
+}

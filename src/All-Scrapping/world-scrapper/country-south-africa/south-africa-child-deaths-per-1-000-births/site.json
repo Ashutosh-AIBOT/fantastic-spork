@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SH.DYN.MORT",
+  "use": "South Africa: child deaths per 1,000 births, World Bank (latest years)"
+}

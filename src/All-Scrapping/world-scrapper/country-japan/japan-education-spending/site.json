@@ -1,0 +1,7 @@
+{
+  "name": "Japan: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SE.XPD.TOTL.GD.ZS",
+  "use": "Japan: education spending, World Bank (latest years)"
+}

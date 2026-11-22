@@ -1,0 +1,7 @@
+{
+  "name": "Japan: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:TM.VAL.FOOD.ZS.UN",
+  "use": "Japan: food share of imports, World Bank (latest years)"
+}

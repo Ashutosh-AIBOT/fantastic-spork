@@ -1,0 +1,7 @@
+{
+  "name": "ACWA Power results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ACWA Power results earnings",
+  "use": "English news articles about \"ACWA Power results earnings\", newest first (GDELT)"
+}

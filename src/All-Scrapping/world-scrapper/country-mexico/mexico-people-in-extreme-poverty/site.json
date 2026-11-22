@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SI.POV.DDAY",
+  "use": "Mexico: people in extreme poverty, World Bank (latest years)"
+}

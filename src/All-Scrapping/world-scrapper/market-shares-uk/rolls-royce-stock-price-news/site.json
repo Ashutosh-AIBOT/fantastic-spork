@@ -1,0 +1,7 @@
+{
+  "name": "Rolls-Royce stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rolls-Royce stock price",
+  "use": "English news articles about \"Rolls-Royce stock price\", newest first (GDELT)"
+}

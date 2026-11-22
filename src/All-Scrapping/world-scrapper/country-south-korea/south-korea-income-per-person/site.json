@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: income per person",
+  "url": "https://data.worldbank.org/indicator/NY.GNP.PCAP.CD?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:NY.GNP.PCAP.CD",
+  "use": "South Korea: income per person, World Bank (latest years)"
+}

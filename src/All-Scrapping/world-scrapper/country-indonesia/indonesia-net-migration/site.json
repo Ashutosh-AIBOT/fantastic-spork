@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SM.POP.NETM",
+  "use": "Indonesia: net migration, World Bank (latest years)"
+}

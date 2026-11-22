@@ -1,0 +1,7 @@
+{
+  "name": "Israel: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:MS.MIL.TOTL.P1",
+  "use": "Israel: armed forces personnel, World Bank (latest years)"
+}

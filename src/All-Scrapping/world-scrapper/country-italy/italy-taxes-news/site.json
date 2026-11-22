@@ -1,0 +1,7 @@
+{
+  "name": "Italy taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy taxes",
+  "use": "English news articles about \"Italy taxes\", newest first (GDELT)"
+}

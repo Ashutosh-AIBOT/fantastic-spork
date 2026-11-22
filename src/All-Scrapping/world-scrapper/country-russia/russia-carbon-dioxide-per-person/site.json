@@ -1,0 +1,7 @@
+{
+  "name": "Russia: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:EN.ATM.CO2E.PC",
+  "use": "Russia: carbon dioxide per person, World Bank (latest years)"
+}

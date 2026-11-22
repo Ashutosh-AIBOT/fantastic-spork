@@ -1,0 +1,7 @@
+{
+  "name": "News: tech layoffs",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:tech layoffs",
+  "use": "English news articles about \"tech layoffs\", newest first (GDELT)"
+}

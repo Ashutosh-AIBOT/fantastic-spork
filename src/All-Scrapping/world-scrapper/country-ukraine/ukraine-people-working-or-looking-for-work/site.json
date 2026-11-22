@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SL.TLF.CACT.ZS",
+  "use": "Ukraine: people working or looking for work, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands exam results",
+  "use": "English news articles about \"Netherlands exam results\", newest first (GDELT)"
+}

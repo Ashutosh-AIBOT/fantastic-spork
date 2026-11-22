@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people using the internet",
+  "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:IT.NET.USER.ZS",
+  "use": "Canada: people using the internet, World Bank (latest years)"
+}

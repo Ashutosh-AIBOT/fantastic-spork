@@ -1,0 +1,7 @@
+{
+  "name": "South Korea disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea disease outbreak",
+  "use": "English news articles about \"South Korea disease outbreak\", newest first (GDELT)"
+}

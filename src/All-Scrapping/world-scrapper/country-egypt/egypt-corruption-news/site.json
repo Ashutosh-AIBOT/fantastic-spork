@@ -1,0 +1,7 @@
+{
+  "name": "Egypt corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt corruption",
+  "use": "English news articles about \"Egypt corruption\", newest first (GDELT)"
+}

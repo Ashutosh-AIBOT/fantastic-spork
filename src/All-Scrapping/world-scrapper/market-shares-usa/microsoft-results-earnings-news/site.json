@@ -1,0 +1,7 @@
+{
+  "name": "Microsoft results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Microsoft results earnings",
+  "use": "English news articles about \"Microsoft results earnings\", newest first (GDELT)"
+}

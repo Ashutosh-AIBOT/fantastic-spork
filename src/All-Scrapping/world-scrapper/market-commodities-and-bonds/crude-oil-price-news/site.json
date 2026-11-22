@@ -1,0 +1,7 @@
+{
+  "name": "crude oil price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:crude oil price",
+  "use": "English news articles about \"crude oil price\", newest first (GDELT)"
+}

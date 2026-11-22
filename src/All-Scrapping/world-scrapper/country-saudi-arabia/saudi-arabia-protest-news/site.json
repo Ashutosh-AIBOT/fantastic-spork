@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia protest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia protest",
+  "use": "English news articles about \"Saudi Arabia protest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey diplomacy",
+  "use": "English news articles about \"Turkey diplomacy\", newest first (GDELT)"
+}

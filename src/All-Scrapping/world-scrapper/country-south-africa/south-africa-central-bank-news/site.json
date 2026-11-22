@@ -1,0 +1,7 @@
+{
+  "name": "South Africa central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa central bank",
+  "use": "English news articles about \"South Africa central bank\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel university: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel university",
+  "use": "English news articles about \"Israel university\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia police arrest",
+  "use": "English news articles about \"Australia police arrest\", newest first (GDELT)"
+}

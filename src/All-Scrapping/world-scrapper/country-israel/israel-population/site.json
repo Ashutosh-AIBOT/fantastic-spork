@@ -1,0 +1,7 @@
+{
+  "name": "Israel: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.POP.TOTL",
+  "use": "Israel: population, World Bank (latest years)"
+}

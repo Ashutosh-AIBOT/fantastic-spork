@@ -1,0 +1,7 @@
+{
+  "name": "Axie Infinity AXS price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Axie Infinity AXS price",
+  "use": "English news articles about \"Axie Infinity AXS price\", newest first (GDELT)"
+}

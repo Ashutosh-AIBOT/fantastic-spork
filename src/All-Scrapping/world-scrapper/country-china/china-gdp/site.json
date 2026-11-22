@@ -1,0 +1,7 @@
+{
+  "name": "China: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:NY.GDP.MKTP.CD",
+  "use": "China: GDP, World Bank (latest years)"
+}

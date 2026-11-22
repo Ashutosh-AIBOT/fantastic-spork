@@ -1,0 +1,7 @@
+{
+  "name": "China: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:VC.IDP.NWCV",
+  "use": "China: people displaced by conflict, World Bank (latest years)"
+}

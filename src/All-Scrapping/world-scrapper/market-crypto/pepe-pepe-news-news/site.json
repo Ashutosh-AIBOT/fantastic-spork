@@ -1,0 +1,7 @@
+{
+  "name": "Pepe PEPE news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pepe PEPE news",
+  "use": "English news articles about \"Pepe PEPE news\", newest first (GDELT)"
+}

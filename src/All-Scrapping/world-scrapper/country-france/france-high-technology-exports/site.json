@@ -1,0 +1,7 @@
+{
+  "name": "France: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:TX.VAL.TECH.MF.ZS",
+  "use": "France: high-technology exports, World Bank (latest years)"
+}

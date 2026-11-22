@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:TX.VAL.TECH.MF.ZS",
+  "use": "Brazil: high-technology exports, World Bank (latest years)"
+}

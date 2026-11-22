@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SI.POV.GINI",
+  "use": "United Kingdom: inequality (Gini index), World Bank (latest years)"
+}

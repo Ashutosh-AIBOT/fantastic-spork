@@ -1,0 +1,7 @@
+{
+  "name": "Germany food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany food",
+  "use": "English news articles about \"Germany food\", newest first (GDELT)"
+}

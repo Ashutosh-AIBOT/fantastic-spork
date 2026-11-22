@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:MS.MIL.XPND.CD",
+  "use": "Mexico: military spending, World Bank (latest years)"
+}

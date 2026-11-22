@@ -1,0 +1,7 @@
+{
+  "name": "GBP to PHP: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:PHP",
+  "use": "1 GBP in PHP, European Central Bank reference rate (daily)"
+}

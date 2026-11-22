@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia top stories: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia top stories",
+  "use": "English news articles about \"Indonesia top stories\", newest first (GDELT)"
+}

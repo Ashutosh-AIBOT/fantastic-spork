@@ -1,0 +1,7 @@
+{
+  "name": "Australia: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SH.XPD.CHEX.GD.ZS",
+  "use": "Australia: health spending, World Bank (latest years)"
+}

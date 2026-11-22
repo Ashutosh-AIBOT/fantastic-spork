@@ -1,0 +1,7 @@
+{
+  "name": "News: asteroid",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:asteroid",
+  "use": "English news articles about \"asteroid\", newest first (GDELT)"
+}

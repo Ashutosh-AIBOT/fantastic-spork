@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:BX.KLT.DINV.CD.WD",
+  "use": "United Kingdom: foreign investment coming in, World Bank (latest years)"
+}

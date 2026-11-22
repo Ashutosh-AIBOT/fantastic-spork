@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates jobs",
+  "use": "English news articles about \"United Arab Emirates jobs\", newest first (GDELT)"
+}

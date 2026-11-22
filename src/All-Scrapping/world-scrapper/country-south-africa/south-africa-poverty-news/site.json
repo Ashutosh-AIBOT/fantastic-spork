@@ -1,0 +1,7 @@
+{
+  "name": "South Africa poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa poverty",
+  "use": "English news articles about \"South Africa poverty\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China president",
+  "use": "English news articles about \"China president\", newest first (GDELT)"
+}

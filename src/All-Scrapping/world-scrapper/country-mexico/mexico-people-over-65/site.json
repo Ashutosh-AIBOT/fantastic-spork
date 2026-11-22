@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SP.POP.65UP.TO.ZS",
+  "use": "Mexico: people over 65, World Bank (latest years)"
+}

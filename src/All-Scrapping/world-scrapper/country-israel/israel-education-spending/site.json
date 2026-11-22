@@ -1,0 +1,7 @@
+{
+  "name": "Israel: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SE.XPD.TOTL.GD.ZS",
+  "use": "Israel: education spending, World Bank (latest years)"
+}

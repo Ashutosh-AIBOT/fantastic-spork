@@ -1,0 +1,7 @@
+{
+  "name": "Canada: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SE.SEC.ENRR",
+  "use": "Canada: secondary school enrolment, World Bank (latest years)"
+}

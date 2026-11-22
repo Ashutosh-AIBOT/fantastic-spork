@@ -1,0 +1,7 @@
+{
+  "name": "Israel: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SP.DYN.TFRT.IN",
+  "use": "Israel: children per woman, World Bank (latest years)"
+}

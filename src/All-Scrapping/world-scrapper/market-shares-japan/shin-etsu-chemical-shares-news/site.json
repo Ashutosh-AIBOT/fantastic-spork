@@ -1,0 +1,7 @@
+{
+  "name": "Shin-Etsu Chemical shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shin-Etsu Chemical shares",
+  "use": "English news articles about \"Shin-Etsu Chemical shares\", newest first (GDELT)"
+}

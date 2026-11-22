@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SP.POP.SCIE.RD.P6",
+  "use": "Egypt: researchers per million people, World Bank (latest years)"
+}

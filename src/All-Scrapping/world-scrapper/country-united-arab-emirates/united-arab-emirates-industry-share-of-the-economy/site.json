@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:NV.IND.TOTL.ZS",
+  "use": "United Arab Emirates: industry share of the economy, World Bank (latest years)"
+}

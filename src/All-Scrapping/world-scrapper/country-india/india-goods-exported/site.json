@@ -1,0 +1,7 @@
+{
+  "name": "India: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:TX.VAL.MRCH.CD.WT",
+  "use": "India: goods exported, World Bank (latest years)"
+}

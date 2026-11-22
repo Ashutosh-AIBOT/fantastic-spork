@@ -1,0 +1,7 @@
+{
+  "name": "Hindustan Aeronautics stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hindustan Aeronautics stock price",
+  "use": "English news articles about \"Hindustan Aeronautics stock price\", newest first (GDELT)"
+}

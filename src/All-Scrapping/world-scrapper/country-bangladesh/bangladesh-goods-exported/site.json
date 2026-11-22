@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:TX.VAL.MRCH.CD.WT",
+  "use": "Bangladesh: goods exported, World Bank (latest years)"
+}

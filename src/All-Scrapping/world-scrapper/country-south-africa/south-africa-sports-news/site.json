@@ -1,0 +1,7 @@
+{
+  "name": "South Africa sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa sports",
+  "use": "English news articles about \"South Africa sports\", newest first (GDELT)"
+}

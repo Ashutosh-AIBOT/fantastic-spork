@@ -1,0 +1,7 @@
+{
+  "name": "XRP crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:XRP crypto",
+  "use": "English news articles about \"XRP crypto\", newest first (GDELT)"
+}

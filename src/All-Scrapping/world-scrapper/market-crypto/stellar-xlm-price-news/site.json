@@ -1,0 +1,7 @@
+{
+  "name": "Stellar XLM price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Stellar XLM price",
+  "use": "English news articles about \"Stellar XLM price\", newest first (GDELT)"
+}

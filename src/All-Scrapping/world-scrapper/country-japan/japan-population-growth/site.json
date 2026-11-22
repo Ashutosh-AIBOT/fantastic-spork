@@ -1,0 +1,7 @@
+{
+  "name": "Japan: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SP.POP.GROW",
+  "use": "Japan: population growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Product Hunt",
+  "url": "https://www.producthunt.com/",
+  "kind": "feed",
+  "ref": "https://www.producthunt.com/feed",
+  "use": "Product Hunt: the latest posts (feed)"
+}

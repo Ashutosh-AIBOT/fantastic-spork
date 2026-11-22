@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:EG.ELC.ACCS.ZS",
+  "use": "Indonesia: people with electricity, World Bank (latest years)"
+}

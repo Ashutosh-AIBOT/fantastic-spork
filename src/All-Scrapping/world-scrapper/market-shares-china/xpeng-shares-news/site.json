@@ -1,0 +1,7 @@
+{
+  "name": "XPeng shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:XPeng shares",
+  "use": "English news articles about \"XPeng shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:VC.IHR.PSRC.P5",
+  "use": "Netherlands: murders per 100,000 people, World Bank (latest years)"
+}

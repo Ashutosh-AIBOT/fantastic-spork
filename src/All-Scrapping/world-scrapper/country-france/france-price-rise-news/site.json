@@ -1,0 +1,7 @@
+{
+  "name": "France price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France price rise",
+  "use": "English news articles about \"France price rise\", newest first (GDELT)"
+}

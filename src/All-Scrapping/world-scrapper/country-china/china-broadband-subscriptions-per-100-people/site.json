@@ -1,0 +1,7 @@
+{
+  "name": "China: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:IT.NET.BBND.P2",
+  "use": "China: broadband subscriptions per 100 people, World Bank (latest years)"
+}

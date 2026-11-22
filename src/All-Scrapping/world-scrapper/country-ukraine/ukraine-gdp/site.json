@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: GDP",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:NY.GDP.MKTP.CD",
+  "use": "Ukraine: GDP, World Bank (latest years)"
+}

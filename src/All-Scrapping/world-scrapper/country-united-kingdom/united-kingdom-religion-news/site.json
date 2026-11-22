@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom religion",
+  "use": "English news articles about \"United Kingdom religion\", newest first (GDELT)"
+}

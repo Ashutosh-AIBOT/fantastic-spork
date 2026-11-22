@@ -1,0 +1,7 @@
+{
+  "name": "Germany: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:NY.GDP.PCAP.CD",
+  "use": "Germany: GDP per person, World Bank (latest years)"
+}

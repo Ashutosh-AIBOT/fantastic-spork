@@ -1,0 +1,7 @@
+{
+  "name": "GBP to NZD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:NZD",
+  "use": "1 GBP in NZD, European Central Bank reference rate (daily)"
+}

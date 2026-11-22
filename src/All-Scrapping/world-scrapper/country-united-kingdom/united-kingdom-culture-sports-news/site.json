@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom culture, sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom culture, sports",
+  "use": "English news articles about \"United Kingdom culture, sports\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "TrueUSD on Coinbase",
+  "url": "https://www.coinbase.com/price/trueusd",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

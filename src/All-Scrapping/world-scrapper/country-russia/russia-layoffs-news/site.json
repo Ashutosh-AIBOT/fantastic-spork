@@ -1,0 +1,7 @@
+{
+  "name": "Russia layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia layoffs",
+  "use": "English news articles about \"Russia layoffs\", newest first (GDELT)"
+}

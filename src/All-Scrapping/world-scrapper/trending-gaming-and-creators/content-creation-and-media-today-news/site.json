@@ -1,0 +1,7 @@
+{
+  "name": "Content Creation and Media today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Content Creation and Media today",
+  "use": "English news articles about \"Content Creation and Media today\", newest first (GDELT)"
+}

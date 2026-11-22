@@ -1,0 +1,7 @@
+{
+  "name": "Allianz results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Allianz results earnings",
+  "use": "English news articles about \"Allianz results earnings\", newest first (GDELT)"
+}

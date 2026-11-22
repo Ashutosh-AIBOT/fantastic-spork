@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates corruption",
+  "use": "English news articles about \"United Arab Emirates corruption\", newest first (GDELT)"
+}

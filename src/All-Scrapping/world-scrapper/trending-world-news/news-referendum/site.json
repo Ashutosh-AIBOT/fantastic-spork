@@ -1,0 +1,7 @@
+{
+  "name": "News: referendum",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:referendum",
+  "use": "English news articles about \"referendum\", newest first (GDELT)"
+}

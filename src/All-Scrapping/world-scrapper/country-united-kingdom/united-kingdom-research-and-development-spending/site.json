@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:GB.XPD.RSDV.GD.ZS",
+  "use": "United Kingdom: research and development spending, World Bank (latest years)"
+}

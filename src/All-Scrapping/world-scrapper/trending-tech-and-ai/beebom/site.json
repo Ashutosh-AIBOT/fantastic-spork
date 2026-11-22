@@ -1,0 +1,7 @@
+{
+  "name": "Beebom",
+  "url": "https://beebom.com/",
+  "kind": "feed",
+  "ref": "https://beebom.com/feed/",
+  "use": "Beebom: the latest posts (feed)"
+}

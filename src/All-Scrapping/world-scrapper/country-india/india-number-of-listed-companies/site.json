@@ -1,0 +1,7 @@
+{
+  "name": "India: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:CM.MKT.LDOM.NO",
+  "use": "India: number of listed companies, World Bank (latest years)"
+}

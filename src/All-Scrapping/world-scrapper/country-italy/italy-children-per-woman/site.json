@@ -1,0 +1,7 @@
+{
+  "name": "Italy: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SP.DYN.TFRT.IN",
+  "use": "Italy: children per woman, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia diplomacy",
+  "use": "English news articles about \"Australia diplomacy\", newest first (GDELT)"
+}

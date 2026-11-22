@@ -1,0 +1,7 @@
+{
+  "name": "BP shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BP shares",
+  "use": "English news articles about \"BP shares\", newest first (GDELT)"
+}

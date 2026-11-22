@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:TX.VAL.TECH.MF.ZS",
+  "use": "Pakistan: high-technology exports, World Bank (latest years)"
+}

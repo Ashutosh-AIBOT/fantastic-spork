@@ -1,0 +1,7 @@
+{
+  "name": "Meta Platforms United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Meta Platforms United States",
+  "use": "English news articles about \"Meta Platforms United States\", newest first (GDELT)"
+}

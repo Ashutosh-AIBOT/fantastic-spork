@@ -1,0 +1,7 @@
+{
+  "name": "Meta Platforms results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Meta Platforms results earnings",
+  "use": "English news articles about \"Meta Platforms results earnings\", newest first (GDELT)"
+}

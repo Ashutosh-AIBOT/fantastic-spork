@@ -1,0 +1,7 @@
+{
+  "name": "South Africa terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa terror attack",
+  "use": "English news articles about \"South Africa terror attack\", newest first (GDELT)"
+}

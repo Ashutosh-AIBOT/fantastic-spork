@@ -1,0 +1,7 @@
+{
+  "name": "France budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France budget",
+  "use": "English news articles about \"France budget\", newest first (GDELT)"
+}

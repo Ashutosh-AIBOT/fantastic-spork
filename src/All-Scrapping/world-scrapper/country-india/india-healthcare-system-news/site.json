@@ -1,0 +1,7 @@
+{
+  "name": "India healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India healthcare system",
+  "use": "English news articles about \"India healthcare system\", newest first (GDELT)"
+}

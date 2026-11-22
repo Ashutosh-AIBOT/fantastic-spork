@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria war",
+  "use": "English news articles about \"Nigeria war\", newest first (GDELT)"
+}

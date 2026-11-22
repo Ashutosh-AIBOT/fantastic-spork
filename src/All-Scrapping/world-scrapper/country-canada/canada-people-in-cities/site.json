@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.URB.TOTL.IN.ZS",
+  "use": "Canada: people in cities, World Bank (latest years)"
+}

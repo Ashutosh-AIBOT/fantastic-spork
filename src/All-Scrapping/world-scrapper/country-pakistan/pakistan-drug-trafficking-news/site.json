@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan drug trafficking",
+  "use": "English news articles about \"Pakistan drug trafficking\", newest first (GDELT)"
+}

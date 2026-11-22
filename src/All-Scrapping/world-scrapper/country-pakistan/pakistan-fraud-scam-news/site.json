@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan fraud scam",
+  "use": "English news articles about \"Pakistan fraud scam\", newest first (GDELT)"
+}

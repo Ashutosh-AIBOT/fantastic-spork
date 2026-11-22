@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:VC.IHR.PSRC.P5",
+  "use": "Turkey: murders per 100,000 people, World Bank (latest years)"
+}

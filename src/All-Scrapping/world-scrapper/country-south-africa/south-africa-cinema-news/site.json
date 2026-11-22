@@ -1,0 +1,7 @@
+{
+  "name": "South Africa cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa cinema",
+  "use": "English news articles about \"South Africa cinema\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: PlayStation",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PlayStation",
+  "use": "English news articles about \"PlayStation\", newest first (GDELT)"
+}

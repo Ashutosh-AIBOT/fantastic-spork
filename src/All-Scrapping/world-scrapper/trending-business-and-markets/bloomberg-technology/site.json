@@ -1,0 +1,7 @@
+{
+  "name": "Bloomberg Technology",
+  "url": "https://feeds.bloomberg.com/",
+  "kind": "feed",
+  "ref": "https://feeds.bloomberg.com/technology/news.rss",
+  "use": "Bloomberg Technology: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SAP results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SAP results earnings",
+  "use": "English news articles about \"SAP results earnings\", newest first (GDELT)"
+}

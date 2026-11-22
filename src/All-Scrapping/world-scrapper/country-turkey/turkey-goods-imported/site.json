@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:TM.VAL.MRCH.CD.WT",
+  "use": "Turkey: goods imported, World Bank (latest years)"
+}

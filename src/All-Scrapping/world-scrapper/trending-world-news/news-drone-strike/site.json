@@ -1,0 +1,7 @@
+{
+  "name": "News: drone strike",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:drone strike",
+  "use": "English news articles about \"drone strike\", newest first (GDELT)"
+}

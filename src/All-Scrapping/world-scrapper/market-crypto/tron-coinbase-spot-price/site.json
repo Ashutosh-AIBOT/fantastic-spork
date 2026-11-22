@@ -1,0 +1,7 @@
+{
+  "name": "TRON: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/tron",
+  "kind": "api",
+  "ref": "spot:TRX",
+  "use": "TRX in US dollars on Coinbase"
+}

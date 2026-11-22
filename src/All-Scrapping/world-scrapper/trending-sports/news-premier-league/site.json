@@ -1,0 +1,7 @@
+{
+  "name": "News: Premier League",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Premier League",
+  "use": "English news articles about \"Premier League\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh billionaires",
+  "use": "English news articles about \"Bangladesh billionaires\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SE.TER.ENRR",
+  "use": "Germany: university enrolment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SP.POP.GROW",
+  "use": "United Arab Emirates: population growth, World Bank (latest years)"
+}

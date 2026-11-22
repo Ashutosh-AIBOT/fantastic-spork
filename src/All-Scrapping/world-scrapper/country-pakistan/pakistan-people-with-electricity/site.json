@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:EG.ELC.ACCS.ZS",
+  "use": "Pakistan: people with electricity, World Bank (latest years)"
+}

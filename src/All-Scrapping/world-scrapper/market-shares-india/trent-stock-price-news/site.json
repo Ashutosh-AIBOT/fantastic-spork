@@ -1,0 +1,7 @@
+{
+  "name": "Trent stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Trent stock price",
+  "use": "English news articles about \"Trent stock price\", newest first (GDELT)"
+}

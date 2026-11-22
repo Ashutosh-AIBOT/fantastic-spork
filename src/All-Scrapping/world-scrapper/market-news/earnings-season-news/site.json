@@ -1,0 +1,7 @@
+{
+  "name": "earnings season: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:earnings season",
+  "use": "English news articles about \"earnings season\", newest first (GDELT)"
+}

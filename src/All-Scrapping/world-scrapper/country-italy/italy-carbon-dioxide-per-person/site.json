@@ -1,0 +1,7 @@
+{
+  "name": "Italy: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:EN.ATM.CO2E.PC",
+  "use": "Italy: carbon dioxide per person, World Bank (latest years)"
+}

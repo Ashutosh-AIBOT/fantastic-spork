@@ -1,0 +1,7 @@
+{
+  "name": "China: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:IC.TAX.TOTL.CP.ZS",
+  "use": "China: total tax rate of companies, World Bank (latest years)"
+}

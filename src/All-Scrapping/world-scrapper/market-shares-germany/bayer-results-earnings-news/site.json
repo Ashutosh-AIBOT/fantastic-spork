@@ -1,0 +1,7 @@
+{
+  "name": "Bayer results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bayer results earnings",
+  "use": "English news articles about \"Bayer results earnings\", newest first (GDELT)"
+}

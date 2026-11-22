@@ -1,0 +1,7 @@
+{
+  "name": "Stellar on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Stellar",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

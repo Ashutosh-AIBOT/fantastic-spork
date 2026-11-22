@@ -1,0 +1,7 @@
+{
+  "name": "Brazil medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil medicine shortage",
+  "use": "English news articles about \"Brazil medicine shortage\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China religion",
+  "use": "English news articles about \"China religion\", newest first (GDELT)"
+}

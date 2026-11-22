@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:MS.MIL.XPRT.KD",
+  "use": "Indonesia: arms exports, World Bank (latest years)"
+}

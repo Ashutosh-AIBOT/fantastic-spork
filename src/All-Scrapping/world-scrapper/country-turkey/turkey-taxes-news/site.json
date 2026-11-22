@@ -1,0 +1,7 @@
+{
+  "name": "Turkey taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey taxes",
+  "use": "English news articles about \"Turkey taxes\", newest first (GDELT)"
+}

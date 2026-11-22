@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:IT.NET.BBND.P2",
+  "use": "Ukraine: broadband subscriptions per 100 people, World Bank (latest years)"
+}

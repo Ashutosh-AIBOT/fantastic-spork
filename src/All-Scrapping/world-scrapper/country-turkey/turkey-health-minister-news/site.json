@@ -1,0 +1,7 @@
+{
+  "name": "Turkey health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey health minister",
+  "use": "English news articles about \"Turkey health minister\", newest first (GDELT)"
+}

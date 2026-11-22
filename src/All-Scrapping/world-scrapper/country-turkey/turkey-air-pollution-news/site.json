@@ -1,0 +1,7 @@
+{
+  "name": "Turkey air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey air pollution",
+  "use": "English news articles about \"Turkey air pollution\", newest first (GDELT)"
+}

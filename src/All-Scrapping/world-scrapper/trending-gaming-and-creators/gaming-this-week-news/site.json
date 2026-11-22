@@ -1,0 +1,7 @@
+{
+  "name": "Gaming this week: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Gaming this week",
+  "use": "English news articles about \"Gaming this week\", newest first (GDELT)"
+}

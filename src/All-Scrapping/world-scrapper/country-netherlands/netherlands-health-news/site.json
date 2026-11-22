@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands health",
+  "use": "English news articles about \"Netherlands health\", newest first (GDELT)"
+}

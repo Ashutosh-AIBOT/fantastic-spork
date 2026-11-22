@@ -1,0 +1,7 @@
+{
+  "name": "Bittensor: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/bittensor",
+  "kind": "api",
+  "ref": "spot:TAO",
+  "use": "TAO in US dollars on Coinbase"
+}

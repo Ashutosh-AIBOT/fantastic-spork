@@ -1,0 +1,7 @@
+{
+  "name": "Ethereum: about",
+  "url": "https://coinpaprika.com/coin/eth-ethereum/",
+  "kind": "api",
+  "ref": "coin-info:eth-ethereum",
+  "use": "Ethereum: what it is (the main smart-contract network), when it began, team, whitepaper and links (CoinPaprika)"
+}

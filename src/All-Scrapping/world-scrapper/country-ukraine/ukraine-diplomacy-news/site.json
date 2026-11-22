@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine diplomacy",
+  "use": "English news articles about \"Ukraine diplomacy\", newest first (GDELT)"
+}

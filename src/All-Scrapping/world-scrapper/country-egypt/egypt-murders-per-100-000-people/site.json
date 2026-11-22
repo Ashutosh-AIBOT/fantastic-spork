@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:VC.IHR.PSRC.P5",
+  "use": "Egypt: murders per 100,000 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "India tourism: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India tourism",
+  "use": "English news articles about \"India tourism\", newest first (GDELT)"
+}

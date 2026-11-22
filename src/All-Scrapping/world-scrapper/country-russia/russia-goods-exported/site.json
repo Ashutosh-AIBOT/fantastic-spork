@@ -1,0 +1,7 @@
+{
+  "name": "Russia: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:TX.VAL.MRCH.CD.WT",
+  "use": "Russia: goods exported, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:NY.GDP.MKTP.KD.ZG",
+  "use": "Italy: GDP growth, World Bank (latest years)"
+}

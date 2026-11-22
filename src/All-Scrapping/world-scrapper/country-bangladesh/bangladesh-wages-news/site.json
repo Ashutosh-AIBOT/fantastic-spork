@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh wages",
+  "use": "English news articles about \"Bangladesh wages\", newest first (GDELT)"
+}

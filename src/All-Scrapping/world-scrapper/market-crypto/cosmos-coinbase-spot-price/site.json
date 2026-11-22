@@ -1,0 +1,7 @@
+{
+  "name": "Cosmos: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/cosmos",
+  "kind": "api",
+  "ref": "spot:ATOM",
+  "use": "ATOM in US dollars on Coinbase"
+}

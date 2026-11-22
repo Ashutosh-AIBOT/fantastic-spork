@@ -1,0 +1,7 @@
+{
+  "name": "SBS News",
+  "url": "https://www.sbs.com.au/",
+  "kind": "feed",
+  "ref": "https://www.sbs.com.au/news/feed",
+  "use": "SBS News: the latest posts (feed)"
+}

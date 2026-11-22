@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan police arrest",
+  "use": "English news articles about \"Pakistan police arrest\", newest first (GDELT)"
+}

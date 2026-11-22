@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria women",
+  "use": "English news articles about \"Nigeria women\", newest first (GDELT)"
+}

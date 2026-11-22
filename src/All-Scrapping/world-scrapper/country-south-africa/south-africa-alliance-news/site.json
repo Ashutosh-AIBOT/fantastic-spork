@@ -1,0 +1,7 @@
+{
+  "name": "South Africa alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa alliance",
+  "use": "English news articles about \"South Africa alliance\", newest first (GDELT)"
+}

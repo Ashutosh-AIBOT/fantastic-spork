@@ -1,0 +1,7 @@
+{
+  "name": "United States billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States billionaires",
+  "use": "English news articles about \"United States billionaires\", newest first (GDELT)"
+}

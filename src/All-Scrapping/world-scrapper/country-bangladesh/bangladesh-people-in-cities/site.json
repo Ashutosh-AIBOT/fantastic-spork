@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SP.URB.TOTL.IN.ZS",
+  "use": "Bangladesh: people in cities, World Bank (latest years)"
+}

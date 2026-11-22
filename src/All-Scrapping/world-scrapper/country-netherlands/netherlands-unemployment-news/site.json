@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands unemployment",
+  "use": "English news articles about \"Netherlands unemployment\", newest first (GDELT)"
+}

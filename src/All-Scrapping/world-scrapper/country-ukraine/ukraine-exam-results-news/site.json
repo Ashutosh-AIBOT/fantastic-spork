@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine exam results",
+  "use": "English news articles about \"Ukraine exam results\", newest first (GDELT)"
+}

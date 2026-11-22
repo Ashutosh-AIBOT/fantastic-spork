@@ -1,0 +1,7 @@
+{
+  "name": "Germany: value of shares traded as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.TRAD.GD.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:CM.MKT.TRAD.GD.ZS",
+  "use": "Germany, World Bank: value of shares traded as a share of GDP"
+}

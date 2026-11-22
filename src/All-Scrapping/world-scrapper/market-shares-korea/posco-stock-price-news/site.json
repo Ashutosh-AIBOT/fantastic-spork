@@ -1,0 +1,7 @@
+{
+  "name": "POSCO stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:POSCO stock price",
+  "use": "English news articles about \"POSCO stock price\", newest first (GDELT)"
+}

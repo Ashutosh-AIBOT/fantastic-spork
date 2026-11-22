@@ -1,0 +1,7 @@
+{
+  "name": "Porsche on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/P911",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

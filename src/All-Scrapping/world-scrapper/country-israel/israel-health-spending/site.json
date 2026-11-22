@@ -1,0 +1,7 @@
+{
+  "name": "Israel: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SH.XPD.CHEX.GD.ZS",
+  "use": "Israel: health spending, World Bank (latest years)"
+}

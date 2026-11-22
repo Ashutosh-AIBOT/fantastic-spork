@@ -1,0 +1,7 @@
+{
+  "name": "Ethena USDe: price and market data",
+  "url": "https://coinpaprika.com/coin/usde-ethena-usde/",
+  "kind": "api",
+  "ref": "coin:usde-ethena-usde",
+  "use": "Ethena USDe: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates taxes",
+  "use": "English news articles about \"United Arab Emirates taxes\", newest first (GDELT)"
+}

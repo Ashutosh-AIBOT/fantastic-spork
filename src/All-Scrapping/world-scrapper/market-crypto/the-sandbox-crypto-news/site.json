@@ -1,0 +1,7 @@
+{
+  "name": "The Sandbox crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:The Sandbox crypto",
+  "use": "English news articles about \"The Sandbox crypto\", newest first (GDELT)"
+}

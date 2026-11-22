@@ -1,0 +1,7 @@
+{
+  "name": "Israel sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel sanctions",
+  "use": "English news articles about \"Israel sanctions\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:IT.NET.BBND.P2",
+  "use": "Canada: broadband subscriptions per 100 people, World Bank (latest years)"
+}

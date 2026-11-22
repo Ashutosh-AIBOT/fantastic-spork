@@ -1,0 +1,7 @@
+{
+  "name": "Japan Airlines Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan Airlines Japan",
+  "use": "English news articles about \"Japan Airlines Japan\", newest first (GDELT)"
+}

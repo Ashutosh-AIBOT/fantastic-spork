@@ -1,0 +1,7 @@
+{
+  "name": "South Korea strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea strike",
+  "use": "English news articles about \"South Korea strike\", newest first (GDELT)"
+}

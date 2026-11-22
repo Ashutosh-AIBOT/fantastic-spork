@@ -1,0 +1,7 @@
+{
+  "name": "GBP to IDR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:IDR",
+  "use": "1 GBP in IDR, European Central Bank reference rate (daily)"
+}

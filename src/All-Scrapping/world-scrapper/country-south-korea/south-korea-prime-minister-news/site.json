@@ -1,0 +1,7 @@
+{
+  "name": "South Korea prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea prime minister",
+  "use": "English news articles about \"South Korea prime minister\", newest first (GDELT)"
+}

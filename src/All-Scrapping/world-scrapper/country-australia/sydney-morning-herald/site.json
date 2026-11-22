@@ -1,0 +1,7 @@
+{
+  "name": "Sydney Morning Herald",
+  "url": "https://www.smh.com.au/",
+  "kind": "feed",
+  "ref": "https://www.smh.com.au/rss/feed.xml",
+  "use": "Sydney Morning Herald: the latest posts (feed)"
+}

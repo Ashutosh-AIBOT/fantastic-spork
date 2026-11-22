@@ -1,0 +1,7 @@
+{
+  "name": "Stellar on Coinbase",
+  "url": "https://www.coinbase.com/price/stellar",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SH.XPD.CHEX.GD.ZS",
+  "use": "Indonesia: health spending, World Bank (latest years)"
+}

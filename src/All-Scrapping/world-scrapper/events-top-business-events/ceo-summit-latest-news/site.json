@@ -1,0 +1,7 @@
+{
+  "name": "CEO summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:CEO summit",
+  "use": "English news articles about \"CEO summit\", newest first (GDELT)"
+}

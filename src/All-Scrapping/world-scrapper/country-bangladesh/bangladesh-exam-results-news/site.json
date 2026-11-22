@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh exam results",
+  "use": "English news articles about \"Bangladesh exam results\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SM.POP.NETM",
+  "use": "Japan: net migration, World Bank (latest years)"
+}

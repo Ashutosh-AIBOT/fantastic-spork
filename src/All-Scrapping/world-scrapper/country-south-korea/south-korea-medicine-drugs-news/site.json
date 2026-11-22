@@ -1,0 +1,7 @@
+{
+  "name": "South Korea medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea medicine drugs",
+  "use": "English news articles about \"South Korea medicine drugs\", newest first (GDELT)"
+}

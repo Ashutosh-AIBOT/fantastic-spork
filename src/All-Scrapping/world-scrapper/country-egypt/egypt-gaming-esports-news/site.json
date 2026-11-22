@@ -1,0 +1,7 @@
+{
+  "name": "Egypt gaming esports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt gaming esports",
+  "use": "English news articles about \"Egypt gaming esports\", newest first (GDELT)"
+}

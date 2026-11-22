@@ -1,0 +1,7 @@
+{
+  "name": "Injective on Binance",
+  "url": "https://www.binance.com/en/trade/INJ_USDT",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

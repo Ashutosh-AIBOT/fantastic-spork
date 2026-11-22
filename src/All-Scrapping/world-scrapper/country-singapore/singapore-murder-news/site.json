@@ -1,0 +1,7 @@
+{
+  "name": "Singapore murder: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore murder",
+  "use": "English news articles about \"Singapore murder\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Hyundai Motor results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hyundai Motor results earnings",
+  "use": "English news articles about \"Hyundai Motor results earnings\", newest first (GDELT)"
+}

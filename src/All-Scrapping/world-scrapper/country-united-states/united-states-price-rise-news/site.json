@@ -1,0 +1,7 @@
+{
+  "name": "United States price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States price rise",
+  "use": "English news articles about \"United States price rise\", newest first (GDELT)"
+}

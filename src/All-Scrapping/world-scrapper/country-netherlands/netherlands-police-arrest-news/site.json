@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands police arrest",
+  "use": "English news articles about \"Netherlands police arrest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China trade deficit",
+  "use": "English news articles about \"China trade deficit\", newest first (GDELT)"
+}

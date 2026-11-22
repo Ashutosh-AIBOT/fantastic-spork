@@ -1,0 +1,7 @@
+{
+  "name": "Rakuten stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rakuten stock price",
+  "use": "English news articles about \"Rakuten stock price\", newest first (GDELT)"
+}

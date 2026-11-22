@@ -1,0 +1,7 @@
+{
+  "name": "London Metal Exchange",
+  "url": "https://www.lme.com/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:NV.IND.TOTL.ZS",
+  "use": "Mexico: industry share of the economy, World Bank (latest years)"
+}

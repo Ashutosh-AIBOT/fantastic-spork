@@ -1,0 +1,7 @@
+{
+  "name": "China: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:TM.VAL.MRCH.CD.WT",
+  "use": "China: goods imported, World Bank (latest years)"
+}

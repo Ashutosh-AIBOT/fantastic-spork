@@ -1,0 +1,7 @@
+{
+  "name": "Australia election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia election",
+  "use": "English news articles about \"Australia election\", newest first (GDELT)"
+}

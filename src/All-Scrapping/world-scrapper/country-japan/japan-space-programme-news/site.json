@@ -1,0 +1,7 @@
+{
+  "name": "Japan space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan space programme",
+  "use": "English news articles about \"Japan space programme\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France space programme",
+  "use": "English news articles about \"France space programme\", newest first (GDELT)"
+}

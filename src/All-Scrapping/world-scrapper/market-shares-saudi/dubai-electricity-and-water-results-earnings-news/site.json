@@ -1,0 +1,7 @@
+{
+  "name": "Dubai Electricity and Water results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dubai Electricity and Water results earnings",
+  "use": "English news articles about \"Dubai Electricity and Water results earnings\", newest first (GDELT)"
+}

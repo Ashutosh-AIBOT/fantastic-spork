@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SM.POP.NETM",
+  "use": "Brazil: net migration, World Bank (latest years)"
+}

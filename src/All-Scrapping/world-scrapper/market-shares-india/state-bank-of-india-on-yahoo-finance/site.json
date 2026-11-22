@@ -1,0 +1,7 @@
+{
+  "name": "State Bank of India on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SBIN",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

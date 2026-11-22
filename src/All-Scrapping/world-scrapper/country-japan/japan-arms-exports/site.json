@@ -1,0 +1,7 @@
+{
+  "name": "Japan: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:MS.MIL.XPRT.KD",
+  "use": "Japan: arms exports, World Bank (latest years)"
+}

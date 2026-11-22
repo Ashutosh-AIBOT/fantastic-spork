@@ -1,0 +1,7 @@
+{
+  "name": "Egypt military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt military",
+  "use": "English news articles about \"Egypt military\", newest first (GDELT)"
+}

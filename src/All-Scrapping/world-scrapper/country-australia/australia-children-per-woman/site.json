@@ -1,0 +1,7 @@
+{
+  "name": "Australia: children per woman",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SP.DYN.TFRT.IN",
+  "use": "Australia: children per woman, World Bank (latest years)"
+}

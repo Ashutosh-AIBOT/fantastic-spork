@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SN.ITK.DEFC.ZS",
+  "use": "Spain: people who are undernourished, World Bank (latest years)"
+}

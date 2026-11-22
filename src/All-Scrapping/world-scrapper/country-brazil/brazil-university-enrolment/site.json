@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SE.TER.ENRR",
+  "use": "Brazil: university enrolment, World Bank (latest years)"
+}

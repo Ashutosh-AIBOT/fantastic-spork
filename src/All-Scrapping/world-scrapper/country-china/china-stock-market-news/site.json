@@ -1,0 +1,7 @@
+{
+  "name": "China stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China stock market",
+  "use": "English news articles about \"China stock market\", newest first (GDELT)"
+}

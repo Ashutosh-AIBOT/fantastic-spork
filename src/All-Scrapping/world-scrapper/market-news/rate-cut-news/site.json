@@ -1,0 +1,7 @@
+{
+  "name": "rate cut: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:rate cut",
+  "use": "English news articles about \"rate cut\", newest first (GDELT)"
+}

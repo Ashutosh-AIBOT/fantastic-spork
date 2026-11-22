@@ -1,0 +1,7 @@
+{
+  "name": "Italy banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy banks",
+  "use": "English news articles about \"Italy banks\", newest first (GDELT)"
+}

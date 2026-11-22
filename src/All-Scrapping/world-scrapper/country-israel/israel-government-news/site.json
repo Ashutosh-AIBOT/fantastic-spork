@@ -1,0 +1,7 @@
+{
+  "name": "Israel government: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel government",
+  "use": "English news articles about \"Israel government\", newest first (GDELT)"
+}

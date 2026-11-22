@@ -1,0 +1,7 @@
+{
+  "name": "Mistral AI News",
+  "url": "https://mistral.ai/",
+  "kind": "feed",
+  "ref": "https://mistral.ai/rss.xml",
+  "use": "Mistral AI News: the latest posts (feed)"
+}

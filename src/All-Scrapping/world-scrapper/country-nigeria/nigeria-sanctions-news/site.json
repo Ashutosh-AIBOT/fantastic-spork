@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria sanctions",
+  "use": "English news articles about \"Nigeria sanctions\", newest first (GDELT)"
+}

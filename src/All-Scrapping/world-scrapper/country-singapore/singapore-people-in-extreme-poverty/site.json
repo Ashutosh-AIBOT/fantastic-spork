@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SI.POV.DDAY",
+  "use": "Singapore: people in extreme poverty, World Bank (latest years)"
+}

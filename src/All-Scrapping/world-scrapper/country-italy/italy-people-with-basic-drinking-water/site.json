@@ -1,0 +1,7 @@
+{
+  "name": "Italy: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SH.H2O.BASW.ZS",
+  "use": "Italy: people with basic drinking water, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France sports",
+  "use": "English news articles about \"France sports\", newest first (GDELT)"
+}

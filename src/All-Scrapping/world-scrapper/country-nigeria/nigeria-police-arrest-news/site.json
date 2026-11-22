@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria police arrest",
+  "use": "English news articles about \"Nigeria police arrest\", newest first (GDELT)"
+}

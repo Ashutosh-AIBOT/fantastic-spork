@@ -1,0 +1,7 @@
+{
+  "name": "Japan companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan companies",
+  "use": "English news articles about \"Japan companies\", newest first (GDELT)"
+}

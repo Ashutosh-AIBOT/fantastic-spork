@@ -1,0 +1,7 @@
+{
+  "name": "Turkey music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey music",
+  "use": "English news articles about \"Turkey music\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:MS.MIL.TOTL.P1",
+  "use": "Egypt: armed forces personnel, World Bank (latest years)"
+}

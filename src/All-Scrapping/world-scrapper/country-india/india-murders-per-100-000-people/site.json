@@ -1,0 +1,7 @@
+{
+  "name": "India: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:VC.IHR.PSRC.P5",
+  "use": "India: murders per 100,000 people, World Bank (latest years)"
+}

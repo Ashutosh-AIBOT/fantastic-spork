@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SP.POP.SCIE.RD.P6",
+  "use": "Pakistan: researchers per million people, World Bank (latest years)"
+}

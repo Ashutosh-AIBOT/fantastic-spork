@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:BX.KLT.DINV.CD.WD",
+  "use": "Ukraine: foreign investment coming in, World Bank (latest years)"
+}

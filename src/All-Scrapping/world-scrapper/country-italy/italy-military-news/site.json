@@ -1,0 +1,7 @@
+{
+  "name": "Italy military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy military",
+  "use": "English news articles about \"Italy military\", newest first (GDELT)"
+}

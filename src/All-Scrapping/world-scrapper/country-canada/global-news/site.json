@@ -1,0 +1,7 @@
+{
+  "name": "Global News",
+  "url": "https://globalnews.ca/",
+  "kind": "feed",
+  "ref": "https://globalnews.ca/feed/",
+  "use": "Global News: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:MS.MIL.XPND.GD.ZS",
+  "use": "United Arab Emirates: military spending as a share of GDP, World Bank (latest years)"
+}

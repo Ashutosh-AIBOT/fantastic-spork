@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:EG.USE.PCAP.KG.OE",
+  "use": "Ukraine: energy use per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "NVIDIA stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NVIDIA stock price",
+  "use": "English news articles about \"NVIDIA stock price\", newest first (GDELT)"
+}

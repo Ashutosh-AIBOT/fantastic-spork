@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SP.POP.TOTL",
+  "use": "United Arab Emirates: population, World Bank (latest years)"
+}

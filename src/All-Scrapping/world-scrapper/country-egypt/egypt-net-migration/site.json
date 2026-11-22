@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SM.POP.NETM",
+  "use": "Egypt: net migration, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Telekom shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Telekom shares",
+  "use": "English news articles about \"Deutsche Telekom shares\", newest first (GDELT)"
+}

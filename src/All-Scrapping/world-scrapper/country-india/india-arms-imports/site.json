@@ -1,0 +1,7 @@
+{
+  "name": "India: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:MS.MIL.MPRT.KD",
+  "use": "India: arms imports, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia artificial intelligence",
+  "use": "English news articles about \"Australia artificial intelligence\", newest first (GDELT)"
+}

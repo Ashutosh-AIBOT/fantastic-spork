@@ -1,0 +1,7 @@
+{
+  "name": "Wise shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Wise shares",
+  "use": "English news articles about \"Wise shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "EUR to PHP: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:PHP",
+  "use": "1 EUR in PHP, European Central Bank reference rate (daily)"
+}

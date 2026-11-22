@@ -1,0 +1,7 @@
+{
+  "name": "Russia healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia healthcare system",
+  "use": "English news articles about \"Russia healthcare system\", newest first (GDELT)"
+}

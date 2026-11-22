@@ -1,0 +1,7 @@
+{
+  "name": "GameStop results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:GameStop results earnings",
+  "use": "English news articles about \"GameStop results earnings\", newest first (GDELT)"
+}

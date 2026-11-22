@@ -1,0 +1,7 @@
+{
+  "name": "Aptos APT news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Aptos APT news",
+  "use": "English news articles about \"Aptos APT news\", newest first (GDELT)"
+}

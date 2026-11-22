@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan festival",
+  "use": "English news articles about \"Pakistan festival\", newest first (GDELT)"
+}

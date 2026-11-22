@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates tariffs",
+  "use": "English news articles about \"United Arab Emirates tariffs\", newest first (GDELT)"
+}

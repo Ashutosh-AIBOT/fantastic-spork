@@ -1,0 +1,7 @@
+{
+  "name": "Tether Gold XAUT price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tether Gold XAUT price",
+  "use": "English news articles about \"Tether Gold XAUT price\", newest first (GDELT)"
+}

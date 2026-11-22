@@ -1,0 +1,7 @@
+{
+  "name": "Jackson Hole: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Jackson Hole",
+  "use": "English news articles about \"Jackson Hole\", newest first (GDELT)"
+}

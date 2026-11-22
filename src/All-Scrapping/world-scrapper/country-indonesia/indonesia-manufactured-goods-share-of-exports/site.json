@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:TX.VAL.MANF.ZS.UN",
+  "use": "Indonesia: manufactured goods share of exports, World Bank (latest years)"
+}

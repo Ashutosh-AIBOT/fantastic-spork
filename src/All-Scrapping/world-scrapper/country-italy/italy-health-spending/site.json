@@ -1,0 +1,7 @@
+{
+  "name": "Italy: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:SH.XPD.CHEX.GD.ZS",
+  "use": "Italy: health spending, World Bank (latest years)"
+}

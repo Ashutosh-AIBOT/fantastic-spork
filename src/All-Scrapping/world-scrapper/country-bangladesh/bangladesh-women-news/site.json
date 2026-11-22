@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh women",
+  "use": "English news articles about \"Bangladesh women\", newest first (GDELT)"
+}

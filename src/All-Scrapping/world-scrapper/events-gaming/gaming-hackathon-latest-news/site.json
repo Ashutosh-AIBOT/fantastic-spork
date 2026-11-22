@@ -1,0 +1,7 @@
+{
+  "name": "gaming hackathon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:gaming hackathon",
+  "use": "English news articles about \"gaming hackathon\", newest first (GDELT)"
+}

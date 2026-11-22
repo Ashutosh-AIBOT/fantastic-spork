@@ -1,0 +1,7 @@
+{
+  "name": "Egypt artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt artificial intelligence",
+  "use": "English news articles about \"Egypt artificial intelligence\", newest first (GDELT)"
+}

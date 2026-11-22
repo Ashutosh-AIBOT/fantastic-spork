@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands defence deal",
+  "use": "English news articles about \"Netherlands defence deal\", newest first (GDELT)"
+}

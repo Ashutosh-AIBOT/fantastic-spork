@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan renewable energy",
+  "use": "English news articles about \"Pakistan renewable energy\", newest first (GDELT)"
+}

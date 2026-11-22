@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SE.SEC.ENRR",
+  "use": "Nigeria: secondary school enrolment, World Bank (latest years)"
+}

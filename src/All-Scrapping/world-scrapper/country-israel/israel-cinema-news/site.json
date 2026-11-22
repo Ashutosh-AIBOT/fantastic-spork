@@ -1,0 +1,7 @@
+{
+  "name": "Israel cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel cinema",
+  "use": "English news articles about \"Israel cinema\", newest first (GDELT)"
+}

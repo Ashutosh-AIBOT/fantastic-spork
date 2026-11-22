@@ -1,0 +1,7 @@
+{
+  "name": "Sports latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sports latest",
+  "use": "English news articles about \"Sports latest\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ECB interest rate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ECB interest rate",
+  "use": "English news articles about \"ECB interest rate\", newest first (GDELT)"
+}

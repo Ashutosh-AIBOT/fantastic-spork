@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates healthcare system",
+  "use": "English news articles about \"United Arab Emirates healthcare system\", newest first (GDELT)"
+}

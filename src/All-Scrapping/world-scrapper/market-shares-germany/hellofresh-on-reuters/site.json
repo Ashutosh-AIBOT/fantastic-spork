@@ -1,0 +1,7 @@
+{
+  "name": "HelloFresh on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=HelloFresh",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

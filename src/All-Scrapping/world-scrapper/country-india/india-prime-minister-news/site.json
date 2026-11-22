@@ -1,0 +1,7 @@
+{
+  "name": "India prime minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India prime minister",
+  "use": "English news articles about \"India prime minister\", newest first (GDELT)"
+}

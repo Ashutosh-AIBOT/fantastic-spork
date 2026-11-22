@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SE.TER.ENRR",
+  "use": "Ukraine: university enrolment, World Bank (latest years)"
+}

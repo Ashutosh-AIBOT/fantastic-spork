@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SL.UEM.1524.ZS",
+  "use": "Mexico: youth unemployment, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Hitachi stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hitachi stock price",
+  "use": "English news articles about \"Hitachi stock price\", newest first (GDELT)"
+}

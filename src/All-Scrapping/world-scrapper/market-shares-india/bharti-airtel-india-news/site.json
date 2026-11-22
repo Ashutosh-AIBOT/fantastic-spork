@@ -1,0 +1,7 @@
+{
+  "name": "Bharti Airtel India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bharti Airtel India",
+  "use": "English news articles about \"Bharti Airtel India\", newest first (GDELT)"
+}

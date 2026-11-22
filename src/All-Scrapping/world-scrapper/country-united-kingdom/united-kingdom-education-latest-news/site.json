@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom education latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom education latest",
+  "use": "English news articles about \"United Kingdom education latest\", newest first (GDELT)"
+}

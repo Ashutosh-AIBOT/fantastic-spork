@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SE.SEC.ENRR",
+  "use": "Ukraine: secondary school enrolment, World Bank (latest years)"
+}

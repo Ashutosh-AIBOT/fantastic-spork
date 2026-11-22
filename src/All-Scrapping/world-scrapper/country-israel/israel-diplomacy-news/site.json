@@ -1,0 +1,7 @@
+{
+  "name": "Israel diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel diplomacy",
+  "use": "English news articles about \"Israel diplomacy\", newest first (GDELT)"
+}

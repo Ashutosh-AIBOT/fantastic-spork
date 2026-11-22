@@ -1,0 +1,7 @@
+{
+  "name": "Honda shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Honda shares",
+  "use": "English news articles about \"Honda shares\", newest first (GDELT)"
+}

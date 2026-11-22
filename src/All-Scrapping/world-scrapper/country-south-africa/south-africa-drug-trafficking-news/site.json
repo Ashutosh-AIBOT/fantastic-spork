@@ -1,0 +1,7 @@
+{
+  "name": "South Africa drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa drug trafficking",
+  "use": "English news articles about \"South Africa drug trafficking\", newest first (GDELT)"
+}

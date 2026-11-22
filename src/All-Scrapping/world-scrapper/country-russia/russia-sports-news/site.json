@@ -1,0 +1,7 @@
+{
+  "name": "Russia sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia sports",
+  "use": "English news articles about \"Russia sports\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Turkey artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey artificial intelligence",
+  "use": "English news articles about \"Turkey artificial intelligence\", newest first (GDELT)"
+}

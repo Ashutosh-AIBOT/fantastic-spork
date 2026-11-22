@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates unemployment",
+  "use": "English news articles about \"United Arab Emirates unemployment\", newest first (GDELT)"
+}

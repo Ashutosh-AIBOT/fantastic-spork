@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SH.DYN.MORT",
+  "use": "Netherlands: child deaths per 1,000 births, World Bank (latest years)"
+}

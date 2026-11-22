@@ -1,0 +1,7 @@
+{
+  "name": "Russia military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia military",
+  "use": "English news articles about \"Russia military\", newest first (GDELT)"
+}

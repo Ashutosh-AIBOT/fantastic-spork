@@ -1,0 +1,7 @@
+{
+  "name": "Italy companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy companies",
+  "use": "English news articles about \"Italy companies\", newest first (GDELT)"
+}

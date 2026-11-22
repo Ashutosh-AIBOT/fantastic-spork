@@ -1,0 +1,7 @@
+{
+  "name": "Russia vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia vaccine",
+  "use": "English news articles about \"Russia vaccine\", newest first (GDELT)"
+}

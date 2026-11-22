@@ -1,0 +1,7 @@
+{
+  "name": "business summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:business summit",
+  "use": "English news articles about \"business summit\", newest first (GDELT)"
+}

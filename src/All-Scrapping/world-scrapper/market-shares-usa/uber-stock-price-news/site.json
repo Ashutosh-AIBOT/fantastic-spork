@@ -1,0 +1,7 @@
+{
+  "name": "Uber stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Uber stock price",
+  "use": "English news articles about \"Uber stock price\", newest first (GDELT)"
+}

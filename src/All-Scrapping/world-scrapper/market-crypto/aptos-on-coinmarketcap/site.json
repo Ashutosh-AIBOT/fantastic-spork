@@ -1,0 +1,7 @@
+{
+  "name": "Aptos on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/aptos/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

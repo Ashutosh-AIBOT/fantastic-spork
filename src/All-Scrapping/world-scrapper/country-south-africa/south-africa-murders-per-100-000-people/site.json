@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:VC.IHR.PSRC.P5",
+  "use": "South Africa: murders per 100,000 people, World Bank (latest years)"
+}

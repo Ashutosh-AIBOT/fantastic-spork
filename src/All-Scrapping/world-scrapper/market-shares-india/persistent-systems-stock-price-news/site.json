@@ -1,0 +1,7 @@
+{
+  "name": "Persistent Systems stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Persistent Systems stock price",
+  "use": "English news articles about \"Persistent Systems stock price\", newest first (GDELT)"
+}

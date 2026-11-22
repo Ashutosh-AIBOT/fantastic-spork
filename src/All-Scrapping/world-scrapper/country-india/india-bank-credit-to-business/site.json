@@ -1,0 +1,7 @@
+{
+  "name": "India: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:FS.AST.PRVT.GD.ZS",
+  "use": "India: bank credit to business, World Bank (latest years)"
+}

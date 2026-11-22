@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia women",
+  "use": "English news articles about \"Saudi Arabia women\", newest first (GDELT)"
+}

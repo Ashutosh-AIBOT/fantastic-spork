@@ -1,0 +1,7 @@
+{
+  "name": "Algorand ALGO price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Algorand ALGO price",
+  "use": "English news articles about \"Algorand ALGO price\", newest first (GDELT)"
+}

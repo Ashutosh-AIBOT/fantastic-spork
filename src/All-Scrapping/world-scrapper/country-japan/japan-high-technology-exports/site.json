@@ -1,0 +1,7 @@
+{
+  "name": "Japan: high-technology exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:TX.VAL.TECH.MF.ZS",
+  "use": "Japan: high-technology exports, World Bank (latest years)"
+}

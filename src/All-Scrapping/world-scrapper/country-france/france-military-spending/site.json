@@ -1,0 +1,7 @@
+{
+  "name": "France: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:MS.MIL.XPND.CD",
+  "use": "France: military spending, World Bank (latest years)"
+}

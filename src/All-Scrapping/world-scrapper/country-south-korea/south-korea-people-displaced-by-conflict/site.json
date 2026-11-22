@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:VC.IDP.NWCV",
+  "use": "South Korea: people displaced by conflict, World Bank (latest years)"
+}

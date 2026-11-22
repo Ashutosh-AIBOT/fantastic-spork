@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:MS.MIL.XPND.CD",
+  "use": "Ukraine: military spending, World Bank (latest years)"
+}

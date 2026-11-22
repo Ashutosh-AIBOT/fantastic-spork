@@ -1,0 +1,7 @@
+{
+  "name": "India business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India business tycoon",
+  "use": "English news articles about \"India business tycoon\", newest first (GDELT)"
+}

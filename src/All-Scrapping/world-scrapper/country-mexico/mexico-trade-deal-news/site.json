@@ -1,0 +1,7 @@
+{
+  "name": "Mexico trade deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico trade deal",
+  "use": "English news articles about \"Mexico trade deal\", newest first (GDELT)"
+}

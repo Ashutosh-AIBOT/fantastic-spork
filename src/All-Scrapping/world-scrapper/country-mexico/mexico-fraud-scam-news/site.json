@@ -1,0 +1,7 @@
+{
+  "name": "Mexico fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico fraud scam",
+  "use": "English news articles about \"Mexico fraud scam\", newest first (GDELT)"
+}

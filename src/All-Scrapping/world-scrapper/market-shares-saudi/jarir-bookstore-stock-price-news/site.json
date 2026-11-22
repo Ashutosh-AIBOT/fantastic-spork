@@ -1,0 +1,7 @@
+{
+  "name": "Jarir Bookstore stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Jarir Bookstore stock price",
+  "use": "English news articles about \"Jarir Bookstore stock price\", newest first (GDELT)"
+}

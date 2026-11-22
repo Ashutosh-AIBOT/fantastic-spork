@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SH.H2O.BASW.ZS",
+  "use": "Indonesia: people with basic drinking water, World Bank (latest years)"
+}

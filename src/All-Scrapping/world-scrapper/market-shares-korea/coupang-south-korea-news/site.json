@@ -1,0 +1,7 @@
+{
+  "name": "Coupang South Korea: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Coupang South Korea",
+  "use": "English news articles about \"Coupang South Korea\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: golang",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:golang",
+  "use": "Upcoming golang conferences with dates, city and call for papers (public tech-conferences data)"
+}

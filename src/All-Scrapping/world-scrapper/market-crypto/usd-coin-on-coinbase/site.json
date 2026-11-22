@@ -1,0 +1,7 @@
+{
+  "name": "USD Coin on Coinbase",
+  "url": "https://www.coinbase.com/price/usd-coin",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

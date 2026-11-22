@@ -1,0 +1,7 @@
+{
+  "name": "Russia price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia price rise",
+  "use": "English news articles about \"Russia price rise\", newest first (GDELT)"
+}

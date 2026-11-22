@@ -1,0 +1,7 @@
+{
+  "name": "Egypt stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt stock market",
+  "use": "English news articles about \"Egypt stock market\", newest first (GDELT)"
+}

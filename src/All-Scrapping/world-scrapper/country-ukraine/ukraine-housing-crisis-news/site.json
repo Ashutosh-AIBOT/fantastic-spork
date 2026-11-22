@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine housing crisis",
+  "use": "English news articles about \"Ukraine housing crisis\", newest first (GDELT)"
+}

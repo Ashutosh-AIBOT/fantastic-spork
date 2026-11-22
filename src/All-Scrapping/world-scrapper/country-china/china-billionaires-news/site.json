@@ -1,0 +1,7 @@
+{
+  "name": "China billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China billionaires",
+  "use": "English news articles about \"China billionaires\", newest first (GDELT)"
+}

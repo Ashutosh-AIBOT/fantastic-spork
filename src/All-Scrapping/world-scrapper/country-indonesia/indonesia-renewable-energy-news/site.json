@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia renewable energy",
+  "use": "English news articles about \"Indonesia renewable energy\", newest first (GDELT)"
+}

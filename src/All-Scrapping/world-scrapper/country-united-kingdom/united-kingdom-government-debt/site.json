@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:GC.DOD.TOTL.GD.ZS",
+  "use": "United Kingdom: government debt, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine digital economy",
+  "use": "English news articles about \"Ukraine digital economy\", newest first (GDELT)"
+}

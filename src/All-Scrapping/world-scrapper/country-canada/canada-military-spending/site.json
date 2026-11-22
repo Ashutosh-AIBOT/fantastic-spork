@@ -1,0 +1,7 @@
+{
+  "name": "Canada: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:MS.MIL.XPND.CD",
+  "use": "Canada: military spending, World Bank (latest years)"
+}

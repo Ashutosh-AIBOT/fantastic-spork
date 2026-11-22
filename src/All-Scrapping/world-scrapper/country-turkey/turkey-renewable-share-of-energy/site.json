@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:EG.FEC.RNEW.ZS",
+  "use": "Turkey: renewable share of energy, World Bank (latest years)"
+}

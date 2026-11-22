@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan cybercrime",
+  "use": "English news articles about \"Pakistan cybercrime\", newest first (GDELT)"
+}

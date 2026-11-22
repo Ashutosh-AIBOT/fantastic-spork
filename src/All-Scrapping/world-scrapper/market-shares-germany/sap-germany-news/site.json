@@ -1,0 +1,7 @@
+{
+  "name": "SAP Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:SAP Germany",
+  "use": "English news articles about \"SAP Germany\", newest first (GDELT)"
+}

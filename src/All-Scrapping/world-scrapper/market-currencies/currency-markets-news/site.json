@@ -1,0 +1,7 @@
+{
+  "name": "currency markets: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:currency markets",
+  "use": "English news articles about \"currency markets\", newest first (GDELT)"
+}

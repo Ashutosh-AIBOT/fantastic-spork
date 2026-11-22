@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:MS.MIL.TOTL.P1",
+  "use": "Bangladesh: armed forces personnel, World Bank (latest years)"
+}

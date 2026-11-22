@@ -1,0 +1,7 @@
+{
+  "name": "Electrek",
+  "url": "https://electrek.co/",
+  "kind": "feed",
+  "ref": "https://electrek.co/feed/",
+  "use": "Electrek: the latest posts (feed)"
+}

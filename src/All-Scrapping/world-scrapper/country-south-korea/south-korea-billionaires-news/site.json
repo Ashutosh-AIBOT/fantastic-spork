@@ -1,0 +1,7 @@
+{
+  "name": "South Korea billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea billionaires",
+  "use": "English news articles about \"South Korea billionaires\", newest first (GDELT)"
+}

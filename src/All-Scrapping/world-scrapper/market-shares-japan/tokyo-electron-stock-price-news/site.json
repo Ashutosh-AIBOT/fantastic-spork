@@ -1,0 +1,7 @@
+{
+  "name": "Tokyo Electron stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tokyo Electron stock price",
+  "use": "English news articles about \"Tokyo Electron stock price\", newest first (GDELT)"
+}

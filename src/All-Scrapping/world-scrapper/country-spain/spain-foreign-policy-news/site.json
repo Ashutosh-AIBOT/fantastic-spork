@@ -1,0 +1,7 @@
+{
+  "name": "Spain foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain foreign policy",
+  "use": "English news articles about \"Spain foreign policy\", newest first (GDELT)"
+}

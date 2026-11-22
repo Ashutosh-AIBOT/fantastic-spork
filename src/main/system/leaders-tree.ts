@@ -1,5 +1,5 @@
-import { cleanSection, SYSTEM_USERS, systemCardId, type SystemCardInfo, type SystemWorkspace } from '../../shared/system'
-import { loadCompanies, loadJobs, loadLeaders, loadLeads, type LeadersFile } from '../../All-Scrapping/shared-leader-readers'
+import { cleanSection, userById, systemCardId, type SystemCardInfo, type SystemUser, type SystemWorkspace, BOARD_USERS, type BoardUser } from '../../shared/system'
+import { loadBoard, loadCompanies, loadJobs, loadLeaders, loadLeads, type LeadersFile } from '../../All-Scrapping/shared-leader-readers'
 import { loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { SystemCardData, SystemData } from './system-tree'
 
@@ -7,11 +7,11 @@ import type { SystemCardData, SystemData } from './system-tree'
  * World Leaders from the researched people: one workspace for each field, one profile for each person (named as the person), and for each person one card for every section of their websites
  * (life story, business, studies, social media, news). A person is a "domain" numbered from 1000 (the number inside each source id), so a card's websites are found the same way as Domains-Lord's.
  */
-type Kind = { prefix: string; user: (typeof SYSTEM_USERS)[number]; ws: string }
-const LEADERS: Kind = { prefix: 'wl-', user: SYSTEM_USERS[1], ws: 'ws-wl-' }
-const COMPANIES: Kind = { prefix: 'wc-', user: SYSTEM_USERS[2], ws: 'ws-wc-' }
-const JOBS: Kind = { prefix: 'jb-', user: SYSTEM_USERS[3], ws: 'ws-jb-' }
-const LEADS: Kind = { prefix: 'ld-', user: SYSTEM_USERS[4], ws: 'ws-ld-' }
+type Kind = { prefix: string; user: SystemUser; ws: string }
+const LEADERS: Kind = { prefix: 'wl-', user: userById('world-leaders'), ws: 'ws-wl-' }
+const COMPANIES: Kind = { prefix: 'wc-', user: userById('world-companies'), ws: 'ws-wc-' }
+const JOBS: Kind = { prefix: 'jb-', user: userById('jobs-scrapper'), ws: 'ws-jb-' }
+const LEADS: Kind = { prefix: 'ld-', user: userById('leads-scrapper'), ws: 'ws-ld-' }
 
 export function buildLeadersData(leaders: LeadersFile = loadLeaders(), sourcesOf: (siteId: string) => Array<{ id: string; section: string }> = loadSources, sites: ReadonlyArray<{ id: string; kind: string }> = registry.sites, kind: Kind = LEADERS): SystemData {
   const bySection = new Map<string, Set<string>>() // `${domain}|${section}` -> row ids
@@ -42,3 +42,8 @@ export const buildCompaniesData = (companies: LeadersFile = loadCompanies(), sou
 /** Jobs Scrapper and Leads Scrapper: a workspace for each kind of source, a profile for each website, a card for each section; a website is a domain numbered from 3000 (jobs) or 4000 (leads). */
 export const buildJobsData = (file: LeadersFile = loadJobs(), sourcesOf?: (siteId: string) => Array<{ id: string; section: string }>, sites?: ReadonlyArray<{ id: string; kind: string }>): SystemData => buildLeadersData(file, sourcesOf, sites, JOBS)
 export const buildLeadsData = (file: LeadersFile = loadLeads(), sourcesOf?: (siteId: string) => Array<{ id: string; section: string }>, sites?: ReadonlyArray<{ id: string; kind: string }>): SystemData => buildLeadersData(file, sourcesOf, sites, LEADS)
+
+/** Any board user (Trending, Events, Market, Country News, ...): the same tree from its own file. */
+export const buildBoardData = (b: BoardUser, file?: LeadersFile, sourcesOf?: (siteId: string) => Array<{ id: string; section: string }>, sites?: ReadonlyArray<{ id: string; kind: string }>): SystemData =>
+  buildLeadersData(file ?? loadBoard(b.prefix), sourcesOf, sites, { prefix: `${b.prefix}-`, user: userById(b.id), ws: `ws-${b.prefix}-` })
+export const BOARD_IDS = BOARD_USERS.map((b) => b.id)

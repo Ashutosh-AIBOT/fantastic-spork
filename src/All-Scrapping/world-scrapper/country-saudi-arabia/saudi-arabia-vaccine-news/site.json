@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia vaccine",
+  "use": "English news articles about \"Saudi Arabia vaccine\", newest first (GDELT)"
+}

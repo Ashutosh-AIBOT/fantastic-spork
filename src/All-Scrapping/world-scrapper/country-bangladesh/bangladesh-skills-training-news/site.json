@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh skills training",
+  "use": "English news articles about \"Bangladesh skills training\", newest first (GDELT)"
+}

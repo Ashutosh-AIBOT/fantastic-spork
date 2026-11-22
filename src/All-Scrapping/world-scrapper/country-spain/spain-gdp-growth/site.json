@@ -1,0 +1,7 @@
+{
+  "name": "Spain: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:NY.GDP.MKTP.KD.ZG",
+  "use": "Spain: GDP growth, World Bank (latest years)"
+}

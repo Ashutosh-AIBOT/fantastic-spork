@@ -1,0 +1,7 @@
+{
+  "name": "South Africa shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa shipping port",
+  "use": "English news articles about \"South Africa shipping port\", newest first (GDELT)"
+}

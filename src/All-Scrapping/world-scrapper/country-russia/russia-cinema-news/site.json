@@ -1,0 +1,7 @@
+{
+  "name": "Russia cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia cinema",
+  "use": "English news articles about \"Russia cinema\", newest first (GDELT)"
+}

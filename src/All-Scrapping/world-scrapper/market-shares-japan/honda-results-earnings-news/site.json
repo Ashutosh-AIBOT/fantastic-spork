@@ -1,0 +1,7 @@
+{
+  "name": "Honda results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Honda results earnings",
+  "use": "English news articles about \"Honda results earnings\", newest first (GDELT)"
+}

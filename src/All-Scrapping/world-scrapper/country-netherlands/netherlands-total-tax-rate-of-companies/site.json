@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:IC.TAX.TOTL.CP.ZS",
+  "use": "Netherlands: total tax rate of companies, World Bank (latest years)"
+}

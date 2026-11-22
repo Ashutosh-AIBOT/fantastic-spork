@@ -1,0 +1,7 @@
+{
+  "name": "United States: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:VC.BTL.DEAT",
+  "use": "United States: deaths in battles, World Bank (latest years)"
+}

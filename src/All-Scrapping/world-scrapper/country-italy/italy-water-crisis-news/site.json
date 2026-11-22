@@ -1,0 +1,7 @@
+{
+  "name": "Italy water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy water crisis",
+  "use": "English news articles about \"Italy water crisis\", newest first (GDELT)"
+}

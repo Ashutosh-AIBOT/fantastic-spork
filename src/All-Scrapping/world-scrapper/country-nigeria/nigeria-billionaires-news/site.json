@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria billionaires",
+  "use": "English news articles about \"Nigeria billionaires\", newest first (GDELT)"
+}

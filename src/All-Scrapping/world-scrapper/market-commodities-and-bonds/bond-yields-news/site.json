@@ -1,0 +1,7 @@
+{
+  "name": "bond yields: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:bond yields",
+  "use": "English news articles about \"bond yields\", newest first (GDELT)"
+}

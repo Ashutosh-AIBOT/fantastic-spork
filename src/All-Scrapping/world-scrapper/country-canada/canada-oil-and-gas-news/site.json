@@ -1,0 +1,7 @@
+{
+  "name": "Canada oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada oil and gas",
+  "use": "English news articles about \"Canada oil and gas\", newest first (GDELT)"
+}

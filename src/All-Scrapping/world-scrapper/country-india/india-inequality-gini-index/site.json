@@ -1,0 +1,7 @@
+{
+  "name": "India: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SI.POV.GINI",
+  "use": "India: inequality (Gini index), World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia layoffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia layoffs",
+  "use": "English news articles about \"Saudi Arabia layoffs\", newest first (GDELT)"
+}

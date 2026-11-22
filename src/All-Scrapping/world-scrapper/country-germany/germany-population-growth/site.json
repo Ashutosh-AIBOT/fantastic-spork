@@ -1,0 +1,7 @@
+{
+  "name": "Germany: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.POP.GROW",
+  "use": "Germany: population growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Israel: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SL.UEM.TOTL.ZS",
+  "use": "Israel: unemployment, World Bank (latest years)"
+}

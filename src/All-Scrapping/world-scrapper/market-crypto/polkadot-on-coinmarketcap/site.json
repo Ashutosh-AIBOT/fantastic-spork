@@ -1,0 +1,7 @@
+{
+  "name": "Polkadot on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/polkadot/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

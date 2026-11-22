@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan health minister",
+  "use": "English news articles about \"Pakistan health minister\", newest first (GDELT)"
+}

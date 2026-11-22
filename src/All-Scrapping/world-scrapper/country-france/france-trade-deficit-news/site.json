@@ -1,0 +1,7 @@
+{
+  "name": "France trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France trade deficit",
+  "use": "English news articles about \"France trade deficit\", newest first (GDELT)"
+}

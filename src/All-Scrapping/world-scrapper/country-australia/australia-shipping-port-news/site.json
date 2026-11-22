@@ -1,0 +1,7 @@
+{
+  "name": "Australia shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia shipping port",
+  "use": "English news articles about \"Australia shipping port\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Japan opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan opposition party",
+  "use": "English news articles about \"Japan opposition party\", newest first (GDELT)"
+}

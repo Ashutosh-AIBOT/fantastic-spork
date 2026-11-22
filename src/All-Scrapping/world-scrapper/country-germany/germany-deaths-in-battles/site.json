@@ -1,0 +1,7 @@
+{
+  "name": "Germany: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:VC.BTL.DEAT",
+  "use": "Germany: deaths in battles, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy floods",
+  "use": "English news articles about \"Italy floods\", newest first (GDELT)"
+}

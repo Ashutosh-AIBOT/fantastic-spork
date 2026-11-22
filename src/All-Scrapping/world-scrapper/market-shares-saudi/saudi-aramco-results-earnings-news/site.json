@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Aramco results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Aramco results earnings",
+  "use": "English news articles about \"Saudi Aramco results earnings\", newest first (GDELT)"
+}

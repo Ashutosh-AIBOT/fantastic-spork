@@ -1,0 +1,7 @@
+{
+  "name": "Square Enix shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Square Enix shares",
+  "use": "English news articles about \"Square Enix shares\", newest first (GDELT)"
+}

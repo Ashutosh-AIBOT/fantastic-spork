@@ -1,0 +1,7 @@
+{
+  "name": "Nikkei: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nikkei",
+  "use": "English news articles about \"Nikkei\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: cancer treatment",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:cancer treatment",
+  "use": "English news articles about \"cancer treatment\", newest first (GDELT)"
+}

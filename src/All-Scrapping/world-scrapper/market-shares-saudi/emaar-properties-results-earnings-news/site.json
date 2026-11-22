@@ -1,0 +1,7 @@
+{
+  "name": "Emaar Properties results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Emaar Properties results earnings",
+  "use": "English news articles about \"Emaar Properties results earnings\", newest first (GDELT)"
+}

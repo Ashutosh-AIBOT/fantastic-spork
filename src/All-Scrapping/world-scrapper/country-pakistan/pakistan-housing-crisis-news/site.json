@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan housing crisis",
+  "use": "English news articles about \"Pakistan housing crisis\", newest first (GDELT)"
+}

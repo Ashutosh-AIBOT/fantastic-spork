@@ -1,0 +1,7 @@
+{
+  "name": "Allianz shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Allianz shares",
+  "use": "English news articles about \"Allianz shares\", newest first (GDELT)"
+}

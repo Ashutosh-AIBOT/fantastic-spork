@@ -1,0 +1,7 @@
+{
+  "name": "France sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France sanctions",
+  "use": "English news articles about \"France sanctions\", newest first (GDELT)"
+}

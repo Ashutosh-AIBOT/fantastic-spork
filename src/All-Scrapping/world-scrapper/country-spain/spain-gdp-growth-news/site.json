@@ -1,0 +1,7 @@
+{
+  "name": "Spain GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain GDP growth",
+  "use": "English news articles about \"Spain GDP growth\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: border clash",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:border clash",
+  "use": "English news articles about \"border clash\", newest first (GDELT)"
+}

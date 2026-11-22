@@ -1,0 +1,7 @@
+{
+  "name": "India university: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India university",
+  "use": "English news articles about \"India university\", newest first (GDELT)"
+}

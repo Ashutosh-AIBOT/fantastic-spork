@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh water crisis",
+  "use": "English news articles about \"Bangladesh water crisis\", newest first (GDELT)"
+}

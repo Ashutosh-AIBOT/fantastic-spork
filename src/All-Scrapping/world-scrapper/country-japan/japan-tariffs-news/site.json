@@ -1,0 +1,7 @@
+{
+  "name": "Japan tariffs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan tariffs",
+  "use": "English news articles about \"Japan tariffs\", newest first (GDELT)"
+}

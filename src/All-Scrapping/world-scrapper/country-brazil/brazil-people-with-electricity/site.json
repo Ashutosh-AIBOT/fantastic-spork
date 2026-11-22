@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:EG.ELC.ACCS.ZS",
+  "use": "Brazil: people with electricity, World Bank (latest years)"
+}

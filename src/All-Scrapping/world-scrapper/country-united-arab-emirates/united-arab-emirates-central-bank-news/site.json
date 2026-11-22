@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates central bank",
+  "use": "English news articles about \"United Arab Emirates central bank\", newest first (GDELT)"
+}

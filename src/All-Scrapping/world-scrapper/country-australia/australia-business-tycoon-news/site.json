@@ -1,0 +1,7 @@
+{
+  "name": "Australia business tycoon: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia business tycoon",
+  "use": "English news articles about \"Australia business tycoon\", newest first (GDELT)"
+}

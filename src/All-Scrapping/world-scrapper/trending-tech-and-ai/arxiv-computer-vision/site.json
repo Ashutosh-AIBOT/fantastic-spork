@@ -1,0 +1,7 @@
+{
+  "name": "arXiv: Computer Vision",
+  "url": "https://rss.arxiv.org/",
+  "kind": "feed",
+  "ref": "https://rss.arxiv.org/rss/cs.CV",
+  "use": "arXiv: Computer Vision: the latest posts (feed)"
+}

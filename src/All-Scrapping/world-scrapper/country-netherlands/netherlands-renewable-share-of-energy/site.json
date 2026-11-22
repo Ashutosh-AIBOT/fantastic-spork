@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:EG.FEC.RNEW.ZS",
+  "use": "Netherlands: renewable share of energy, World Bank (latest years)"
+}

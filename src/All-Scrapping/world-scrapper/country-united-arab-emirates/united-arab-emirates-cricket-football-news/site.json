@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates cricket football",
+  "use": "English news articles about \"United Arab Emirates cricket football\", newest first (GDELT)"
+}

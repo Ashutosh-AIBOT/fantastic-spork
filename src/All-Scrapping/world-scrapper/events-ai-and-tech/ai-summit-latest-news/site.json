@@ -1,0 +1,7 @@
+{
+  "name": "AI summit: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AI summit",
+  "use": "English news articles about \"AI summit\", newest first (GDELT)"
+}

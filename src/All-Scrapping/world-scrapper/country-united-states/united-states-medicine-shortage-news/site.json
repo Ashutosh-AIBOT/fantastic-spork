@@ -1,0 +1,7 @@
+{
+  "name": "United States medicine shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United States medicine shortage",
+  "use": "English news articles about \"United States medicine shortage\", newest first (GDELT)"
+}

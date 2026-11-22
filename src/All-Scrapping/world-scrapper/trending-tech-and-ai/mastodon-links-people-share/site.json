@@ -1,0 +1,7 @@
+{
+  "name": "Mastodon: links people share",
+  "url": "https://mastodon.social/explore/links",
+  "kind": "api",
+  "ref": "trend:mastodon-links",
+  "use": "The links shared most today on Mastodon"
+}

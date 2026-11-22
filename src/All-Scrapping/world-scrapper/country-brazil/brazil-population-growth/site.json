@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.POP.GROW",
+  "use": "Brazil: population growth, World Bank (latest years)"
+}

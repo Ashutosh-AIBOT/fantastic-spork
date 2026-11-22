@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates terror attack",
+  "use": "English news articles about \"United Arab Emirates terror attack\", newest first (GDELT)"
+}

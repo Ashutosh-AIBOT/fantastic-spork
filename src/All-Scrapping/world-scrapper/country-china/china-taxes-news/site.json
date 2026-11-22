@@ -1,0 +1,7 @@
+{
+  "name": "China taxes: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China taxes",
+  "use": "English news articles about \"China taxes\", newest first (GDELT)"
+}

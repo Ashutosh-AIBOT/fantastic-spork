@@ -1,0 +1,7 @@
+{
+  "name": "News: phishing",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:phishing",
+  "use": "English news articles about \"phishing\", newest first (GDELT)"
+}

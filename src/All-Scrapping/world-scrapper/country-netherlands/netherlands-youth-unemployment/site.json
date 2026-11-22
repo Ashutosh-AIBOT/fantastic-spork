@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SL.UEM.1524.ZS",
+  "use": "Netherlands: youth unemployment, World Bank (latest years)"
+}

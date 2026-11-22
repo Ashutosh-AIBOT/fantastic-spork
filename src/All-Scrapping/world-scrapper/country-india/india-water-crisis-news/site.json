@@ -1,0 +1,7 @@
+{
+  "name": "India water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India water crisis",
+  "use": "English news articles about \"India water crisis\", newest first (GDELT)"
+}

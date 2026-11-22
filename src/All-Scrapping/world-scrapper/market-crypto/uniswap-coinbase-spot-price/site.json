@@ -1,0 +1,7 @@
+{
+  "name": "Uniswap: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/uniswap",
+  "kind": "api",
+  "ref": "spot:UNI",
+  "use": "UNI in US dollars on Coinbase"
+}

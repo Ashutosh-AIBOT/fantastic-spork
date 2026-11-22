@@ -1,0 +1,7 @@
+{
+  "name": "CBC News",
+  "url": "https://www.cbc.ca/",
+  "kind": "feed",
+  "ref": "https://www.cbc.ca/webfeed/rss/rss-canada",
+  "use": "CBC News: the latest posts (feed)"
+}

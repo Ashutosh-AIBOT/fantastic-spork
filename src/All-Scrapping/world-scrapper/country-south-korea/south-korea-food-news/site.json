@@ -1,0 +1,7 @@
+{
+  "name": "South Korea food: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea food",
+  "use": "English news articles about \"South Korea food\", newest first (GDELT)"
+}

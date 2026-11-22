@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh power cuts",
+  "use": "English news articles about \"Bangladesh power cuts\", newest first (GDELT)"
+}

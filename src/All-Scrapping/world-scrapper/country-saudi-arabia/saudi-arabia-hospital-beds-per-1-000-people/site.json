@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SH.MED.BEDS.ZS",
+  "use": "Saudi Arabia: hospital beds per 1,000 people, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SL.TLF.CACT.ZS",
+  "use": "Spain: people working or looking for work, World Bank (latest years)"
+}

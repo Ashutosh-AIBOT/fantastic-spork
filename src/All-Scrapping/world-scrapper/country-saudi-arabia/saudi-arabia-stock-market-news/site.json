@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia stock market",
+  "use": "English news articles about \"Saudi Arabia stock market\", newest first (GDELT)"
+}

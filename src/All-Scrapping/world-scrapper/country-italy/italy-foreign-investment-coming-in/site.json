@@ -1,0 +1,7 @@
+{
+  "name": "Italy: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:BX.KLT.DINV.CD.WD",
+  "use": "Italy: foreign investment coming in, World Bank (latest years)"
+}

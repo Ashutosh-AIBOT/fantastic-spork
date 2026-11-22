@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:GB.XPD.RSDV.GD.ZS",
+  "use": "Singapore: research and development spending, World Bank (latest years)"
+}

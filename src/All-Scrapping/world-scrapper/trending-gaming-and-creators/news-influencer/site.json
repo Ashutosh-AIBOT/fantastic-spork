@@ -1,0 +1,7 @@
+{
+  "name": "News: influencer",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:influencer",
+  "use": "English news articles about \"influencer\", newest first (GDELT)"
+}

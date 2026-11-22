@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia coal",
+  "use": "English news articles about \"Indonesia coal\", newest first (GDELT)"
+}

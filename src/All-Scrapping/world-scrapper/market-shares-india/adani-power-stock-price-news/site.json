@@ -1,0 +1,7 @@
+{
+  "name": "Adani Power stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Adani Power stock price",
+  "use": "English news articles about \"Adani Power stock price\", newest first (GDELT)"
+}

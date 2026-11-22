@@ -1,0 +1,7 @@
+{
+  "name": "The Graph GRT price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:The Graph GRT price",
+  "use": "English news articles about \"The Graph GRT price\", newest first (GDELT)"
+}

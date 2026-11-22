@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:GC.DOD.TOTL.GD.ZS",
+  "use": "Mexico: government debt, World Bank (latest years)"
+}

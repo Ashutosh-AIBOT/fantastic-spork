@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan parliament: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan parliament",
+  "use": "English news articles about \"Pakistan parliament\", newest first (GDELT)"
+}

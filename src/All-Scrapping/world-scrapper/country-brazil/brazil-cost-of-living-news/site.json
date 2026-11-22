@@ -1,0 +1,7 @@
+{
+  "name": "Brazil cost of living: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil cost of living",
+  "use": "English news articles about \"Brazil cost of living\", newest first (GDELT)"
+}

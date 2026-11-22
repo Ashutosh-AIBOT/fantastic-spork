@@ -1,0 +1,7 @@
+{
+  "name": "Hedera HBAR price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hedera HBAR price",
+  "use": "English news articles about \"Hedera HBAR price\", newest first (GDELT)"
+}

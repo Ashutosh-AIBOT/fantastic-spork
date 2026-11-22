@@ -1,0 +1,7 @@
+{
+  "name": "Spain: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SH.XPD.CHEX.GD.ZS",
+  "use": "Spain: health spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:MS.MIL.MPRT.KD",
+  "use": "Australia: arms imports, World Bank (latest years)"
+}

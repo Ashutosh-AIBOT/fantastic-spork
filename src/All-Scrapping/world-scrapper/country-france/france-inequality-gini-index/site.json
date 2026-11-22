@@ -1,0 +1,7 @@
+{
+  "name": "France: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SI.POV.GINI",
+  "use": "France: inequality (Gini index), World Bank (latest years)"
+}

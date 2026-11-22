@@ -1,0 +1,7 @@
+{
+  "name": "Apple results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Apple results earnings",
+  "use": "English news articles about \"Apple results earnings\", newest first (GDELT)"
+}

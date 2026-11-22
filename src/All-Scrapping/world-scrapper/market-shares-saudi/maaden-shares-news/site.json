@@ -1,0 +1,7 @@
+{
+  "name": "Maaden shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Maaden shares",
+  "use": "English news articles about \"Maaden shares\", newest first (GDELT)"
+}

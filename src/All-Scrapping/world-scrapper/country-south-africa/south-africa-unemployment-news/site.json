@@ -1,0 +1,7 @@
+{
+  "name": "South Africa unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa unemployment",
+  "use": "English news articles about \"South Africa unemployment\", newest first (GDELT)"
+}

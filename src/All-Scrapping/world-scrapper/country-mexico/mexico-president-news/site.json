@@ -1,0 +1,7 @@
+{
+  "name": "Mexico president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico president",
+  "use": "English news articles about \"Mexico president\", newest first (GDELT)"
+}

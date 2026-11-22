@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia youth",
+  "use": "English news articles about \"Indonesia youth\", newest first (GDELT)"
+}

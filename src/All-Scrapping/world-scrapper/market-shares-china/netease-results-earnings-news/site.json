@@ -1,0 +1,7 @@
+{
+  "name": "NetEase results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NetEase results earnings",
+  "use": "English news articles about \"NetEase results earnings\", newest first (GDELT)"
+}

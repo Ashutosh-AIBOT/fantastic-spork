@@ -1,0 +1,7 @@
+{
+  "name": "Germany tech startups: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany tech startups",
+  "use": "English news articles about \"Germany tech startups\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Australia trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia trade agreement",
+  "use": "English news articles about \"Australia trade agreement\", newest first (GDELT)"
+}

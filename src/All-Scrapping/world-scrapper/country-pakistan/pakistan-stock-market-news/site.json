@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan stock market",
+  "use": "English news articles about \"Pakistan stock market\", newest first (GDELT)"
+}

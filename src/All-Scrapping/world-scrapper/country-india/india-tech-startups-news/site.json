@@ -1,0 +1,7 @@
+{
+  "name": "India tech startups: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India tech startups",
+  "use": "English news articles about \"India tech startups\", newest first (GDELT)"
+}

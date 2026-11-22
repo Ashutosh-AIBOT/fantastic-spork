@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan skills training: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan skills training",
+  "use": "English news articles about \"Pakistan skills training\", newest first (GDELT)"
+}

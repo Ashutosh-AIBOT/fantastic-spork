@@ -1,0 +1,7 @@
+{
+  "name": "Israel: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:BN.CAB.XOKA.GD.ZS",
+  "use": "Israel: current account balance, World Bank (latest years)"
+}

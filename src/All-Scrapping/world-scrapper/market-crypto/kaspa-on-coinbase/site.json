@@ -1,0 +1,7 @@
+{
+  "name": "Kaspa on Coinbase",
+  "url": "https://www.coinbase.com/price/kaspa",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

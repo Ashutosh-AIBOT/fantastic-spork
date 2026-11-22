@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom politics news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom politics news",
+  "use": "English news articles about \"United Kingdom politics news\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: semiconductors",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:semiconductors",
+  "use": "English news articles about \"semiconductors\", newest first (GDELT)"
+}

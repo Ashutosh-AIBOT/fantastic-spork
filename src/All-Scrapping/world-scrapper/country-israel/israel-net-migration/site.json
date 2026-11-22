@@ -1,0 +1,7 @@
+{
+  "name": "Israel: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:SM.POP.NETM",
+  "use": "Israel: net migration, World Bank (latest years)"
+}

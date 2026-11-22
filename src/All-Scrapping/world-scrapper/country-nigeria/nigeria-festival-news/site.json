@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria festival",
+  "use": "English news articles about \"Nigeria festival\", newest first (GDELT)"
+}

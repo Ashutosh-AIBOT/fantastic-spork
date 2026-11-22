@@ -1,0 +1,7 @@
+{
+  "name": "Japan artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan artificial intelligence",
+  "use": "English news articles about \"Japan artificial intelligence\", newest first (GDELT)"
+}

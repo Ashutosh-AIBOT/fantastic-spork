@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria coal",
+  "use": "English news articles about \"Nigeria coal\", newest first (GDELT)"
+}

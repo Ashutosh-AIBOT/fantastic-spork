@@ -1,0 +1,7 @@
+{
+  "name": "Apple stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Apple stock price",
+  "use": "English news articles about \"Apple stock price\", newest first (GDELT)"
+}

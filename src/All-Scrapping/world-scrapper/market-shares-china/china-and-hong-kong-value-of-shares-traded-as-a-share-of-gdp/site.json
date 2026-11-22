@@ -1,0 +1,7 @@
+{
+  "name": "China and Hong Kong: value of shares traded as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.TRAD.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:CM.MKT.TRAD.GD.ZS",
+  "use": "China and Hong Kong, World Bank: value of shares traded as a share of GDP"
+}

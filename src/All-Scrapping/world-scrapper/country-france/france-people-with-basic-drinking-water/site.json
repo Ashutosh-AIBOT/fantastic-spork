@@ -1,0 +1,7 @@
+{
+  "name": "France: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SH.H2O.BASW.ZS",
+  "use": "France: people with basic drinking water, World Bank (latest years)"
+}

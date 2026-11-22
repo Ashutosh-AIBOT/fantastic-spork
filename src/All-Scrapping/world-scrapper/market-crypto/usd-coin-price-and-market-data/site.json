@@ -1,0 +1,7 @@
+{
+  "name": "USD Coin: price and market data",
+  "url": "https://coinpaprika.com/coin/usdc-usd-coin/",
+  "kind": "api",
+  "ref": "coin:usdc-usd-coin",
+  "use": "USD Coin: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: arms exports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPRT.KD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:MS.MIL.XPRT.KD",
+  "use": "Saudi Arabia: arms exports, World Bank (latest years)"
+}

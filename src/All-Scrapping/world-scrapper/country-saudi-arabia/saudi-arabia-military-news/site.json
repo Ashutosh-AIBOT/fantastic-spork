@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia military",
+  "use": "English news articles about \"Saudi Arabia military\", newest first (GDELT)"
+}

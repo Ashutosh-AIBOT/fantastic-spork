@@ -1,0 +1,7 @@
+{
+  "name": "Spain electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain electricity",
+  "use": "English news articles about \"Spain electricity\", newest first (GDELT)"
+}

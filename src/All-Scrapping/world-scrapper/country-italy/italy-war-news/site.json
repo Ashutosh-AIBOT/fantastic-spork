@@ -1,0 +1,7 @@
+{
+  "name": "Italy war: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy war",
+  "use": "English news articles about \"Italy war\", newest first (GDELT)"
+}

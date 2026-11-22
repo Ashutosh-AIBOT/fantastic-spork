@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:CM.MKT.LDOM.NO",
+  "use": "Ukraine: number of listed companies, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy election",
+  "use": "English news articles about \"Italy election\", newest first (GDELT)"
+}

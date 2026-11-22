@@ -1,0 +1,7 @@
+{
+  "name": "South Korea sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea sanctions",
+  "use": "English news articles about \"South Korea sanctions\", newest first (GDELT)"
+}

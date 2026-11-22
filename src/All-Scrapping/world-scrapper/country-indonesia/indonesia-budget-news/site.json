@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia budget: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Indonesia budget",
+  "use": "English news articles about \"Indonesia budget\", newest first (GDELT)"
+}

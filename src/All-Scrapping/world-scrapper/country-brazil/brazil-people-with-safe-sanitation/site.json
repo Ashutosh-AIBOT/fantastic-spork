@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SH.STA.SMSS.ZS",
+  "use": "Brazil: people with safe sanitation, World Bank (latest years)"
+}

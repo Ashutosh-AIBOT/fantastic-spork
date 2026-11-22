@@ -1,0 +1,7 @@
+{
+  "name": "Baidu China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Baidu China and Hong Kong",
+  "use": "English news articles about \"Baidu China and Hong Kong\", newest first (GDELT)"
+}

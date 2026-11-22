@@ -1,0 +1,7 @@
+{
+  "name": "Solana on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Solana",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

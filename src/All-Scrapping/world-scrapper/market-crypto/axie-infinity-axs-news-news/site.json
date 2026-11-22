@@ -1,0 +1,7 @@
+{
+  "name": "Axie Infinity AXS news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Axie Infinity AXS news",
+  "use": "English news articles about \"Axie Infinity AXS news\", newest first (GDELT)"
+}

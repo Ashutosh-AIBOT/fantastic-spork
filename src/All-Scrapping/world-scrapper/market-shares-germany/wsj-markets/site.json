@@ -1,0 +1,7 @@
+{
+  "name": "WSJ Markets",
+  "url": "https://feeds.content.dowjones.io/",
+  "kind": "feed",
+  "ref": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+  "use": "WSJ Markets: the latest posts (feed)"
+}

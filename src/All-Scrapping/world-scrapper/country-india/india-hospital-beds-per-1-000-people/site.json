@@ -1,0 +1,7 @@
+{
+  "name": "India: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SH.MED.BEDS.ZS",
+  "use": "India: hospital beds per 1,000 people, World Bank (latest years)"
+}

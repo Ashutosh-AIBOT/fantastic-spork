@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SP.POP.GROW",
+  "use": "South Africa: population growth, World Bank (latest years)"
+}

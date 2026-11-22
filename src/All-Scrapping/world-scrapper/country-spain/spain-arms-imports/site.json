@@ -1,0 +1,7 @@
+{
+  "name": "Spain: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:MS.MIL.MPRT.KD",
+  "use": "Spain: arms imports, World Bank (latest years)"
+}

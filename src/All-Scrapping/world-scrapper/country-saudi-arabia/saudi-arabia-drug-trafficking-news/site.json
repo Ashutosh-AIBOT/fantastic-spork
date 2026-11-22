@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia drug trafficking",
+  "use": "English news articles about \"Saudi Arabia drug trafficking\", newest first (GDELT)"
+}

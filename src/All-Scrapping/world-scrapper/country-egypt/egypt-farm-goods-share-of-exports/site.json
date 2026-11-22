@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: farm goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.AGRI.ZS.UN?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:TX.VAL.AGRI.ZS.UN",
+  "use": "Egypt: farm goods share of exports, World Bank (latest years)"
+}

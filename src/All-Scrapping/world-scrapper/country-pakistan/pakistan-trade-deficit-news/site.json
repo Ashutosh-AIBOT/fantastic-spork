@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan trade deficit",
+  "use": "English news articles about \"Pakistan trade deficit\", newest first (GDELT)"
+}

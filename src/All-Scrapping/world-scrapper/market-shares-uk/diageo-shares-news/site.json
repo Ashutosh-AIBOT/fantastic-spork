@@ -1,0 +1,7 @@
+{
+  "name": "Diageo shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Diageo shares",
+  "use": "English news articles about \"Diageo shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mercari results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mercari results earnings",
+  "use": "English news articles about \"Mercari results earnings\", newest first (GDELT)"
+}

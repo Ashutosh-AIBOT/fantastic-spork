@@ -1,0 +1,7 @@
+{
+  "name": "China renewable energy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China renewable energy",
+  "use": "English news articles about \"China renewable energy\", newest first (GDELT)"
+}

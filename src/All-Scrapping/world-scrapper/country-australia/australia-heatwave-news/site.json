@@ -1,0 +1,7 @@
+{
+  "name": "Australia heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia heatwave",
+  "use": "English news articles about \"Australia heatwave\", newest first (GDELT)"
+}

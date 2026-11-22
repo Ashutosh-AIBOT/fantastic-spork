@@ -1,0 +1,7 @@
+{
+  "name": "Italy: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:EN.ATM.PM25.MC.M3",
+  "use": "Italy: air pollution (PM2.5), World Bank (latest years)"
+}

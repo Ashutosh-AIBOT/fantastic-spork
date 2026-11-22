@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SH.XPD.CHEX.GD.ZS",
+  "use": "Ukraine: health spending, World Bank (latest years)"
+}

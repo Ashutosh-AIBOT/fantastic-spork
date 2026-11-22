@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom layoffs hiring",
+  "use": "English news articles about \"United Kingdom layoffs hiring\", newest first (GDELT)"
+}

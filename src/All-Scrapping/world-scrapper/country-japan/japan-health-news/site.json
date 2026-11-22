@@ -1,0 +1,7 @@
+{
+  "name": "Japan health: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan health",
+  "use": "English news articles about \"Japan health\", newest first (GDELT)"
+}

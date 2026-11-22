@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands cyber security",
+  "use": "English news articles about \"Netherlands cyber security\", newest first (GDELT)"
+}

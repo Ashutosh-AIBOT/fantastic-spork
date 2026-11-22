@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:BN.CAB.XOKA.GD.ZS",
+  "use": "Pakistan: current account balance, World Bank (latest years)"
+}

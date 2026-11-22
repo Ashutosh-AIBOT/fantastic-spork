@@ -1,0 +1,7 @@
+{
+  "name": "India: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:BN.CAB.XOKA.GD.ZS",
+  "use": "India: current account balance, World Bank (latest years)"
+}

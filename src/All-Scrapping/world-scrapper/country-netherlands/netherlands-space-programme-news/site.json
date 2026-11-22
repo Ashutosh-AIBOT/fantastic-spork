@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands space programme",
+  "use": "English news articles about \"Netherlands space programme\", newest first (GDELT)"
+}

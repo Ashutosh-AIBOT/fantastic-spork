@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:TX.VAL.MANF.ZS.UN",
+  "use": "Pakistan: manufactured goods share of exports, World Bank (latest years)"
+}

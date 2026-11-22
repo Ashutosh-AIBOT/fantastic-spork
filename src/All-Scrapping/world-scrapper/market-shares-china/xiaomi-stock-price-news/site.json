@@ -1,0 +1,7 @@
+{
+  "name": "Xiaomi stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Xiaomi stock price",
+  "use": "English news articles about \"Xiaomi stock price\", newest first (GDELT)"
+}

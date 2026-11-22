@@ -1,0 +1,7 @@
+{
+  "name": "Mexico vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico vaccine",
+  "use": "English news articles about \"Mexico vaccine\", newest first (GDELT)"
+}

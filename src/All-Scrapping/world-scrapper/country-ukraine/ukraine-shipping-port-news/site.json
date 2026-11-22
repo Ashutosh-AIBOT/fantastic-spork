@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine shipping port",
+  "use": "English news articles about \"Ukraine shipping port\", newest first (GDELT)"
+}

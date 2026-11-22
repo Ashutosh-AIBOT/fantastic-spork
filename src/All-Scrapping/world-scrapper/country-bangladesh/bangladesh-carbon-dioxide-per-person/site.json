@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:EN.ATM.CO2E.PC",
+  "use": "Bangladesh: carbon dioxide per person, World Bank (latest years)"
+}

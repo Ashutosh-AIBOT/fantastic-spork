@@ -1,0 +1,7 @@
+{
+  "name": "Singapore top company earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore top company earnings",
+  "use": "English news articles about \"Singapore top company earnings\", newest first (GDELT)"
+}

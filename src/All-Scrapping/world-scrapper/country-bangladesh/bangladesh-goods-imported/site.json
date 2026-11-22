@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: goods imported",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:TM.VAL.MRCH.CD.WT",
+  "use": "Bangladesh: goods imported, World Bank (latest years)"
+}

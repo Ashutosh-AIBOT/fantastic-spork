@@ -1,0 +1,7 @@
+{
+  "name": "Injective: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/injective",
+  "kind": "api",
+  "ref": "spot:INJ",
+  "use": "INJ in US dollars on Coinbase"
+}

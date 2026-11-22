@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands breaking news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands breaking news",
+  "use": "English news articles about \"Netherlands breaking news\", newest first (GDELT)"
+}

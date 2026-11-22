@@ -1,0 +1,7 @@
+{
+  "name": "Johnson and Johnson results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Johnson and Johnson results earnings",
+  "use": "English news articles about \"Johnson and Johnson results earnings\", newest first (GDELT)"
+}

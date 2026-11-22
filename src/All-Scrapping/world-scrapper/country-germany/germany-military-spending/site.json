@@ -1,0 +1,7 @@
+{
+  "name": "Germany: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:MS.MIL.XPND.CD",
+  "use": "Germany: military spending, World Bank (latest years)"
+}

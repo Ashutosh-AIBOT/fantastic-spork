@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:FP.CPI.TOTL.ZG",
+  "use": "Ukraine: inflation, World Bank (latest years)"
+}

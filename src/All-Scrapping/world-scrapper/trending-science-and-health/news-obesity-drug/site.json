@@ -1,0 +1,7 @@
+{
+  "name": "News: obesity drug",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:obesity drug",
+  "use": "English news articles about \"obesity drug\", newest first (GDELT)"
+}

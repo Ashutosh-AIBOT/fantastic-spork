@@ -1,0 +1,7 @@
+{
+  "name": "Bharti Airtel shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bharti Airtel shares",
+  "use": "English news articles about \"Bharti Airtel shares\", newest first (GDELT)"
+}

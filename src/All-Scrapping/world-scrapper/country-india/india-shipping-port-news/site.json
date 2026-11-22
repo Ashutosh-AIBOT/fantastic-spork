@@ -1,0 +1,7 @@
+{
+  "name": "India shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India shipping port",
+  "use": "English news articles about \"India shipping port\", newest first (GDELT)"
+}

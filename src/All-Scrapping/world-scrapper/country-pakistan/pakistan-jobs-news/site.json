@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan jobs",
+  "use": "English news articles about \"Pakistan jobs\", newest first (GDELT)"
+}

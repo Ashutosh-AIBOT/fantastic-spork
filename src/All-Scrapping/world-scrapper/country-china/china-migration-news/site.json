@@ -1,0 +1,7 @@
+{
+  "name": "China migration: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China migration",
+  "use": "English news articles about \"China migration\", newest first (GDELT)"
+}

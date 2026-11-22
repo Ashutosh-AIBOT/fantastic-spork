@@ -1,0 +1,7 @@
+{
+  "name": "Germany: air pollution (PM2.5)",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:EN.ATM.PM25.MC.M3",
+  "use": "Germany: air pollution (PM2.5), World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:AG.LND.FRST.ZS",
+  "use": "Brazil: forest area, World Bank (latest years)"
+}

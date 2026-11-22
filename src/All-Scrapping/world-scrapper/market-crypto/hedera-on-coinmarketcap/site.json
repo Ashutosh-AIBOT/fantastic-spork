@@ -1,0 +1,7 @@
+{
+  "name": "Hedera on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/hedera/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

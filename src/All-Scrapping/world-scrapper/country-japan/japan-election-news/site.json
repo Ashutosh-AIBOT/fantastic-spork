@@ -1,0 +1,7 @@
+{
+  "name": "Japan election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan election",
+  "use": "English news articles about \"Japan election\", newest first (GDELT)"
+}

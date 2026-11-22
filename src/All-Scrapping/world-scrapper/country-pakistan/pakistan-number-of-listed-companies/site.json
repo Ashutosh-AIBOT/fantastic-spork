@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:CM.MKT.LDOM.NO",
+  "use": "Pakistan: number of listed companies, World Bank (latest years)"
+}

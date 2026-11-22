@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:VC.IDP.NWCV",
+  "use": "Canada: people displaced by conflict, World Bank (latest years)"
+}

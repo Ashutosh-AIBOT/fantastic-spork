@@ -1,0 +1,7 @@
+{
+  "name": "South Korea stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea stock market",
+  "use": "English news articles about \"South Korea stock market\", newest first (GDELT)"
+}

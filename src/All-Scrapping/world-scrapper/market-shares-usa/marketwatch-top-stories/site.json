@@ -1,0 +1,7 @@
+{
+  "name": "MarketWatch Top Stories",
+  "url": "https://feeds.content.dowjones.io/",
+  "kind": "feed",
+  "ref": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+  "use": "MarketWatch Top Stories: the latest posts (feed)"
+}

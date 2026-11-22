@@ -1,0 +1,7 @@
+{
+  "name": "Russia: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:FP.CPI.TOTL.ZG",
+  "use": "Russia: inflation, World Bank (latest years)"
+}

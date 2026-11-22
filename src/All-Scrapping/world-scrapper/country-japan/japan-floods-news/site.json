@@ -1,0 +1,7 @@
+{
+  "name": "Japan floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan floods",
+  "use": "English news articles about \"Japan floods\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Korea corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea corruption",
+  "use": "English news articles about \"South Korea corruption\", newest first (GDELT)"
+}

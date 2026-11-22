@@ -1,0 +1,7 @@
+{
+  "name": "Turkey inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey inflation",
+  "use": "English news articles about \"Turkey inflation\", newest first (GDELT)"
+}

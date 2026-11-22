@@ -1,0 +1,7 @@
+{
+  "name": "South Africa wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa wages",
+  "use": "English news articles about \"South Africa wages\", newest first (GDELT)"
+}

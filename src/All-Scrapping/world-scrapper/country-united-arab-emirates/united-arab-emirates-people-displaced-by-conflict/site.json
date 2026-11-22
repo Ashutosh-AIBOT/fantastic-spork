@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:VC.IDP.NWCV",
+  "use": "United Arab Emirates: people displaced by conflict, World Bank (latest years)"
+}

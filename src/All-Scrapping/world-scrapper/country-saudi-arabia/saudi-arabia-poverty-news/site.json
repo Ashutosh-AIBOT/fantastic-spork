@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia poverty",
+  "use": "English news articles about \"Saudi Arabia poverty\", newest first (GDELT)"
+}

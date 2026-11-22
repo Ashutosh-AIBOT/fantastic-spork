@@ -1,0 +1,7 @@
+{
+  "name": "Infineon shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Infineon shares",
+  "use": "English news articles about \"Infineon shares\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people with basic drinking water",
+  "url": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SH.H2O.BASW.ZS",
+  "use": "Bangladesh: people with basic drinking water, World Bank (latest years)"
+}

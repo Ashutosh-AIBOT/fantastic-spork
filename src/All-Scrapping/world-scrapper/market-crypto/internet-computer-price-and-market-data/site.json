@@ -1,0 +1,7 @@
+{
+  "name": "Internet Computer: price and market data",
+  "url": "https://coinpaprika.com/coin/icp-internet-computer/",
+  "kind": "api",
+  "ref": "coin:icp-internet-computer",
+  "use": "Internet Computer: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

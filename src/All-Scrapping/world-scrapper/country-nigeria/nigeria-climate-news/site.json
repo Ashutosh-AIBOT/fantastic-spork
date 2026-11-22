@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Nigeria climate",
+  "use": "English news articles about \"Nigeria climate\", newest first (GDELT)"
+}

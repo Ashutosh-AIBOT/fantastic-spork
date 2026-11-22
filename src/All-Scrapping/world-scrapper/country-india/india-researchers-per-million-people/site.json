@@ -1,0 +1,7 @@
+{
+  "name": "India: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SP.POP.SCIE.RD.P6",
+  "use": "India: researchers per million people, World Bank (latest years)"
+}

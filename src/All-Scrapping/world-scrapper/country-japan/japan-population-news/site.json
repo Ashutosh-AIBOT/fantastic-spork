@@ -1,0 +1,7 @@
+{
+  "name": "Japan population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan population",
+  "use": "English news articles about \"Japan population\", newest first (GDELT)"
+}

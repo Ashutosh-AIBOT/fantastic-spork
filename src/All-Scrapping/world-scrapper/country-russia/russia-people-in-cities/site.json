@@ -1,0 +1,7 @@
+{
+  "name": "Russia: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:SP.URB.TOTL.IN.ZS",
+  "use": "Russia: people in cities, World Bank (latest years)"
+}

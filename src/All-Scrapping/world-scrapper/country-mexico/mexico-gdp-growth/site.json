@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: GDP growth",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:NY.GDP.MKTP.KD.ZG",
+  "use": "Mexico: GDP growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:EG.ELC.ACCS.ZS",
+  "use": "Spain: people with electricity, World Bank (latest years)"
+}

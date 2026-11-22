@@ -1,0 +1,7 @@
+{
+  "name": "Russia: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:EG.ELC.ACCS.ZS",
+  "use": "Russia: people with electricity, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Cannes Lions: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Cannes Lions",
+  "use": "English news articles about \"Cannes Lions\", newest first (GDELT)"
+}

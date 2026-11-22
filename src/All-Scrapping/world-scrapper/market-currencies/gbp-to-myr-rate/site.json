@@ -1,0 +1,7 @@
+{
+  "name": "GBP to MYR: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:MYR",
+  "use": "1 GBP in MYR, European Central Bank reference rate (daily)"
+}

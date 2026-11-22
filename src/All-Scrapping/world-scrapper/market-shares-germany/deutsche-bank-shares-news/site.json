@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Bank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Bank shares",
+  "use": "English news articles about \"Deutsche Bank shares\", newest first (GDELT)"
+}

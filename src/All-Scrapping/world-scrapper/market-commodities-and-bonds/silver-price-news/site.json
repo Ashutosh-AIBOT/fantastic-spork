@@ -1,0 +1,7 @@
+{
+  "name": "silver price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:silver price",
+  "use": "English news articles about \"silver price\", newest first (GDELT)"
+}

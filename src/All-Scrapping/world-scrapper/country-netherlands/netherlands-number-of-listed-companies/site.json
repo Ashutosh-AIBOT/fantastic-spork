@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:CM.MKT.LDOM.NO",
+  "use": "Netherlands: number of listed companies, World Bank (latest years)"
+}

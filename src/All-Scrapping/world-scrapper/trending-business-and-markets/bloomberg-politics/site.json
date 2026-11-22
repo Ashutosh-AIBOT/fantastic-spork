@@ -1,0 +1,7 @@
+{
+  "name": "Bloomberg Politics",
+  "url": "https://feeds.bloomberg.com/",
+  "kind": "feed",
+  "ref": "https://feeds.bloomberg.com/politics/news.rss",
+  "use": "Bloomberg Politics: the latest posts (feed)"
+}

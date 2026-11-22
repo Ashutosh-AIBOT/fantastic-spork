@@ -1,0 +1,7 @@
+{
+  "name": "Mexico border: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico border",
+  "use": "English news articles about \"Mexico border\", newest first (GDELT)"
+}

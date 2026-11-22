@@ -1,0 +1,7 @@
+{
+  "name": "stc (Saudi Telecom) stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:stc (Saudi Telecom) stock price",
+  "use": "English news articles about \"stc (Saudi Telecom) stock price\", newest first (GDELT)"
+}

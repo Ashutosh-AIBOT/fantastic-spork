@@ -1,0 +1,7 @@
+{
+  "name": "South Africa merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa merger acquisition",
+  "use": "English news articles about \"South Africa merger acquisition\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Financial Times: World",
+  "url": "https://www.ft.com/",
+  "kind": "feed",
+  "ref": "https://www.ft.com/world?format=rss",
+  "use": "Financial Times: World: the latest posts (feed)"
+}

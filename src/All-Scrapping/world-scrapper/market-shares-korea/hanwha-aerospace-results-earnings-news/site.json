@@ -1,0 +1,7 @@
+{
+  "name": "Hanwha Aerospace results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hanwha Aerospace results earnings",
+  "use": "English news articles about \"Hanwha Aerospace results earnings\", newest first (GDELT)"
+}

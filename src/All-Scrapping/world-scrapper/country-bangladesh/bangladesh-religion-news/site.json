@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh religion",
+  "use": "English news articles about \"Bangladesh religion\", newest first (GDELT)"
+}

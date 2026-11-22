@@ -1,0 +1,7 @@
+{
+  "name": "Mexico music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico music",
+  "use": "English news articles about \"Mexico music\", newest first (GDELT)"
+}

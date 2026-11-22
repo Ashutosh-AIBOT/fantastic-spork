@@ -1,0 +1,7 @@
+{
+  "name": "Alibaba shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Alibaba shares",
+  "use": "English news articles about \"Alibaba shares\", newest first (GDELT)"
+}

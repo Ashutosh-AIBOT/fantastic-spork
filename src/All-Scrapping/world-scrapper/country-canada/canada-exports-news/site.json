@@ -1,0 +1,7 @@
+{
+  "name": "Canada exports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada exports",
+  "use": "English news articles about \"Canada exports\", newest first (GDELT)"
+}

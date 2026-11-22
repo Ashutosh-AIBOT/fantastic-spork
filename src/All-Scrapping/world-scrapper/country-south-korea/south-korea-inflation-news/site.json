@@ -1,0 +1,7 @@
+{
+  "name": "South Korea inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea inflation",
+  "use": "English news articles about \"South Korea inflation\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine vaccine: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine vaccine",
+  "use": "English news articles about \"Ukraine vaccine\", newest first (GDELT)"
+}

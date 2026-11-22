@@ -1,0 +1,7 @@
+{
+  "name": "India latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India latest",
+  "use": "English news articles about \"India latest\", newest first (GDELT)"
+}

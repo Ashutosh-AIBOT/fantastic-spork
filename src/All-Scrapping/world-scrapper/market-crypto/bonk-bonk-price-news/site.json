@@ -1,0 +1,7 @@
+{
+  "name": "Bonk BONK price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bonk BONK price",
+  "use": "English news articles about \"Bonk BONK price\", newest first (GDELT)"
+}

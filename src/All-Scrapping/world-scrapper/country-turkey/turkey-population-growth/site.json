@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.POP.GROW",
+  "use": "Turkey: population growth, World Bank (latest years)"
+}

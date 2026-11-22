@@ -1,0 +1,7 @@
+{
+  "name": "Russia: listed companies as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:CM.MKT.LCAP.GD.ZS",
+  "use": "Russia: listed companies as a share of GDP, World Bank (latest years)"
+}

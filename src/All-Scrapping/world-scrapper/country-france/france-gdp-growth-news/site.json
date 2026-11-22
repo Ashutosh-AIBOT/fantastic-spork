@@ -1,0 +1,7 @@
+{
+  "name": "France GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France GDP growth",
+  "use": "English news articles about \"France GDP growth\", newest first (GDELT)"
+}

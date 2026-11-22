@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: foreign investment coming in",
+  "url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:BX.KLT.DINV.CD.WD",
+  "use": "Saudi Arabia: foreign investment coming in, World Bank (latest years)"
+}

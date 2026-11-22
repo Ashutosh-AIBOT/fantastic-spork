@@ -1,0 +1,7 @@
+{
+  "name": "Japan: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:FP.CPI.TOTL.ZG",
+  "use": "Japan: inflation, World Bank (latest years)"
+}

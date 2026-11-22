@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SP.POP.TOTL",
+  "use": "Ukraine: population, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom strike",
+  "use": "English news articles about \"United Kingdom strike\", newest first (GDELT)"
+}

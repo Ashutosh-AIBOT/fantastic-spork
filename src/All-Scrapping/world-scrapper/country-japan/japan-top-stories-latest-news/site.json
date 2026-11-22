@@ -1,0 +1,7 @@
+{
+  "name": "Japan top stories latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan top stories latest",
+  "use": "English news articles about \"Japan top stories latest\", newest first (GDELT)"
+}

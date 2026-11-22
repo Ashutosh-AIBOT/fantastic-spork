@@ -1,0 +1,7 @@
+{
+  "name": "Kakao shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kakao shares",
+  "use": "English news articles about \"Kakao shares\", newest first (GDELT)"
+}

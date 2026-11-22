@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: current account balance",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:BN.CAB.XOKA.GD.ZS",
+  "use": "Saudi Arabia: current account balance, World Bank (latest years)"
+}

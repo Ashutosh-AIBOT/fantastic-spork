@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:EG.USE.PCAP.KG.OE",
+  "use": "Egypt: energy use per person, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:NE.IMP.GNFS.ZS",
+  "use": "Germany: imports as a share of GDP, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people who are undernourished",
+  "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SN.ITK.DEFC.ZS",
+  "use": "Saudi Arabia: people who are undernourished, World Bank (latest years)"
+}

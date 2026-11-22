@@ -1,0 +1,7 @@
+{
+  "name": "Australia news today: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia news today",
+  "use": "English news articles about \"Australia news today\", newest first (GDELT)"
+}

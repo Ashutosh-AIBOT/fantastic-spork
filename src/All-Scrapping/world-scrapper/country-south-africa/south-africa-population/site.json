@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SP.POP.TOTL",
+  "use": "South Africa: population, World Bank (latest years)"
+}

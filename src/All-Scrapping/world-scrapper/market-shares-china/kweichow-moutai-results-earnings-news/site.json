@@ -1,0 +1,7 @@
+{
+  "name": "Kweichow Moutai results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Kweichow Moutai results earnings",
+  "use": "English news articles about \"Kweichow Moutai results earnings\", newest first (GDELT)"
+}

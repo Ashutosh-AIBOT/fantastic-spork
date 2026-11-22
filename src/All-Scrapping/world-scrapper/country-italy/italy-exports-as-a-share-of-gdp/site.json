@@ -1,0 +1,7 @@
+{
+  "name": "Italy: exports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:NE.EXP.GNFS.ZS",
+  "use": "Italy: exports as a share of GDP, World Bank (latest years)"
+}

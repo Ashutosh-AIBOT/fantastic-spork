@@ -1,0 +1,7 @@
+{
+  "name": "News: defence budget",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:defence budget",
+  "use": "English news articles about \"defence budget\", newest first (GDELT)"
+}

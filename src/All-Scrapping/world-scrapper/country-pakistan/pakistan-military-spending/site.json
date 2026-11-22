@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:MS.MIL.XPND.CD",
+  "use": "Pakistan: military spending, World Bank (latest years)"
+}

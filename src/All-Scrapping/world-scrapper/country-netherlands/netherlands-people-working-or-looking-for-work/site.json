@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: people working or looking for work",
+  "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SL.TLF.CACT.ZS",
+  "use": "Netherlands: people working or looking for work, World Bank (latest years)"
+}

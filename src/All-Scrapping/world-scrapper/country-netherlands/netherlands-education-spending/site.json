@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SE.XPD.TOTL.GD.ZS",
+  "use": "Netherlands: education spending, World Bank (latest years)"
+}

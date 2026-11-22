@@ -1,0 +1,7 @@
+{
+  "name": "stc (Saudi Telecom) shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:stc (Saudi Telecom) shares",
+  "use": "English news articles about \"stc (Saudi Telecom) shares\", newest first (GDELT)"
+}

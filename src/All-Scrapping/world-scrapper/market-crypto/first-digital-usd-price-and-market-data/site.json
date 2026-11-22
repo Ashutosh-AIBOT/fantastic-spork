@@ -1,0 +1,7 @@
+{
+  "name": "First Digital USD: price and market data",
+  "url": "https://coinpaprika.com/coin/fdusd-first-digital-usd/",
+  "kind": "api",
+  "ref": "coin:fdusd-first-digital-usd",
+  "use": "First Digital USD: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

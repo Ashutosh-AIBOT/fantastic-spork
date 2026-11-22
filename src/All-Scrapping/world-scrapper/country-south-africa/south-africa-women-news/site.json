@@ -1,0 +1,7 @@
+{
+  "name": "South Africa women: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa women",
+  "use": "English news articles about \"South Africa women\", newest first (GDELT)"
+}

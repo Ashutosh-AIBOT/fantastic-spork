@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:NY.GDP.PCAP.CD",
+  "use": "Egypt: GDP per person, World Bank (latest years)"
+}

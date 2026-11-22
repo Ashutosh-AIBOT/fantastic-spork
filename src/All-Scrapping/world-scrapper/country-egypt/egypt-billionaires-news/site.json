@@ -1,0 +1,7 @@
+{
+  "name": "Egypt billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt billionaires",
+  "use": "English news articles about \"Egypt billionaires\", newest first (GDELT)"
+}

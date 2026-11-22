@@ -1,0 +1,7 @@
+{
+  "name": "Italy artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy artificial intelligence",
+  "use": "English news articles about \"Italy artificial intelligence\", newest first (GDELT)"
+}

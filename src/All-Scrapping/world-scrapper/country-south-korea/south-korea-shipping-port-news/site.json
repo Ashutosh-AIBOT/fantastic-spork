@@ -1,0 +1,7 @@
+{
+  "name": "South Korea shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea shipping port",
+  "use": "English news articles about \"South Korea shipping port\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Avalanche AVAX price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Avalanche AVAX price",
+  "use": "English news articles about \"Avalanche AVAX price\", newest first (GDELT)"
+}

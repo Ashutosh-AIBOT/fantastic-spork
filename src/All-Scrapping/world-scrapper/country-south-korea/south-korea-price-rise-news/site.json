@@ -1,0 +1,7 @@
+{
+  "name": "South Korea price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea price rise",
+  "use": "English news articles about \"South Korea price rise\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:NV.IND.TOTL.ZS",
+  "use": "Spain: industry share of the economy, World Bank (latest years)"
+}

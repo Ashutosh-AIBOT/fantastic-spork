@@ -1,0 +1,7 @@
+{
+  "name": "Germany: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SP.POP.TOTL",
+  "use": "Germany: population, World Bank (latest years)"
+}

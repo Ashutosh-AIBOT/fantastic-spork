@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates merger acquisition",
+  "use": "English news articles about \"United Arab Emirates merger acquisition\", newest first (GDELT)"
+}

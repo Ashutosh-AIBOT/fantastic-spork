@@ -1,0 +1,7 @@
+{
+  "name": "Germany: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:EG.USE.PCAP.KG.OE",
+  "use": "Germany: energy use per person, World Bank (latest years)"
+}

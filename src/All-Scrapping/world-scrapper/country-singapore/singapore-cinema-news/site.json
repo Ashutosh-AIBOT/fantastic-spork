@@ -1,0 +1,7 @@
+{
+  "name": "Singapore cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore cinema",
+  "use": "English news articles about \"Singapore cinema\", newest first (GDELT)"
+}

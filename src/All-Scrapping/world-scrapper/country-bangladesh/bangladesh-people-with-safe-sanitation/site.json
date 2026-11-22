@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SH.STA.SMSS.ZS",
+  "use": "Bangladesh: people with safe sanitation, World Bank (latest years)"
+}

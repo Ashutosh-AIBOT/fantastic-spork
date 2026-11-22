@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine inflation",
+  "use": "English news articles about \"Ukraine inflation\", newest first (GDELT)"
+}

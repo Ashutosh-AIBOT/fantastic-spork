@@ -1,0 +1,7 @@
+{
+  "name": "Italy billionaires: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy billionaires",
+  "use": "English news articles about \"Italy billionaires\", newest first (GDELT)"
+}

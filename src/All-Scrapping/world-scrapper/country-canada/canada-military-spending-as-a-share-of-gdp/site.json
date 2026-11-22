@@ -1,0 +1,7 @@
+{
+  "name": "Canada: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:MS.MIL.XPND.GD.ZS",
+  "use": "Canada: military spending as a share of GDP, World Bank (latest years)"
+}

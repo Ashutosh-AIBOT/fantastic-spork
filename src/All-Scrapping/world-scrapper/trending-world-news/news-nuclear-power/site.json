@@ -1,0 +1,7 @@
+{
+  "name": "News: nuclear power",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:nuclear power",
+  "use": "English news articles about \"nuclear power\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Vodafone United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Vodafone United Kingdom",
+  "use": "English news articles about \"Vodafone United Kingdom\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SH.MED.BEDS.ZS",
+  "use": "Spain: hospital beds per 1,000 people, World Bank (latest years)"
+}

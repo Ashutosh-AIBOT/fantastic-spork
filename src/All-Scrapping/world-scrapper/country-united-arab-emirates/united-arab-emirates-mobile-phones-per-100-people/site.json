@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:IT.CEL.SETS.P2",
+  "use": "United Arab Emirates: mobile phones per 100 people, World Bank (latest years)"
+}

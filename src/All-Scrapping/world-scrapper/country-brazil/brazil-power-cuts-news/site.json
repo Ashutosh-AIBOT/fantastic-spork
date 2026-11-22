@@ -1,0 +1,7 @@
+{
+  "name": "Brazil power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil power cuts",
+  "use": "English news articles about \"Brazil power cuts\", newest first (GDELT)"
+}

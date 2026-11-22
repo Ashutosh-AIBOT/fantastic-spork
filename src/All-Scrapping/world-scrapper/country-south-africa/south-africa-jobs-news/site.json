@@ -1,0 +1,7 @@
+{
+  "name": "South Africa jobs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa jobs",
+  "use": "English news articles about \"South Africa jobs\", newest first (GDELT)"
+}

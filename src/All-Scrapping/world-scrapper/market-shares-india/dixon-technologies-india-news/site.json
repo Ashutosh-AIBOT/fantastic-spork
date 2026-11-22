@@ -1,0 +1,7 @@
+{
+  "name": "Dixon Technologies India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Dixon Technologies India",
+  "use": "English news articles about \"Dixon Technologies India\", newest first (GDELT)"
+}

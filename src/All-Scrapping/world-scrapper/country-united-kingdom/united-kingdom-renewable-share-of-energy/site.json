@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: renewable share of energy",
+  "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:EG.FEC.RNEW.ZS",
+  "use": "United Kingdom: renewable share of energy, World Bank (latest years)"
+}

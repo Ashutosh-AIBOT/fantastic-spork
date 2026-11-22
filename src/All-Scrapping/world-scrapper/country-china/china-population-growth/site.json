@@ -1,0 +1,7 @@
+{
+  "name": "China: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.POP.GROW",
+  "use": "China: population growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Germany: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SH.MED.BEDS.ZS",
+  "use": "Germany: hospital beds per 1,000 people, World Bank (latest years)"
+}

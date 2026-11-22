@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SP.POP.65UP.TO.ZS",
+  "use": "United Arab Emirates: people over 65, World Bank (latest years)"
+}

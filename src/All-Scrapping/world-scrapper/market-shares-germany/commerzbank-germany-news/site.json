@@ -1,0 +1,7 @@
+{
+  "name": "Commerzbank Germany: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Commerzbank Germany",
+  "use": "English news articles about \"Commerzbank Germany\", newest first (GDELT)"
+}

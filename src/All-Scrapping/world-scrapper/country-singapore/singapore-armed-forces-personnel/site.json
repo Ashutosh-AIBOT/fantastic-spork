@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:MS.MIL.TOTL.P1",
+  "use": "Singapore: armed forces personnel, World Bank (latest years)"
+}

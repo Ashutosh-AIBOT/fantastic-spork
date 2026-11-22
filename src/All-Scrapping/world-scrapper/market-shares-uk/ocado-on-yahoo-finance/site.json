@@ -1,0 +1,7 @@
+{
+  "name": "Ocado on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/OCDO",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

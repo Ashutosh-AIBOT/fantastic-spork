@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.DYN.LE00.IN",
+  "use": "Nigeria: life expectancy, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "NetEase shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NetEase shares",
+  "use": "English news articles about \"NetEase shares\", newest first (GDELT)"
+}

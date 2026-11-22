@@ -1,0 +1,7 @@
+{
+  "name": "Rio Tinto United Kingdom: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rio Tinto United Kingdom",
+  "use": "English news articles about \"Rio Tinto United Kingdom\", newest first (GDELT)"
+}

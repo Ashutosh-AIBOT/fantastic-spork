@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SP.POP.65UP.TO.ZS",
+  "use": "Canada: people over 65, World Bank (latest years)"
+}

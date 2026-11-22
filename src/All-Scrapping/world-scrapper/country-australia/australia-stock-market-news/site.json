@@ -1,0 +1,7 @@
+{
+  "name": "Australia stock market: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia stock market",
+  "use": "English news articles about \"Australia stock market\", newest first (GDELT)"
+}

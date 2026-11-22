@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: population",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:SP.POP.TOTL",
+  "use": "Turkey: population, World Bank (latest years)"
+}

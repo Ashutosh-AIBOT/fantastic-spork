@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:TX.VAL.MANF.ZS.UN",
+  "use": "Netherlands: manufactured goods share of exports, World Bank (latest years)"
+}

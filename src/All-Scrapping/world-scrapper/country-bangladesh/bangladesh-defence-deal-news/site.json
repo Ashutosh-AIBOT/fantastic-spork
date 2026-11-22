@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh defence deal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh defence deal",
+  "use": "English news articles about \"Bangladesh defence deal\", newest first (GDELT)"
+}

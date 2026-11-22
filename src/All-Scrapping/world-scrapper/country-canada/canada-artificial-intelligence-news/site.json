@@ -1,0 +1,7 @@
+{
+  "name": "Canada artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada artificial intelligence",
+  "use": "English news articles about \"Canada artificial intelligence\", newest first (GDELT)"
+}

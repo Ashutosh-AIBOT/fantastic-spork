@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: bank credit to business",
+  "url": "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:FS.AST.PRVT.GD.ZS",
+  "use": "South Africa: bank credit to business, World Bank (latest years)"
+}

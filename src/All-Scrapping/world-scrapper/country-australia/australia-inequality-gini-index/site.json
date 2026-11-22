@@ -1,0 +1,7 @@
+{
+  "name": "Australia: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:SI.POV.GINI",
+  "use": "Australia: inequality (Gini index), World Bank (latest years)"
+}

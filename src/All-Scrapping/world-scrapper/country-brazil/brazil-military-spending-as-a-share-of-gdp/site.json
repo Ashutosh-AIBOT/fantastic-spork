@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:MS.MIL.XPND.GD.ZS",
+  "use": "Brazil: military spending as a share of GDP, World Bank (latest years)"
+}

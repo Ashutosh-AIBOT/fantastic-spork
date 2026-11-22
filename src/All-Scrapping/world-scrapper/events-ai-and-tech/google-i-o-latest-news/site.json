@@ -1,0 +1,7 @@
+{
+  "name": "Google I/O: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Google I/O",
+  "use": "English news articles about \"Google I/O\", newest first (GDELT)"
+}

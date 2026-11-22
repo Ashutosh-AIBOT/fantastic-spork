@@ -1,0 +1,7 @@
+{
+  "name": "Sui on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/sui/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

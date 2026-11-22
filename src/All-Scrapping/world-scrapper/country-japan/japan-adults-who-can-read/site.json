@@ -1,0 +1,7 @@
+{
+  "name": "Japan: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=JP",
+  "kind": "api",
+  "ref": "worldbank:JP:SE.ADT.LITR.ZS",
+  "use": "Japan: adults who can read, World Bank (latest years)"
+}

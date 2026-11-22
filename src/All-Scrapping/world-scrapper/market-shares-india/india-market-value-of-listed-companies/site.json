@@ -1,0 +1,7 @@
+{
+  "name": "India: market value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:CM.MKT.LCAP.CD",
+  "use": "India, World Bank: market value of listed companies"
+}

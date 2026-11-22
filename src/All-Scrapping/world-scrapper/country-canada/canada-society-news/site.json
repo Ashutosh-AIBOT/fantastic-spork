@@ -1,0 +1,7 @@
+{
+  "name": "Canada society: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada society",
+  "use": "English news articles about \"Canada society\", newest first (GDELT)"
+}

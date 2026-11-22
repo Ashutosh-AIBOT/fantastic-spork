@@ -1,0 +1,7 @@
+{
+  "name": "Spain: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SH.STA.SMSS.ZS",
+  "use": "Spain: people with safe sanitation, World Bank (latest years)"
+}

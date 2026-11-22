@@ -1,0 +1,7 @@
+{
+  "name": "Egypt: unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=EG",
+  "kind": "api",
+  "ref": "worldbank:EG:SL.UEM.TOTL.ZS",
+  "use": "Egypt: unemployment, World Bank (latest years)"
+}

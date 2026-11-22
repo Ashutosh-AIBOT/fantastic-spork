@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:TX.VAL.MRCH.CD.WT",
+  "use": "South Korea: goods exported, World Bank (latest years)"
+}

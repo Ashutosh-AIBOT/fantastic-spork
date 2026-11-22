@@ -1,0 +1,7 @@
+{
+  "name": "Axios",
+  "url": "https://api.axios.com/",
+  "kind": "feed",
+  "ref": "https://api.axios.com/feed/",
+  "use": "Axios: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Mexico supply chain: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico supply chain",
+  "use": "English news articles about \"Mexico supply chain\", newest first (GDELT)"
+}

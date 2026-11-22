@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin Cash: price and market data",
+  "url": "https://coinpaprika.com/coin/bch-bitcoin-cash/",
+  "kind": "api",
+  "ref": "coin:bch-bitcoin-cash",
+  "use": "Bitcoin Cash: price, change over 1 hour to 1 year, volume, market value, supply and all-time high (CoinPaprika)"
+}

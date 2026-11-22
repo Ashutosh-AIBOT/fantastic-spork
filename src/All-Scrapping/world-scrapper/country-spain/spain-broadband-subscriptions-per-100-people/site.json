@@ -1,0 +1,7 @@
+{
+  "name": "Spain: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:IT.NET.BBND.P2",
+  "use": "Spain: broadband subscriptions per 100 people, World Bank (latest years)"
+}

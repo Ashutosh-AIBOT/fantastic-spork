@@ -1,0 +1,7 @@
+{
+  "name": "AMC Entertainment United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AMC Entertainment United States",
+  "use": "English news articles about \"AMC Entertainment United States\", newest first (GDELT)"
+}

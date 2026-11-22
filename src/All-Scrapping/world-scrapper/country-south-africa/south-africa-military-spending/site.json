@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: military spending",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:MS.MIL.XPND.CD",
+  "use": "South Africa: military spending, World Bank (latest years)"
+}

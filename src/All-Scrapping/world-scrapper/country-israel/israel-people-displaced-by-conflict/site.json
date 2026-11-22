@@ -1,0 +1,7 @@
+{
+  "name": "Israel: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:VC.IDP.NWCV",
+  "use": "Israel: people displaced by conflict, World Bank (latest years)"
+}

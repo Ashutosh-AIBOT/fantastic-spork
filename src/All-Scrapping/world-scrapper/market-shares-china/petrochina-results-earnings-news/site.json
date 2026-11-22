@@ -1,0 +1,7 @@
+{
+  "name": "PetroChina results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PetroChina results earnings",
+  "use": "English news articles about \"PetroChina results earnings\", newest first (GDELT)"
+}

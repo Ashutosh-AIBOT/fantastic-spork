@@ -1,0 +1,7 @@
+{
+  "name": "Coinbase on Investing.com",
+  "url": "https://www.investing.com/search/?q=Coinbase",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

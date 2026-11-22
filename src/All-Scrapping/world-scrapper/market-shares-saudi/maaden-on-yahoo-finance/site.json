@@ -1,0 +1,7 @@
+{
+  "name": "Maaden on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/1211",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

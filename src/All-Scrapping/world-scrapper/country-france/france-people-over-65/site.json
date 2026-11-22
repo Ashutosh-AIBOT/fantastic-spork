@@ -1,0 +1,7 @@
+{
+  "name": "France: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:SP.POP.65UP.TO.ZS",
+  "use": "France: people over 65, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Vodafone Idea India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Vodafone Idea India",
+  "use": "English news articles about \"Vodafone Idea India\", newest first (GDELT)"
+}

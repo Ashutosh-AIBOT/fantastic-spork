@@ -1,4 +1,4 @@
-import { cleanSection, SYSTEM_USERS, systemCardId, type SystemCardInfo, type SystemTree, type SystemWorkspace } from '../../shared/system'
+import { cleanSection, userById, systemCardId, type SystemCardInfo, type SystemTree, type SystemWorkspace } from '../../shared/system'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
 import { loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
@@ -36,5 +36,5 @@ export function buildSystemData(sourcesOf: (siteId: string) => Array<{ id: strin
       cards.set(card.id, card); ws.cards.push({ id: card.id, name: card.name, domain: card.domain, domainName: card.domainName, section: card.section, sites: card.sites })
     }
   }
-  return { tree: { user: SYSTEM_USERS[0], workspaces, cards: cards.size }, cards }
+  return { tree: { user: userById('domains-lord'), workspaces, cards: cards.size }, cards }
 }

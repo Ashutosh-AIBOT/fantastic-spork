@@ -1,0 +1,7 @@
+{
+  "name": "Canada festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada festival",
+  "use": "English news articles about \"Canada festival\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "France: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:IT.CEL.SETS.P2",
+  "use": "France: mobile phones per 100 people, World Bank (latest years)"
+}

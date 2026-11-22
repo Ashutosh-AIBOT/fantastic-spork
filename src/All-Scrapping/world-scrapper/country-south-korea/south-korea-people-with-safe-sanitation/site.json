@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SH.STA.SMSS.ZS",
+  "use": "South Korea: people with safe sanitation, World Bank (latest years)"
+}

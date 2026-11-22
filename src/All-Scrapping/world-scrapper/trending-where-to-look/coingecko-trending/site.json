@@ -1,0 +1,7 @@
+{
+  "name": "CoinGecko Trending",
+  "url": "https://www.coingecko.com/en/trending-cryptocurrencies",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

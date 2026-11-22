@@ -1,0 +1,7 @@
+{
+  "name": "Japan water crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan water crisis",
+  "use": "English news articles about \"Japan water crisis\", newest first (GDELT)"
+}

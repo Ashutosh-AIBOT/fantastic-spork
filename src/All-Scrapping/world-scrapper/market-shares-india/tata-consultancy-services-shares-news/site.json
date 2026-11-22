@@ -1,0 +1,7 @@
+{
+  "name": "Tata Consultancy Services shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Consultancy Services shares",
+  "use": "English news articles about \"Tata Consultancy Services shares\", newest first (GDELT)"
+}

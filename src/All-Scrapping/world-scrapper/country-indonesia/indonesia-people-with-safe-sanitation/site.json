@@ -1,0 +1,7 @@
+{
+  "name": "Indonesia: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=ID",
+  "kind": "api",
+  "ref": "worldbank:ID:SH.STA.SMSS.ZS",
+  "use": "Indonesia: people with safe sanitation, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Diageo on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Diageo",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

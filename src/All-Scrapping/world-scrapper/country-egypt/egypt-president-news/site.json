@@ -1,0 +1,7 @@
+{
+  "name": "Egypt president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt president",
+  "use": "English news articles about \"Egypt president\", newest first (GDELT)"
+}

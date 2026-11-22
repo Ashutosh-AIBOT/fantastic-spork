@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh cinema",
+  "use": "English news articles about \"Bangladesh cinema\", newest first (GDELT)"
+}

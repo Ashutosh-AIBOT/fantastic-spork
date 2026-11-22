@@ -1,0 +1,7 @@
+{
+  "name": "South Africa electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa electricity",
+  "use": "English news articles about \"South Africa electricity\", newest first (GDELT)"
+}

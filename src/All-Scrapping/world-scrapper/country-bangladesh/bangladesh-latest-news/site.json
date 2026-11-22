@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh latest",
+  "use": "English news articles about \"Bangladesh latest\", newest first (GDELT)"
+}

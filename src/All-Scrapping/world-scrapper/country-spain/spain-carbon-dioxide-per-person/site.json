@@ -1,0 +1,7 @@
+{
+  "name": "Spain: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:EN.ATM.CO2E.PC",
+  "use": "Spain: carbon dioxide per person, World Bank (latest years)"
+}

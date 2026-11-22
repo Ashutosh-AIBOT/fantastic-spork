@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:FP.CPI.TOTL.ZG",
+  "use": "South Africa: inflation, World Bank (latest years)"
+}

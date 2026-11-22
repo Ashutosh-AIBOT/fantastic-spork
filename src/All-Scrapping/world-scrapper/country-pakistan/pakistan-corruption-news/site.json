@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan corruption: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan corruption",
+  "use": "English news articles about \"Pakistan corruption\", newest first (GDELT)"
+}

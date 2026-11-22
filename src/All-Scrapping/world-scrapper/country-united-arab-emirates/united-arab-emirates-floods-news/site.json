@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates floods",
+  "use": "English news articles about \"United Arab Emirates floods\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:VC.BTL.DEAT",
+  "use": "Singapore: deaths in battles, World Bank (latest years)"
+}

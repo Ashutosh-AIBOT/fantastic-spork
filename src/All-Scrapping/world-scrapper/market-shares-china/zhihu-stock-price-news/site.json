@@ -1,0 +1,7 @@
+{
+  "name": "Zhihu stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Zhihu stock price",
+  "use": "English news articles about \"Zhihu stock price\", newest first (GDELT)"
+}

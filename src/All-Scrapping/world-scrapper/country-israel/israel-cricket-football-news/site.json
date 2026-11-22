@@ -1,0 +1,7 @@
+{
+  "name": "Israel cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel cricket football",
+  "use": "English news articles about \"Israel cricket football\", newest first (GDELT)"
+}

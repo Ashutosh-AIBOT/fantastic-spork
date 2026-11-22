@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom coal: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom coal",
+  "use": "English news articles about \"United Kingdom coal\", newest first (GDELT)"
+}

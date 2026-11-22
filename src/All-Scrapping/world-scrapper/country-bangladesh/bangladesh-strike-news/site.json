@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh strike",
+  "use": "English news articles about \"Bangladesh strike\", newest first (GDELT)"
+}

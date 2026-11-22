@@ -1,0 +1,7 @@
+{
+  "name": "Israel: industry share of the economy",
+  "url": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:NV.IND.TOTL.ZS",
+  "use": "Israel: industry share of the economy, World Bank (latest years)"
+}

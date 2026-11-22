@@ -1,0 +1,7 @@
+{
+  "name": "VeChain VET price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:VeChain VET price",
+  "use": "English news articles about \"VeChain VET price\", newest first (GDELT)"
+}

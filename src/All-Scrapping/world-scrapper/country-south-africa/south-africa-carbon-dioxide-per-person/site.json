@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: carbon dioxide per person",
+  "url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:EN.ATM.CO2E.PC",
+  "use": "South Africa: carbon dioxide per person, World Bank (latest years)"
+}

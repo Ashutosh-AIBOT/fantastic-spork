@@ -1,0 +1,7 @@
+{
+  "name": "Litecoin LTC news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Litecoin LTC news",
+  "use": "English news articles about \"Litecoin LTC news\", newest first (GDELT)"
+}

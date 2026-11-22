@@ -1,0 +1,7 @@
+{
+  "name": "China top stories latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China top stories latest",
+  "use": "English news articles about \"China top stories latest\", newest first (GDELT)"
+}

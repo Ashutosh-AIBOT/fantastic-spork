@@ -1,0 +1,7 @@
+{
+  "name": "Z Holdings (LY Corp) Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Z Holdings (LY Corp) Japan",
+  "use": "English news articles about \"Z Holdings (LY Corp) Japan\", newest first (GDELT)"
+}

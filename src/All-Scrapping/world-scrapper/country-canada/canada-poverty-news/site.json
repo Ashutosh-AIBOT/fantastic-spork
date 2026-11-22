@@ -1,0 +1,7 @@
+{
+  "name": "Canada poverty: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada poverty",
+  "use": "English news articles about \"Canada poverty\", newest first (GDELT)"
+}

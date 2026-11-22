@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine cybercrime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine cybercrime",
+  "use": "English news articles about \"Ukraine cybercrime\", newest first (GDELT)"
+}

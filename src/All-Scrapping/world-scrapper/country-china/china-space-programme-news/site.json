@@ -1,0 +1,7 @@
+{
+  "name": "China space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China space programme",
+  "use": "English news articles about \"China space programme\", newest first (GDELT)"
+}

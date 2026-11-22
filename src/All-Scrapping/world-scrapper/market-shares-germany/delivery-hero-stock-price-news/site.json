@@ -1,0 +1,7 @@
+{
+  "name": "Delivery Hero stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Delivery Hero stock price",
+  "use": "English news articles about \"Delivery Hero stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa strike",
+  "use": "English news articles about \"South Africa strike\", newest first (GDELT)"
+}

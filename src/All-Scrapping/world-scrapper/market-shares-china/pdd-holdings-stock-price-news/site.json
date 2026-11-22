@@ -1,0 +1,7 @@
+{
+  "name": "PDD Holdings stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:PDD Holdings stock price",
+  "use": "English news articles about \"PDD Holdings stock price\", newest first (GDELT)"
+}

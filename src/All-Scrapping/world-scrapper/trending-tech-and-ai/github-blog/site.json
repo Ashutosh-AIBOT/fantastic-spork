@@ -1,0 +1,7 @@
+{
+  "name": "GitHub Blog",
+  "url": "https://github.blog/",
+  "kind": "feed",
+  "ref": "https://github.blog/feed/",
+  "use": "GitHub Blog: the latest posts (feed)"
+}

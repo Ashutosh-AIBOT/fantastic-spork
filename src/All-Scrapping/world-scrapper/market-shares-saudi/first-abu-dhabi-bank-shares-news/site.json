@@ -1,0 +1,7 @@
+{
+  "name": "First Abu Dhabi Bank shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:First Abu Dhabi Bank shares",
+  "use": "English news articles about \"First Abu Dhabi Bank shares\", newest first (GDELT)"
+}

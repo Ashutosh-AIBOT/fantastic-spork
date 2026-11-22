@@ -1,0 +1,7 @@
+{
+  "name": "Israel air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel air pollution",
+  "use": "English news articles about \"Israel air pollution\", newest first (GDELT)"
+}

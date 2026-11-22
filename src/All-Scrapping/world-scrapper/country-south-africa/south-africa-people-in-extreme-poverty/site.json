@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SI.POV.DDAY",
+  "use": "South Africa: people in extreme poverty, World Bank (latest years)"
+}

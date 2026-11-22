@@ -1,0 +1,7 @@
+{
+  "name": "Italy GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy GDP growth",
+  "use": "English news articles about \"Italy GDP growth\", newest first (GDELT)"
+}

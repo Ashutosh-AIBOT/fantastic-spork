@@ -1,0 +1,7 @@
+{
+  "name": "Google Trends",
+  "url": "https://trends.google.com/trending",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

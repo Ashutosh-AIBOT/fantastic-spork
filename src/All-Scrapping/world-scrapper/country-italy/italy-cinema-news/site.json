@@ -1,0 +1,7 @@
+{
+  "name": "Italy cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy cinema",
+  "use": "English news articles about \"Italy cinema\", newest first (GDELT)"
+}

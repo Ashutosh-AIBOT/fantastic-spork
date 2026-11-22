@@ -1,0 +1,7 @@
+{
+  "name": "Tata Power shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Power shares",
+  "use": "English news articles about \"Tata Power shares\", newest first (GDELT)"
+}

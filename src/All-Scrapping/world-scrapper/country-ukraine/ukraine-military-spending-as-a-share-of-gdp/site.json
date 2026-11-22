@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: military spending as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:MS.MIL.XPND.GD.ZS",
+  "use": "Ukraine: military spending as a share of GDP, World Bank (latest years)"
+}

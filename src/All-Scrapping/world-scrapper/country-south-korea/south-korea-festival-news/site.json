@@ -1,0 +1,7 @@
+{
+  "name": "South Korea festival: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea festival",
+  "use": "English news articles about \"South Korea festival\", newest first (GDELT)"
+}

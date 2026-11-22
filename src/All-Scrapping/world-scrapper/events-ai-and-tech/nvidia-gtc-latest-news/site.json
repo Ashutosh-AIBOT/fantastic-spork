@@ -1,0 +1,7 @@
+{
+  "name": "NVIDIA GTC: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:NVIDIA GTC",
+  "use": "English news articles about \"NVIDIA GTC\", newest first (GDELT)"
+}

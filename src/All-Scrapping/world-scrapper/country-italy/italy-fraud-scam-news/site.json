@@ -1,0 +1,7 @@
+{
+  "name": "Italy fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy fraud scam",
+  "use": "English news articles about \"Italy fraud scam\", newest first (GDELT)"
+}

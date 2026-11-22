@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:AG.LND.FRST.ZS",
+  "use": "Netherlands: forest area, World Bank (latest years)"
+}

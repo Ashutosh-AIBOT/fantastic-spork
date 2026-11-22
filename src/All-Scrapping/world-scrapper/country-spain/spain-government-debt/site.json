@@ -1,0 +1,7 @@
+{
+  "name": "Spain: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:GC.DOD.TOTL.GD.ZS",
+  "use": "Spain: government debt, World Bank (latest years)"
+}

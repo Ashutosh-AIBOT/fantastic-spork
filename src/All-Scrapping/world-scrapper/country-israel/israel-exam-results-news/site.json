@@ -1,0 +1,7 @@
+{
+  "name": "Israel exam results: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel exam results",
+  "use": "English news articles about \"Israel exam results\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Talabat shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Talabat shares",
+  "use": "English news articles about \"Talabat shares\", newest first (GDELT)"
+}

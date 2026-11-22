@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:NE.IMP.GNFS.ZS",
+  "use": "Saudi Arabia: imports as a share of GDP, World Bank (latest years)"
+}

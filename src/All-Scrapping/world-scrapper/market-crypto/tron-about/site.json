@@ -1,0 +1,7 @@
+{
+  "name": "TRON: about",
+  "url": "https://coinpaprika.com/coin/trx-tron/",
+  "kind": "api",
+  "ref": "coin-info:trx-tron",
+  "use": "TRON: what it is (network used for stablecoin transfers), when it began, team, whitepaper and links (CoinPaprika)"
+}

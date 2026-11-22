@@ -1,0 +1,7 @@
+{
+  "name": "India merger acquisition: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India merger acquisition",
+  "use": "English news articles about \"India merger acquisition\", newest first (GDELT)"
+}

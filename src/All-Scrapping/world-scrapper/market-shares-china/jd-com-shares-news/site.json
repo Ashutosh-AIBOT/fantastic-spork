@@ -1,0 +1,7 @@
+{
+  "name": "JD.com shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:JD.com shares",
+  "use": "English news articles about \"JD.com shares\", newest first (GDELT)"
+}

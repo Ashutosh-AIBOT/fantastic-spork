@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:VC.IDP.NWCV",
+  "use": "South Africa: people displaced by conflict, World Bank (latest years)"
+}

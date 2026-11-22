@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: ruby",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:ruby",
+  "use": "Upcoming ruby conferences with dates, city and call for papers (public tech-conferences data)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "China: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:TX.VAL.MANF.ZS.UN",
+  "use": "China: manufactured goods share of exports, World Bank (latest years)"
+}

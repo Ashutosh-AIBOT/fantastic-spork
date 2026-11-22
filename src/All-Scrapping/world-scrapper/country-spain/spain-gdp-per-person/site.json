@@ -1,0 +1,7 @@
+{
+  "name": "Spain: GDP per person",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:NY.GDP.PCAP.CD",
+  "use": "Spain: GDP per person, World Bank (latest years)"
+}

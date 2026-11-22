@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: fuel share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:TX.VAL.FUEL.ZS.UN",
+  "use": "Netherlands: fuel share of exports, World Bank (latest years)"
+}

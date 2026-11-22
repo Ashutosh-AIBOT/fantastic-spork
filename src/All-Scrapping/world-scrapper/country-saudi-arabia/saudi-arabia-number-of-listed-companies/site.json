@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:CM.MKT.LDOM.NO",
+  "use": "Saudi Arabia: number of listed companies, World Bank (latest years)"
+}

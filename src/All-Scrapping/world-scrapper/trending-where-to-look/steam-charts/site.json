@@ -1,0 +1,7 @@
+{
+  "name": "Steam Charts",
+  "url": "https://steamdb.info/charts/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

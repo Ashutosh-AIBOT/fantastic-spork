@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:SH.XPD.CHEX.GD.ZS",
+  "use": "Netherlands: health spending, World Bank (latest years)"
+}

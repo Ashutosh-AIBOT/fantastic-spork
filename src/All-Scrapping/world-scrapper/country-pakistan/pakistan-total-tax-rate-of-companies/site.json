@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:IC.TAX.TOTL.CP.ZS",
+  "use": "Pakistan: total tax rate of companies, World Bank (latest years)"
+}

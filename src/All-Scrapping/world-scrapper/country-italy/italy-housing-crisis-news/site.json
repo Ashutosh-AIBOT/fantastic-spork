@@ -1,0 +1,7 @@
+{
+  "name": "Italy housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy housing crisis",
+  "use": "English news articles about \"Italy housing crisis\", newest first (GDELT)"
+}

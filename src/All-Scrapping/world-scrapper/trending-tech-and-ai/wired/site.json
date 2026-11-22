@@ -1,0 +1,7 @@
+{
+  "name": "Wired",
+  "url": "https://www.wired.com/",
+  "kind": "feed",
+  "ref": "https://www.wired.com/feed/rss",
+  "use": "Wired: the latest posts (feed)"
+}

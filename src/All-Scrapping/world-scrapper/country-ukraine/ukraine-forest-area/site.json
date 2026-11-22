@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:AG.LND.FRST.ZS",
+  "use": "Ukraine: forest area, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "News: climate science",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:climate science",
+  "use": "English news articles about \"climate science\", newest first (GDELT)"
+}

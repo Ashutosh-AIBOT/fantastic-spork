@@ -1,0 +1,7 @@
+{
+  "name": "China and Hong Kong: market value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:CM.MKT.LCAP.CD",
+  "use": "China and Hong Kong, World Bank: market value of listed companies"
+}

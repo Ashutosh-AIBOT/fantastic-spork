@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:SP.POP.SCIE.RD.P6",
+  "use": "Nigeria: researchers per million people, World Bank (latest years)"
+}

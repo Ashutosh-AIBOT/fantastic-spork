@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:VC.BTL.DEAT",
+  "use": "Mexico: deaths in battles, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Italy medicine drugs: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy medicine drugs",
+  "use": "English news articles about \"Italy medicine drugs\", newest first (GDELT)"
+}

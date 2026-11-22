@@ -1,0 +1,7 @@
+{
+  "name": "Mitsubishi UFJ Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mitsubishi UFJ Japan",
+  "use": "English news articles about \"Mitsubishi UFJ Japan\", newest first (GDELT)"
+}

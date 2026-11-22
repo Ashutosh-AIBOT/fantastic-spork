@@ -1,0 +1,7 @@
+{
+  "name": "Canada diplomacy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada diplomacy",
+  "use": "English news articles about \"Canada diplomacy\", newest first (GDELT)"
+}

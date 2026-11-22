@@ -1,0 +1,7 @@
+{
+  "name": "lithium price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:lithium price",
+  "use": "English news articles about \"lithium price\", newest first (GDELT)"
+}

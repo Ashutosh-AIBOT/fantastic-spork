@@ -1,0 +1,7 @@
+{
+  "name": "Israel digital economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel digital economy",
+  "use": "English news articles about \"Israel digital economy\", newest first (GDELT)"
+}

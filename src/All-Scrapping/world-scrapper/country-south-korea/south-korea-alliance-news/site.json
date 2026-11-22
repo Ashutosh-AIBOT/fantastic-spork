@@ -1,0 +1,7 @@
+{
+  "name": "South Korea alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea alliance",
+  "use": "English news articles about \"South Korea alliance\", newest first (GDELT)"
+}

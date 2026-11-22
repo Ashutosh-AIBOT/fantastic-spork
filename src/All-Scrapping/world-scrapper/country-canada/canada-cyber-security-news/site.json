@@ -1,0 +1,7 @@
+{
+  "name": "Canada cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada cyber security",
+  "use": "English news articles about \"Canada cyber security\", newest first (GDELT)"
+}

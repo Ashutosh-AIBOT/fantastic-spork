@@ -1,0 +1,7 @@
+{
+  "name": "Naver shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Naver shares",
+  "use": "English news articles about \"Naver shares\", newest first (GDELT)"
+}

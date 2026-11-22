@@ -1,0 +1,7 @@
+{
+  "name": "Israel latest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Israel latest",
+  "use": "English news articles about \"Israel latest\", newest first (GDELT)"
+}

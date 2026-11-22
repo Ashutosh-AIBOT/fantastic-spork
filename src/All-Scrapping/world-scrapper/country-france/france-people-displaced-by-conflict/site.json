@@ -1,0 +1,7 @@
+{
+  "name": "France: people displaced by conflict",
+  "url": "https://data.worldbank.org/indicator/VC.IDP.NWCV?locations=FR",
+  "kind": "api",
+  "ref": "worldbank:FR:VC.IDP.NWCV",
+  "use": "France: people displaced by conflict, World Bank (latest years)"
+}

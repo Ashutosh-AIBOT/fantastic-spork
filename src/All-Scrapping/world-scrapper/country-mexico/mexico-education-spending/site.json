@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:SE.XPD.TOTL.GD.ZS",
+  "use": "Mexico: education spending, World Bank (latest years)"
+}

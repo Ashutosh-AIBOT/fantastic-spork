@@ -1,0 +1,7 @@
+{
+  "name": "South Korea central bank: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea central bank",
+  "use": "English news articles about \"South Korea central bank\", newest first (GDELT)"
+}

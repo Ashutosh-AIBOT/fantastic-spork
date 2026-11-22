@@ -1,0 +1,7 @@
+{
+  "name": "China tech companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China tech companies",
+  "use": "English news articles about \"China tech companies\", newest first (GDELT)"
+}

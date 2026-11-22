@@ -1,0 +1,7 @@
+{
+  "name": "Rolls-Royce shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Rolls-Royce shares",
+  "use": "English news articles about \"Rolls-Royce shares\", newest first (GDELT)"
+}

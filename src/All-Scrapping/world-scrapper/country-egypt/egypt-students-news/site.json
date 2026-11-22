@@ -1,0 +1,7 @@
+{
+  "name": "Egypt students: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt students",
+  "use": "English news articles about \"Egypt students\", newest first (GDELT)"
+}

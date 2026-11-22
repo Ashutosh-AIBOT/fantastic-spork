@@ -1,0 +1,7 @@
+{
+  "name": "India: net migration",
+  "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SM.POP.NETM",
+  "use": "India: net migration, World Bank (latest years)"
+}

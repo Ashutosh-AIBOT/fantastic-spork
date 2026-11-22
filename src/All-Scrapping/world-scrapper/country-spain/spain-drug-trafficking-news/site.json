@@ -1,0 +1,7 @@
+{
+  "name": "Spain drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain drug trafficking",
+  "use": "English news articles about \"Spain drug trafficking\", newest first (GDELT)"
+}

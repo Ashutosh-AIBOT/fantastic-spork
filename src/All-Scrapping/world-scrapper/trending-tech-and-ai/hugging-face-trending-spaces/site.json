@@ -1,0 +1,7 @@
+{
+  "name": "Hugging Face: trending spaces",
+  "url": "https://huggingface.co/spaces",
+  "kind": "api",
+  "ref": "trend:hf-spaces",
+  "use": "The demos and apps trending now"
+}

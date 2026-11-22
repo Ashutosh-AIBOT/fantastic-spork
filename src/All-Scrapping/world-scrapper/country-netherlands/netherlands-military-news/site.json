@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands military: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands military",
+  "use": "English news articles about \"Netherlands military\", newest first (GDELT)"
+}

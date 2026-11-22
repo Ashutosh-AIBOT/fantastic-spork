@@ -1,0 +1,7 @@
+{
+  "name": "India youth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India youth",
+  "use": "English news articles about \"India youth\", newest first (GDELT)"
+}

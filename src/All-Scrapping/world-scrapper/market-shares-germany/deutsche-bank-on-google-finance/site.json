@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Bank on Google Finance",
+  "url": "https://www.google.com/finance/?q=DBK",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

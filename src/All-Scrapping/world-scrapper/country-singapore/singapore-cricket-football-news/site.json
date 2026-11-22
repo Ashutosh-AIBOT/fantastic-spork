@@ -1,0 +1,7 @@
+{
+  "name": "Singapore cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore cricket football",
+  "use": "English news articles about \"Singapore cricket football\", newest first (GDELT)"
+}

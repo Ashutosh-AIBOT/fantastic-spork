@@ -1,0 +1,7 @@
+{
+  "name": "China cricket football: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China cricket football",
+  "use": "English news articles about \"China cricket football\", newest first (GDELT)"
+}

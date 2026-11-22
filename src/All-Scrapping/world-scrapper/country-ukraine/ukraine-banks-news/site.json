@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine banks",
+  "use": "English news articles about \"Ukraine banks\", newest first (GDELT)"
+}

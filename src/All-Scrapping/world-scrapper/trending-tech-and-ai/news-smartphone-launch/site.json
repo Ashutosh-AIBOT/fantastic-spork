@@ -1,0 +1,7 @@
+{
+  "name": "News: smartphone launch",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:smartphone launch",
+  "use": "English news articles about \"smartphone launch\", newest first (GDELT)"
+}

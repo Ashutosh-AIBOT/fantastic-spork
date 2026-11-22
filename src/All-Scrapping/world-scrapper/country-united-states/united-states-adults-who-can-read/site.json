@@ -1,0 +1,7 @@
+{
+  "name": "United States: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=US",
+  "kind": "api",
+  "ref": "worldbank:US:SE.ADT.LITR.ZS",
+  "use": "United States: adults who can read, World Bank (latest years)"
+}

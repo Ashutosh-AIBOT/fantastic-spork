@@ -1,0 +1,7 @@
+{
+  "name": "Turkey drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey drug trafficking",
+  "use": "English news articles about \"Turkey drug trafficking\", newest first (GDELT)"
+}

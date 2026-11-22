@@ -1,0 +1,7 @@
+{
+  "name": "dogwifhat on CoinMarketCap",
+  "url": "https://coinmarketcap.com/currencies/dogwifhat/",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

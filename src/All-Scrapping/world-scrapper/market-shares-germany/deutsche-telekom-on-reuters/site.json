@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Telekom on Reuters",
+  "url": "https://www.reuters.com/site-search/?query=Deutsche%20Telekom",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

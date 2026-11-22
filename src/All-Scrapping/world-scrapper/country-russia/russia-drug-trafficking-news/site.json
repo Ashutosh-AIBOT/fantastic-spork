@@ -1,0 +1,7 @@
+{
+  "name": "Russia drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia drug trafficking",
+  "use": "English news articles about \"Russia drug trafficking\", newest first (GDELT)"
+}

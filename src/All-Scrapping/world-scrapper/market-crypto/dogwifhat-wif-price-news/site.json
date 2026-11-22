@@ -1,0 +1,7 @@
+{
+  "name": "dogwifhat WIF price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:dogwifhat WIF price",
+  "use": "English news articles about \"dogwifhat WIF price\", newest first (GDELT)"
+}

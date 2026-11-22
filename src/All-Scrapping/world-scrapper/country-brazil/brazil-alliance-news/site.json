@@ -1,0 +1,7 @@
+{
+  "name": "Brazil alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil alliance",
+  "use": "English news articles about \"Brazil alliance\", newest first (GDELT)"
+}

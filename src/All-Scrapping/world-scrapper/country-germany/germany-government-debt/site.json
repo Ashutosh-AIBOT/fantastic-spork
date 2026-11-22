@@ -1,0 +1,7 @@
+{
+  "name": "Germany: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:GC.DOD.TOTL.GD.ZS",
+  "use": "Germany: government debt, World Bank (latest years)"
+}

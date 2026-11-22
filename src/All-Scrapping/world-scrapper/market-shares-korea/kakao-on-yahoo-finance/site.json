@@ -1,0 +1,7 @@
+{
+  "name": "Kakao on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/035720",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

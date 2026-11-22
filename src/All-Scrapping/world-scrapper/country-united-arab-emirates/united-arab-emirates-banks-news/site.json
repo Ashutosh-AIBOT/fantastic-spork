@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates banks: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates banks",
+  "use": "English news articles about \"United Arab Emirates banks\", newest first (GDELT)"
+}

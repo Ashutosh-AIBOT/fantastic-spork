@@ -1,0 +1,7 @@
+{
+  "name": "Moneycontrol: Markets",
+  "url": "https://www.moneycontrol.com/",
+  "kind": "feed",
+  "ref": "https://www.moneycontrol.com/rss/marketreports.xml",
+  "use": "Moneycontrol: Markets: the latest posts (feed)"
+}

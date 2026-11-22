@@ -1,0 +1,7 @@
+{
+  "name": "South Korea trade agreement: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea trade agreement",
+  "use": "English news articles about \"South Korea trade agreement\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Shin-Etsu Chemical results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Shin-Etsu Chemical results earnings",
+  "use": "English news articles about \"Shin-Etsu Chemical results earnings\", newest first (GDELT)"
+}

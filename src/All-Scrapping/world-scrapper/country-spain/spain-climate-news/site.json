@@ -1,0 +1,7 @@
+{
+  "name": "Spain climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain climate",
+  "use": "English news articles about \"Spain climate\", newest first (GDELT)"
+}

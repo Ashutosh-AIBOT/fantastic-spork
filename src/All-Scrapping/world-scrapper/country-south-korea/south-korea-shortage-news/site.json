@@ -1,0 +1,7 @@
+{
+  "name": "South Korea shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea shortage",
+  "use": "English news articles about \"South Korea shortage\", newest first (GDELT)"
+}

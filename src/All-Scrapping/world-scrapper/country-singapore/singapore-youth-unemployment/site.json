@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: youth unemployment",
+  "url": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:SL.UEM.1524.ZS",
+  "use": "Singapore: youth unemployment, World Bank (latest years)"
+}

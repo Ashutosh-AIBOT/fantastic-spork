@@ -1,0 +1,7 @@
+{
+  "name": "Siemens Energy results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Siemens Energy results earnings",
+  "use": "English news articles about \"Siemens Energy results earnings\", newest first (GDELT)"
+}

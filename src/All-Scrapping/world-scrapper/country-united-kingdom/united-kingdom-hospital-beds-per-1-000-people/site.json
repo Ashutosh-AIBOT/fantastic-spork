@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: hospital beds per 1,000 people",
+  "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SH.MED.BEDS.ZS",
+  "use": "United Kingdom: hospital beds per 1,000 people, World Bank (latest years)"
+}

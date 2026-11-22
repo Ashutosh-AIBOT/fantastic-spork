@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin BTC price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bitcoin BTC price",
+  "use": "English news articles about \"Bitcoin BTC price\", newest first (GDELT)"
+}

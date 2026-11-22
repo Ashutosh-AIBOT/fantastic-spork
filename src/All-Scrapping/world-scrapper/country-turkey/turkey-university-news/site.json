@@ -1,0 +1,7 @@
+{
+  "name": "Turkey university: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey university",
+  "use": "English news articles about \"Turkey university\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Amazon stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Amazon stock price",
+  "use": "English news articles about \"Amazon stock price\", newest first (GDELT)"
+}

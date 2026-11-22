@@ -1,0 +1,7 @@
+{
+  "name": "Injective crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Injective crypto",
+  "use": "English news articles about \"Injective crypto\", newest first (GDELT)"
+}

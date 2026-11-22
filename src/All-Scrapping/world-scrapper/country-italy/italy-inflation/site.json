@@ -1,0 +1,7 @@
+{
+  "name": "Italy: inflation",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:FP.CPI.TOTL.ZG",
+  "use": "Italy: inflation, World Bank (latest years)"
+}

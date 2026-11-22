@@ -1,0 +1,7 @@
+{
+  "name": "Turkey: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=TR",
+  "kind": "api",
+  "ref": "worldbank:TR:VC.BTL.DEAT",
+  "use": "Turkey: deaths in battles, World Bank (latest years)"
+}

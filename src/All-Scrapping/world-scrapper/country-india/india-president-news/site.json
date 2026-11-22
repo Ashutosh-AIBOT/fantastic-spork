@@ -1,0 +1,7 @@
+{
+  "name": "India president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India president",
+  "use": "English news articles about \"India president\", newest first (GDELT)"
+}

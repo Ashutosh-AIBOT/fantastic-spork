@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: secondary school enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.SEC.ENRR?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SE.SEC.ENRR",
+  "use": "United Arab Emirates: secondary school enrolment, World Bank (latest years)"
+}

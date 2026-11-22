@@ -1,0 +1,7 @@
+{
+  "name": "Singapore air pollution: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore air pollution",
+  "use": "English news articles about \"Singapore air pollution\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "World Economic Forum: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:World Economic Forum",
+  "use": "English news articles about \"World Economic Forum\", newest first (GDELT)"
+}

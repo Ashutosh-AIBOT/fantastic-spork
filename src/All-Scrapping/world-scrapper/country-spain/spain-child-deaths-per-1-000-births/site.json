@@ -1,0 +1,7 @@
+{
+  "name": "Spain: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SH.DYN.MORT",
+  "use": "Spain: child deaths per 1,000 births, World Bank (latest years)"
+}

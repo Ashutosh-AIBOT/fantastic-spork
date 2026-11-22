@@ -1,0 +1,7 @@
+{
+  "name": "Rolls-Royce on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/RR",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

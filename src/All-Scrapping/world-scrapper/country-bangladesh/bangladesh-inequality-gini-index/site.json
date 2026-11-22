@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: inequality (Gini index)",
+  "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SI.POV.GINI",
+  "use": "Bangladesh: inequality (Gini index), World Bank (latest years)"
+}

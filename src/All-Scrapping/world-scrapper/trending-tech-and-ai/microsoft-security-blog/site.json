@@ -1,0 +1,7 @@
+{
+  "name": "Microsoft Security Blog",
+  "url": "https://www.microsoft.com/",
+  "kind": "feed",
+  "ref": "https://www.microsoft.com/en-us/security/blog/feed/",
+  "use": "Microsoft Security Blog: the latest posts (feed)"
+}

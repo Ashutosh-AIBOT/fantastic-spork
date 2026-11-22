@@ -1,0 +1,7 @@
+{
+  "name": "Singapore police arrest: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore police arrest",
+  "use": "English news articles about \"Singapore police arrest\", newest first (GDELT)"
+}

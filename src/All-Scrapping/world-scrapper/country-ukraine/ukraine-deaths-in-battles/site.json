@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: deaths in battles",
+  "url": "https://data.worldbank.org/indicator/VC.BTL.DEAT?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:VC.BTL.DEAT",
+  "use": "Ukraine: deaths in battles, World Bank (latest years)"
+}

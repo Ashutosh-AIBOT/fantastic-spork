@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: BBC News",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+  "use": "South Africa: BBC News: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.POP.GROW",
+  "use": "Spain: population growth, World Bank (latest years)"
+}

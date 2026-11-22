@@ -1,0 +1,7 @@
+{
+  "name": "Australia fraud scam: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia fraud scam",
+  "use": "English news articles about \"Australia fraud scam\", newest first (GDELT)"
+}

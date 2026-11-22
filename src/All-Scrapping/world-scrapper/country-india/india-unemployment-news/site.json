@@ -1,0 +1,7 @@
+{
+  "name": "India unemployment: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India unemployment",
+  "use": "English news articles about \"India unemployment\", newest first (GDELT)"
+}

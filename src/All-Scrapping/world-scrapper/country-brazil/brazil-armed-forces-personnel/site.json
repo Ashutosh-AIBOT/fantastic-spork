@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: armed forces personnel",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.TOTL.P1?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:MS.MIL.TOTL.P1",
+  "use": "Brazil: armed forces personnel, World Bank (latest years)"
+}

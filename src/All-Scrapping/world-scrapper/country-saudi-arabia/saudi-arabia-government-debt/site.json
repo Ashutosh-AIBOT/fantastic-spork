@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:GC.DOD.TOTL.GD.ZS",
+  "use": "Saudi Arabia: government debt, World Bank (latest years)"
+}

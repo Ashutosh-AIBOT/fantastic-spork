@@ -1,0 +1,7 @@
+{
+  "name": "TRON crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TRON crypto",
+  "use": "English news articles about \"TRON crypto\", newest first (GDELT)"
+}

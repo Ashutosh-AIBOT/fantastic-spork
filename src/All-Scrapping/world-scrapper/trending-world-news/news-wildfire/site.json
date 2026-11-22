@@ -1,0 +1,7 @@
+{
+  "name": "News: wildfire",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:wildfire",
+  "use": "English news articles about \"wildfire\", newest first (GDELT)"
+}

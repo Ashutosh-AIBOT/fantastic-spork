@@ -1,0 +1,7 @@
+{
+  "name": "Mexico: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=MX",
+  "kind": "api",
+  "ref": "worldbank:MX:EG.USE.PCAP.KG.OE",
+  "use": "Mexico: energy use per person, World Bank (latest years)"
+}

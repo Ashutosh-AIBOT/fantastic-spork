@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: value of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:CM.MKT.LCAP.CD",
+  "use": "Bangladesh: value of listed companies, World Bank (latest years)"
+}

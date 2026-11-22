@@ -1,0 +1,7 @@
+{
+  "name": "Canada disease outbreak: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada disease outbreak",
+  "use": "English news articles about \"Canada disease outbreak\", newest first (GDELT)"
+}

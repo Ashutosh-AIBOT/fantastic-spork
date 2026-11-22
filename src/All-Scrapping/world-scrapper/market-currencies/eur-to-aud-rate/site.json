@@ -1,0 +1,7 @@
+{
+  "name": "EUR to AUD: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:AUD",
+  "use": "1 EUR in AUD, European Central Bank reference rate (daily)"
+}

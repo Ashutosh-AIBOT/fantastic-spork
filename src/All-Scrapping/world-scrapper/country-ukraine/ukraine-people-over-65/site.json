@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: people over 65",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:SP.POP.65UP.TO.ZS",
+  "use": "Ukraine: people over 65, World Bank (latest years)"
+}

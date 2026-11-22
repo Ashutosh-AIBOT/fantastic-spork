@@ -1,0 +1,7 @@
+{
+  "name": "France economy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France economy",
+  "use": "English news articles about \"France economy\", newest first (GDELT)"
+}

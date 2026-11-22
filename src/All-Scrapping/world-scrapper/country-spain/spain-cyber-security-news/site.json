@@ -1,0 +1,7 @@
+{
+  "name": "Spain cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain cyber security",
+  "use": "English news articles about \"Spain cyber security\", newest first (GDELT)"
+}

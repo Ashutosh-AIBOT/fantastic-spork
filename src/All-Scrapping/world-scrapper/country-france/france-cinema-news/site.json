@@ -1,0 +1,7 @@
+{
+  "name": "France cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France cinema",
+  "use": "English news articles about \"France cinema\", newest first (GDELT)"
+}

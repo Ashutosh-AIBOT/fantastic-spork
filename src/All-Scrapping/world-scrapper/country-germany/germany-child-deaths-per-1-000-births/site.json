@@ -1,0 +1,7 @@
+{
+  "name": "Germany: child deaths per 1,000 births",
+  "url": "https://data.worldbank.org/indicator/SH.DYN.MORT?locations=DE",
+  "kind": "api",
+  "ref": "worldbank:DE:SH.DYN.MORT",
+  "use": "Germany: child deaths per 1,000 births, World Bank (latest years)"
+}

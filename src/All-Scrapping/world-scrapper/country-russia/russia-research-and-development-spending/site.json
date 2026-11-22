@@ -1,0 +1,7 @@
+{
+  "name": "Russia: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=RU",
+  "kind": "api",
+  "ref": "worldbank:RU:GB.XPD.RSDV.GD.ZS",
+  "use": "Russia: research and development spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: government debt",
+  "url": "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:GC.DOD.TOTL.GD.ZS",
+  "use": "Ukraine: government debt, World Bank (latest years)"
+}

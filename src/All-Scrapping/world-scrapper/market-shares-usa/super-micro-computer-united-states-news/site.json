@@ -1,0 +1,7 @@
+{
+  "name": "Super Micro Computer United States: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Super Micro Computer United States",
+  "use": "English news articles about \"Super Micro Computer United States\", newest first (GDELT)"
+}

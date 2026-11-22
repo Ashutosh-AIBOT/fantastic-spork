@@ -1,0 +1,7 @@
+{
+  "name": "Egypt alliance: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt alliance",
+  "use": "English news articles about \"Egypt alliance\", newest first (GDELT)"
+}

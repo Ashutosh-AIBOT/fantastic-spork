@@ -1,0 +1,7 @@
+{
+  "name": "VidCon: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:VidCon",
+  "use": "English news articles about \"VidCon\", newest first (GDELT)"
+}

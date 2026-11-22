@@ -1,0 +1,7 @@
+{
+  "name": "South Africa floods: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa floods",
+  "use": "English news articles about \"South Africa floods\", newest first (GDELT)"
+}

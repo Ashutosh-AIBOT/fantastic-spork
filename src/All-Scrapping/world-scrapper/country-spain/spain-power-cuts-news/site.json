@@ -1,0 +1,7 @@
+{
+  "name": "Spain power cuts: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Spain power cuts",
+  "use": "English news articles about \"Spain power cuts\", newest first (GDELT)"
+}

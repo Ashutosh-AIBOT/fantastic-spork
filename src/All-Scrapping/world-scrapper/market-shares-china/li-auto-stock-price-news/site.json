@@ -1,0 +1,7 @@
+{
+  "name": "Li Auto stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Li Auto stock price",
+  "use": "English news articles about \"Li Auto stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ITC on Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/ITC",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

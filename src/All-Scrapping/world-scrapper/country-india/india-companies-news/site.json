@@ -1,0 +1,7 @@
+{
+  "name": "India companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India companies",
+  "use": "English news articles about \"India companies\", newest first (GDELT)"
+}

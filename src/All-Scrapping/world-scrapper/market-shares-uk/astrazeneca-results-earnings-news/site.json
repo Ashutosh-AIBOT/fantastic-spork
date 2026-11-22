@@ -1,0 +1,7 @@
+{
+  "name": "AstraZeneca results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AstraZeneca results earnings",
+  "use": "English news articles about \"AstraZeneca results earnings\", newest first (GDELT)"
+}

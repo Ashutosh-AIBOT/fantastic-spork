@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom court verdict: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Kingdom court verdict",
+  "use": "English news articles about \"United Kingdom court verdict\", newest first (GDELT)"
+}

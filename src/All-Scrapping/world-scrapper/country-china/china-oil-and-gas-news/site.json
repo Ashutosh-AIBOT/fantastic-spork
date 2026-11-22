@@ -1,0 +1,7 @@
+{
+  "name": "China oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China oil and gas",
+  "use": "English news articles about \"China oil and gas\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Singapore: broadband subscriptions per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=SG",
+  "kind": "api",
+  "ref": "worldbank:SG:IT.NET.BBND.P2",
+  "use": "Singapore: broadband subscriptions per 100 people, World Bank (latest years)"
+}

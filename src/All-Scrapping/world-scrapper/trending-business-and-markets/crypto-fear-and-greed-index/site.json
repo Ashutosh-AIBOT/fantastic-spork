@@ -1,0 +1,7 @@
+{
+  "name": "Crypto Fear and Greed index",
+  "url": "https://alternative.me/crypto/fear-and-greed-index/",
+  "kind": "api",
+  "ref": "fear-greed",
+  "use": "The 0 to 100 mood of the crypto market, last 7 days"
+}

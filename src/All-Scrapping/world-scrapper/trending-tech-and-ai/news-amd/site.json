@@ -1,0 +1,7 @@
+{
+  "name": "News: AMD",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:AMD",
+  "use": "English news articles about \"AMD\", newest first (GDELT)"
+}

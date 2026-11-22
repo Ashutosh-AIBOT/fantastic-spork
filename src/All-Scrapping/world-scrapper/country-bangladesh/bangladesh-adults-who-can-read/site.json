@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=BD",
+  "kind": "api",
+  "ref": "worldbank:BD:SE.ADT.LITR.ZS",
+  "use": "Bangladesh: adults who can read, World Bank (latest years)"
+}

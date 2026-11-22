@@ -1,0 +1,7 @@
+{
+  "name": "India GDP growth: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:India GDP growth",
+  "use": "English news articles about \"India GDP growth\", newest first (GDELT)"
+}

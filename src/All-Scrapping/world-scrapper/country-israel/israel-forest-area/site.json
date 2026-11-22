@@ -1,0 +1,7 @@
+{
+  "name": "Israel: forest area",
+  "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=IL",
+  "kind": "api",
+  "ref": "worldbank:IL:AG.LND.FRST.ZS",
+  "use": "Israel: forest area, World Bank (latest years)"
+}

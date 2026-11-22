@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:VC.IHR.PSRC.P5",
+  "use": "United Kingdom: murders per 100,000 people, World Bank (latest years)"
+}

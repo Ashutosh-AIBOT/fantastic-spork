@@ -1,0 +1,7 @@
+{
+  "name": "Ocado stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ocado stock price",
+  "use": "English news articles about \"Ocado stock price\", newest first (GDELT)"
+}

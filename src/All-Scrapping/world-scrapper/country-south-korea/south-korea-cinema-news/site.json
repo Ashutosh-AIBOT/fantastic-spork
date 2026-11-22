@@ -1,0 +1,7 @@
+{
+  "name": "South Korea cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Korea cinema",
+  "use": "English news articles about \"South Korea cinema\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada cinema",
+  "use": "English news articles about \"Canada cinema\", newest first (GDELT)"
+}

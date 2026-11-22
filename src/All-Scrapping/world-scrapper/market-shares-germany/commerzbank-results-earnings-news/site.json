@@ -1,0 +1,7 @@
+{
+  "name": "Commerzbank results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Commerzbank results earnings",
+  "use": "English news articles about \"Commerzbank results earnings\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates oil and gas: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:United Arab Emirates oil and gas",
+  "use": "English news articles about \"United Arab Emirates oil and gas\", newest first (GDELT)"
+}

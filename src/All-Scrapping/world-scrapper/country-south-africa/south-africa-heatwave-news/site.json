@@ -1,0 +1,7 @@
+{
+  "name": "South Africa heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa heatwave",
+  "use": "English news articles about \"South Africa heatwave\", newest first (GDELT)"
+}

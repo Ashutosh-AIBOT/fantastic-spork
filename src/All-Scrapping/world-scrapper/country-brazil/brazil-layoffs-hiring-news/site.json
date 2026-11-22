@@ -1,0 +1,7 @@
+{
+  "name": "Brazil layoffs hiring: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Brazil layoffs hiring",
+  "use": "English news articles about \"Brazil layoffs hiring\", newest first (GDELT)"
+}

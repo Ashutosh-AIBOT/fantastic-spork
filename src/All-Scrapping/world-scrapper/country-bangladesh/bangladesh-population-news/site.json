@@ -1,0 +1,7 @@
+{
+  "name": "Bangladesh population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bangladesh population",
+  "use": "English news articles about \"Bangladesh population\", newest first (GDELT)"
+}

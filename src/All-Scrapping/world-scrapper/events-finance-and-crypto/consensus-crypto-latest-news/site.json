@@ -1,0 +1,7 @@
+{
+  "name": "Consensus crypto: latest news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Consensus crypto",
+  "use": "English news articles about \"Consensus crypto\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Tata Motors India: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Tata Motors India",
+  "use": "English news articles about \"Tata Motors India\", newest first (GDELT)"
+}

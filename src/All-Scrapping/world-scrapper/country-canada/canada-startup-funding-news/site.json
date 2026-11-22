@@ -1,0 +1,7 @@
+{
+  "name": "Canada startup funding: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada startup funding",
+  "use": "English news articles about \"Canada startup funding\", newest first (GDELT)"
+}

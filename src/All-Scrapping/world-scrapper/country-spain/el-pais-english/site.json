@@ -1,0 +1,7 @@
+{
+  "name": "El Pais English",
+  "url": "https://feeds.elpais.com/",
+  "kind": "feed",
+  "ref": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
+  "use": "El Pais English: the latest posts (feed)"
+}

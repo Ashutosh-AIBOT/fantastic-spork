@@ -1,0 +1,7 @@
+{
+  "name": "Deutsche Telekom stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Deutsche Telekom stock price",
+  "use": "English news articles about \"Deutsche Telekom stock price\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "TrueUSD crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:TrueUSD crypto",
+  "use": "English news articles about \"TrueUSD crypto\", newest first (GDELT)"
+}

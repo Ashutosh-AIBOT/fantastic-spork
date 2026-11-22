@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: mobile phones per 100 people",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:IT.CEL.SETS.P2",
+  "use": "Netherlands: mobile phones per 100 people, World Bank (latest years)"
+}

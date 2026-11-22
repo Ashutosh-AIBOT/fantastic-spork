@@ -1,0 +1,7 @@
+{
+  "name": "Egypt music: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt music",
+  "use": "English news articles about \"Egypt music\", newest first (GDELT)"
+}

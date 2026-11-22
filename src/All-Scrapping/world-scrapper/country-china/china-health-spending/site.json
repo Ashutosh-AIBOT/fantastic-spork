@@ -1,0 +1,7 @@
+{
+  "name": "China: health spending",
+  "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SH.XPD.CHEX.GD.ZS",
+  "use": "China: health spending, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: people in cities",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SP.URB.TOTL.IN.ZS",
+  "use": "South Africa: people in cities, World Bank (latest years)"
+}

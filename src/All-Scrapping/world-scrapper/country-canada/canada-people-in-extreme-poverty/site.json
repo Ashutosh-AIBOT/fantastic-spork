@@ -1,0 +1,7 @@
+{
+  "name": "Canada: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=CA",
+  "kind": "api",
+  "ref": "worldbank:CA:SI.POV.DDAY",
+  "use": "Canada: people in extreme poverty, World Bank (latest years)"
+}

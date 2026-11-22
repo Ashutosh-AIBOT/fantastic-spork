@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: university enrolment",
+  "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:SE.TER.ENRR",
+  "use": "Pakistan: university enrolment, World Bank (latest years)"
+}

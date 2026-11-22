@@ -1,0 +1,7 @@
+{
+  "name": "China shipping port: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China shipping port",
+  "use": "English news articles about \"China shipping port\", newest first (GDELT)"
+}

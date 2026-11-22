@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia foreign policy: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia foreign policy",
+  "use": "English news articles about \"Saudi Arabia foreign policy\", newest first (GDELT)"
+}

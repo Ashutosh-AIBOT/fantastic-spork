@@ -1,0 +1,7 @@
+{
+  "name": "Egypt sports: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Egypt sports",
+  "use": "English news articles about \"Egypt sports\", newest first (GDELT)"
+}

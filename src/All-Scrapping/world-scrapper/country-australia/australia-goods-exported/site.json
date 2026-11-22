@@ -1,0 +1,7 @@
+{
+  "name": "Australia: goods exported",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT?locations=AU",
+  "kind": "api",
+  "ref": "worldbank:AU:TX.VAL.MRCH.CD.WT",
+  "use": "Australia: goods exported, World Bank (latest years)"
+}

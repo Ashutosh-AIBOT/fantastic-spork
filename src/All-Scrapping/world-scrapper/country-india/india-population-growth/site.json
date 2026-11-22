@@ -1,0 +1,7 @@
+{
+  "name": "India: population growth",
+  "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=IN",
+  "kind": "api",
+  "ref": "worldbank:IN:SP.POP.GROW",
+  "use": "India: population growth, World Bank (latest years)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "United Arab Emirates: adults who can read",
+  "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=AE",
+  "kind": "api",
+  "ref": "worldbank:AE:SE.ADT.LITR.ZS",
+  "use": "United Arab Emirates: adults who can read, World Bank (latest years)"
+}

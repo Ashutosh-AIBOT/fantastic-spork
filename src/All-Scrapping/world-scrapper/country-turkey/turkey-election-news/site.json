@@ -1,0 +1,7 @@
+{
+  "name": "Turkey election: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey election",
+  "use": "English news articles about \"Turkey election\", newest first (GDELT)"
+}

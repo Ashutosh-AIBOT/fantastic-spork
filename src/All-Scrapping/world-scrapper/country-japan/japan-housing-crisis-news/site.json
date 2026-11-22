@@ -1,0 +1,7 @@
+{
+  "name": "Japan housing crisis: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan housing crisis",
+  "use": "English news articles about \"Japan housing crisis\", newest first (GDELT)"
+}

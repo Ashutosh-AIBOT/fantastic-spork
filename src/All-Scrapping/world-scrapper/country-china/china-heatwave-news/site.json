@@ -1,0 +1,7 @@
+{
+  "name": "China heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China heatwave",
+  "use": "English news articles about \"China heatwave\", newest first (GDELT)"
+}

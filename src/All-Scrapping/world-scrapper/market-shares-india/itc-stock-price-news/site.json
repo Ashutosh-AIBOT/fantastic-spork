@@ -1,0 +1,7 @@
+{
+  "name": "ITC stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ITC stock price",
+  "use": "English news articles about \"ITC stock price\", newest first (GDELT)"
+}

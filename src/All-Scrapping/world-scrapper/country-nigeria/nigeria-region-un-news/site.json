@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria region: UN News",
+  "url": "https://news.un.org/",
+  "kind": "feed",
+  "ref": "https://news.un.org/feed/subscribe/en/news/region/africa/feed/rss.xml",
+  "use": "Nigeria region: UN News: the latest posts (feed)"
+}

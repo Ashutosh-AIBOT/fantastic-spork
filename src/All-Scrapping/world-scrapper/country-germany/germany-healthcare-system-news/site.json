@@ -1,0 +1,7 @@
+{
+  "name": "Germany healthcare system: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Germany healthcare system",
+  "use": "English news articles about \"Germany healthcare system\", newest first (GDELT)"
+}

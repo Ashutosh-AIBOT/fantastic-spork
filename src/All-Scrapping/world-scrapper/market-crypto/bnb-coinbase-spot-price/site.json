@@ -1,0 +1,7 @@
+{
+  "name": "BNB: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/bnb",
+  "kind": "api",
+  "ref": "spot:BNB",
+  "use": "BNB in US dollars on Coinbase"
+}

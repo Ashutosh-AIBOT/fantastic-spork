@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands artificial intelligence: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Netherlands artificial intelligence",
+  "use": "English news articles about \"Netherlands artificial intelligence\", newest first (GDELT)"
+}

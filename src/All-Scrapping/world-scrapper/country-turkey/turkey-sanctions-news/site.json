@@ -1,0 +1,7 @@
+{
+  "name": "Turkey sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Turkey sanctions",
+  "use": "English news articles about \"Turkey sanctions\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Algorand crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Algorand crypto",
+  "use": "English news articles about \"Algorand crypto\", newest first (GDELT)"
+}

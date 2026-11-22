@@ -1,0 +1,7 @@
+{
+  "name": "United Kingdom: people with safe sanitation",
+  "url": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS?locations=GB",
+  "kind": "api",
+  "ref": "worldbank:GB:SH.STA.SMSS.ZS",
+  "use": "United Kingdom: people with safe sanitation, World Bank (latest years)"
+}

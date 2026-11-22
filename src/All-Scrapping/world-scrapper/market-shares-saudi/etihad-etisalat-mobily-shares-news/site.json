@@ -1,0 +1,7 @@
+{
+  "name": "Etihad Etisalat (Mobily) shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Etihad Etisalat (Mobily) shares",
+  "use": "English news articles about \"Etihad Etisalat (Mobily) shares\", newest first (GDELT)"
+}

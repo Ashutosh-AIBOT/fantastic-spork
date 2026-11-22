@@ -1,0 +1,7 @@
+{
+  "name": "EUR to NOK: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:EUR:NOK",
+  "use": "1 EUR in NOK, European Central Bank reference rate (daily)"
+}

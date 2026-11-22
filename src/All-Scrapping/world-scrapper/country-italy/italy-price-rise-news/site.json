@@ -1,0 +1,7 @@
+{
+  "name": "Italy price rise: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Italy price rise",
+  "use": "English news articles about \"Italy price rise\", newest first (GDELT)"
+}

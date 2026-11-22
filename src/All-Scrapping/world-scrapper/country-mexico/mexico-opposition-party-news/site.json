@@ -1,0 +1,7 @@
+{
+  "name": "Mexico opposition party: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico opposition party",
+  "use": "English news articles about \"Mexico opposition party\", newest first (GDELT)"
+}

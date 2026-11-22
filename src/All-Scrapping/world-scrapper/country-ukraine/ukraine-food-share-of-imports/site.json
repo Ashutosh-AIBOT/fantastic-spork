@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:TM.VAL.FOOD.ZS.UN",
+  "use": "Ukraine: food share of imports, World Bank (latest years)"
+}

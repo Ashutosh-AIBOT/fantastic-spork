@@ -1,0 +1,7 @@
+{
+  "name": "HSBC results earnings: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:HSBC results earnings",
+  "use": "English news articles about \"HSBC results earnings\", newest first (GDELT)"
+}

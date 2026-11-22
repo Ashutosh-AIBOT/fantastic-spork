@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: imports as a share of GDP",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:NE.IMP.GNFS.ZS",
+  "use": "South Africa: imports as a share of GDP, World Bank (latest years)"
+}

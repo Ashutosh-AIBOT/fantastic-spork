@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: manufactured goods share of exports",
+  "url": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:TX.VAL.MANF.ZS.UN",
+  "use": "Ukraine: manufactured goods share of exports, World Bank (latest years)"
+}

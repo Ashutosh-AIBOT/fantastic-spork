@@ -1,0 +1,7 @@
+{
+  "name": "Mexico inflation: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Mexico inflation",
+  "use": "English news articles about \"Mexico inflation\", newest first (GDELT)"
+}

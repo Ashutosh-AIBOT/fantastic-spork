@@ -1,0 +1,7 @@
+{
+  "name": "South Korea: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=KR",
+  "kind": "api",
+  "ref": "worldbank:KR:SP.DYN.LE00.IN",
+  "use": "South Korea: life expectancy, World Bank (latest years)"
+}

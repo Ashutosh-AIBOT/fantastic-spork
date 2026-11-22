@@ -1,0 +1,7 @@
+{
+  "name": "Polycab India stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Polycab India stock price",
+  "use": "English news articles about \"Polycab India stock price\", newest first (GDELT)"
+}

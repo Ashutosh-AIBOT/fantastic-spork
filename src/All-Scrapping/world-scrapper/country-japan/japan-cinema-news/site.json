@@ -1,0 +1,7 @@
+{
+  "name": "Japan cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan cinema",
+  "use": "English news articles about \"Japan cinema\", newest first (GDELT)"
+}

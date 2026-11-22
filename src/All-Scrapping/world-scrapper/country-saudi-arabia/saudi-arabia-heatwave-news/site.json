@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia heatwave",
+  "use": "English news articles about \"Saudi Arabia heatwave\", newest first (GDELT)"
+}

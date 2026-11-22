@@ -1,0 +1,7 @@
+{
+  "name": "Immutable crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Immutable crypto",
+  "use": "English news articles about \"Immutable crypto\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bilibili China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bilibili China and Hong Kong",
+  "use": "English news articles about \"Bilibili China and Hong Kong\", newest first (GDELT)"
+}

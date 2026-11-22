@@ -1,0 +1,7 @@
+{
+  "name": "China crime: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China crime",
+  "use": "English news articles about \"China crime\", newest first (GDELT)"
+}

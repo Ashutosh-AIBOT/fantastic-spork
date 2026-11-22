@@ -1,0 +1,7 @@
+{
+  "name": "Axie Infinity: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/axie-infinity",
+  "kind": "api",
+  "ref": "spot:AXS",
+  "use": "AXS in US dollars on Coinbase"
+}

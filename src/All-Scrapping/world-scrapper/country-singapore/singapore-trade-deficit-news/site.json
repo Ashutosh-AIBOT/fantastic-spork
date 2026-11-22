@@ -1,0 +1,7 @@
+{
+  "name": "Singapore trade deficit: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore trade deficit",
+  "use": "English news articles about \"Singapore trade deficit\", newest first (GDELT)"
+}

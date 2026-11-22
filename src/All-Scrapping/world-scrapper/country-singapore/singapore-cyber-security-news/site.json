@@ -1,0 +1,7 @@
+{
+  "name": "Singapore cyber security: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore cyber security",
+  "use": "English news articles about \"Singapore cyber security\", newest first (GDELT)"
+}

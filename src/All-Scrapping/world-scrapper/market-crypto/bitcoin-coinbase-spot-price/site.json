@@ -1,0 +1,7 @@
+{
+  "name": "Bitcoin: Coinbase spot price",
+  "url": "https://www.coinbase.com/price/bitcoin",
+  "kind": "api",
+  "ref": "spot:BTC",
+  "use": "BTC in US dollars on Coinbase"
+}

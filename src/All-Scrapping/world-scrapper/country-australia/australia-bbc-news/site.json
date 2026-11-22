@@ -1,0 +1,7 @@
+{
+  "name": "Australia: BBC News",
+  "url": "https://feeds.bbci.co.uk/",
+  "kind": "feed",
+  "ref": "https://feeds.bbci.co.uk/news/world/australia/rss.xml",
+  "use": "Australia: BBC News: the latest posts (feed)"
+}

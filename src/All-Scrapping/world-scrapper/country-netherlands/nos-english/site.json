@@ -1,0 +1,7 @@
+{
+  "name": "NOS English",
+  "url": "https://feeds.nos.nl/",
+  "kind": "feed",
+  "ref": "https://feeds.nos.nl/nosnieuwsalgemeen",
+  "use": "NOS English: the latest posts (feed)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Sanrio stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Sanrio stock price",
+  "use": "English news articles about \"Sanrio stock price\", newest first (GDELT)"
+}

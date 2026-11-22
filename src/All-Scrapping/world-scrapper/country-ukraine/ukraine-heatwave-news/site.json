@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine heatwave: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine heatwave",
+  "use": "English news articles about \"Ukraine heatwave\", newest first (GDELT)"
+}

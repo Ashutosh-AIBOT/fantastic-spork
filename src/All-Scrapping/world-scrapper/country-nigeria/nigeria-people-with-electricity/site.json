@@ -1,0 +1,7 @@
+{
+  "name": "Nigeria: people with electricity",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG",
+  "kind": "api",
+  "ref": "worldbank:NG:EG.ELC.ACCS.ZS",
+  "use": "Nigeria: people with electricity, World Bank (latest years)"
+}

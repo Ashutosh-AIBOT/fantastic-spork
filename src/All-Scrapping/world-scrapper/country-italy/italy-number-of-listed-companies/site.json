@@ -1,0 +1,7 @@
+{
+  "name": "Italy: number of listed companies",
+  "url": "https://data.worldbank.org/indicator/CM.MKT.LDOM.NO?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:CM.MKT.LDOM.NO",
+  "use": "Italy: number of listed companies, World Bank (latest years)"
+}

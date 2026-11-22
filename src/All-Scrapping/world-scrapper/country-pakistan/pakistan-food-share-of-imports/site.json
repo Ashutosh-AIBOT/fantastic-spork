@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan: food share of imports",
+  "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN?locations=PK",
+  "kind": "api",
+  "ref": "worldbank:PK:TM.VAL.FOOD.ZS.UN",
+  "use": "Pakistan: food share of imports, World Bank (latest years)"
+}

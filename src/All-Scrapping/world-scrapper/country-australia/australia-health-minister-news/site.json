@@ -1,0 +1,7 @@
+{
+  "name": "Australia health minister: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Australia health minister",
+  "use": "English news articles about \"Australia health minister\", newest first (GDELT)"
+}

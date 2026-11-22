@@ -1,0 +1,7 @@
+{
+  "name": "GitHub: new repositories this week",
+  "url": "https://github.com/trending",
+  "kind": "api",
+  "ref": "trend:github-new",
+  "use": "New repositories of the last 7 days with the most stars (GitHub search)"
+}

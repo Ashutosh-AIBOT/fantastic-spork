@@ -1,0 +1,7 @@
+{
+  "name": "Italy: research and development spending",
+  "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=IT",
+  "kind": "api",
+  "ref": "worldbank:IT:GB.XPD.RSDV.GD.ZS",
+  "use": "Italy: research and development spending, World Bank (latest years)"
+}

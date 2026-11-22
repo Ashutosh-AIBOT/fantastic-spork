@@ -1,0 +1,7 @@
+{
+  "name": "South Africa: education spending",
+  "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=ZA",
+  "kind": "api",
+  "ref": "worldbank:ZA:SE.XPD.TOTL.GD.ZS",
+  "use": "South Africa: education spending, World Bank (latest years)"
+}

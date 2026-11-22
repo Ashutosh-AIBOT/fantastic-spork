@@ -1,0 +1,7 @@
+{
+  "name": "Brazil: life expectancy",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=BR",
+  "kind": "api",
+  "ref": "worldbank:BR:SP.DYN.LE00.IN",
+  "use": "Brazil: life expectancy, World Bank (latest years)"
+}

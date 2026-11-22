@@ -1,0 +1,7 @@
+{
+  "name": "Hedera crypto: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Hedera crypto",
+  "use": "English news articles about \"Hedera crypto\", newest first (GDELT)"
+}

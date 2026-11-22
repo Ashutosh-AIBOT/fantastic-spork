@@ -1,0 +1,7 @@
+{
+  "name": "Toyota Japan: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Toyota Japan",
+  "use": "English news articles about \"Toyota Japan\", newest first (GDELT)"
+}

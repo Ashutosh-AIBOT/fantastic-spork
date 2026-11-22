@@ -1,0 +1,7 @@
+{
+  "name": "Russia president: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Russia president",
+  "use": "English news articles about \"Russia president\", newest first (GDELT)"
+}

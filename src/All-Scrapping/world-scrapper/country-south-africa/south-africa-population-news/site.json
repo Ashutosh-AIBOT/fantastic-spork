@@ -1,0 +1,7 @@
+{
+  "name": "South Africa population: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa population",
+  "use": "English news articles about \"South Africa population\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Netherlands: arms imports",
+  "url": "https://data.worldbank.org/indicator/MS.MIL.MPRT.KD?locations=NL",
+  "kind": "api",
+  "ref": "worldbank:NL:MS.MIL.MPRT.KD",
+  "use": "Netherlands: arms imports, World Bank (latest years)"
+}

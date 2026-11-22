@@ -1,0 +1,7 @@
+{
+  "name": "China strike: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China strike",
+  "use": "English news articles about \"China strike\", newest first (GDELT)"
+}

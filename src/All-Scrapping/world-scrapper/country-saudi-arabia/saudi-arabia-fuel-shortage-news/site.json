@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia fuel shortage: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia fuel shortage",
+  "use": "English news articles about \"Saudi Arabia fuel shortage\", newest first (GDELT)"
+}

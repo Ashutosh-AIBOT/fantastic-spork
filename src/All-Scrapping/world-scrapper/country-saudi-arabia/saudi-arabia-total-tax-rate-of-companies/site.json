@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: total tax rate of companies",
+  "url": "https://data.worldbank.org/indicator/IC.TAX.TOTL.CP.ZS?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:IC.TAX.TOTL.CP.ZS",
+  "use": "Saudi Arabia: total tax rate of companies, World Bank (latest years)"
+}

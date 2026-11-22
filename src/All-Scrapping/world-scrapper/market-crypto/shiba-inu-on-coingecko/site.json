@@ -1,0 +1,7 @@
+{
+  "name": "Shiba Inu on CoinGecko",
+  "url": "https://www.coingecko.com/en/search?query=Shiba%20Inu",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

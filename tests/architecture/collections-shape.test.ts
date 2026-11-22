@@ -15,10 +15,10 @@ const LEGACY_FILE = join(__dirname, 'collections-legacy.json')
 const legacy: Record<string, number> = existsSync(LEGACY_FILE) ? JSON.parse(readFileSync(LEGACY_FILE, 'utf8')) : {}
 const sizeOf = (f: string): number => countLines(readText(f))
 const rootFiles = (): string[] => ROOTS.flatMap((r) => walk(join(SRC_ROOT, r), (n) => /\.(ts|tsx|css)$/.test(n)))
-const ROOTS = ['cards-collection', 'All-Scrapping/suites-collection', 'All-Scrapping/domains-scrapper', 'All-Scrapping/jobs-scrapper', 'All-Scrapping/leads-scrapper', 'All-Scrapping/tester-website-scrapers', 'All-Scrapping/world-leaders', 'xomni', 'components']
+const ROOTS = ['cards-collection', 'All-Scrapping/suites-collection', 'All-Scrapping/domains-scrapper', 'All-Scrapping/jobs-scrapper', 'All-Scrapping/leads-scrapper', 'All-Scrapping/world-scrapper', 'All-Scrapping/tester-website-scrapers', 'All-Scrapping/world-leaders', 'xomni', 'components']
 const ALL = join(SRC_ROOT, 'All-Scrapping')
 /** Registry names are `<group>/<folder>`. Two of the old groups are sections of their own now: the domains scrapper and the website scrapers (folder `tester-website-scrapers`). */
-const SECTIONS: Array<[string, string]> = [['domains-scrapper', 'domains-scrapper'], ['jobs-scrapper', 'jobs-scrapper'], ['leads-scrapper', 'leads-scrapper'], ['website-scrapers', 'tester-website-scrapers']]
+const SECTIONS: Array<[string, string]> = [['domains-scrapper', 'domains-scrapper'], ['jobs-scrapper', 'jobs-scrapper'], ['leads-scrapper', 'leads-scrapper'], ['world-scrapper', 'world-scrapper'], ['website-scrapers', 'tester-website-scrapers']]
 const keyOf = (abs: string): string | null => {
   const rel = relative(ALL, abs).split(sep)
   if (rel[0] === 'suites-collection') return rel.slice(1).join('/')
@@ -46,10 +46,10 @@ const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
  * still obey the 120-line rule; only the "must be a registered suite" and sibling-import
  * checks are relaxed, and only for the exact paths below.
  */
-const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper']
+const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'world-scrapper']
 const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/website-control', 'jobs-scrapper/shared-jobportal', 'jobs-scrapper/shared-job-readers', 'leads-scrapper/shared-lead-readers', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
 /** A workspace folder of the Jobs or Leads Scrapper: generated data with a workspace.json, not a suite. */
-const isBoardWorkspace = (p: string): boolean => { const [g, w] = p.split('/'); return (g === 'jobs-scrapper' || g === 'leads-scrapper') && Boolean(w) && existsSync(join(ALL, g, w, 'workspace.json')) }
+const isBoardWorkspace = (p: string): boolean => { const [g, w] = p.split('/'); return (g === 'jobs-scrapper' || g === 'leads-scrapper' || g === 'world-scrapper') && Boolean(w) && existsSync(join(ALL, g, w, 'workspace.json')) }
 const isScraperSupport = (p: string): boolean =>
   SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/')) || /^domains-scrapper\/\d{2}-/.test(p) || isBoardWorkspace(p) // the group folders of the 100 domains and the workspaces of the Jobs and Leads Scrapper (data, not suites)
 

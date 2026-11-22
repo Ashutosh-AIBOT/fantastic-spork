@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine cinema: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine cinema",
+  "use": "English news articles about \"Ukraine cinema\", newest first (GDELT)"
+}

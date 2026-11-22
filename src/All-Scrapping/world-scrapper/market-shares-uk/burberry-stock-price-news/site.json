@@ -1,0 +1,7 @@
+{
+  "name": "Burberry stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Burberry stock price",
+  "use": "English news articles about \"Burberry stock price\", newest first (GDELT)"
+}

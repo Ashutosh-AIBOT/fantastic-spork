@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia: people in extreme poverty",
+  "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=SA",
+  "kind": "api",
+  "ref": "worldbank:SA:SI.POV.DDAY",
+  "use": "Saudi Arabia: people in extreme poverty, World Bank (latest years)"
+}

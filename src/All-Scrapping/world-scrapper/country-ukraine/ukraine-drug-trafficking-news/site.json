@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine drug trafficking: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine drug trafficking",
+  "use": "English news articles about \"Ukraine drug trafficking\", newest first (GDELT)"
+}

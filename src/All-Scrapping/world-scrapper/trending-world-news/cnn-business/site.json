@@ -1,0 +1,7 @@
+{
+  "name": "CNN Business",
+  "url": "http://rss.cnn.com/",
+  "kind": "feed",
+  "ref": "http://rss.cnn.com/rss/money_latest.rss",
+  "use": "CNN Business: the latest posts (feed)"
+}

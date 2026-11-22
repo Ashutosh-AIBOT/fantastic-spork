@@ -1,0 +1,7 @@
+{
+  "name": "Conference calendar: php",
+  "url": "https://confs.tech/",
+  "kind": "api",
+  "ref": "confs:php",
+  "use": "Upcoming php conferences with dates, city and call for papers (public tech-conferences data)"
+}

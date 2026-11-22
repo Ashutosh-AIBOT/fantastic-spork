@@ -1,0 +1,7 @@
+{
+  "name": "Visa on Investing.com",
+  "url": "https://www.investing.com/search/?q=Visa",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: forbids automated reading"
+}

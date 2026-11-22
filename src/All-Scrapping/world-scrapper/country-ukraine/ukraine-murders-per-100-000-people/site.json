@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine: murders per 100,000 people",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=UA",
+  "kind": "api",
+  "ref": "worldbank:UA:VC.IHR.PSRC.P5",
+  "use": "Ukraine: murders per 100,000 people, World Bank (latest years)"
+}

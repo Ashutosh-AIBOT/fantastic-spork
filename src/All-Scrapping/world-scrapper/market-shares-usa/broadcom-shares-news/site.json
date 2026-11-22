@@ -1,0 +1,7 @@
+{
+  "name": "Broadcom shares: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Broadcom shares",
+  "use": "English news articles about \"Broadcom shares\", newest first (GDELT)"
+}

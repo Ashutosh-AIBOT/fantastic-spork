@@ -1,0 +1,7 @@
+{
+  "name": "BYD China and Hong Kong: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:BYD China and Hong Kong",
+  "use": "English news articles about \"BYD China and Hong Kong\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Bittensor TAO news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Bittensor TAO news",
+  "use": "English news articles about \"Bittensor TAO news\", newest first (GDELT)"
+}

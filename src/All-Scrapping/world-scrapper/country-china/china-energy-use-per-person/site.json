@@ -1,0 +1,7 @@
+{
+  "name": "China: energy use per person",
+  "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:EG.USE.PCAP.KG.OE",
+  "use": "China: energy use per person, World Bank (latest years)"
+}

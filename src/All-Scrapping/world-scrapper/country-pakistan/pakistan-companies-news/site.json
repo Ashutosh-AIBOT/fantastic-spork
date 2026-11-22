@@ -1,0 +1,7 @@
+{
+  "name": "Pakistan companies: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Pakistan companies",
+  "use": "English news articles about \"Pakistan companies\", newest first (GDELT)"
+}

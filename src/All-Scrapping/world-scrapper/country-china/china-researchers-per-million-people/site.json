@@ -1,0 +1,7 @@
+{
+  "name": "China: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=CN",
+  "kind": "api",
+  "ref": "worldbank:CN:SP.POP.SCIE.RD.P6",
+  "use": "China: researchers per million people, World Bank (latest years)"
+}

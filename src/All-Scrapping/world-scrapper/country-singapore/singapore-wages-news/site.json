@@ -1,0 +1,7 @@
+{
+  "name": "Singapore wages: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Singapore wages",
+  "use": "English news articles about \"Singapore wages\", newest first (GDELT)"
+}

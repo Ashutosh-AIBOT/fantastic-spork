@@ -1,0 +1,7 @@
+{
+  "name": "Japan terror attack: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Japan terror attack",
+  "use": "English news articles about \"Japan terror attack\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spain: researchers per million people",
+  "url": "https://data.worldbank.org/indicator/SP.POP.SCIE.RD.P6?locations=ES",
+  "kind": "api",
+  "ref": "worldbank:ES:SP.POP.SCIE.RD.P6",
+  "use": "Spain: researchers per million people, World Bank (latest years)"
+}

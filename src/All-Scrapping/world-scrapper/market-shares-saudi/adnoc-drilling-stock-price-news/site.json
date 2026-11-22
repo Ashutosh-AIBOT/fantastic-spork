@@ -1,0 +1,7 @@
+{
+  "name": "ADNOC Drilling stock price: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:ADNOC Drilling stock price",
+  "use": "English news articles about \"ADNOC Drilling stock price\", newest first (GDELT)"
+}

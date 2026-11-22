@@ -1,0 +1,7 @@
+{
+  "name": "South Africa sanctions: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:South Africa sanctions",
+  "use": "English news articles about \"South Africa sanctions\", newest first (GDELT)"
+}

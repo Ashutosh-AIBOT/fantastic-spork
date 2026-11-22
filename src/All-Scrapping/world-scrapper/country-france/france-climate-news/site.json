@@ -1,0 +1,7 @@
+{
+  "name": "France climate: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:France climate",
+  "use": "English news articles about \"France climate\", newest first (GDELT)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Canada space programme: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Canada space programme",
+  "use": "English news articles about \"Canada space programme\", newest first (GDELT)"
+}

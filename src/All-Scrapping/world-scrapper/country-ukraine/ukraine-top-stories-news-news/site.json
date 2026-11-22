@@ -1,0 +1,7 @@
+{
+  "name": "Ukraine top stories news: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Ukraine top stories news",
+  "use": "English news articles about \"Ukraine top stories news\", newest first (GDELT)"
+}

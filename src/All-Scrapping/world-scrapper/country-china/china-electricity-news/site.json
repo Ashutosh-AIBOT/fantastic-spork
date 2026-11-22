@@ -1,0 +1,7 @@
+{
+  "name": "China electricity: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:China electricity",
+  "use": "English news articles about \"China electricity\", newest first (GDELT)"
+}

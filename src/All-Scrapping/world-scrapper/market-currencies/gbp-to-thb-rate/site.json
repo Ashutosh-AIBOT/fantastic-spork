@@ -1,0 +1,7 @@
+{
+  "name": "GBP to THB: rate",
+  "url": "https://www.frankfurter.app/",
+  "kind": "api",
+  "ref": "fx:GBP:THB",
+  "use": "1 GBP in THB, European Central Bank reference rate (daily)"
+}

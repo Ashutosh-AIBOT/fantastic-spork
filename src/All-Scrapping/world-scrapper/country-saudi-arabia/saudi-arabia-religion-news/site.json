@@ -1,0 +1,7 @@
+{
+  "name": "Saudi Arabia religion: news",
+  "url": "https://www.gdeltproject.org/",
+  "kind": "api",
+  "ref": "gdelt:Saudi Arabia religion",
+  "use": "English news articles about \"Saudi Arabia religion\", newest first (GDELT)"
+}
