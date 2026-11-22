@@ -91,7 +91,7 @@ describe('the agent of a website (Split button)', () => {
 
 describe('job portals: the simple numbers (saved, new today, recent)', () => {
   it('shows the total, the new today and the most recent jobs of the job portals only', async () => {
-    const { JobNumbers } = await import('../../src/All-Scrapping/suites-collection/jobportals-scrapper/job-engine/renderer/JobNumbers')
+    const { JobNumbers } = await import('../../src/All-Scrapping/jobs-scrapper/job-engine/renderer/JobNumbers')
     const row = (id: string, name: string, kind: 'job' | 'source', itemCount: number) => ({ id, name, host: `${id}.com`, url: '', kind, enabled: true, running: false, health: { health: 'healthy' }, lastRun: null, nextRunAt: 0, itemCount })
     api.cardStats = vi.fn(() => ok({ naukri: { total: 40, new7d: [5, 0, 0, 0, 0, 0, 0], day: 'x', lastNewAt: null, lastRunAt: null, rung: null, health: 'healthy' }, himalayas: { total: 10, new7d: [2, 0, 0, 0, 0, 0, 0], day: 'x', lastNewAt: null, lastRunAt: null, rung: null, health: 'healthy' } }))
     api.items = vi.fn((id: string) => ok([{ title: id === 'naukri' ? 'Backend engineer' : 'Remote designer', url: `https://${id}.com/1`, publishedAt: id === 'naukri' ? '2026-11-20' : '2026-11-21', snippet: '', fetchedAt: '2026-11-21', company: 'Acme' }]))

@@ -141,6 +141,9 @@
 }
 
 .basic-project-node {
+  /* every card is listed (thousands in some worlds): the browser skips layout and painting of the rows that are scrolled out of sight */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
   margin-bottom: 2px;
   background: transparent;
   border: none;

@@ -1,5 +1,5 @@
 /** Manifest types for cards and suites. Pure data; no Electron, no React. */
-export const SUITE_GROUPS = ['full-control', 'website-scrapers', 'domains-scrapper', 'jobportals-scrapper', 'leads-scrapper', 'automation-flows'] as const
+export const SUITE_GROUPS = ['full-control', 'website-scrapers', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'automation-flows'] as const
 export type SuiteGroup = (typeof SUITE_GROUPS)[number]
 
 export const SUITE_PROVIDES = [

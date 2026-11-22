@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createNaukriAgent, applyCandidates, DEFAULT_SETTINGS } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/naukri'
+import { createNaukriAgent, applyCandidates, DEFAULT_SETTINGS } from '../../src/All-Scrapping/jobs-scrapper/naukri'
 import type { NaukriJobView, NaukriPerson, NaukriSettings, NaukriState } from '../../src/shared/ipc-contract'
 
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/j', postedText: 'Just now', salaryText: null, snippet: 'About', firstSeen: '', lastSeen: '', score: 80, reasons: ['Title has python'], appliedAt: null, ...o })

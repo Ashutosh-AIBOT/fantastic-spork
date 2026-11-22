@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process'
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { resumeFromFile, type ResumeText } from '../../All-Scrapping/suites-collection/jobportals-scrapper/naukri'
+import { resumeFromFile, type ResumeText } from '../../All-Scrapping/jobs-scrapper/naukri'
 import { log } from '../logging'
 
 const run = promisify(execFile)

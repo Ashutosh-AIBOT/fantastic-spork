@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { NaukriAgentPanel, NaukriControlPanel, NaukriJobsPage, NaukriRailStats, filterJobs, DEFAULT_FILTER } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/naukri/renderer'
+import { NaukriAgentPanel, NaukriControlPanel, NaukriJobsPage, NaukriRailStats, filterJobs, DEFAULT_FILTER } from '../../src/All-Scrapping/jobs-scrapper/naukri/renderer'
 import type { NaukriJobView, NaukriState } from '../../src/shared/ipc-contract'
-import { DEFAULT_SETTINGS } from '../../src/All-Scrapping/suites-collection/jobportals-scrapper/naukri'
+import { DEFAULT_SETTINGS } from '../../src/All-Scrapping/jobs-scrapper/naukri'
 
 const NOW = new Date().toISOString()
 const job = (o: Partial<NaukriJobView>): NaukriJobView => ({ key: o.title ?? 'k', title: 'x', company: 'Acme', location: 'Pune', remote: false, experience: '0-2 Yrs', skills: ['Python'], url: 'https://www.naukri.com/job-1', postedText: 'Just now', salaryText: null, snippet: '', firstSeen: NOW, lastSeen: NOW, score: 70, reasons: ['Title has python'], appliedAt: null, ...o })

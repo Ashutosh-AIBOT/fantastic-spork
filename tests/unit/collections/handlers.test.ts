@@ -32,7 +32,7 @@ describe('powers', () => {
     expect(r.value.powers.filter((p) => p.group === 'world-leaders')).toHaveLength(23)
     expect(new Set(r.value.powers.map((p) => p.state))).toEqual(new Set(['not-added']))
     expect(r.value.powers.find((p) => p.id === 'domain-001')).toMatchObject({ name: 'Astronomy and cosmos', group: 'domains', count: 155 })
-    expect(Object.fromEntries(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders').map((p) => [p.id, p.group]))).toEqual({ slack: 'full-control', teams: 'full-control', whatsapp: 'full-control', agentwork: 'full-control', naukri: 'jobportals-scrapper' })
+    expect(Object.fromEntries(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders').map((p) => [p.id, p.group]))).toEqual({ slack: 'full-control', teams: 'full-control', whatsapp: 'full-control', agentwork: 'full-control', naukri: 'jobs-scrapper' })
   })
   it('switching a power on gates the card, shows the state, and tells the agents to follow', async () => {
     const { h, changed } = setup()

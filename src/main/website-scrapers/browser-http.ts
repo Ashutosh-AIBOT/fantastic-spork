@@ -2,7 +2,7 @@ import { viewSandbox } from '../chromium-switches'
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { BrowserWindow, session } from 'electron'
-import { detectChallenge } from '../../All-Scrapping/suites-collection/jobportals-scrapper/shared-jobportal'
+import { detectChallenge } from '../../All-Scrapping/jobs-scrapper/shared-jobportal'
 import type { PoliteHttp } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CHROME_USER_AGENT } from '../profiles/session-partition'
 

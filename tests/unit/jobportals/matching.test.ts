@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pickResume, rankJobs, resumeFromFile, scoreJob, experienceRange, type JobItem, type MatchProfile } from '../../../src/All-Scrapping/suites-collection/jobportals-scrapper/shared-jobportal'
+import { pickResume, rankJobs, resumeFromFile, scoreJob, experienceRange, type JobItem, type MatchProfile } from '../../../src/All-Scrapping/jobs-scrapper/shared-jobportal'
 
 const job = (o: Partial<JobItem>): JobItem => ({ title: 'x', url: 'u', publishedAt: null, snippet: '', sourceId: 'n', siteId: 'n', hash: o.title ?? 'h', fetchedAt: '', company: 'c', location: 'Pune', remote: false, salaryText: null, postedAt: null, applyUrl: 'u', ...o })
 const me: MatchProfile = { wanted: ['python', 'machine learning', 'genai'], skills: ['Python', 'SQL', 'LangChain'], experienceYears: 2, locations: ['pune', 'bangalore'], remoteOk: true }

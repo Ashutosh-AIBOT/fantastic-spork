@@ -1,6 +1,6 @@
 import { createElement, type ComponentType } from 'react'
 import { SiteAgent } from '../../../All-Scrapping/tester-website-scrapers/website-control/renderer'
-import { NaukriAgentPanel, NaukriRailStats } from '../../../All-Scrapping/suites-collection/jobportals-scrapper/naukri/renderer'
+import { NaukriAgentPanel, NaukriRailStats } from '../../../All-Scrapping/jobs-scrapper/naukri/renderer'
 
 /**
  * Pieces a suite adds around its website tab, by suite id (the tab id of the suite's site):

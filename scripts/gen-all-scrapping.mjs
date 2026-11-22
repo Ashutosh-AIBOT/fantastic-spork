@@ -109,7 +109,8 @@ export const isDomainGroup = (p) => p[0] === 'domains-scrapper' && /^\d{2}-/.tes
 /** The power a folder switches on, if any: a suite folder (its id is the folder name), a domain (`domain-NNN`) or a field of leaders (`leaders-<field>`). */
 function powerOf(rel) {
   const p = rel.split('/')
-  if (p[0] === 'suites-collection' && p.length === 3 && (p[1] === 'full-control' || (p[1] === 'jobportals-scrapper' && p[2] === 'naukri'))) return p[2]
+  if (p[0] === 'suites-collection' && p.length === 3 && p[1] === 'full-control') return p[2]
+  if (p[0] === 'jobs-scrapper' && p.length === 2 && p[1] === 'naukri') return p[1] // the Naukri suite lives in the jobs scrapper, a section of its own
   if (isDomainGroup(p) && p.length === 3) return `domain-${p[2].slice(0, 3)}`
   if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`
   return undefined
@@ -139,7 +140,7 @@ export function scanTree(dir = ALL, rel = '') {
   const files = entries.filter((e) => e.isFile() && !GENERATED.has(e.name)).map((e) => e.name).sort()
   if (files.length && !leafData && !isItem) node.f = files
   else if (isDomainGroup(p) && p.length === 3 && files.includes('websites.json')) node.f = ['websites.json'] // the one file of a domain: every website with its links
-  const ORDER = ['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies']
+  const ORDER = ['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies']
   // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
   const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
   const rank = (x) => (rel === '' ? ORDER.indexOf(x) : rel === 'world-leaders' ? (PIN.includes(x) ? PIN.indexOf(x) : PIN.length) : 0)

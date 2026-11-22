@@ -8,7 +8,7 @@ import { currentDoors } from './gen-website-scrapers.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const KIT = 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
-const BASE = { source: 'src/All-Scrapping/domains-scrapper/sites', job: 'src/All-Scrapping/suites-collection/jobportals-scrapper/sites' }
+const BASE = { source: 'src/All-Scrapping/domains-scrapper/sites', job: 'src/All-Scrapping/jobs-scrapper/sites' }
 const DOOR_UP = '../../../../tester-website-scrapers/shared-website-scraper'
 const camel = (id) => id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
 

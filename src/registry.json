@@ -38,7 +38,7 @@
     "full-control/teams",
     "full-control/agentwork",
     "domains-scrapper/domain-engine",
-    "jobportals-scrapper/job-engine",
-    "jobportals-scrapper/naukri"
+    "jobs-scrapper/job-engine",
+    "jobs-scrapper/naukri"
   ]
 }

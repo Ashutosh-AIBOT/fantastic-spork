@@ -2,15 +2,15 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { BrowserWindow } from 'electron'
 import { dirname, join } from 'node:path'
 import { IpcChannels, type NaukriResult } from '../../shared/ipc-contract'
-import { parseSearch } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
+import { parseSearch } from '../../All-Scrapping/jobs-scrapper/job-engine'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { createApplyController } from './apply-controller'
 import { readResumes } from './resume-files'
 import { createBrowserHttp, partitionForTab } from '../website-scrapers'
-import type { Draft } from '../../All-Scrapping/suites-collection/jobportals-scrapper/naukri'
-import { createAutoRunner, createNaukriAgent, createNaukriService, createPersonStore, type ChatMessage, type NaukriService } from '../../All-Scrapping/suites-collection/jobportals-scrapper/naukri'
+import type { Draft } from '../../All-Scrapping/jobs-scrapper/naukri'
+import { createAutoRunner, createNaukriAgent, createNaukriService, createPersonStore, type ChatMessage, type NaukriService } from '../../All-Scrapping/jobs-scrapper/naukri'
 
 const reply = async <T>(fn: () => Promise<T>): Promise<NaukriResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }

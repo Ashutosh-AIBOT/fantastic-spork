@@ -88,17 +88,17 @@ describe('Add Power page', () => {
       { id: 'domain-002', name: 'Space exploration and aerospace', icon: '🌐', group: 'domains', state: 'added', count: 120, section: 'Universe and the Physical World' },
       { id: 'leaders-ai-leaders', name: 'AI Leaders', icon: '🌍', group: 'world-leaders', state: 'not-added', count: 30 }
     ]
-    const naukri = { id: 'naukri', name: 'Naukri', icon: '💼', group: 'jobportals-scrapper', state: 'not-added' }
+    const naukri = { id: 'naukri', name: 'Naukri', icon: '💼', group: 'jobs-scrapper', state: 'not-added' }
     const all = (states: Record<string, string> = {}) => ({ ok: true, value: { projectId: 'p1', gated: true, powers: [...rows(states), naukri, ...catalog] } })
     const open = async () => { powersList.mockResolvedValue(all()); render(<AddPowerPage project={project} />); await screen.findByTestId('power-slack') }
     const tree = () => screen.getByRole('tree')
     const select = (name: string) => fireEvent.click(within(tree()).getByText(name))
 
-    it('shows All-Scrapping at the top, then its six folders in the sidebar, in order', async () => {
+    it('shows All-Scrapping at the top, then its eight folders in the sidebar, in order', async () => {
       await open()
       expect(screen.getByTestId('all-scrapping-banner').textContent).toMatch(/All-Scrapping/); expect(screen.getByTestId('all-scrapping-banner').textContent).toMatch(/\d+ of \d+ powers on/)
       const top = [...tree().querySelectorAll(':scope > li > ul > li > .powers-node .powers-group-title')].map((n) => n.textContent)
-      expect(top).toEqual(['suites-collection', 'domains-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
+      expect(top).toEqual(['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
     })
     it('opens on suites-collection / full-control and lists the four suites with switches, the folders inside the suite are not powers', async () => {
       await open()
@@ -106,11 +106,11 @@ describe('Add Power page', () => {
       expect(screen.getAllByRole('switch')).toHaveLength(4)
       expect(within(tree()).getByText('slack')).toBeTruthy()
     })
-    it('shows the real folders of suites-collection and Naukri only under jobportals-scrapper', async () => {
+    it('shows the real folders of suites-collection and Naukri only under jobs-scrapper', async () => {
       await open(); select('suites-collection')
       const inside = [...screen.getByTestId('folder-view').querySelectorAll('.powers-folder .powers-open b')].map((n) => n.textContent)
-      expect(inside).toEqual(['_template', 'automation-flows', 'full-control', 'jobportals-scrapper', 'leads-scrapper'])
-      select('jobportals-scrapper'); expect(screen.getByTestId('power-naukri')).toBeTruthy(); expect(screen.queryByTestId('power-slack')).toBeNull()
+      expect(inside).toEqual(['_template', 'automation-flows', 'full-control'])
+      select('jobs-scrapper'); expect(screen.getByTestId('power-naukri')).toBeTruthy(); expect(screen.queryByTestId('power-slack')).toBeNull()
       fireEvent.click(screen.getByLabelText('Naukri power')); expect(powersSet).toHaveBeenCalledWith({ projectId: 'p1', suiteId: 'naukri', enabled: true })
     })
     it('a suite is one item: its page has its switch and what it is for, and no files or main, renderer, shared folders', async () => {

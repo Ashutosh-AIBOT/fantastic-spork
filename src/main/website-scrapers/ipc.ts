@@ -3,7 +3,7 @@ import {
   PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
   type PoliteHttp, type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
-import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/suites-collection/jobportals-scrapper/job-engine'
+import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/jobs-scrapper/job-engine'
 import { CUSTOM_SITES as sourceSites } from '../../All-Scrapping/domains-scrapper/domain-engine'
 import { rowMetaOf, scopeIndex, siteFacts } from '../collections/scraping-handlers'
 import { askSite, type SiteChat } from './ask'

@@ -7,7 +7,7 @@
     "allowed": [
       "website-scrapers/*",
       "domains-scrapper/*",
-      "jobportals-scrapper/*",
+      "jobs-scrapper/*",
       "automation-flows/*"
     ]
   },

@@ -12,7 +12,6 @@ import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 import { cardLabel } from '../../../shared/card-label'
-import { PagedRows } from '../../../renderer/src/components/PagedRows'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
   onNewProject?: () => void
@@ -56,6 +55,7 @@ export function BasicSidebarProjectTree({
   const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
   const setBasicNavigation = useDashboardStore((s) => s.setBasicNavigation)
   const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id); const profileId = useProfileStore((s) => s.activeProfileId)
+
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({})
   const siteTabs = useWebsiteTabs([cosmicSelectedCardId ?? '', ...Object.keys(expandedProjects).filter((k) => expandedProjects[k])])
   const [cardActionTarget, setCardActionTarget] = useState<DashboardProject | null>(null)
@@ -68,6 +68,7 @@ export function BasicSidebarProjectTree({
 
   const pinnedOrder = snapshot?.pinnedOrder ?? []
 
+  const profileById = useMemo(() => new Map(profiles.map((p) => [p.id, p])), [profiles]) // one lookup table: the list has thousands of cards
   const activeProjects = useMemo(() => {
     if (!snapshot) return []
     const uncompleted = snapshot.projects.filter(
@@ -82,7 +83,6 @@ export function BasicSidebarProjectTree({
       const bPinnedIndex = pinnedOrder.indexOf(b.project.id)
       const aIsPinned = aPinnedIndex !== -1
       const bIsPinned = bPinnedIndex !== -1
-
       if (aIsPinned && bIsPinned) {
         return aPinnedIndex - bPinnedIndex
       }
@@ -195,13 +195,13 @@ export function BasicSidebarProjectTree({
           No projects yet.
         </div>
       ) : (
-        <PagedRows items={activeProjects} from="first" pageSize={60}>{(entry) => {
+        activeProjects.map((entry) => {
           const project = entry.project
           const projectId = project.id
           const isSelectedProject = cosmicSelectedCardId === projectId
           const isOpen = expandedProjects[projectId] ?? isSelectedProject
           const projectName = cardLabel(project) || 'Untitled Project'
-          const profile = profiles.find((p) => p.id === project.profileId)
+          const profile = profileById.get(project.profileId)
           const isPinned = pinnedOrder.includes(projectId)
 
           return (
@@ -420,7 +420,7 @@ export function BasicSidebarProjectTree({
               )}
             </div>
           )
-        }}</PagedRows>
+        })
       )}
 
       <CardRemoveOrDeleteModal

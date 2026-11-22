@@ -1,0 +1,11 @@
+{
+  "id": "job-scrapers",
+  "group": "jobs-scrapper",
+  "name": "Job Portal Scrapers",
+  "version": "1.0.0",
+  "icon": "💼",
+  "urlPatterns": [{ "host": "job-engine.cosmic.local" }],
+  "provides": ["observability", "control-page", "logs", "permissions", "health"],
+  "permissions": ["read-pages"],
+  "needsLogin": false
+}

@@ -15,10 +15,10 @@ const LEGACY_FILE = join(__dirname, 'collections-legacy.json')
 const legacy: Record<string, number> = existsSync(LEGACY_FILE) ? JSON.parse(readFileSync(LEGACY_FILE, 'utf8')) : {}
 const sizeOf = (f: string): number => countLines(readText(f))
 const rootFiles = (): string[] => ROOTS.flatMap((r) => walk(join(SRC_ROOT, r), (n) => /\.(ts|tsx|css)$/.test(n)))
-const ROOTS = ['cards-collection', 'All-Scrapping/suites-collection', 'All-Scrapping/domains-scrapper', 'All-Scrapping/tester-website-scrapers', 'All-Scrapping/world-leaders', 'xomni', 'components']
+const ROOTS = ['cards-collection', 'All-Scrapping/suites-collection', 'All-Scrapping/domains-scrapper', 'All-Scrapping/jobs-scrapper', 'All-Scrapping/leads-scrapper', 'All-Scrapping/tester-website-scrapers', 'All-Scrapping/world-leaders', 'xomni', 'components']
 const ALL = join(SRC_ROOT, 'All-Scrapping')
 /** Registry names are `<group>/<folder>`. Two of the old groups are sections of their own now: the domains scrapper and the website scrapers (folder `tester-website-scrapers`). */
-const SECTIONS: Array<[string, string]> = [['domains-scrapper', 'domains-scrapper'], ['website-scrapers', 'tester-website-scrapers']]
+const SECTIONS: Array<[string, string]> = [['domains-scrapper', 'domains-scrapper'], ['jobs-scrapper', 'jobs-scrapper'], ['leads-scrapper', 'leads-scrapper'], ['website-scrapers', 'tester-website-scrapers']]
 const keyOf = (abs: string): string | null => {
   const rel = relative(ALL, abs).split(sep)
   if (rel[0] === 'suites-collection') return rel.slice(1).join('/')
@@ -46,8 +46,8 @@ const registry = json<CollectionRegistry>(join(SRC_ROOT, 'registry.json'))
  * still obey the 120-line rule; only the "must be a registered suite" and sibling-import
  * checks are relaxed, and only for the exact paths below.
  */
-const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobportals-scrapper', 'leads-scrapper']
-const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/website-control', 'jobportals-scrapper/shared-jobportal', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
+const SCRAPER_GROUPS = ['website-scrapers', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper']
+const SCRAPER_SUPPORT = ['website-scrapers/shared-website-scraper', 'website-scrapers/website-control', 'jobs-scrapper/shared-jobportal', ...SCRAPER_GROUPS.map((g) => `${g}/sites`)]
 const isScraperSupport = (p: string): boolean =>
   SCRAPER_SUPPORT.some((s) => p === s || p.startsWith(s + '/')) || /^domains-scrapper\/\d{2}-/.test(p) // the group folders of the 100 domains (data, not suites)
 
@@ -125,11 +125,11 @@ describe('isolation between siblings', () => {
           (SCRAPER_GROUPS.some((g) => mine === `${g}/sites`) && theirs === KIT) ||
           // an engine loads the sites of its own group
           (mine === 'domains-scrapper/domain-engine' && theirs === 'domains-scrapper/sites') ||
-          (mine === 'jobportals-scrapper/job-engine' && theirs === 'jobportals-scrapper/sites') ||
+          (mine === 'jobs-scrapper/job-engine' && theirs === 'jobs-scrapper/sites') ||
           // the job framework uses the kit; every job-portal suite uses the framework and the kit; the engine loads the portal suites of its group
-          (mine === 'jobportals-scrapper/shared-jobportal' && theirs === KIT) ||
-          (mine.startsWith('jobportals-scrapper/') && !['jobportals-scrapper/job-engine', 'jobportals-scrapper/sites'].includes(mine) && (theirs === KIT || theirs === 'jobportals-scrapper/shared-jobportal')) ||
-          (mine === 'jobportals-scrapper/job-engine' && Boolean(theirs?.startsWith('jobportals-scrapper/')))
+          (mine === 'jobs-scrapper/shared-jobportal' && theirs === KIT) ||
+          (mine.startsWith('jobs-scrapper/') && !['jobs-scrapper/job-engine', 'jobs-scrapper/sites'].includes(mine) && (theirs === KIT || theirs === 'jobs-scrapper/shared-jobportal')) ||
+          (mine === 'jobs-scrapper/job-engine' && Boolean(theirs?.startsWith('jobs-scrapper/')))
         if (theirs && theirs !== mine && !viaIndex && !scraperAllowed) {
           found.push(`${relative(SRC_ROOT, file)} -> ${spec}`)
         }
