@@ -23488,6 +23488,150 @@
       },
       "note": "Official Wikimedia page-views API"
     },
+    "ld-freelancer-com": {
+      "note": "New projects with their budget (public projects API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-freelancer-com-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-upwork-links": {
+      "reason": "Not read: Upwork shows a human check and its terms forbid scraping"
+    },
+    "ld-fiverr-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-peopleperhour-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-guru-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
+    "ld-toptal-links": {
+      "reason": "Not read: clients are matched after an application"
+    },
+    "ld-hacker-news-freelancer-seeking-freelancer": {
+      "note": "The monthly thread where people post work they need done (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-freelancer-seeking-freelancer-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-hacker-news-who-wants-to-be-hired": {
+      "note": "The monthly thread where people offer their work (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-who-wants-to-be-hired-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-linkedin-posts-links": {
+      "reason": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login"
+    },
+    "ld-x-twitter-posts-links": {
+      "reason": "Not read: X forbids automated reading"
+    },
+    "ld-reddit-r-forhire-links": {
+      "reason": "Not read: Reddit's robots.txt forbids automated reading"
+    },
+    "ld-github-issues-labelled-bounty": {
+      "note": "Open issues with a bounty label, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-bounty-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-github-issues-labelled-paid": {
+      "note": "Open issues labelled paid, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-paid-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-algora-links": {
+      "reason": "Not read: the bounty pages are drawn by scripts"
+    },
+    "ld-techcrunch-startups": {
+      "note": "Startup news and funding rounds",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://techcrunch.com/category/startups/feed/"
+    },
+    "ld-techcrunch-startups-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-crunchbase-news": {
+      "note": "Funding rounds and launches",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://news.crunchbase.com/feed/"
+    },
+    "ld-crunchbase-news-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-yourstory": {
+      "note": "Indian startup news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://yourstory.com/feed"
+    },
+    "ld-yourstory-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-inc42": {
+      "note": "Indian startup funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://inc42.com/feed/"
+    },
+    "ld-inc42-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-hacker-news-show-hn": {
+      "note": "New products shown by their makers (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-show-hn-links": {
+      "reason": "Link only: open it in your browser."
+    },
+    "ld-product-hunt-links": {
+      "reason": "Not read: shows a human check to automated requests"
+    },
     "jb-remote-ok": {
       "note": "Remote jobs, newest first (official API)",
       "schedule": {
@@ -23500,12 +23644,13 @@
       "reason": "Link only: open it in your browser."
     },
     "jb-remotive": {
-      "note": "Remote jobs by category (public API)",
+      "note": "Remote jobs by category (RSS feed; Remotive's robots.txt forbids its API)",
       "schedule": {
         "timesPerDay": 24,
         "windowStartHour": 0,
         "windowEndHour": 24
-      }
+      },
+      "feedUrl": "https://remotive.com/remote-jobs/feed"
     },
     "jb-remotive-links": {
       "reason": "Link only: open it in your browser."
@@ -23890,150 +24035,6 @@
       "reason": "Not read: needs a login"
     },
     "jb-shine-links": {
-      "reason": "Not read: shows a human check to automated requests"
-    },
-    "ld-freelancer-com": {
-      "note": "New projects with their budget (public projects API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-freelancer-com-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-upwork-links": {
-      "reason": "Not read: Upwork shows a human check and its terms forbid scraping"
-    },
-    "ld-fiverr-links": {
-      "reason": "Not read: shows a human check to automated requests"
-    },
-    "ld-peopleperhour-links": {
-      "reason": "Not read: shows a human check to automated requests"
-    },
-    "ld-guru-links": {
-      "reason": "Not read: shows a human check to automated requests"
-    },
-    "ld-toptal-links": {
-      "reason": "Not read: clients are matched after an application"
-    },
-    "ld-hacker-news-freelancer-seeking-freelancer": {
-      "note": "The monthly thread where people post work they need done (Hacker News API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-hacker-news-freelancer-seeking-freelancer-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-hacker-news-who-wants-to-be-hired": {
-      "note": "The monthly thread where people offer their work (Hacker News API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-hacker-news-who-wants-to-be-hired-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-linkedin-posts-links": {
-      "reason": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login"
-    },
-    "ld-x-twitter-posts-links": {
-      "reason": "Not read: X forbids automated reading"
-    },
-    "ld-reddit-r-forhire-links": {
-      "reason": "Not read: Reddit's robots.txt forbids automated reading"
-    },
-    "ld-github-issues-labelled-bounty": {
-      "note": "Open issues with a bounty label, newest first (GitHub API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-github-issues-labelled-bounty-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-github-issues-labelled-paid": {
-      "note": "Open issues labelled paid, newest first (GitHub API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-github-issues-labelled-paid-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-algora-links": {
-      "reason": "Not read: the bounty pages are drawn by scripts"
-    },
-    "ld-techcrunch-startups": {
-      "note": "Startup news and funding rounds",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://techcrunch.com/category/startups/feed/"
-    },
-    "ld-techcrunch-startups-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-crunchbase-news": {
-      "note": "Funding rounds and launches",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://news.crunchbase.com/feed/"
-    },
-    "ld-crunchbase-news-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-yourstory": {
-      "note": "Indian startup news and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://yourstory.com/feed"
-    },
-    "ld-yourstory-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-inc42": {
-      "note": "Indian startup funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://inc42.com/feed/"
-    },
-    "ld-inc42-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-hacker-news-show-hn": {
-      "note": "New products shown by their makers (Hacker News API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-hacker-news-show-hn-links": {
-      "reason": "Link only: open it in your browser."
-    },
-    "ld-product-hunt-links": {
       "reason": "Not read: shows a human check to automated requests"
     }
   }

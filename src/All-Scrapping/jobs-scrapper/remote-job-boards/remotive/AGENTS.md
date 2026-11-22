@@ -1,6 +1,6 @@
 # Remotive
 
-**Purpose:** Remotive: Remote jobs by category (public API).
+**Purpose:** Remotive: Remote jobs by category (RSS feed; Remotive's robots.txt forbids its API).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

@@ -14,6 +14,5 @@ export function jobLoader(id: string): (() => Promise<unknown>) | undefined {
   const slug = slugOf(id); const site = slug ? jobSites()[slug] : undefined; const ref = site?.ref
   if (!ref || site?.kind === 'link' || /^https?:/.test(ref)) return undefined
   if (/^(greenhouse|lever|ashby):/.test(ref)) return () => import('./boards')
-  if (ref === 'remotive') return () => import('./remotive')
   return CUSTOM_SITES[ref]
 }

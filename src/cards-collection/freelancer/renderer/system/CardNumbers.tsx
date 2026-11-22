@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import type { ScopeApi } from '../add-power/scope-api'
 import { DayFilter, todayKey } from './DayFilter'
 import { StoredTable } from '../../../../All-Scrapping/tester-website-scrapers/website-control/renderer/StoredTable'
+import { NewestBoard } from './NewestBoard'
 import { ReadAllNow } from './ReadAllNow'
 import { ScheduleBar } from './ScheduleBar'
 import { SiteTiles, tilesOf } from './SiteTiles'
@@ -42,6 +43,7 @@ export function CardNumbers({ api, domain, projectName, version }: { api: ScopeA
       <DayFilter day={day} days={days} onDay={setDay} />
       <h4 style={{ margin: '4px 0 10px' }} data-testid="trending-title">{domain === 0 ? '🔥' : '🗞️'} {day === todayKey() ? (domain === 0 ? 'What is trending now' : 'The newest') : `${domain === 0 ? 'What was trending on' : 'What was found on'} ${day}`} · {projectName.split(' · ').slice(1).join(' · ') || projectName}</h4>
       {Object.keys(items).length === 0 ? <p className="powers-empty" data-testid="nothing-that-day">{day === todayKey() ? 'Nothing has been read today yet. Press Read all now, or set “Reads by itself” above.' : 'Nothing was read on this day.'}</p> : null}
+      <NewestBoard items={items} names={names} />
       <TimelineBoard hosts={readable} version={n.total} />
       <TrendingBoards items={items} names={names} />
       <SiteTiles tiles={tiles} stats={n.stats} items={items} projectName={projectName} onRun={(h) => void window.api.websiteScrapers.readNow([h])} />

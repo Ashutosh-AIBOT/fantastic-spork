@@ -8,7 +8,7 @@ const S = (rows) => rows.trim().split('\n').map((r) => { const [name, url, kind,
 export const JOB_WORKSPACES = [
   { key: 'remote-job-boards', title: 'Remote Job Boards', about: 'Boards that list only remote work, read through their public APIs and feeds.', sites: S(`
 Remote OK | https://remoteok.com/ | api | remoteok | Remote jobs, newest first (official API)
-Remotive | https://remotive.com/ | api | remotive | Remote jobs by category (public API)
+Remotive | https://remotive.com/ | feed | https://remotive.com/remote-jobs/feed | Remote jobs by category (RSS feed; Remotive's robots.txt forbids its API)
 We Work Remotely | https://weworkremotely.com/ | feed | weworkremotely | Remote jobs (RSS feed)
 Himalayas | https://himalayas.app/jobs | api | himalayas | Remote jobs with pay and timezone (public API)
 Jobicy | https://jobicy.com/ | api | jobicy | Remote jobs (public API)

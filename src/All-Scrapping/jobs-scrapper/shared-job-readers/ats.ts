@@ -29,7 +29,7 @@ export const toItem = (r: JobRow, siteId: string, sourceId: string, stamp: strin
 /** One company's open roles, the newest 100 first. `ref` is `<board>:<company>` (for example `greenhouse:stripe`). */
 export async function readBoard(http: PoliteHttp, ref: string, siteId: string, sourceId: string, now: () => number): Promise<ScrapeItem[] | { items: ScrapeItem[]; blocked?: string }> {
   const [kind, company] = ref.split(':') as [BoardKind, string]; if (!API[kind] || !company) return []
-  const res = await http.get(API[kind](company), { timeoutMs: 20_000 })
+  const res = await http.get(API[kind](company), { timeoutMs: 25_000, maxBytes: 5_000_000 })
   if (res.status === 403 || res.status === 429) return { items: [], blocked: `${kind} answered ${res.status}.` }
   if (res.status >= 400) return []
   const stamp = new Date(now()).toISOString()

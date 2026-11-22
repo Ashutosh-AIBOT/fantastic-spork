@@ -1067957,6 +1067957,486 @@
         "error": null
       }
     ],
+    "ld-freelancer-com": [
+      {
+        "id": "ld-freelancer-com-4000-1",
+        "name": "Freelancer.com: latest leads",
+        "url": "https://www.freelancer.com/jobs/",
+        "use": "New projects with their budget (public projects API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-freelancer-com-links": [
+      {
+        "id": "ld-freelancer-com-links-4000-2",
+        "name": "Freelancer.com: website and links",
+        "url": "https://www.freelancer.com/jobs/",
+        "use": "Open Freelancer.com in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-upwork-links": [
+      {
+        "id": "ld-upwork-links-4001-2",
+        "name": "Upwork: website and links",
+        "url": "https://www.upwork.com/nx/search/jobs/",
+        "use": "Not read: Upwork shows a human check and its terms forbid scraping",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-fiverr-links": [
+      {
+        "id": "ld-fiverr-links-4002-2",
+        "name": "Fiverr: website and links",
+        "url": "https://www.fiverr.com/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-peopleperhour-links": [
+      {
+        "id": "ld-peopleperhour-links-4003-2",
+        "name": "PeoplePerHour: website and links",
+        "url": "https://www.peopleperhour.com/freelance-jobs",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-guru-links": [
+      {
+        "id": "ld-guru-links-4004-2",
+        "name": "Guru: website and links",
+        "url": "https://www.guru.com/d/jobs/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-toptal-links": [
+      {
+        "id": "ld-toptal-links-4005-2",
+        "name": "Toptal: website and links",
+        "url": "https://www.toptal.com/",
+        "use": "Not read: clients are matched after an application",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-freelancer-seeking-freelancer": [
+      {
+        "id": "ld-hacker-news-freelancer-seeking-freelancer-4006-1",
+        "name": "Hacker News: Freelancer? Seeking freelancer?: latest leads",
+        "url": "https://news.ycombinator.com/",
+        "use": "The monthly thread where people post work they need done (Hacker News API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-freelancer-seeking-freelancer-links": [
+      {
+        "id": "ld-hacker-news-freelancer-seeking-freelancer-links-4006-2",
+        "name": "Hacker News: Freelancer? Seeking freelancer?: website and links",
+        "url": "https://news.ycombinator.com/",
+        "use": "Open Hacker News: Freelancer? Seeking freelancer? in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-who-wants-to-be-hired": [
+      {
+        "id": "ld-hacker-news-who-wants-to-be-hired-4007-1",
+        "name": "Hacker News: Who wants to be hired?: latest leads",
+        "url": "https://news.ycombinator.com/",
+        "use": "The monthly thread where people offer their work (Hacker News API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-who-wants-to-be-hired-links": [
+      {
+        "id": "ld-hacker-news-who-wants-to-be-hired-links-4007-2",
+        "name": "Hacker News: Who wants to be hired?: website and links",
+        "url": "https://news.ycombinator.com/",
+        "use": "Open Hacker News: Who wants to be hired? in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-linkedin-posts-links": [
+      {
+        "id": "ld-linkedin-posts-links-4008-2",
+        "name": "LinkedIn posts: website and links",
+        "url": "https://www.linkedin.com/feed/",
+        "use": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-x-twitter-posts-links": [
+      {
+        "id": "ld-x-twitter-posts-links-4009-2",
+        "name": "X (Twitter) posts: website and links",
+        "url": "https://x.com/search?q=hiring%20freelancer",
+        "use": "Not read: X forbids automated reading",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-reddit-r-forhire-links": [
+      {
+        "id": "ld-reddit-r-forhire-links-4010-2",
+        "name": "Reddit: r/forhire: website and links",
+        "url": "https://www.reddit.com/r/forhire/",
+        "use": "Not read: Reddit's robots.txt forbids automated reading",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-bounty": [
+      {
+        "id": "ld-github-issues-labelled-bounty-4011-1",
+        "name": "GitHub: issues labelled bounty: latest leads",
+        "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+        "use": "Open issues with a bounty label, newest first (GitHub API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-bounty-links": [
+      {
+        "id": "ld-github-issues-labelled-bounty-links-4011-2",
+        "name": "GitHub: issues labelled bounty: website and links",
+        "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
+        "use": "Open GitHub: issues labelled bounty in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-paid": [
+      {
+        "id": "ld-github-issues-labelled-paid-4012-1",
+        "name": "GitHub: issues labelled paid: latest leads",
+        "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+        "use": "Open issues labelled paid, newest first (GitHub API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-github-issues-labelled-paid-links": [
+      {
+        "id": "ld-github-issues-labelled-paid-links-4012-2",
+        "name": "GitHub: issues labelled paid: website and links",
+        "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+        "use": "Open GitHub: issues labelled paid in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-algora-links": [
+      {
+        "id": "ld-algora-links-4013-2",
+        "name": "Algora: website and links",
+        "url": "https://algora.io/bounties",
+        "use": "Not read: the bounty pages are drawn by scripts",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-techcrunch-startups": [
+      {
+        "id": "ld-techcrunch-startups-4014-1",
+        "name": "TechCrunch: Startups: latest leads",
+        "url": "https://techcrunch.com/category/startups/",
+        "use": "Startup news and funding rounds",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-techcrunch-startups-links": [
+      {
+        "id": "ld-techcrunch-startups-links-4014-2",
+        "name": "TechCrunch: Startups: website and links",
+        "url": "https://techcrunch.com/category/startups/",
+        "use": "Open TechCrunch: Startups in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-crunchbase-news": [
+      {
+        "id": "ld-crunchbase-news-4015-1",
+        "name": "Crunchbase News: latest leads",
+        "url": "https://news.crunchbase.com/",
+        "use": "Funding rounds and launches",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-crunchbase-news-links": [
+      {
+        "id": "ld-crunchbase-news-links-4015-2",
+        "name": "Crunchbase News: website and links",
+        "url": "https://news.crunchbase.com/",
+        "use": "Open Crunchbase News in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-yourstory": [
+      {
+        "id": "ld-yourstory-4016-1",
+        "name": "YourStory: latest leads",
+        "url": "https://yourstory.com/",
+        "use": "Indian startup news and funding",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-yourstory-links": [
+      {
+        "id": "ld-yourstory-links-4016-2",
+        "name": "YourStory: website and links",
+        "url": "https://yourstory.com/",
+        "use": "Open YourStory in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-inc42": [
+      {
+        "id": "ld-inc42-4017-1",
+        "name": "Inc42: latest leads",
+        "url": "https://inc42.com/",
+        "use": "Indian startup funding",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "📰 Feed",
+        "india": false,
+        "methodHint": "feed",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-inc42-links": [
+      {
+        "id": "ld-inc42-links-4017-2",
+        "name": "Inc42: website and links",
+        "url": "https://inc42.com/",
+        "use": "Open Inc42 in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-show-hn": [
+      {
+        "id": "ld-hacker-news-show-hn-4018-1",
+        "name": "Hacker News: Show HN: latest leads",
+        "url": "https://news.ycombinator.com/show",
+        "use": "New products shown by their makers (Hacker News API)",
+        "section": "1. Latest leads",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-hacker-news-show-hn-links": [
+      {
+        "id": "ld-hacker-news-show-hn-links-4018-2",
+        "name": "Hacker News: Show HN: website and links",
+        "url": "https://news.ycombinator.com/show",
+        "use": "Open Hacker News: Show HN in your browser",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
+    "ld-product-hunt-links": [
+      {
+        "id": "ld-product-hunt-links-4019-2",
+        "name": "Product Hunt: website and links",
+        "url": "https://www.producthunt.com/",
+        "use": "Not read: shows a human check to automated requests",
+        "section": "2. Website and links",
+        "sectionKind": "leads",
+        "sourceType": "🔌 API",
+        "india": false,
+        "methodHint": "api",
+        "rung": null,
+        "lastRunAt": null,
+        "error": null
+      }
+    ],
     "jb-remote-ok": [
       {
         "id": "jb-remote-ok-3000-1",
@@ -1067994,12 +1068474,12 @@
         "id": "jb-remotive-3001-1",
         "name": "Remotive: latest jobs",
         "url": "https://remotive.com/",
-        "use": "Remote jobs by category (public API)",
+        "use": "Remote jobs by category (RSS feed; Remotive's robots.txt forbids its API)",
         "section": "1. Latest jobs",
         "sectionKind": "jobs",
-        "sourceType": "🔌 API",
+        "sourceType": "📰 Feed",
         "india": false,
-        "methodHint": "api",
+        "methodHint": "feed",
         "rung": null,
         "lastRunAt": null,
         "error": null
@@ -1069197,486 +1069677,6 @@
         "use": "Not read: shows a human check to automated requests",
         "section": "2. Website and links",
         "sectionKind": "jobs",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-freelancer-com": [
-      {
-        "id": "ld-freelancer-com-4000-1",
-        "name": "Freelancer.com: latest leads",
-        "url": "https://www.freelancer.com/jobs/",
-        "use": "New projects with their budget (public projects API)",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-freelancer-com-links": [
-      {
-        "id": "ld-freelancer-com-links-4000-2",
-        "name": "Freelancer.com: website and links",
-        "url": "https://www.freelancer.com/jobs/",
-        "use": "Open Freelancer.com in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-upwork-links": [
-      {
-        "id": "ld-upwork-links-4001-2",
-        "name": "Upwork: website and links",
-        "url": "https://www.upwork.com/nx/search/jobs/",
-        "use": "Not read: Upwork shows a human check and its terms forbid scraping",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-fiverr-links": [
-      {
-        "id": "ld-fiverr-links-4002-2",
-        "name": "Fiverr: website and links",
-        "url": "https://www.fiverr.com/",
-        "use": "Not read: shows a human check to automated requests",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-peopleperhour-links": [
-      {
-        "id": "ld-peopleperhour-links-4003-2",
-        "name": "PeoplePerHour: website and links",
-        "url": "https://www.peopleperhour.com/freelance-jobs",
-        "use": "Not read: shows a human check to automated requests",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-guru-links": [
-      {
-        "id": "ld-guru-links-4004-2",
-        "name": "Guru: website and links",
-        "url": "https://www.guru.com/d/jobs/",
-        "use": "Not read: shows a human check to automated requests",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-toptal-links": [
-      {
-        "id": "ld-toptal-links-4005-2",
-        "name": "Toptal: website and links",
-        "url": "https://www.toptal.com/",
-        "use": "Not read: clients are matched after an application",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-hacker-news-freelancer-seeking-freelancer": [
-      {
-        "id": "ld-hacker-news-freelancer-seeking-freelancer-4006-1",
-        "name": "Hacker News: Freelancer? Seeking freelancer?: latest leads",
-        "url": "https://news.ycombinator.com/",
-        "use": "The monthly thread where people post work they need done (Hacker News API)",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-hacker-news-freelancer-seeking-freelancer-links": [
-      {
-        "id": "ld-hacker-news-freelancer-seeking-freelancer-links-4006-2",
-        "name": "Hacker News: Freelancer? Seeking freelancer?: website and links",
-        "url": "https://news.ycombinator.com/",
-        "use": "Open Hacker News: Freelancer? Seeking freelancer? in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-hacker-news-who-wants-to-be-hired": [
-      {
-        "id": "ld-hacker-news-who-wants-to-be-hired-4007-1",
-        "name": "Hacker News: Who wants to be hired?: latest leads",
-        "url": "https://news.ycombinator.com/",
-        "use": "The monthly thread where people offer their work (Hacker News API)",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-hacker-news-who-wants-to-be-hired-links": [
-      {
-        "id": "ld-hacker-news-who-wants-to-be-hired-links-4007-2",
-        "name": "Hacker News: Who wants to be hired?: website and links",
-        "url": "https://news.ycombinator.com/",
-        "use": "Open Hacker News: Who wants to be hired? in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-linkedin-posts-links": [
-      {
-        "id": "ld-linkedin-posts-links-4008-2",
-        "name": "LinkedIn posts: website and links",
-        "url": "https://www.linkedin.com/feed/",
-        "use": "Not read: LinkedIn's robots.txt forbids all automated reading and its pages need a login",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-x-twitter-posts-links": [
-      {
-        "id": "ld-x-twitter-posts-links-4009-2",
-        "name": "X (Twitter) posts: website and links",
-        "url": "https://x.com/search?q=hiring%20freelancer",
-        "use": "Not read: X forbids automated reading",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-reddit-r-forhire-links": [
-      {
-        "id": "ld-reddit-r-forhire-links-4010-2",
-        "name": "Reddit: r/forhire: website and links",
-        "url": "https://www.reddit.com/r/forhire/",
-        "use": "Not read: Reddit's robots.txt forbids automated reading",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-github-issues-labelled-bounty": [
-      {
-        "id": "ld-github-issues-labelled-bounty-4011-1",
-        "name": "GitHub: issues labelled bounty: latest leads",
-        "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
-        "use": "Open issues with a bounty label, newest first (GitHub API)",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-github-issues-labelled-bounty-links": [
-      {
-        "id": "ld-github-issues-labelled-bounty-links-4011-2",
-        "name": "GitHub: issues labelled bounty: website and links",
-        "url": "https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues",
-        "use": "Open GitHub: issues labelled bounty in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-github-issues-labelled-paid": [
-      {
-        "id": "ld-github-issues-labelled-paid-4012-1",
-        "name": "GitHub: issues labelled paid: latest leads",
-        "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
-        "use": "Open issues labelled paid, newest first (GitHub API)",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-github-issues-labelled-paid-links": [
-      {
-        "id": "ld-github-issues-labelled-paid-links-4012-2",
-        "name": "GitHub: issues labelled paid: website and links",
-        "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
-        "use": "Open GitHub: issues labelled paid in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-algora-links": [
-      {
-        "id": "ld-algora-links-4013-2",
-        "name": "Algora: website and links",
-        "url": "https://algora.io/bounties",
-        "use": "Not read: the bounty pages are drawn by scripts",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-techcrunch-startups": [
-      {
-        "id": "ld-techcrunch-startups-4014-1",
-        "name": "TechCrunch: Startups: latest leads",
-        "url": "https://techcrunch.com/category/startups/",
-        "use": "Startup news and funding rounds",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "📰 Feed",
-        "india": false,
-        "methodHint": "feed",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-techcrunch-startups-links": [
-      {
-        "id": "ld-techcrunch-startups-links-4014-2",
-        "name": "TechCrunch: Startups: website and links",
-        "url": "https://techcrunch.com/category/startups/",
-        "use": "Open TechCrunch: Startups in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-crunchbase-news": [
-      {
-        "id": "ld-crunchbase-news-4015-1",
-        "name": "Crunchbase News: latest leads",
-        "url": "https://news.crunchbase.com/",
-        "use": "Funding rounds and launches",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "📰 Feed",
-        "india": false,
-        "methodHint": "feed",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-crunchbase-news-links": [
-      {
-        "id": "ld-crunchbase-news-links-4015-2",
-        "name": "Crunchbase News: website and links",
-        "url": "https://news.crunchbase.com/",
-        "use": "Open Crunchbase News in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-yourstory": [
-      {
-        "id": "ld-yourstory-4016-1",
-        "name": "YourStory: latest leads",
-        "url": "https://yourstory.com/",
-        "use": "Indian startup news and funding",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "📰 Feed",
-        "india": false,
-        "methodHint": "feed",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-yourstory-links": [
-      {
-        "id": "ld-yourstory-links-4016-2",
-        "name": "YourStory: website and links",
-        "url": "https://yourstory.com/",
-        "use": "Open YourStory in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-inc42": [
-      {
-        "id": "ld-inc42-4017-1",
-        "name": "Inc42: latest leads",
-        "url": "https://inc42.com/",
-        "use": "Indian startup funding",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "📰 Feed",
-        "india": false,
-        "methodHint": "feed",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-inc42-links": [
-      {
-        "id": "ld-inc42-links-4017-2",
-        "name": "Inc42: website and links",
-        "url": "https://inc42.com/",
-        "use": "Open Inc42 in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-hacker-news-show-hn": [
-      {
-        "id": "ld-hacker-news-show-hn-4018-1",
-        "name": "Hacker News: Show HN: latest leads",
-        "url": "https://news.ycombinator.com/show",
-        "use": "New products shown by their makers (Hacker News API)",
-        "section": "1. Latest leads",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-hacker-news-show-hn-links": [
-      {
-        "id": "ld-hacker-news-show-hn-links-4018-2",
-        "name": "Hacker News: Show HN: website and links",
-        "url": "https://news.ycombinator.com/show",
-        "use": "Open Hacker News: Show HN in your browser",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
-        "sourceType": "🔌 API",
-        "india": false,
-        "methodHint": "api",
-        "rung": null,
-        "lastRunAt": null,
-        "error": null
-      }
-    ],
-    "ld-product-hunt-links": [
-      {
-        "id": "ld-product-hunt-links-4019-2",
-        "name": "Product Hunt: website and links",
-        "url": "https://www.producthunt.com/",
-        "use": "Not read: shows a human check to automated requests",
-        "section": "2. Website and links",
-        "sectionKind": "leads",
         "sourceType": "🔌 API",
         "india": false,
         "methodHint": "api",
