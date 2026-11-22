@@ -63,4 +63,9 @@ describe('agent hub', () => {
     const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: 'r' } } })
     const a = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'what crime news is there in India' })); expect(a.steps[0]!.children!.map((s) => s.name)).toEqual(['Crime and safety']); expect(asked.sort()).toEqual(['c1', 'c2'])
   })
+  it('one question never asks more than 20 card agents, however broad it is (which websites are failing)', async () => {
+    const many: HubCard[] = Array.from({ length: 120 }, (_, i) => ({ id: `m${i}`, name: `Topic ${Math.floor(i / 3)} · Card ${i % 3}`, profileId: `mp${Math.floor(i / 3)}`, companyId: 'w-big' }))
+    let asked = 0; const hub = base({ cards: async () => many, askCard: async () => { asked++; return { ok: true as const, value: 'x' } } })
+    const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'which websites are failing and why' })); expect(asked).toBeLessThanOrEqual(20); expect(asked).toBeGreaterThan(0); expect(a.steps[0]!.children).toHaveLength(1)
+  })
 })

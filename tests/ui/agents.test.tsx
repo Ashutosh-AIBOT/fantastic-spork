@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FormattedAnswer } from '../../src/renderer/src/components/agents/FormattedAnswer'
+import { AnswerSources, referencesOf } from '../../src/renderer/src/components/agents/AnswerSources'
 import { ProfileAgentPage, ScopeAgentChat, TracePage, XomniPage } from '../../src/renderer/src/components/agents'
 import { useAgentPages } from '../../src/renderer/src/lib/agent-pages'
 
@@ -10,7 +11,7 @@ const agentAsk = vi.fn(); const agentInfo = vi.fn(); const saveAiSettings = vi.f
 beforeEach(() => {
   agentAsk.mockReset().mockResolvedValue({ ok: true, value: { answer: 'Two murders were reported.', ai: true, traceId: 7, question: 'What is new today?', steps: [{ scope: 'profile', id: 'p1', name: 'Crime and safety', answer: 'x', ok: true, ms: 1200, children: [{ scope: 'card', id: 'c1', name: 'Crime · News', answer: 'card reply', ok: true, ms: 300 }] }] } })
   agentInfo.mockReset().mockResolvedValue({ ok: true, value: info }); saveAiSettings.mockReset().mockResolvedValue({})
-  Object.assign(window, { api: { collections: { agentAsk, agentInfo }, dashboard: { saveAiSettings } } })
+  Object.assign(window, { api: { collections: { agentAsk, agentInfo, agentTraces: vi.fn().mockResolvedValue({ ok: true, value: [] }), agentTrace: vi.fn() }, dashboard: { saveAiSettings } } })
   useAgentPages.getState().close()
 })
 afterEach(cleanup)
@@ -39,8 +40,8 @@ describe('agents', () => {
     useAgentPages.getState().open('dashboard', 'p1'); render(<ProfileAgentPage top={100} />)
     await waitFor(() => expect(screen.getAllByTestId('dash-card')).toHaveLength(2)); expect(screen.getByLabelText('Profile agent')).toBeTruthy()
     fireEvent.click(screen.getAllByTestId('dash-card')[0]!); expect(screen.getByLabelText('Agent of Crime · News')).toBeTruthy()
-    expect(screen.getByTestId('activity').textContent).toContain('Nothing asked yet')
-    fireEvent.click(screen.getByText('What is new today?')); await waitFor(() => expect(screen.getAllByTestId('activity-item').length).toBeGreaterThan(0)); expect(screen.getByTestId('activity').textContent).toContain('Crime · News')
+    expect(screen.getByTestId('cx-right').textContent).toContain('Ask something')
+    fireEvent.click(screen.getByText('What is new today?')); await waitFor(() => expect(screen.getAllByTestId('source-agent')).toHaveLength(2)); expect(screen.getByTestId('answer-sources').textContent).toContain('Answered by 2 agents'); expect(screen.getByTestId('answer-sources').textContent).toContain('card reply')
     fireEvent.click(screen.getByRole('tab', { name: 'Profile info' })); expect(useAgentPages.getState().page).toEqual({ kind: 'info', profileId: 'p1' })
   })
   it('Profile info says what the profile is about and shows one card at a time with its websites', async () => {
@@ -65,9 +66,15 @@ describe('agents', () => {
     const traces = vi.fn().mockResolvedValue({ ok: true, value: [{ n: 4, at: Date.now() - 120000, scope: 'planet', id: 'earth', question: 'How many workspaces?', answer: 'Two' }] }); const trace = vi.fn().mockResolvedValue({ ok: true, value: { row: { n: 4, question: 'How many workspaces?' }, detail: { answer: 'Two', ai: false, steps: [] } } })
     Object.assign(window, { api: { collections: { agentAsk, agentInfo, agentTraces: traces, agentTrace: trace }, dashboard: { saveAiSettings } } })
     useAgentPages.getState().openXomni('planet', 'earth'); render(<XomniPage top={100} />)
-    await waitFor(() => expect(screen.getAllByTestId('xomni-workspace')).toHaveLength(1)); expect(screen.getByTestId('xomni-title').textContent).toBe('Planet Xomni')
+    await waitFor(() => expect(screen.getAllByTestId('xomni-workspace')).toHaveLength(1)); expect(screen.getByTestId('xomni-title').textContent).toContain('1 workspaces, 14 profiles, 28 cards'); expect(screen.getByTestId('xomni-page').textContent).toContain('Planet Xomni')
     fireEvent.click(screen.getByText('How many workspaces, profiles and cards do you control?')); expect(agentAsk).toHaveBeenCalledWith({ scope: 'planet', id: 'earth', message: 'How many workspaces, profiles and cards do you control?' })
-    await waitFor(() => expect(screen.getAllByTestId('past-question')).toHaveLength(1)); fireEvent.click(screen.getByTestId('past-question')); await waitFor(() => expect(useAgentPages.getState().trace?.question).toBe('How many workspaces?'))
+    await waitFor(() => expect(screen.getAllByTestId('past-question')).toHaveLength(1)); fireEvent.click(screen.getByTestId('past-question')); await waitFor(() => expect(screen.getAllByTestId('msg-user').map((e) => e.textContent)).toContain('How many workspaces?')) // an earlier chat comes back into the conversation
     fireEvent.click(screen.getByTestId('xomni-workspace')); expect(useAgentPages.getState().xomni).toEqual({ scope: 'workspace', id: 'w-in' })
+  })
+  it('the sources sidebar gives each agent\'s short reference and the links they gave, once each', () => {
+    const step = { scope: 'workspace', id: 'w', name: 'India', ok: true, ms: 1000, answer: 'Top', children: [{ scope: 'profile', id: 'p', name: 'Crime', ok: true, ms: 500, answer: '- **Fire in Delhi** — The Hindu · https://www.thehindu.com/news/fire\n- Same https://www.thehindu.com/news/fire' }] }
+    expect(referencesOf([step] as never)).toEqual([{ url: 'https://www.thehindu.com/news/fire', title: 'Fire in Delhi', by: 'Crime' }])
+    render(<AnswerSources answer={{ answer: 'Top', ai: true, question: 'q', steps: [step] } as never} />)
+    expect(screen.getAllByTestId('source-agent')).toHaveLength(2); expect(screen.getByTestId('reference').textContent).toContain('thehindu.com')
   })
 })

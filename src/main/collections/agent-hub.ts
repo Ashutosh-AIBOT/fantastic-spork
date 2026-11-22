@@ -22,7 +22,9 @@ export interface HubDeps {
   keyLevel?: (projectId: string) => Promise<'tab' | 'card' | 'global' | 'none'>
   now?: () => number
 }
-const FANOUT: Record<AgentScope, [number, number]> = { card: [0, 0], profile: [6, 10], workspace: [5, 8], planet: [3, 5] } // [normal, when asked about failures]
+const FANOUT: Record<AgentScope, [number, number]> = { card: [0, 0], profile: [6, 8], workspace: [5, 5], planet: [3, 3] } // [normal, when asked about failures]
+/** At most this many card agents are asked for one question, however many agents are above them (each may use the AI). */
+const CARD_BUDGET = 20
 const PARALLEL = 4
 const STRUCTURE = /\bhow many\b|\bnumber of\b|\bcount\b|\blist\b|\bwhich (workspaces?|profiles?|cards?)\b|\bwhat (is|are) (this|you|your)\b|\bwho are you\b|\babout (this|yourself)\b|\bconnected\b|\bunder you\b|\bdo you (have|control|manage|know)\b|\boverview\b/i
 const FAILURES = /\bfail|\bbroken\b|\bblocked\b|\bnot (been )?(read|scraped|scrapped)\b|\berrors?\b|\bretry\b|\bwhy .*\b(not|no)\b|\bstatus\b|\bhealth\b/i
@@ -82,9 +84,11 @@ export function createAgentHub(deps: HubDeps) {
     scope === 'planet' ? [...x.byWorkspace.keys()].map((w) => ({ scope: 'workspace' as const, id: w })) : scope === 'workspace' ? (x.byWorkspace.get(id) ?? []).map((p) => ({ scope: 'profile' as const, id: p })) : scope === 'profile' ? (x.byProfile.get(id) ?? []).map((c) => ({ scope: 'card' as const, id: c.id })) : []
 
   /** One agent's answer: its own knowledge, the agents under it that the question is about, one written answer. */
-  async function run(scope: AgentScope, id: string, q: string, x: Ctx): Promise<AgentStep> {
+  async function run(scope: AgentScope, id: string, q: string, x: Ctx, budget: { cards: number } = { cards: CARD_BUDGET }): Promise<AgentStep> {
     const t0 = now(); const name = nameOf(scope, id, x); const own = mem.get(scope, id) || facts(scope, id, x)
     if (scope === 'card') {
+      if (budget.cards <= 0) return { scope, id, name, asked: q, knows: own, answer: 'Not asked: this question already reached the limit of card agents it may ask.', ok: false, ms: 0 }
+      budget.cards--
       try { const r = await deps.askCard(id, q); return { scope, id, name, asked: q, knows: own, answer: r.ok ? r.value : r.error, ok: r.ok, ms: now() - t0 } } catch (e) { return { scope, id, name, asked: q, knows: own, answer: e instanceof Error ? e.message : String(e), ok: false, ms: now() - t0 } }
     }
     const kids = childrenOf(scope, id, x); const failures = FAILURES.test(q); const direct = STRUCTURE.test(q) && !failures
@@ -93,7 +97,7 @@ export function createAgentHub(deps: HubDeps) {
     const max = FANOUT[scope][failures ? 1 : 0]
     const byRank = ranked.slice(0, max).map((r) => ({ scope: r.scope as AgentScope, id: r.id }))
     const chosen = direct ? [] : byRank.length ? byRank : pickRelevant(kids, (k) => nameOf(k.scope, k.id, x), q, max)
-    const steps = await limited(chosen, scope === 'planet' ? 2 : PARALLEL, async (k) => ({ ...(await run(k.scope, k.id, q, x)), score: score.get(`${k.scope}|${k.id}`) ?? 0 }))
+    const steps = await limited(chosen, scope === 'planet' ? 2 : PARALLEL, async (k) => ({ ...(await run(k.scope, k.id, q, x, budget)), score: score.get(`${k.scope}|${k.id}`) ?? 0 }))
     const c = await compose(name, scope, q, own, steps, steps.length ? steps.map((s) => s.id) : (x.byProfile.get(id) ?? []).slice(0, 2).map((cd) => cd.id))
     return { scope, id, name, asked: q, knows: own, answer: c.text, ok: steps.length === 0 || steps.some((s) => s.ok), ms: now() - t0, ai: c.ai, children: steps }
   }

@@ -10,11 +10,12 @@ const kept = new Map<string, Msg[]>() // the conversation of each agent is kept 
 const MARK: Record<AgentScope, string> = { card: 'C', profile: 'P', workspace: 'O', planet: 'X' }
 
 /** A chat with the agent of one card, profile, workspace or the planet, laid out like Claude: a centred column, your messages in soft bubbles, the agent's answers as plain text with its mark, one rounded composer (Enter sends, Shift+Enter is a new line). */
-export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onResult }: { scope: AgentScope; id: string; title: string; hint?: string; suggestions?: string[]; /** Called with the agents that were asked when an answer arrives, and with null while asking. */ onResult?: (steps: AgentStep[] | null) => void }): React.JSX.Element {
-  const key = `${scope}|${id}`
-  const [messages, setMessages] = useState<Msg[]>(kept.get(key) ?? NONE); const [text, setText] = useState(''); const [busy, setBusy] = useState(false)
+export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onResult, session = '0', seed, onActive }: { scope: AgentScope; id: string; title: string; hint?: string; suggestions?: string[]; /** Called with the agents that were asked when an answer arrives, and with null while asking. */ onResult?: (steps: AgentStep[] | null) => void; /** One conversation of this agent (a new chat has a new one). */ session?: string; /** An earlier answer to start the conversation with. */ seed?: AgentAnswer | null; /** The answer you are looking at (the newest, or the one you click), for the sidebar on the right. */ onActive?: (a: AgentAnswer | null) => void }): React.JSX.Element {
+  const key = `${scope}|${id}|${session}`
+  const seeded = (): Msg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
+  const [messages, setMessages] = useState<Msg[]>(kept.get(key) ?? seeded()); const [text, setText] = useState(''); const [busy, setBusy] = useState(false)
   const end = useRef<HTMLDivElement>(null); const box = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => { setMessages(kept.get(key) ?? NONE) }, [key])
+  useEffect(() => { const m = kept.get(key) ?? seeded(); setMessages(m); onActive?.(m.findLast((x) => x.answer)?.answer ?? null) }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' }) }, [messages.length, busy])
   useEffect(() => { const t = box.current; if (!t) return; t.style.height = 'auto'; t.style.height = `${Math.min(t.scrollHeight, 180)}px` }, [text])
   const push = (m: Omit<Msg, 'id'>): void => setMessages((list) => { const next = [...list, { ...m, id: (list.at(-1)?.id ?? 0) + 1 }]; kept.set(key, next); return next })
@@ -23,7 +24,7 @@ export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onRes
     push({ mine: true, text: message }); setText(''); setBusy(true); onResult?.(null)
     try {
       const r = await window.api.collections.agentAsk({ scope, id, message })
-      if (r.ok) { const v: AgentAnswer = r.value; onResult?.(v.steps); push({ mine: false, text: v.answer, ai: v.ai, answer: v }) } else { onResult?.([]); push({ mine: false, text: `I could not answer: ${r.error}` }) }
+      if (r.ok) { const v: AgentAnswer = r.value; onResult?.(v.steps); onActive?.(v); push({ mine: false, text: v.answer, ai: v.ai, answer: v }) } else { onResult?.([]); push({ mine: false, text: `I could not answer: ${r.error}` }) }
     } catch (e) { onResult?.([]); push({ mine: false, text: `I could not answer: ${e instanceof Error ? e.message : String(e)}` }) } finally { setBusy(false) }
   }
   const empty = messages.length === 0 && !busy
@@ -45,14 +46,13 @@ export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onRes
         </div>
       ) : (
         <>
-          <header className="pa-chat-head"><span className="pa-mark" aria-hidden>{MARK[scope]}</span><b>{title}</b></header>
-          <div data-testid="chat-thread" className="pa-thread">
+                    <div data-testid="chat-thread" className="pa-thread">
             {messages.map((m) => m.mine
               ? <div key={m.id} className="pa-row me"><div className="pa-bub" data-testid="msg-user">{m.text}</div></div>
               : (
                 <div key={m.id} className="pa-row agent">
                   <span className="pa-mark" aria-hidden>{MARK[scope]}</span>
-                  <div className="pa-reply" data-testid="msg-agent">
+                  <div className="pa-reply" data-testid="msg-agent" onClick={() => m.answer && onActive?.(m.answer)}>
                     <FormattedAnswer text={m.text} />
                     <div className="pa-actions">
                       {m.answer?.traceId !== undefined ? <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>Show information</button> : null}
