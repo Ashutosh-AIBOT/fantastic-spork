@@ -37,7 +37,7 @@ export function XomniPage({ top }: { top: number }): React.JSX.Element | null {
                 {total.length ? <p className="pa-empty" style={{ marginTop: 8, fontSize: 12 }}>Profiles · cards under each workspace.</p> : null}
               </nav>
             </aside>
-            <section className="pa-box" aria-label="Chat">
+            <section className="pa-box pa-chatbox" aria-label="Chat">
               <ScopeAgentChat key={`${scope}|${id}`} scope={scope} id={id} title={scope === 'planet' ? 'Talk to Planet Xomni' : `Talk to the Observer of ${info?.name ?? 'this workspace'}`}
                 hint={scope === 'planet' ? 'It knows every workspace. Ask about the whole planet, or about anything: it asks the Observers it belongs to, they ask their profiles, and the profiles ask their cards.' : 'It knows every profile of this workspace. Ask, or tell it what to do: it asks the profile agents and they ask their cards.'}
                 suggestions={scope === 'planet' ? ['How many workspaces, profiles and cards do you control?', 'Which websites are failing and why?', 'What is new today?'] : ['Which profiles are in this workspace?', 'Which websites are failing and why?', 'What is new today?']} onResult={(s) => { setActivity(s); if (s) load() }} />

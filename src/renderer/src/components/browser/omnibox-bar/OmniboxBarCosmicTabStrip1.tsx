@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
@@ -12,13 +12,15 @@ import { CardDropdown } from './CardDropdown'
 import { useSetupNav } from '../../welcome'
 import { useInfoClass } from '../../../lib/cosmos-info'
 import { useNavPin } from '../../../lib/nav-pin'
+import { useAutoNavSize } from '../../../lib/auto-nav-size'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const home = useHomeView(); const system = useObservatory((s) => s.view) === 'system'
   const hubMode = useCardsMode((s) => s.mode) === 'hub'
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, profileDropdownOpen, setProfileDropdownOpen, setCardDropdownOpen, profileDropdownRef, availableProjects, handleTabsWheel, tabsScrollRef } = c
-  const [domains, navSize] = [useDomainPick(), useNavPin((st) => st.size)]; const countries = useCountryPick()
+  const groupRef = useRef<HTMLDivElement>(null)
+  const [domains, navSize] = [useDomainPick(), useAutoNavSize(useNavPin((st) => st.size), groupRef)]; const countries = useCountryPick()
   /** While a new member is being set up only what they have created so far shows, and the tabs and + are hidden. */
   const setup = useSetupNav(companies, profiles)
   const infoClass = useInfoClass()
@@ -31,7 +33,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
     <>
         <div className="cosmic-tab-strip" role="tablist">
           {/* Top Navbar Selectors: 1. Profile Dropdown, 2. Respective Project Card Dropdown */}
-          <div className={`cosmic-navbar-selectors-group is-nav-${navSize}${navSize === 'compact' ? ' is-compact' : ''}${infoClass}`}>
+          <div ref={groupRef} className={`cosmic-navbar-selectors-group is-nav-${navSize}${navSize === 'compact' ? ' is-compact' : ''}${infoClass}`}>
             <PinNavButton />
             <CosmosPath setup={setup} />
             {(setup ? setup.hasCompany : !home) && (

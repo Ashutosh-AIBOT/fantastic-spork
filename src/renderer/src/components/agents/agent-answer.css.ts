@@ -10,7 +10,7 @@ export const AGENT_ANSWER_CSS = `
 .pa-link-t{font-weight:600;color:var(--pa-text)}.pa-link-d{font-size:12.5px;color:var(--pa-muted)}.pa-link-s{font-size:11.5px;color:var(--pa-accent)}
 .pa-info-btn{margin-top:10px;padding:5px 12px;border-radius:8px;border:1px solid var(--pa-line);background:transparent;color:var(--pa-muted);font:inherit;font-size:12px;cursor:pointer}
 .pa-info-btn:hover{color:var(--pa-text);border-color:var(--pa-muted)}
-.pa-trace{position:fixed;inset:112px 0 0 0;z-index:60;background:var(--pa-bg);overflow:auto}
+.pa-trace{position:fixed;inset:112px 0 0 0;z-index:46;background:var(--pa-bg);overflow:auto}
 .pa-node{border:1px solid var(--pa-line);border-radius:12px;background:var(--pa-card);padding:14px 16px;display:grid;gap:10px}
 .pa-kids{display:grid;gap:12px;margin-top:12px;margin-left:18px;padding-left:16px;border-left:2px solid var(--pa-line)}
 .pa-lvl{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.07);color:var(--pa-muted)}

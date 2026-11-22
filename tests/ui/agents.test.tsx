@@ -25,7 +25,7 @@ describe('agents', () => {
   it('an agent that cannot answer says so in the chat', async () => {
     agentAsk.mockResolvedValue({ ok: false, error: 'No key' }); render(<ScopeAgentChat scope="workspace" id="w" title="Observer" />)
     fireEvent.change(screen.getByLabelText('Ask Observer'), { target: { value: 'hello' } }); fireEvent.submit(screen.getByLabelText('Ask Observer').closest('form')!)
-    await waitFor(() => expect(screen.getByTestId('msg-agent').textContent).toBe('I could not answer: No key'))
+    await waitFor(() => expect(screen.getByTestId('msg-agent').textContent).toContain('I could not answer: No key'))
   })
   it('Profile info lists the cards with the key each agent uses, and sets a card key (then the global key again)', async () => {
     useAgentPages.getState().open('info', 'p1'); render(<ProfileAgentPage top={100} />)

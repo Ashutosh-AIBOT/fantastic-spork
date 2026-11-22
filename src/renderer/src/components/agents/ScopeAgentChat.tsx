@@ -4,50 +4,69 @@ import { useAgentPages } from '../../lib/agent-pages'
 import { AgentStyles } from './AgentStyles'
 import { FormattedAnswer } from './FormattedAnswer'
 
-interface Msg { id: number; mine: boolean; text: string; steps?: AgentStep[]; ai?: boolean; answer?: AgentAnswer }
+interface Msg { id: number; mine: boolean; text: string; ai?: boolean; answer?: AgentAnswer }
 const NONE: Msg[] = []
 const kept = new Map<string, Msg[]>() // the conversation of each agent is kept while the app runs
-const ICON: Record<AgentScope, string> = { card: 'C', profile: 'P', workspace: 'O', planet: 'X' }
+const MARK: Record<AgentScope, string> = { card: 'C', profile: 'P', workspace: 'O', planet: 'X' }
 
-/** A chat with the agent of one card, profile or workspace. The answer says who was asked: open "Who answered" to see each agent below and what it said. */
-export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onResult }: { scope: AgentScope; id: string; title: string; hint?: string; suggestions?: string[]; /** Called with the agents that were asked (and how long each took) when an answer arrives, and with null while asking. */ onResult?: (steps: AgentStep[] | null) => void }): React.JSX.Element {
+/** A chat with the agent of one card, profile, workspace or the planet, laid out like Claude: a centred column, your messages in soft bubbles, the agent's answers as plain text with its mark, one rounded composer (Enter sends, Shift+Enter is a new line). */
+export function ScopeAgentChat({ scope, id, title, hint, suggestions = [], onResult }: { scope: AgentScope; id: string; title: string; hint?: string; suggestions?: string[]; /** Called with the agents that were asked when an answer arrives, and with null while asking. */ onResult?: (steps: AgentStep[] | null) => void }): React.JSX.Element {
   const key = `${scope}|${id}`
   const [messages, setMessages] = useState<Msg[]>(kept.get(key) ?? NONE); const [text, setText] = useState(''); const [busy, setBusy] = useState(false)
-  const end = useRef<HTMLDivElement>(null)
+  const end = useRef<HTMLDivElement>(null); const box = useRef<HTMLTextAreaElement>(null)
   useEffect(() => { setMessages(kept.get(key) ?? NONE) }, [key])
   useEffect(() => { end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' }) }, [messages.length, busy])
+  useEffect(() => { const t = box.current; if (!t) return; t.style.height = 'auto'; t.style.height = `${Math.min(t.scrollHeight, 180)}px` }, [text])
   const push = (m: Omit<Msg, 'id'>): void => setMessages((list) => { const next = [...list, { ...m, id: (list.at(-1)?.id ?? 0) + 1 }]; kept.set(key, next); return next })
   const send = async (q: string): Promise<void> => {
     const message = q.trim(); if (!message || busy) return
     push({ mine: true, text: message }); setText(''); setBusy(true); onResult?.(null)
     try {
       const r = await window.api.collections.agentAsk({ scope, id, message })
-      if (r.ok) { const v: AgentAnswer = r.value; onResult?.(v.steps); push({ mine: false, text: v.answer, ai: v.ai, answer: v }) } else push({ mine: false, text: `I could not answer: ${r.error}` })
-    } catch (e) { push({ mine: false, text: `I could not answer: ${e instanceof Error ? e.message : String(e)}` }) } finally { setBusy(false) }
+      if (r.ok) { const v: AgentAnswer = r.value; onResult?.(v.steps); push({ mine: false, text: v.answer, ai: v.ai, answer: v }) } else { onResult?.([]); push({ mine: false, text: `I could not answer: ${r.error}` }) }
+    } catch (e) { onResult?.([]); push({ mine: false, text: `I could not answer: ${e instanceof Error ? e.message : String(e)}` }) } finally { setBusy(false) }
   }
+  const empty = messages.length === 0 && !busy
+  const composer = (
+    <form className="pa-composer" onSubmit={(e) => { e.preventDefault(); void send(text) }}>
+      <textarea ref={box} rows={1} aria-label={`Ask ${title}`} value={text} placeholder={empty ? 'Ask, or tell it what to do' : 'Reply…'} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(text) } }} />
+      <button type="submit" className="pa-send" aria-label="Send" disabled={busy || !text.trim()}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden><path d="M10 16V4m0 0L5 9m5-5 5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+    </form>
+  )
   return (
     <section aria-label={title} data-testid="scope-agent-chat" className="pa-chat pa-root">
       <AgentStyles />
-      <header className="pa-chat-head"><b>{title}</b>{hint ? <p className="pa-sub" style={{ margin: 0 }}>{hint}</p> : null}</header>
-      <div data-testid="chat-thread" className="pa-thread">
-        {messages.length === 0 ? <div className="pa-sugg">{suggestions.map((s) => <button key={s} type="button" onClick={() => void send(s)}>{s}</button>)}</div> : null}
-        {messages.map((m) => (
-          <div key={m.id} className={`pa-msg ${m.mine ? 'me' : 'agent'}`}>
-            {!m.mine ? <div className="pa-mini" aria-hidden>{ICON[scope]}</div> : null}
-            <div className="pa-bub" data-testid={m.mine ? 'msg-user' : 'msg-agent'}>
-              {m.mine ? m.text : <FormattedAnswer text={m.text} />}
-              {m.answer?.traceId !== undefined ? <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>Show information</button> : null}
-              {!m.mine && m.ai === false && scope !== 'card' ? <div className="pa-note">Joined from the agents' replies (no AI key worked).</div> : null}
-            </div>
+      {empty ? (
+        <div className="pa-hello">
+          <div className="pa-mark big" aria-hidden>{MARK[scope]}</div>
+          <h3>{title}</h3>{hint ? <p>{hint}</p> : null}
+          {composer}
+          <div className="pa-sugg">{suggestions.map((s) => <button key={s} type="button" onClick={() => void send(s)}>{s}</button>)}</div>
+        </div>
+      ) : (
+        <>
+          <header className="pa-chat-head"><span className="pa-mark" aria-hidden>{MARK[scope]}</span><b>{title}</b></header>
+          <div data-testid="chat-thread" className="pa-thread">
+            {messages.map((m) => m.mine
+              ? <div key={m.id} className="pa-row me"><div className="pa-bub" data-testid="msg-user">{m.text}</div></div>
+              : (
+                <div key={m.id} className="pa-row agent">
+                  <span className="pa-mark" aria-hidden>{MARK[scope]}</span>
+                  <div className="pa-reply" data-testid="msg-agent">
+                    <FormattedAnswer text={m.text} />
+                    <div className="pa-actions">
+                      {m.answer?.traceId !== undefined ? <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>Show information</button> : null}
+                      <button type="button" className="pa-info-btn" onClick={() => void navigator.clipboard?.writeText(m.text)}>Copy</button>
+                      {m.ai === false && scope !== 'card' ? <span className="pa-note">Joined from the agents' replies (no AI key worked)</span> : null}
+                    </div>
+                  </div>
+                </div>))}
+            {busy ? <div className="pa-row agent" role="status" data-testid="agent-typing"><span className="pa-mark" aria-hidden>{MARK[scope]}</span><div className="pa-reply"><span className="pa-dots" aria-label="Asking the agents"><span /><span /><span /></span></div></div> : null}
+            <div ref={end} />
           </div>
-        ))}
-        {busy ? <div className="pa-msg agent" role="status" data-testid="agent-typing"><div className="pa-mini" aria-hidden>{ICON[scope]}</div><div className="pa-bub"><span className="pa-dots" aria-label="Asking the agents"><span /><span /><span /></span></div></div> : null}
-        <div ref={end} />
-      </div>
-      <form className="pa-form" onSubmit={(e) => { e.preventDefault(); void send(text) }}>
-        <input aria-label={`Ask ${title}`} value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask, or tell it what to do…" />
-        <button type="submit" className="pa-send" disabled={busy || !text.trim()}>{busy ? '…' : 'Send ➤'}</button>
-      </form>
+          <div className="pa-dock">{composer}</div>
+        </>
+      )}
     </section>
   )
 }

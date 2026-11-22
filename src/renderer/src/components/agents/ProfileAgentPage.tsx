@@ -92,7 +92,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
               <aside className="pa-box" aria-label="Agents">
                 <CardList cards={cards} selected={card} onSelect={setCard} first="Profile agent (all cards)" search />
               </aside>
-              <section className="pa-box" aria-label={chosen ? 'Card agent' : 'Profile agent'}>
+              <section className="pa-box pa-chatbox" aria-label={chosen ? 'Card agent' : 'Profile agent'}>
                 {chosen
                   ? <ScopeAgentChat key={chosen.id} scope="card" id={chosen.id} title={`Agent of ${chosen.name}`} hint={`${chosen.sites} websites · ${KEY_WORD[chosen.key].toLowerCase()}`} suggestions={['What is new today?', 'Which sites are failing?', 'Read now']} onResult={setActivity} />
                   : <ScopeAgentChat key={page.profileId} scope="profile" id={page.profileId} title={`Agent of ${info?.name ?? 'this profile'}`} hint={`Controls the ${cards.length || ''} cards of this profile: tell it what to do and it hands the work to the card agents.`} suggestions={['What is new today?', 'Which sources are failing?', 'Summarise every card']} onResult={setActivity} />}
