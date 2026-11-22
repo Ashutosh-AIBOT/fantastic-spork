@@ -33,4 +33,16 @@ describe('the counting tool', () => {
   it('anything that is not a plain count is not its question', () => {
     expect(census('what crime news is there in India', model())).toBeNull(); expect(census('how many cards have crime news', model())).toBeNull(); expect(census('summarise every card', model())).toBeNull(); expect(census('how are you', model())).toBeNull()
   })
+  it('the types (worlds) of workspaces, however it is typed: glued words and a typo are forgiven', () => {
+    const want = '- **Country News** — 2 workspaces\n- **Events** — 1 workspace\n\n**Total** — 3 workspaces'
+    expect(census('tell me what arethe type of workspaceyou have curently', model())?.text).toBe(want); expect(census('what kinds of workspaces do you have', model())?.text).toBe(want)
+  })
+  it('what workspaces you have: one by one when few, grouped by type when there are too many to list', () => {
+    expect(census('what workspaces do you have', model())?.text).toContain('- **India** — 2 profiles · 5 cards')
+    const big: CensusWorkspace[] = Array.from({ length: 45 }, (_, i) => ({ id: `w${i}`, name: `Place ${i}`, world: i < 30 ? 'Country News' : 'Trending', profiles: [{ id: `p${i}`, name: 'P', cards: [card(`c${i}`)] }] }))
+    const t = census('what workspaces do you have', big)!.text; expect(t).toContain('- **Country News** — 30 workspaces'); expect(t).toContain('grouped by type'); expect(census('what workspaces are in Trending', big)?.text).toContain('Place 44')
+  })
+  it('a topic left in the question keeps it from being a plain count (a typo of a filler word does not)', () => {
+    expect(census('how many cards have crime news', model())).toBeNull(); expect(census('how many cards curently', model())?.text).toBe('**8 cards**.')
+  })
 })

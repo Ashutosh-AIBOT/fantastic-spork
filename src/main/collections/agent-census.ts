@@ -11,11 +11,16 @@ export interface CensusResult { text: string; call: string }
 
 const UNITS: Array<[Unit, RegExp]> = [['workspaces', /\bworkspaces?\b/], ['profiles', /\bprofiles?\b/], ['cards', /\bcards?\b/], ['websites', /\b(websites?|sites?|sources?)\b/]]
 /** A counting question says how many / number of / count / total anywhere, or starts with list / which / show. */
-const COUNTING = /\b(how many|number of|count|total)\b|^\s*(?:please\s+)?(?:list|which|show(?: me)?|what (?:are|is) the)\b/i
-const EACH = '(?:each|per|every|by|wise|one by one|which|list|in which|all the|all)\\s+(?:the\\s+)?'
+const COUNTING = /\b(how many|number of|count|total|(?:types?|kinds?|categories) of|tell me what|what (?:workspaces?|profiles?|cards?)|what do you (?:have|control))\b|^\s*(?:please\s+)?(?:list|which|show(?: me)?|what (?:are|is) the)\b/i
+const EACH = '(?:each|per|every|by|wise|one by one|which|what|list|in which|all the|all)\\s+(?:the\\s+)?'
 // words that are not about what to count or where (greetings, "whole earth", "do you have") and so never make a question a different one
-const STOP = new Set('the and for with are was does have has you your all any can please tell give show how many much number count total list which what each per every world worlds workspace workspaces profile profiles card cards website websites site sites source sources under inside within control controls hii hello hey this that these those their there whole earth planet system everything overall together currently current right now here full controlled access xomni observer name names also then thanks thank okay'.split(' '))
-const words = (t: string): string[] => t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w))
+const STOP = new Set('the and for with are was does have has you your all any can please tell give show how many much number count total list which what each per every world worlds workspace workspaces profile profiles card cards website websites site sites source sources under inside within control controls type types kind kinds categories category hii hello hey this that these those their there whole earth planet system everything overall together currently current right now here full controlled access xomni observer name names also then thanks thank okay'.split(' '))
+/** Edit distance, to forgive a typo in a filler word ("curently"). */
+const near = (a: string, b: string): boolean => { if (Math.abs(a.length - b.length) > 2 || a.length < 6) return false; const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)] as number[]); for (let j = 1; j <= b.length; j++) d[0]![j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i]![j] = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length]![b.length]! <= 1 }
+const filler = (w: string): boolean => STOP.has(w) || [...STOP].some((f) => near(w, f))
+const words = (t: string): string[] => t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !filler(w))
+/** Words typed together ("workspaceyou", "arethe") are pulled apart first. */
+const spaced = (t: string): string => t.replace(/(workspaces?|profiles?|cards?|websites?)(?=(?:you|are|the|have|what|do|in|of)\b)/gi, '$1 ').replace(/\b(are|what|is|do|me|of|tell)(?=(?:the|you|a|all|my)\b)/gi, '$1 ')
 const n = (v: number): string => v.toLocaleString('en-US')
 
 const total = (ws: CensusWorkspace[]): Record<Unit, number> => {
@@ -38,7 +43,7 @@ function named(q: string, model: CensusWorkspace[]): { label: string; model: Cen
 /** What the question groups by ("each workspace", "per profile", "which worlds", "list the workspaces"), or null for one total. */
 function groupOf(q: string, units: Unit[]): 'world' | 'workspace' | 'profile' | null {
   const has = (noun: string): boolean => new RegExp(`\\b${EACH}${noun}\\b`, 'i').test(q)
-  if (has('worlds?')) return 'world'
+  if (has('worlds?') || /\b(types?|kinds?|categories) of\b/i.test(q)) return 'world'
   if (has('workspaces?')) return 'workspace'
   if (has('profiles?')) return 'profile'
   if (/\bin which\b/i.test(q) && units.length) return 'workspace'
@@ -47,7 +52,7 @@ function groupOf(q: string, units: Unit[]): 'world' | 'workspace' | 'profile' | 
 
 /** Answers a counting question from the model, or returns null when the question is not one (then the agent answers it another way). */
 export function census(question: string, model: CensusWorkspace[]): CensusResult | null {
-  const q = question.trim(); if (!COUNTING.test(q)) return null
+  const q = spaced(question.trim()); if (!COUNTING.test(q)) return null
   const lower = q.toLowerCase(); const units = UNITS.filter(([, re]) => re.test(lower)).map(([u]) => u)
   if (units.length === 0 && !/\bworlds?\b/.test(lower)) return null
   const target = named(q, model); const used = new Set(words(target?.label ?? ''))
@@ -60,14 +65,15 @@ export function census(question: string, model: CensusWorkspace[]): CensusResult
     if (asked.length === 1) return { text: `**${one(t[asked[0]!], asked[0]!)}**${where}.`, call }
     return { text: `${asked.map((u) => `- **${one(t[u], u)}**`).join('\n')}${target ? `\n\n${target.label}` : ''}`, call }
   }
-  const groups: Array<{ name: string; ws: CensusWorkspace[] }> = by === 'world' ? [...new Set(scoped.map((w) => w.world))].map((w) => ({ name: w, ws: scoped.filter((x) => x.world === w) }))
+  const bigList = by === 'workspace' && !target && scoped.length > 40 // too many to list one by one: the worlds first, then ask for one
+  const groups: Array<{ name: string; ws: CensusWorkspace[] }> = by === 'world' || bigList ? [...new Set(scoped.map((w) => w.world))].map((w) => ({ name: w, ws: scoped.filter((x) => x.world === w) }))
     : by === 'workspace' ? scoped.map((w) => ({ name: scoped.filter((x) => x.name === w.name).length > 1 ? `${w.name} (${w.world})` : w.name, ws: [w] }))
       : scoped.flatMap((w) => w.profiles.map((p) => ({ name: scoped.length > 1 ? `${p.name} (${w.name})` : p.name, ws: [{ ...w, profiles: [p] }] })))
-  const skip: Unit[] = by === 'world' ? [] : by === 'workspace' ? ['workspaces'] : ['workspaces', 'profiles']
+  const skip: Unit[] = by === 'world' || bigList ? [] : by === 'workspace' ? ['workspaces'] : ['workspaces', 'profiles']
   const asked = units.filter((u) => !skip.includes(u))
-  const cols: Unit[] = by === 'world' ? [...new Set<Unit>(['workspaces', ...asked])] : asked.length ? asked : by === 'workspace' ? ['profiles', 'cards'] : ['cards']
+  const cols: Unit[] = by === 'world' || bigList ? [...new Set<Unit>(['workspaces', ...asked])] : asked.length ? asked : by === 'workspace' ? ['profiles', 'cards'] : ['cards']
   const rows = groups.map((g) => ({ name: g.name, t: total(g.ws) })).sort((x, y) => { for (const u of cols) if (y.t[u] !== x.t[u]) return y.t[u] - x.t[u]; return x.name.localeCompare(y.name) })
   const shown = rows.slice(0, 40); const sum = total(scoped)
   const line = (r: (typeof rows)[number]): string => `- **${r.name}** — ${cols.map((u) => one(r.t[u], u)).join(' · ')}`
-  return { text: `${shown.map(line).join('\n')}${rows.length > shown.length ? `\n- …and ${rows.length - shown.length} more (ask for one by name)` : ''}\n\n**Total${where}** — ${cols.map((u) => one(sum[u], u)).join(' · ')}`, call }
+  return { text: `${shown.map(line).join('\n')}${rows.length > shown.length ? `\n- …and ${rows.length - shown.length} more (ask for one by name)` : ''}${bigList ? '\n\nThat is a lot of workspaces to list; they are grouped by type. Ask for one type by name (for example "workspaces in Trending") to see them one by one.' : ''}\n\n**Total${where}** — ${cols.map((u) => one(sum[u], u)).join(' · ')}`, call }
 }
