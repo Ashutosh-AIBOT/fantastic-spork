@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProfileAgentPage, ScopeAgentChat } from '../../src/renderer/src/components/agents'
 import { useAgentPages } from '../../src/renderer/src/lib/agent-pages'
 
-const info = { scope: 'profile', id: 'p1', name: 'Crime and safety', workspace: 'India', profiles: [], cards: [{ id: 'c1', name: 'Crime · News', profile: 'Crime and safety', key: 'card' }, { id: 'c2', name: 'Crime · Numbers', profile: 'Crime and safety', key: 'global' }] }
+const info = { scope: 'profile', id: 'p1', name: 'Crime and safety', workspace: 'India', profiles: [], cards: [{ id: 'c1', name: 'Crime · News', section: 'News', sites: 24, profile: 'Crime and safety', key: 'card' }, { id: 'c2', name: 'Crime · Numbers', section: 'Numbers', sites: 12, profile: 'Crime and safety', key: 'global' }] }
 const agentAsk = vi.fn(); const agentInfo = vi.fn(); const saveAiSettings = vi.fn()
 beforeEach(() => {
   agentAsk.mockReset().mockResolvedValue({ ok: true, value: { answer: 'Two murders were reported.', ai: true, steps: [{ scope: 'profile', id: 'p1', name: 'Crime and safety', answer: 'x', ok: true, ms: 1200, children: [{ scope: 'card', id: 'c1', name: 'Crime · News', answer: 'card reply', ok: true, ms: 300 }] }] } })

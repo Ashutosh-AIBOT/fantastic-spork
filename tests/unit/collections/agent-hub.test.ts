@@ -46,7 +46,7 @@ describe('agent hub', () => {
   it('info lists the cards of a scope with the key each one uses', async () => {
     const hub = base({ keyLevel: async (id) => (id === 'c1' ? 'card' : id === 'c2' ? 'global' : 'none') })
     const r = await hub.info({ scope: 'profile', id: 'p-crime' })
-    expect(r.ok && r.value).toMatchObject({ name: 'Crime and safety', workspace: 'India', cards: [{ id: 'c1', key: 'card' }, { id: 'c2', key: 'global' }] })
+    expect(r.ok && r.value).toMatchObject({ name: 'Crime and safety', workspace: 'India', cards: [{ id: 'c1', key: 'card', section: 'News', sites: 0 }, { id: 'c2', key: 'global', section: 'Numbers' }] })
     const w = await hub.info({ scope: 'workspace', id: 'w-in' }); expect(w.ok && w.value.profiles).toEqual([{ id: 'p-crime', name: 'Crime and safety', cards: 2 }, { id: 'p-eco', name: 'Economy and wealth', cards: 2 }])
   })
 })
