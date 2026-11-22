@@ -1,0 +1,93 @@
+{
+ "name": "Workday",
+ "role": "HR and finance software",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q8034666",
+ "wikipedia": "Workday, Inc.",
+ "about": "Workday, Inc., is an American cloud-based provider of financial management, human capital management, and student information system software. The company was founded by former PeopleSoft executives David Duffield and Aneel Bhusri following Oracle's acquisition of that company in 2005.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Workday%2C_Inc.",
+ "handles": {
+  "website": "https://www.workday.com/",
+  "x": "workday",
+  "instagram": "workday",
+  "facebook": "118878077237",
+  "linkedin": "workday"
+ },
+ "timeline": [
+  {
+   "year": 2005,
+   "kind": "overview",
+   "title": "Founded in Pleasanton",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "year": 2005,
+   "kind": "team",
+   "title": "Chief executive: David Duffield (2005–2009)",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "year": 2012,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (WDAY)",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "year": 2012,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (WDAY)",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Aneel Bhusri (2014–2020)",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 20,000",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "year": 2026,
+   "kind": "team",
+   "title": "Chief executive: Aneel Bhusri (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: David Duffield",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Aneel Bhusri",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: ERP software",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: human resource management system",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq",
+   "source": "https://www.wikidata.org/wiki/Q8034666"
+  }
+ ]
+}

@@ -69,7 +69,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                     type="button"
                     className={`cosmic-navbar-dropdown-item ${!activeProfile ? 'is-selected' : ''}`}
                     onClick={() => {
-                      onSelectProfile(null)
+                      onSelectProfile(null); useObserverUi.getState().hide() // All Profiles shows the cards, not the Observer page
                       setProfileDropdownOpen(false)
                     }}
                     role="menuitem"

@@ -1,0 +1,75 @@
+{
+ "name": "Sony",
+ "role": "PlayStation, music and film",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q56760250",
+ "wikipedia": "Sony Music",
+ "about": "Sony Music Entertainment (SME), commonly known as Sony Music, is an American multinational music corporation owned by Sony Group Corporation. It is the recording subsidiary of Sony Music Group, with the other half being the publishing subsidiary, Sony Music Publishing.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sony_Music",
+ "handles": {
+  "website": "https://www.sonymusic.com/",
+  "x": "sonymusic",
+  "instagram": "sonymusic",
+  "facebook": "sonymusic",
+  "youtubeChannelId": "UCxtB5XgpGdeDtmLLtC4oI3Q"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in New York City",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 7.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q56760250",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 8,578",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: music industry",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: entertainment industry",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: show business",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Sony Entertainment",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: music",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Rob Stringer",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  },
+  {
+   "kind": "team",
+   "title": "Chair: Doug Morris",
+   "source": "https://www.wikidata.org/wiki/Q56760250"
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "name": "Merck & Co.",
+ "role": "Medicines and vaccines",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q247489",
+ "wikipedia": "Merck & Co.",
+ "about": "Merck & Co., Inc. is an American multinational pharmaceutical company headquartered in Rahway, New Jersey. The company does business as Merck Sharp & Dohme or MSD outside the United States and Canada. The company is ranked fifth on the list of largest biomedical companies by revenue.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Merck_%26_Co.",
+ "handles": {
+  "website": "https://www.merck.com",
+  "x": "merck",
+  "instagram": "merck",
+  "facebook": "MerckInvents"
+ },
+ "timeline": [
+  {
+   "year": 1891,
+   "kind": "overview",
+   "title": "Founded in Kenilworth",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "year": 1990,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (MRK)",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 24.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 23.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 7.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 27.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 12.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 46.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 861.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "team",
+   "title": "Chief executive: Kenneth Frazier (2011–2021)",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 6.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 11.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 70,000",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 39.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 3.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 95.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 40.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Market value: 178.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 42.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 39.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 9.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 41.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 7.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Rob Davis (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 48.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 13.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 59.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 14.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 60.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 365.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 64.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 17.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q247489",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: George Merck",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Gardasil",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kenneth Frazier",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Douglas M. Baker, Jr",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mary Ellen Coe",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Pamela Craig",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Rob Davis",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tom Glocer",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Risa Lavizzo-Mourey",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Stephen L. Mayo",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Paul B. Rothman",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Patricia Russo",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Christine E. Seidman",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kathy J. Warden",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Peter C. Wendell",
+   "source": "https://www.wikidata.org/wiki/Q247489"
+  }
+ ]
+}

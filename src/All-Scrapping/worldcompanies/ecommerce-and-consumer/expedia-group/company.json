@@ -3,5 +3,7 @@
   "about": "Online travel booking",
   "country": "USA",
   "stage": "Public",
-  "domain": "ecommerce-and-consumer"
+  "domain": "ecommerce-and-consumer",
+  "summary": "Expedia Group, Inc. is an American travel technology company that owns and operates travel fare aggregators and travel metasearch engines, including Expedia, Hotels.com, Vrbo, Travelocity, Hotwire.com, Orbitz, Ebookers, CheapTickets, CarRentals.com, Expedia Cruises, Wotif, and Trivago. It has 16,500 employees, and its headquarters are located in Seattle, Washington.",
+  "summarySource": "https://en.wikipedia.org/wiki/Expedia_Group"
 }

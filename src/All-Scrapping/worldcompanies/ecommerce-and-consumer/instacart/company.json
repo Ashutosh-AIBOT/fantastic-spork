@@ -3,5 +3,7 @@
   "about": "Grocery delivery",
   "country": "USA",
   "stage": "Public",
-  "domain": "ecommerce-and-consumer"
+  "domain": "ecommerce-and-consumer",
+  "summary": "Maplebear Inc., doing business as Instacart, is an American retail media and delivery company based in San Francisco that operates a grocery delivery and pick-up service in the United States and Canada accessible via a website and mobile app. It allows customers to order groceries from participating retailers with the shopping being done by a personal shopper, who picks, packs, and delivers the order, while also providing alcohol delivery in regions where it is permitted.",
+  "summarySource": "https://en.wikipedia.org/wiki/Instacart"
 }

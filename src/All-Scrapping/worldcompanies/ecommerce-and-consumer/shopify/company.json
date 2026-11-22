@@ -3,5 +3,7 @@
   "about": "Online store software",
   "country": "Canada",
   "stage": "Public",
-  "domain": "ecommerce-and-consumer"
+  "domain": "ecommerce-and-consumer",
+  "summary": "Shopify Inc. is a Canadian multinational e-commerce company headquartered in Ottawa, Ontario, that operates a cloud e-commerce management platform (CEMP) for retail point-of-sale systems. Major customers include Tesla, LVMH, Nestlé, PepsiCo, AB InBev, Kraft Heinz, Lindt, Whole Foods Market, Red Bull, and Hyatt.",
+  "summarySource": "https://en.wikipedia.org/wiki/Shopify"
 }

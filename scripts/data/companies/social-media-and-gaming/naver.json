@@ -1,0 +1,38 @@
+{
+ "name": "Naver",
+ "role": "Korean search and LINE",
+ "country": "South Korea",
+ "stage": "Public",
+ "wikidata": "Q485639",
+ "wikipedia": "Naver",
+ "about": "Naver is a South Korean online platform operated by the Naver Corporation. The company's products include a search engine, email hosting, blogs, maps, and mobile payment.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Naver",
+ "handles": {
+  "website": "https://www.naver.com"
+ },
+ "timeline": [
+  {
+   "year": 1999,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q485639"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Hae-Jin Lee",
+   "source": "https://www.wikidata.org/wiki/Q485639"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Naver Corporation",
+   "source": "https://www.wikidata.org/wiki/Q485639"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: web portal",
+   "source": "https://www.wikidata.org/wiki/Q485639"
+  }
+ ]
+}

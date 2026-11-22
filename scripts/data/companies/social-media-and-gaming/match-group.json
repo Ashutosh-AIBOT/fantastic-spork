@@ -1,0 +1,33 @@
+{
+ "name": "Match Group",
+ "role": "Tinder and dating apps",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q23133268",
+ "wikipedia": "Match Group",
+ "about": "Match Group, Inc. is an American internet and technology company headquartered in Dallas, Texas. It owns and operates the largest global portfolio of popular online dating services including Tinder, Match.com, Meetic, OkCupid, Hinge, Plenty of Fish, Azar, and other dating global brands. The company was owned by IAC until July 2020 when Match Group was spun off as a separate, public company. As of 2019, the company had 9.3 million subscribers, of which 4.6 million were in North America. Japan is the company's second largest market, after the United States.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Match_Group",
+ "handles": {
+  "website": "https://mtch.com/"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in Kerrville",
+   "source": "https://www.wikidata.org/wiki/Q23133268"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: online dating service",
+   "source": "https://www.wikidata.org/wiki/Q23133268"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (MTCH)",
+   "source": "https://www.wikidata.org/wiki/Q23133268"
+  }
+ ]
+}

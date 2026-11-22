@@ -1,0 +1,30 @@
+{
+ "name": "Meesho",
+ "role": "Indian social commerce",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q55622683",
+ "wikipedia": "Meesho",
+ "about": "Meesho Limited is an Indian e-commerce company, headquartered in Bengaluru. Founded by Vidit Aatrey and Sanjeev Barnwal in December 2015, Meesho is an online marketplace in categories such as fashion, home and kitchen, beauty and personal care, electronics accessories, and daily use products.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Meesho",
+ "handles": {
+  "website": "https://meesho.com",
+  "x": "meeshoapp",
+  "instagram": "meeshoapp",
+  "facebook": "meeshosupply",
+  "youtubeChannelId": "UCaGHIRKYUYlaI_ZAt2hxpjw"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q55622683"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: social commerce",
+   "source": "https://www.wikidata.org/wiki/Q55622683"
+  }
+ ]
+}

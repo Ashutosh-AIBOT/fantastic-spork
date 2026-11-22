@@ -1,0 +1,89 @@
+{
+ "name": "Shopify",
+ "role": "Online store software",
+ "country": "Canada",
+ "stage": "Public",
+ "wikidata": "Q7501150",
+ "wikipedia": "Shopify",
+ "about": "Shopify Inc. is a Canadian multinational e-commerce company headquartered in Ottawa, Ontario, that operates a cloud e-commerce management platform (CEMP) for retail point-of-sale systems. The company has over five million customers and processed US$292.3 billion in transactions in 2024, of which 57% was in the United States. Major customers include Tesla, LVMH, Nestlé, PepsiCo, AB InBev, Kraft Heinz, Lindt, Whole Foods Market, Red Bull, and Hyatt.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shopify",
+ "handles": {
+  "website": "https://www.shopify.com",
+  "x": "Shopify",
+  "instagram": "shopify",
+  "facebook": "shopify",
+  "linkedin": "shopify",
+  "youtubeChannelId": "UCIv38OrggTu3vNkCAo96-CQ",
+  "tiktok": "shopify"
+ },
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded in Ottawa",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  },
+  {
+   "year": 2015,
+   "kind": "funding",
+   "title": "Listed on Toronto Stock Exchange (SHOP)",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  },
+  {
+   "year": 2015,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (SHOP)",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 10,000",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7501150",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7501150",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 47.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7501150",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 8,300",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Tobias Lütke",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: online marketplace",
+   "source": "https://www.wikidata.org/wiki/Q7501150"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "name": "Discord",
+ "role": "Chat for communities",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q22907849",
+ "wikipedia": "Discord",
+ "about": "Discord is an American instant messaging and VoIP social platform that allows communication through voice calls, video calls, text messaging, and media. Communication can be private or in virtual communities called \"servers\". A server is a collection of persistent chat rooms and voice channels accessed by invitation links. Discord runs on Windows, macOS, Android, iOS, iPadOS, Linux, and in web browsers.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Discord",
+ "handles": {
+  "website": "https://discordapp.com/login",
+  "github": "discord",
+  "x": "discord",
+  "instagram": "discord",
+  "facebook": "discord",
+  "bluesky": "discord.com",
+  "youtubeChannelId": "UCZ5XnGb-3t7jCkXdawN2tkA",
+  "tiktok": "discord"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q22907849"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Series H: $500 million at a $14.5 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Discord",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

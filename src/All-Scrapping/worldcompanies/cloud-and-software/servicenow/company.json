@@ -3,5 +3,7 @@
   "about": "Workflow software",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "ServiceNow, Inc. is an American software company that supplies cloud computing platforms for the creation and management of automated business workflows. The company was founded in Santa Clara, California, United States, in 2003 by Fred Luddy. It is listed on the New York Stock Exchange and is a constituent of the S&P 100 and S&P 500 indices.",
+  "summarySource": "https://en.wikipedia.org/wiki/ServiceNow"
 }

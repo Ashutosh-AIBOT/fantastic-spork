@@ -1,0 +1,29 @@
+{
+ "name": "Vercel",
+ "role": "Web hosting for developers",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q838007",
+ "wikipedia": "Vercel-Villedieu-le-Camp",
+ "about": "Vercel-Villedieu-le-Camp is a commune in the Doubs department in the Bourgogne-Franche-Comté region in eastern France.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vercel-Villedieu-le-Camp",
+ "handles": {
+  "website": "http://www.vercel-villedieu-le-camp.fr"
+ },
+ "timeline": [
+  {
+   "year": 1962,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q838007"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series E: $250 million at a $3.25 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Vercel",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

@@ -1,0 +1,49 @@
+{
+ "name": "Supabase",
+ "role": "Open source database platform",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q136776342",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {
+  "website": "https://supabase.com/",
+  "github": "supabase",
+  "x": "supabase",
+  "bluesky": "supabase.com"
+ },
+ "timeline": [
+  {
+   "year": 2020,
+   "kind": "overview",
+   "title": "Founded in Singapore",
+   "source": "https://www.wikidata.org/wiki/Q136776342"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Series C: $80 million at a $2 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Supabase",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 120",
+   "source": "https://www.wikidata.org/wiki/Q136776342"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Paul Copplestone",
+   "source": "https://www.wikidata.org/wiki/Q136776342"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q136776342"
+  }
+ ]
+}

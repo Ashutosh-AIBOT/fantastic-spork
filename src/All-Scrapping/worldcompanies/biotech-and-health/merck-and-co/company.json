@@ -3,5 +3,7 @@
   "about": "Medicines and vaccines",
   "country": "USA",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Merck & Co., Inc. is an American multinational pharmaceutical company headquartered in Rahway, New Jersey. The company does business as Merck Sharp & Dohme or MSD outside the United States and Canada. The company is ranked fifth on the list of largest biomedical companies by revenue.",
+  "summarySource": "https://en.wikipedia.org/wiki/Merck_%26_Co."
 }

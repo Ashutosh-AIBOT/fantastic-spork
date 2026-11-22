@@ -1,0 +1,126 @@
+{
+ "name": "Square Enix",
+ "role": "Final Fantasy publisher",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q207784",
+ "wikipedia": "Square Enix",
+ "about": "Square Enix Holdings Co., Ltd. is a Japanese multinational holding company, video game developer, publisher, and entertainment conglomerate. It releases role-playing game franchises, such as Final Fantasy, Kingdom Hearts, and Dragon Quest among numerous others. Outside of video game publishing and development, it is also in the business of merchandise, arcade facilities, and manga publication under its Gangan Comics brand.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Square_Enix",
+ "handles": {
+  "website": "https://www.square-enix.com/",
+  "x": "SQEX_MEMBERS_JP",
+  "instagram": "squareenixusa",
+  "facebook": "SquareEnix",
+  "youtubeChannelId": "UC6SmH9mR82nj28_NNg_rZvA"
+ },
+ "timeline": [
+  {
+   "year": 1975,
+   "kind": "overview",
+   "title": "Founded in Shinjuku",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 5,077",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 260.5 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q207784",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 21.3 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q207784",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 302.6 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q207784",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 823.8 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q207784",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: publishing",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: film industry",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Square Enix Holdings",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: book",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: magazine",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: anime",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: manga",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: film",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: television series",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on OTC Markets Group (SQNXF)",
+   "source": "https://www.wikidata.org/wiki/Q207784"
+  }
+ ]
+}

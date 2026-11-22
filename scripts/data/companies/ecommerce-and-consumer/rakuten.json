@@ -1,0 +1,71 @@
+{
+ "name": "Rakuten",
+ "role": "Japanese e-commerce and fintech",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q973054",
+ "wikipedia": "Rakuten",
+ "about": "Rakuten Group, Inc.  is a Japanese technology conglomerate headquartered in Tokyo. Founded in 1997 by Hiroshi Mikitani, the company operates a global system of internet services centered around its online retail marketplace Rakuten Ichiba.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Rakuten",
+ "handles": {
+  "website": "https://corp.rakuten.co.jp/",
+  "x": "RakutenJP",
+  "instagram": "rakuten_official",
+  "facebook": "RakutenIchiba",
+  "youtubeChannelId": "UCFqXMb9hQRELD6WEZzsEVpw",
+  "tiktok": "okaimonopanda"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "overview",
+   "title": "Founded in Higashi-Shinagawa",
+   "source": "https://www.wikidata.org/wiki/Q973054"
+  },
+  {
+   "year": 2000,
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (4755)",
+   "source": "https://www.wikidata.org/wiki/Q973054"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 1.7 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q973054",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: -135,800,000,000 yen",
+   "source": "https://www.wikidata.org/wiki/Q973054",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 16.8 billion yen",
+   "source": "https://www.wikidata.org/wiki/Q973054",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 9,885",
+   "source": "https://www.wikidata.org/wiki/Q973054"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Hiroshi Mikitani",
+   "source": "https://www.wikidata.org/wiki/Q973054"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Internet industry",
+   "source": "https://www.wikidata.org/wiki/Q973054"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Online marketplace",
   "country": "USA",
   "stage": "Public",
-  "domain": "ecommerce-and-consumer"
+  "domain": "ecommerce-and-consumer",
+  "summary": "eBay Inc. is an American multinational e-commerce company based in San Jose, California, that allows users to buy or view items via retail sales through online marketplaces and websites in 190 markets worldwide. Sales occur either via online auctions or \"Buy It Now\" instant sales, and the company charges commissions to sellers upon sale. eBay was founded by Pierre Omidyar in September 1995. In 2023, the company had a take rate of 13.81%.",
+  "summarySource": "https://en.wikipedia.org/wiki/EBay"
 }

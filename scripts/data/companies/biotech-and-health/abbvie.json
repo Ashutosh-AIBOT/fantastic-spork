@@ -1,0 +1,283 @@
+{
+ "name": "AbbVie",
+ "role": "Medicines",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q14662364",
+ "wikipedia": "AbbVie",
+ "about": "AbbVie Inc., also known as AbbVie, is an American pharmaceutical company headquartered in North Chicago, Illinois. AbbVie produces drugs to treat a wide range of medical issues.",
+ "aboutSource": "https://en.wikipedia.org/wiki/AbbVie",
+ "handles": {
+  "website": "http://www.abbvie.com",
+  "x": "abbvie",
+  "instagram": "abbvie",
+  "facebook": "AbbVieGlobal",
+  "linkedin": "abbvie",
+  "youtubeChannelId": "UC023GwYXeUQQ6TYHlCaxjOA"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 17.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in North Chicago",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 18.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (ABBV)",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chief executive: Richard A. Gonzalez (2013–2024)",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 18.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 20.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 22.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 5.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 25.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 6.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 28.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 32.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 33.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 7.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 45.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 4.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 56.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 11.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 58.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 11.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14662364",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Robert A. Michael (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: therapy",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Richard A. Gonzalez",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Robert Alpern",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Roxanne Austin",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Willie Burnside",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Tom Freyman",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Brett Hart",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Melody Meyer",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Becky Roberts",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Glenn Tilton",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Rick Waddell",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Robert A. Michael",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jennifer L. Davis",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Susan Quaggin",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Edward J. Rapp",
+   "source": "https://www.wikidata.org/wiki/Q14662364"
+  }
+ ]
+}

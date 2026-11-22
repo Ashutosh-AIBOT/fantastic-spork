@@ -1,0 +1,267 @@
+{
+ "name": "Intuit",
+ "role": "TurboTax and QuickBooks",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q1318848",
+ "wikipedia": "Intuit",
+ "about": "Intuit Inc. is an American financial technology company that develops financial software and services, including TurboTax and QuickBooks. Founded in 1983, the company is headquartered in Mountain View, California. It went public in 1993 and that year acquired ChipSoft, maker of TurboTax. The company later expanded with the acquisitions of Credit Karma and Mailchimp.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Intuit",
+ "handles": {
+  "website": "https://www.intuit.com/",
+  "x": "Intuit",
+  "facebook": "intuit",
+  "linkedin": "intuit"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "overview",
+   "title": "Founded in Mountain View",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  },
+  {
+   "year": 1993,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (INTU)",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 477.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 3.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 447.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 3.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 574.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 3.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 634.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 792.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 858.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 4.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 907.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 365.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 4.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 979.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 971.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 6.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 6.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 7.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 9.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 12.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1318848",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Scott Cook",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Thomas Proulx",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: enterprise software",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: TurboTax",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: QuickBooks",
+   "source": "https://www.wikidata.org/wiki/Q1318848"
+  }
+ ]
+}

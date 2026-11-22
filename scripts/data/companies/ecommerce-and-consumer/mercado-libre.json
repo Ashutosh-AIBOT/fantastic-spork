@@ -1,0 +1,39 @@
+{
+ "name": "Mercado Libre",
+ "role": "Latin American e-commerce",
+ "country": "Argentina",
+ "stage": "Public",
+ "wikidata": "Q950419",
+ "wikipedia": "MercadoLibre",
+ "about": "MercadoLibre, Inc., known as Mercado Livre in Brazil, literally meaning \"free market\" in both languages, is a company of Argentine origin headquartered in Montevideo, Uruguay and incorporated in Delaware in the United States that operates online marketplaces dedicated to e-commerce and online auctions. As of 2016, MercadoLibre had 174.2 million users in Latin America, making it the region's most popular e-commerce site by number of visitors.",
+ "aboutSource": "https://en.wikipedia.org/wiki/MercadoLibre",
+ "handles": {
+  "website": "https://www.mercadolibre.com/",
+  "facebook": "MercadoLibre"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "overview",
+   "title": "Founded in Saavedra",
+   "source": "https://www.wikidata.org/wiki/Q950419"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Marcos Galperin",
+   "source": "https://www.wikidata.org/wiki/Q950419"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q950419"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (MELI)",
+   "source": "https://www.wikidata.org/wiki/Q950419"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Indian fantasy sports",
   "country": "India",
   "stage": "Late-stage",
-  "domain": "social-media-and-gaming"
+  "domain": "social-media-and-gaming",
+  "summary": "Dream11 is an Indian fantasy sports platform that allows users to play daily fantasy sports contests, primarily in cricket. The platform allowed users to take part in paid and free contests by assembling a virtual team of real-life players, and score points based on those players' actual statistical performance on the field of play. Paid contests were discontinued in August 2025 after the Parliament of India passed the Promotion and Regulation of Online Gaming Act, 2025.",
+  "summarySource": "https://en.wikipedia.org/wiki/Dream11"
 }

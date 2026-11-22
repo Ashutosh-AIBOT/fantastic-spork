@@ -1,0 +1,46 @@
+{
+ "name": "Zomato",
+ "role": "Indian food delivery",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q8073715",
+ "wikipedia": "Zomato",
+ "about": "Zomato is an Indian online food ordering and delivery service owned by Eternal Limited. Created in 2008 by Deepinder Goyal and Pankaj Chaddah, it began as a restaurant aggregator, providing menu information, user reviews, and recommendations, and expanding to more than 20 countries by 2015. In 2015, Zomato entered the food delivery market in India, which soon after became its core business.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zomato",
+ "handles": {
+  "website": "https://www.zomato.com/",
+  "x": "Zomato",
+  "instagram": "cxq1jnlpkwc",
+  "facebook": "zomato",
+  "linkedin": "zomato",
+  "youtubeChannelId": "UCD7kbZQyYIR6RgJQYW9w0Tg"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in New Delhi",
+   "source": "https://www.wikidata.org/wiki/Q8073715"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (543320)",
+   "source": "https://www.wikidata.org/wiki/Q8073715"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (ZOMATO)",
+   "source": "https://www.wikidata.org/wiki/Q8073715"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "IPO: Listed in India, raising about ₹9,375 crore",
+   "source": "https://en.wikipedia.org/wiki/Zomato",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

@@ -3,5 +3,7 @@
   "about": "Medicines and vaccines",
   "country": "France",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Sanofi Pasteur is the vaccines division of the French multinational pharmaceutical company Sanofi. Sanofi Pasteur is the largest company in the world devoted entirely to vaccines. It is one of four global producers of the yellow fever vaccine.",
+  "summarySource": "https://en.wikipedia.org/wiki/Sanofi_Pasteur"
 }

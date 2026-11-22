@@ -3,5 +3,7 @@
   "about": "Chat for communities",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "social-media-and-gaming"
+  "domain": "social-media-and-gaming",
+  "summary": "Discord is an American instant messaging and VoIP social platform that allows communication through voice calls, video calls, text messaging, and media. Communication can be private or in virtual communities called \"servers\". A server is a collection of persistent chat rooms and voice channels accessed by invitation links. Discord runs on Windows, macOS, Android, iOS, iPadOS, Linux, and in web browsers.",
+  "summarySource": "https://en.wikipedia.org/wiki/Discord"
 }

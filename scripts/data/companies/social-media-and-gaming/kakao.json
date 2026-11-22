@@ -1,0 +1,51 @@
+{
+ "name": "Kakao",
+ "role": "Korean messaging app",
+ "country": "South Korea",
+ "stage": "Public",
+ "wikidata": "Q17684312",
+ "wikipedia": "Kakao",
+ "about": "Kakao Corporation (Korean: 카카오) is a South Korean internet conglomerate headquartered in Jeju City. It was formed through the merger of Daum Communications and the original Kakao Inc. in 2010. The company was renamed Daum Kakao in 2014. In 2015, it was rebranded once more, reverting simply to Kakao.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kakao",
+ "handles": {
+  "website": "https://www.kakaocorp.com",
+  "x": "kakaotalk_japan",
+  "facebook": "teamkakao"
+ },
+ "timeline": [
+  {
+   "year": 1995,
+   "kind": "overview",
+   "title": "Founded in Seoul",
+   "source": "https://www.wikidata.org/wiki/Q17684312"
+  },
+  {
+   "year": 2017,
+   "kind": "funding",
+   "title": "Listed on Korean Stock Exchange (035720)",
+   "source": "https://www.wikidata.org/wiki/Q17684312"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Kim Beom-soo",
+   "source": "https://www.wikidata.org/wiki/Q17684312"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Internet",
+   "source": "https://www.wikidata.org/wiki/Q17684312"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: KakaoTalk",
+   "source": "https://www.wikidata.org/wiki/Q17684312"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Rim Ji-hoon",
+   "source": "https://www.wikidata.org/wiki/Q17684312"
+  }
+ ]
+}

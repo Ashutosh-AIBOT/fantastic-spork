@@ -3,5 +3,7 @@
   "about": "Korean search and LINE",
   "country": "South Korea",
   "stage": "Public",
-  "domain": "social-media-and-gaming"
+  "domain": "social-media-and-gaming",
+  "summary": "Naver is a South Korean online platform operated by the Naver Corporation. The company's products include a search engine, email hosting, blogs, maps, and mobile payment.",
+  "summarySource": "https://en.wikipedia.org/wiki/Naver"
 }

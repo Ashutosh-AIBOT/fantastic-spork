@@ -1,0 +1,267 @@
+{
+ "name": "Vertex Pharmaceuticals",
+ "role": "Cystic fibrosis medicines and gene therapy",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q2744099",
+ "wikipedia": "Vertex Pharmaceuticals",
+ "about": "Vertex Pharmaceuticals Incorporated is an American biopharmaceutical company based in Boston, Massachusetts. It was one of the first biotech firms to use an explicit strategy of rational drug design rather than combinatorial chemistry. It maintains headquarters in Boston, Massachusetts, and three research facilities, in San Diego, California, and Milton Park, Oxfordshire, England.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Vertex_Pharmaceuticals",
+ "handles": {
+  "website": "https://www.vrtx.com/",
+  "x": "vertexpharma",
+  "facebook": "VertexPharmaInc",
+  "linkedin": "vertex-pharmaceuticals",
+  "youtubeChannelId": "UCrNu_QIE9exwVQnWKgr1toQ"
+ },
+ "timeline": [
+  {
+   "year": 1989,
+   "kind": "overview",
+   "title": "Founded in Boston",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 175.5 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 101.9 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: -642,178,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 143.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: -754,626,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 1.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 29.6 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "team",
+   "title": "Chief executive: Jeffrey Leiden (2012–2020)",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 1.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: -107,032,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: -445,028,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 580.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: -738,555,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: -556,334,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 1.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: -112,052,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 2.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 263.5 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: Reshma Kewalramani (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 7.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 2.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 8.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q2744099",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: health care industry",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology industry",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (VRTX)",
+   "source": "https://www.wikidata.org/wiki/Q2744099"
+  }
+ ]
+}

@@ -8,6 +8,8 @@ import { pickControlProject, splitAvailableFor } from '../layout/platform-contro
 
 import type { AppCtx } from './use-app'
 import { cardLabel } from '../../../shared/card-label'
+import { profilesOfCompany } from '../../../shared/company-scope'
+import { profileKind } from '../../../shared/contracts/profiles'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
   const { profiles, activeProfileId, activeAppId, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
@@ -65,6 +67,10 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
         }}
         onSelectCompany={(c) => {
           setActiveCompany(c)
+          // A workspace opens on its Observer, one page about the whole workspace; All Profiles or a profile then shows the cards. (The old profile belonged to another workspace and its list was empty.)
+          const observer = profilesOfCompany(c, companies, profiles).find((p) => profileKind(p) === 'observer')
+          void handleSelectProfile(observer ? observer.id : null)
+          if (observer) useObserverUi.getState().show(); else useObserverUi.getState().hide()
           setToast(`Switched working space to ${c.name}`)
         }}
         onCreateCompany={handleCreateCompany}
@@ -110,7 +116,7 @@ export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
           useDashboardStore.getState().openDashboard()
           useCreateCardUi.getState().open('freelance')
         }}
-        onObserver={system ? undefined : () => useObserverUi.getState().show()}
+        onObserver={() => useObserverUi.getState().show()}
         onOpenProfilesHub={() => setAccountsModalOpen(true)}
         showProjectCards={(settings as any).showProjectCards ?? true}
         onRenameProject={handleRenameProject}

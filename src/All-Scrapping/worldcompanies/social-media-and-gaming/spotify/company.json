@@ -3,5 +3,7 @@
   "about": "Music and podcast streaming",
   "country": "Sweden",
   "stage": "Public",
-  "domain": "social-media-and-gaming"
+  "domain": "social-media-and-gaming",
+  "summary": "Spotify is a Swedish freemium music streaming service provider founded in April 2006 by Daniel Ek and Martin Lorentzon. Spotify is listed on the New York Stock Exchange in the form of American depositary receipts.",
+  "summarySource": "https://en.wikipedia.org/wiki/Spotify"
 }

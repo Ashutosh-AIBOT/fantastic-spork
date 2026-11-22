@@ -1,0 +1,112 @@
+{
+ "name": "ServiceNow",
+ "role": "Workflow software",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q7455653",
+ "wikipedia": "ServiceNow",
+ "about": "ServiceNow, Inc. is an American software company that supplies cloud computing platforms for the creation and management of automated business workflows. The company was founded in Santa Clara, California, United States, in 2003 by Fred Luddy. It is listed on the New York Stock Exchange and is a constituent of the S&P 100 and S&P 500 indices.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ServiceNow",
+ "handles": {
+  "website": "https://www.servicenow.com",
+  "x": "servicenow",
+  "instagram": "lifeatnow",
+  "facebook": "servicenow"
+ },
+ "timeline": [
+  {
+   "year": 2004,
+   "kind": "overview",
+   "title": "Founded in Santa Clara",
+   "source": "https://www.wikidata.org/wiki/Q7455653"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 1.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 3.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 10,371",
+   "source": "https://www.wikidata.org/wiki/Q7455653"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 3.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 6.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7455653",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: enterprise software",
+   "source": "https://www.wikidata.org/wiki/Q7455653"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NOW)",
+   "source": "https://www.wikidata.org/wiki/Q7455653"
+  }
+ ]
+}

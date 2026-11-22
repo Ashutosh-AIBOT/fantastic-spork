@@ -1,0 +1,45 @@
+{
+ "name": "Booking Holdings",
+ "role": "Online travel booking",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q18674747",
+ "wikipedia": "Booking Holdings",
+ "about": "Booking Holdings Inc. is an American travel technology company based in Norwalk, Connecticut, that owns and operates several travel fare aggregators and travel fare metasearch engines including namesake and flagship Booking.com, Priceline.com, Agoda, Kayak, Cheapflights, Rentalcars.com, Momondo, and OpenTable. It operates websites in about 40 languages and 200 countries.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Booking_Holdings",
+ "handles": {
+  "website": "https://bookingholdings.com/",
+  "x": "BookingHoldings",
+  "linkedin": "bookingholdings"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "overview",
+   "title": "Founded in Norwalk",
+   "source": "https://www.wikidata.org/wiki/Q18674747"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jay S. Walker",
+   "source": "https://www.wikidata.org/wiki/Q18674747"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: travel industry",
+   "source": "https://www.wikidata.org/wiki/Q18674747"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: booking.com",
+   "source": "https://www.wikidata.org/wiki/Q18674747"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (BKNG)",
+   "source": "https://www.wikidata.org/wiki/Q18674747"
+  }
+ ]
+}

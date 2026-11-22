@@ -1,0 +1,137 @@
+{
+ "name": "Nintendo",
+ "role": "Game consoles and games",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q8093",
+ "wikipedia": "Nintendo",
+ "about": "Nintendo Co., Ltd. is a Japanese multinational video game company headquartered in Kyoto. It develops, publishes, and manufactures both video games and video game consoles.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nintendo",
+ "handles": {
+  "website": "https://www.nintendo.com/countryselector/",
+  "x": "Nintendo",
+  "instagram": "nintendo",
+  "facebook": "Nintendo",
+  "youtubeChannelId": "UCkH3CcMfqww9RsZvPRPkAJA"
+ },
+ "timeline": [
+  {
+   "year": 1889,
+   "kind": "overview",
+   "title": "Founded in Kyoto",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 1889,
+   "kind": "team",
+   "title": "Chief executive: Fusajirō Yamauchi (1889–1929)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 1929,
+   "kind": "team",
+   "title": "Chief executive: Sekiryo Kaneda (1929–1949)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 1949,
+   "kind": "team",
+   "title": "Chief executive: Hiroshi Yamauchi (1949–2002)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 1983,
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (7974)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Satoru Iwata (2002–2015)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Tatsumi Kimishima (2015–2018)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chief executive: Shuntaro Furukawa (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 6,413",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 6,717",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 7,317",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Fusajirō Yamauchi",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: game industry",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game console",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (NTDOY)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (NTO)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on OTC Markets Group (NTDOF)",
+   "source": "https://www.wikidata.org/wiki/Q8093"
+  }
+ ]
+}

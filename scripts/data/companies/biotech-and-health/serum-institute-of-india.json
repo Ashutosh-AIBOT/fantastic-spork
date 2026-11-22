@@ -1,0 +1,34 @@
+{
+ "name": "Serum Institute of India",
+ "role": "World's largest vaccine maker by volume",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q3480001",
+ "wikipedia": "Serum Institute of India",
+ "about": "\nSerum Institute of India (SII) is an Indian multinational biotechnology and biopharmaceuticals company, based in Pune. It is the world's largest manufacturer of vaccines by volume. It was founded by Cyrus Poonawalla in 1966, and is a part of Cyrus Poonawalla Group.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Serum_Institute_of_India",
+ "handles": {
+  "website": "http://www.seruminstitute.com/",
+  "x": "seruminstindia"
+ },
+ "timeline": [
+  {
+   "year": 1966,
+   "kind": "overview",
+   "title": "Founded in Pune",
+   "source": "https://www.wikidata.org/wiki/Q3480001"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Cyrus S. Poonawalla",
+   "source": "https://www.wikidata.org/wiki/Q3480001"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: biotechnology industry",
+   "source": "https://www.wikidata.org/wiki/Q3480001"
+  }
+ ]
+}

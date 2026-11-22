@@ -1,0 +1,38 @@
+{
+ "name": "Swiggy",
+ "role": "Indian food and grocery delivery",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q65944364",
+ "wikipedia": "Swiggy",
+ "about": "Swiggy is an Indian online food ordering and delivery company, headquartered in Bengaluru. As of 2025, it operates food delivery services in more than 700 Indian cities, and quick-commerce services under the name Instamart in 100 cities. The company was incorporated in 2013.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Swiggy",
+ "handles": {
+  "website": "https://www.swiggy.com",
+  "x": "swiggy_in",
+  "instagram": "swiggyindia",
+  "facebook": "swiggy.in"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q65944364"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "IPO: Listed in India, raising about ₹11,300 crore",
+   "source": "https://en.wikipedia.org/wiki/Swiggy",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: food delivery",
+   "source": "https://www.wikidata.org/wiki/Q65944364"
+  }
+ ]
+}

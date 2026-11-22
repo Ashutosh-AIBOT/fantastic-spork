@@ -1,0 +1,69 @@
+{
+ "name": "Instacart",
+ "role": "Grocery delivery",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q22909236",
+ "wikipedia": "Instacart",
+ "about": "Maplebear Inc., doing business as Instacart, is an American retail media and delivery company based in San Francisco that operates a grocery delivery and pick-up service in the United States and Canada accessible via a website and mobile app. It allows customers to order groceries from participating retailers with the shopping being done by a personal shopper, who picks, packs, and delivers the order, while also providing alcohol delivery in regions where it is permitted.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Instacart",
+ "handles": {
+  "website": "https://instacart.com/",
+  "x": "Instacart",
+  "instagram": "instacart",
+  "facebook": "Instacart",
+  "linkedin": "instacart"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chief executive: Fidji Simo (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "year": 2023,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (CART)",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Max Mullen",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Apoorva Mehta",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: retail",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: delivery",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: food delivery",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: food product",
+   "source": "https://www.wikidata.org/wiki/Q22909236"
+  }
+ ]
+}

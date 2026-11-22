@@ -438,8 +438,7 @@ export class DashboardSyncEngine {
   ): Promise<DashboardProjectSnapshot | null> {
     const projects = await this.monitorStore.listProjects()
     const project = projects.find((p) => p.id === projectId)
-    if (!project) return null
-
+    if (!project || project.system) return null // a system card reads websites, not Slack: nothing to sync (each one used to log a failure)
     // Phase 3: if project is mapped to a workspace, use that workspace ID
     // for token resolution instead of project.teamId. Channels stay as the
     // project's own monitors.
@@ -1620,7 +1619,7 @@ export class DashboardSyncEngine {
     const results: DashboardProjectSnapshot[] = []
     // One cache per cycle: cards watching the same channel share the page fetch.
     const historyCache: CycleHistoryCache = new Map()
-    for (const project of projects) {
+    for (const project of projects.filter((p) => !p.system)) { // thousands of system cards would each reread the project list and fail to sign in
       const snap = await this.syncProject(project.id, historyCache, options)
       if (snap) results.push(snap)
     }
@@ -1638,6 +1637,7 @@ export class DashboardSyncEngine {
     const target = projectId ? projects.filter((p) => p.id === projectId) : projects
     const out: DashboardProjectSnapshot[] = []
     for (const project of target) {
+      if (project.system) { out.push(this.buildFallbackSnapshot(project, [])); continue } // no messages, insight or metrics on disk: the plain summary (this loop cost ~1.8 ms for each of thousands of cards)
       const cached = this.lastResults.get(project.id)
       if (cached) {
         // the cached snapshot may predate the latest insight (the enrich

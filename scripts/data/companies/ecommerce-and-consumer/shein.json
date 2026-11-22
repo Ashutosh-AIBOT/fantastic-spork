@@ -1,0 +1,84 @@
+{
+ "name": "Shein",
+ "role": "Fast fashion online",
+ "country": "Singapore",
+ "stage": "Late-stage",
+ "wikidata": "Q107377209",
+ "wikipedia": "Shein",
+ "about": "Shein is a global e-commerce platform specializing in fast fashion. While the company primarily focuses on women's clothing, it also offers men's apparel, children's wear, accessories, cosmetics, shoes, bags, and other fashion items. Shein mainly focuses on Europe, Americas, Australia, and the Middle East along with other consumer markets worldwide.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Shein",
+ "handles": {
+  "website": "https://shein.com/",
+  "x": "SHEIN_official",
+  "instagram": "sheinofficial",
+  "facebook": "SHEINOFFICIAL",
+  "linkedin": "shein",
+  "youtubeChannelId": "UCyLC0byWRwTw16Gc74SPp9w",
+  "tiktok": "shein_official"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in Singapore",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: retail",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: clothing industry",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: fast fashion",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: clothing",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: fashion accessory",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: swimsuit",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: home furnishing",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: consumer electronics",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: fast fashion",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: sex doll",
+   "source": "https://www.wikidata.org/wiki/Q107377209"
+  }
+ ]
+}

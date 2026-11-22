@@ -1,0 +1,27 @@
+{
+ "name": "GitLab",
+ "role": "Code hosting and DevOps",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q16639197",
+ "wikipedia": "GitLab",
+ "about": "GitLab is a software forge primarily developed by GitLab Inc. It is available as either a free software \"Community\" edition or a proprietary software \"Enterprise\" edition.",
+ "aboutSource": "https://en.wikipedia.org/wiki/GitLab",
+ "handles": {
+  "website": "https://about.gitlab.com/",
+  "x": "gitlabstatus",
+  "instagram": "gitlab",
+  "facebook": "gitlab",
+  "bluesky": "gitlab.com",
+  "youtubeChannelId": "UCnMGQ8QHMAnVIsI3xJrihhg"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q16639197"
+  }
+ ],
+ "facts": []
+}

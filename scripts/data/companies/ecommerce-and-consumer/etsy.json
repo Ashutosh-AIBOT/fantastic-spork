@@ -1,0 +1,20 @@
+{
+ "name": "Etsy",
+ "role": "Handmade goods marketplace",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q140995022",
+ "wikipedia": null,
+ "about": "",
+ "aboutSource": null,
+ "handles": {},
+ "timeline": [
+  {
+   "year": 2005,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q140995022"
+  }
+ ],
+ "facts": []
+}

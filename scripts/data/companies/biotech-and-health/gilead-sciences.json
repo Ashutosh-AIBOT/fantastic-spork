@@ -1,0 +1,573 @@
+{
+ "name": "Gilead Sciences",
+ "role": "Antiviral medicines",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q663596",
+ "wikipedia": "Gilead Sciences",
+ "about": "Gilead Sciences, Inc. is an American biopharmaceutical company headquartered in Foster City, California, that focuses on researching and developing antiviral drugs used in the treatment of HIV/AIDS, hepatitis B, hepatitis C, influenza, and COVID-19. It also develops medicines in therapeutic areas such as oncology and inflammation and cell therapy.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Gilead_Sciences",
+ "handles": {
+  "website": "https://www.gilead.com/",
+  "x": "GileadSciences",
+  "instagram": "gileadsciences",
+  "facebook": "GileadSciences",
+  "youtubeChannelId": "UCNSt7PtsfNGbezR9hmvRI1w"
+ },
+ "timeline": [
+  {
+   "year": 1987,
+   "kind": "overview",
+   "title": "Founded in Foster City",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "year": 1992,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (GILD)",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 5.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 7.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 7.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 8.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 9.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 11.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 3.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 24.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 12.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 11.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 32.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 18.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 26.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 30.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 13.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 32.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 26.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 4.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 36.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 10,000",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 22.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 5.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Total assets: 63.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chief executive: Daniel O'Day (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "year": 2019,
+   "kind": "team",
+   "title": "Chair: Daniel O'Day (from 2019)",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 22.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Market value: 66.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 5.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 61.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 11,800",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 24.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 123.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 27.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 6.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 27.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 4.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Total assets: 63.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 27.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Total assets: 62.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 28.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 480.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 59.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 29.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 8.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Total assets: 59.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q663596",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 17,000",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Descovy",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Odefsey",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Genvoya",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Stribild",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Complera",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Eviplera",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Atripla",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Truvada",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Viread",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Emtriva",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Tybost",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Vosevi",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Bictegravir/emtricitabine/tenofovir alafenamide",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Vemlidy",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Epclusa",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Harvoni",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: axicabtagene ciloleucel",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Zydelig",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Letairis",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Ranexa",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: AmBisome",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Cayston",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: bulevirtide",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Hepsera",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Macugen",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Sovaldi",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Tamiflu",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: remdesivir",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Regadenoson",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: seladelpar",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: lenacapavir",
+   "source": "https://www.wikidata.org/wiki/Q663596"
+  }
+ ]
+}

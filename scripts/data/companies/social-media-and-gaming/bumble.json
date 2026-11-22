@@ -1,0 +1,47 @@
+{
+ "name": "Bumble",
+ "role": "Dating app",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q21233433",
+ "wikipedia": "Bumble",
+ "about": "Bumble is an American mobile app for online dating and social networking. It was founded by Whitney Wolfe Herd and was launched in December 2014. Bumble is operated by Bumble Inc., which also owns Badoo.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bumble",
+ "handles": {
+  "website": "http://bumble.com/",
+  "x": "bumble",
+  "instagram": "bumble",
+  "facebook": "bumbleapp",
+  "youtubeChannelId": "UCERo8J7mug7cVcwIKaoJLww"
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q21233433"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Whitney Wolfe Herd",
+   "source": "https://www.wikidata.org/wiki/Q21233433"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Internet dating industry",
+   "source": "https://www.wikidata.org/wiki/Q21233433"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: online dating service",
+   "source": "https://www.wikidata.org/wiki/Q21233433"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (BMBL)",
+   "source": "https://www.wikidata.org/wiki/Q21233433"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Chinese e-commerce",
   "country": "China",
   "stage": "Public",
-  "domain": "ecommerce-and-consumer"
+  "domain": "ecommerce-and-consumer",
+  "summary": "JD.com, Inc., also known as Jingdong Group, formerly called 360buy, is a Chinese multinational technology company specializing in e-commerce, retail, Internet, and technology. The company is headquartered in Beijing. It is one of the two massive B2C online retailers in China by transaction volume and revenue, and is a major competitor to Alibaba-run Tmall. JD.com's portfolio spans across retail, technology, logistics, health care, industrials, property management, private label, insurance, and international business.",
+  "summarySource": "https://en.wikipedia.org/wiki/JD.com"
 }

@@ -3,5 +3,7 @@
   "about": "Collaborative design",
   "country": "USA",
   "stage": "Late-stage",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Figma is a collaborative web-based application for user interface design. It is the product of the eponymous Figma, Inc., founded in 2012 by Dylan Field and Evan Wallace.",
+  "summarySource": "https://en.wikipedia.org/wiki/Figma"
 }

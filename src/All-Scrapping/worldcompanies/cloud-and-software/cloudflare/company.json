@@ -3,5 +3,7 @@
   "about": "Web security and network",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Cloudflare, Inc., is an American technology company headquartered in San Francisco, California, that provides a range of internet services, including content delivery network (CDN) services, cloud cybersecurity, DDoS mitigation, and ICANN-accredited domain registration. The company's services act primarily as a reverse proxy between website visitors and a customer's hosting provider, improving performance and protecting against malicious traffic.",
+  "summarySource": "https://en.wikipedia.org/wiki/Cloudflare"
 }

@@ -3,5 +3,7 @@
   "about": "Korean messaging app",
   "country": "South Korea",
   "stage": "Public",
-  "domain": "social-media-and-gaming"
+  "domain": "social-media-and-gaming",
+  "summary": "Kakao Corporation (Korean: 카카오) is a South Korean internet conglomerate headquartered in Jeju City. It was formed through the merger of Daum Communications and the original Kakao Inc. in 2010. The company was renamed Daum Kakao in 2014. In 2015, it was rebranded once more, reverting simply to Kakao.",
+  "summarySource": "https://en.wikipedia.org/wiki/Kakao"
 }

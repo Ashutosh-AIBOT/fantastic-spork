@@ -1,0 +1,38 @@
+{
+ "name": "Sanofi",
+ "role": "Medicines and vaccines",
+ "country": "France",
+ "stage": "Public",
+ "wikidata": "Q688657",
+ "wikipedia": "Sanofi Pasteur",
+ "about": "Sanofi Pasteur is the vaccines division of the French multinational pharmaceutical company Sanofi. Sanofi Pasteur is the largest company in the world devoted entirely to vaccines. It is one of four global producers of the yellow fever vaccine.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sanofi_Pasteur",
+ "handles": {
+  "website": "http://www.sanofipasteur.com/"
+ },
+ "timeline": [
+  {
+   "year": 2004,
+   "kind": "overview",
+   "title": "Founded in Lyon",
+   "source": "https://www.wikidata.org/wiki/Q688657"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Marcel Mérieux",
+   "source": "https://www.wikidata.org/wiki/Q688657"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Sanofi",
+   "source": "https://www.wikidata.org/wiki/Q688657"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: vaccine",
+   "source": "https://www.wikidata.org/wiki/Q688657"
+  }
+ ]
+}

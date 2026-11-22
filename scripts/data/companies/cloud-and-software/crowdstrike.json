@@ -1,0 +1,84 @@
+{
+ "name": "CrowdStrike",
+ "role": "Endpoint security",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q24890758",
+ "wikipedia": "CrowdStrike",
+ "about": "CrowdStrike Holdings, Inc. is an American cybersecurity technology company based in Austin, Texas. It provides endpoint security, threat intelligence, and cyberattack response services. The company was co-founded in 2011 by George Kurtz, Dmitri Alperovitch, and Gregg Marston. Kurtz is the CEO. CrowdStrike went public on the Nasdaq in 2019 and joined the S&P 500 index in 2024.",
+ "aboutSource": "https://en.wikipedia.org/wiki/CrowdStrike",
+ "handles": {
+  "website": "https://www.crowdstrike.com/",
+  "github": "CrowdStrike",
+  "x": "crowdstrike",
+  "instagram": "crowdstrike",
+  "facebook": "CrowdStrike",
+  "linkedin": "crowdstrike",
+  "youtubeChannelId": "UCsRdY9CtEVWTNO4ulwfzqVA"
+ },
+ "timeline": [
+  {
+   "year": 2011,
+   "kind": "overview",
+   "title": "Founded in Austin",
+   "source": "https://www.wikidata.org/wiki/Q24890758"
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (CRWD)",
+   "source": "https://www.wikidata.org/wiki/Q24890758"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 7,925",
+   "source": "https://www.wikidata.org/wiki/Q24890758"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 3.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q24890758",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 89.3 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q24890758",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Total assets: 6.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q24890758",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Market value: 234.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q24890758",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Dmitri Alperovitch",
+   "source": "https://www.wikidata.org/wiki/Q24890758"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: George Kurtz",
+   "source": "https://www.wikidata.org/wiki/Q24890758"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: computer security",
+   "source": "https://www.wikidata.org/wiki/Q24890758"
+  }
+ ]
+}

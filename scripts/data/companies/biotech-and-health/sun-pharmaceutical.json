@@ -1,0 +1,56 @@
+{
+ "name": "Sun Pharmaceutical",
+ "role": "Indian medicines",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q3291801",
+ "wikipedia": "Sun Pharma",
+ "about": "Sun Pharmaceutical Industries Limited is an Indian multinational pharmaceutical company headquartered in Mumbai. It manufactures and sells pharmaceutical formulations and active pharmaceutical ingredients (APIs) in more than 100 countries. It is the largest pharmaceutical company in India and the fourth largest specialty generic pharmaceutical company in the world.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sun_Pharma",
+ "handles": {
+  "website": "http://www.sunpharma.com",
+  "x": "sunpharma_live",
+  "facebook": "SunPharmaLive",
+  "youtubeChannelId": "UCdkyfWmDFAaUA5P8GD_LVdQ"
+ },
+ "timeline": [
+  {
+   "year": 1983,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Dilip Shanghvi",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: pharmaceutical industry",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: medication",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Bombay Stock Exchange (524715)",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on National Stock Exchange of India (SUNPHARMA)",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Dilip Shanghvi",
+   "source": "https://www.wikidata.org/wiki/Q3291801"
+  }
+ ]
+}

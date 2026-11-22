@@ -1,0 +1,102 @@
+{
+ "name": "Take-Two Interactive",
+ "role": "Grand Theft Auto publisher",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q94933",
+ "wikipedia": "Take-Two Interactive",
+ "about": "Take-Two Interactive Software, Inc. is an American video game holding company based in New York City co-founded by Ryan Brant and Mark E. Seremet in September 1993.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Take-Two_Interactive",
+ "handles": {
+  "website": "http://www.take2games.com",
+  "instagram": "taketwocareers"
+ },
+ "timeline": [
+  {
+   "year": 1993,
+   "kind": "overview",
+   "title": "Founded in New York City",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 333.8 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q94933",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 3.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q94933",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 6,495",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q94933",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 588.9 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q94933",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 6.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q94933",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 17.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q94933",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ryan Ashley Brant",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (TTWO)",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Kelly Sumner",
+   "source": "https://www.wikidata.org/wiki/Q94933"
+  }
+ ]
+}

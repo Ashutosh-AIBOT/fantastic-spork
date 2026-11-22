@@ -3,5 +3,7 @@
   "about": "European online fashion",
   "country": "Germany",
   "stage": "Public",
-  "domain": "ecommerce-and-consumer"
+  "domain": "ecommerce-and-consumer",
+  "summary": "Zalando SE is a German multinational e-commerce company headquartered in Berlin, specializing in fashion, beauty, and footwear. It is Europe's largest online fashion retailer.",
+  "summarySource": "https://en.wikipedia.org/wiki/Zalando"
 }

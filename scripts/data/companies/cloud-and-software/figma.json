@@ -1,0 +1,34 @@
+{
+ "name": "Figma",
+ "role": "Collaborative design",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q96186334",
+ "wikipedia": "Figma",
+ "about": "Figma is a collaborative web-based application for user interface design. It supports the design of mobile apps, websites, and illustrations, with 13 million users as of 2025. It is the product of the eponymous Figma, Inc., founded in 2012 by Dylan Field and Evan Wallace.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Figma",
+ "handles": {
+  "website": "https://www.figma.com",
+  "x": "figmadesign",
+  "instagram": "figmadesign",
+  "facebook": "figmadesign",
+  "bluesky": "figma.com",
+  "youtubeChannelId": "UCQsVmhSa4X-G3lHlUtejzLA",
+  "tiktok": "figma"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q96186334"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Dylan Field",
+   "source": "https://www.wikidata.org/wiki/Q96186334"
+  }
+ ]
+}

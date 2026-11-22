@@ -1,0 +1,28 @@
+{
+ "name": "Roblox",
+ "role": "User-made game platform",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q692989",
+ "wikipedia": "Roblox",
+ "about": "Roblox is an online game platform and game creation system developed by Roblox Corporation that allows users to program and play games created by themselves or other users. It was developed by David Baszucki and Erik Cassel in 2004, and released to the public in 2006. As of February 2025, the platform has reported an average of 85.3 million daily active users. According to the company, its monthly player base includes half of all American children under the age of 16.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Roblox",
+ "handles": {
+  "website": "https://www.roblox.com/",
+  "x": "Roblox",
+  "facebook": "Roblox"
+ },
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: David Baszucki",
+   "source": "https://www.wikidata.org/wiki/Q692989"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Erik Cassel",
+   "source": "https://www.wikidata.org/wiki/Q692989"
+  }
+ ]
+}

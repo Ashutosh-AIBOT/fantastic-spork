@@ -3,5 +3,7 @@
   "about": "Video meetings",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Zoom Workplace is a proprietary videotelephony software program developed by Zoom Communications. The free plan allows up to 100 concurrent participants, with a 40-minute time limit. Users have the option to upgrade by subscribing to a paid plan, the highest of which supports up to 1,000 concurrent participants for meetings lasting up to 30 hours.",
+  "summarySource": "https://en.wikipedia.org/wiki/Zoom_(software)"
 }

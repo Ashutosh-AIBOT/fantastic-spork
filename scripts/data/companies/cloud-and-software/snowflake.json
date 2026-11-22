@@ -1,0 +1,23 @@
+{
+ "name": "Snowflake",
+ "role": "Cloud data platform",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q104889222",
+ "wikipedia": "Snowflake ID",
+ "about": "Snowflake IDs, or snowflakes, are a form of unique identifier used in distributed computing. The format was created by Twitter and is used for the IDs of tweets. It is popularly believed that every snowflake has a unique structure, so they took the name \"snowflake ID\". The format has been adopted by other companies, including Discord, Fluxer and Instagram. The Mastodon social network uses a modified version.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Snowflake_ID",
+ "handles": {
+  "website": "https://twitter.com/"
+ },
+ "timeline": [
+  {
+   "year": 2020,
+   "kind": "funding",
+   "title": "IPO: Listed on the NYSE, raising about $3.4 billion, then the largest software IPO",
+   "source": "https://en.wikipedia.org/wiki/Snowflake_Inc.",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

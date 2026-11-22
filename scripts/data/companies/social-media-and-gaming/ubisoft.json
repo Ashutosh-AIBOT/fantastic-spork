@@ -1,0 +1,199 @@
+{
+ "name": "Ubisoft",
+ "role": "Assassin's Creed publisher",
+ "country": "France",
+ "stage": "Public",
+ "wikidata": "Q188273",
+ "wikipedia": "Ubisoft",
+ "about": "Ubisoft Entertainment SA is a French video game publisher headquartered in Saint-Mandé with development studios across the world. Its video game franchises include Anno, Assassin's Creed, Driver, Far Cry, Just Dance, Prince of Persia, Rabbids, Rayman, Tom Clancy's, and Watch Dogs.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Ubisoft",
+ "handles": {
+  "website": "https://www.ubisoft.com/",
+  "github": "ubisoft",
+  "x": "UbisoftFR",
+  "instagram": "ubisoft",
+  "facebook": "ubisoft",
+  "linkedin": "ubisoft",
+  "bluesky": "ubisoft.com",
+  "youtubeChannelId": "UCBMvc6jvuTxH6TNo9ThpYjg"
+ },
+ "timeline": [
+  {
+   "year": 1986,
+   "kind": "overview",
+   "title": "Founded in Montreuil",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 1999,
+   "kind": "funding",
+   "title": "Listed on Euronext Paris (UBI)",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 11,779",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 13,742",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 15,985",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 1.8 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 100.0 million euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Total assets: 3.3 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 18,045",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 1.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Market value: 8.1 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -124,242,000 euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 3.6 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 20,324",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 2.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 105.2 million euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 4.9 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 6.2 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q188273",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 17,782",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Michel Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Yves Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game publishing",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Yves Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Yves Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Michel Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gérard Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Christian Guillemot",
+   "source": "https://www.wikidata.org/wiki/Q188273"
+  }
+ ]
+}

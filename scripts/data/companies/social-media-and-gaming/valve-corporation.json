@@ -1,0 +1,83 @@
+{
+ "name": "Valve Corporation",
+ "role": "Steam and Half-Life",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q193559",
+ "wikipedia": "Valve Corporation",
+ "about": "Valve Corporation, also known as Valve Software, is an American video game developer, publisher, hardware, and digital distribution company headquartered in Bellevue, Washington. It is the developer of game franchises including Half-Life, Counter-Strike, Portal, Team Fortress, Left 4 Dead and Dota, the software service Steam, and hardware including the Steam Frame, Steam Machine, Steam Deck and Valve Index.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Valve_Corporation",
+ "handles": {
+  "website": "https://www.valvesoftware.com",
+  "github": "ValveSoftware",
+  "x": "valvesoftware",
+  "facebook": "Valve",
+  "bluesky": "valvesoftware.com",
+  "youtubeChannelId": "UCg0FSqPeiGD_lIiPaaAehQg"
+ },
+ "timeline": [
+  {
+   "year": 1996,
+   "kind": "overview",
+   "title": "Founded in Bellevue",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "year": 1996,
+   "kind": "team",
+   "title": "Chief executive: Gabe Newell (from 1996)",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 330",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 360",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 350",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 336",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Gabe Newell",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Mike Harrington",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q193559"
+  }
+ ]
+}

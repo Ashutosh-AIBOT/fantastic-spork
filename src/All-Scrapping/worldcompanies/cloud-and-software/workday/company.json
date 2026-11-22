@@ -3,5 +3,7 @@
   "about": "HR and finance software",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Workday, Inc., is an American cloud-based provider of financial management, human capital management, and student information system software. The company was founded by former PeopleSoft executives David Duffield and Aneel Bhusri following Oracle's acquisition of that company in 2005.",
+  "summarySource": "https://en.wikipedia.org/wiki/Workday%2C_Inc."
 }

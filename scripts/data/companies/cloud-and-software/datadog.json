@@ -1,0 +1,37 @@
+{
+ "name": "Datadog",
+ "role": "Monitoring for cloud apps",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q16248637",
+ "wikipedia": "Datadog",
+ "about": "Datadog, Inc. is an American company that provides an observability service for cloud-scale applications, providing monitoring of servers, databases, tools, and services, through a SaaS-based data analytics platform. Founded and headquartered in New York City, the company is a publicly traded entity on the Nasdaq stock exchange.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Datadog",
+ "handles": {
+  "website": "https://www.datadoghq.com/",
+  "github": "DataDog",
+  "x": "datadoghq",
+  "instagram": "datadoghq",
+  "youtubeChannelId": "UCPO2QgTCReBAThZca6MB9jg"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in New York City",
+   "source": "https://www.wikidata.org/wiki/Q16248637"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: IT performance management",
+   "source": "https://www.wikidata.org/wiki/Q16248637"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Nasdaq (DDOG)",
+   "source": "https://www.wikidata.org/wiki/Q16248637"
+  }
+ ]
+}

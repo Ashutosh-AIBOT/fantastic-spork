@@ -1,0 +1,66 @@
+{
+ "name": "Epic Games",
+ "role": "Fortnite and Unreal Engine",
+ "country": "USA",
+ "stage": "Late-stage",
+ "wikidata": "Q739711",
+ "wikipedia": "Epic Games",
+ "about": "Epic Games, Inc. is an American video game and software developer and publisher based in Cary, North Carolina. The company was founded by Tim Sweeney as Potomac Computer Systems in 1991, originally located in his parents' house in Potomac, Maryland. Following its first commercial video game release, ZZT (1991), the company became Epic MegaGames, Inc. in early 1992 and brought on Mark Rein, who has been its vice president since. After moving the headquarters to Cary in 1999, the studio changed its name to Epic Games.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Epic_Games",
+ "handles": {
+  "website": "https://www.epicgames.com/",
+  "github": "EpicGames",
+  "x": "EpicGames",
+  "instagram": "epicgames",
+  "facebook": "epicgames",
+  "linkedin": "epic-games"
+ },
+ "timeline": [
+  {
+   "year": 1991,
+   "kind": "overview",
+   "title": "Founded in North Carolina",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  },
+  {
+   "year": 2022,
+   "kind": "funding",
+   "title": "Investment: Sony and Kirkbi invested $2 billion at a $31.5 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Epic_Games",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Employees: 4,000",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Tim Sweeney",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Mark Rein",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q739711"
+  }
+ ]
+}

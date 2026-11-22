@@ -1,0 +1,19 @@
+{
+ "name": "BigBasket",
+ "role": "Indian online grocery",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q96373548",
+ "wikipedia": "BigBasket",
+ "about": "BigBasket is an Indian online grocer, headquartered in Bengaluru and owned by Tata Digital. The company was set up in 2011 and is registered with the name Supermarket Grocery Supplies Pvt. Ltd. As of January 2023, it operates in more than 30 cities in India.",
+ "aboutSource": "https://en.wikipedia.org/wiki/BigBasket",
+ "handles": {},
+ "timeline": [],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: retail",
+   "source": "https://www.wikidata.org/wiki/Q96373548"
+  }
+ ]
+}

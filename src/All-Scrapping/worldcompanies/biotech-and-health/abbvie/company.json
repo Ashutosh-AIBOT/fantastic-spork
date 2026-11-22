@@ -3,5 +3,7 @@
   "about": "Medicines",
   "country": "USA",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "AbbVie Inc., also known as AbbVie, is an American pharmaceutical company headquartered in North Chicago, Illinois. AbbVie produces drugs to treat a wide range of medical issues.",
+  "summarySource": "https://en.wikipedia.org/wiki/AbbVie"
 }

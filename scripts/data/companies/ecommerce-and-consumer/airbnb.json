@@ -1,0 +1,218 @@
+{
+ "name": "Airbnb",
+ "role": "Home rentals",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q63327",
+ "wikipedia": "Airbnb",
+ "about": "Airbnb, Inc. is an American company operating an online marketplace for short-and-long-term homestays, experiences and services in various countries and regions. It acts as a broker and charges a commission from each booking. Airbnb was founded in 2008 by Brian Chesky, Nathan Blecharczyk, and Joe Gebbia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Airbnb",
+ "handles": {
+  "website": "https://www.airbnb.com/",
+  "x": "airbnb",
+  "instagram": "airbnb",
+  "facebook": "Airbnb",
+  "linkedin": "airbnb",
+  "youtubeChannelId": "UCCww-R0oM_CQWXerBcNyKKw"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in New York City",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "year": 2008,
+   "kind": "team",
+   "title": "Chief executive: Brian Chesky (from 2008)",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: -674,339,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (ABNB)",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 5,597",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: -4,584,716,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Total assets: 10.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 6.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 90.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Market value: 92.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: -352,034,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 8.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 9.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Market value: 76.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 11.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 2.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q63327",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Brian Chesky",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Joe Gebbia",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Nathan Blecharczyk",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: tourism industry",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Angela Ahrendts",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Amrita Ahuja",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Nathan Blecharczyk",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Kenneth Chenault",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Joe Gebbia",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Jeffrey D. Jordan",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alfred Lin",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: James Manyika",
+   "source": "https://www.wikidata.org/wiki/Q63327"
+  }
+ ]
+}

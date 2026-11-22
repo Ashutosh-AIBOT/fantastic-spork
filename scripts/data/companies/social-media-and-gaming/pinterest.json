@@ -1,0 +1,43 @@
+{
+ "name": "Pinterest",
+ "role": "Visual discovery",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q255381",
+ "wikipedia": "Pinterest",
+ "about": "Pinterest is an American social media service for publishing and discovery of information in the form of digital pinboards. This includes recipes, home, style, motivation, and inspiration on the Internet using image sharing. Pinterest, Inc. was founded by Ben Silbermann, Paul Sciarra, and Evan Sharp, and is headquartered in San Francisco.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Pinterest",
+ "handles": {
+  "website": "https://www.pinterest.com/",
+  "github": "pinterest",
+  "x": "Pinterest",
+  "instagram": "pinterestjp",
+  "facebook": "pinterest",
+  "youtubeChannelId": "UCO3RbIm_joTS3om0DOTMN9A"
+ },
+ "timeline": [
+  {
+   "year": 2010,
+   "kind": "overview",
+   "title": "Founded in Palo Alto",
+   "source": "https://www.wikidata.org/wiki/Q255381"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ben Silbermann",
+   "source": "https://www.wikidata.org/wiki/Q255381"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Evan Sharp",
+   "source": "https://www.wikidata.org/wiki/Q255381"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Paul Sciarra",
+   "source": "https://www.wikidata.org/wiki/Q255381"
+  }
+ ]
+}

@@ -3,5 +3,7 @@
   "about": "Antiviral medicines",
   "country": "USA",
   "stage": "Public",
-  "domain": "biotech-and-health"
+  "domain": "biotech-and-health",
+  "summary": "Gilead Sciences, Inc. is an American biopharmaceutical company headquartered in Foster City, California, that focuses on researching and developing antiviral drugs used in the treatment of HIV/AIDS, hepatitis B, hepatitis C, influenza, and COVID-19. It also develops medicines in therapeutic areas such as oncology and inflammation and cell therapy.",
+  "summarySource": "https://en.wikipedia.org/wiki/Gilead_Sciences"
 }

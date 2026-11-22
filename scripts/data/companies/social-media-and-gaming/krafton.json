@@ -1,0 +1,41 @@
+{
+ "name": "Krafton",
+ "role": "PUBG maker",
+ "country": "South Korea",
+ "stage": "Public",
+ "wikidata": "Q4035237",
+ "wikipedia": "Krafton",
+ "about": "KRAFTON, Inc. is a South Korean video game publisher and holding company based in Seoul. It was created in November 2018 to serve as the parent company for Bluehole, founded by Chang Byung-gyu in Seoul in March 2007, and its subsidiaries. The company has published several notable video game titles including TERA, PUBG: Battlegrounds, and inZOI.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Krafton",
+ "handles": {
+  "website": "https://www.bluehole.net/en/",
+  "instagram": "krafton.today",
+  "facebook": "Krafton.official",
+  "linkedin": "krafton-inc"
+ },
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "overview",
+   "title": "Founded in Seongnam",
+   "source": "https://www.wikidata.org/wiki/Q4035237"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q4035237"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: TERA",
+   "source": "https://www.wikidata.org/wiki/Q4035237"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: massively multiplayer online role-playing game",
+   "source": "https://www.wikidata.org/wiki/Q4035237"
+  }
+ ]
+}

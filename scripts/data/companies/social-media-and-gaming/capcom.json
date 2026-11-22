@@ -1,0 +1,68 @@
+{
+ "name": "Capcom",
+ "role": "Resident Evil publisher",
+ "country": "Japan",
+ "stage": "Public",
+ "wikidata": "Q14428",
+ "wikipedia": "Capcom",
+ "about": "Capcom Co., Ltd.  is a Japanese video game company based in Osaka. It has created a number of critically acclaimed and multi-million-selling game franchises, with its most commercially successful being Resident Evil, Monster Hunter, Street Fighter, Mega Man, Devil May Cry, Dead Rising, Ace Attorney, Dragon's Dogma, and Marvel vs. Capcom. Established in 1983, it has become an international enterprise with subsidiaries in East Asia, Europe, and North America.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Capcom",
+ "handles": {
+  "website": "https://www.capcom.com/",
+  "x": "capcom_uk",
+  "facebook": "capcomusa",
+  "bluesky": "capcomusa.com",
+  "tiktok": "capcom.germany"
+ },
+ "timeline": [
+  {
+   "year": 1979,
+   "kind": "overview",
+   "title": "Founded in Chūō-ku",
+   "source": "https://www.wikidata.org/wiki/Q14428"
+  },
+  {
+   "year": 2000,
+   "kind": "funding",
+   "title": "Listed on Tokyo Stock Exchange (9697)",
+   "source": "https://www.wikidata.org/wiki/Q14428"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 783.2 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14428",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 148.7 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q14428",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 3,976",
+   "source": "https://www.wikidata.org/wiki/Q14428"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Kenzō Tsujimoto",
+   "source": "https://www.wikidata.org/wiki/Q14428"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q14428"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q14428"
+  }
+ ]
+}

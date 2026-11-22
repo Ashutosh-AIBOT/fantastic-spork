@@ -1,0 +1,33 @@
+{
+ "name": "Zoom",
+ "role": "Video meetings",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q94979732",
+ "wikipedia": "Zoom (software)",
+ "about": "Zoom Workplace is a proprietary videotelephony software program developed by Zoom Communications. The free plan allows up to 100 concurrent participants, with a 40-minute time limit. Users have the option to upgrade by subscribing to a paid plan, the highest of which supports up to 1,000 concurrent participants for meetings lasting up to 30 hours.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zoom_(software)",
+ "handles": {
+  "website": "https://www.zoom.com/",
+  "x": "Zoom",
+  "instagram": "zoom",
+  "facebook": "zoomvideocommunications",
+  "linkedin": "zoom-video-communications",
+  "youtubeChannelId": "UC2SxmE4C-KAQuHaEfHVymgQ"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q94979732"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Eric S. Yuan",
+   "source": "https://www.wikidata.org/wiki/Q94979732"
+  }
+ ]
+}

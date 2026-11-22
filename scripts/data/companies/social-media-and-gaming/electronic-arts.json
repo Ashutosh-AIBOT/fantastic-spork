@@ -1,0 +1,342 @@
+{
+ "name": "Electronic Arts",
+ "role": "Video games",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q173941",
+ "wikipedia": "Electronic Arts",
+ "about": "Electronic Arts Inc. (EA) is an American video game company headquartered in Redwood City, California, United States. Founded in May 1982 by former Apple employee Trip Hawkins, the company was a pioneer of the early home computer game industry and promoted the designers and programmers responsible for its games as \"software artists\". EA published numerous games and some productivity software for personal computers, all of which were developed by external individuals or groups until 1987's Skate or Die! The company shifted toward internal game studios, often through acquisitions, such as Distinctive Software becoming EA Canada in 1991.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Electronic_Arts",
+ "handles": {
+  "website": "https://www.ea.com",
+  "github": "electronicarts",
+  "x": "EA",
+  "instagram": "ea",
+  "facebook": "EA",
+  "linkedin": "electronic-arts",
+  "youtubeChannelId": "UCIHBybdoneVVpaQK7xMz1ww"
+ },
+ "timeline": [
+  {
+   "year": 1982,
+   "kind": "overview",
+   "title": "Founded in Redwood Shores",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 1982,
+   "kind": "team",
+   "title": "Chair: Trip Hawkins (1982–1991)",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 1990,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (EA)",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 1991,
+   "kind": "team",
+   "title": "Chair: Larry Probst (1991–2007)",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 3.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: -454,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 4.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: -1,088,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 3.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: -677,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: -276,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 4.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 76.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 3.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 98.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "team",
+   "title": "Chief executive: Andrew Wilson (from 2013)",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 3.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 8.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 4.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 875.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 8,400",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 1.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 4.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 967.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 5.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 5.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 1.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 8,900",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 5.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 5.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 837.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "team",
+   "title": "Chair: Andrew Wilson (from 2021)",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 11,000",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 7.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 789.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 13.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 7.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Market value: 38.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 802.0 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Market value: 37.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q173941",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Trip Hawkins",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: video game",
+   "source": "https://www.wikidata.org/wiki/Q173941"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "name": "Notion",
+ "role": "Notes and workspace",
+ "country": "USA",
+ "stage": "Growth",
+ "wikidata": "Q60747998",
+ "wikipedia": "Notion (productivity software)",
+ "about": "Notion is a productivity and note-taking application developed by Notion Labs, Inc. It serves as a workspace for notetaking, knowledge management, data organization, and project and task tracking. It was first released in 2016 and is available on the web and as desktop and mobile apps. The company is headquartered in San Francisco.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+ "handles": {
+  "website": "https://www.notion.com",
+  "x": "NotionHQ",
+  "instagram": "notionhq",
+  "facebook": "NotionHQ",
+  "linkedin": "notionhq",
+  "tiktok": "notion"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q60747998"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Funding round: $275 million at a $10 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": []
+}

@@ -1,0 +1,355 @@
+{
+ "name": "Target Corporation",
+ "role": "Retailer",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q1046951",
+ "wikipedia": "Target Corporation",
+ "about": "Target Corporation is an American retail corporation and discount department store chain headquartered in Minneapolis, Minnesota, United States. Target operates small-format and large-format retail stores and hypermarkets. It is the eighth-largest retailer in the U.S. and a component of the S&P 500 Index.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Target_Corporation",
+ "handles": {
+  "website": "https://www.target.com",
+  "x": "Target",
+  "instagram": "target",
+  "facebook": "target",
+  "youtubeChannelId": "UCralvBh1hSGRf4SrjS-mY7Q",
+  "tiktok": "target"
+ },
+ "timeline": [
+  {
+   "year": 1902,
+   "kind": "overview",
+   "title": "Founded in Minneapolis",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "year": 1994,
+   "kind": "team",
+   "title": "Chief executive: Bob Ulrich (1994–2008)",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "year": 2008,
+   "kind": "team",
+   "title": "Chief executive: Gregg Steinhafel (2008–2014)",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 63.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 65.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 2.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 67.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 69.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 73.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 3.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 72.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "team",
+   "title": "Chief executive: Brian Cornell (2014–2026)",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 72.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: -1,636,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 73.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 70.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 2.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 72.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 75.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 78.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 3.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 93.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 4.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 106.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 6.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 109.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q1046951",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 400,000",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: George Dayton",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: retail",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: retail chain",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: big-box store",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (TGT)",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: David Abney",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Douglas M. Baker, Jr",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: George Barrett",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Gail Boudreaux",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Brian Cornell",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Bob Edwards",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Melanie Healey",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Donald Knauss",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Christine Leahy",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Monica C. Lozano",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mary Minnick",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Derica W. Rice",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Derica W. Rice",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dmitri Stockton",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Grace Puma",
+   "source": "https://www.wikidata.org/wiki/Q1046951"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "name": "Sea Limited",
+ "role": "Shopee, gaming and digital bank",
+ "country": "Singapore",
+ "stage": "Public",
+ "wikidata": "Q93520415",
+ "wikipedia": "Sea Ltd",
+ "about": "Sea Limited is a tech conglomerate headquartered in Singapore. It is listed on the New York Stock Exchange, with revenue of US$16.8 billion (2024). Sea currently functions as a holding company for Garena, Monee and Shopee, the largest e-commerce platform in Southeast Asia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Sea_Ltd",
+ "handles": {
+  "website": "https://www.sea.com",
+  "x": "seagroup",
+  "linkedin": "1546378"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chief executive: Forrest Li (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q93520415"
+  },
+  {
+   "year": 2017,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (SE)",
+   "source": "https://www.wikidata.org/wiki/Q93520415"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Forrest Li",
+   "source": "https://www.wikidata.org/wiki/Q93520415"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q93520415"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (931)",
+   "source": "https://www.wikidata.org/wiki/Q93520415"
+  }
+ ]
+}

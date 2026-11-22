@@ -1,0 +1,60 @@
+{
+ "name": "Bilibili",
+ "role": "Chinese video and anime platform",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q3077586",
+ "wikipedia": "Bilibili",
+ "about": "Bilibili, nicknamed BSite, is a Chinese online video sharing platform based in Shanghai. Users can upload, view, and comment on videos, including through danmu, a system of overlaid on-screen comments. The platform originally focused on animation, comics, and games, but later expanded into documentaries, variety shows, and original programming.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Bilibili",
+ "handles": {
+  "website": "https://www.bilibili.com/",
+  "github": "Bilibili",
+  "x": "bilibiliweb",
+  "instagram": "bilibili__cheers",
+  "facebook": "bilibilidouga",
+  "linkedin": "bilibili",
+  "youtubeChannelId": "UCqBNH_mDqogjipijUD-wUwQ"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in Yangpu District",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  },
+  {
+   "year": 2018,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (BILI)",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Xu Yi",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Internet",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: bullet screen video website",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Chen Rui",
+   "source": "https://www.wikidata.org/wiki/Q3077586"
+  }
+ ]
+}

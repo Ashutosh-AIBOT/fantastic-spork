@@ -1,0 +1,63 @@
+{
+ "name": "Flipkart",
+ "role": "Indian e-commerce",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q1381966",
+ "wikipedia": "Flipkart",
+ "about": "Flipkart Internet Private Limited is an Indian e-commerce company, headquartered in Bengaluru. The company initially focused on online book sales before expanding into other product categories such as consumer electronics, fashion, home essentials, groceries, and lifestyle products. Since 2018, Walmart has held a controlling stake in the company.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Flipkart",
+ "handles": {
+  "website": "https://www.flipkart.com/",
+  "x": "Flipkart",
+  "instagram": "flipkart",
+  "facebook": "flipkart",
+  "linkedin": "flipkart",
+  "youtubeChannelId": "UCWZc94oeti-YQsI9995G3aA",
+  "tiktok": "flipkart"
+ },
+ "timeline": [
+  {
+   "year": 2007,
+   "kind": "overview",
+   "title": "Founded in Bengaluru",
+   "source": "https://www.wikidata.org/wiki/Q1381966"
+  },
+  {
+   "year": 2017,
+   "kind": "funding",
+   "title": "Investment: SoftBank invested about $2.5 billion",
+   "source": "https://en.wikipedia.org/wiki/Flipkart",
+   "note": "Curated from public reporting; check the source."
+  },
+  {
+   "year": 2018,
+   "kind": "funding",
+   "title": "Acquisition: Walmart bought about 77% for about $16 billion",
+   "source": "https://en.wikipedia.org/wiki/Flipkart",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Sachin Bansal",
+   "source": "https://www.wikidata.org/wiki/Q1381966"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Binny Bansal",
+   "source": "https://www.wikidata.org/wiki/Q1381966"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q1381966"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Binny Bansal",
+   "source": "https://www.wikidata.org/wiki/Q1381966"
+  }
+ ]
+}

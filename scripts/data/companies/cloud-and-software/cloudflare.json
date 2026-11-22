@@ -1,0 +1,190 @@
+{
+ "name": "Cloudflare",
+ "role": "Web security and network",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q4778915",
+ "wikipedia": "Cloudflare",
+ "about": "Cloudflare, Inc., is an American technology company headquartered in San Francisco, California, that provides a range of internet services, including content delivery network (CDN) services, cloud cybersecurity, DDoS mitigation, and ICANN-accredited domain registration. The company's services act primarily as a reverse proxy between website visitors and a customer's hosting provider, improving performance and protecting against malicious traffic.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Cloudflare",
+ "handles": {
+  "website": "https://www.cloudflare.com/",
+  "github": "cloudflare",
+  "x": "Cloudflare",
+  "instagram": "cloudflare",
+  "facebook": "cloudflare",
+  "linkedin": "cloudflare",
+  "bluesky": "cloudflare.social",
+  "mastodon": "cloudflare@cloudflare.social",
+  "youtubeChannelId": "UCgv3xMy6kECn0boYP9d2o-g",
+  "tiktok": "Cloudflare"
+ },
+ "timeline": [
+  {
+   "year": 2009,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2009,
+   "kind": "team",
+   "title": "Chief executive: Matthew Prince (from 2009)",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 1,069",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2019,
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (NET)",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 1,270",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 1,778",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 2,440",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 656.4 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4778915",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: -260,309,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4778915",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Total assets: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q4778915",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 3,217",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Matthew Prince",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Lee Holloway",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Michelle Zatlyn",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information and communications technology",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Software Publishers",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: reverse proxy",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: edge computing",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: streaming media",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: identity management",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: virtual private network",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Matthew Prince",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Michelle Zatlyn",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Scott Sandell",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Anderson",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Maria Eitel",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Carl Ledbetter",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Stanley Meresman",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Katrin Suder",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Mark Hawkins",
+   "source": "https://www.wikidata.org/wiki/Q4778915"
+  }
+ ]
+}

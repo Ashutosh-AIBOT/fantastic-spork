@@ -3,5 +3,7 @@
   "about": "Code hosting and DevOps",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "GitLab is a software forge primarily developed by GitLab Inc. It is available as either a free software \"Community\" edition or a proprietary software \"Enterprise\" edition.",
+  "summarySource": "https://en.wikipedia.org/wiki/GitLab"
 }

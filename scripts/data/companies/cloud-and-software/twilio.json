@@ -1,0 +1,51 @@
+{
+ "name": "Twilio",
+ "role": "Messaging and calling APIs",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q7858039",
+ "wikipedia": "Twilio",
+ "about": "Twilio Inc. is an American cloud communications and customer engagement company based in San Francisco, California, which provides programmable communication tools for making and receiving phone calls, sending and receiving text messages, and performing other communication functions using conversational AI and its web service APIs. Founded in 2008, the company went public in 2016. Twilio has acquired a number of companies since 2015, including the two-factor authentication service Authy and email marketing platform SendGrid.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Twilio",
+ "handles": {
+  "website": "http://www.twilio.com/",
+  "x": "twilio",
+  "facebook": "TeamTwilio",
+  "bluesky": "twilio.com"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in San Francisco",
+   "source": "https://www.wikidata.org/wiki/Q7858039"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Jeff Lawson",
+   "source": "https://www.wikidata.org/wiki/Q7858039"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Voice over IP",
+   "source": "https://www.wikidata.org/wiki/Q7858039"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q7858039"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software development",
+   "source": "https://www.wikidata.org/wiki/Q7858039"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (TWLO)",
+   "source": "https://www.wikidata.org/wiki/Q7858039"
+  }
+ ]
+}

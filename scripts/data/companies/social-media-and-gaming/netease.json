@@ -1,0 +1,60 @@
+{
+ "name": "NetEase",
+ "role": "Chinese games and music",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q196259",
+ "wikipedia": "NetEase",
+ "about": "NetEase, Inc. is a Chinese Internet technology company. Its businesses include video games, news aggregation, music streaming, advertising, email, and e-commerce. It was founded by Ding Lei in June 1997.",
+ "aboutSource": "https://en.wikipedia.org/wiki/NetEase",
+ "handles": {
+  "website": "https://www.163.com/",
+  "github": "NetEase",
+  "x": "NetEaseOfficial",
+  "facebook": "NetEaseOfficial",
+  "youtubeChannelId": "UC7fPAi77lcCWFUc94UHyfGg"
+ },
+ "timeline": [
+  {
+   "year": 1997,
+   "kind": "overview",
+   "title": "Founded in Hangzhou",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  },
+  {
+   "year": 1997,
+   "kind": "team",
+   "title": "Chief executive: Ding Lei (from 1997)",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  },
+  {
+   "year": 2000,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (NTES)",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  },
+  {
+   "year": 2020,
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (9999)",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ding Lei",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: technology industry",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: online service provider",
+   "source": "https://www.wikidata.org/wiki/Q196259"
+  }
+ ]
+}

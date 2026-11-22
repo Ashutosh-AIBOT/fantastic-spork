@@ -1,0 +1,85 @@
+{
+ "name": "Zalando",
+ "role": "European online fashion",
+ "country": "Germany",
+ "stage": "Public",
+ "wikidata": "Q136570",
+ "wikipedia": "Zalando",
+ "about": "Zalando SE is a German multinational e-commerce company headquartered in Berlin, specializing in fashion, beauty, and footwear. It is Europe's largest online fashion retailer. Founded in 2008 by Robert Gentz and David Schneider, the company has expanded its operations to 30 European markets, currently serving a customer base of 62 million active users.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zalando",
+ "handles": {
+  "website": "https://www.zalando.de/",
+  "github": "zalando",
+  "x": "zalando",
+  "instagram": "zalando",
+  "facebook": "zalando",
+  "youtubeChannelId": "UCH8Kxr6Z5SQ8mj8HiF5syLw",
+  "tiktok": "zalando"
+ },
+ "timeline": [
+  {
+   "year": 2008,
+   "kind": "overview",
+   "title": "Founded in Berlin",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "year": 2014,
+   "kind": "funding",
+   "title": "Listed on OTC Markets Group (ZLNDY)",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Employees: 14,194",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 8.0 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q136570",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 10.4 billion euro",
+   "source": "https://www.wikidata.org/wiki/Q136570",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Rocket Internet SE",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Robert Gentz",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: retail",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: clothing industry",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on Frankfurt Stock Exchange (ZAL)",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  },
+  {
+   "kind": "team",
+   "title": "Chief executive: Robert Gentz",
+   "source": "https://www.wikidata.org/wiki/Q136570"
+  }
+ ]
+}

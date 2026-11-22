@@ -3,5 +3,7 @@
   "about": "Cloud data platform",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Snowflake IDs, or snowflakes, are a form of unique identifier used in distributed computing. The format was created by Twitter and is used for the IDs of tweets. It is popularly believed that every snowflake has a unique structure, so they took the name \"snowflake ID\". The format has been adopted by other companies, including Discord, Fluxer and Instagram. The Mastodon social network uses a modified version.",
+  "summarySource": "https://en.wikipedia.org/wiki/Snowflake_ID"
 }

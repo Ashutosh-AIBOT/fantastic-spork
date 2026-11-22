@@ -1,0 +1,37 @@
+{
+ "name": "Nykaa",
+ "role": "Indian beauty retailer",
+ "country": "India",
+ "stage": "Public",
+ "wikidata": "Q22907412",
+ "wikipedia": "Nykaa",
+ "about": "FSN E-Commerce Ventures Ltd, doing business as Nykaa, is an Indian retail company, headquartered in Mumbai. It sells beauty, wellness and fashion products online and through physical stores. It also operates an eB2B distribution business called Superstore by Nykaa.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Nykaa",
+ "handles": {
+  "website": "http://nykaa.com/",
+  "x": "mynykaa",
+  "instagram": "mynykaa",
+  "facebook": "MyNykaa",
+  "youtubeChannelId": "UCoaH2UtB1PsV7av17woV1BA"
+ },
+ "timeline": [
+  {
+   "year": 2012,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q22907412"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Falguni Nayar",
+   "source": "https://www.wikidata.org/wiki/Q22907412"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q22907412"
+  }
+ ]
+}

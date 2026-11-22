@@ -1,0 +1,62 @@
+{
+ "name": "ByteDance",
+ "role": "TikTok and Douyin",
+ "country": "China",
+ "stage": "Late-stage",
+ "wikidata": "Q55606242",
+ "wikipedia": "ByteDance",
+ "about": "ByteDance is a Chinese internet technology company based in Haidian, Beijing. Its associated variable interest entity, ByteDance Ltd, is incorporated in the Cayman Islands.",
+ "aboutSource": "https://en.wikipedia.org/wiki/ByteDance",
+ "handles": {
+  "website": "https://bytedance.com/",
+  "github": "bytedance",
+  "facebook": "ByteDancer",
+  "linkedin": "bytedance",
+  "youtubeChannelId": "UCg7lNDgjqMn9GjYgPPtpOrw"
+ },
+ "timeline": [
+  {
+   "year": 2016,
+   "kind": "overview",
+   "title": "Founded in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Zhang Yiming",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Internet",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Toutiao",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: TikTok",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Douyin",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Feishu",
+   "source": "https://www.wikidata.org/wiki/Q55606242"
+  }
+ ]
+}

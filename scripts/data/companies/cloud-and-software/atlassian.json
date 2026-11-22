@@ -1,0 +1,164 @@
+{
+ "name": "Atlassian",
+ "role": "Jira and Confluence",
+ "country": "Australia",
+ "stage": "Public",
+ "wikidata": "Q757307",
+ "wikipedia": "Atlassian",
+ "about": "Atlassian is a multinational proprietary software company headquartered in Sydney, Australia, that specialises in collaboration tools designed primarily for software development and project management.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Atlassian",
+ "handles": {
+  "website": "https://www.atlassian.com/",
+  "github": "atlassian",
+  "x": "Atlassian",
+  "facebook": "AtlassianSoftware",
+  "linkedin": "atlassian",
+  "youtubeChannelId": "UCL1yMVRMh3vxitPiVaXfkoA"
+ },
+ "timeline": [
+  {
+   "year": 2002,
+   "kind": "overview",
+   "title": "Founded in 341 George Street, Sydney",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Mike Cannon-Brookes (2002–2024)",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2002,
+   "kind": "team",
+   "title": "Chief executive: Scott Farquhar (2002–2024)",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Employees: 400",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Employees: 533",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2015,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (TEAM)",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 1,100",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 1,259",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 1,760",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 1,800",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 2,503",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 3,061",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Employees: 4,907",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Employees: 8,179",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Mike Cannon-Brookes (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 13,301",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "year": 2026,
+   "kind": "growth",
+   "title": "Employees: 13,241",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Scott Farquhar",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Mike Cannon-Brookes",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: productivity software",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Jira",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Confluence",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Trello",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Bitbucket",
+   "source": "https://www.wikidata.org/wiki/Q757307"
+  }
+ ]
+}

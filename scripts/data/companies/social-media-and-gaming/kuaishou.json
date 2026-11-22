@@ -1,0 +1,28 @@
+{
+ "name": "Kuaishou",
+ "role": "Chinese short video",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q47015540",
+ "wikipedia": "Kuaishou",
+ "about": "Kuaishou Technology is a Chinese publicly traded partly state-owned holding company based in Haidian District, Beijing, that was founded in 2011 by Su Hua and Cheng Yixiao. The company, listed on the Hong Kong Stock Exchange, is known for developing a mobile app for sharing users' short videos, a social network, and video special effects editor. The app is known as Kwai in many countries outside of China. It is also known as Snack Video in India, Pakistan and Indonesia.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Kuaishou",
+ "handles": {
+  "website": "https://www.kuaishou.com"
+ },
+ "timeline": [
+  {
+   "year": 2015,
+   "kind": "overview",
+   "title": "Founded in Beijing",
+   "source": "https://www.wikidata.org/wiki/Q47015540"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: Internet",
+   "source": "https://www.wikidata.org/wiki/Q47015540"
+  }
+ ]
+}

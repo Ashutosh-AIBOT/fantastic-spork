@@ -1,0 +1,249 @@
+{
+ "name": "Tencent",
+ "role": "WeChat and games",
+ "country": "China",
+ "stage": "Public",
+ "wikidata": "Q860580",
+ "wikipedia": "Tencent",
+ "about": "Tencent is a Chinese multinational technology conglomerate and holding company headquartered in Shenzhen. It is one of the highest grossing multimedia companies in the world based on revenue. It is also the world's largest company in the video game industry based on its equity investments. Its associated stock-market-listed variable interest entity Tencent Holdings Ltd is incorporated in the Cayman Islands.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Tencent",
+ "handles": {
+  "website": "https://www.tencent.com/",
+  "github": "tencent",
+  "x": "tencentglobal",
+  "instagram": "tencentgames",
+  "facebook": "TencentGlobal"
+ },
+ "timeline": [
+  {
+   "year": 1998,
+   "kind": "overview",
+   "title": "Founded in Maling",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "year": 1998,
+   "kind": "team",
+   "title": "Chief executive: Ma Huateng (from 1998)",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "year": 2004,
+   "kind": "funding",
+   "title": "Listed on Hong Kong Stock Exchange (700)",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 6.0 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 7.2 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 107.2 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 7.9 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: 4.1 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 171.2 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 10.3 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 306.8 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 15.2 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 2.4 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 395.9 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Employees: 44,796",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 23.8 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: 1.6 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Total assets: 554.7 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Employees: 54,309",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 312.7 billion renminbi",
+   "source": "https://www.wikidata.org/wiki/Q860580",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Employees: 62,885",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Ma Huateng",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Zhang Zhidong",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Chen Yidan",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Daniel Xu",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Zeng Liqing",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: video game industry",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: information technology",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Tencent QQ",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Qzone",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Soso",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Tencent Weibo",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: QQ Games",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: WeGame",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Tencent Maps",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: QQ.com",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Pengyou",
+   "source": "https://www.wikidata.org/wiki/Q860580"
+  }
+ ]
+}

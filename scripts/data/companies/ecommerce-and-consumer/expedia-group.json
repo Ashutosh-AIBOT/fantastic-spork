@@ -1,0 +1,142 @@
+{
+ "name": "Expedia Group",
+ "role": "Online travel booking",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q8085893",
+ "wikipedia": "Expedia Group",
+ "about": "Expedia Group, Inc. is an American travel technology company that owns and operates travel fare aggregators and travel metasearch engines, including Expedia, Hotels.com, Vrbo, Travelocity, Hotwire.com, Orbitz, Ebookers, CheapTickets, CarRentals.com, Expedia Cruises, Wotif, and Trivago. Over 3.5 million lodging facilities and flights on over 500 airlines are bookable on the company's websites. It has 16,500 employees, and its headquarters are located in Seattle, Washington.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Expedia_Group",
+ "handles": {
+  "website": "https://www.expediagroup.com/",
+  "github": "ExpediaGroup",
+  "x": "ExpediaGroup",
+  "instagram": "expediagroup",
+  "facebook": "expedia.group",
+  "linkedin": "expedia"
+ },
+ "timeline": [
+  {
+   "year": 1996,
+   "kind": "overview",
+   "title": "Founded in Seattle",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 1999,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (EXPE)",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2001,
+   "kind": "team",
+   "title": "Chair: Barry Diller (from 2001)",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2004,
+   "kind": "team",
+   "title": "Chief executive: Dara Khosrowshahi (2004–2017)",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2017,
+   "kind": "team",
+   "title": "Chief executive: Mark Okerstrom (2017–2019)",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: Peter Kern (2020–2024)",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2024,
+   "kind": "team",
+   "title": "Chief executive: Ariane Gorin (from 2024)",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Employees: 16,000",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 1.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q8085893",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Rich Barton",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: Travel technology",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: Microsoft",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "overview",
+   "title": "Parent company: People Incorporated",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Chelsea Clinton",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Barry Diller",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Craig Jacobson",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Patricia Menendez-Cambo",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Henrique Dubugras",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Prince Alexander von Fürstenberg",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Ariane Gorin",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Dara Khosrowshahi",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  },
+  {
+   "kind": "team",
+   "title": "Board member: Alexandr Wang",
+   "source": "https://www.wikidata.org/wiki/Q8085893"
+  }
+ ]
+}

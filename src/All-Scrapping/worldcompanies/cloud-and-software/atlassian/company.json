@@ -3,5 +3,7 @@
   "about": "Jira and Confluence",
   "country": "Australia",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Atlassian is a multinational proprietary software company headquartered in Sydney, Australia, that specialises in collaboration tools designed primarily for software development and project management.",
+  "summarySource": "https://en.wikipedia.org/wiki/Atlassian"
 }

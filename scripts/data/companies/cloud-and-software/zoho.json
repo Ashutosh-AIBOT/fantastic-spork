@@ -1,0 +1,54 @@
+{
+ "name": "Zoho",
+ "role": "Indian business software",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q8063247",
+ "wikipedia": "Zoho Corporation",
+ "about": "Zoho Corporation is a technology company founded by Sridhar Vembu. It is based in Austin, Texas and Chennai, India. Its range of software tools cater to sales and marketing, customer service, and internet security. According to Forbes, as of 2025, its software is used by over 120 million users across over a million organisations.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Zoho_Corporation",
+ "handles": {
+  "website": "https://www.zoho.com/",
+  "x": "zoho",
+  "instagram": "zoho",
+  "facebook": "zoho",
+  "linkedin": "zoho"
+ },
+ "timeline": [
+  {
+   "year": 1996,
+   "kind": "overview",
+   "title": "Founded in India",
+   "source": "https://www.wikidata.org/wiki/Q8063247"
+  },
+  {
+   "year": 2024,
+   "kind": "funding",
+   "title": "Funding: Has never taken outside investment: founder owned",
+   "source": "https://en.wikipedia.org/wiki/Zoho_Corporation",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: software industry",
+   "source": "https://www.wikidata.org/wiki/Q8063247"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Zoho Office Suite",
+   "source": "https://www.wikidata.org/wiki/Q8063247"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Zoho Mail",
+   "source": "https://www.wikidata.org/wiki/Q8063247"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q8063247"
+  }
+ ]
+}

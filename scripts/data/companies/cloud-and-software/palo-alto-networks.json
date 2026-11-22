@@ -1,0 +1,94 @@
+{
+ "name": "Palo Alto Networks",
+ "role": "Cybersecurity",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q7128508",
+ "wikipedia": "Palo Alto Networks",
+ "about": "Palo Alto Networks, Inc. is an American multinational cybersecurity company with headquarters in Santa Clara, California. The core product is a platform that includes advanced firewalls and cloud-based offerings that extend those firewalls to cover other aspects of security. The company serves over 70,000 organizations in over 150 countries, including 85 of the Fortune 100. It is home to the Unit 42 threat research team and hosts the Ignite cybersecurity conference. It is a partner organization of the World Economic Forum.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Palo_Alto_Networks",
+ "handles": {
+  "website": "https://www.paloaltonetworks.com",
+  "x": "paloaltontwks",
+  "facebook": "PaloAltoNetworks"
+ },
+ "timeline": [
+  {
+   "year": 2005,
+   "kind": "overview",
+   "title": "Founded in Santa Clara",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "year": 2012,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (PANW)",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "year": 2018,
+   "kind": "team",
+   "title": "Chief executive: Nikesh Arora (from 2018)",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Employees: 13,900",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 8.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7128508",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Market value: 107.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7128508",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 3.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q7128508",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Nir Zuk",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: computer security",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: PAN-OS",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: firewall",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: extended detection and response",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Secure Access Service Edge",
+   "source": "https://www.wikidata.org/wiki/Q7128508"
+  }
+ ]
+}

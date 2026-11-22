@@ -1,0 +1,38 @@
+{
+ "name": "Wayfair",
+ "role": "Online furniture",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q3540193",
+ "wikipedia": "Wayfair",
+ "about": "Wayfair Inc. is an American multinational e-commerce company based in Boston, Massachusetts that sells furniture and home goods online. Formerly known as CSN Stores, it was founded in 2002, and currently offers 14 million items from more than 11,000 global suppliers. The company maintains international operations, including locations in North America and in Canada, Ireland, China and the United Kingdom.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Wayfair",
+ "handles": {
+  "website": "https://www.wayfair.com/",
+  "github": "wayfair",
+  "x": "Wayfair",
+  "instagram": "wayfair",
+  "facebook": "wayfair",
+  "youtubeChannelId": "UCygNJ1TutAAtYlmu0gUMLBA"
+ },
+ "timeline": [
+  {
+   "year": 2002,
+   "kind": "overview",
+   "title": "Founded in Boston",
+   "source": "https://www.wikidata.org/wiki/Q3540193"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q3540193"
+  },
+  {
+   "kind": "funding",
+   "title": "Listed on New York Stock Exchange (W)",
+   "source": "https://www.wikidata.org/wiki/Q3540193"
+  }
+ ]
+}

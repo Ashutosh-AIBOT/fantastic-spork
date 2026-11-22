@@ -1,0 +1,51 @@
+{
+ "name": "Spotify",
+ "role": "Music and podcast streaming",
+ "country": "Sweden",
+ "stage": "Public",
+ "wikidata": "Q689141",
+ "wikipedia": "Spotify",
+ "about": "Spotify is a Swedish freemium music streaming service provider founded in April 2006 by Daniel Ek and Martin Lorentzon. As of March 2026, it is one of the largest providers of music streaming services, with over 788 million monthly active users comprising 306 million paying subscribers. Spotify is listed on the New York Stock Exchange in the form of American depositary receipts.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Spotify",
+ "handles": {
+  "website": "https://www.spotify.com",
+  "x": "Spotify",
+  "instagram": "spotify",
+  "facebook": "Spotify",
+  "bluesky": "spotify.com",
+  "youtubeChannelId": "UCRMqQWxCWE0VMvtUElm-rEA",
+  "tiktok": "spotify"
+ },
+ "timeline": [
+  {
+   "year": 2006,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q689141"
+  },
+  {
+   "year": 2026,
+   "kind": "team",
+   "title": "Chief executive: Gustav Söderström (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q689141"
+  },
+  {
+   "year": 2026,
+   "kind": "team",
+   "title": "Chair: Daniel Ek (from 2026)",
+   "source": "https://www.wikidata.org/wiki/Q689141"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Daniel Ek",
+   "source": "https://www.wikidata.org/wiki/Q689141"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Martin Lorentzon",
+   "source": "https://www.wikidata.org/wiki/Q689141"
+  }
+ ]
+}

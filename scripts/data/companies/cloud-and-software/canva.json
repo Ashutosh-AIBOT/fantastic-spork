@@ -1,0 +1,50 @@
+{
+ "name": "Canva",
+ "role": "Online design",
+ "country": "Australia",
+ "stage": "Late-stage",
+ "wikidata": "Q23498528",
+ "wikipedia": "Canva",
+ "about": "Canva Pty Ltd is an Australian multinational software company launched in 2013. The platform provides a graphic design platform to create visual content for presentations, websites, and other digital products. Its uses include templates for presentations, posters, and social media content, as well as photo and video editing functionality.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Canva",
+ "handles": {
+  "website": "https://www.canva.com/",
+  "x": "canva",
+  "instagram": "canva",
+  "facebook": "canva",
+  "youtubeChannelId": "UCEDLeLo3HNQZiJOTR2svg2A",
+  "tiktok": "canva"
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "kind": "overview",
+   "title": "Founded",
+   "source": "https://www.wikidata.org/wiki/Q23498528"
+  },
+  {
+   "year": 2021,
+   "kind": "funding",
+   "title": "Funding round: $200 million at a $40 billion valuation",
+   "source": "https://en.wikipedia.org/wiki/Canva",
+   "note": "Curated from public reporting; check the source."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Melanie Perkins",
+   "source": "https://www.wikidata.org/wiki/Q23498528"
+  },
+  {
+   "kind": "team",
+   "title": "Founder: Cliff Obrecht",
+   "source": "https://www.wikidata.org/wiki/Q23498528"
+  },
+  {
+   "kind": "overview",
+   "title": "Product: Affinity",
+   "source": "https://www.wikidata.org/wiki/Q23498528"
+  }
+ ]
+}

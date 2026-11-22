@@ -1,0 +1,390 @@
+{
+ "name": "eBay",
+ "role": "Online marketplace",
+ "country": "USA",
+ "stage": "Public",
+ "wikidata": "Q58024",
+ "wikipedia": "EBay",
+ "about": "eBay Inc. is an American multinational e-commerce company based in San Jose, California, that allows users to buy or view items via retail sales through online marketplaces and websites in 190 markets worldwide. Sales occur either via online auctions or \"Buy It Now\" instant sales, and the company charges commissions to sellers upon sale. eBay was founded by Pierre Omidyar in September 1995. In 2021, eBay had approximately 17 million global sellers; in 2023, it reported 132 million annual active buyers worldwide and handled $73 billion in transactions, 48% of which were in the United States. In 2023, the company had a take rate of 13.81%.",
+ "aboutSource": "https://en.wikipedia.org/wiki/EBay",
+ "handles": {
+  "website": "https://www.ebay.com",
+  "x": "eBay",
+  "facebook": "eBay"
+ },
+ "timeline": [
+  {
+   "year": 1995,
+   "kind": "overview",
+   "title": "Founded in San Jose",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 1998,
+   "kind": "funding",
+   "title": "Listed on Nasdaq (EBAY)",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 1998,
+   "kind": "team",
+   "title": "Chief executive: Meg Whitman (1998–2008)",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Revenue: 7.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2007,
+   "kind": "growth",
+   "title": "Net income: 348.3 million United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "team",
+   "title": "Chief executive: John Donahoe (2008–2015)",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Revenue: 8.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2008,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Revenue: 8.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2009,
+   "kind": "growth",
+   "title": "Net income: 2.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Revenue: 9.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2010,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Revenue: 11.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2011,
+   "kind": "growth",
+   "title": "Net income: 3.2 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Revenue: 7.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Net income: 1.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2012,
+   "kind": "growth",
+   "title": "Total assets: 37.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Revenue: 8.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Net income: 2.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2013,
+   "kind": "growth",
+   "title": "Total assets: 41.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Revenue: 8.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Market value: 70.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Net income: -865,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2014,
+   "kind": "growth",
+   "title": "Total assets: 45.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "team",
+   "title": "Chief executive: Devin Wenig (2015–2019)",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Employees: 34,600",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Revenue: 8.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Net income: 2.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2015,
+   "kind": "growth",
+   "title": "Total assets: 17.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Employees: 12,600",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Revenue: 9.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Net income: 7.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2016,
+   "kind": "growth",
+   "title": "Total assets: 23.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Revenue: 9.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2017,
+   "kind": "growth",
+   "title": "Net income: -1,017,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Revenue: 8.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2018,
+   "kind": "growth",
+   "title": "Net income: 2.5 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Revenue: 7.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2019,
+   "kind": "growth",
+   "title": "Net income: 1.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "team",
+   "title": "Chief executive: Jamie Iannone (from 2020)",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Revenue: 8.9 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2020,
+   "kind": "growth",
+   "title": "Net income: 5.7 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Revenue: 10.4 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2021,
+   "kind": "growth",
+   "title": "Net income: 13.6 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Revenue: 9.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2022,
+   "kind": "growth",
+   "title": "Net income: -1,269,000,000 United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Revenue: 10.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2023,
+   "kind": "growth",
+   "title": "Net income: 2.8 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Revenue: 10.3 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2024,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Revenue: 11.1 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  },
+  {
+   "year": 2025,
+   "kind": "growth",
+   "title": "Net income: 2.0 billion United States dollar",
+   "source": "https://www.wikidata.org/wiki/Q58024",
+   "note": "As stated in Wikidata for that year; an estimate, not an audited figure."
+  }
+ ],
+ "facts": [
+  {
+   "kind": "team",
+   "title": "Founder: Pierre Omidyar",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: e-commerce",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  },
+  {
+   "kind": "overview",
+   "title": "Industry: retail",
+   "source": "https://www.wikidata.org/wiki/Q58024"
+  }
+ ]
+}

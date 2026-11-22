@@ -1,0 +1,33 @@
+{
+ "name": "Dream11",
+ "role": "Indian fantasy sports",
+ "country": "India",
+ "stage": "Late-stage",
+ "wikidata": "Q53080990",
+ "wikipedia": "Dream11",
+ "about": "Dream11 is an Indian fantasy sports platform that allows users to play daily fantasy sports contests, primarily in cricket. The platform allowed users to take part in paid and free contests by assembling a virtual team of real-life players, and score points based on those players' actual statistical performance on the field of play. Paid contests were discontinued in August 2025 after the Parliament of India passed the Promotion and Regulation of Online Gaming Act, 2025.",
+ "aboutSource": "https://en.wikipedia.org/wiki/Dream11",
+ "handles": {
+  "website": "https://www.dream11.com/",
+  "x": "Dream11",
+  "instagram": "dream11_fantasy",
+  "facebook": "Dream11",
+  "linkedin": "dream11-gaming-pvt--ltd-",
+  "youtubeChannelId": "UCHU37L--VTuqZ5QfNz4xvhA"
+ },
+ "timeline": [
+  {
+   "year": 2020,
+   "kind": "overview",
+   "title": "Founded in Mumbai",
+   "source": "https://www.wikidata.org/wiki/Q53080990"
+  }
+ ],
+ "facts": [
+  {
+   "kind": "overview",
+   "title": "Product: software",
+   "source": "https://www.wikidata.org/wiki/Q53080990"
+  }
+ ]
+}
