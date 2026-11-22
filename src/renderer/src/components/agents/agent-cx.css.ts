@@ -1,9 +1,24 @@
 /** The Claude-like screen of the agent pages: sidebar, conversation with the box at the bottom, sources sidebar. */
 export const AGENT_CX_CSS = `
-.cx.info-page{display:grid;grid-template-columns:268px minmax(0,1fr) 340px;overflow:hidden;background:var(--pa-bg)}
+.cx.info-page{display:grid;grid-template-columns:var(--cx-l,268px) minmax(0,1fr) var(--cx-r,340px);overflow:hidden;background:var(--pa-bg);position:fixed}
 .cx-left,.cx-right{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--pa-bg)}
-.cx-left{border-right:1px solid var(--pa-line);padding:14px 10px 10px}
-.cx-right{border-left:1px solid var(--pa-line);overflow:auto}
+.cx-left{border-right:1px solid var(--pa-line);padding:14px 10px 10px;position:relative}
+.cx-side-in{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;overflow:hidden}
+.cx-right .cx-side-in{overflow-y:auto;overflow-x:hidden}
+.cx-toggle{position:absolute;top:10px;right:8px;z-index:2;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--pa-muted);font-size:18px;line-height:1;cursor:pointer}
+.cx-toggle:hover{background:rgba(255,255,255,.08);color:var(--pa-text)}
+.cx-toggle.right{right:auto;left:8px}
+.cx-left.collapsed,.cx-right.collapsed{padding:10px 0;overflow:hidden}
+.cx-left.collapsed .cx-side-in,.cx-right.collapsed .cx-side-in{display:none}
+.cx-left.collapsed .cx-toggle,.cx-right.collapsed .cx-toggle{left:9px;right:auto}
+.cx-grip{position:absolute;top:0;bottom:0;width:9px;z-index:4;cursor:col-resize;background:transparent}
+.cx-grip::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background .12s}
+.cx-grip:hover::after,.cx-grip:focus-visible::after{background:var(--pa-accent)}
+.cx-grip.left{left:calc(var(--cx-l,268px) - 4px)}
+.cx-grip.right{right:calc(var(--cx-r,340px) - 4px)}
+.cx-agents li,.cx-pad{min-width:0}
+.cx-brief,.cx-full,.cx-refs a{overflow-wrap:anywhere}
+.cx-right{border-left:1px solid var(--pa-line);overflow-y:auto;overflow-x:hidden;position:relative}
 .cx-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 12px;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .cx-brand small{display:block;font-size:11.5px;font-weight:400;color:var(--pa-muted);letter-spacing:0}
 .cx-new{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:rgba(255,255,255,.07);color:var(--pa-text);font:inherit;font-size:14px;cursor:pointer;margin-bottom:6px}
@@ -44,11 +59,14 @@ export const AGENT_CX_CSS = `
 .cx-ref-s{font-size:11.5px;color:var(--pa-muted)}
 .cx-only-narrow{display:none}
 @media (max-width:1180px){
-  .cx.info-page{grid-template-columns:268px minmax(0,1fr)}
+  .cx.info-page{grid-template-columns:var(--cx-l,268px) minmax(0,1fr)}
+  .cx-grip.right,.cx-right .cx-toggle{display:none}
+  .cx-right.collapsed .cx-side-in{display:flex}
+  .cx-right.collapsed{padding:0}
   .cx-right{position:absolute;top:0;right:0;bottom:0;width:min(340px,92vw);transform:translateX(100%);transition:transform .18s;z-index:3;box-shadow:-12px 0 28px rgba(0,0,0,.35)}
   .cx-right.open{transform:none}
   .cx-only-narrow{display:inline-flex}
 }
-@media (max-width:820px){.cx.info-page{grid-template-columns:minmax(0,1fr)}.cx-left{display:none}}
+@media (max-width:820px){.cx.info-page{grid-template-columns:minmax(0,1fr)}.cx-left,.cx-grip.left{display:none}}
 @media (prefers-reduced-motion:reduce){.cx-right{transition:none}}
 `

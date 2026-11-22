@@ -11,7 +11,7 @@ export interface CensusResult { text: string; call: string }
 
 const UNITS: Array<[Unit, RegExp]> = [['workspaces', /\bworkspaces?\b/], ['profiles', /\bprofiles?\b/], ['cards', /\bcards?\b/], ['websites', /\b(websites?|sites?|sources?)\b/]]
 /** A counting question says how many / number of / count / total anywhere, or starts with list / which / show. */
-const COUNTING = /\b(how many|number of|count|total|(?:types?|kinds?|categories) of|tell me what|what (?:workspaces?|profiles?|cards?)|what do you (?:have|control))\b|^\s*(?:please\s+)?(?:list|which|show(?: me)?|what (?:are|is) the)\b/i
+const COUNTING = /\b(how many|number of|count|total|(?:types?|kinds?|categories) of|tell me what|what (?:workspaces?|profiles?|cards?)|what do you (?:have|control)|names? of|tell me (?:the )?(?:workspaces?|profiles?|cards?)|(?:workspaces?|profiles?|cards?) names?)\b|^\s*(?:please\s+)?(?:list|which|show(?: me)?|what (?:are|is) the)\b/i
 const EACH = '(?:each|per|every|by|wise|one by one|which|what|list|in which|all the|all)\\s+(?:the\\s+)?'
 // words that are not about what to count or where (greetings, "whole earth", "do you have") and so never make a question a different one
 const STOP = new Set('the and for with are was does have has you your all any can please tell give show how many much number count total list which what each per every world worlds workspace workspaces profile profiles card cards website websites site sites source sources under inside within control controls type types kind kinds categories category hii hello hey this that these those their there whole earth planet system everything overall together currently current right now here full controlled access xomni observer name names also then thanks thank okay'.split(' '))
@@ -47,6 +47,7 @@ function groupOf(q: string, units: Unit[]): 'world' | 'workspace' | 'profile' | 
   if (has('workspaces?')) return 'workspace'
   if (has('profiles?')) return 'profile'
   if (/\bin which\b/i.test(q) && units.length) return 'workspace'
+  if (/\bnames?\b/i.test(q)) return units.includes('workspaces') ? 'workspace' : units.includes('profiles') ? 'profile' : null // "tell me workspace names"
   return null
 }
 

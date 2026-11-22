@@ -45,4 +45,7 @@ describe('the counting tool', () => {
   it('a topic left in the question keeps it from being a plain count (a typo of a filler word does not)', () => {
     expect(census('how many cards have crime news', model())).toBeNull(); expect(census('how many cards curently', model())?.text).toBe('**8 cards**.')
   })
+  it('tell me the names: the workspaces (or the profiles) one by one', () => {
+    expect(census('tell me workspace names ?', model())?.text).toContain('- **India** — 2 profiles · 5 cards'); expect(census('tell me profile names in India', model())?.text).toContain('- **Economy and wealth** — 3 cards')
+  })
 })

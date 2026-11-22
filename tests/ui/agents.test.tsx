@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FormattedAnswer } from '../../src/renderer/src/components/agents/FormattedAnswer'
+import { CxShell } from '../../src/renderer/src/components/agents/CxShell'
 import { AnswerSources, referencesOf } from '../../src/renderer/src/components/agents/AnswerSources'
 import { ProfileAgentPage, ScopeAgentChat, TracePage, XomniPage } from '../../src/renderer/src/components/agents'
 import { useAgentPages } from '../../src/renderer/src/lib/agent-pages'
@@ -81,5 +82,19 @@ describe('agents', () => {
     const step = { scope: 'planet', id: 'earth', name: 'Planet', ok: true, ms: 40, asked: 'how many cards', answer: '**8 cards**.', tool: { name: 'census', call: 'census(cards, total, all in scope)' }, children: [] }
     useAgentPages.getState().openTrace({ answer: '**8 cards**.', ai: false, question: 'how many cards', steps: [step] } as never); render(<TracePage />)
     expect(screen.getByTestId('tool-used').textContent).toContain('census(cards, total, all in scope)'); expect(screen.getByTestId('tool-used').textContent).toContain('no AI used')
+  })
+  it('both sidebars can be dragged wider or narrower (keyboard too, double-click resets) and minimised to a strip; the sizes are remembered', () => {
+    localStorage.removeItem('cosmic:cx-layout')
+    const shell = (): React.JSX.Element => <CxShell top={100} label="x" testId="shell" left={<p>left</p>} title="T" actions={null} right={<p>right</p>} rightOpen={false}><p>body</p></CxShell>
+    const { unmount } = render(shell()); const root = screen.getByTestId('shell')
+    expect(root.style.getPropertyValue('--cx-l')).toBe('268px'); expect(root.style.getPropertyValue('--cx-r')).toBe('340px')
+    fireEvent.keyDown(screen.getByTestId('grip-left'), { key: 'ArrowRight' }); expect(root.style.getPropertyValue('--cx-l')).toBe('284px')
+    fireEvent.keyDown(screen.getByTestId('grip-right'), { key: 'ArrowLeft' }); expect(root.style.getPropertyValue('--cx-r')).toBe('356px') // the right grip moves the other way: left makes it wider
+    for (let i = 0; i < 40; i++) fireEvent.keyDown(screen.getByTestId('grip-left'), { key: 'ArrowRight' }); expect(root.style.getPropertyValue('--cx-l')).toBe('440px') // never wider than the limit
+    fireEvent.doubleClick(screen.getByTestId('grip-left')); expect(root.style.getPropertyValue('--cx-l')).toBe('268px')
+    fireEvent.click(screen.getByTestId('toggle-left')); expect(screen.getByTestId('cx-left').className).toContain('collapsed'); expect(root.style.getPropertyValue('--cx-l')).toBe('44px'); expect(screen.queryByTestId('grip-left')).toBeNull()
+    fireEvent.click(screen.getByTestId('toggle-right')); expect(screen.getByTestId('cx-right').className).toContain('collapsed'); expect(root.style.getPropertyValue('--cx-r')).toBe('44px')
+    unmount(); render(shell()); expect(screen.getByTestId('cx-left').className).toContain('collapsed'); expect(screen.getByTestId('cx-right').className).toContain('collapsed') // remembered
+    fireEvent.click(screen.getByTestId('toggle-left')); fireEvent.click(screen.getByTestId('toggle-right')); localStorage.removeItem('cosmic:cx-layout')
   })
 })
