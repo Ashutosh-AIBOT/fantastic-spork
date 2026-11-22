@@ -9,7 +9,7 @@ import { cardFacts } from './card-facts'
 import { scopeIndex } from './scraping-handlers'
 
 export interface FollowingDeps {
-  store: Pick<MonitorStore, 'listProjects'>
+  store: Pick<MonitorStore, 'listProjects'> & { listAllProjects?: () => Promise<DashboardProject[]> }
   service: () => ScraperService | null
   /** Is this website switched on for reading (Settings → Domain scrapers)? */
   scopeOn: () => (siteId: string) => boolean
@@ -31,7 +31,7 @@ export function createFollowing(deps: FollowingDeps) {
   const now = deps.now ?? Date.now
   const find = async (id: unknown): Promise<DashboardProject> => {
     if (deps.system?.has(id)) return deps.system.project(id as string)
-    const p = (await deps.store.listProjects()).find((x) => x.id === id)
+    const p = (await (deps.store.listAllProjects ?? deps.store.listProjects).call(deps.store)).find((x) => x.id === id) // any world: the planet's agent asks cards of every one
     if (!p) throw new Error('This project no longer exists.')
     return p
   }

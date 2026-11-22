@@ -29,7 +29,7 @@ describe('agent hub', () => {
   it('a question about structure is answered from its own knowledge: how many workspaces, profiles and cards, and nobody below is asked', async () => {
     const asked: string[] = []; const hub = base({ askCard: async (id) => { asked.push(id); return { ok: true as const, value: 'x' } } })
     const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'how many workspaces and cards do you control' }))
-    expect(asked).toEqual([]); expect(a.answer).toContain('2 workspaces, 3 profiles, 5 cards following 50 websites'); expect(a.answer).toContain('India (2 profiles, 4 cards)'); expect(a.steps[0]!.children).toEqual([])
+    expect(asked).toEqual([]); expect(a.answer).toContain('2 workspaces, 3 profiles, 5 cards following 50 websites'); expect(a.answer).toContain('Earth (own workspaces) (2 workspaces, 5 cards)'); expect(a.answer).toContain('India (2 profiles, 4 cards)'); expect(a.steps[0]!.children).toEqual([])
     const w = ok(await hub.ask({ scope: 'workspace', id: 'w-in', message: 'which profiles are in this workspace?' })); expect(w.answer).toContain('Crime and safety (2 cards)')
   })
   it('the planet agent asks the workspace that the question is about, which asks its profiles, which ask their cards; the search picks them by what they know', async () => {
@@ -67,5 +67,10 @@ describe('agent hub', () => {
     const many: HubCard[] = Array.from({ length: 120 }, (_, i) => ({ id: `m${i}`, name: `Topic ${Math.floor(i / 3)} · Card ${i % 3}`, profileId: `mp${Math.floor(i / 3)}`, companyId: 'w-big' }))
     let asked = 0; const hub = base({ cards: async () => many, askCard: async () => { asked++; return { ok: true as const, value: 'x' } } })
     const a = ok(await hub.ask({ scope: 'planet', id: 'earth', message: 'which websites are failing and why' })); expect(asked).toBeLessThanOrEqual(20); expect(asked).toBeGreaterThan(0); expect(a.steps[0]!.children).toHaveLength(1)
+  })
+  it('the planet agent sees every world: system users, Voids Plans and the person\'s own workspaces, not only the chosen one', async () => {
+    const all: HubCard[] = [{ id: 'a', name: 'Crime · News', profileId: 'p1', companyId: 'sys-co-cn-01' }, { id: 'b', name: 'Top · News', profileId: 'p2', companyId: 'sys-co-tr-01' }, { id: 'c', name: 'Own', profileId: 'p3', companyId: 'my-ws' }, { id: 'd', name: 'Plan', profileId: 'p4', companyId: 'vp-ashutosh-co-1' }, { id: 'e', name: 'Domain', profileId: 'p5', companyId: 'sys-co-01' }]
+    const a = ok(await base({ cards: async () => all }).ask({ scope: 'planet', id: 'earth', message: 'how many workspaces do you control' }))
+    expect(a.answer).toContain('5 workspaces'); for (const w of ['Country News (1 workspaces', 'Trending (1 workspaces', 'Voids Plans (1 workspaces', 'Domains-Lord (1 workspaces', 'Earth (own workspaces) (1 workspaces']) expect(a.answer).toContain(w)
   })
 })

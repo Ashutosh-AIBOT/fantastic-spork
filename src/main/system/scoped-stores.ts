@@ -22,6 +22,8 @@ export class ScopedCompanyStore extends CompanyStore {
   private own: Company[] | null = null
   protected override async save(companies: Company[]): Promise<void> { return super.save(withSystem(companies, this.own)) }
   /** WorldEScrapers lists Trending (what is talked about now) first, then the groups of domains in their order. */
+  /** Every workspace of every world (the planet's agent sees the whole system, not only the world that is chosen). */
+  async listAllCompanies(): Promise<Company[]> { return super.listCompanies() }
   override async listCompanies(): Promise<Company[]> {
     const list = inWorld(await super.listCompanies())
     return worldNow() === 'system' ? [...list.filter((c) => c.name === 'Trending'), ...list.filter((c) => c.name !== 'Trending')] : list
@@ -73,6 +75,8 @@ export class ScopedProfileStore extends ProfileStore {
   private own: Profile[] | null = null
   protected override async write(data: { profiles: Profile[] }): Promise<void> { return super.write({ ...data, profiles: withSystem(data.profiles, this.own) }) }
   override async list(): Promise<Profile[]> { return inWorld(await super.list()) }
+  /** Every profile of every world. */
+  async listAll(): Promise<Profile[]> { return super.list() }
   /** The stored profile loses its workspace when it is read back, so the system's profiles take theirs from their id (`sys-pr-GG-DDD` and `sys-ob-GG` belong to `sys-co-GG`). */
   protected override async read(): Promise<{ profiles: Profile[] }> {
     const data = await super.read()
@@ -109,6 +113,8 @@ export class ScopedMonitorStore extends MonitorStore {
   private own: DashboardProject[] | null = null
   protected override async write(data: Parameters<MonitorStore['write']>[0]): Promise<void> { return super.write({ ...data, projects: withSystem(data.projects, this.own) }) }
   override async listProjects(): Promise<DashboardProject[]> { return inWorld(await super.listProjects()) }
+  /** Every card of every world. */
+  async listAllProjects(): Promise<DashboardProject[]> { return super.listProjects() }
   override async upsertProject(input: Parameters<MonitorStore['upsertProject']>[0]): Promise<DashboardProject> { refuse((input.project as { id?: string }).id); return super.upsertProject(input) }
   override async deleteProject(projectId: string): Promise<void> { refuse(projectId); if (isFixedVoidPlansCard(projectId)) throw new Error('This card is part of Voids Plans and cannot be deleted.'); return super.deleteProject(projectId) }
   /** The cards Voids Plans starts with: created if missing (a card the person changed is kept as it is). */

@@ -29,3 +29,9 @@ export const useAgentPages = create<AgentPages>((set) => ({
   closeTrace: () => set({ trace: null }),
   close: () => set({ page: null, xomni: null, trace: null })
 }))
+
+/** The address the bar shows while an agent page is open (null when none is): cosmic://xomni/planet, cosmic://xomni/observer, cosmic://profile/info, cosmic://profile/dashboard. */
+export function useAgentUrl(): string | null {
+  const x = useAgentPages((s) => s.xomni); const p = useAgentPages((s) => s.page)
+  return x ? (x.scope === 'planet' ? 'cosmic://xomni/planet' : 'cosmic://xomni/observer') : p ? `cosmic://profile/${p.kind}` : null
+}

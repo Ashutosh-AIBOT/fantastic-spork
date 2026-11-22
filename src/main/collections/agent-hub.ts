@@ -32,6 +32,10 @@ const fail = (e: unknown): CollectionsResult<never> => ({ ok: false, error: e in
 const nameWords = (t: string): string[] => t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2)
 const FORMAT = 'Write for a reader in a hurry: a one-line answer first, then short bullets. Write each item as "- **Title** — source · URL" with the full URL on the same line. Use ▸ names only to say where a point came from. Never invent anything. English only.'
 
+/** Which world of the system a workspace belongs to, by its id: the system users (Domains-Lord, World Leaders, ..., Country News), Voids Plans, or the person's own (Earth). */
+const SYSTEM_WORLDS: Record<string, string> = { wl: 'World Leaders', wc: 'World Companies', jb: 'Jobs Scrapper', ld: 'Leads Scrapper', tr: 'Trending', es: 'Events', mk: 'Market', cn: 'Country News' }
+export const worldOfWorkspace = (id: string): string => { const m = /^sys-co-([a-z]{2})-/.exec(id); return m ? SYSTEM_WORLDS[m[1]!] ?? 'System' : /^sys-co-\d/.test(id) ? 'Domains-Lord' : id.startsWith('vp-') ? 'Voids Plans' : 'Earth (own workspaces)' }
+
 /** A link in an answer that the agents under it never gave is removed (the AI may not make links up). */
 export function onlyKnownLinks(answer: string, known: string): string {
   const urls = new Set((known.match(/https?:\/\/[^\s<>)\]]+/g) ?? []).map((u) => u.replace(/[.,;:!?]+$/, '')))
@@ -69,7 +73,8 @@ export function createAgentHub(deps: HubDeps) {
     if (scope === 'card') { const c = x.cards.find((k) => k.id === id); if (!c) return ''; const n = deps.sites?.(id) ?? 0; return `Card "${c.name}" in profile "${x.pn.get(c.profileId ?? '') ?? ''}", workspace "${x.wn.get(c.companyId ?? '') ?? ''}". It follows ${n} websites${n ? `, among them ${(deps.websites?.(id) ?? []).slice(0, 12).join(', ')}` : ''}.` }
     if (scope === 'profile') { const cs = x.byProfile.get(id) ?? []; return `Profile "${x.pn.get(id) ?? id}" in workspace "${x.wn.get(cs[0]?.companyId ?? '') ?? ''}". ${deps.about?.(id) ?? ''} It has ${cs.length} cards following ${sitesOf(cs)} websites: ${cs.map((c) => c.name.split(' · ').slice(1).join(' · ') || c.name).join('; ')}.` }
     if (scope === 'workspace') { const ps = x.byWorkspace.get(id) ?? []; return `Workspace "${x.wn.get(id) ?? id}" (its Observer is Xomni). It has ${ps.length} profiles and ${wsCards(x, id).length} cards following ${sitesOf(wsCards(x, id))} websites. Profiles: ${ps.map((p) => `${x.pn.get(p) ?? p} (${x.byProfile.get(p)?.length ?? 0} cards)`).join('; ')}.` }
-    const ws = [...x.byWorkspace.keys()]; return `This planet (Xomni of the planet) has ${ws.length} workspaces, ${x.byProfile.size} profiles, ${x.cards.length} cards following ${sitesOf(x.cards)} websites. Workspaces: ${ws.map((w) => `${x.wn.get(w) ?? w} (${x.byWorkspace.get(w)?.length ?? 0} profiles, ${wsCards(x, w).length} cards)`).join('; ')}.`
+    const ws = [...x.byWorkspace.keys()]; const worlds = new Map<string, { w: number; c: number }>(); for (const w of ws) { const n = worldOfWorkspace(w); const g = worlds.get(n) ?? { w: 0, c: 0 }; g.w++; g.c += wsCards(x, w).length; worlds.set(n, g) }
+    return `This planet (Xomni of the planet) holds the whole system, every world: ${ws.length} workspaces, ${x.byProfile.size} profiles, ${x.cards.length} cards following ${sitesOf(x.cards)} websites. Worlds: ${[...worlds].map(([n, g]) => `${n} (${g.w} workspaces, ${g.c} cards)`).join('; ')}. Workspaces: ${ws.map((w) => `${x.wn.get(w) ?? w} (${x.byWorkspace.get(w)?.length ?? 0} profiles, ${wsCards(x, w).length} cards)`).join('; ')}.`
   }
   let signature = ''
   function index(x: Ctx): void {

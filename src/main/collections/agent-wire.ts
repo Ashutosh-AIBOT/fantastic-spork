@@ -29,7 +29,7 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
   }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))
   const hub = createAgentHub({ memory,
-    cards: async () => (await deps.monitorStore.listProjects()).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
+    cards: async () => (await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; name: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
     profileNames: () => names('profiles'), workspaceNames: () => names('workspaces'),
     askCard: (projectId, message) => askCard({ projectId, message }), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel
   })
