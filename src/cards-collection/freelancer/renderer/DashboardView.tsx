@@ -15,6 +15,7 @@ import RecentStrip from './RecentStrip'
 import { NewProfileModal } from './NewProfileModal'
 import { DeleteConfirmNoticeModal, type CardDeleteTarget } from './DeleteConfirmNoticeModal'
 import { useProfileStore } from '../../../renderer/src/hooks/useProfiles'
+import { PagedRows } from '../../../renderer/src/components/PagedRows'
 import { isIndividualProfile } from '../../../shared/types'
 import {
   filterCounts,
@@ -92,7 +93,6 @@ export default function DashboardView(): React.ReactElement | null {
     nonce: number
   } | null>(null)
   const [globalSettingsOpen, setGlobalSettingsOpen] = useState(false)
-
   useEffect(() => {
     void window.api?.profiles?.setEmbedVisible?.(false)
     void window.api?.profiles?.clearCardSlackEmbed?.()
@@ -779,7 +779,7 @@ export default function DashboardView(): React.ReactElement | null {
           </div>
 
           <div className="dash-list" data-testid="dash-grid">
-            {filteredEntries.map((entry, index) => renderCard(entry, index, false))}
+            <PagedRows items={filteredEntries} from="first" pageSize={30}>{(entry) => renderCard(entry, filteredEntries.indexOf(entry), false)}</PagedRows>
 
             {projects.length === 0 ? (
               <div
