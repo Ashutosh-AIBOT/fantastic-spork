@@ -3,5 +3,7 @@
   "about": "Data streaming (Kafka)",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Conflans-Sainte-Honorine is a commune in the Yvelines department in the Île-de-France region in north-central France. It is located in the northwestern suburbs of Paris, 24.2 km (15.0 mi) from the center of Paris.",
+  "summarySource": "https://en.wikipedia.org/wiki/Conflans-Sainte-Honorine"
 }

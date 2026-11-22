@@ -3,5 +3,7 @@
   "about": "Data and security analytics",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Splunk Inc. is a subsidiary of Cisco Systems that produces software for indexing, searching, and analyzing machine-generated data, allowing for the creation of dashboards, alerts, graphs, and reports to monitor system health and to detect and respond to issues in real time. With a focus on cyber security and observability, Splunk describes its on-premises software and SaaS products as SIEM, SOAR, and observability solutions.",
+  "summarySource": "https://en.wikipedia.org/wiki/Splunk"
 }

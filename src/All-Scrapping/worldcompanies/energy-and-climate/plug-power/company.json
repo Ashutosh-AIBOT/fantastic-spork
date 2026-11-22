@@ -3,5 +3,7 @@
   "about": "Hydrogen fuel cells",
   "country": "USA",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Plug Power Inc. is an American company engaged in the development of hydrogen fuel cell and electrolyzer systems that replace conventional batteries in equipment and vehicles powered by electricity. The company is headquartered in Slingerlands, New York, and has facilities in Spokane, Washington, and Rochester, New York.",
+  "summarySource": "https://en.wikipedia.org/wiki/Plug_Power"
 }

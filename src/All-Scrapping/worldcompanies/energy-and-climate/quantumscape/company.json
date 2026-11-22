@@ -3,5 +3,7 @@
   "about": "Solid-state batteries",
   "country": "USA",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "QuantumScape Corporation is an American company that researches and develops solid-state rechargeable lithium metal batteries for use in electric cars. It was founded in 2010 and is headquartered in San Jose, California, employs around 850 people. Major investors include Volkswagen Group and Bill Gates.",
+  "summarySource": "https://en.wikipedia.org/wiki/QuantumScape"
 }

@@ -3,5 +3,7 @@
   "about": "Home solar",
   "country": "USA",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Sunrun Inc. is an American provider of photovoltaic systems and battery energy storage products headquartered in San Francisco, California.",
+  "summarySource": "https://en.wikipedia.org/wiki/Sunrun"
 }

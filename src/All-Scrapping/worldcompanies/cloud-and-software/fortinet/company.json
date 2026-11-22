@@ -3,5 +3,7 @@
   "about": "Network security",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Fortinet, Inc. is an American cybersecurity company headquartered in Sunnyvale, California. It develops and sells security products including firewalls, endpoint security and intrusion detection systems. Fortinet has offices in the US, Canada, and UK.",
+  "summarySource": "https://en.wikipedia.org/wiki/Fortinet"
 }

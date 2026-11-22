@@ -3,5 +3,7 @@
   "about": "Indian power company",
   "country": "India",
   "stage": "Public",
-  "domain": "energy-and-climate"
+  "domain": "energy-and-climate",
+  "summary": "Tata Power Company Limited is an Indian electric utility and electricity generation company, based in Mumbai and part of the Tata Group. With an installed electricity generation capacity of 14,707 MW from thermal power and green energy sources, it is India's largest integrated power company. In February 2017, Tata Power became the first Indian company to ship over 1 GW solar modules.",
+  "summarySource": "https://en.wikipedia.org/wiki/Tata_Power"
 }

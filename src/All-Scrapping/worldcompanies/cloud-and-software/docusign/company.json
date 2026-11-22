@@ -3,5 +3,7 @@
   "about": "Electronic signatures",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "Docusign, Inc. is an American software company headquartered in San Francisco, California that provides products for organizations to manage electronic agreements and contract lifecycle processes with electronic signatures and AI-supported data extraction on different devices.",
+  "summarySource": "https://en.wikipedia.org/wiki/Docusign"
 }

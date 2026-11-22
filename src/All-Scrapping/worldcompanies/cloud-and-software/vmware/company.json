@@ -3,5 +3,7 @@
   "about": "Virtualisation software",
   "country": "USA",
   "stage": "Public",
-  "domain": "cloud-and-software"
+  "domain": "cloud-and-software",
+  "summary": "VMware LLC is an American cloud computing and virtualization technology company headquartered in Palo Alto, California. VMware was the first commercially successful company to virtualize the x86 architecture.",
+  "summarySource": "https://en.wikipedia.org/wiki/VMware"
 }
