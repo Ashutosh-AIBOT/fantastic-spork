@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import type { AgentCardInfo, AgentInfo, AgentStep } from '../../../../shared/contracts/collections'
+import { useProfileStore } from '../../hooks/useProfiles'
 import { useAgentPages } from '../../lib/agent-pages'
 import { AgentStyles } from './AgentStyles'
 import { CardKeyField } from './CardKeyField'
@@ -31,6 +32,8 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
   const load = useCallback(() => { if (!page) return; void window.api.collections.agentInfo({ scope: 'profile', id: page.profileId }).then((r) => { if (r.ok) { setInfo(r.value); setError('') } else setError(r.error) }).catch((e) => setError(String(e))) }, [page?.profileId]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setInfo(null); setActivity(undefined); load() }, [load])
   useEffect(() => { setCard(page?.cardId ?? null) }, [page?.profileId, page?.cardId])
+  const active = useProfileStore((s) => s.activeProfileId) // choosing another profile in the top bar shows that profile on the same page
+  useEffect(() => { if (page && active && active !== page.profileId) open(page.kind, active) }, [active]) // eslint-disable-line react-hooks/exhaustive-deps
   const cards = info?.cards ?? []
   const stats = useMemo(() => ({ sites: cards.reduce((n, c) => n + c.sites, 0), own: cards.filter((c) => c.key === 'card' || c.key === 'tab').length, global: cards.filter((c) => c.key === 'global').length, none: cards.filter((c) => c.key === 'none').length }), [cards])
   if (!page) return null

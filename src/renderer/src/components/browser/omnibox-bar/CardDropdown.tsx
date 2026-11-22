@@ -22,6 +22,7 @@ export interface CardDropdownProps {
 /** The project card dropdown. The cards scroll; the Add card button is always the last row and never scrolls away, even when there are no cards. */
 export function CardDropdown({ c, visibleCards, special, specialKind, specialName, domainFiltered }: CardDropdownProps): React.JSX.Element {
   const system = useObservatory((s) => s.view) === 'system'
+  const agentPage = useAgentPages((s) => s.page) // while a profile page is open, it (not a card) is what the selector shows as chosen
   const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef } = c
   return (
     <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
@@ -34,19 +35,24 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
         aria-expanded={cardDropdownOpen}
       >
         <span className="cosmic-navbar-selector-icon">🎴</span>
-        <span className="cosmic-navbar-selector-label">{special ? specialName : activeProjectName || 'Select Card'}</span>
+        <span className="cosmic-navbar-selector-label">{special ? specialName : agentPage ? (agentPage.kind === 'info' ? 'Profile info' : 'Profile dashboard') : activeProjectName || 'Select Card'}</span>
         <span className="cosmic-navbar-selector-arrow">▾</span>
       </button>
 
       {cardDropdownOpen && (
         <div className="cosmic-navbar-dropdown-menu" role="menu" style={system ? { minWidth: 460, maxHeight: 440 } : undefined}>
           {!special ? (
-            <div className="cosmic-navbar-dropdown-header" style={{ display: 'flex', gap: 6, padding: '6px 8px' }} data-testid="profile-agent-buttons">
-              {(['info', 'dashboard'] as const).map((kind) => (
-                <button key={kind} type="button" className="cosmic-navbar-dropdown-item" role="menuitem" data-testid={`profile-${kind}-btn`} onClick={() => { const id = useProfileStore.getState().activeProfileId; setCardDropdownOpen(false); if (id) useAgentPages.getState().open(kind, id) }}>
-                  <span>{kind === 'info' ? 'ℹ️ Profile info' : '📊 Profile dashboard'}</span>
-                </button>
-              ))}
+            <div data-testid="profile-agent-buttons">
+              <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Profile</span></div>
+              {(['info', 'dashboard'] as const).map((kind) => {
+                const on = agentPage?.kind === kind
+                return (
+                  <button key={kind} type="button" className={`cosmic-navbar-dropdown-item ${on ? 'is-selected' : ''}`} role="menuitem" aria-current={on ? 'page' : undefined} data-testid={`profile-${kind}-btn`} onClick={() => { const id = useProfileStore.getState().activeProfileId; setCardDropdownOpen(false); if (id) useAgentPages.getState().open(kind, id) }}>
+                    <span>{kind === 'info' ? 'Profile info' : 'Profile dashboard'}</span>
+                    {on && <span className="cosmic-navbar-check">✓</span>}
+                  </button>
+                )
+              })}
             </div>
           ) : null}
           {special ? (
@@ -59,11 +65,11 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
           ) : (
             groupCardsByType(visibleCards).map((section) => (
               <div key={section.typeId} className="cosmic-navbar-card-section" data-testid={`card-section-${section.typeId}`}>
-                <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">{section.label} ({section.items.length})</span></div>
+                <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Cards · {section.label} ({section.items.length})</span></div>
                 {section.items.map((p) => {
-                  const isSelected = activeProjectId === p.id
+                  const isSelected = activeProjectId === p.id && !agentPage
                   return (
-                    <button key={p.id} type="button" className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`} onClick={() => { onSelectProject?.(p.id); setCardDropdownOpen(false) }} role="menuitem">
+                    <button key={p.id} type="button" className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`} onClick={() => { useAgentPages.getState().close(); onSelectProject?.(p.id); setCardDropdownOpen(false) }} role="menuitem">
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span>📁</span>
                         <span style={{ fontWeight: 600 }}>{cardLabel(p) || 'Project'}</span>
