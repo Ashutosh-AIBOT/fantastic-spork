@@ -1,0 +1,7 @@
+{
+  "name": "Remote Hub",
+  "url": "https://remotehub.com",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

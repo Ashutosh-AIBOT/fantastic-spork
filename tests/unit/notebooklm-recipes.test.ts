@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { NOTEBOOKLM_ITEM, layoutItemsFor } from '../../src/shared/base-app-presets'
 import { briefOf, progressOf, stepsFor } from '../../src/All-Scrapping/suites-collection/automation-flows/notebooklm-studio/shared/plan'
 import { CHAT_PROMPTS, fillPrompt } from '../../src/All-Scrapping/suites-collection/automation-flows/notebooklm-studio/shared/prompts'
 import { OUTPUTS, defaultOptions, instructionsFor } from '../../src/All-Scrapping/suites-collection/automation-flows/notebooklm-studio/shared/recipes'
@@ -27,5 +28,8 @@ describe('NotebookLM recipes', () => {
   it('the production brief and the progress count the jobs by status', () => {
     const jobs = [job({ status: 'generated', resultUrl: 'https://r.test' }), job({ id: 'k', output: 'video', status: 'planned' })]
     expect(progressOf(jobs)).toEqual({ planned: 1, prepared: 0, generated: 1, published: 0, total: 2 }); const b = briefOf(nb, jobs); expect(b).toContain('# AI agents'); expect(b).toContain('Audio Overview — generated — https://r.test'); expect(b).toContain('Sources (3)')
+  })
+  it('a Content Creation card has the NotebookLM tab after its layout; other cards do not; the Minimal layout has none', () => {
+    expect(layoutItemsFor('extended', 'content_creation').at(-1)).toBe(NOTEBOOKLM_ITEM); expect(layoutItemsFor('extended', 'freelance').some((i) => i.id === 'notebooklm')).toBe(false); expect(layoutItemsFor('none', 'content_creation')).toEqual([])
   })
 })

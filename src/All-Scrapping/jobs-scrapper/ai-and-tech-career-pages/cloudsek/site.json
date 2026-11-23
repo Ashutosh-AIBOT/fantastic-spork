@@ -1,0 +1,7 @@
+{
+  "name": "CloudSEK",
+  "url": "https://boards.greenhouse.io/cloudsek",
+  "kind": "ats",
+  "ref": "greenhouse:cloudsek",
+  "use": "Open roles at CloudSEK (19 when checked), straight from its own career page"
+}

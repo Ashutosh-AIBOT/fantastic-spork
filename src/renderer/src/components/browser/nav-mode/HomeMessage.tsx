@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import { placeName } from '../../../../../shared/cosmos'
 import { useCanLive, useCosmos, useObservatory } from '../../../lib/cosmos'
+import { profileHomeCardId } from '../../../../../shared/profile-home'
+import { useOpenCard } from '../../../lib/open-card'
 import { usePersonOn } from '../../../lib/people'
-import { PersonHomePage } from '../../person-home'
+import { personById } from '../../../../../voidsplan'
 import { CreateAccount } from './CreateAccount'
 
 /**
@@ -15,6 +17,7 @@ export function HomeMessage(): React.JSX.Element {
   const view = useObservatory((s) => s.view)
   const person = usePersonOn(path.planet)
   const [creating, setCreating] = useState(false)
+  const profileHome = view === 'voidplans' && person ? profileHomeCardId(personById(person.id)?.slug ?? '') : null // the person's special Profile Home card
   if (!canLive) {
     return (
       <div className="home-message" role="status" data-testid="home-message">
@@ -35,7 +38,7 @@ export function HomeMessage(): React.JSX.Element {
       </div>
     )
   }
-  if (view === 'voidplans' && person) return <PersonHomePage id={person.id} name={person.name} />
+  if (profileHome) return <div className="home-message" role="status" data-testid="home-message"><div className="home-message-icon" aria-hidden>🏠</div><h2>{person!.name}</h2><p>Your pages, your goal, Xomni, Hermes, Paperclip, OpenClaw and the health of this laptop.</p><button type="button" data-testid="profile-home" onClick={() => useOpenCard.getState().open(profileHome)}>Profile Home</button></div>
   return (
     <div className="home-message" role="status" data-testid="home-message">
       <div className="home-message-icon" aria-hidden>🏠</div>

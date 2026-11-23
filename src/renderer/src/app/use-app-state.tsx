@@ -1,4 +1,5 @@
 // First half of the app's state: dialogs, settings, profiles, unlock.
+import { isProfileHomeCard } from '../../../shared/profile-home'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import type { AppSettings } from '../../../shared/ipc-contract'
@@ -224,7 +225,7 @@ export function useAppState() {
     if (!snapshot || !cosmicSelectedCardId) return null
     const found = (snapshot.projects.find((p) => p.project.id === cosmicSelectedCardId)?.project ?? null) as DashboardProject | null
     if (!found) return null
-    if (activeCompany) {
+    if (activeCompany && !isProfileHomeCard(found)) {
       const firstCompanyId = companies[0]?.id
       if (found.companyId ? found.companyId !== activeCompany.id : activeCompany.id !== firstCompanyId) {
         return null

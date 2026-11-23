@@ -1,0 +1,40 @@
+import React from 'react'
+import type { DashboardProject } from '../../../../shared/dashboard-contract'
+import { useDashboardStore } from '../../hooks/useDashboard'
+import { useLaptopStatus } from './use-laptop-status'
+
+const tile: React.CSSProperties = { flex: '1 1 190px', padding: 16, borderRadius: 14, background: 'rgba(255,255,255,0.04)', display: 'grid', gap: 4 }
+const gb = (b: number): string => `${(b / 1e9).toFixed(1)} GB`
+const AGENT_TAB: Record<string, string> = { hermes: 'hermes', paperclip: 'paperclip', openclaw: 'openclaw' }
+
+/** The Dashboard of a Smart AI card: how this laptop is right now, and the agents on it (Hermes, OpenClaw, Paperclip) with a button that opens each as its tab. Read only. */
+export function SmartAiDashboard({ project }: { project: DashboardProject }): React.JSX.Element {
+  const { status, error } = useLaptopStatus(); const h = status?.health
+  const open = (id: string): void => { void window.api?.profiles?.setEmbedVisible?.(true); useDashboardStore.getState().setBasicNavigation(project.id, `c:preset:${AGENT_TAB[id]}`) }
+  return (
+    <section aria-label="This laptop and its agents" data-testid="smart-ai-dashboard" style={{ width: 'min(1000px, 100%)', margin: '24px auto 0' }}>
+      <h3 style={{ margin: '0 0 12px' }}>This laptop and its agents</h3>
+      {error ? <p role="alert" style={{ color: '#fca5a5' }}>{error}</p> : null}
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 18 }} data-testid="smart-ai-health">
+        {h ? (
+          <>
+            <div style={tile}><small>CPU</small><b style={{ fontSize: 22 }}>{h.cpuPct === null ? '…' : `${h.cpuPct}%`}</b><small className="powers-hint">load {h.load[0].toFixed(2)} on {h.cores} cores</small></div>
+            <div style={tile}><small>Memory</small><b style={{ fontSize: 22 }}>{h.memTotal ? Math.round(h.memUsed / h.memTotal * 100) : 0}%</b><small className="powers-hint">{gb(h.memUsed)} of {gb(h.memTotal)}</small></div>
+            {h.disks.slice(0, 2).map((d) => <div key={d.mount} style={tile}><small>Disk {d.mount}</small><b style={{ fontSize: 22 }}>{d.pct}%</b><small className="powers-hint">{gb(d.size - d.used)} free</small></div>)}
+            {h.temps.length ? <div style={tile}><small>Temperature</small><b style={{ fontSize: 22 }}>{Math.max(...h.temps.map((t) => t.c))}°C</b><small className="powers-hint">hottest sensor</small></div> : null}
+          </>
+        ) : <p className="powers-hint">Reading this laptop…</p>}
+      </div>
+      {h ? <ul style={{ margin: '0 0 18px', paddingLeft: 18 }} data-testid="smart-ai-notes">{h.notes.map((n, i) => <li key={i} style={{ color: n.level === 'bad' ? '#fca5a5' : n.level === 'warn' ? '#fde68a' : '#86efac' }}>{n.text}</li>)}</ul> : null}
+      <h4 style={{ margin: '0 0 8px' }}>Agents on this laptop</h4>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        {(status?.agents ?? []).filter((a) => a.installed).map((a) => (
+          <div key={a.id} style={tile} data-testid={`agent-tile-${a.id}`}>
+            <b>{a.name}</b><small style={{ color: a.running ? '#86efac' : '#94a3b8' }}>{a.running ? '● running' : '○ not running'}{a.version ? ` · ${a.version}` : ''}</small>
+            <button type="button" className="cosmic-btn-secondary" style={{ width: 'auto', justifySelf: 'start', marginTop: 6 }} onClick={() => open(a.id)}>Open {a.name}</button>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

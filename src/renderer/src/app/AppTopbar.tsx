@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import { useOpenCard } from '../lib/open-card'
+import { useProfileHomeOpen } from '../lib/profile-home-open'
 import { useCreateCardUi } from '../lib/create-card-ui'
 import { useObservatory } from '../lib/cosmos'
 import { useObserverUi } from '../lib/observer-ui'
@@ -13,6 +16,8 @@ import { profileKind } from '../../../shared/contracts/profiles'
 
 export function AppTopbar({ c }: { c: AppCtx }): React.JSX.Element | null {
   const { profiles, activeProfileId, activeAppId, setUnifiedSettingsOpen, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, settings, setSettings, splitSecondary, companies, activeCompany, setActiveCompany, setShowCompanyObservability, setActiveHub, setToast, activeProfile, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleSelectProfile, topbarMode, setIsNewTab, tabs, activeTabId, activeViewUrl, handleSelectTab, handleCloseTab, handleNewTab, handleOmniboxNavigate, handleSelectProjectFromNavbar, handleCreateCompany, allProjectsList, companyProfiles, handleRenameProject, pinnedProjects, handleSelectPinnedProject, projectCardTabs, showEmbed, splitOn } = c
+  useProfileHomeOpen()
+  useEffect(() => { useOpenCard.getState().setHandler(handleSelectProjectFromNavbar) }, [handleSelectProjectFromNavbar]) // other screens open a card through the same handler as the card selector
   const system = useObservatory((s) => s.view) === 'system' // the system's profiles and cards are made by the system: nothing to add, and no Observer or accounts of your own
   return (
     <>

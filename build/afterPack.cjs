@@ -6,7 +6,23 @@ const { spawnSync } = require('child_process')
 const { join } = require('path')
 const fs = require('fs')
 
+/** Smaller package: the generated data files (resources/*.json) are shipped as compact JSON (about half the size), whatever platform is built. */
+function minifyResources(dir) {
+  for (const name of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, name.name)
+    if (name.isDirectory()) minifyResources(full)
+    else if (name.name.endsWith('.json') && full.includes(join('app.asar.unpacked', 'resources'))) {
+      try {
+        const before = fs.statSync(full).size
+        fs.writeFileSync(full, JSON.stringify(JSON.parse(fs.readFileSync(full, 'utf8'))))
+        console.log(`[afterPack] minified ${name.name}: ${(before / 1e6).toFixed(1)} MB -> ${(fs.statSync(full).size / 1e6).toFixed(1)} MB`)
+      } catch (err) { console.warn(`[afterPack] could not minify ${name.name}: ${err.message}`) }
+    }
+  }
+}
+
 exports.default = async function afterPack(context) {
+  minifyResources(context.appOutDir)
   if (context.electronPlatformName === 'linux') {
     const cosmicBin = join(context.appOutDir, 'Cosmic')
     const slackBin = join(context.appOutDir, 'slack-dashboard')

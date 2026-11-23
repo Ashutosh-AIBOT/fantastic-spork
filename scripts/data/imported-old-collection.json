@@ -1,0 +1,1085 @@
+{
+ "jobs": [
+  {
+   "name": "FreshersLive",
+   "url": "https://www.fresherslive.com",
+   "group": "India — big job boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Jooble India",
+   "url": "https://in.jooble.org",
+   "group": "India — big job boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "needs the portal's own API key"
+  },
+  {
+   "name": "Adzuna India",
+   "url": "https://www.adzuna.in",
+   "group": "India — big job boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "needs the portal's own API key"
+  },
+  {
+   "name": "Careerjet India",
+   "url": "https://www.careerjet.co.in",
+   "group": "India — big job boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Talent.com India",
+   "url": "https://in.talent.com",
+   "group": "India — big job boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Hasjob (HasGeek)",
+   "url": "https://hasjob.co",
+   "group": "India — startups and tech",
+   "kind": "feed",
+   "ref": "https://hasjob.co/feed",
+   "why": ""
+  },
+  {
+   "name": "Crossover",
+   "url": "https://www.crossover.com",
+   "group": "India — startups and tech",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Andela",
+   "url": "https://andela.com",
+   "group": "India — startups and tech",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Proxify",
+   "url": "https://proxify.io",
+   "group": "India — startups and tech",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Lemon.io",
+   "url": "https://lemon.io",
+   "group": "India — startups and tech",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "micro1",
+   "url": "https://www.micro1.ai",
+   "group": "India — startups and tech",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Pesto",
+   "url": "https://pesto.tech",
+   "group": "India — startups and tech",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Landing.jobs",
+   "url": "https://landing.jobs",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "needs the portal's own API key"
+  },
+  {
+   "name": "Remote.co",
+   "url": "https://remote.co",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "NoDesk",
+   "url": "https://nodesk.co",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "DailyRemote",
+   "url": "https://dailyremote.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remote First Jobs",
+   "url": "https://remotefirstjobs.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "4 Day Week",
+   "url": "https://4dayweek.io",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remote Woman",
+   "url": "https://remotewoman.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Authentic Jobs",
+   "url": "https://authenticjobs.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Working in Startups",
+   "url": "https://workinstartups.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remote Python",
+   "url": "https://www.remotepython.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Golang Cafe",
+   "url": "https://golang.cafe",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remotely (JS)",
+   "url": "https://remotely.jobs",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remote Game Jobs",
+   "url": "https://remotegamejobs.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remote Hub",
+   "url": "https://remotehub.com",
+   "group": "Remote — global",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "AI Jobs (foorilla, ex ai-jobs.net)",
+   "url": "https://foorilla.com",
+   "group": "AI / ML / Data",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "DataAnnotation",
+   "url": "https://www.dataannotation.tech",
+   "group": "AI / ML / Data",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "RustJobs.dev",
+   "url": "https://rustjobs.dev",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Filtra — Rust jobs",
+   "url": "https://filtra.io",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Django Jobs",
+   "url": "https://djangojobs.net",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Node.js / JS jobs (JS Remotely)",
+   "url": "https://jsremotely.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "React Jobs (Remote React)",
+   "url": "https://www.remotereact.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Vue Jobs",
+   "url": "https://vuejobs.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Larajobs",
+   "url": "https://larajobs.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Scala jobs (Scala Times)",
+   "url": "https://scalatimes.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Kotlin/Android (Android Weekly jobs)",
+   "url": "https://androidweekly.net",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "iOS Dev Jobs",
+   "url": "https://iosdevjobs.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Go Remote jobs (We Love Golang)",
+   "url": "https://www.welovegolang.com",
+   "group": "Language / stack specific",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "AICTE Internship Portal",
+   "url": "https://internship.aicte-india.org",
+   "group": "Freshers, internships, campus, apprenticeships",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Wipro Careers — freshers",
+   "url": "https://careers.wipro.com",
+   "group": "Freshers, internships, campus, apprenticeships",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Hack2skill",
+   "url": "https://hack2skill.com",
+   "group": "Freshers, internships, campus, apprenticeships",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "PrepInsta Jobs",
+   "url": "https://prepinsta.com",
+   "group": "Freshers, internships, campus, apprenticeships",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Summer of Bitcoin",
+   "url": "https://www.summerofbitcoin.org",
+   "group": "Freshers, internships, campus, apprenticeships",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "BPCL Careers",
+   "url": "https://www.bharatpetroleum.in",
+   "group": "Government, PSU and research (GATE-relevant)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "HPCL Careers",
+   "url": "https://www.hindustanpetroleum.com",
+   "group": "Government, PSU and research (GATE-relevant)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "SAIL Careers",
+   "url": "https://sail.co.in",
+   "group": "Government, PSU and research (GATE-relevant)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "NIC Recruitment",
+   "url": "https://www.nic.gov.in",
+   "group": "Government, PSU and research (GATE-relevant)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "IIT Kanpur — Jobs",
+   "url": "https://www.iitk.ac.in",
+   "group": "Government, PSU and research (GATE-relevant)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Freelancer.com",
+   "url": "https://www.freelancer.com",
+   "group": "Freelance and gig",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "PeoplePerHour",
+   "url": "https://www.peopleperhour.com",
+   "group": "Freelance and gig",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Truelancer",
+   "url": "https://www.truelancer.com",
+   "group": "Freelance and gig",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Topcoder",
+   "url": "https://www.topcoder.com",
+   "group": "Freelance and gig",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Algora (open-source bounties)",
+   "url": "https://algora.io",
+   "group": "Freelance and gig",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Codementor",
+   "url": "https://www.codementor.io",
+   "group": "Freelance and gig",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Built In",
+   "url": "https://builtin.com",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Jobright.ai",
+   "url": "https://jobright.ai",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Simplify Jobs",
+   "url": "https://simplify.jobs",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Startup.jobs",
+   "url": "https://startup.jobs",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Otta / WTTJ (global)",
+   "url": "https://app.welcometothejungle.com",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Cord",
+   "url": "https://cord.co",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Hired alternatives — Talent.io",
+   "url": "https://www.talent.io",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "EuroTechJobs",
+   "url": "https://www.eurotechjobs.com",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Findwork.dev",
+   "url": "https://findwork.dev",
+   "group": "Global boards",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "needs the portal's own API key"
+  },
+  {
+   "name": "CryptocurrencyJobs",
+   "url": "https://cryptocurrencyjobs.co",
+   "group": "Web3 and crypto",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Remote3",
+   "url": "https://www.remote3.co",
+   "group": "Web3 and crypto",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Solana Jobs",
+   "url": "https://jobs.solana.com",
+   "group": "Web3 and crypto",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "Telegram job channels",
+   "url": "https://t.me",
+   "group": "Communities (threads and channels)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Greenhouse — all boards (via companies list)",
+   "url": "https://boards.greenhouse.io",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Lever — all boards (via companies list)",
+   "url": "https://jobs.lever.co",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Ashby — all boards (via companies list)",
+   "url": "https://jobs.ashbyhq.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Workable Jobs",
+   "url": "https://jobs.workable.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "no public feed"
+  },
+  {
+   "name": "SmartRecruiters Jobs",
+   "url": "https://jobs.smartrecruiters.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Recruitee (via companies list)",
+   "url": "https://recruitee.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Workday (via companies list)",
+   "url": "https://www.myworkday.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Darwinbox careers (Indian companies)",
+   "url": "https://darwinbox.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "BambooHR (via companies list)",
+   "url": "https://www.bamboohr.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Personio (via companies list)",
+   "url": "https://www.personio.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Teamtailor (via companies list)",
+   "url": "https://www.teamtailor.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Breezy HR (via companies list)",
+   "url": "https://breezy.hr",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "JazzHR (via companies list)",
+   "url": "https://www.jazzhr.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "iCIMS (via companies list)",
+   "url": "https://www.icims.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  },
+  {
+   "name": "Jobvite (via companies list)",
+   "url": "https://www.jobvite.com",
+   "group": "ATS job search engines (search many company boards at once)",
+   "kind": "link",
+   "ref": "blocked",
+   "why": "login or terms forbid automation"
+  }
+ ],
+ "freelance": [
+  {
+   "name": "Kolabtree",
+   "url": "https://kolabtree.com/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "Twine",
+   "url": "https://twine.net/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "YunoJuno",
+   "url": "https://yunojuno.com/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "WorkGenius",
+   "url": "https://workgenius.com/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "Legiit",
+   "url": "https://legiit.com/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "Kwork",
+   "url": "https://kwork.com/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "SolidGigs",
+   "url": "https://solidgigs.com/",
+   "group": "A. Main freelance marketplaces (1–24)"
+  },
+  {
+   "name": "Codementor",
+   "url": "https://codementor.io/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Andela",
+   "url": "https://andela.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "A.Team",
+   "url": "https://a.team/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Crossover",
+   "url": "https://crossover.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "X-Team",
+   "url": "https://x-team.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Supersourcing",
+   "url": "https://supersourcing.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Talent500",
+   "url": "https://talent500.co/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "G2i",
+   "url": "https://g2i.co/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Upstack",
+   "url": "https://upstack.co/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Proxify",
+   "url": "https://proxify.io/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Lemon.io",
+   "url": "https://lemon.io/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Terminal",
+   "url": "https://terminal.io/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Gigster",
+   "url": "https://gigster.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "10x Management",
+   "url": "https://10xmanagement.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Expert360",
+   "url": "https://expert360.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Scalable Path",
+   "url": "https://scalablepath.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "Revelo",
+   "url": "https://revelo.com/",
+   "group": "B. Vetted & premium developer networks (25–51)"
+  },
+  {
+   "name": "micro1",
+   "url": "https://micro1.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Alignerr",
+   "url": "https://alignerr.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "DataAnnotation.tech",
+   "url": "https://dataannotation.tech/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Soul AI",
+   "url": "https://soulhq.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "SuperAnnotate (SME Careers)",
+   "url": "https://superannotate.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Invisible Technologies",
+   "url": "https://invisible.co/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Mindrift",
+   "url": "https://mindrift.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "iMerit",
+   "url": "https://imerit.net/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "AIWorkfinder",
+   "url": "https://aiworkfinder.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Toloka",
+   "url": "https://toloka.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "CrowdGen by Appen",
+   "url": "https://crowdgen.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "TELUS Digital AI Community",
+   "url": "https://telusdigital.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "OneForma",
+   "url": "https://oneforma.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Abaka AI",
+   "url": "https://abaka.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "DATAmundi",
+   "url": "https://datamundi.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Surge AI",
+   "url": "https://surgehq.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Innodata",
+   "url": "https://innodata.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Shaip",
+   "url": "https://shaip.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Cogito Tech",
+   "url": "https://cogitotech.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Clickworker",
+   "url": "https://clickworker.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Remotasks",
+   "url": "https://remotasks.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Handshake AI",
+   "url": "https://joinhandshake.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Snorkel AI Expert Community",
+   "url": "https://snorkel.ai/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Welocalize",
+   "url": "https://welocalize.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Sama",
+   "url": "https://sama.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "CloudFactory",
+   "url": "https://cloudfactory.com/",
+   "group": "C. AI training, RLHF & model evaluation (52–80)"
+  },
+  {
+   "name": "Make Partner Program",
+   "url": "https://make.com/",
+   "group": "D. AI & automation partner directories + product channels (81–96)"
+  },
+  {
+   "name": "Bubble Agencies",
+   "url": "https://bubble.io/",
+   "group": "D. AI & automation partner directories + product channels (81–96)"
+  },
+  {
+   "name": "PromptBase",
+   "url": "https://promptbase.com/",
+   "group": "D. AI & automation partner directories + product channels (81–96)"
+  },
+  {
+   "name": "rustjobs.dev",
+   "url": "https://rustjobs.dev/",
+   "group": "E. Remote & contract job boards (97–128)"
+  },
+  {
+   "name": "startup.jobs",
+   "url": "https://startup.jobs/",
+   "group": "E. Remote & contract job boards (97–128)"
+  },
+  {
+   "name": "4dayweek.io",
+   "url": "https://4dayweek.io/",
+   "group": "E. Remote & contract job boards (97–128)"
+  },
+  {
+   "name": "CryptocurrencyJobs",
+   "url": "https://cryptocurrencyjobs.co/",
+   "group": "E. Remote & contract job boards (97–128)"
+  },
+  {
+   "name": "Authentic Jobs",
+   "url": "https://authenticjobs.com/",
+   "group": "E. Remote & contract job boards (97–128)"
+  },
+  {
+   "name": "Hack2skill",
+   "url": "https://hack2skill.com/",
+   "group": "F. India-focused platforms (129–148)"
+  },
+  {
+   "name": "Google Business Profile",
+   "url": "https://business.google.com/",
+   "group": "F. India-focused platforms (129–148)"
+  },
+  {
+   "name": "FlexingIt",
+   "url": "https://flexingit.com/",
+   "group": "F. India-focused platforms (129–148)"
+  },
+  {
+   "name": "Sulekha",
+   "url": "https://sulekha.com/",
+   "group": "F. India-focused platforms (129–148)"
+  },
+  {
+   "name": "Designhill",
+   "url": "https://designhill.com/",
+   "group": "F. India-focused platforms (129–148)"
+  },
+  {
+   "name": "Personal portfolio site",
+   "url": "https://yourname.dev/",
+   "group": "G. Direct client channels — no middleman (149–168)"
+  },
+  {
+   "name": "Cold email (Instantly / Smartlead)",
+   "url": "https://instantly.ai/",
+   "group": "G. Direct client channels — no middleman (149–168)"
+  },
+  {
+   "name": "TopDevelopers.co",
+   "url": "https://topdevelopers.co/",
+   "group": "H. Agency directories — for your AI automation agency (169–175)"
+  },
+  {
+   "name": "MentorCruise",
+   "url": "https://mentorcruise.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "Lemon Squeezy",
+   "url": "https://lemonsqueezy.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "Clarity.fm",
+   "url": "https://clarity.fm/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "Superprof",
+   "url": "https://superprof.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "GLG",
+   "url": "https://glginsights.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "AlphaSights",
+   "url": "https://alphasights.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "Guidepoint",
+   "url": "https://guidepoint.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "Third Bridge",
+   "url": "https://thirdbridge.com/",
+   "group": "I. Consulting, mentoring, courses & digital products (176–186)"
+  },
+  {
+   "name": "Draft.dev",
+   "url": "https://draft.dev/",
+   "group": "J. Paid technical writing (187–193)"
+  },
+  {
+   "name": "Hackmamba",
+   "url": "https://hackmamba.io/",
+   "group": "J. Paid technical writing (187–193)"
+  },
+  {
+   "name": "LogRocket Blog",
+   "url": "https://blog.logrocket.com/",
+   "group": "J. Paid technical writing (187–193)"
+  },
+  {
+   "name": "DigitalOcean (Write for DOnations)",
+   "url": "https://digitalocean.com/",
+   "group": "J. Paid technical writing (187–193)"
+  },
+  {
+   "name": "SitePoint",
+   "url": "https://sitepoint.com/",
+   "group": "J. Paid technical writing (187–193)"
+  },
+  {
+   "name": "Semaphore",
+   "url": "https://semaphoreci.com/",
+   "group": "J. Paid technical writing (187–193)"
+  },
+  {
+   "name": "Opire",
+   "url": "https://opire.dev/",
+   "group": "K. Contests, hackathons, bounties & open-source income (194–216)"
+  },
+  {
+   "name": "Crowdspring",
+   "url": "https://crowdspring.com/",
+   "group": "K. Contests, hackathons, bounties & open-source income (194–216)"
+  },
+  {
+   "name": "CloudPeeps",
+   "url": "https://cloudpeeps.com/",
+   "group": "K. Contests, hackathons, bounties & open-source income (194–216)"
+  }
+ ]
+}

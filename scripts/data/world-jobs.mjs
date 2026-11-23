@@ -122,7 +122,9 @@ Levels.fyi Jobs | https://www.levels.fyi/jobs | link | blocked | Link only: no p
 const sarkari = SARKARI_GROUPS.map((g, i) => ({ section: `${i + 1}. ${g.title}`, sites: g.sites.map((s) => ({ name: s.name, url: s.url, kind: s.kind, ref: s.ref, use: s.kind === 'feed' ? `New posts of ${s.name} (RSS feed)` : `Link only: the official site of ${s.name}; open it for the latest notices` })) }))
 const flat = (cards) => [...new Map(cards.flatMap((c) => c.sites).map((s) => [s.name, s])).values()]
 
-const portalCards = [{ section: '1. India portals', sites: india }, { section: '2. Global portals', sites: global }]
+// From the old collection (scripts/data/imported-old-collection.json): more portals, in cards of 20 or more websites. A name that is already used keeps its first entry.
+const oldPortals = (() => { const f = join(HERE, 'imported-old-collection.json'); if (!existsSync(f)) return []; const used = new Set([...india, ...global, ...remote, ...flat(sarkari)].map((x) => key(x.name))); const rows = JSON.parse(readFileSync(f, 'utf8')).jobs.filter((x) => !used.has(key(x.name)) && used.add(key(x.name))).map((x) => ({ name: x.name, url: x.url, kind: x.kind, ref: x.ref, use: x.kind === 'feed' ? `New posts of ${x.name} (feed)` : `Link only: ${x.why}` })); const cards = []; for (let i = 0; i < rows.length; i += 26) cards.push(rows.slice(i, i + 26)); if (cards.length > 1 && cards.at(-1).length < 20) cards[cards.length - 2].push(...cards.pop()); return cards.map((sites, i) => ({ section: `${i + 3}. More portals ${i + 1}`, sites })) })()
+const portalCards = [{ section: '1. India portals', sites: india }, { section: '2. Global portals', sites: global }, ...oldPortals]
 const remoteCards = [{ section: '1. Remote job boards', sites: remote }]
 const careerList = careerCards(new Set([...flat(portalCards), ...flat(remoteCards), ...flat(sarkari)].map((x) => key(x.name))))
 export const JOB_WORKSPACES = [

@@ -1,6 +1,6 @@
 # voidsplan
 
-**Purpose:** The 7 hand-written people of Voids Plans and everything that belongs to each: their Home answers and history, their 8 numbered workspaces, 5 profiles in each, starter cards, and Company01. Basic information that does not come from a database lives here. When a database is added later, it takes over from this folder.
+**Purpose:** The 7 hand-written people of Voids Plans and everything that belongs to each: their Home answers and history, their 8 numbered workspaces and one special Profile Home card (not listed in Working Space), 5 profiles in each, starter cards, and Company01. Basic information that does not come from a database lives here. When a database is added later, it takes over from this folder.
 
 **Interface:** `index.ts` only: `VOIDS_PEOPLE`, `personBySlug`, `personById`, the workspace / company / profile / card lists of all people, `isFixedVoidPlans*`, `defaultsOf`, `seedEntriesOf`. One folder per person (`ashutosh`, `thiago`, `amara`, `mateo`, `liam`, `wei`, `kwame`) with a `home.ts` and an `index.ts`; `structure.ts` builds the workspaces, profiles and cards of a person from their slug; `make-home.ts` turns a short Home description into answers.
 

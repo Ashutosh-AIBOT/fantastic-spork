@@ -1,0 +1,7 @@
+{
+  "name": "PeoplePerHour",
+  "url": "https://www.peopleperhour.com",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login or terms forbid automation"
+}

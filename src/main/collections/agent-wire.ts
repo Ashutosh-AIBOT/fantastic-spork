@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { AgentMemory } from './agent-memory'
 import { createAgentHub, type HubChat } from './agent-hub'
 import type { CollectionsIpcDeps } from './ipc'
+import { laptopAnswer, XOMNI_MISSION } from '../laptop'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
 import { BOARD_USERS } from '../../shared/system'
 import { registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
@@ -27,11 +28,19 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
       return new Map(((await deps.agentNames?.workspaces()) ?? []).map((c) => [c.id, c.name]))
     } catch { return new Map() }
   }
+  /** The agent of a Smart AI card answers about this laptop and its agents (a live reading, then the AI key if there is one); any other card goes to its own agent. */
+  const smartCard = async (projectId: string, message: string, other: () => ReturnType<typeof askCard>): ReturnType<typeof askCard> => {
+    const card = (await deps.monitorStore.listProjects()).find((x) => x.id === projectId)
+    if (card?.cardType !== 'smart_ai') return other()
+    const live = await laptopAnswer(message); if (live) return { ok: true, value: live.text }
+    if (chat) { try { const t = await chat([{ role: 'system', content: `${XOMNI_MISSION}\nYou are Xomni, the agent of the Smart AI card "${card.name}". You know this laptop and the agents on it: Hermes, Paperclip and OpenClaw. Answer briefly and never invent.` }, { role: 'user', content: message }], projectId); if (t?.trim()) return { ok: true, value: t.trim() } } catch { /* the plain answer below */ } }
+    return { ok: true, value: 'Ask me about this laptop (CPU, memory, disk, temperature, services) or about the agents on it.' }
+  }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))
   const hub = createAgentHub({ memory,
     cards: async () => (await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; name: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
     profileNames: () => names('profiles'), workspaceNames: () => names('workspaces'),
-    askCard: (projectId, message) => askCard({ projectId, message }), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel
+    askCard: (projectId, message) => smartCard(projectId, message, () => askCard({ projectId, message })), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel
   })
   handleInvoke(IpcChannels.CollectionsAgentAsk, (req: unknown) => hub.ask(req as AgentAskRequest))
   handleInvoke(IpcChannels.CollectionsAgentInfo, (req: unknown) => hub.info(req as { scope: AgentScope; id: string }))

@@ -12,16 +12,25 @@ files:
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
   # Only the built app ships: no tests, docs, notes, scratch files, agent skills or scripts.
   - '!{tests,docs,scripts,.agents,.scratch,.superpowers,.claude,.github,dist}/**'
+  - '!{install-and-run.sh,install-and-run.cmd,INSTALL.md}'
   - '!{run.sh,launch-cosmic.sh,skills-lock.json,vitest.config.ts,STRUCTURE.md,GLOSSARY.md,AGENTS.md,CLAUDE.md}'
   - '!**/*.tsbuildinfo'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
 asarUnpack:
   - resources/**
+# Smaller packages: only English Chromium language files, strongest compression.
+electronLanguages:
+  - en-US
+compression: maximum
 # The installer carries no secrets. Packaged installs read keys from the app's
 # Global Settings (stored encrypted) or from a .env placed in the user data folder.
 win:
   executableName: Cosmic
   icon: icon.ico
+  signAndEditExecutable: false # no Wine needed to build the Windows package on Linux
+  target:
+    - zip
+    - nsis
 nsis:
   artifactName: Cosmic-${version}-setup.${ext}
   shortcutName: Cosmic

@@ -1,0 +1,7 @@
+{
+  "name": "Jooble India",
+  "url": "https://in.jooble.org",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: needs the portal's own API key"
+}

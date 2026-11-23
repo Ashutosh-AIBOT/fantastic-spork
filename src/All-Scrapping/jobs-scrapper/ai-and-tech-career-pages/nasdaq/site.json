@@ -1,0 +1,7 @@
+{
+  "name": "Nasdaq",
+  "url": "https://boards.greenhouse.io/nasdaq",
+  "kind": "ats",
+  "ref": "greenhouse:nasdaq",
+  "use": "Open roles at Nasdaq (23 when checked), straight from its own career page"
+}

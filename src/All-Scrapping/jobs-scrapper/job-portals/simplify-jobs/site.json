@@ -1,0 +1,7 @@
+{
+  "name": "Simplify Jobs",
+  "url": "https://simplify.jobs",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login or terms forbid automation"
+}

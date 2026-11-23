@@ -34,7 +34,7 @@ export const isFixedVoidPlansCard = (id: unknown): boolean => typeof id === 'str
 export const RETIRED_SLUGS: readonly string[] = ['yuto']
 /** People an earlier version wrote by hand and that were replaced: removed from the saved people (their starting items go with the legacy rule above). */
 export const RETIRED_PEOPLE: readonly string[] = ['vp-person-yuto']
-export const isLegacyVoidPlansItem = (id: string): boolean => /^vp-(co|pr|card)-/.test(id) || id.startsWith('vp-mc-co-') || RETIRED_SLUGS.some((s) => id.startsWith(`vp-${s}-`) || id.startsWith(`vp-mc-${s}-`))
+export const isLegacyVoidPlansItem = (id: string): boolean => /^vp-(co|pr|card)-/.test(id) || id.startsWith('vp-mc-co-') || RETIRED_SLUGS.some((s) => id.startsWith(`vp-${s}-`) || id.startsWith(`vp-mc-${s}-`)) || /^vp-[a-z]+-(co|pr)-smartai|^vp-[a-z]+-card-smartai-/.test(id) // the SmartAI workspace and card of an earlier version
 
 export const defaultsOf = (personId: string): Record<string, string> => personById(personId)?.defaults ?? {}
 export const seedEntriesOf = (personId: string): VoidsPerson['entries'] => personById(personId)?.entries ?? []

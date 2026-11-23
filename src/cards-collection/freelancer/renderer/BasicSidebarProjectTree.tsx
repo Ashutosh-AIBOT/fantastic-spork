@@ -1,3 +1,5 @@
+import { SmartAiRows } from '../../../renderer/src/components/smart-ai'
+import { isProfileHomeId, shownInWorkingSpace } from '../../../shared/profile-home'
 import { useJobLayout } from '../../../renderer/src/lib/use-job-layout'
 import React, { useMemo, useState, useEffect } from 'react'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
@@ -17,7 +19,6 @@ interface BasicSidebarProjectTreeProps {
   onNewProject?: () => void
   onToast?: (message: string) => void
 }
-
 function PinGlyph({ filled }: { filled: boolean }): React.JSX.Element {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden>
@@ -52,6 +53,7 @@ export function BasicSidebarProjectTree({
   const upsertProject = useDashboardStore((s) => s.upsertProject)
   const deleteProject = useDashboardStore((s) => s.deleteProject)
   const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
+  const homeOnly = isProfileHomeId(cosmicSelectedCardId) // Profile Home is open: the sidebar shows only that card
   const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
   const setBasicNavigation = useDashboardStore((s) => s.setBasicNavigation)
   const profiles = useProfileStore((s) => s.profiles); const companyId = useActiveCompanyId((s) => s.id); const profileId = useProfileStore((s) => s.activeProfileId)
@@ -75,7 +77,7 @@ export function BasicSidebarProjectTree({
       (p) =>
         p.project.workflowStatus !== 'completed' &&
         p.project.workflowStatus !== 'removed' &&
-        !p.project.hiddenInSidebar && (!p.project.system || ((!companyId || p.project.companyId === companyId) && (!profileId?.startsWith('sys-pr-') || p.project.profileId === profileId)))
+        !p.project.hiddenInSidebar && shownInWorkingSpace(p.project, cosmicSelectedCardId) && (!homeOnly || p.project.id === cosmicSelectedCardId) && (!p.project.system || ((!companyId || p.project.companyId === companyId) && (!profileId?.startsWith('sys-pr-') || p.project.profileId === profileId)))
     )
 
     return [...uncompleted].sort((a, b) => {
@@ -90,7 +92,7 @@ export function BasicSidebarProjectTree({
       if (bIsPinned) return 1
       return 0
     })
-  }, [snapshot, pinnedOrder, companyId, profileId])
+  }, [snapshot, pinnedOrder, companyId, profileId, cosmicSelectedCardId, homeOnly])
 
   useEffect(() => {
     if (cosmicSelectedCardId && expandedProjects[cosmicSelectedCardId] === undefined) {
@@ -122,7 +124,7 @@ export function BasicSidebarProjectTree({
   }
 
   const handleSelectTab = (projectId: string, tab: string): void => {
-    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai') {
+    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:')) {
       void window.api?.profiles?.setEmbedVisible?.(false)
       void window.api?.profiles?.clearCardSlackEmbed?.()
     } else {
@@ -143,7 +145,7 @@ export function BasicSidebarProjectTree({
         flex: 1
       }}
     >
-      <div
+      {!homeOnly && <div
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -181,8 +183,7 @@ export function BasicSidebarProjectTree({
             + New
           </button>
         )}
-      </div>
-
+      </div>}
       {activeProjects.length === 0 ? (
         <div
           style={{
@@ -316,9 +317,11 @@ export function BasicSidebarProjectTree({
               </div>
 
               {/* Collapsible Dropdown Items (Dashboard, Slack, Teams, WhatsApp, etc.) */}
-              {isOpen && (
+              {isOpen && project.cardType === 'smart_ai' && (
+                <div className="basic-project-children"><SmartAiRows projectId={projectId} selected={isSelectedProject} active={basicActiveTab} onSelect={handleSelectTab} /></div>
+              )}
+              {isOpen && project.cardType !== 'smart_ai' && (
                 <div className="basic-project-children">
-                  {/* 1. Dashboard Tab */}
                   {(() => {
                     const isDashActive = isSelectedProject && (!basicActiveTab || basicActiveTab === 'dashboard')
                     return (
@@ -337,7 +340,6 @@ export function BasicSidebarProjectTree({
                     )
                   })()}
 
-                  {/* 2. Talk to Project AI (Agent Xomni) */}
                   {(() => {
                     const isAiActive = isSelectedProject && (basicActiveTab === 'ai' || basicActiveTab === 'xomni')
                     return (
@@ -354,7 +356,6 @@ export function BasicSidebarProjectTree({
                     )
                   })()}
 
-                  {/* 3. Preset Apps/Links (Slack, Teams, WhatsApp, etc.) */}
                   {(project.system ? siteTabs(projectId) : layoutItemsFor(baseAppLayout, project.cardType, jobLayout)).map((preset) => {
                     const tabKey = preset.appId ?? `c:preset:${preset.id}`
                     const isActive = isSelectedProject && basicActiveTab === tabKey
@@ -391,7 +392,6 @@ export function BasicSidebarProjectTree({
                     )
                   })}
 
-                  {/* 3. Custom Links added to card/profile */}
                   {(() => {
                     const targetProfile = profiles.find((p) => p.id === project.profileId) ?? profiles[0]
                     const cardCustomLinks = project.system ? [] : targetProfile?.customLinks ?? []

@@ -335,3 +335,1183 @@ MoEngage
 Netcore
 Mindtickle
 Icertis
+
+# Added from the old News Brain company list (Indian product companies, IT services, GCCs, global AI, devtools, remote-first)
+Blinkit
+Upstox
+Angel One
+Dhan
+Ola Electric
+Rapido
+InMobi
+Glance
+Druva
+upGrad
+Physics Wallah
+Vedantu
+boAt
+Delhivery
+BigBasket
+Licious
+OYO
+MakeMyTrip
+ixigo
+CarDekho
+Acko
+Go Digit
+Navi
+Fi Money
+Khatabook
+OkCredit
+BharatPe
+Pine Labs
+Juspay
+Cashfree Payments
+PayU India
+MobiKwik
+Capillary Technologies
+WebEngage
+Exotel
+Hevo Data
+Rocketlane
+Zluri
+Spyne
+Sarvam AI
+Krutrim
+Fractal Analytics
+Tiger Analytics
+Mu Sigma
+LatentView Analytics
+Tredence
+Sigmoid
+Quantiphi
+Gramener
+Affine
+Course5 Intelligence
+Absolutdata
+Near Intelligence
+M2P Fintech
+Perfios
+Signzy
+IDfy
+Setu
+Decentro
+Open Financial Technologies
+Instamojo
+Easebuzz
+Paytm Money
+Smallcase
+INDmoney
+ET Money
+Kuvera
+Scripbox
+Sensibull
+Streak
+Tickertape
+Kotak Securities
+CoinDCX
+CoinSwitch
+WazirX
+Polygon Labs
+Biconomy
+Push Protocol
+Nazara Technologies
+Games24x7
+Zupee
+WinZO
+Junglee Games
+Nodwin Gaming
+Pocket FM
+Kuku FM
+JioSaavn
+Gaana
+Zee5
+JioHotstar
+Eros Now
+Airtel Digital
+Jio Platforms
+Tata 1mg
+PharmEasy
+Practo
+MediBuddy
+HealthifyMe
+Cult.fit
+Qure.ai
+Niramai
+SigTuple
+Tricog
+Eka Care
+Cloudphysician
+Ultrahuman
+Noise
+Fireboltt
+Sugar Cosmetics
+FirstCry
+Myntra
+Snapdeal
+IndiaMART
+Udaan
+Jumbotail
+Ninjacart
+DeHaat
+Arya.ag
+Bizongo
+Zetwerk
+OfBusiness
+Moglix
+Infra.Market
+Vegrow
+ElasticRun
+Shiprocket
+Shadowfax
+Ecom Express
+Xpressbees
+Blackbuck
+Rivigo
+LogiNext
+FarEye
+Locus
+Ather Energy
+Ultraviolette
+Simple Energy
+Log9 Materials
+Euler Motors
+Yulu
+Bounce
+BluSmart
+Agnikul Cosmos
+Skyroot Aerospace
+Pixxel
+Dhruva Space
+Digantara
+ideaForge
+Garuda Aerospace
+Tonbo Imaging
+Mistral Solutions
+GreyOrange
+Addverb
+CynLr
+Sastra Robotics
+Genrobotics
+Ninjacart Tech
+Country Delight
+Rebel Foods
+Zomato Hyperpure
+EatSure
+Magicpin
+Thrillophilia
+Zoomcar
+Park+
+NoBroker
+Housing.com
+Square Yards
+Livspace
+HomeLane
+Pepperfry
+Wakefit
+Sleepwell
+Teachmint
+LEAD School
+Eruditus
+Simplilearn
+Great Learning
+Masai School
+Newton School
+Coding Ninjas
+GeeksforGeeks
+Testbook
+Adda247
+Doubtnut
+Toppr
+Cuemath
+Leap Scholar
+Leverage Edu
+Shaadi.com
+Matrimony.com
+BookMyShow
+Paytm Insider
+Justdial
+Sulekha
+RedBus
+Cleartrip
+EaseMyTrip
+Yatra
+Treebo
+FabHotels
+Zostel
+Stanza Living
+Zolo
+Credgenics
+Lentra
+Kissht
+KreditBee
+MoneyView
+LazyPay
+Simpl
+ZestMoney
+Uni Cards
+OneCard
+Paisabazaar
+BankBazaar
+Ditto Insurance
+Plum
+Onsurity
+RenewBuy
+InsuranceDekho
+Turtlemint
+Vyapar
+Tally Solutions
+Marg ERP
+Busy Infotech
+Kissflow
+Zenoti
+Mswipe
+Innoviti
+SaaS Labs
+Airmeet
+Hubilo
+Unbxd
+Vymo
+Recruit CRM
+Keka HR
+Zimyo
+HROne
+Springworks
+Salesken
+Arya.ai
+Wadhwani AI
+CoRover
+Gnani.ai
+Reverie Language Technologies
+Karya
+Mihup
+Senseforth.ai
+Verloop.io
+Kore.ai
+Wysa
+Avaamo
+Detect Technologies
+Ripik.ai
+Infilect
+Staqu
+Vehant Technologies
+Neysa
+E2E Networks
+Yotta Data Services
+Netweb Technologies
+Ola Krutrim Cloud
+Giskard
+Lyzr
+Floworks
+Dubverse
+Smallest.ai
+Nurix AI
+Atomicwork
+SpotDraft
+Sprinto
+Scrut Automation
+CloudSEK
+Appknox
+Securden
+Quick Heal
+Sequretek
+Instasafe
+Safe Security
+Innefu Labs
+Tata Communications
+Tejas Networks
+HFCL
+Saankhya Labs
+Signalchip
+Mindgrove Technologies
+InCore Semiconductors
+Morphing Machines
+Vervesemi Microelectronics
+Kaynes Technology
+Dixon Technologies
+Syrma SGS
+Tata Electronics
+Polymatech Electronics
+Moschip Technologies
+Ittiam Systems
+Sasken Technologies
+Tata Elxsi
+KPIT Technologies
+L&T Technology Services
+Cyient
+Quest Global
+Happiest Minds
+Persistent Systems
+Coforge
+Mphasis
+Hexaware
+Zensar Technologies
+Birlasoft
+Sonata Software
+Mastek
+Intellect Design Arena
+Nucleus Software
+Newgen Software
+Ramco Systems
+3i Infotech
+Subex
+Datamatics
+R Systems
+Saksoft
+Kellton
+Infobeans
+Xoriant
+GlobalLogic India
+Nagarro
+Thoughtworks India
+Mindfire Solutions
+Tata Technologies
+Infosys
+Wipro
+HCLTech
+Tech Mahindra
+LTIMindtree
+Cognizant
+Capgemini
+Accenture
+Deloitte
+KPMG
+PwC
+IBM
+DXC Technology
+NTT DATA
+Fujitsu
+Atos
+Genpact
+EXL
+WNS
+Firstsource
+Hinduja Global Solutions
+Virtusa
+UST
+Photon
+Movate
+Sutherland
+Concentrix
+TaskUs
+Teleperformance
+Ciklum
+EPAM Systems
+Endava
+Globant
+Softtek
+Cybage
+Calsoft
+Harbinger Group
+Clarion Technologies
+Synechron
+Iris Software
+Ness Digital Engineering
+Emids
+CitiusTech
+Impetus
+Grid Dynamics
+SoftServe
+Valtech
+Axtria
+ZS Associates
+Evalueserve
+Bain Capability Network
+Gartner
+Nielsen
+NielsenIQ
+Kantar
+Ipsos
+Dun & Bradstreet
+Moody's
+S&P Global
+MSCI
+FactSet
+Morningstar
+Bloomberg
+Thomson Reuters
+Wolters Kluwer
+Pearson
+McGraw Hill
+Google
+Microsoft
+Amazon
+Meta
+Apple
+Adobe
+Oracle
+SAP
+Intuit
+LinkedIn
+Walmart Global Tech
+Target
+Lowe's India
+The Home Depot
+Tesco Technology
+Sainsbury's Tech
+Ikea
+Goldman Sachs
+JPMorgan Chase
+Morgan Stanley
+Deutsche Bank
+Wells Fargo
+Citi
+Bank of America
+Barclays
+HSBC
+Standard Chartered
+UBS
+BNY
+State Street
+Northern Trust
+Fidelity Investments
+BlackRock
+Vanguard
+Invesco
+Franklin Templeton
+American Express
+Visa
+Mastercard
+PayPal
+Discover
+Capital One
+Synchrony
+Fiserv
+FIS
+Global Payments
+Broadridge
+DTCC
+Nasdaq
+Societe Generale
+BNP Paribas
+Nomura
+Macquarie
+ANZ
+NatWest Group
+Lloyds Banking Group
+ING
+Rabobank
+Allianz
+AXA
+Swiss Re
+Munich Re
+Prudential
+MetLife
+Chubb
+Marsh McLennan
+Aon
+Willis Towers Watson
+Cigna
+Elevance Health
+CVS Health
+McKesson
+Philips
+GE HealthCare
+Siemens Healthineers
+Medtronic
+Abbott
+Johnson & Johnson
+Novartis
+Pfizer
+AstraZeneca
+Sanofi
+GSK
+Roche
+Bayer
+Eli Lilly
+Amgen
+IQVIA
+Thermo Fisher
+Cisco
+Juniper Networks
+Arista Networks
+Nutanix
+NetApp
+Dell Technologies
+HP
+Hewlett Packard Enterprise
+Lenovo
+Autodesk
+PTC
+Dassault Systemes
+Siemens
+Siemens EDA
+Bosch Global Software
+Continental
+ZF
+Mercedes-Benz R&D India
+BMW TechWorks India
+Volvo Group
+Stellantis
+Hyundai Mobis
+Honeywell
+ABB
+Schneider Electric
+Emerson
+Rockwell Automation
+Eaton
+Caterpillar
+John Deere
+Cummins
+Boeing
+Airbus
+Rolls-Royce
+Safran
+Collins Aerospace
+Lockheed Martin
+GE Aerospace
+GE Vernova
+Shell
+BP
+ExxonMobil
+Chevron
+Halliburton
+Baker Hughes
+Unilever
+Procter & Gamble
+Nestle
+PepsiCo
+Coca-Cola
+Mondelez
+Diageo
+AB InBev
+L'Oreal
+Nike
+Adidas
+H&M
+McDonald's
+Starbucks
+Maersk
+DHL
+FedEx
+UPS
+Expedia Group
+Agoda
+Trip.com
+Sabre
+Amadeus
+Marriott
+Hilton
+Rakuten
+Grab
+Careem
+Noon
+Talabat
+Warner Bros. Discovery
+Sony
+Samsung
+Samsung R&D Institute India
+LG Soft India
+Panasonic
+Hitachi
+Toshiba
+Canon
+Ericsson
+Nokia
+Vodafone
+Verizon
+AT&T
+T-Mobile
+Comcast
+Charter Communications
+Motorola Solutions
+Zebra Technologies
+Garmin
+Harman
+Bose
+Logitech
+Dolby
+Electronic Arts
+Ubisoft
+Krafton
+Tencent
+ByteDance
+Alibaba
+Baidu
+Huawei
+Xiaomi
+OnePlus
+Oppo
+Vivo
+Texas Instruments
+Analog Devices
+NXP Semiconductors
+Infineon
+STMicroelectronics
+Renesas
+Microchip Technology
+Micron
+Western Digital
+Seagate
+SanDisk
+Marvell
+MediaTek
+Synopsys
+Cadence
+Keysight
+Rambus
+Lattice Semiconductor
+Silicon Labs
+onsemi
+Monolithic Power Systems
+Skyworks
+Qorvo
+GlobalFoundries
+TSMC
+Applied Materials
+Lam Research
+KLA
+ASML
+Tokyo Electron
+Teradyne
+Advantest
+Ampere Computing
+SiFive
+d-Matrix
+Tessolve
+eInfochips
+Alten
+Akkodis
+Expleo
+Altair
+ANSYS
+MathWorks
+Tektronix
+Rohde & Schwarz
+Anritsu
+Viavi Solutions
+Ciena
+Infinera
+Radisys
+Mavenir
+Airspan
+Commscope
+Google DeepMind
+Sourcegraph
+Tabnine
+Poolside
+AI21 Labs
+Aleph Alpha
+Reka AI
+Nous Research
+EleutherAI
+Allen Institute for AI
+Contextual AI
+Otter.ai
+Fireflies.ai
+Gong
+Udio
+Speechmatics
+Rev
+Cartesia
+Retell AI
+Daily
+Ada
+Forethought
+Moveworks
+Aisera
+Hebbia
+Rogo
+AlphaSense
+Tome
+Gamma
+Pitch
+Mem
+Rabbit
+Skild AI
+Aurora Innovation
+C3 AI
+DataRobot
+H2O.ai
+Dataiku
+Clarifai
+Invisible Technologies
+Arize AI
+Fiddler AI
+WhyLabs
+Humanloop
+Langfuse
+Helicone
+Portkey
+OpenRouter
+Lambda
+RunPod
+Vast.ai
+Unstructured
+Browserbase
+Jina AI
+Vespa.ai
+Typesense
+Meilisearch
+CrewAI
+Relevance AI
+Dust
+Lindy
+Make
+Pipedream
+Temporal
+Inngest
+Prefect
+Dagster Labs
+Redpanda
+MotherDuck
+DuckDB Labs
+Timescale
+Redis
+Couchbase
+Aerospike
+Yugabyte
+Neo4j
+ArangoDB
+SurrealDB
+Tinybird
+Mode Analytics
+ThoughtSpot
+Qlik
+Alteryx
+Informatica
+Collibra
+Alation
+Monte Carlo
+Great Expectations
+Cribl
+Pulumi
+Mirantis
+Honeycomb
+Chronosphere
+Apollo GraphQL
+Prisma
+Clerk
+Stytch
+WorkOS
+Bitwarden
+Ably
+Pusher
+ReadMe
+Monday.com
+ClickUp
+Coda
+DocuSign
+Freshdesk
+Binance
+Crypto.com
+Chainlink Labs
+Solana Labs
+Aptos Labs
+Near Foundation
+Parity Technologies
+Offchain Labs
+StarkWare
+Uniswap Labs
+Aave
+Oyster HR
+Culture Amp
+Greenhouse Software
+Workable
+SmartRecruiters
+Personio
+BambooHR
+HiBob
+Quizlet
+Dropbox Dash
+Carvana
+Oscar Health
+Hims & Hers
+Tempus AI
+Flatiron Health
+Recursion
+Insitro
+Isomorphic Labs
+Genentech
+Illumina
+23andMe
+Doist
+Buffer
+Hotjar
+Toggl
+Help Scout
+Ghost
+Wikimedia Foundation
+Rocket.Chat
+Nextcloud
+Elementary OS
+Kinsta
+WP Engine
+Hostinger
+10up
+Human Made
+rtCamp
+X-Team
+Invision
+Apify
+Bright Data
+Oxylabs
+ScraperAPI
+Plausible Analytics
+Fathom Analytics
+Umami
+Cal.com
+Appsmith
+ToolJet
+Budibase
+Directus
+Strapi
+Payload CMS
+Sanity
+Contentful
+Storyblok
+Hygraph
+Builder.io
+Plasmic
+Framer
+Grafbase
+Evidence
+Rill Data
+Cube
+Estuary
+RisingWave
+Arroyo
+Quix
+Tecton
+Feast
+Hopsworks
+ClearML
+Comet ML
+Neptune.ai
+Seldon
+BentoML
+Nomic AI
+Mozilla.ai
+Answer.AI
+Fast.ai
+Anaconda
+Quansight
+Coiled
+Saturn Cloud
+Predibase
+Unsloth
+Axolotl AI
+Nebius
+Scaleway
+OVHcloud
+Hetzner
+Vultr
+Backblaze
+Wasabi
+MinIO
+Tigris Data
+Turso
+Xata
+Convex
+Appwrite
+Nhost
+PocketBase
+Encore
+Zed Industries
+GitButler
+Graphite
+CodeRabbit
+Codacy
+SonarSource
+Semgrep
+Wiz
+Fortinet
+Check Point
+Rapid7
+Tenable
+Qualys
+Imperva
+Netskope
+Illumio
+Arctic Wolf
+Huntress
+Drata
+HackerOne
+Bugcrowd
+Intigriti
+Synack
+Cobalt
+Trail of Bits
+NCC Group
+Kaspersky
+ESET
+Sophos
+Trend Micro
+Mimecast
+Proofpoint
+Abnormal Security
+Tanium
+Cyera
+Island
+Axonius
+Orca Security
+Aqua Security
+Sysdig
+StrongDM
+Doppler
+Ferrous Systems
+Oxide Computer
+Embark Studios
+Fermyon
+Cosmonic
+Shuttle
+Polars
+Deno
+Biome
+Vercel Turbopack
+Tonari
+Mullvad
+Nym Technologies
+Espresso Systems
+Fuel Labs
+Aleo
+RISC Zero
+Succinct Labs
+Helium
+Tweede Golf
+Spacedrive
+Lapce
+Rust Foundation
+Volvo Cars Tech
+Toyota Woven by Toyota
+Ferrocene
+Krutrim AI Labs
+Leena AI
+Rezo.ai
+Skit.ai
+Convin
+Enterpret
+Nanonets
+Docsumo
+Bureau
+Hyperverge
+Toplyne
+Glific
+Samagra Governance
+EkStep Foundation
+Beckn Protocol
+ONDC
+NPCI
+Protean eGov
+UIDAI
+iSPIRT
+Plivo
+Kaleyra
+Route Mobile
+Tanla Platforms
+ValueFirst
+Netcore Cloud
+Zoho Corp R&D
+ManageEngine
+Site24x7
+Kovai.co
+Agilisium
+Ideas2IT
+Ionixx
+GoKwik
+Shopflo
+Dukaan
+Bikayi
+Mintoak
+Zaggle
+Pluang
+Jar
+Seekho
+Frontier Markets
+Stockgro
+Univest
+Liquide
+Dezerv
+Wint Wealth
+Grip Invest
+Kotak Neo
+Fyers
+Alice Blue
+5paisa
+ICICI Securities
+HDFC Securities
+Motilal Oswal
+Nuvama
+Edelweiss
+Bajaj Finserv
+Bajaj Finserv Health
+HDFC Bank
+ICICI Bank
+Axis Bank
+Kotak Mahindra Bank
+IDFC FIRST Bank
+Yes Bank
+IndusInd Bank
+AU Small Finance Bank
+State Bank of India
+Bank of Baroda
+Punjab National Bank
+Reliance Industries
+Tata Group
+Tata Motors
+Tata Steel
+Tata Power
+Tata AIG
+Mahindra & Mahindra
+Maruti Suzuki
+Hero MotoCorp
+TVS Motor
+Bajaj Auto
+Ashok Leyland
+Eicher Motors
+Larsen & Toubro
+L&T Semiconductor Technologies
+Adani Group
+JSW Group
+Aditya Birla Group
+Godrej
+ITC
+ITC Infotech
+Hindustan Unilever
+Asian Paints
+Pidilite
+Titan Company
+Vodafone Idea
+Tata Play
+Swiggy Engineering
+Myntra Engineering
+Twilio Segment
+LogRocket
+Braze
+Iterable
+Klaviyo
+Sendgrid
+Postmark
+Customer.io
+Attentive
+Gainsight
+Outreach
+Salesloft
+ZoomInfo
+6sense
+Demandbase
+Highspot
+Seismic
+Showpad
+Pendo
+WalkMe
+Userpilot
+Appcues
+Chameleon
+Typeform
+Qualtrics
+Medallia
+Sprout Social
+Hootsuite
+Later
+Envato
+Shutterstock
+Getty Images
+Unsplash
+Freepik
+Picsart
+InVideo
+Animaker
+Vidyard
+Wistia
+Agora
+100ms
+Dyte
+Cloudinary
+ImageKit
+Uploadcare
+Filestack
+Contentstack
+Sitecore
+Acquia
+Optimizely
+Statsig
+Harness
+JFrog
+Sonatype
+Tricentis
+LambdaTest
+Sauce Labs
+Katalon
+TestSigma
+Testsprite
+Cypress.io
+Better Stack
+incident.io
+FireHydrant
+Rootly
+Freshservice
+Jamf
+Kandji
+Hexnode
+Scalefusion
+Torii
+Productboard
+Recurly
+Paddle
+Lemon Squeezy
+Gumroad
+Stack Overflow
+Internet Archive
+Mozilla Foundation
+Linux Foundation
+Apache Software Foundation
+Python Software Foundation
+Open Source Initiative
+Free Software Foundation
+Pluralsight
+Codecademy
+DataCamp
+Brilliant
+Educative
+LeetCode
+HackerEarth
+CodeSignal
+Codility
+iMocha
+Eightfold AI
+Phenom
+Beamery
+HireVue
+Paradox
+Findem
+Gem
+SeekOut
+hireEZ
+Naukri Engineering
+WorkIndia Engineering
+Jobhai Engineering
+Jio Engineering
+Samsung Semiconductor India
+Intel India
+Texas Instruments India
+AMD India
+Bosch India
+Valeo India
+Visteon
+Aptiv
+Magna
+Lear
+Denso
+Tata AutoComp
+Minda Corporation
+Uno Minda
+Amara Raja
+Exide
+Havells
+Polycab
+Crompton
+Voltas
+Blue Star
+Bharat Forge
+Thermax
+Kirloskar
+Siemens Energy
+Suzlon
+ReNew
+Tata Power Renewables
+Adani Green
+Waaree Energies
+Vikram Solar
+Greenko
+Hitachi Energy

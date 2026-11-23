@@ -387,8 +387,8 @@ export function useCardOmnibox({
 
   const allProjectsList = useMemo(() => {
     if (!snapshot?.projects) return []
-    return visibleNavbarProjects(snapshot.projects.map((p) => (p as any).project ?? p) as DashboardProject[], activeCompany, companies)
-  }, [snapshot, activeCompany, companies])
+    return visibleNavbarProjects(snapshot.projects.map((p) => (p as any).project ?? p) as DashboardProject[], activeCompany, companies, activeCardProject?.id)
+  }, [snapshot, activeCompany, companies, activeCardProject?.id])
 
   const companyProfiles = useMemo(() => {
     if (!activeCompany) return profiles
@@ -447,7 +447,7 @@ export function useCardOmnibox({
     if (showAi) {
       tabsList.push({
         id: 'ai',
-        title: 'Talk to Project AI',
+        title: activeCardProject.cardType === 'smart_ai' ? 'Xomni' : 'Talk to Project AI',
         icon: '🤖',
         isActive: topbarMode === 'card' && (basicActiveTab === 'ai' || basicActiveTab === 'xomni'),
         onClick: () => {

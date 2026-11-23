@@ -21,7 +21,6 @@ const STATUS_FLAGS: Record<string, CardHeadFlag> = {
   blocked: { label: 'Blocked', tone: 'danger' },
   'waiting-on-client': { label: 'Waiting on client', tone: 'warn' }
 }
-
 interface CosmicWorkspaceViewProps {
   sidebarLook?: 'minimal' | 'ancient' | 'new-cosmic' | 'basic'
 }
@@ -65,7 +64,7 @@ export function CosmicWorkspaceView({
       basicActiveTab === 'dashboard' ||
       basicActiveTab === 'xomni' ||
       basicActiveTab === 'ai' ||
-      basicActiveTab === 'settings'
+      basicActiveTab === 'settings' || basicActiveTab.startsWith('smart:') // a page of a Profile Home card is drawn by the app: the native page of the tab that was open must go
     ) {
       void window.api?.profiles?.setEmbedVisible?.(false)
       void window.api?.profiles?.clearCardSlackEmbed?.()
@@ -207,6 +206,7 @@ export function CosmicWorkspaceView({
         selection: null
       }
     }
+    if (basicActiveTab.startsWith('smart:')) return { ...nav, openGroup: 'dash' as const, selection: null } // a page of a Smart AI card (its middle is chosen in WorkspaceContent)
     if (basicActiveTab === 'ai' || basicActiveTab === 'xomni') {
       return {
         ...nav,

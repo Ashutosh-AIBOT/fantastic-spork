@@ -1,0 +1,7 @@
+{
+  "name": "Lemon.io",
+  "url": "https://lemon.io",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login or terms forbid automation"
+}

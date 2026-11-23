@@ -1,0 +1,7 @@
+{
+  "name": "BambooHR",
+  "url": "https://bamboohr.recruitee.com",
+  "kind": "ats",
+  "ref": "recruitee:bamboohr",
+  "use": "Open roles at BambooHR (2 when checked), straight from its own career page"
+}

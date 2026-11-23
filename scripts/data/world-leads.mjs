@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 // Leads Scrapper. A workspace is a kind of lead source, its profile ("All leads") holds CARDS, and every card holds 20 or more WEBSITES.
 // Read where a public API or feed allows it (Freelancer.com, Hacker News threads, GitHub bounties, startup and funding news); every other website is a link to open, with the reason.
 // Only public pages that allow automated reading are read; LinkedIn and X posts, Upwork, Reddit and the other marketplaces are links only. Never a logged-in page, never a personal profile.
@@ -283,8 +286,10 @@ Nasscom Events | https://nasscom.in/events | no public feed
 Global Startup Ecosystem | https://www.startupblink.com/ | no public feed
 `)
 const ws = (key, title, about, cards) => ({ key, title, about, sites: [...new Map(cards.flatMap((c) => c.sites).map((s) => [s.name, s])).values()], profiles: one(title, cards) })
+// From the old collection (scripts/data/imported-old-collection.json): more freelance and work platforms, opened as links (their rules are checked by hand, nothing is read).
+const oldFreelance = (() => { const f = join(dirname(fileURLToPath(import.meta.url)), 'imported-old-collection.json'); if (!existsSync(f)) return []; const k = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, ''); const used = new Set([...freelanceGlobal, ...freelanceIndia].map((x) => k(x.name))); const rows = L(JSON.parse(readFileSync(f, 'utf8')).freelance.filter((x) => !used.has(k(x.name)) && used.add(k(x.name))).map((x) => `${x.name} | ${x.url} | ${x.group.replace(/\s*\(\d+.\d+\)/, '')}: open it in your browser`).join('\n')); const cards = []; for (let i = 0; i < rows.length; i += 26) cards.push(rows.slice(i, i + 26)); if (cards.length > 1 && cards.at(-1).length < 20) cards[cards.length - 2].push(...cards.pop()); return cards.map((sites, i) => ({ section: `${i + 3}. More platforms ${i + 1}`, sites })) })()
 export const LEAD_WORKSPACES = [
-  ws('freelance-marketplaces', 'Freelance Marketplaces', 'Places where clients post paid work: global and Indian marketplaces. Freelancer.com is read; the others are links.', [{ section: '1. Global freelance marketplaces', sites: freelanceGlobal }, { section: '2. India and regional marketplaces', sites: freelanceIndia }]),
+  ws('freelance-marketplaces', 'Freelance Marketplaces', 'Places where clients post paid work: global and Indian marketplaces. Freelancer.com is read; the others are links.', [{ section: '1. Global freelance marketplaces', sites: freelanceGlobal }, { section: '2. India and regional marketplaces', sites: freelanceIndia }, ...oldFreelance]),
   ws('community-requests', 'Community Requests', 'People and companies asking for help in public communities: Hacker News threads and feeds are read; LinkedIn, X and Reddit are links only.', [{ section: '1. Communities and social posts', sites: community }]),
   ws('developer-bounties', 'Developer Bounties', 'Open-source issues, bug bounties, audits and challenges that pay: GitHub bounties are read; the rest are links.', [{ section: '1. Bounties and paid challenges', sites: bounties }]),
   ws('hiring-and-funding-signals', 'Hiring and Funding Signals', 'Companies that just raised money or launched: the ones that soon need help. Startup and funding news feeds are read.', [{ section: '1. Startup and funding news', sites: signals }]),

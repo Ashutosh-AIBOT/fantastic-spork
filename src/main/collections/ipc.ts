@@ -20,6 +20,7 @@ import { wireAgents } from './agent-wire'
 import { registerPeopleIpc } from '../people'
 import { createCollectionsHandlers } from './handlers'
 import { electronVault } from './vault'
+import { startLaptop } from '../laptop'
 
 const tabKeyStores = new Map<string, TabKeyStore>()
 
@@ -70,6 +71,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)
   handleInvoke(IpcChannels.CollectionsScrapingLinks, sc.links)
+  startLaptop(async () => (await deps.monitorStore.listProjects()).some((p) => p.cardType === 'smart_ai'))
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)

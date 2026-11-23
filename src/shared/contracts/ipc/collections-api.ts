@@ -1,3 +1,4 @@
+import type { LaptopStatus } from '../../laptop'
 import type { SystemTree, SystemUserId } from '../../system'
 import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
@@ -40,6 +41,8 @@ export interface CollectionsApi {
   /** The questions this agent was asked, newest first, and one saved answer with everything behind it. */
   agentTraces: (req: { scope: AgentScope; id: string }) => Promise<CollectionsResult<AgentTraceRow[]>>
   agentTrace: (n: number) => Promise<CollectionsResult<{ row: AgentTraceRow; detail: AgentAnswer }>>
+  /** A live reading of this laptop and the AI agents found on it (the Smart AI card's Dashboard). */
+  laptopStatus: () => Promise<CollectionsResult<LaptopStatus>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>

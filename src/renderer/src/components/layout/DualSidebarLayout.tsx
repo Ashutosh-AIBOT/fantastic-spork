@@ -1,9 +1,9 @@
+import { isProfileHomeCard } from '../../../../shared/profile-home'
 import { SidebarCardGroup } from './SidebarCardGroup'
 import React, { useState, useEffect } from 'react'
 import type { Company } from '../../../../shared/company-contract'
 import type { Profile } from '../../../../shared/types'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
-
 interface DualSidebarLayoutProps {
   // Scope State
   activeCompany: Company | null
@@ -84,7 +84,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
   const selectableProfiles = profiles.filter((p) => p.id !== 'global-account-profile')
 
   // Filter projects by active scope (cosmicLevel1: 'all', 'global', or profileId)
-  const scopedProjects = projects.filter((p) => {
+  const scopedProjects = projects.filter((p) => !isProfileHomeCard(p)).filter((p) => {
     if (!cosmicLevel1 || cosmicLevel1 === 'all' || cosmicLevel1 === 'global') {
       return true
     }

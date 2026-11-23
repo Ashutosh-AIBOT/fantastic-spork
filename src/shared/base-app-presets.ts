@@ -26,6 +26,15 @@ const AGENTWORK_ITEM: BaseAppPresetItem = {
   icon: suiteIcon('agentwork')
 }
 
+/** NotebookLM, opened as a tab of a Content Creation card; the NotebookLM Studio suite attaches its desk to this address. */
+/** The agents of a Smart AI card: each is a tab at the agent's own address on this laptop. */
+export const HERMES_ITEM: BaseAppPresetItem = { id: 'hermes', name: 'Hermes', type: 'link', url: 'http://127.0.0.1:9119/', icon: '🪽' }
+export const PAPERCLIP_ITEM: BaseAppPresetItem = { id: 'paperclip', name: 'Paperclip', type: 'link', url: 'http://127.0.0.1:3100/', icon: '📎' }
+export const OPENCLAW_ITEM: BaseAppPresetItem = { id: 'openclaw', name: 'OpenClaw', type: 'link', url: 'http://127.0.0.1:18789/', icon: '🦞' }
+/** The System health page of this laptop (served by the app itself, to this laptop only). */
+export const HEALTH_ITEM: BaseAppPresetItem = { id: 'system-health', name: 'System health', type: 'link', url: 'http://127.0.0.1:47321/health', icon: '🩺' }
+export const NOTEBOOKLM_ITEM: BaseAppPresetItem = { id: 'notebooklm', name: suiteName('notebooklm'), type: 'link', url: 'https://notebooklm.google.com', icon: suiteIcon('notebooklm') }
+
 export const BASE_APP_PRESETS: Record<BaseAppLayoutKey, BaseAppPresetItem[]> = {
   none: [],
   standard: [
@@ -101,12 +110,14 @@ export const JOB_LAYOUT_OPTIONS: ReadonlyArray<{ value: JobLayoutKey; label: str
 
 /** The tabs a card shows: an Auto Job Apply card uses its own job layout, other cards the chosen layout. */
 export function layoutItemsFor(layout: BaseAppLayoutKey | undefined, cardType?: string | null, jobLayout?: JobLayoutKey): BaseAppPresetItem[] {
+  if (cardType === 'smart_ai') return layout === 'none' ? [] : [HERMES_ITEM, PAPERCLIP_ITEM, OPENCLAW_ITEM, HEALTH_ITEM] // a Smart AI card: Hermes, Paperclip, OpenClaw and System health, nothing else
+  if (cardType === 'content_creation') return layout === 'none' ? [] : [...getBaseLayoutItems(layout), NOTEBOOKLM_ITEM] // a Content Creation card also has its NotebookLM tab
   return cardType === 'auto_job_apply' ? JOB_LAYOUTS[jobLayout ?? DEFAULT_JOB_LAYOUT] ?? JOB_LAYOUTS[DEFAULT_JOB_LAYOUT] : getBaseLayoutItems(layout)
 }
 
 /** Any built-in tab by id: found in every layout and in the job portals. */
 export function findPresetItem(id: string): BaseAppPresetItem | undefined {
-  return [...Object.values(BASE_APP_PRESETS).flat(), ...JOB_PORTAL_ITEMS].find((p) => p.id === id)
+  return [...Object.values(BASE_APP_PRESETS).flat(), ...JOB_PORTAL_ITEMS, NOTEBOOKLM_ITEM, HERMES_ITEM, PAPERCLIP_ITEM, OPENCLAW_ITEM, HEALTH_ITEM].find((p) => p.id === id)
 }
 
 export function getBaseLayoutItems(layout: BaseAppLayoutKey = DEFAULT_BASE_APP_LAYOUT): BaseAppPresetItem[] {

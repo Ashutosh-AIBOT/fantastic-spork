@@ -23,6 +23,6 @@ export function registerPeopleIpc(userData: string): PeopleStore {
   handleInvoke(IpcChannels.PeopleAddEntry, (p: { personId: string; entry: Parameters<PersonDataStore['addEntry']>[1] }) => reply(() => data.addEntry(p?.personId, p?.entry)))
   handleInvoke(IpcChannels.PeopleUpdateEntry, (p: { personId: string; entryId: string; patch: Record<string, string | number | boolean> }) => reply(() => data.updateEntry(p?.personId, String(p?.entryId), p?.patch)))
   handleInvoke(IpcChannels.PeopleRemoveEntry, (p: { personId: string; entryId: string }) => reply(() => data.removeEntry(p?.personId, String(p?.entryId))))
-  handleInvoke(IpcChannels.PeopleContext, (id: string) => reply(async () => { const who = (await store.listAll()).find((x) => x.id === id); return buildContext(who?.name ?? 'Unknown', defaultsOf(String(id)), await data.get(String(id))) }))
+  handleInvoke(IpcChannels.PeopleContext, (id: string) => reply(async () => { const who = (await store.listAll()).find((x) => x.id === id); return buildContext(who?.name ?? 'Unknown', defaultsOf(String(id)), await data.get(String(id)), 14, String(id)) }))
   return store
 }

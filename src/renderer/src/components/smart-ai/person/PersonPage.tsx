@@ -1,0 +1,27 @@
+import React from 'react'
+import { pageOf } from '../../../../../shared/person-pages'
+import { CheckIn } from './CheckIn'
+import { Dashboard } from './Dashboard'
+import { Fields } from './Fields'
+import { More } from './More'
+import { Targets } from './Targets'
+import { TriesLog } from './TriesLog'
+import { muted } from './ui'
+import { usePerson } from './use-person-data'
+
+/** One page of a person's old Home (About me, Home, School, a way to earn, Money, Targets, Tries, Check-in, or the person Dashboard), now a page of the person's Smart AI card. The same pages and the same saved answers as before. */
+export function PersonPage({ personId, page, go }: { personId: string; page: string; go: (page: string) => void }): React.JSX.Element {
+  const p = usePerson(personId); const def = pageOf(page)
+  if (!def) return <p style={{ color: muted }}>This page does not exist.</p>
+  return (
+    <div data-testid="person-page" style={{ width: 'min(1000px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
+      <header><h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>{def.icon} {def.title}</h1><p style={{ margin: '4px 0 0', color: muted }}>{def.blurb}</p></header>
+      {def.type === 'dashboard' ? <Dashboard personId={personId} values={p.values} entries={p.entries} go={go} />
+        : def.type === 'more' ? <More personId={personId} values={p.values} />
+        : def.type === 'targets' ? <Targets personId={personId} entries={p.entries} values={p.values} />
+        : def.type === 'tries' ? <TriesLog personId={personId} entries={p.entries} />
+        : def.type === 'checkin' ? <CheckIn personId={personId} entries={p.entries} />
+        : <><Fields personId={personId} page={def} values={p.values} />{def.type === 'way' ? <TriesLog personId={personId} entries={p.entries} way={def.id} /> : null}</>}
+    </div>
+  )
+}

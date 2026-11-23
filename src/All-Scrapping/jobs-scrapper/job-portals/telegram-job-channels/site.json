@@ -1,0 +1,7 @@
+{
+  "name": "Telegram job channels",
+  "url": "https://t.me",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: login or terms forbid automation"
+}

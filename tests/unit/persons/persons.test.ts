@@ -73,3 +73,12 @@ describe('Thiago, the made-up person', () => {
     expect(VOIDS_PEOPLE.find((p) => p.slug === 'wei')!.defaults[keyOf('about', 'Country')]).toBe('China'); expect(VOIDS_PEOPLE.find((p) => p.slug === 'liam')!.defaults[keyOf('about', 'Country')]).toBe('United States')
   })
 })
+
+import { goalOf } from '../../../src/shared/person-home'
+import { ASHUTOSH_ID as ASH, THIAGO_ID as THI } from '../../../src/shared/persons'
+describe('goals', () => {
+  it('Ashutosh has his own goal and everyone else keeps Top 1', () => {
+    expect(goalOf(ASH).headline).toBe('Protect my family and all my loved ones from everything, even from death, until my own death.'); expect(goalOf(ASH).lines).toHaveLength(1)
+    expect(goalOf(THI)).toEqual({ headline: TOP_ONE, lines: [] })
+  })
+})

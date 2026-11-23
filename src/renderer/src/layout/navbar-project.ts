@@ -1,3 +1,4 @@
+import { shownInWorkingSpace } from '../../../shared/profile-home'
 import type { Company } from '../../../shared/company-contract'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
 import { useDashboardStore } from '../hooks/useDashboard'
@@ -12,7 +13,8 @@ import { useProfileStore } from '../hooks/useProfiles'
 export function visibleNavbarProjects(
   projects: DashboardProject[],
   activeCompany: Company | null,
-  companies: Company[]
+  companies: Company[],
+  openId?: string | null
 ): DashboardProject[] {
   const firstCompanyId = companies[0]?.id
   return projects.filter(
@@ -20,6 +22,7 @@ export function visibleNavbarProjects(
       p.workflowStatus !== 'completed' &&
       p.workflowStatus !== 'removed' &&
       !p.hiddenInSidebar &&
+      shownInWorkingSpace(p, openId) &&
       (!activeCompany || (p.companyId ? p.companyId === activeCompany.id : activeCompany.id === firstCompanyId))
   )
 }

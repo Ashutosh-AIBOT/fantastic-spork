@@ -1,0 +1,7 @@
+{
+  "name": "Landing.jobs",
+  "url": "https://landing.jobs",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: needs the portal's own API key"
+}

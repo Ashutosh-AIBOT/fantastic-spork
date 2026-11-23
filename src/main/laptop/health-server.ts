@@ -1,0 +1,42 @@
+import { createServer, type Server } from 'node:http'
+import { log } from '../logging'
+import { readHealth } from './health'
+
+export const HEALTH_PORT = 47321
+const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>System health</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:dark}body{margin:0;background:#17181d;color:#e8eaed;font:14px/1.5 system-ui,sans-serif;padding:24px;display:grid;gap:14px;max-width:980px;margin-inline:auto}
+h1{margin:0;font-size:26px}small,.m{color:#8b8fa8}section{background:#202228;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;display:grid;gap:8px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08)}.bar i{display:block;height:100%;border-radius:99px}.row{display:flex;justify-content:space-between;gap:12px}
+.bad{color:#fca5a5}.warn{color:#fde68a}.ok{color:#86efac}.chips span{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;border-radius:99px;background:rgba(148,163,184,.14)}.chips .f{background:rgba(34,197,94,.16);color:#86efac}</style></head>
+<body><h1>🩺 System health</h1><small id="sub">Reading this laptop…</small><div id="app"></div>
+<script>
+const gb=b=>(b/1e9).toFixed(1)+' GB', tone=p=>p>=90?'#f87171':p>=75?'#fbbf24':'#34d399', esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const bar=(l,p,d)=>'<div><div class="row"><span>'+esc(l)+'</span><span class="m">'+esc(d)+'</span></div><div class="bar"><i style="width:'+Math.min(100,Math.max(0,p))+'%;background:'+tone(p)+'"></i></div></div>'
+async function tick(){try{const h=await (await fetch('/health.json',{cache:'no-store'})).json();const mem=h.memTotal?Math.round(h.memUsed/h.memTotal*100):0
+document.getElementById('sub').textContent=h.host+' · up '+Math.floor(h.uptimeSec/3600)+' h · load '+h.load.map(x=>x.toFixed(2)).join(' / ')+' on '+h.cores+' cores · updates every 3 s'
+document.getElementById('app').innerHTML='<section>'+h.notes.map(n=>'<div class="'+n.level+'">'+(n.level==='ok'?'✓':n.level==='bad'?'✗':'!')+' '+esc(n.text)+'</div>').join('')+'</section>'
++'<section>'+bar('CPU',h.cpuPct??0,h.cpuPct==null?'measuring':h.cpuPct+'%')+bar('Memory',mem,gb(h.memUsed)+' of '+gb(h.memTotal))+(h.swapTotal?bar('Swap',Math.round(h.swapUsed/h.swapTotal*100),gb(h.swapUsed)+' of '+gb(h.swapTotal)):'')
++h.disks.map(d=>bar('Disk '+d.mount,d.pct,gb(d.used)+' of '+gb(d.size))).join('')+(h.gpu?bar('GPU '+h.gpu.name,h.gpu.util,h.gpu.util+'% · '+h.gpu.temp+'°C'):'')+(h.battery?bar('Battery',100-h.battery.pct,h.battery.pct+'% · '+h.battery.status):'')+'</section>'
++(h.temps.length?'<section class="chips">'+h.temps.map(t=>'<span style="color:'+tone(t.c)+'">'+esc(t.label)+' <b>'+t.c+'°C</b></span>').join('')+'</section>':'')
++'<section><b>Busiest programs</b>'+h.top.map(p=>'<div class="row"><span>'+esc(p.name)+'</span><span class="m">'+p.cpu+'% CPU · '+p.mem+'% memory</span></div>').join('')+'</section>'
++(h.failed.length||h.containers.length?'<section><b>Services and containers</b>'+h.failed.map(u=>'<div class="warn">! '+esc(u.unit)+' failed ('+u.scope+')</div>').join('')+h.containers.map(c=>'<div>'+esc(c.name)+' <span class="m">'+esc(c.status)+'</span></div>').join('')+'</section>':'')
++(h.ports.length?'<section><b>Programs listening on this laptop</b><div class="m">'+h.ports.map(p=>p.port+' '+esc(p.process)).join(' · ')+'</div></section>':'')
++'<section class="chips"><b>Linux tools used</b><div>'+h.tools.map(t=>'<span class="'+(t.found?'f':'')+'" title="'+esc(t.use)+'">'+(t.found?'✓':'–')+' '+esc(t.name)+'</span>').join('')+'</div></section>'
+}catch(e){document.getElementById('sub').textContent='Could not read this laptop: '+e}}
+tick();setInterval(tick,3000)
+</script></body></html>`
+
+let server: Server | null = null
+/** The System health page, served to this laptop only (127.0.0.1): /health is the page, /health.json one live reading. Read only; it changes nothing. */
+export function startHealthServer(): void {
+  if (server) return
+  server = createServer((req, res) => {
+    const path = (req.url ?? '/').split('?')[0]
+    if (req.method !== 'GET') { res.writeHead(405).end(); return }
+    if (path === '/health.json') { void readHealth().then((h) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(h)) }).catch(() => { res.writeHead(500).end('{}') }); return }
+    if (path === '/' || path === '/health') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(PAGE); return }
+    res.writeHead(404).end()
+  })
+  server.on('error', (e) => { log.warn('health page could not start', { error: String(e) }); server = null })
+  server.listen(HEALTH_PORT, '127.0.0.1')
+}

@@ -17,6 +17,8 @@ export interface CardTypeOption {
 export const CARD_TYPES: readonly CardTypeOption[] = [
   { id: 'freelance', folder: 'freelancer', label: '💼 Freelancing Project', accent: '255, 85, 0', ready: true,
     description: 'Client communication (Slack/Teams/WhatsApp), deliverables, contract milestones & auto-replies.' },
+  { id: 'smart_ai', folder: 'smart-ai', label: '🏠 Profile Home', accent: '242, 139, 80', ready: true, system: true,
+    description: 'The special card of a person: their pages, goal, Xomni, Hermes, Paperclip, OpenClaw and System health. Made by the system; it opens from Home and is not listed in Working Space.' },
   { id: 'content_creation', folder: 'content-creation', label: '🎬 Content Creation', accent: '139, 92, 246', ready: false,
     description: 'Draft, schedule and publish posts and media with a calendar and brand voice.' },
   { id: 'knowledge_scraper', folder: 'domain-scraper', label: '🔍 Auto Knowledge Scraper', accent: '16, 185, 129', ready: false,

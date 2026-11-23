@@ -21,6 +21,7 @@ export const collectionsApi: CollectionsApi = {
   agentInfo: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentInfo, req),
   agentTraces: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentTraces, req),
   agentTrace: (n) => ipcRenderer.invoke(IpcChannels.CollectionsAgentTrace, n),
+  laptopStatus: () => ipcRenderer.invoke(IpcChannels.LaptopStatus),
   traceRead: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTraceRead, req),
   tabKeysList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeysList, projectId),
   tabKeySet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeySet, req),

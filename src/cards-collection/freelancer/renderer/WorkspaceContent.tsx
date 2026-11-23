@@ -3,11 +3,13 @@ import { useWorkspaceContent, type WorkspaceContentProps } from './workspace-con
 import { renderBody } from './workspace-content/render-body'
 import DashboardPage from './DashboardPage'
 import { DomainScrapperContent } from './system/DomainScrapperContent'
+import { SmartAiContent } from '../../../renderer/src/components/smart-ai'
 
 export type { WorkspaceContentProps }
 
 /** A Domain Scrapper card has its own middle (its websites and what they published) except on a website tab, which is the live page like any link tab; every other card has the usual one. */
 export default function WorkspaceContent(props: WorkspaceContentProps): React.ReactElement {
+  if (props.project.cardType === 'smart_ai' && (props.nav.openGroup === 'dash' || props.nav.openGroup === 'xomni')) return <SmartAiContent project={props.project} openGroup={props.nav.openGroup} /> // a Smart AI card has its own Dashboard and Xomni
   return props.project.cardType === 'domain_scraper' && !String(props.nav.selection ?? '').startsWith('c:preset:site:') ? <DomainScrapperContent project={props.project} openGroup={props.nav.openGroup} /> : <StandardContent {...props} />
 }
 

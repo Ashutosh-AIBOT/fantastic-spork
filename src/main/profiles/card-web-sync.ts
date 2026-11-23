@@ -54,7 +54,9 @@ export function startCardSessionSync(listCards: () => Promise<CardRef[]>, everyM
       if (!card.profileId) continue
       if (!watchedCards.has(card.id)) {
         const first = await seedCard(card.profileId, card.id)
-        watchedCards.set(card.id, watchPartitionForGoogleAuthUpdates(partitionForCardWeb(card.id), () => { void googleSourceOf(card.profileId!).then((src) => syncGoogleCookiesBetween(partitionForCardWeb(card.id), src)).catch(() => undefined) }))
+        // a Google login made in ANY session of the card (web tab, Slack, Teams, WhatsApp) flows to the profile, which then seeds every other card (and so every Google tab of every card)
+        const offs = cardSessions(card.id).map((part) => watchPartitionForGoogleAuthUpdates(part, () => { void googleSourceOf(card.profileId!).then((src) => src === part ? 0 : syncGoogleCookiesBetween(part, src)).catch(() => undefined) }))
+        watchedCards.set(card.id, () => offs.forEach((off) => off()))
         if (first > 0) log.info('card web session ready', { cardId: card.id, seeded: first, googleAccounts: await googleAccountsIn(partitionForCardWeb(card.id)) })
       }
       if (!watchedProfiles.has(card.profileId)) {

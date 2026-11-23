@@ -1,5 +1,6 @@
 import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
 import { census, type CensusWorkspace } from './agent-census'
+import { laptopAnswer, XOMNI_MISSION } from '../laptop'
 import type { AgentMemory } from './agent-memory'
 
 /**
@@ -109,6 +110,8 @@ export function createAgentHub(deps: HubDeps) {
     }
     const counted = census(q, modelFor(scope, id, x)) // a plain count is answered by the counting tool: no AI, no agents asked
     if (counted) return { scope, id, name, asked: q, knows: own, code: codeOf(scope, id), answer: counted.text, ok: true, ms: now() - t0, tool: { name: 'census', call: counted.call }, children: [] }
+    const laptop = scope === 'planet' ? await laptopAnswer(q) : null // the laptop's health is read live by its own tool (Planet Xomni only)
+    if (laptop) return { scope, id, name, asked: q, knows: own, code: codeOf(scope, id), answer: laptop.text, ok: true, ms: now() - t0, tool: { name: 'laptop-health', call: laptop.call }, children: [] }
     const kids = childrenOf(scope, id, x); const failures = FAILURES.test(q); const direct = STRUCTURE.test(q) && !failures
     const strong = (rs: Array<{ scope: string; id: string; score: number }>): typeof rs => rs.filter((r) => r.score >= (rs[0]?.score ?? 0) * 0.25) // a weak match next to a strong one is not asked
     const ranked = direct ? [] : strong(mem.rank(kids, q, [...nameWords(name), ...nameWords(own.split('.')[0] ?? '')])); const score = new Map(ranked.map((r) => [`${r.scope}|${r.id}`, r.score]))
@@ -124,7 +127,7 @@ export function createAgentHub(deps: HubDeps) {
     const plain = steps.length ? replies : `${own}\n\nAsk about anything under me and I will ask the agents it belongs to.`
     if (!deps.chat || (steps.length > 0 && steps.every((s) => !s.ok))) return { text: plain, ai: false }
     const messages = [
-      { role: 'system' as const, content: `You are Xomni, the ${scope} agent "${who}". What you know about yourself: ${own}\nBelow may be the replies of the agents under you, each about its own part. Answer ONLY from what you know and from their replies. Use a link only if that exact URL appears in a reply; never make one up, and give none when no reply has one. ${FORMAT}` },
+      { role: 'system' as const, content: `${XOMNI_MISSION}\nYou are Xomni, the ${scope} agent "${who}". What you know about yourself: ${own}\nBelow may be the replies of the agents under you, each about its own part. Answer ONLY from what you know and from their replies. Use a link only if that exact URL appears in a reply; never make one up, and give none when no reply has one. ${FORMAT}` },
       { role: 'user' as const, content: `Question: ${q}${replies ? `\n\nReplies:\n${replies}` : ''}`.slice(0, 14_000) }
     ]
     for (const id of [undefined, ...keyOf]) { try { const t = await deps.chat(messages, id); if (t && t.trim()) return { text: onlyKnownLinks(t.trim(), `${replies}\n${own}`), ai: true } } catch { /* the next key */ } }

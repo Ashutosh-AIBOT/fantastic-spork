@@ -5,10 +5,12 @@ import { GoogleEmailBlock } from './profile-sidebar/GoogleEmailBlock'
 import { NewCosmicBlock } from './profile-sidebar/NewCosmicBlock'
 import { GlobalSidebarTree } from './profile-sidebar/GlobalSidebarTree'
 import { useObservatory } from '../lib/cosmos'
+import { useDashboardStore } from '../hooks/useDashboard'
+import { isProfileHomeId } from '../../../shared/profile-home'
 
 export const ProfileSidebar = memo(function ProfileSidebar(props: ProfileSidebarProps): React.JSX.Element {
   const c = useProfileSidebar(props)
-  const system = useObservatory((s) => s.view) === 'system'
+  const system = useObservatory((s) => s.view) === 'system' || isProfileHomeId(useDashboardStore((s) => s.cosmicSelectedCardId)) // Profile Home is open: no Google sign-in, only that card
   return (
     <aside className="sidebar" aria-label="Profiles" style={{ paddingTop: '8px' }}>
       {system ? null : <GoogleEmailBlock c={c} />}

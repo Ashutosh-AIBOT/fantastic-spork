@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { smartCardContext, smartCardReply } from '../laptop'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type {
@@ -58,11 +59,9 @@ export interface ProjectChatDeps {
   syncEngine?: DashboardSyncEngine
   scheduleStore?: DashboardScheduleStore
 }
-
 export class ProjectChatError extends Error {
   readonly code: DashboardProjectChatErrorCode
   readonly retryable: boolean
-
   constructor(code: DashboardProjectChatErrorCode, message: string, retryable = false) {
     super(message)
     this.name = 'ProjectChatError'
@@ -70,18 +69,15 @@ export class ProjectChatError extends Error {
     this.retryable = retryable
   }
 }
-
 interface ActiveRun {
   runId: string
   controller: AbortController
 }
-
 function httpStatusOf(err: unknown): number | null {
   if (err instanceof NimHttpError) return err.status
   const match = err instanceof Error ? err.message.match(/nim http (\d{3})/) : null
   return match ? Number(match[1]) : null
 }
-
 export function mapChatError(err: unknown): ProjectChatError {
   if (err instanceof ProjectChatError) return err
   const status = httpStatusOf(err)
@@ -368,6 +364,8 @@ export class ProjectChatService {
         }
       }
 
+      const smartReply = project?.cardType === 'smart_ai' ? await smartCardReply(question) : null // a Profile Home card answers laptop questions from a live reading, like its other Xomni
+      if (smartReply) { await this.appendMessage(projectId, { role: 'assistant', content: smartReply, atIso: new Date().toISOString() }, channelId, sourceId); sink.chunk({ projectId, runId, chunk: smartReply }); sink.done({ projectId, runId, content: smartReply, sources: [], stopped: false }); return }
       const last = history.at(-1)
       const contextHistory =
         retry && last?.role === 'user' && last.content === question ? history.slice(0, -1) : history
@@ -375,6 +373,7 @@ export class ProjectChatService {
       const insight = await this.insightEngine.existingInsight(projectId)
       const retrieval = await this.retriever.retrieve(projectId, question)
       let channelPermissionsContext = project ? formatChannelPermissionsContext(project) : undefined
+      if (project?.cardType === 'smart_ai') channelPermissionsContext = [channelPermissionsContext, await smartCardContext()].filter(Boolean).join('\n\n')
 
       // If scoped to a channel, inject recent scraped channel messages directly into the context!
       if (channelId && this.chatService) {

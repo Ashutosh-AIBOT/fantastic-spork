@@ -32,6 +32,7 @@ export type ProjectCardType =
   | 'virtual_assistant'
   | 'bug_bounty'
   | 'podcast'
+  | 'smart_ai'
   | 'domain_flipping'
   | 'exam_prep'
   | 'language_learning'

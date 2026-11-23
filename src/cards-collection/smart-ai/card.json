@@ -1,0 +1,27 @@
+{
+  "id": "smart-ai",
+  "name": "Profile Home",
+  "icon": "🪐",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": [
+      "automation-flows/*"
+    ]
+  },
+  "agent": {
+    "name": "Xomni"
+  },
+  "presets": [
+    {
+      "id": "none",
+      "label": "Option 0: Minimal",
+      "tabs": []
+    },
+    {
+      "id": "standard",
+      "label": "Option 1: Hermes, Paperclip, OpenClaw and System health (tabs are in shared/base-app-presets.ts: they are http addresses on this laptop)",
+      "tabs": []
+    }
+  ],
+  "defaultPreset": "standard"
+}

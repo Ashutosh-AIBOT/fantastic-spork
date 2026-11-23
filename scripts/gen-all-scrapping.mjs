@@ -136,10 +136,12 @@ function purposeOf(dir) {
 }
 /** A group folder of the 100 domains, directly inside domains-scrapper: `01-universe-and-the-physical-world`, `02-life-on-earth`, ... */
 export const isDomainGroup = (p) => p[0] === 'domains-scrapper' && /^\d{2}-/.test(p[1] ?? '')
+const SUITE_OF_FOLDER = { 'notebooklm-studio': 'notebooklm' }
 /** The power a folder switches on, if any: a suite folder (its id is the folder name), a domain (`domain-NNN`) or a field of leaders (`leaders-<field>`). */
 function powerOf(rel) {
   const p = rel.split('/')
   if (p[0] === 'suites-collection' && p.length === 3 && p[1] === 'full-control') return p[2]
+  if (p[0] === 'suites-collection' && p.length === 3 && p[1] === 'automation-flows') return SUITE_OF_FOLDER[p[2]] ?? p[2] // an automation flow is a suite too: its power is the id its manifest has (notebooklm-studio -> notebooklm)
   if (p[0] === 'jobs-scrapper' && p.length === 2 && p[1] === 'naukri') return p[1] // the Naukri suite lives in the jobs scrapper, a section of its own
   if (isDomainGroup(p) && p.length === 3) return `domain-${p[2].slice(0, 3)}`
   if (p[0] === 'world-leaders' && p.length === 2) return `leaders-${p[1]}`

@@ -1,0 +1,46 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { SmartAiContent, SmartAiRows } from '../../src/renderer/src/components/smart-ai'
+import { usePersonStore } from '../../src/renderer/src/components/smart-ai/person/use-person-data'
+import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
+
+const project = { id: 'card-smart', name: 'My Smart AI', clientName: 'Ashutosh', cardType: 'smart_ai' } as never
+const status = { health: { at: 1, host: 'box', uptimeSec: 100, cores: 8, load: [0.5, 0.4, 0.3], cpuPct: 12, memTotal: 16e9, memUsed: 8e9, swapTotal: 0, swapUsed: 0, disks: [{ mount: '/', used: 9e10, size: 1e11, pct: 90 }], temps: [{ label: 'cpu', c: 55 }], battery: null, gpu: null, top: [], ports: [], failed: [], containers: [], tools: [], notes: [{ level: 'bad', text: 'Disk / is 90% full.' }] },
+  agents: [{ id: 'hermes', name: 'Hermes', about: '', installed: true, running: true, url: 'http://127.0.0.1:9119/', startable: true, version: 'v1' }, { id: 'paperclip', name: 'Paperclip', about: '', installed: true, running: false, url: null, startable: true, version: '' }, { id: 'ollama', name: 'Ollama', about: '', installed: false, running: false, url: null, startable: false, version: '' }] }
+const agentTraces = vi.fn(async () => ({ ok: true, value: [{ n: 1, at: 1, scope: 'card', id: 'card-smart', question: 'How is my laptop?', answer: 'fine' }] }))
+beforeEach(() => { (window as any).api = { collections: { laptopStatus: vi.fn(async () => ({ ok: true, value: status })), agentTraces, agentTrace: vi.fn(), agentAsk: vi.fn() }, profiles: { setEmbedVisible: vi.fn() }, people: { data: vi.fn(async () => ({ ok: true, value: { values: {}, entries: [] } })) } }; agentTraces.mockClear(); usePersonStore.setState({ byId: {}, error: null }); useDashboardStore.setState({ basicActiveTab: 'dashboard' }) })
+afterEach(cleanup)
+
+describe('Smart AI card', () => {
+  it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
+    const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
+    const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
+    expect(titles).toEqual(['🧭Dashboard', '🪪About me', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🩺System health', '🏡Home', '🏫School', '🎓College', '🏢Company worker', '🎬Content creation', '📱Social media', '📈Trader', '💻Freelancer', '🏗️Business', '✨More ways', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in'])
+    for (const id of ['dashboard', 'about', 'xomni', 'hermes', 'system-health']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
+    expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes', 'c:preset:system-health'])
+  })
+  it('the Dashboard shows the person\'s goal and the laptop with its agents; About me is the old page', async () => {
+    const mine = { ...(project as object), id: 'vp-ashutosh-card-profilehome' } as never
+    const { unmount } = render(<SmartAiContent project={mine} openGroup="dash" />); await act(async () => undefined)
+    expect(screen.getByTestId('dash-goal').textContent).toContain('Protect my family and all my loved ones'); expect(screen.getByTestId('smart-ai-health').textContent).toContain('90%')
+    expect(screen.getByTestId('agent-tile-hermes').textContent).toContain('running'); expect(screen.queryByTestId('agent-tile-ollama')).toBeNull()
+    fireEvent.click(screen.getByText('Open Paperclip')); expect(useDashboardStore.getState().basicActiveTab).toBe('c:preset:paperclip'); unmount()
+    useDashboardStore.setState({ basicActiveTab: 'smart:about' }); render(<SmartAiContent project={mine} openGroup="dash" />); await act(async () => undefined)
+    expect(screen.getByTestId('page-title').textContent).toContain('About me'); expect(screen.queryByTestId('smart-ai-dashboard')).toBeNull()
+  })
+  it('Xomni lists only this card\'s chats and both sides minimise', async () => {
+    render(<SmartAiContent project={project} openGroup="xomni" />); await act(async () => undefined)
+    expect(agentTraces).toHaveBeenCalledWith({ scope: 'card', id: 'card-smart' }); expect(screen.getByTestId('smart-ai-left').textContent).toContain('This card')
+    fireEvent.click(screen.getByTestId('toggle-left')); expect(screen.queryByTestId('new-chat')).toBeNull()
+    fireEvent.click(screen.getByTestId('toggle-right')); expect(screen.getByTestId('smart-ai-right').textContent).toBe('‹')
+  })
+})
+
+describe('Profile Home pages hide the native page of the tab that was open', () => {
+  it('hides it when a page shows and again a moment later', async () => {
+    vi.useFakeTimers(); const hide = vi.fn(); ;(window as any).api.profiles = { setEmbedVisible: hide, clearCardSlackEmbed: hide }
+    useDashboardStore.setState({ basicActiveTab: 'smart:school' }); render(<SmartAiContent project={project} openGroup="dash" />)
+    expect(hide).toHaveBeenCalledWith(false); const first = hide.mock.calls.length; await act(async () => { vi.advanceTimersByTime(900) }); expect(hide.mock.calls.length).toBeGreaterThan(first); vi.useRealTimers()
+  })
+})

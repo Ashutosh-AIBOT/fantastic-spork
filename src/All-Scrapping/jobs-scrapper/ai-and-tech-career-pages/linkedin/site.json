@@ -1,0 +1,7 @@
+{
+  "name": "LinkedIn",
+  "url": "https://jobs.lever.co/linkedin",
+  "kind": "ats",
+  "ref": "lever:linkedin",
+  "use": "Open roles at LinkedIn (1 when checked), straight from its own career page"
+}

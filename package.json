@@ -46,7 +46,10 @@
     "gen:collections": "node scripts/gen-collections.mjs",
     "verify:collections": "node scripts/gen-collections.mjs --check",
     "ci": "npm run lint && npm run typecheck && npm run verify:boundary && npm run test",
-    "gen:domains": "node scripts/gen-domains.mjs"
+    "gen:domains": "node scripts/gen-domains.mjs",
+    "package:linux": "npm run build && electron-builder --linux AppImage deb --x64",
+    "package:win": "npm run build && electron-builder --win zip nsis --x64",
+    "package:all": "npm run build && electron-builder --linux AppImage deb --x64 --win zip nsis --x64"
   },
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.2",

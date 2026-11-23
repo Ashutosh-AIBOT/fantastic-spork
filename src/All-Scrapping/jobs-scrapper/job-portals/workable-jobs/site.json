@@ -1,0 +1,7 @@
+{
+  "name": "Workable Jobs",
+  "url": "https://jobs.workable.com",
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: no public feed"
+}

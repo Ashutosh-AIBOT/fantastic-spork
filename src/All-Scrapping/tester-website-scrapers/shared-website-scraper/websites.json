@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 98689,
-    "uniqueUrls": 23003,
-    "hosts": 27195
+    "sourceRows": 99633,
+    "uniqueUrls": 23209,
+    "hosts": 27401
   },
   "sites": [
     {
@@ -112141,6 +112141,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-4-day-week",
+      "name": "4 Day Week",
+      "host": "4dayweek.io",
+      "url": "https://4dayweek.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-42",
       "name": "42",
       "host": "careers.smartrecruiters.com",
@@ -112303,6 +112312,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-adzuna-india",
+      "name": "Adzuna India",
+      "host": "adzuna.in",
+      "url": "https://www.adzuna.in",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-aescape",
       "name": "Aescape",
       "host": "jobs.ashbyhq.com",
@@ -112381,6 +112399,24 @@
       "url": "https://agnipathvayu.cdac.in/",
       "kind": "source",
       "domain": 3021,
+      "status": "tool"
+    },
+    {
+      "id": "jb-ai-jobs-foorilla-ex-ai-jobs-net",
+      "name": "AI Jobs (foorilla, ex ai-jobs.net)",
+      "host": "foorilla.com",
+      "url": "https://foorilla.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-aicte-internship-portal",
+      "name": "AICTE Internship Portal",
+      "host": "internship.aicte-india.org",
+      "url": "https://internship.aicte-india.org",
+      "kind": "source",
+      "domain": 3007,
       "status": "tool"
     },
     {
@@ -112600,6 +112636,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-algora-open-source-bounties",
+      "name": "Algora (open-source bounties)",
+      "host": "algora.io",
+      "url": "https://algora.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-aligarh-muslim-university",
       "name": "Aligarh Muslim University",
       "host": "amu.ac.in",
@@ -112733,6 +112778,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-andela",
+      "name": "Andela",
+      "host": "andela.com",
+      "url": "https://andela.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-andhra-pradesh-police-recruitment",
@@ -113140,6 +113194,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-ashby-all-boards-via-companies-list",
+      "name": "Ashby — all boards (via companies list)",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-asimov",
       "name": "Asimov",
       "host": "jobs.ashbyhq.com",
@@ -113428,6 +113491,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-authentic-jobs",
+      "name": "Authentic Jobs",
+      "host": "authenticjobs.com",
+      "url": "https://authenticjobs.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-authenticinsurance",
       "name": "Authenticinsurance",
       "host": "boards.greenhouse.io",
@@ -113615,6 +113687,24 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-bamboohr",
+      "name": "BambooHR",
+      "host": "bamboohr.recruitee.com",
+      "url": "https://bamboohr.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-bamboohr-via-companies-list",
+      "name": "BambooHR (via companies list)",
+      "host": "bamboohr.com",
+      "url": "https://www.bamboohr.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-bank-of-baroda-careers",
@@ -114193,10 +114283,28 @@
       "status": "pending"
     },
     {
+      "id": "jb-bounce",
+      "name": "Bounce",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/bounce",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-bowatt",
       "name": "BoWatt",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/bowatt",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-bp",
+      "name": "BP",
+      "host": "bp.recruitee.com",
+      "url": "https://bp.recruitee.com",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -114245,6 +114353,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-breezy-hr-via-companies-list",
+      "name": "Breezy HR (via companies list)",
+      "host": "breezy.hr",
+      "url": "https://breezy.hr",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-bretton-ai",
@@ -114593,6 +114710,15 @@
       "name": "CareerBuilder",
       "host": "careerbuilder.com",
       "url": "https://www.careerbuilder.com/",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-careerjet-india",
+      "name": "Careerjet India",
+      "host": "careerjet.co.in",
+      "url": "https://www.careerjet.co.in",
       "kind": "source",
       "domain": 3007,
       "status": "tool"
@@ -115066,6 +115192,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-cloudsek",
+      "name": "CloudSEK",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/cloudsek",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-clueso",
       "name": "Clueso",
       "host": "jobs.ashbyhq.com",
@@ -115136,6 +115271,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-codementor",
+      "name": "Codementor",
+      "host": "codementor.io",
+      "url": "https://www.codementor.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-coder",
@@ -115426,6 +115570,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-cord",
+      "name": "Cord",
+      "host": "cord.co",
+      "url": "https://cord.co",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-coreweave",
       "name": "CoreWeave",
       "host": "boards.greenhouse.io",
@@ -115561,6 +115714,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-crossover",
+      "name": "Crossover",
+      "host": "crossover.com",
+      "url": "https://www.crossover.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-crowdvolt",
       "name": "CrowdVolt",
       "host": "jobs.ashbyhq.com",
@@ -115604,6 +115766,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-cryptocurrencyjobs",
+      "name": "CryptocurrencyJobs",
+      "host": "cryptocurrencyjobs.co",
+      "url": "https://cryptocurrencyjobs.co",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-csir-net",
@@ -115696,6 +115867,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-cynlr",
+      "name": "CynLr",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/cynlr",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-d-model",
       "name": "d_model",
       "host": "jobs.ashbyhq.com",
@@ -115705,6 +115885,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-dailyremote",
+      "name": "DailyRemote",
+      "host": "dailyremote.com",
+      "url": "https://dailyremote.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-dandy",
       "name": "Dandy",
       "host": "jobs.ashbyhq.com",
@@ -115712,6 +115901,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-darwinbox-careers-indian-companies",
+      "name": "Darwinbox careers (Indian companies)",
+      "host": "darwinbox.com",
+      "url": "https://darwinbox.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-dash0",
@@ -115730,6 +115928,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-dataannotation",
+      "name": "DataAnnotation",
+      "host": "dataannotation.tech",
+      "url": "https://www.dataannotation.tech",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-databricks",
@@ -116137,6 +116344,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-django-jobs",
+      "name": "Django Jobs",
+      "host": "djangojobs.net",
+      "url": "https://djangojobs.net",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-docker",
       "name": "Docker",
       "host": "jobs.ashbyhq.com",
@@ -116267,6 +116483,15 @@
       "name": "Dropbox",
       "host": "boards.greenhouse.io",
       "url": "https://boards.greenhouse.io/dropbox",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-druva",
+      "name": "Druva",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/druva",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -116605,6 +116830,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-endava",
+      "name": "Endava",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/endava",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-energyhub",
       "name": "EnergyHub",
       "host": "boards.greenhouse.io",
@@ -116764,6 +116998,15 @@
       "url": "https://euremotejobs.com/",
       "kind": "source",
       "domain": 3014,
+      "status": "tool"
+    },
+    {
+      "id": "jb-eurotechjobs",
+      "name": "EuroTechJobs",
+      "host": "eurotechjobs.com",
+      "url": "https://www.eurotechjobs.com",
+      "kind": "source",
+      "domain": 3007,
       "status": "tool"
     },
     {
@@ -117028,6 +117271,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-filtra-rust-jobs",
+      "name": "Filtra — Rust jobs",
+      "host": "filtra.io",
+      "url": "https://filtra.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-finary-com",
       "name": "Finary.com",
       "host": "jobs.ashbyhq.com",
@@ -117053,6 +117305,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-findwork-dev",
+      "name": "Findwork.dev",
+      "host": "findwork.dev",
+      "url": "https://findwork.dev",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-finn",
@@ -117442,6 +117703,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-freelancer-com",
+      "name": "Freelancer.com",
+      "host": "freelancer.com",
+      "url": "https://www.freelancer.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-freetrade",
       "name": "Freetrade",
       "host": "jobs.ashbyhq.com",
@@ -117449,6 +117719,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-fresherslive",
+      "name": "FreshersLive",
+      "host": "fresherslive.com",
+      "url": "https://www.fresherslive.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-freshersworld",
@@ -117784,6 +118063,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-glance",
+      "name": "Glance",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/glance",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-glassdoor",
       "name": "Glassdoor",
       "host": "glassdoor.com",
@@ -117838,6 +118126,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-go-remote-jobs-we-love-golang",
+      "name": "Go Remote jobs (We Love Golang)",
+      "host": "welovegolang.com",
+      "url": "https://www.welovegolang.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-goa-psc",
       "name": "Goa PSC",
       "host": "gpsc.goa.gov.in",
@@ -117883,10 +118180,28 @@
       "status": "pending"
     },
     {
+      "id": "jb-golang-cafe",
+      "name": "Golang Cafe",
+      "host": "golang.cafe",
+      "url": "https://golang.cafe",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-golinks",
       "name": "GoLinks",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/golinks",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-gong",
+      "name": "Gong",
+      "host": "gong.recruitee.com",
+      "url": "https://gong.recruitee.com",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -118027,6 +118342,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-greenhouse-all-boards-via-companies-list",
+      "name": "Greenhouse — all boards (via companies list)",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-greptile",
       "name": "Greptile",
       "host": "jobs.ashbyhq.com",
@@ -118153,6 +118477,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-hack2skill",
+      "name": "Hack2skill",
+      "host": "hack2skill.com",
+      "url": "https://hack2skill.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-hacker-news-who-is-hiring",
       "name": "Hacker News: Who is hiring",
       "host": "news.ycombinator.com",
@@ -118211,6 +118544,15 @@
       "name": "Happl",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/happl",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-harbinger-group",
+      "name": "Harbinger Group",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/harbingergroup",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -118286,6 +118628,15 @@
       "kind": "source",
       "domain": 3021,
       "status": "tool"
+    },
+    {
+      "id": "jb-hasjob-hasgeek",
+      "name": "Hasjob (HasGeek)",
+      "host": "hasjob.co",
+      "url": "https://hasjob.co",
+      "kind": "source",
+      "domain": 3007,
+      "status": "pending"
     },
     {
       "id": "jb-hatch",
@@ -118391,6 +118742,24 @@
       "name": "Heron",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/herondata",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-hetzner",
+      "name": "Hetzner",
+      "host": "hetzner.recruitee.com",
+      "url": "https://hetzner.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-hevo-data",
+      "name": "Hevo Data",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/hevodata",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -118508,6 +118877,15 @@
       "name": "Hirect",
       "host": "hirect.in",
       "url": "https://www.hirect.in/",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-hired-alternatives-talent-io",
+      "name": "Hired alternatives — Talent.io",
+      "host": "talent.io",
+      "url": "https://www.talent.io",
       "kind": "source",
       "domain": 3007,
       "status": "tool"
@@ -118747,6 +119125,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-hygraph",
+      "name": "Hygraph",
+      "host": "hygraph.recruitee.com",
+      "url": "https://hygraph.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-hyperbound",
       "name": "Hyperbound",
       "host": "jobs.ashbyhq.com",
@@ -118835,6 +119222,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-icims-via-companies-list",
+      "name": "iCIMS (via companies list)",
+      "host": "icims.com",
+      "url": "https://www.icims.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-icmr-recruitment",
@@ -118960,6 +119356,15 @@
       "url": "https://www.iitb.ac.in/",
       "kind": "source",
       "domain": 3021,
+      "status": "tool"
+    },
+    {
+      "id": "jb-iit-kanpur-jobs",
+      "name": "IIT Kanpur — Jobs",
+      "host": "iitk.ac.in",
+      "url": "https://www.iitk.ac.in",
+      "kind": "source",
+      "domain": 3007,
       "status": "tool"
     },
     {
@@ -119215,10 +119620,28 @@
       "status": "pending"
     },
     {
+      "id": "jb-infobeans",
+      "name": "Infobeans",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/infobeans",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-inkeep",
       "name": "Inkeep",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/inkeep",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-inmobi",
+      "name": "InMobi",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/inmobi",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -119368,6 +119791,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-ios-dev-jobs",
+      "name": "iOS Dev Jobs",
+      "host": "iosdevjobs.com",
+      "url": "https://iosdevjobs.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-ircon",
       "name": "IRCON",
       "host": "ircon.org",
@@ -119393,6 +119825,15 @@
       "kind": "source",
       "domain": 3021,
       "status": "tool"
+    },
+    {
+      "id": "jb-iris-software",
+      "name": "Iris Software",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/irissoftware",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
     },
     {
       "id": "jb-isi-recruitment",
@@ -119440,6 +119881,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-ixigo",
+      "name": "Ixigo",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/ixigo",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-j-and-k-services-selection-board",
       "name": "J&K Services Selection Board",
       "host": "jkssb.nic.in",
@@ -119483,6 +119933,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-jazzhr-via-companies-list",
+      "name": "JazzHR (via companies list)",
+      "host": "jazzhr.com",
+      "url": "https://www.jazzhr.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-jeevy-fabrication",
@@ -119584,6 +120043,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-jobright-ai",
+      "name": "Jobright.ai",
+      "host": "jobright.ai",
+      "url": "https://jobright.ai",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-jobspresso",
       "name": "Jobspresso",
       "host": "jobspresso.co",
@@ -119591,6 +120059,15 @@
       "kind": "source",
       "domain": 3014,
       "status": "pending"
+    },
+    {
+      "id": "jb-jobvite-via-companies-list",
+      "name": "Jobvite (via companies list)",
+      "host": "jobvite.com",
+      "url": "https://www.jobvite.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-join-indian-air-force",
@@ -119633,6 +120110,15 @@
       "name": "Jooble",
       "host": "jooble.org",
       "url": "https://jooble.org/",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-jooble-india",
+      "name": "Jooble India",
+      "host": "in.jooble.org",
+      "url": "https://in.jooble.org",
       "kind": "source",
       "domain": 3007,
       "status": "tool"
@@ -119762,6 +120248,15 @@
       "kind": "source",
       "domain": 3021,
       "status": "tool"
+    },
+    {
+      "id": "jb-karya",
+      "name": "Karya",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/karya",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
     },
     {
       "id": "jb-kastle",
@@ -120016,6 +120511,24 @@
       "status": "pending"
     },
     {
+      "id": "jb-kore-ai",
+      "name": "Kore.ai",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/koreai",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-kotlin-android-android-weekly-jobs",
+      "name": "Kotlin/Android (Android Weekly jobs)",
+      "host": "androidweekly.net",
+      "url": "https://androidweekly.net",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-krakentech",
       "name": "Krakentech",
       "host": "jobs.ashbyhq.com",
@@ -120097,6 +120610,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-landing-jobs",
+      "name": "Landing.jobs",
+      "host": "landing.jobs",
+      "url": "https://landing.jobs",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-langchain",
       "name": "LangChain",
       "host": "jobs.ashbyhq.com",
@@ -120122,6 +120644,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-larajobs",
+      "name": "Larajobs",
+      "host": "larajobs.com",
+      "url": "https://larajobs.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-lastpass",
@@ -120214,6 +120745,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-lemon-io",
+      "name": "Lemon.io",
+      "host": "lemon.io",
+      "url": "https://lemon.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-level",
       "name": "Level",
       "host": "jobs.ashbyhq.com",
@@ -120227,6 +120767,15 @@
       "name": "Levels.fyi Jobs",
       "host": "levels.fyi",
       "url": "https://www.levels.fyi/jobs",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-lever-all-boards-via-companies-list",
+      "name": "Lever — all boards (via companies list)",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co",
       "kind": "source",
       "domain": 3007,
       "status": "tool"
@@ -120277,10 +120826,28 @@
       "status": "pending"
     },
     {
+      "id": "jb-lindy",
+      "name": "Lindy",
+      "host": "lindy.recruitee.com",
+      "url": "https://lindy.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-linear",
       "name": "Linear",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/linear",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-linkedin",
+      "name": "LinkedIn",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/linkedin",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -120407,6 +120974,15 @@
       "name": "Loftorbital",
       "host": "jobs.lever.co",
       "url": "https://jobs.lever.co/loftorbital",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-loginext",
+      "name": "LogiNext",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/loginext",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -120583,6 +121159,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-lyzr",
+      "name": "Lyzr",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/lyzr",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-mach9",
       "name": "Mach9",
       "host": "jobs.ashbyhq.com",
@@ -120677,6 +121262,15 @@
       "name": "Mainstay",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/mainstay",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-make",
+      "name": "Make",
+      "host": "make.recruitee.com",
+      "url": "https://make.recruitee.com",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -121015,6 +121609,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-meta",
+      "name": "Meta",
+      "host": "meta.recruitee.com",
+      "url": "https://meta.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-metabase",
       "name": "Metabase",
       "host": "jobs.lever.co",
@@ -121076,6 +121679,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-micro1",
+      "name": "micro1",
+      "host": "micro1.ai",
+      "url": "https://www.micro1.ai",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-middesk",
@@ -121582,6 +122194,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-nasdaq",
+      "name": "Nasdaq",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/nasdaq",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-nash",
       "name": "Nash",
       "host": "jobs.ashbyhq.com",
@@ -121715,6 +122336,15 @@
       "kind": "source",
       "domain": 3021,
       "status": "tool"
+    },
+    {
+      "id": "jb-navi",
+      "name": "Navi",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/navi",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
     },
     {
       "id": "jb-nbcc-careers",
@@ -121888,6 +122518,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-newton-school",
+      "name": "Newton School",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/newtonschool",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-nex",
       "name": "Nex",
       "host": "boards.greenhouse.io",
@@ -121951,6 +122590,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-nielseniq",
+      "name": "NielsenIQ",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/nielseniq",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-nimble",
       "name": "Nimble",
       "host": "nimble.recruitee.com",
@@ -122005,6 +122653,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-nobroker",
+      "name": "NoBroker",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/nobroker",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-noda-ai",
       "name": "NODA AI",
       "host": "jobs.ashbyhq.com",
@@ -122012,6 +122669,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-node-js-js-jobs-js-remotely",
+      "name": "Node.js / JS jobs (JS Remotely)",
+      "host": "jsremotely.com",
+      "url": "https://jsremotely.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-nodesk",
@@ -122671,6 +123337,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-otta-wttj-global",
+      "name": "Otta / WTTJ (global)",
+      "host": "app.welcometothejungle.com",
+      "url": "https://app.welcometothejungle.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-oura",
       "name": "Oura",
       "host": "boards.greenhouse.io",
@@ -122941,6 +123616,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-peopleperhour",
+      "name": "PeoplePerHour",
+      "host": "peopleperhour.com",
+      "url": "https://www.peopleperhour.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-peregrine-technologies",
       "name": "Peregrine Technologies",
       "host": "boards.greenhouse.io",
@@ -122993,6 +123677,33 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-personio",
+      "name": "Personio",
+      "host": "personio.recruitee.com",
+      "url": "https://personio.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-personio-via-companies-list",
+      "name": "Personio (via companies list)",
+      "host": "personio.com",
+      "url": "https://www.personio.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-pesto",
+      "name": "Pesto",
+      "host": "pesto.tech",
+      "url": "https://pesto.tech",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-pfc-careers",
@@ -123274,6 +123985,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-pocket-fm",
+      "name": "Pocket FM",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/pocketfm",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-pod-network",
       "name": "Pod Network",
       "host": "jobs.ashbyhq.com",
@@ -123314,6 +124034,24 @@
       "name": "Polar",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/polar",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-polars",
+      "name": "Polars",
+      "host": "polars.recruitee.com",
+      "url": "https://polars.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-polygon-labs",
+      "name": "Polygon Labs",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/polygon-labs",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -123454,6 +124192,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-prepinsta-jobs",
+      "name": "PrepInsta Jobs",
+      "host": "prepinsta.com",
+      "url": "https://prepinsta.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-prior-labs",
       "name": "Prior Labs",
       "host": "jobs.ashbyhq.com",
@@ -123467,6 +124214,15 @@
       "name": "Prism",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/prism",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-prisma",
+      "name": "Prisma",
+      "host": "prisma.recruitee.com",
+      "url": "https://prisma.recruitee.com",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -123650,6 +124406,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-proxify",
+      "name": "Proxify",
+      "host": "proxify.io",
+      "url": "https://proxify.io",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-proxima-fusion",
@@ -124111,6 +124876,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-react-jobs-remote-react",
+      "name": "React Jobs (Remote React)",
+      "host": "remotereact.com",
+      "url": "https://www.remotereact.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-ready",
       "name": "Ready",
       "host": "jobs.ashbyhq.com",
@@ -124133,6 +124907,15 @@
       "name": "Rebar",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/rebar",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-rebel-foods",
+      "name": "Rebel Foods",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/rebelfoods",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -124172,6 +124955,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-recruitee-via-companies-list",
+      "name": "Recruitee (via companies list)",
+      "host": "recruitee.com",
+      "url": "https://recruitee.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-recruitment-india",
@@ -124354,6 +125146,33 @@
       "status": "tool"
     },
     {
+      "id": "jb-remote-first-jobs",
+      "name": "Remote First Jobs",
+      "host": "remotefirstjobs.com",
+      "url": "https://remotefirstjobs.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remote-game-jobs",
+      "name": "Remote Game Jobs",
+      "host": "remotegamejobs.com",
+      "url": "https://remotegamejobs.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remote-hub",
+      "name": "Remote Hub",
+      "host": "remotehub.com",
+      "url": "https://remotehub.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-remote-ok",
       "name": "Remote OK",
       "host": "remoteok.com",
@@ -124363,12 +125182,39 @@
       "status": "pending"
     },
     {
+      "id": "jb-remote-python",
+      "name": "Remote Python",
+      "host": "remotepython.com",
+      "url": "https://www.remotepython.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-remote-rocketship",
       "name": "Remote Rocketship",
       "host": "remoterocketship.com",
       "url": "https://www.remoterocketship.com/",
       "kind": "source",
       "domain": 3014,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remote-woman",
+      "name": "Remote Woman",
+      "host": "remotewoman.com",
+      "url": "https://remotewoman.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remote3",
+      "name": "Remote3",
+      "host": "remote3.co",
+      "url": "https://www.remote3.co",
+      "kind": "source",
+      "domain": 3007,
       "status": "tool"
     },
     {
@@ -124387,6 +125233,15 @@
       "url": "https://remoteleaf.com/",
       "kind": "source",
       "domain": 3014,
+      "status": "tool"
+    },
+    {
+      "id": "jb-remotely-js",
+      "name": "Remotely (JS)",
+      "host": "remotely.jobs",
+      "url": "https://remotely.jobs",
+      "kind": "source",
+      "domain": 3007,
       "status": "tool"
     },
     {
@@ -125002,6 +125857,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-rustjobs-dev",
+      "name": "RustJobs.dev",
+      "host": "rustjobs.dev",
+      "url": "https://rustjobs.dev",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-ryvn",
       "name": "Ryvn",
       "host": "jobs.ashbyhq.com",
@@ -125197,6 +126061,15 @@
       "url": "https://sbi.co.in/web/careers",
       "kind": "source",
       "domain": 3021,
+      "status": "tool"
+    },
+    {
+      "id": "jb-scala-jobs-scala-times",
+      "name": "Scala jobs (Scala Times)",
+      "host": "scalatimes.com",
+      "url": "https://scalatimes.com",
+      "kind": "source",
+      "domain": 3007,
       "status": "tool"
     },
     {
@@ -125578,6 +126451,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-sigmoid",
+      "name": "Sigmoid",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/sigmoid",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-signoz",
       "name": "SigNoz",
       "host": "jobs.ashbyhq.com",
@@ -125630,6 +126512,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-simplify-jobs",
+      "name": "Simplify Jobs",
+      "host": "simplify.jobs",
+      "url": "https://simplify.jobs",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-simplyhired",
@@ -125785,6 +126676,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-smartrecruiters-jobs",
+      "name": "SmartRecruiters Jobs",
+      "host": "jobs.smartrecruiters.com",
+      "url": "https://jobs.smartrecruiters.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-snackpass",
       "name": "Snackpass",
       "host": "jobs.ashbyhq.com",
@@ -125882,6 +126782,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-solana-jobs",
+      "name": "Solana Jobs",
+      "host": "jobs.solana.com",
+      "url": "https://jobs.solana.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-solidroad",
@@ -126064,6 +126973,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-spotdraft",
+      "name": "SpotDraft",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/spotdraft",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-spothero",
       "name": "SpotHero",
       "host": "boards.greenhouse.io",
@@ -126224,6 +127142,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-startup-jobs",
+      "name": "Startup.jobs",
+      "host": "startup.jobs",
+      "url": "https://startup.jobs",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-stealth",
@@ -126397,6 +127324,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-summer-of-bitcoin",
+      "name": "Summer of Bitcoin",
+      "host": "summerofbitcoin.org",
+      "url": "https://www.summerofbitcoin.org",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-sumo-logic",
       "name": "Sumo Logic",
       "host": "boards.greenhouse.io",
@@ -126505,6 +127441,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-sutherland",
+      "name": "Sutherland",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/sutherland",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-svix",
       "name": "Svix",
       "host": "jobs.ashbyhq.com",
@@ -126595,6 +127540,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-synechron",
+      "name": "Synechron",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/synechron",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-syntax",
       "name": "Syntax",
       "host": "jobs.lever.co",
@@ -126662,6 +127616,15 @@
       "name": "Talent.com",
       "host": "talent.com",
       "url": "https://www.talent.com/",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-talent-com-india",
+      "name": "Talent.com India",
+      "host": "in.talent.com",
+      "url": "https://in.talent.com",
       "kind": "source",
       "domain": 3007,
       "status": "tool"
@@ -126739,6 +127702,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-teamtailor-via-companies-list",
+      "name": "Teamtailor (via companies list)",
+      "host": "teamtailor.com",
+      "url": "https://www.teamtailor.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-tekton-dynamics",
       "name": "Tekton Dynamics",
       "host": "jobs.ashbyhq.com",
@@ -126764,6 +127736,24 @@
       "kind": "source",
       "domain": 3021,
       "status": "tool"
+    },
+    {
+      "id": "jb-telegram-job-channels",
+      "name": "Telegram job channels",
+      "host": "t.me",
+      "url": "https://t.me",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-teleperformance",
+      "name": "Teleperformance",
+      "host": "teleperformance.recruitee.com",
+      "url": "https://teleperformance.recruitee.com",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
     },
     {
       "id": "jb-teleport",
@@ -126982,6 +127972,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-tiger-analytics",
+      "name": "Tiger Analytics",
+      "host": "apply.workable.com",
+      "url": "https://apply.workable.com/tiger-analytics",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-timesjobs",
       "name": "TimesJobs",
       "host": "timesjobs.com",
@@ -127043,6 +128042,15 @@
       "kind": "source",
       "domain": 3000,
       "status": "pending"
+    },
+    {
+      "id": "jb-topcoder",
+      "name": "Topcoder",
+      "host": "topcoder.com",
+      "url": "https://www.topcoder.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
     },
     {
       "id": "jb-totaljobs",
@@ -127216,6 +128224,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-truelancer",
+      "name": "Truelancer",
+      "host": "truelancer.com",
+      "url": "https://www.truelancer.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-trychroma",
       "name": "Trychroma",
       "host": "jobs.ashbyhq.com",
@@ -127247,6 +128264,15 @@
       "name": "Turquoise Health",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/turquoise-health",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-turtlemint",
+      "name": "Turtlemint",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/turtlemint",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -127603,6 +128629,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-upstox",
+      "name": "Upstox",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/upstox",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-upvest",
       "name": "Upvest",
       "host": "jobs.ashbyhq.com",
@@ -127664,6 +128699,15 @@
       "kind": "source",
       "domain": 3021,
       "status": "tool"
+    },
+    {
+      "id": "jb-valtech",
+      "name": "Valtech",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/valtech",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
     },
     {
       "id": "jb-vanta",
@@ -127733,6 +128777,15 @@
       "name": "Vector",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/vector",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-vegrow",
+      "name": "Vegrow",
+      "host": "careers.smartrecruiters.com",
+      "url": "https://careers.smartrecruiters.com/vegrow",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -127990,6 +129043,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-vue-jobs",
+      "name": "Vue Jobs",
+      "host": "vuejobs.com",
+      "url": "https://vuejobs.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-waabi",
       "name": "Waabi",
       "host": "jobs.lever.co",
@@ -128233,6 +129295,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-wipro-careers-freshers",
+      "name": "Wipro Careers — freshers",
+      "host": "careers.wipro.com",
+      "url": "https://careers.wipro.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-wirescreen",
       "name": "Wirescreen",
       "host": "jobs.ashbyhq.com",
@@ -128296,10 +129367,37 @@
       "status": "pending"
     },
     {
+      "id": "jb-workable-jobs",
+      "name": "Workable Jobs",
+      "host": "jobs.workable.com",
+      "url": "https://jobs.workable.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-workday-via-companies-list",
+      "name": "Workday (via companies list)",
+      "host": "myworkday.com",
+      "url": "https://www.myworkday.com",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
       "id": "jb-workindia",
       "name": "WorkIndia",
       "host": "workindia.in",
       "url": "https://www.workindia.in/",
+      "kind": "source",
+      "domain": 3007,
+      "status": "tool"
+    },
+    {
+      "id": "jb-working-in-startups",
+      "name": "Working in Startups",
+      "host": "workinstartups.com",
+      "url": "https://workinstartups.com",
       "kind": "source",
       "domain": 3007,
       "status": "tool"
@@ -128489,6 +129587,15 @@
       "name": "Zencastr",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/zencastr",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-zenoti",
+      "name": "Zenoti",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/zenoti",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -131167,6 +132274,24 @@
       "status": "tool"
     },
     {
+      "id": "ld-10x-management",
+      "name": "10x Management",
+      "host": "10xmanagement.com",
+      "url": "https://10xmanagement.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-4dayweek-io",
+      "name": "4dayweek.io",
+      "host": "4dayweek.io",
+      "url": "https://4dayweek.io/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-500-global-portfolio",
       "name": "500 Global Portfolio",
       "host": "500.co",
@@ -131180,6 +132305,24 @@
       "name": "99designs",
       "host": "99designs.com",
       "url": "https://99designs.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-a-team",
+      "name": "A.Team",
+      "host": "a.team",
+      "url": "https://a.team/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-abaka-ai",
+      "name": "Abaka AI",
+      "host": "abaka.ai",
+      "url": "https://abaka.ai/",
       "kind": "source",
       "domain": 4000,
       "status": "tool"
@@ -131212,6 +132355,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-aiworkfinder",
+      "name": "AIWorkfinder",
+      "host": "aiworkfinder.com",
+      "url": "https://aiworkfinder.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-algora",
       "name": "Algora",
       "host": "algora.io",
@@ -131230,6 +132382,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-alignerr",
+      "name": "Alignerr",
+      "host": "alignerr.com",
+      "url": "https://alignerr.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-allevents",
       "name": "Allevents",
       "host": "allevents.in",
@@ -131239,12 +132400,30 @@
       "status": "tool"
     },
     {
+      "id": "ld-alphasights",
+      "name": "AlphaSights",
+      "host": "alphasights.com",
+      "url": "https://alphasights.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-ambitionbox",
       "name": "AmbitionBox",
       "host": "ambitionbox.com",
       "url": "https://www.ambitionbox.com/",
       "kind": "source",
       "domain": 4005,
+      "status": "tool"
+    },
+    {
+      "id": "ld-andela",
+      "name": "Andela",
+      "host": "andela.com",
+      "url": "https://andela.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -131290,6 +132469,15 @@
       "url": "https://www.tenders.gov.au/",
       "kind": "source",
       "domain": 4004,
+      "status": "tool"
+    },
+    {
+      "id": "ld-authentic-jobs",
+      "name": "Authentic Jobs",
+      "host": "authenticjobs.com",
+      "url": "https://authenticjobs.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -131383,6 +132571,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-bubble-agencies",
+      "name": "Bubble Agencies",
+      "host": "bubble.io",
+      "url": "https://bubble.io/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-bugcrowd",
       "name": "Bugcrowd",
       "host": "bugcrowd.com",
@@ -131455,6 +132652,42 @@
       "status": "tool"
     },
     {
+      "id": "ld-clarity-fm",
+      "name": "Clarity.fm",
+      "host": "clarity.fm",
+      "url": "https://clarity.fm/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-clickworker",
+      "name": "Clickworker",
+      "host": "clickworker.com",
+      "url": "https://clickworker.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-cloudfactory",
+      "name": "CloudFactory",
+      "host": "cloudfactory.com",
+      "url": "https://cloudfactory.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-cloudpeeps",
+      "name": "CloudPeeps",
+      "host": "cloudpeeps.com",
+      "url": "https://cloudpeeps.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-clubhouse",
       "name": "Clubhouse",
       "host": "clubhouse.com",
@@ -131506,6 +132739,33 @@
       "url": "https://codeforces.com/gyms",
       "kind": "source",
       "domain": 4002,
+      "status": "tool"
+    },
+    {
+      "id": "ld-codementor",
+      "name": "Codementor",
+      "host": "codementor.io",
+      "url": "https://codementor.io/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-cogito-tech",
+      "name": "Cogito Tech",
+      "host": "cogitotech.com",
+      "url": "https://cogitotech.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-cold-email-instantly-smartlead",
+      "name": "Cold email (Instantly / Smartlead)",
+      "host": "instantly.ai",
+      "url": "https://instantly.ai/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -131572,6 +132832,33 @@
       "status": "tool"
     },
     {
+      "id": "ld-crossover",
+      "name": "Crossover",
+      "host": "crossover.com",
+      "url": "https://crossover.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-crowdgen-by-appen",
+      "name": "CrowdGen by Appen",
+      "host": "crowdgen.com",
+      "url": "https://crowdgen.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-crowdspring",
+      "name": "Crowdspring",
+      "host": "crowdspring.com",
+      "url": "https://crowdspring.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-crunchbase",
       "name": "Crunchbase",
       "host": "crunchbase.com",
@@ -131599,6 +132886,15 @@
       "status": "pending"
     },
     {
+      "id": "ld-cryptocurrencyjobs",
+      "name": "CryptocurrencyJobs",
+      "host": "cryptocurrencyjobs.co",
+      "url": "https://cryptocurrencyjobs.co/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-cutshort-freelance",
       "name": "Cutshort Freelance",
       "host": "cutshort.io",
@@ -131617,6 +132913,24 @@
       "status": "tool"
     },
     {
+      "id": "ld-dataannotation-tech",
+      "name": "DataAnnotation.tech",
+      "host": "dataannotation.tech",
+      "url": "https://dataannotation.tech/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-datamundi",
+      "name": "DATAmundi",
+      "host": "datamundi.ai",
+      "url": "https://datamundi.ai/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-dealroom",
       "name": "Dealroom",
       "host": "dealroom.co",
@@ -131632,6 +132946,15 @@
       "url": "https://govtprocurement.delhi.gov.in/",
       "kind": "source",
       "domain": 4004,
+      "status": "tool"
+    },
+    {
+      "id": "ld-designhill",
+      "name": "Designhill",
+      "host": "designhill.com",
+      "url": "https://designhill.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -131707,12 +133030,30 @@
       "status": "tool"
     },
     {
+      "id": "ld-digitalocean-write-for-donations",
+      "name": "DigitalOcean (Write for DOnations)",
+      "host": "digitalocean.com",
+      "url": "https://digitalocean.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-discord-freelance-servers",
       "name": "Discord: freelance servers",
       "host": "discord.com",
       "url": "https://discord.com/",
       "kind": "source",
       "domain": 4001,
+      "status": "tool"
+    },
+    {
+      "id": "ld-draft-dev",
+      "name": "Draft.dev",
+      "host": "draft.dev",
+      "url": "https://draft.dev/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -131806,6 +133147,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-expert360",
+      "name": "Expert360",
+      "host": "expert360.com",
+      "url": "https://expert360.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-exportersindia",
       "name": "ExportersIndia",
       "host": "exportersindia.com",
@@ -131864,6 +133214,15 @@
       "name": "Fiverr Pro",
       "host": "pro.fiverr.com",
       "url": "https://pro.fiverr.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-flexingit",
+      "name": "FlexingIt",
+      "host": "flexingit.com",
+      "url": "https://flexingit.com/",
       "kind": "source",
       "domain": 4000,
       "status": "tool"
@@ -131932,6 +133291,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-g2i",
+      "name": "G2i",
+      "host": "g2i.co",
+      "url": "https://g2i.co/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-gem-bids",
       "name": "GeM Bids",
       "host": "bidplus.gem.gov.in",
@@ -131954,6 +133322,15 @@
       "name": "GigIndia",
       "host": "gigindia.in",
       "url": "https://www.gigindia.in/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-gigster",
+      "name": "Gigster",
+      "host": "gigster.com",
+      "url": "https://gigster.com/",
       "kind": "source",
       "domain": 4000,
       "status": "tool"
@@ -131995,6 +133372,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-glg",
+      "name": "GLG",
+      "host": "glginsights.com",
+      "url": "https://glginsights.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-global-startup-ecosystem",
       "name": "Global Startup Ecosystem",
       "host": "startupblink.com",
@@ -132031,12 +133417,30 @@
       "status": "tool"
     },
     {
+      "id": "ld-google-business-profile",
+      "name": "Google Business Profile",
+      "host": "business.google.com",
+      "url": "https://business.google.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-google-summer-of-code",
       "name": "Google Summer of Code",
       "host": "summerofcode.withgoogle.com",
       "url": "https://summerofcode.withgoogle.com/",
       "kind": "source",
       "domain": 4002,
+      "status": "tool"
+    },
+    {
+      "id": "ld-guidepoint",
+      "name": "Guidepoint",
+      "host": "guidepoint.com",
+      "url": "https://guidepoint.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132071,6 +133475,15 @@
       "name": "Guru India",
       "host": "guru.com",
       "url": "https://www.guru.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-hack2skill",
+      "name": "Hack2skill",
+      "host": "hack2skill.com",
+      "url": "https://hack2skill.com/",
       "kind": "source",
       "domain": 4000,
       "status": "tool"
@@ -132148,6 +133561,24 @@
       "status": "tool"
     },
     {
+      "id": "ld-hackmamba",
+      "name": "Hackmamba",
+      "host": "hackmamba.io",
+      "url": "https://hackmamba.io/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-handshake-ai",
+      "name": "Handshake AI",
+      "host": "joinhandshake.com",
+      "url": "https://joinhandshake.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-hashnode",
       "name": "Hashnode",
       "host": "hashnode.com",
@@ -132181,6 +133612,15 @@
       "url": "https://icml.cc/",
       "kind": "source",
       "domain": 4006,
+      "status": "tool"
+    },
+    {
+      "id": "ld-imerit",
+      "name": "iMerit",
+      "host": "imerit.net",
+      "url": "https://imerit.net/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132229,6 +133669,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-innodata",
+      "name": "Innodata",
+      "host": "innodata.com",
+      "url": "https://innodata.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-insider",
       "name": "Insider",
       "host": "insider.in",
@@ -132271,6 +133720,15 @@
       "url": "https://www.intigriti.com/programs",
       "kind": "source",
       "domain": 4002,
+      "status": "tool"
+    },
+    {
+      "id": "ld-invisible-technologies",
+      "name": "Invisible Technologies",
+      "host": "invisible.co",
+      "url": "https://invisible.co/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132346,6 +133804,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-kolabtree",
+      "name": "Kolabtree",
+      "host": "kolabtree.com",
+      "url": "https://kolabtree.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-kompass",
       "name": "Kompass",
       "host": "kompass.com",
@@ -132361,6 +133828,15 @@
       "url": "https://konfhub.com/",
       "kind": "source",
       "domain": 4006,
+      "status": "tool"
+    },
+    {
+      "id": "ld-kwork",
+      "name": "Kwork",
+      "host": "kwork.com",
+      "url": "https://kwork.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132391,6 +133867,33 @@
       "status": "tool"
     },
     {
+      "id": "ld-legiit",
+      "name": "Legiit",
+      "host": "legiit.com",
+      "url": "https://legiit.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-lemon-io",
+      "name": "Lemon.io",
+      "host": "lemon.io",
+      "url": "https://lemon.io/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-lemon-squeezy",
+      "name": "Lemon Squeezy",
+      "host": "lemonsqueezy.com",
+      "url": "https://lemonsqueezy.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-linkedin-hiring-posts",
       "name": "LinkedIn Hiring Posts",
       "host": "linkedin.com",
@@ -132418,6 +133921,15 @@
       "status": "pending"
     },
     {
+      "id": "ld-logrocket-blog",
+      "name": "LogRocket Blog",
+      "host": "blog.logrocket.com",
+      "url": "https://blog.logrocket.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-luma",
       "name": "Luma",
       "host": "lu.ma",
@@ -132442,6 +133954,15 @@
       "url": "https://fellowship.mlh.io/",
       "kind": "source",
       "domain": 4006,
+      "status": "tool"
+    },
+    {
+      "id": "ld-make-partner-program",
+      "name": "Make Partner Program",
+      "host": "make.com",
+      "url": "https://make.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132490,6 +134011,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-mentorcruise",
+      "name": "MentorCruise",
+      "host": "mentorcruise.com",
+      "url": "https://mentorcruise.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-mercor",
       "name": "Mercor",
       "host": "mercor.com",
@@ -132505,6 +134035,24 @@
       "url": "https://www.merx.com/",
       "kind": "source",
       "domain": 4004,
+      "status": "tool"
+    },
+    {
+      "id": "ld-micro1",
+      "name": "micro1",
+      "host": "micro1.ai",
+      "url": "https://micro1.ai/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-mindrift",
+      "name": "Mindrift",
+      "host": "mindrift.ai",
+      "url": "https://mindrift.ai/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132589,6 +134137,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-oneforma",
+      "name": "OneForma",
+      "host": "oneforma.com",
+      "url": "https://oneforma.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-ongc-tenders",
       "name": "ONGC Tenders",
       "host": "tenders.ongc.co.in",
@@ -132604,6 +134161,15 @@
       "url": "https://opencollective.com/",
       "kind": "source",
       "domain": 4002,
+      "status": "tool"
+    },
+    {
+      "id": "ld-opire",
+      "name": "Opire",
+      "host": "opire.dev",
+      "url": "https://opire.dev/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132643,6 +134209,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-personal-portfolio-site",
+      "name": "Personal portfolio site",
+      "host": "yourname.dev",
+      "url": "https://yourname.dev/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-philippines-philgeps",
       "name": "Philippines PhilGEPS",
       "host": "notices.philgeps.gov.ph",
@@ -132676,6 +134251,24 @@
       "url": "https://www.producthunt.com/makers",
       "kind": "source",
       "domain": 4001,
+      "status": "tool"
+    },
+    {
+      "id": "ld-promptbase",
+      "name": "PromptBase",
+      "host": "promptbase.com",
+      "url": "https://promptbase.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-proxify",
+      "name": "Proxify",
+      "host": "proxify.io",
+      "url": "https://proxify.io/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132733,6 +134326,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-remotasks",
+      "name": "Remotasks",
+      "host": "remotasks.com",
+      "url": "https://remotasks.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-remote-freelance",
       "name": "Remote Freelance",
       "host": "flexjobs.com",
@@ -132760,6 +134362,24 @@
       "status": "tool"
     },
     {
+      "id": "ld-revelo",
+      "name": "Revelo",
+      "host": "revelo.com",
+      "url": "https://revelo.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-rustjobs-dev",
+      "name": "rustjobs.dev",
+      "host": "rustjobs.dev",
+      "url": "https://rustjobs.dev/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-saastr",
       "name": "SaaStr",
       "host": "saastr.com",
@@ -132778,12 +134398,48 @@
       "status": "tool"
     },
     {
+      "id": "ld-sama",
+      "name": "Sama",
+      "host": "sama.com",
+      "url": "https://sama.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-scalable-path",
+      "name": "Scalable Path",
+      "host": "scalablepath.com",
+      "url": "https://scalablepath.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-semaphore",
+      "name": "Semaphore",
+      "host": "semaphoreci.com",
+      "url": "https://semaphoreci.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-sequoia-surge",
       "name": "Sequoia Surge",
       "host": "surgeahead.com",
       "url": "https://www.surgeahead.com/",
       "kind": "source",
       "domain": 4003,
+      "status": "tool"
+    },
+    {
+      "id": "ld-shaip",
+      "name": "Shaip",
+      "host": "shaip.com",
+      "url": "https://shaip.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132814,6 +134470,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-sitepoint",
+      "name": "SitePoint",
+      "host": "sitepoint.com",
+      "url": "https://sitepoint.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-skillbit",
       "name": "Skillbit",
       "host": "skillbit.in",
@@ -132832,6 +134497,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-snorkel-ai-expert-community",
+      "name": "Snorkel AI Expert Community",
+      "host": "snorkel.ai",
+      "url": "https://snorkel.ai/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-software-advice",
       "name": "Software Advice",
       "host": "softwareadvice.com",
@@ -132841,12 +134515,30 @@
       "status": "tool"
     },
     {
+      "id": "ld-solidgigs",
+      "name": "SolidGigs",
+      "host": "solidgigs.com",
+      "url": "https://solidgigs.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-sortlist",
       "name": "Sortlist",
       "host": "sortlist.com",
       "url": "https://www.sortlist.com/",
       "kind": "source",
       "domain": 4005,
+      "status": "tool"
+    },
+    {
+      "id": "ld-soul-ai",
+      "name": "Soul AI",
+      "host": "soulhq.ai",
+      "url": "https://soulhq.ai/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132895,12 +134587,57 @@
       "status": "tool"
     },
     {
+      "id": "ld-startup-jobs",
+      "name": "startup.jobs",
+      "host": "startup.jobs",
+      "url": "https://startup.jobs/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-substack",
       "name": "Substack",
       "host": "substack.com",
       "url": "https://substack.com/",
       "kind": "source",
       "domain": 4001,
+      "status": "tool"
+    },
+    {
+      "id": "ld-sulekha",
+      "name": "Sulekha",
+      "host": "sulekha.com",
+      "url": "https://sulekha.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-superannotate-sme-careers",
+      "name": "SuperAnnotate (SME Careers)",
+      "host": "superannotate.com",
+      "url": "https://superannotate.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-superprof",
+      "name": "Superprof",
+      "host": "superprof.com",
+      "url": "https://superprof.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-supersourcing",
+      "name": "Supersourcing",
+      "host": "supersourcing.com",
+      "url": "https://supersourcing.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -132913,12 +134650,30 @@
       "status": "tool"
     },
     {
+      "id": "ld-surge-ai",
+      "name": "Surge AI",
+      "host": "surgehq.ai",
+      "url": "https://surgehq.ai/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-sxsw",
       "name": "SXSW",
       "host": "sxsw.com",
       "url": "https://www.sxsw.com/",
       "kind": "source",
       "domain": 4006,
+      "status": "tool"
+    },
+    {
+      "id": "ld-talent500",
+      "name": "Talent500",
+      "host": "talent500.co",
+      "url": "https://talent500.co/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -133003,6 +134758,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-telus-digital-ai-community",
+      "name": "TELUS Digital AI Community",
+      "host": "telusdigital.com",
+      "url": "https://telusdigital.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-tender-detail",
       "name": "Tender Detail",
       "host": "tenderdetail.com",
@@ -133075,12 +134839,30 @@
       "status": "tool"
     },
     {
+      "id": "ld-terminal",
+      "name": "Terminal",
+      "host": "terminal.io",
+      "url": "https://terminal.io/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-the-manifest",
       "name": "The Manifest",
       "host": "themanifest.com",
       "url": "https://themanifest.com/",
       "kind": "source",
       "domain": 4005,
+      "status": "tool"
+    },
+    {
+      "id": "ld-third-bridge",
+      "name": "Third Bridge",
+      "host": "thirdbridge.com",
+      "url": "https://thirdbridge.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -133111,10 +134893,28 @@
       "status": "tool"
     },
     {
+      "id": "ld-toloka",
+      "name": "Toloka",
+      "host": "toloka.ai",
+      "url": "https://toloka.ai/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-topcoder",
       "name": "Topcoder",
       "host": "topcoder.com",
       "url": "https://www.topcoder.com/challenges",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-topdevelopers-co",
+      "name": "TopDevelopers.co",
+      "host": "topdevelopers.co",
+      "url": "https://topdevelopers.co/",
       "kind": "source",
       "domain": 4000,
       "status": "tool"
@@ -133192,6 +134992,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-twine",
+      "name": "Twine",
+      "host": "twine.net",
+      "url": "https://twine.net/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-twitter-spaces",
       "name": "Twitter Spaces",
       "host": "x.com",
@@ -133243,6 +135052,15 @@
       "url": "https://upcity.com/",
       "kind": "source",
       "domain": 4005,
+      "status": "tool"
+    },
+    {
+      "id": "ld-upstack",
+      "name": "Upstack",
+      "host": "upstack.co",
+      "url": "https://upstack.co/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -133318,6 +135136,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-welocalize",
+      "name": "Welocalize",
+      "host": "welocalize.com",
+      "url": "https://welocalize.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
       "id": "ld-whatsapp-communities",
       "name": "WhatsApp communities",
       "host": "whatsapp.com",
@@ -133331,6 +135158,15 @@
       "name": "Workana",
       "host": "workana.com",
       "url": "https://www.workana.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
+    },
+    {
+      "id": "ld-workgenius",
+      "name": "WorkGenius",
+      "host": "workgenius.com",
+      "url": "https://workgenius.com/",
       "kind": "source",
       "domain": 4000,
       "status": "tool"
@@ -133360,6 +135196,15 @@
       "url": "https://projects.worldbank.org/en/projects-operations/procurement",
       "kind": "source",
       "domain": 4004,
+      "status": "tool"
+    },
+    {
+      "id": "ld-x-team",
+      "name": "X-Team",
+      "host": "x-team.com",
+      "url": "https://x-team.com/",
+      "kind": "source",
+      "domain": 4000,
       "status": "tool"
     },
     {
@@ -133406,6 +135251,15 @@
       "kind": "source",
       "domain": 4003,
       "status": "pending"
+    },
+    {
+      "id": "ld-yunojuno",
+      "name": "YunoJuno",
+      "host": "yunojuno.com",
+      "url": "https://yunojuno.com/",
+      "kind": "source",
+      "domain": 4000,
+      "status": "tool"
     },
     {
       "id": "ld-zauba-corp",

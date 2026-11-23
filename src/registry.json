@@ -30,7 +30,8 @@
     "exam-prep",
     "language-learning",
     "coding-skills",
-    "research-study"
+    "research-study",
+    "smart-ai"
   ],
   "suites": [
     "full-control/slack",
