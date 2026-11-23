@@ -39,6 +39,7 @@
     "full-control/agentwork",
     "domains-scrapper/domain-engine",
     "jobs-scrapper/job-engine",
-    "jobs-scrapper/naukri"
+    "jobs-scrapper/naukri",
+    "automation-flows/notebooklm-studio"
   ]
 }

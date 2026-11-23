@@ -1,0 +1,11 @@
+{
+  "id": "notebooklm-studio",
+  "group": "automation-flows",
+  "name": "NotebookLM Studio",
+  "version": "1.0.0",
+  "icon": "📓",
+  "urlPatterns": [{ "host": "notebooklm.google.com" }],
+  "provides": ["control-page", "logs", "permissions"],
+  "permissions": ["prepare-notebooks", "open-notebooklm"],
+  "needsLogin": true
+}

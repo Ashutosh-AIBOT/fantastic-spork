@@ -27,7 +27,7 @@ describe('powers', () => {
     const r = await setup().h.powersList('card1')
     expect(r).toMatchObject({ ok: true, value: { projectId: 'card1', gated: false } })
     if (!r.ok) throw new Error()
-    expect(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders' && p.group !== 'jobs' && p.group !== 'leads' && p.group !== 'world').map((p) => p.id).sort()).toEqual(['agentwork', 'naukri', 'slack', 'teams', 'whatsapp'])
+    expect(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders' && p.group !== 'jobs' && p.group !== 'leads' && p.group !== 'world').map((p) => p.id).sort()).toEqual(['agentwork', 'naukri', 'notebooklm', 'slack', 'teams', 'whatsapp'])
     expect(r.value.powers.filter((p) => p.group === 'domains')).toHaveLength(101)
     expect(r.value.powers.filter((p) => p.group === 'world-leaders')).toHaveLength(23)
     expect(r.value.powers.filter((p) => p.group === 'jobs').map((p) => p.id)).toEqual(['jobs-ai-and-tech-career-pages', 'jobs-job-portals', 'jobs-remote-jobs', 'jobs-sarkari-jobs'])
@@ -35,7 +35,7 @@ describe('powers', () => {
     expect(r.value.powers.filter((p) => p.group === 'world')).toHaveLength(54)
     expect(new Set(r.value.powers.map((p) => p.state))).toEqual(new Set(['not-added']))
     expect(r.value.powers.find((p) => p.id === 'domain-001')).toMatchObject({ name: 'Astronomy and cosmos', group: 'domains', count: 155 })
-    expect(Object.fromEntries(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders' && p.group !== 'jobs' && p.group !== 'leads' && p.group !== 'world').map((p) => [p.id, p.group]))).toEqual({ slack: 'full-control', teams: 'full-control', whatsapp: 'full-control', agentwork: 'full-control', naukri: 'jobs-scrapper' })
+    expect(Object.fromEntries(r.value.powers.filter((p) => p.group !== 'domains' && p.group !== 'world-leaders' && p.group !== 'jobs' && p.group !== 'leads' && p.group !== 'world').map((p) => [p.id, p.group]))).toEqual({ slack: 'full-control', teams: 'full-control', whatsapp: 'full-control', agentwork: 'full-control', naukri: 'jobs-scrapper', notebooklm: 'automation-flows' })
   })
   it('switching a power on gates the card, shows the state, and tells the agents to follow', async () => {
     const { h, changed } = setup()

@@ -6,7 +6,9 @@
   "powers": {
     "allowed": [
       "full-control/*",
-      "website-scrapers/*", "domains-scrapper/*", "jobs-scrapper/*",
+      "website-scrapers/*",
+      "domains-scrapper/*",
+      "jobs-scrapper/*",
       "automation-flows/*"
     ]
   },
@@ -36,6 +38,13 @@
           "type": "link",
           "icon": "✨",
           "url": "https://chatgpt.com"
+        },
+        {
+          "id": "notebooklm",
+          "name": "NotebookLM",
+          "type": "link",
+          "icon": "📓",
+          "url": "https://notebooklm.google.com"
         }
       ]
     },
@@ -70,6 +79,13 @@
           "type": "link",
           "icon": "🎨",
           "url": "https://www.canva.com"
+        },
+        {
+          "id": "notebooklm",
+          "name": "NotebookLM",
+          "type": "link",
+          "icon": "📓",
+          "url": "https://notebooklm.google.com"
         }
       ]
     }
