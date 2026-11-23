@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { NotebookLmStudio, useStudio } from '../../src/All-Scrapping/suites-collection/automation-flows/notebooklm-studio'
+import { NotebookLmStudio, useStudio } from '../../src/All-Scrapping/suites-collection/automation-flows/notebooklm-studio/renderer'
 
 const write = vi.fn()
 beforeEach(() => { localStorage.clear(); write.mockReset(); Object.assign(navigator, { clipboard: { writeText: write } }); useStudio.setState({ projectId: '', data: { notebooks: [], jobs: [] }, selected: null }) })
