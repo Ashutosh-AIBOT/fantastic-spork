@@ -18,7 +18,7 @@ for s in "${SIZES[@]}"; do
     mkdir -p "${HICOLOR_DIR}/${s}/apps"
     cp "${PROJECT_ROOT}/build/icons/${s}.png" "${HICOLOR_DIR}/${s}/apps/cosmic.png"
     cp "${PROJECT_ROOT}/build/icons/${s}.png" "${HICOLOR_DIR}/${s}/apps/Cosmic.png"
-    cp "${PROJECT_ROOT}/build/icons/${s}.png" "${HICOLOR_DIR}/${s}/apps/slack-dashboard.png"
+    cp "${PROJECT_ROOT}/build/icons/${s}.png" "${HICOLOR_DIR}/${s}/apps/cosmic-dashboard.png"
   fi
 done
 
@@ -47,12 +47,12 @@ Terminal=false
 Type=Application
 Categories=Utility;Network;Chat;
 StartupWMClass=Cosmic
-MimeType=x-scheme-handler/cosmic;x-scheme-handler/slack-dashboard;
+MimeType=x-scheme-handler/cosmic;x-scheme-handler/cosmic-dashboard;
 EOF
 
 # Also create Cosmic.desktop alias for case-sensitive window managers
 cp "${DESKTOP_FILE}" "${DESKTOP_DIR}/Cosmic.desktop"
-cp "${DESKTOP_FILE}" "${DESKTOP_DIR}/slack-dashboard.desktop"
+cp "${DESKTOP_FILE}" "${DESKTOP_DIR}/cosmic-dashboard.desktop"
 
 chmod +x "${DESKTOP_FILE}"
 if [[ -n "${APPIMAGE_PATH}" && -f "${APPIMAGE_PATH}" ]]; then

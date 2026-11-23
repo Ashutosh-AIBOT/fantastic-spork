@@ -9,7 +9,7 @@ describe('ProfileStore', () => {
   let store: ProfileStore
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'slack-dashboard-profiles-'))
+    dir = await mkdtemp(join(tmpdir(), 'cosmic-dashboard-profiles-'))
     store = new ProfileStore({ filePath: join(dir, 'profiles.json') })
   })
 

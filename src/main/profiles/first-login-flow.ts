@@ -81,7 +81,7 @@ function bringToFront(win: BrowserWindow): void {
   win.moveTop()
 }
 
-const DONE_URL = 'slack-dashboard://chrome-login-done'
+const DONE_URL = 'cosmic-dashboard://chrome-login-done'
 
 function waitingHtml(kind: 'google' | 'slack', hasChrome: boolean, loopbackUrl?: string): string {
   const doneHref = loopbackUrl || DONE_URL

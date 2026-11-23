@@ -84,7 +84,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const rows = applyRelated({ sources, cards, applied }); const sp = splitBigCards(sources); writeFileSync(join(ROOT, 'resources/website-scraper-sources.json'), JSON.stringify(sources, null, 2) + '\n'); writeFileSync(appliedPath, JSON.stringify(applied, null, 1) + '\n'); console.log(`added ${rows} links; ${sp.moved} links moved into ${sp.created} new cards`)
   } else {
     const registry = JSON.parse(readFileSync(join(KIT, 'websites.json'), 'utf8'))
-    const dir = arg('runs', join(homedir(), '.config/slack-dashboard/website-scrapers/runs'))
+    const dir = arg('runs', join(homedir(), '.config/cosmic-dashboard/website-scrapers/runs'))
     if (!existsSync(dir)) throw new Error(`no run history at ${dir}: read the websites first`)
     const healthy = new Set(readdirSync(dir).filter((f) => { try { const l = JSON.parse(readFileSync(join(dir, f), 'utf8'))[0]; return l && l.outcome === 'ok' && l.items >= 3 } catch { return false } }).map((f) => f.replace(/\.json$/, '')))
     const cards = findRelated({ sources, registry, healthy, perCard: Number(arg('per-card', 100)), min: Number(arg('min', 0.1)) })

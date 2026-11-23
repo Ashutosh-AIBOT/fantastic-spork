@@ -44,7 +44,7 @@ export function useAppState() {
   const [adminAuthenticated, setAdminAuthenticated] = useState(false)
   const [adminConfigured, setAdminConfigured] = useState(true)
   const [adminEnvPathHint, setAdminEnvPathHint] = useState(
-    '~/Library/Application Support/slack-dashboard/.env'
+    '~/Library/Application Support/cosmic-dashboard/.env'
   )
   const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({})
   const [toast, setToastState] = useState<string | null>(null)

@@ -25,11 +25,11 @@ exports.default = async function afterPack(context) {
   minifyResources(context.appOutDir)
   if (context.electronPlatformName === 'linux') {
     const cosmicBin = join(context.appOutDir, 'Cosmic')
-    const slackBin = join(context.appOutDir, 'slack-dashboard')
-    if (fs.existsSync(cosmicBin) && !fs.existsSync(slackBin)) {
+    const cosmicDashboardBin = join(context.appOutDir, 'cosmic-dashboard')
+    if (fs.existsSync(cosmicBin) && !fs.existsSync(cosmicDashboardBin)) {
       try {
-        fs.symlinkSync('Cosmic', slackBin)
-        console.log(`[afterPack] Created compatibility symlink: ${slackBin} -> Cosmic`)
+        fs.symlinkSync('Cosmic', cosmicDashboardBin)
+        console.log(`[afterPack] Created compatibility symlink: ${cosmicDashboardBin} -> Cosmic`)
       } catch (err) {
         console.warn(`[afterPack] Could not create symlink: ${err.message}`)
       }

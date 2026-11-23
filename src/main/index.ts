@@ -91,11 +91,11 @@ if (!gotSingleInstanceLock) {
 } else {
   if (process.defaultApp) {
     if (process.argv.length >= 2) {
-      app.setAsDefaultProtocolClient('slack-dashboard', process.execPath, [join(process.argv[1])])
+      app.setAsDefaultProtocolClient('cosmic-dashboard', process.execPath, [join(process.argv[1])])
       app.setAsDefaultProtocolClient('cosmic', process.execPath, [join(process.argv[1])])
     }
   } else {
-    app.setAsDefaultProtocolClient('slack-dashboard')
+    app.setAsDefaultProtocolClient('cosmic-dashboard')
     app.setAsDefaultProtocolClient('cosmic')
   }
 
@@ -142,7 +142,7 @@ if (!gotSingleInstanceLock) {
   function handleDeepLink(url: string): void {
     try {
       const u = new URL(url)
-      if (u.protocol !== 'slack-dashboard:') return
+      if (u.protocol !== 'cosmic-dashboard:') return
       const profileId = u.hostname || u.pathname.replace(/^\//, '')
       if (!profileId) return
       const appId = (u.searchParams.get('app') as AppId | null) ?? undefined
@@ -158,7 +158,7 @@ if (!gotSingleInstanceLock) {
   }
 
   function deepLinkFromArgv(argv: string[]): string | undefined {
-    return argv.find((a) => a.startsWith('slack-dashboard://'))
+    return argv.find((a) => a.startsWith('cosmic-dashboard://'))
   }
 
   app.on('second-instance', (_event, argv) => {

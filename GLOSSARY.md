@@ -9,7 +9,7 @@ This document serves as the canonical domain vocabulary for Cosmic, aligning eng
 | **Platform Registry** | Architecture | Singleton `PlatformBackendRegistry` (`src/main/platforms/registry.ts`) mapping platform IDs (`'slack'`, `'teams'`, `'whatsapp'`) to their respective suites. |
 | **Direct API Engine** | Ingestion | Ultra-low latency (~150ms), Zero-DOM background ingestion mode. Uses session cookies (Slack), client IndexedDB `replychain` records (Teams), or internal store objects (WhatsApp). |
 | **Browser DOM Engine** | Ingestion | Headless WebContentsView fallback ingestion mode. Interacts directly with rendered DOM nodes, channel list selectors, and virtualized message rows. |
-| **Delta Store** | Storage | Persistent JSON storage for synced messages under `~/.config/slack-dashboard/dashboard/chat/`. Operates locally with Zero-Cloud transmission. |
+| **Delta Store** | Storage | Persistent JSON storage for synced messages under `~/.config/cosmic-dashboard/dashboard/chat/`. Operates locally with Zero-Cloud transmission. |
 | **Delta Cursor** | Ingestion | High-water mark timestamp (`ts`) for a channel. The sync engine queries only messages newer than this cursor. |
 | **Permission Triad** | Security | The three independent channel-level permission gates: `enabled` (listen/read), `agentWrite` (manual & AI dispatch), and `autoReply` (autonomous AI response). |
 | **Auto-Reply Policy** | AI / Automation | The 6-tier heuristic rule governing when incoming messages trigger autonomous AI replies (`none`, `all`, `smart`, `task`, `mention_dm`, `draft`). |

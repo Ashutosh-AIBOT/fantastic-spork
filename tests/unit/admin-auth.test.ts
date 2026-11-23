@@ -30,7 +30,7 @@ describe('AdminAuthController remembered session', () => {
   let prevEmail: string | undefined
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'slack-dashboard-admin-'))
+    dir = await mkdtemp(join(tmpdir(), 'cosmic-dashboard-admin-'))
     prevUser = process.env.ADMIN_USERNAME
     prevPass = process.env.ADMIN_PASSWORD
     prevEmail = process.env.ADMIN_EMAIL

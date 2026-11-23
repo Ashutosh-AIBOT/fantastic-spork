@@ -1,10 +1,10 @@
 {
-  "name": "slack-dashboard",
+  "name": "cosmic-dashboard",
   "version": "1.0.0",
-  "description": "Multi-profile Slack dashboard (Electron)",
+  "description": "Multi-profile Cosmic dashboard (Electron)",
   "desktopName": "Cosmic",
   "main": "./out/main/index.js",
-  "author": "slack-dashboard",
+  "author": "cosmic-dashboard",
   "homepage": "https://electron-vite.org",
   "engines": {
     "node": ">=20.19.0"

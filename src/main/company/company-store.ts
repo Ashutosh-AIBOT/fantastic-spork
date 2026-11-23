@@ -28,7 +28,7 @@ export class CompanyStore {
       this.filePath = options.filePath
       this.baseDir = join(this.filePath, '..')
     } else {
-      const userData = app?.getPath ? app.getPath('userData') : join(process.env.HOME || '.', '.config', 'slack-dashboard')
+      const userData = app?.getPath ? app.getPath('userData') : join(process.env.HOME || '.', '.config', 'cosmic-dashboard')
       this.baseDir = userData
       this.filePath = join(this.baseDir, 'companies.json')
     }

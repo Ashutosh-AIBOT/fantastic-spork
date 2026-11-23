@@ -137,7 +137,7 @@ export interface DashboardStoredMessage {
 ```
 
 ### 5.1 Storage Layout
-Messages are persisted under `~/.config/slack-dashboard/dashboard/chat/` as JSON deltas:
+Messages are persisted under `~/.config/cosmic-dashboard/dashboard/chat/` as JSON deltas:
 - `proj-<id>_ch_<channelId>.json`
 - In-memory LRU activity cache ensures sub-millisecond retrieval for dashboard chat UI and RAG context windows.
 

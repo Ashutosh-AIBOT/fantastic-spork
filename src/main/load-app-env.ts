@@ -25,7 +25,7 @@ export function resolveEnvFileCandidates(): string[] {
   }
 
   // Stable fallback if productName / getName diverges across builds
-  push(join(homedir(), 'Library/Application Support/slack-dashboard/.env'))
+  push(join(homedir(), 'Library/Application Support/cosmic-dashboard/.env'))
   push(join(homedir(), 'Library/Application Support/Orbit/.env'))
   push(join(homedir(), 'Library/Application Support/Workspace Dashboard/.env'))
 
@@ -56,6 +56,6 @@ export function adminEnvPathHint(): string {
   try {
     return join(app.getPath('userData'), '.env')
   } catch {
-    return join(homedir(), 'Library/Application Support/slack-dashboard/.env')
+    return join(homedir(), 'Library/Application Support/cosmic-dashboard/.env')
   }
 }
