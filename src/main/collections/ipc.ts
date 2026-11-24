@@ -14,6 +14,10 @@ import { traceHub } from '../trace'
 import { registerHubsIpc } from '../hubs/ipc'
 import { registerNaukriIpc } from '../naukri'
 import { wireCountries } from '../countries'
+import { CardTypeSqliteStore } from '../storage/card-type-sqlite-store'
+import { DomainSqliteStore } from '../storage/domain-sqlite-store'
+import { CosmosSqliteStore } from '../storage/cosmos-sqlite-store'
+import { join } from 'node:path'
 import { createSystem, wireSystem } from '../system'
 import { wireScraping } from './scraping-wire'
 import { wireAgents } from './agent-wire'
@@ -66,7 +70,13 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   const system = deps.userData ? createSystem(deps.userData) : undefined
   const sc = createScrapingHandlers(deps.monitorStore, sync, system?.cards)
   wireSystem(system, deps)
-  if (deps.userData) wireCountries(deps.userData)
+  if (deps.userData) {
+    wireCountries(deps.userData)
+    const dbPath = join(deps.userData, 'dashboard', 'cosmic-cards.db')
+    new CardTypeSqliteStore(dbPath)
+    new DomainSqliteStore(dbPath)
+    new CosmosSqliteStore(dbPath)
+  }
   handleInvoke(IpcChannels.CollectionsScrapingView, sc.view)
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)
