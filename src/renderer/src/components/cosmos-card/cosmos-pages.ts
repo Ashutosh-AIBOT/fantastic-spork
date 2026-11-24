@@ -30,12 +30,14 @@ export const VOID_INSTANCE_ROWS: readonly CosmosRow[] = [
 export const rowsForCosmosLevel = (level: CosmosLevel, entityName = 'Milky Way'): readonly CosmosRow[] => {
   if (level === 'void') return VOID_ROWS
   if (level === 'void_instance') return VOID_INSTANCE_ROWS
-  if (level === 'galaxy') {
+  if (level === 'galaxy' || level === 'arm' || level === 'system') {
+    const group = level === 'galaxy' ? 'Galaxy' : level === 'arm' ? 'Spiral Arm' : 'Star System'
+    const icon = level === 'galaxy' ? '🌌' : level === 'arm' ? '🌀' : '⭐'
     return [
-      { id: 'overview', group: 'Galaxy', title: 'Overview', icon: '🧭' },
-      { id: 'about', group: 'Info', title: `${entityName} · About`, icon: '🌌' },
+      { id: 'overview', group, title: 'Overview', icon: '🧭' },
+      { id: 'about', group: 'Info', title: `${entityName} · About`, icon },
       { id: 'health', group: 'Info', title: `${entityName} Health`, icon: '💗' },
-      { id: 'xomni', group: 'Galaxy AI', title: `${entityName} Xomni`, icon: '🤖' }
+      { id: 'xomni', group: `${group} AI`, title: `${entityName} Xomni`, icon: '🤖' }
     ]
   }
   return COSMOS_ROWS

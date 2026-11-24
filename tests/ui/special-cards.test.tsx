@@ -49,6 +49,18 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
       'Info:health:Milky Way Health',
       'Galaxy AI:xomni:Milky Way Xomni'
     ])
+    expect(rowsForCosmosLevel('arm', 'Orion Spur (Orion Arm)').map((r) => `${r.group}:${r.id}:${r.title}`)).toEqual([
+      'Spiral Arm:overview:Overview',
+      'Info:about:Orion Spur (Orion Arm) · About',
+      'Info:health:Orion Spur (Orion Arm) Health',
+      'Spiral Arm AI:xomni:Orion Spur (Orion Arm) Xomni'
+    ])
+    expect(rowsForCosmosLevel('system', 'Solar System').map((r) => `${r.group}:${r.id}:${r.title}`)).toEqual([
+      'Star System:overview:Overview',
+      'Info:about:Solar System · About',
+      'Info:health:Solar System Health',
+      'Star System AI:xomni:Solar System Xomni'
+    ])
     expect(Object.keys(COSMOS_LEVEL_META)).toEqual(['void', 'void_instance', 'galaxy', 'arm', 'system'])
   })
 

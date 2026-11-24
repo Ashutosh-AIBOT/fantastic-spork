@@ -10,7 +10,7 @@ import { IdentityCardRows } from '../components/identity-card'
 import { PlanetCardRows } from '../components/planet-card'
 import { PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
-import { galaxies } from '../../../shared/cosmos'
+import { armsOf, galaxies, systemsOf } from '../../../shared/cosmos'
 import { useCosmos } from '../lib/cosmos'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { resolveControlSource } from './platform-control'
@@ -112,8 +112,10 @@ export function SidebarContainer({
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
-  const galaxyId = useCosmos((s) => s.path.galaxy)
-  const galaxyName = galaxies().find((g) => g.id === galaxyId)?.name ?? 'Milky Way'
+  const cosmosPath = useCosmos((s) => s.path)
+  const galaxyName = galaxies().find((g) => g.id === cosmosPath.galaxy)?.name ?? 'Milky Way'
+  const armName = armsOf(cosmosPath.galaxy).find((a) => a.id === cosmosPath.arm)?.name ?? 'Orion Arm'
+  const systemName = systemsOf(cosmosPath.arm).find((s) => s.id === cosmosPath.system)?.name ?? 'Solar System'
   const sidebarTitle =
     specialKind === 'cosmos'
       ? cosmosLevel === 'void'
@@ -123,8 +125,10 @@ export function SidebarContainer({
           : cosmosLevel === 'galaxy'
             ? `Galaxy Card: ${galaxyName}`
             : cosmosLevel === 'arm'
-              ? 'Spiral Arm'
-              : 'Star System'
+              ? `Spiral Arm Card: ${armName}`
+              : systemName === 'Solar System'
+                ? 'Solar System Card'
+                : `Star System Card: ${systemName}`
       : specialKind === 'planet'
         ? 'Planet'
         : specialKind === 'place'

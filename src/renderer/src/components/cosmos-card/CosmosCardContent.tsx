@@ -47,8 +47,15 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
 
   const meta = COSMOS_LEVEL_META[level]
   const titlePrefix = level === 'system' && currentName === 'Solar System' ? 'Solar System Card' : meta.label
-  const infoScope = level === 'void' || level === 'void_instance' ? UNIVERSE : level === 'galaxy' ? path.galaxy : UNIVERSE
-  const about = hasInfo(infoScope) ? aboutPage(infoScope) : null
+  const infoScope =
+    level === 'void' || level === 'void_instance'
+      ? UNIVERSE
+      : level === 'galaxy'
+        ? path.galaxy
+        : level === 'arm'
+          ? path.arm
+          : path.system
+  const about = aboutPage(hasInfo(infoScope) ? infoScope : UNIVERSE)
 
   const childItems: Array<CosmosItem & { next: 'void_instance' | 'galaxy' | 'arm' | 'system' | 'planet'; ready?: boolean }> =
     level === 'void'
@@ -96,18 +103,22 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
 
         {activeTab === 'health' ? (
           <section style={card}>
-            <h3 style={{ margin: 0, fontSize: 17 }}>💗 {level === 'galaxy' ? `${currentName} Health` : 'Universe Health'}</h3>
+            <h3 style={{ margin: 0, fontSize: 17 }}>💗 {level === 'void' || level === 'void_instance' ? 'Universe Health' : `${currentName} Health`}</h3>
             <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>
-              {level === 'galaxy'
-                ? `Live status for ${currentName}: ${armsOf(path.galaxy).length} spiral arm(s) and ${systemsOf(path.arm).length} star system(s) in active view.`
-                : `Live status across ${galaxies().length} galaxy, ${armsOf(path.galaxy).length} spiral arm(s), and ${systemsOf(path.arm).length} star system(s) inside ${currentName}.`}
+              {level === 'system'
+                ? `Live status for ${currentName}: ${planetsOf(path.system).length} planet(s) tracked.`
+                : level === 'arm'
+                  ? `Live status for ${currentName}: ${systemsOf(path.arm).length} star system(s) tracked.`
+                  : level === 'galaxy'
+                    ? `Live status for ${currentName}: ${armsOf(path.galaxy).length} spiral arm(s) and ${systemsOf(path.arm).length} star system(s) in active view.`
+                    : `Live status across ${galaxies().length} galaxy, ${armsOf(path.galaxy).length} spiral arm(s), and ${systemsOf(path.arm).length} star system(s) inside ${currentName}.`}
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
               {[
-                { label: level === 'galaxy' ? 'Galaxy Type' : 'Void Status', value: level === 'galaxy' ? (galaxy?.type ?? 'Spiral Galaxy') : 'Active · Ready' },
-                ...(level === 'galaxy' ? [] : [{ label: 'Galaxies', value: String(galaxies().length) }]),
-                { label: 'Spiral Arms', value: String(armsOf(path.galaxy).length) },
-                { label: 'Star Systems', value: String(systemsOf(path.arm).length) }
+                { label: level === 'galaxy' ? 'Galaxy Type' : level === 'arm' ? 'Parent Galaxy' : level === 'system' ? 'Stars' : 'Void Status', value: level === 'galaxy' ? (galaxy?.type ?? 'Spiral Galaxy') : level === 'arm' ? (galaxy?.name ?? 'Milky Way') : level === 'system' ? (system?.stars?.join(', ') || 'Sun') : 'Active · Ready' },
+                ...(level === 'void' || level === 'void_instance' ? [{ label: 'Galaxies', value: String(galaxies().length) }] : []),
+                ...(level === 'void' || level === 'void_instance' || level === 'galaxy' ? [{ label: 'Spiral Arms', value: String(armsOf(path.galaxy).length) }] : []),
+                ...(level !== 'system' ? [{ label: 'Star Systems', value: String(systemsOf(path.arm).length) }] : [{ label: 'Planets', value: String(planetsOf(path.system).length) }])
               ].map((h) => (
                 <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{h.value}</div>
