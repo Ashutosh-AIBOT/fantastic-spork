@@ -5,6 +5,7 @@ import React from 'react'
 import type { Company } from '../../../shared/company-contract'
 import type { DashboardProject, ProfileHub } from '../../../shared/dashboard-contract'
 import type { Profile } from '../../../shared/types'
+import { isProfileHomeId } from '../../../shared/profile-home'
 import { AuthChromePane, type AuthChromePhase } from '../components/AuthChromePane'
 import { CompanyObservabilityView } from '../components/observability/CompanyObservabilityView'
 import { ProfileHubView } from '../components/hubs/ProfileHubView'
@@ -81,6 +82,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   hubsPage
 }) => {
   const systemWorld = useWorld((s) => s.world === 'system')
+  const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
+  const isProfileHome = isProfileHomeId(cosmicSelectedCardId)
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
       {browserAuthBusy && authPhase ? (
@@ -125,6 +128,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
             useDashboardStore.getState().openDashboard()
           }}
         />
+      ) : isProfileHome || (showCosmicCard && topbarMode === 'card') ? (
+        <CosmicWorkspaceView sidebarLook={sidebarLook} />
       ) : topbarMode === 'browser' ? (
         isNewTab && homeStart ? (
           <HomeMessage />

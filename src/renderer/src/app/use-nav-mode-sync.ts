@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { isProfileHomeId } from '../../../shared/profile-home'
+import { useDashboardStore } from '../hooks/useDashboard'
 import { useHomeView } from '../lib/cosmos'
 
 interface Hooks {
@@ -10,7 +12,7 @@ interface Hooks {
   setTopbarMode: (mode: 'card' | 'browser') => void
 }
 
-/** Moves the app between Home (browser tabs only) and Company (cards) when the mode changes, and once at start if Home was saved. */
+/** Moves the app between Home and Company (cards) when the mode changes, and once at start if Home was saved. */
 export function useNavModeSync(h: Hooks): void {
   const mode = useHomeView() ? 'home' : 'company'
   const started = useRef(false)
@@ -21,8 +23,19 @@ export function useNavModeSync(h: Hooks): void {
     started.current = true
     if (first && mode === 'company') return
     const a = latest.current
-    if (mode === 'home') a.handleSelectTab(a.activeTabId)
-    else if (a.activeCardId) a.handleSelectProjectFromNavbar(a.activeCardId)
-    else a.setTopbarMode('card')
+    const selectedCard = useDashboardStore.getState().cosmicSelectedCardId
+    const isProfileHome = isProfileHomeId(a.activeCardId) || isProfileHomeId(selectedCard)
+    if (mode === 'home') {
+      if (isProfileHome) {
+        a.setTopbarMode('card')
+        if (selectedCard) a.handleSelectProjectFromNavbar(selectedCard)
+      } else {
+        a.handleSelectTab(a.activeTabId)
+      }
+    } else if (a.activeCardId) {
+      a.handleSelectProjectFromNavbar(a.activeCardId)
+    } else {
+      a.setTopbarMode('card')
+    }
   }, [mode])
 }
