@@ -53,7 +53,8 @@ export function useShowsPeople(): boolean {
 export function useHomeView(): boolean {
   const shows = useShowsPeople()
   const mode = useNavMode((s) => s.mode)
-  return !shows || mode === 'home'
+  const profileHome = useObservatory((s) => s.view === 'voidplans') // Home in Voids Plans is the person's Profile Home card, drawn with the full card screen
+  return !shows || (mode === 'home' && !profileHome)
 }
 
 /** The title of the start tab in the Home view: Create account when a new person is expected, Home where people live, Coming soon anywhere else. */
