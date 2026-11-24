@@ -62,12 +62,13 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             : planetsOf(path.system).map((p) => ({ ...p, next: 'planet' as const }))
 
   if (activeTab === 'xomni') {
+    const aiTitle = level === 'void' ? 'Void AI' : `${currentName} Xomni`
     return (
       <CardXomniView
         testId={`cosmos-xomni-${level}`}
         scope="planet"
         id={path.planet}
-        title={`${currentName} Xomni`}
+        title={aiTitle}
         hint={`Ask about ${currentName} and everything inside it.`}
         suggestions={[`What is inside ${currentName}?`, 'Summarize all worlds and systems here']}
       />
@@ -89,11 +90,31 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             </p>
           </div>
           <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid rgba(${meta.accent}, 0.5)`, background: `rgba(${meta.accent}, 0.22)`, color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
-            🤖 Open {currentName} Xomni
+            🤖 Open {level === 'void' ? 'Void AI' : `${currentName} Xomni`}
           </button>
         </header>
 
-        {activeTab === 'details' && about ? (
+        {activeTab === 'health' ? (
+          <section style={card}>
+            <h3 style={{ margin: 0, fontSize: 17 }}>💗 Universe Health</h3>
+            <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>
+              Live status across {galaxies().length} galaxy, {armsOf(path.galaxy).length} spiral arm(s), and {systemsOf(path.arm).length} star system(s) inside {currentName}.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+              {[
+                { label: 'Void Status', value: 'Active · Ready' },
+                { label: 'Galaxies', value: String(galaxies().length) },
+                { label: 'Spiral Arms', value: String(armsOf(path.galaxy).length) },
+                { label: 'Star Systems', value: String(systemsOf(path.arm).length) }
+              ].map((h) => (
+                <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{h.value}</div>
+                  <div style={{ fontSize: 12, color: muted }}>{h.label}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : (activeTab === 'details' || activeTab === 'about') && about ? (
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>{about.title}</h3>
             {about.summary.map((line, i) => <p key={i} style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>{line}</p>)}

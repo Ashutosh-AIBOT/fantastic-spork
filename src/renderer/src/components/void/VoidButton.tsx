@@ -11,7 +11,6 @@ export function VoidButton(): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
   const isVoidCardOpen = pageOpen || (specialKind === 'cosmos' && cosmosLevel === 'void')
-  const isVoid01Open = specialKind === 'cosmos' && cosmosLevel === 'void_instance'
   const label = isVoidCardOpen ? 'The Void' : (VOIDS.find((v) => v.id === current)?.name ?? 'Void 01')
 
   const openVoidCard = (level: 'void' | 'void_instance'): void => {
@@ -29,9 +28,6 @@ export function VoidButton(): React.JSX.Element {
         <div className="cosmic-navbar-dropdown-menu" role="menu">
           <DropdownItem radio={false} selected={isVoidCardOpen} testId="void-absolute" onSelect={() => openVoidCard('void')}>
             <VoidMark size={16} /> The Void <small style={{ opacity: 0.6 }}>· Void Card</small>
-          </DropdownItem>
-          <DropdownItem radio={false} selected={isVoid01Open} testId="void01-card-open" onSelect={() => openVoidCard('void_instance')}>
-            ◉ Void 01 Card <small style={{ opacity: 0.6 }}>· Galaxies & Structure</small>
           </DropdownItem>
           <div className="cosmic-navbar-dropdown-header">Voids</div>
           {VOIDS.map((v) => (

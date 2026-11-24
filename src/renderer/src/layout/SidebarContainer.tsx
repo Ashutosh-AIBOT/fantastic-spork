@@ -109,6 +109,27 @@ export function SidebarContainer({
   snapshot
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
+  const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
+  const sidebarTitle =
+    specialKind === 'cosmos'
+      ? cosmosLevel === 'void'
+        ? 'The Void'
+        : cosmosLevel === 'void_instance'
+          ? 'Void 01'
+          : cosmosLevel === 'galaxy'
+            ? 'Galaxy'
+            : cosmosLevel === 'arm'
+              ? 'Spiral Arm'
+              : 'Star System'
+      : specialKind === 'planet'
+        ? 'Planet'
+        : specialKind === 'place'
+          ? 'Earth'
+          : specialKind === 'identity'
+            ? 'Identity'
+            : specialKind === 'workspace'
+              ? 'Working Space'
+              : 'Projects & Workspaces'
   return (
     <>
       <div
@@ -123,7 +144,7 @@ export function SidebarContainer({
           <div className="flex flex-col w-full h-full overflow-hidden">
             <div className="flex items-center justify-between px-3 pt-2 pb-1.5 border-b border-[#1f2233]/60 bg-[#101118] shrink-0">
               <span className="text-xs font-semibold text-gray-300 tracking-wide select-none">
-                Projects & Workspaces
+                {sidebarTitle}
               </span>
               <div className="flex items-center gap-1">
                 <button

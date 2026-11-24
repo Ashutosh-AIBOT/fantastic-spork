@@ -32,7 +32,21 @@ function Level({ label, items, value, onPick, locked, info }: { label: Label; it
       icon={shown?.icon ?? cur.icon ?? ICON[label]} label={shown?.short ?? cur.name} badge={shown ? null : you(cur)}>
       {(close) => (
         <>
-          {info && hasInfo(info) ? <InfoSection scope={info} level={LEVEL[label]} close={close} /> : null}
+          {label !== 'Galaxy' && info && hasInfo(info) ? <InfoSection scope={info} level={LEVEL[label]} close={close} /> : null}
+          {!locked && label === 'Galaxy' ? (
+            <DropdownItem
+              testId="cosmos-card-open-void01"
+              radio={false}
+              onSelect={() => {
+                void window.api?.profiles?.setEmbedVisible?.(false)
+                void window.api?.profiles?.clearCardSlackEmbed?.()
+                useSpecialCardUi.getState().openCosmosCard('void_instance', 'overview')
+                close()
+              }}
+            >
+              ◉ Void 01 Card
+            </DropdownItem>
+          ) : null}
           {!locked && cardLevel ? (
             <DropdownItem
               testId={`cosmos-card-open-${cardLevel}`}

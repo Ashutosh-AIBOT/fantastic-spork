@@ -4,7 +4,7 @@ import { WORKSPACE_BASE_ROWS, WorkspaceCardContent, WorkspaceCardRows } from '..
 import { IDENTITY_BASE_ROWS, IdentityCardContent, IdentityCardRows } from '../../src/renderer/src/components/identity-card'
 import { PLANET_ROWS, PlanetCardContent, PlanetCardRows } from '../../src/renderer/src/components/planet-card'
 import { PLACE_META, PlaceCardContent, PlaceCardRows } from '../../src/renderer/src/components/place-card'
-import { COSMOS_ROWS, COSMOS_LEVEL_META, CosmosCardContent, CosmosCardRows } from '../../src/renderer/src/components/cosmos-card'
+import { COSMOS_ROWS, COSMOS_LEVEL_META, rowsForCosmosLevel, CosmosCardContent, CosmosCardRows } from '../../src/renderer/src/components/cosmos-card'
 import { CardXomniView } from '../../src/renderer/src/components/cards/CardShell'
 
 describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
@@ -41,6 +41,8 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     expect(PLANET_ROWS.map((r) => r.id)).toEqual(['dashboard', 'growth', 'about', 'xomni', 'identities'])
     expect(PLACE_META.map((p) => p.id)).toEqual(['people', 'system', 'xomni', 'business', 'voidplans', 'starbusiness', 'plans63'])
     expect(COSMOS_ROWS.map((r) => r.id)).toEqual(['overview', 'details', 'xomni'])
+    expect(rowsForCosmosLevel('void').map((r) => `${r.group}:${r.id}`)).toEqual(['The Void:overview', 'Info:about', 'Info:details', 'Void AI:xomni'])
+    expect(rowsForCosmosLevel('void_instance').map((r) => `${r.group}:${r.id}`)).toEqual(['Void 01:overview', 'Info:about', 'Info:health', 'Void 01 AI:xomni'])
     expect(Object.keys(COSMOS_LEVEL_META)).toEqual(['void', 'void_instance', 'galaxy', 'arm', 'system'])
   })
 

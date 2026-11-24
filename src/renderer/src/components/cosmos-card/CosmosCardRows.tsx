@@ -3,7 +3,7 @@ import { armsOf, galaxies, planetsOf, systemsOf } from '../../../../shared/cosmo
 import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { VOIDS, useVoidUi } from '../../lib/void-ui'
-import { COSMOS_ROWS } from './cosmos-pages'
+import { rowsForCosmosLevel } from './cosmos-pages'
 
 const groupBtnStyle: React.CSSProperties = {
   display: 'flex',
@@ -46,7 +46,8 @@ export function CosmosCardRows(): React.JSX.Element {
             : planetsOf(path.system).map((p) => ({ id: p.id, name: p.name, icon: p.icon ?? '🪐', next: 'planet' as const, ready: true }))
 
   const childTitle = level === 'void' ? 'Voids' : level === 'void_instance' ? 'Galaxies' : level === 'galaxy' ? 'Spiral Arms' : level === 'arm' ? 'Star Systems' : 'Planets'
-  const groups = [...new Set(COSMOS_ROWS.map((r) => r.group))]
+  const rows = rowsForCosmosLevel(level)
+  const groups = [...new Set(rows.map((r) => r.group))]
   const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
 
   return (
@@ -61,7 +62,7 @@ export function CosmosCardRows(): React.JSX.Element {
             </button>
             {isOpen ? (
               <div style={{ display: 'grid', gap: 1 }}>
-                {COSMOS_ROWS.filter((r) => r.group === g).map((r) => (
+                {rows.filter((r) => r.group === g).map((r) => (
                   <button
                     key={r.id}
                     type="button"

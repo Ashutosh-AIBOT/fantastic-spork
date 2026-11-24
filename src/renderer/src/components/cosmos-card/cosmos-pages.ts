@@ -13,6 +13,23 @@ export const COSMOS_ROWS: readonly CosmosRow[] = [
   { id: 'xomni', group: 'Smart AI', title: 'Cosmos Xomni', icon: '🤖' }
 ]
 
+export const VOID_ROWS: readonly CosmosRow[] = [
+  { id: 'overview', group: 'The Void', title: 'Overview', icon: '🧭' },
+  { id: 'about', group: 'Info', title: 'About', icon: '📖' },
+  { id: 'details', group: 'Info', title: 'Info', icon: 'ℹ️' },
+  { id: 'xomni', group: 'Void AI', title: 'Void AI', icon: '🤖' }
+]
+
+export const VOID_INSTANCE_ROWS: readonly CosmosRow[] = [
+  { id: 'overview', group: 'Void 01', title: 'Overview', icon: '🧭' },
+  { id: 'about', group: 'Info', title: 'Cosmos · Universe · About', icon: '🌌' },
+  { id: 'health', group: 'Info', title: 'Universe Health', icon: '💗' },
+  { id: 'xomni', group: 'Void 01 AI', title: 'Void 01 Xomni', icon: '🤖' }
+]
+
+export const rowsForCosmosLevel = (level: CosmosLevel): readonly CosmosRow[] =>
+  level === 'void' ? VOID_ROWS : level === 'void_instance' ? VOID_INSTANCE_ROWS : COSMOS_ROWS
+
 export const COSMOS_LEVEL_META: Record<CosmosLevel, { icon: string; label: string; accent: string }> = {
   void: { icon: '◉', label: 'Void Card', accent: '168, 85, 247' },
   void_instance: { icon: '◉', label: 'Void 01 Card', accent: '139, 92, 246' },
