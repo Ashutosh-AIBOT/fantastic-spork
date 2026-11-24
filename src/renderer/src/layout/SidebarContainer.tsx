@@ -7,6 +7,8 @@ import type { ProfileDeleteTarget } from '../../../cards-collection/freelancer/r
 import { ProfileSidebar } from '../components/ProfileSidebar'
 import { WorkspaceCardRows } from '../components/workspace-card'
 import { IdentityCardRows } from '../components/identity-card'
+import { PlanetCardRows } from '../components/planet-card'
+import { PlaceCardRows } from '../components/place-card'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
@@ -138,7 +140,7 @@ export function SidebarContainer({
               </div>
             </div>
             <div className="sidebar-panel-body">
-              {specialKind === 'workspace' ? <WorkspaceCardRows /> : specialKind === 'identity' ? <IdentityCardRows /> : (
+              {specialKind === 'workspace' ? <WorkspaceCardRows /> : specialKind === 'identity' ? <IdentityCardRows /> : specialKind === 'planet' ? <PlanetCardRows /> : specialKind === 'place' ? <PlaceCardRows /> : (
               <ProfileSidebar
                 dashboardSlot={<DashboardRail />}
                 profiles={companyProfiles}

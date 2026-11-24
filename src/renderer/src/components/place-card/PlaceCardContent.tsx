@@ -1,0 +1,97 @@
+import React, { useMemo } from 'react'
+import { VOIDS_PEOPLE } from '../../../../voidsplan'
+import { useDashboardStore } from '../../hooks/useDashboard'
+import { useCosmos } from '../../lib/cosmos'
+import { usePeople } from '../../lib/people'
+import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { ScopeAgentChat } from '../agents'
+import { card, muted } from '../smart-ai/person/ui'
+import { placeMetaOf } from './place-pages'
+
+const EMPTY_ITEMS: never[] = []
+
+/** Main content router for the 7 dedicated Observatory Place Cards (zero hardcoded user accounts). */
+export function PlaceCardContent(): React.JSX.Element {
+  const placeId = useSpecialCardUi((s) => s.placeId)
+  const activeTab = useSpecialCardUi((s) => s.activeTab)
+  const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const openIdentityCard = useSpecialCardUi((s) => s.openIdentityCard)
+
+  const planet = useCosmos((s) => s.path.planet)
+  const allPeople = usePeople((s) => s.people)
+  const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
+  const meta = placeMetaOf(placeId)
+
+  const dynamicIdentities = useMemo(() => {
+    if (placeId === 'voidplans') {
+      return VOIDS_PEOPLE.map((vp) => ({ id: vp.id, name: vp.name }))
+    }
+    return allPeople.filter((p) => p.planetId === planet).map((p) => ({ id: p.id, name: p.name }))
+  }, [placeId, allPeople, planet])
+
+  const userCards = useMemo(
+    () => entries.map((e) => e.project).filter((p) => p.workflowStatus !== 'completed' && p.workflowStatus !== 'removed'),
+    [entries]
+  )
+
+  if (activeTab === 'xomni') {
+    return (
+      <div data-testid={`place-xomni-${placeId}`} style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
+        <ScopeAgentChat
+          scope="planet"
+          id={planet}
+          title={`${meta.name} Xomni`}
+          hint={meta.description}
+          suggestions={[`Summarize ${meta.name}`, 'What identities and cards exist here?']}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <section className="ws-content is-bare" data-testid={`place-card-page-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+      <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
+        <header style={{ ...card, background: `linear-gradient(135deg, rgba(${meta.accent}, 0.16), rgba(15,23,42,0.9))`, border: `1px solid rgba(${meta.accent}, 0.35)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+          <div>
+            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>{meta.icon} {meta.name}</h1>
+            <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>{meta.description}</p>
+          </div>
+          <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid rgba(${meta.accent}, 0.5)`, background: `rgba(${meta.accent}, 0.22)`, color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            🤖 Open {meta.name} Xomni
+          </button>
+        </header>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+          <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{dynamicIdentities.length}</div></div>
+          <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Loaded Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{userCards.length}</div></div>
+        </div>
+
+        <section style={card}>
+          <h3 style={{ margin: 0, fontSize: 17 }}>Identities & Accounts ({dynamicIdentities.length})</h3>
+          {dynamicIdentities.length === 0 ? (
+            <p style={{ color: muted, margin: 0 }}>No user accounts created here yet.</p>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+              {dynamicIdentities.map((idItem) => (
+                <div key={idItem.id} style={{ padding: 14, borderRadius: 10, background: 'rgba(15,23,42,0.78)', border: `1px solid rgba(${meta.accent}, 0.3)`, display: 'grid', gap: 8 }}>
+                  <strong style={{ fontSize: 15, color: '#f8fafc' }}>👤 {idItem.name}</strong>
+                  <div style={{ fontSize: 11.5, color: muted }}>{idItem.id}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      usePeople.getState().pick(idItem.id)
+                      openIdentityCard('overview')
+                    }}
+                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                  >
+                    Open Identity Card →
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </section>
+  )
+}

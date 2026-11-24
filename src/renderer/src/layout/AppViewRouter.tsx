@@ -18,6 +18,8 @@ import { CosmicWorkspaceView } from '../../../cards-collection/freelancer/render
 import { DashboardView } from '../../../cards-collection/freelancer/renderer'
 import { WorkspaceCardContent } from '../components/workspace-card'
 import { IdentityCardContent } from '../components/identity-card'
+import { PlanetCardContent } from '../components/planet-card'
+import { PlaceCardContent } from '../components/place-card'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 
@@ -136,6 +138,10 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         <WorkspaceCardContent activeCompany={activeCompany} />
       ) : specialKind === 'identity' ? (
         <IdentityCardContent />
+      ) : specialKind === 'planet' ? (
+        <PlanetCardContent />
+      ) : specialKind === 'place' ? (
+        <PlaceCardContent />
       ) : isProfileHome || (showCosmicCard && topbarMode === 'card') ? (
         <CosmicWorkspaceView sidebarLook={sidebarLook} />
       ) : topbarMode === 'browser' ? (
