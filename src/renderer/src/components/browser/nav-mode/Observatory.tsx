@@ -37,7 +37,7 @@ export function Observatory(): React.JSX.Element | null {
 
   const active =
     specialKind === 'planet'
-      ? { id: view, icon: '🪐', name: `${current.name} Card` }
+      ? { id: view, icon: '🪐', name: `Planet Card: ${current.name}` }
       : specialKind === 'place'
         ? PLACES.find((p) => p.id === specialPlace) ?? PLACES[0]!
         : xomni
@@ -102,7 +102,7 @@ export function Observatory(): React.JSX.Element | null {
                 close()
               }}
             >
-              🪐 {current.name} Card
+              🪐 Planet Card: {current.name}
             </DropdownItem>
             {INFO.map((p) => item(p, close))}
             <DropdownItem
@@ -118,18 +118,6 @@ export function Observatory(): React.JSX.Element | null {
             </DropdownItem>
           </div>
           <div className="cosmic-navbar-dropdown-header">{current.name}</div>
-          <DropdownItem
-            testId="observatory-place-card"
-            selected={specialKind === 'place'}
-            onSelect={() => {
-              void window.api?.profiles?.setEmbedVisible?.(false)
-              void window.api?.profiles?.clearCardSlackEmbed?.()
-              useSpecialCardUi.getState().openPlaceCard(view, 'overview')
-              close()
-            }}
-          >
-            🗂️ Open Place Card
-          </DropdownItem>
           {PLACES.map((p) => item(p, close))}
         </>
       )}

@@ -3,10 +3,11 @@ import { planetsOf } from '../../../../shared/cosmos'
 import type { Company } from '../../../../shared/company-contract'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useProfileStore } from '../../hooks/useProfiles'
-import { useCosmos } from '../../lib/cosmos'
+import { useCosmos, type ObservatoryView } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { ScopeAgentChat } from '../agents'
+import { PlaceCardContent } from '../place-card'
 import { PlanetDashboardPage } from './PlanetDashboardPage'
 import { PlanetAboutPage, PlanetGrowthPage, PlanetIdentitiesPage } from './PlanetInfoPages'
 
@@ -32,7 +33,11 @@ export function PlanetCardContent(): React.JSX.Element {
   )
 
   if (activeTab === 'xomni') {
-    return (
+    if (activeTab.startsWith('place:')) {
+    return <PlaceCardContent overridePlaceId={activeTab.slice('place:'.length) as ObservatoryView} />
+  }
+
+  return (
       <div data-testid="planet-card-xomni" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
         <ScopeAgentChat
           scope="planet"
@@ -43,6 +48,10 @@ export function PlanetCardContent(): React.JSX.Element {
         />
       </div>
     )
+  }
+
+  if (activeTab.startsWith('place:')) {
+    return <PlaceCardContent overridePlaceId={activeTab.slice('place:'.length) as ObservatoryView} />
   }
 
   return (

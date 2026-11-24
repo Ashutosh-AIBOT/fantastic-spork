@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import { VOIDS_PEOPLE } from '../../../../voidsplan'
 import { useDashboardStore } from '../../hooks/useDashboard'
+import type { ObservatoryView } from '../../lib/cosmos'
 import { useCosmos } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
@@ -11,8 +12,9 @@ import { placeMetaOf } from './place-pages'
 const EMPTY_ITEMS: never[] = []
 
 /** Main content router for the 7 dedicated Observatory Place Cards (zero hardcoded user accounts). */
-export function PlaceCardContent(): React.JSX.Element {
-  const placeId = useSpecialCardUi((s) => s.placeId)
+export function PlaceCardContent({ overridePlaceId }: { overridePlaceId?: ObservatoryView } = {}): React.JSX.Element {
+  const storePlaceId = useSpecialCardUi((s) => s.placeId)
+  const placeId = overridePlaceId ?? storePlaceId
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const openIdentityCard = useSpecialCardUi((s) => s.openIdentityCard)

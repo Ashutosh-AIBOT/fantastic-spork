@@ -1,5 +1,8 @@
 import React, { useState } from 'react'
+import { planetsOf } from '../../../../shared/cosmos'
+import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { PLACE_META } from '../place-card/place-pages'
 import { PLANET_ROWS } from './planet-pages'
 
 const groupBtnStyle: React.CSSProperties = {
@@ -20,12 +23,15 @@ const groupBtnStyle: React.CSSProperties = {
   textAlign: 'left'
 }
 
-/** Collapsible sidebar rows for the dedicated Planet Card. */
+/** Collapsible sidebar rows for the dedicated Planet Card, including all 7 Places on the planet. */
 export function PlanetCardRows(): React.JSX.Element {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const { system, planet } = useCosmos((s) => s.path)
+  const planetName = planetsOf(system).find((p) => p.id === planet)?.name ?? 'Earth'
   const groups = [...new Set(PLANET_ROWS.map((r) => r.group))]
+  const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
 
   return (
     <div data-testid="planet-card-rows" style={{ display: 'grid', gap: 6, padding: '8px 10px' }}>
@@ -33,7 +39,7 @@ export function PlanetCardRows(): React.JSX.Element {
         const isOpen = !collapsed[g]
         return (
           <div key={g} style={{ display: 'grid', gap: 2 }}>
-            <button type="button" onClick={() => setCollapsed((p) => ({ ...p, [g]: !p[g] }))} aria-expanded={isOpen} style={groupBtnStyle}>
+            <button type="button" onClick={() => toggle(g)} aria-expanded={isOpen} style={groupBtnStyle}>
               <span>{g}</span>
               <span aria-hidden>{isOpen ? '▾' : '▸'}</span>
             </button>
@@ -56,6 +62,32 @@ export function PlanetCardRows(): React.JSX.Element {
           </div>
         )
       })}
+
+      <div style={{ display: 'grid', gap: 2 }}>
+        <button type="button" onClick={() => toggle('Places')} aria-expanded={!collapsed['Places']} style={groupBtnStyle}>
+          <span>{planetName} Places ({PLACE_META.length})</span>
+          <span aria-hidden>{collapsed['Places'] ? '▸' : '▾'}</span>
+        </button>
+        {!collapsed['Places'] ? (
+          <div style={{ display: 'grid', gap: 1 }}>
+            {PLACE_META.map((p) => {
+              const key = `place:${p.id}`
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  data-testid={`planet-place-${p.id}`}
+                  className={`basic-project-tab-btn${activeTab === key ? ' is-active' : ''}`}
+                  onClick={() => setTab(key)}
+                >
+                  <span style={{ fontSize: 13 }} aria-hidden>{p.icon}</span>
+                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                </button>
+              )
+            })}
+          </div>
+        ) : null}
+      </div>
     </div>
   )
 }

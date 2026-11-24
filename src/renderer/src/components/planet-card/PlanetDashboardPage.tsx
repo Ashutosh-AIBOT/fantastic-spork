@@ -26,7 +26,7 @@ export function PlanetDashboardPage({
     <div data-testid="planet-dashboard-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
       <header style={{ ...card, background: 'linear-gradient(135deg, rgba(14,165,233,0.18), rgba(15,23,42,0.9))', border: '1px solid rgba(14,165,233,0.38)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🪐 {planetName} · Planet Card</h1>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🪐 Planet Card: {planetName}</h1>
           <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
             {facts?.stats[0] ? `${facts.stats[0].label}: ${facts.stats[0].value} · ` : ''}Live telemetry, growth, and all Earthly Being identities on {planetName}.
           </p>
