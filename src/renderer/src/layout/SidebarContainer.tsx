@@ -5,6 +5,9 @@ import type { AppSettings } from '../../../shared/ipc-contract'
 import type { DashboardProject, ProjectSource } from '../../../shared/dashboard-contract'
 import type { ProfileDeleteTarget } from '../../../cards-collection/freelancer/renderer'
 import { ProfileSidebar } from '../components/ProfileSidebar'
+import { WorkspaceCardRows } from '../components/workspace-card'
+import { IdentityCardRows } from '../components/identity-card'
+import { useSpecialCardUi } from '../lib/special-card-ui'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
 import { XomniLogo } from '../components/XomniLogo'
@@ -102,6 +105,7 @@ export function SidebarContainer({
   handleSidebarResizeStart,
   snapshot
 }: SidebarContainerProps): React.JSX.Element {
+  const specialKind = useSpecialCardUi((s) => s.activeKind)
   return (
     <>
       <div
@@ -128,21 +132,13 @@ export function SidebarContainer({
                 >
                   <XomniLogo size={18} />
                 </button>
-                <button
-                  type="button"
-                  className="sidebar-rail-btn hover:text-white"
-                  onClick={() => setSidebarCollapsed(true)}
-                  title={`Collapse Sidebar (${modKey()}B)`}
-                  aria-label="Collapse Sidebar"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <line x1="9" y1="3" x2="9" y2="21" />
-                  </svg>
+                <button type="button" className="sidebar-rail-btn hover:text-white" onClick={() => setSidebarCollapsed(true)} title={`Collapse Sidebar (${modKey()}B)`} aria-label="Collapse Sidebar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" /></svg>
                 </button>
               </div>
             </div>
             <div className="sidebar-panel-body">
+              {specialKind === 'workspace' ? <WorkspaceCardRows /> : specialKind === 'identity' ? <IdentityCardRows /> : (
               <ProfileSidebar
                 dashboardSlot={<DashboardRail />}
                 profiles={companyProfiles}
@@ -243,6 +239,7 @@ export function SidebarContainer({
                 }}
                 onToast={setToast}
               />
+              )}
             </div>
           </div>
         ) : (

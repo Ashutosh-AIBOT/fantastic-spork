@@ -16,6 +16,9 @@ import { SlackViewport } from '../../../All-Scrapping/suites-collection/full-con
 import { ObserverView } from '../../../cards-collection/freelancer/renderer'
 import { CosmicWorkspaceView } from '../../../cards-collection/freelancer/renderer'
 import { DashboardView } from '../../../cards-collection/freelancer/renderer'
+import { WorkspaceCardContent } from '../components/workspace-card'
+import { IdentityCardContent } from '../components/identity-card'
+import { useSpecialCardUi } from '../lib/special-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 
 export interface AppViewRouterProps {
@@ -82,6 +85,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   hubsPage
 }) => {
   const systemWorld = useWorld((s) => s.world === 'system')
+  const specialKind = useSpecialCardUi((s) => s.activeKind)
   const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
   const isProfileHome = isProfileHomeId(cosmicSelectedCardId)
   return (
@@ -128,6 +132,10 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
             useDashboardStore.getState().openDashboard()
           }}
         />
+      ) : specialKind === 'workspace' ? (
+        <WorkspaceCardContent activeCompany={activeCompany} />
+      ) : specialKind === 'identity' ? (
+        <IdentityCardContent />
       ) : isProfileHome || (showCosmicCard && topbarMode === 'card') ? (
         <CosmicWorkspaceView sidebarLook={sidebarLook} />
       ) : topbarMode === 'browser' ? (
