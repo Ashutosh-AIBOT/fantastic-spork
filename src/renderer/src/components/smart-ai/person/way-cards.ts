@@ -63,6 +63,17 @@ export function defaultCardTypeForWay(wayId: string): ProjectCardType {
   return DEFAULT_ADD_TYPE[wayId] ?? 'freelance'
 }
 
+/** Returns all non-system, active project cards belonging to the given person. */
+export function personCards(projects: readonly DashboardProject[], personId: string): DashboardProject[] {
+  const slug = resolvePersonSlug(personId)
+  return projects.filter((p) => {
+    if (p.workflowStatus === 'completed' || p.workflowStatus === 'removed') return false
+    const cardType: ProjectCardType = p.cardType ?? 'freelance'
+    if (cardType === 'smart_ai' || cardType === 'domain_scraper') return false
+    return belongsToPerson(p, slug)
+  })
+}
+
 /** Returns only the project cards belonging to the person and matching the given Way to Earn. */
 export function cardsForWay(
   projects: readonly DashboardProject[],
@@ -71,16 +82,7 @@ export function cardsForWay(
 ): WayCardsResult {
   const allowedTypes = WAY_CARD_TYPES[wayId] ?? []
   const allowedSet = new Set<ProjectCardType>(allowedTypes)
-  const slug = resolvePersonSlug(personId)
-
-  const matchingCards = projects.filter((p) => {
-    if (p.workflowStatus === 'completed' || p.workflowStatus === 'removed') return false
-    const cardType: ProjectCardType = p.cardType ?? 'freelance'
-    if (cardType === 'smart_ai' || cardType === 'domain_scraper') return false
-    if (!allowedSet.has(cardType)) return false
-    return belongsToPerson(p, slug)
-  })
-
+  const matchingCards = personCards(projects, personId).filter((p) => allowedSet.has(p.cardType ?? 'freelance'))
   const relatedTypes = CARD_TYPES.filter((t) => !t.system && allowedSet.has(t.id))
   return { matchingCards, relatedTypes }
 }
