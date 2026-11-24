@@ -26,6 +26,7 @@ export interface CustomLinkManagerContext {
   isEmbedHidden: () => boolean
   noteActivity: () => void
   resetLastEmittedThemeKey: () => void
+  logTabActivity?: (entry: { profileId: string; projectId?: string; linkId?: string; url: string; action: string }) => void
 }
 
 export class CustomLinkManager {
@@ -41,6 +42,7 @@ export class CustomLinkManager {
     projectId?: string
   ): Promise<void> {
     const key = customLinkKey(profileId, linkId)
+    this.ctx.logTabActivity?.({ profileId, projectId, linkId, url, action: 'activate' })
     const partition = projectId ? partitionForCardWeb(projectId) : `persist:profile-${profileId}-link-${linkId}`
     applyChromeSessionTweaks(partition)
 
@@ -112,6 +114,7 @@ export class CustomLinkManager {
     const key = customLinkKey(profileId, linkId)
     const view = this.ctx.getView(key)
     if (view && !view.webContents.isDestroyed()) {
+      this.ctx.logTabActivity?.({ profileId, linkId, url: view.webContents.getURL() || '', action: 'reload' })
       view.webContents.reload()
       log.info('custom link view reloaded', { profileId, linkId })
     }
@@ -125,6 +128,7 @@ export class CustomLinkManager {
         mainWindow.contentView.removeChildView(view)
       }
       if (!view.webContents.isDestroyed()) {
+        this.ctx.logTabActivity?.({ profileId, linkId, url: view.webContents.getURL() || '', action: 'close' })
         view.webContents.close()
       }
       this.ctx.deleteView(key)
@@ -139,6 +143,7 @@ export class CustomLinkManager {
     const key = customLinkKey(profileId, linkId)
     const view = this.ctx.getView(key)
     if (view && !view.webContents.isDestroyed()) {
+      this.ctx.logTabActivity?.({ profileId, linkId, url: view.webContents.getURL() || '', action: direction })
       if (direction === 'back' && view.webContents.canGoBack()) {
         view.webContents.goBack()
       } else if (direction === 'forward' && view.webContents.canGoForward()) {

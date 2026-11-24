@@ -70,12 +70,8 @@ import { handleInvoke } from './ipc/handle'
 import { APP_IDS, appLabel, profileDisplayLabel, type AppId } from '../shared/types'
 
 const loadedEnvPath = loadAppEnv()
-if (loadedEnvPath) {
-  // Logging module is safe here; avoids printing secret values.
-  log.info('loaded env file', { path: loadedEnvPath })
-} else {
-  log.info('running in zero-.env mode — using in-app settings & default admin credentials')
-}
+if (loadedEnvPath) log.info('loaded env file', { path: loadedEnvPath })
+else log.info('running in zero-.env mode — using in-app settings & default admin credentials')
 
 /** One process / one tray — second launches focus the existing window. */
 app.setName(APP_DISPLAY_NAME)
@@ -85,8 +81,7 @@ if (typeof (app as unknown as { setDesktopName?: (name: string) => void }).setDe
 applyChromiumSwitches(app)
 nativeTheme.themeSource = 'dark'
 startDiagnostics()
-const gotSingleInstanceLock = app.requestSingleInstanceLock()
-if (!gotSingleInstanceLock) {
+if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
   if (process.defaultApp) {
@@ -728,11 +723,15 @@ if (!gotSingleInstanceLock) {
     })
     registerSlackDataIpc({ tokenStore, handleInvoke })
     initializePlatformSuites()
+    const runLogStore = new RunLogStore({ rootDir: dashboardDeltaStore.rootDir })
+    browserViewManager.setTabSqliteStore(runLogStore.sqliteStore.tabStore)
+    log.subscribe((entry) => { runLogStore.sqliteStore.appendSystemLog(entry) })
+    runLogStore.sqliteStore.pruneSystemLogs()
     registerDashboardIpc({
       monitorStore: dashboardMonitorStore,
       engine: dashboardEngine,
       deltaStore: dashboardDeltaStore,
-      runLogStore: new RunLogStore({ rootDir: dashboardDeltaStore.rootDir }),
+      runLogStore,
       scheduler: dashboardScheduler,
       getMainWindow: () => mainWindow,
       oauthTokenProvider: { tryGet: (profileId, teamId) => tokenStore.tryGet(profileId, teamId) },
@@ -841,7 +840,7 @@ if (!gotSingleInstanceLock) {
     dashboardScheduler.start()
     registerLogsIpc()
     const storageCleaner = new StorageCleanerService(profileStore, dashboardMonitorStore)
-    registerStorageIpc(storageCleaner)
+    registerStorageIpc(storageCleaner, runLogStore.sqliteStore)
     registerAppIpc({
       settingsStore,
       lock,

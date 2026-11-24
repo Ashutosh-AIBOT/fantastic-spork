@@ -1,6 +1,7 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { log } from '../logging'
+import { LogSqliteStore } from '../storage/log-sqlite-store'
 import type {
   ScrapeChannelKind,
   ScrapeRunChannel,
@@ -144,11 +145,18 @@ function matchesQuery(entry: ScrapeRunLog, query: ScrapeRunQuery): boolean {
   return true
 }
 
+export interface RunLogStoreOptions {
+  rootDir: string
+  sqliteStore?: LogSqliteStore
+}
+
 export class RunLogStore {
   private readonly dirPath: string
+  public readonly sqliteStore: LogSqliteStore
 
-  constructor(options: { rootDir: string }) {
+  constructor(options: RunLogStoreOptions) {
     this.dirPath = join(options.rootDir, 'run-logs')
+    this.sqliteStore = options.sqliteStore ?? new LogSqliteStore(options.rootDir === ':memory:' ? ':memory:' : join(options.rootDir, 'cosmic-cards.db'))
   }
 
   private logFilePath(projectId: string): string {
@@ -157,6 +165,7 @@ export class RunLogStore {
 
   async append(entry: ScrapeRunLog): Promise<void> {
     try {
+      this.sqliteStore.appendCardRunLog(entry)
       await mkdir(this.dirPath, { recursive: true })
       const line = JSON.stringify(entry) + '\n'
       await appendFile(this.logFilePath(entry.projectId), line, 'utf-8')

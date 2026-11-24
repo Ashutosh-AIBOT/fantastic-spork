@@ -1,17 +1,9 @@
 import { type BrowserWindow, type Rectangle, type WebContents, WebContentsView } from 'electron'
+import type { TabSqliteStore } from '../storage/tab-sqlite-store'
 import type { PassiveNetworkMonitor } from '../network/passive-network-monitor'
 import { join } from 'node:path'
-import { APP_IDS, DEFAULT_APP_ID,
-  AppId,
-  AvailableWorkspace,
-  DiscoveredWorkspace,
-  WorkspaceThemePayload
-} from '../../shared/types'
-import {
-  parseTeamIdFromSlackClientUrl,
-  resolvePinnedOpenUrl,
-  slackClientUrlForTeam
-} from '../../shared/slack-url'
+import { APP_IDS, DEFAULT_APP_ID, AppId, AvailableWorkspace, DiscoveredWorkspace, WorkspaceThemePayload } from '../../shared/types'
+import { parseTeamIdFromSlackClientUrl, resolvePinnedOpenUrl, slackClientUrlForTeam } from '../../shared/slack-url'
 import { platformCaps } from '../../shared/suites'
 import { log } from '../logging'
 import {
@@ -99,6 +91,7 @@ export class BrowserViewManager {
   private cardWorkspaceSeenHandler: CardWorkspaceSeenHandler | null = null
   private activityHandler: (() => void) | null = null
   private networkMonitor: PassiveNetworkMonitor | null = null
+  private tabSqliteStore: TabSqliteStore | null = null
   private getMainWindowFn: (() => BrowserWindow | null) | null = null
 
   private readonly unreadPoller: ViewUnreadPoller
@@ -146,9 +139,12 @@ export class BrowserViewManager {
       },
       isEmbedHidden: () => this.embedHidden,
       noteActivity: () => this.noteActivity(),
-      resetLastEmittedThemeKey: () => this.themeSampler.resetLastEmittedThemeKey()
+      resetLastEmittedThemeKey: () => this.themeSampler.resetLastEmittedThemeKey(),
+      logTabActivity: (entry) => this.tabSqliteStore?.appendTabActivity(entry)
     })
   }
+
+  public setTabSqliteStore(store: TabSqliteStore): void { this.tabSqliteStore = store }
 
   setNetworkMonitor(monitor: PassiveNetworkMonitor): void {
     this.networkMonitor = monitor
@@ -640,6 +636,7 @@ export class BrowserViewManager {
     bounds: Rectangle
   ): Promise<void> {
     const key = `card:link:${projectId || profileId}:${linkId}`
+    this.tabSqliteStore?.appendTabActivity({ profileId: profileId || '', projectId, linkId, url, action: 'activate_embed' })
     let view = this.views.get(key)
     if (!view || view.webContents.isDestroyed()) {
       // A tab of a card uses the card's one web session, already holding the profile's Google login before the page loads.
