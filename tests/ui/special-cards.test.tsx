@@ -43,6 +43,12 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     expect(COSMOS_ROWS.map((r) => r.id)).toEqual(['overview', 'details', 'xomni'])
     expect(rowsForCosmosLevel('void').map((r) => `${r.group}:${r.id}`)).toEqual(['The Void:overview', 'Info:about', 'Info:details', 'Void AI:xomni'])
     expect(rowsForCosmosLevel('void_instance').map((r) => `${r.group}:${r.id}`)).toEqual(['Void 01:overview', 'Info:about', 'Info:health', 'Void 01 AI:xomni'])
+    expect(rowsForCosmosLevel('galaxy', 'Milky Way').map((r) => `${r.group}:${r.id}:${r.title}`)).toEqual([
+      'Galaxy:overview:Overview',
+      'Info:about:Milky Way · About',
+      'Info:health:Milky Way Health',
+      'Galaxy AI:xomni:Milky Way Xomni'
+    ])
     expect(Object.keys(COSMOS_LEVEL_META)).toEqual(['void', 'void_instance', 'galaxy', 'arm', 'system'])
   })
 

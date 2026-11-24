@@ -17,10 +17,10 @@ const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Plane
 type Label = keyof typeof ICON
 
 const LEVEL: Record<Label, number> = { Galaxy: 1, 'Spiral Arm': 2, 'Star System': 3, Planet: 4 }
-const CARD_LEVEL: Partial<Record<Label, CosmosLevel>> = { Galaxy: 'galaxy', 'Spiral Arm': 'arm', 'Star System': 'system' }
+const CARD_LEVEL: Partial<Record<Label, CosmosLevel>> = { 'Spiral Arm': 'arm', 'Star System': 'system' }
 
 /** One place dropdown. `info` is what the Information section at its top is about: what was chosen in the dropdown before it (the universe for Galaxy, the galaxy for Spiral Arm, and so on). */
-function Level({ label, items, value, onPick, locked, info }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean; info?: string | null }): React.JSX.Element | null {
+function Level({ label, items, value, onPick, locked, info, parentGalaxyName }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean; info?: string | null; parentGalaxyName?: string }): React.JSX.Element | null {
   const shown = useInfoShown(info ?? null)
   const cardLevel = CARD_LEVEL[label]
   if (items.length === 0) return null
@@ -32,7 +32,7 @@ function Level({ label, items, value, onPick, locked, info }: { label: Label; it
       icon={shown?.icon ?? cur.icon ?? ICON[label]} label={shown?.short ?? cur.name} badge={shown ? null : you(cur)}>
       {(close) => (
         <>
-          {label !== 'Galaxy' && info && hasInfo(info) ? <InfoSection scope={info} level={LEVEL[label]} close={close} /> : null}
+          {label !== 'Galaxy' && label !== 'Spiral Arm' && info && hasInfo(info) ? <InfoSection scope={info} level={LEVEL[label]} close={close} /> : null}
           {!locked && label === 'Galaxy' ? (
             <DropdownItem
               testId="cosmos-card-open-void01"
@@ -45,6 +45,20 @@ function Level({ label, items, value, onPick, locked, info }: { label: Label; it
               }}
             >
               ◉ Void 01 Card
+            </DropdownItem>
+          ) : null}
+          {!locked && label === 'Spiral Arm' && parentGalaxyName ? (
+            <DropdownItem
+              testId="cosmos-card-open-galaxy"
+              radio={false}
+              onSelect={() => {
+                void window.api?.profiles?.setEmbedVisible?.(false)
+                void window.api?.profiles?.clearCardSlackEmbed?.()
+                useSpecialCardUi.getState().openCosmosCard('galaxy', 'overview')
+                close()
+              }}
+            >
+              🌌 Galaxy Card: {parentGalaxyName}
             </DropdownItem>
           ) : null}
           {!locked && cardLevel ? (
@@ -97,7 +111,7 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
     <>
       <VoidButton />
       <Level label="Galaxy" items={galaxies()} value={path.galaxy} onPick={(id) => { useCosmosInfo.getState().close(); pick('galaxy', id) }} info={UNIVERSE} />
-      <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => { useCosmosInfo.getState().close(); pick('arm', id) }} info={path.galaxy} />
+      <Level label="Spiral Arm" items={armsOf(path.galaxy)} value={path.arm} onPick={(id) => { useCosmosInfo.getState().close(); pick('arm', id) }} info={path.galaxy} parentGalaxyName={galaxies().find((g) => g.id === path.galaxy)?.name ?? 'Milky Way'} />
       <Level label="Star System" items={systemsOf(path.arm)} value={path.system} onPick={(id) => { useCosmosInfo.getState().close(); pick('system', id) }} info={path.arm} />
       <Level label="Planet" items={planetsOf(path.system)} value={path.planet} onPick={(id) => { useCosmosInfo.getState().close(); pick('planet', id) }} info={path.system} />
       <Observatory />

@@ -27,8 +27,19 @@ export const VOID_INSTANCE_ROWS: readonly CosmosRow[] = [
   { id: 'xomni', group: 'Void 01 AI', title: 'Void 01 Xomni', icon: '🤖' }
 ]
 
-export const rowsForCosmosLevel = (level: CosmosLevel): readonly CosmosRow[] =>
-  level === 'void' ? VOID_ROWS : level === 'void_instance' ? VOID_INSTANCE_ROWS : COSMOS_ROWS
+export const rowsForCosmosLevel = (level: CosmosLevel, entityName = 'Milky Way'): readonly CosmosRow[] => {
+  if (level === 'void') return VOID_ROWS
+  if (level === 'void_instance') return VOID_INSTANCE_ROWS
+  if (level === 'galaxy') {
+    return [
+      { id: 'overview', group: 'Galaxy', title: 'Overview', icon: '🧭' },
+      { id: 'about', group: 'Info', title: `${entityName} · About`, icon: '🌌' },
+      { id: 'health', group: 'Info', title: `${entityName} Health`, icon: '💗' },
+      { id: 'xomni', group: 'Galaxy AI', title: `${entityName} Xomni`, icon: '🤖' }
+    ]
+  }
+  return COSMOS_ROWS
+}
 
 export const COSMOS_LEVEL_META: Record<CosmosLevel, { icon: string; label: string; accent: string }> = {
   void: { icon: '◉', label: 'Void Card', accent: '168, 85, 247' },

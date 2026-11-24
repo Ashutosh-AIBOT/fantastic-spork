@@ -46,7 +46,8 @@ export function CosmosCardRows(): React.JSX.Element {
             : planetsOf(path.system).map((p) => ({ id: p.id, name: p.name, icon: p.icon ?? '🪐', next: 'planet' as const, ready: true }))
 
   const childTitle = level === 'void' ? 'Voids' : level === 'void_instance' ? 'Galaxies' : level === 'galaxy' ? 'Spiral Arms' : level === 'arm' ? 'Star Systems' : 'Planets'
-  const rows = rowsForCosmosLevel(level)
+  const galaxyName = galaxies().find((g) => g.id === path.galaxy)?.name ?? 'Milky Way'
+  const rows = rowsForCosmosLevel(level, galaxyName)
   const groups = [...new Set(rows.map((r) => r.group))]
   const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
 

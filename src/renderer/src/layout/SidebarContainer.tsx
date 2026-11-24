@@ -10,6 +10,8 @@ import { IdentityCardRows } from '../components/identity-card'
 import { PlanetCardRows } from '../components/planet-card'
 import { PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
+import { galaxies } from '../../../shared/cosmos'
+import { useCosmos } from '../lib/cosmos'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
@@ -110,6 +112,8 @@ export function SidebarContainer({
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
+  const galaxyId = useCosmos((s) => s.path.galaxy)
+  const galaxyName = galaxies().find((g) => g.id === galaxyId)?.name ?? 'Milky Way'
   const sidebarTitle =
     specialKind === 'cosmos'
       ? cosmosLevel === 'void'
@@ -117,7 +121,7 @@ export function SidebarContainer({
         : cosmosLevel === 'void_instance'
           ? 'Void 01'
           : cosmosLevel === 'galaxy'
-            ? 'Galaxy'
+            ? `Galaxy Card: ${galaxyName}`
             : cosmosLevel === 'arm'
               ? 'Spiral Arm'
               : 'Star System'

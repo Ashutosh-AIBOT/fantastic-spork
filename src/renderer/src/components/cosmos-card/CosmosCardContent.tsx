@@ -96,14 +96,16 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
 
         {activeTab === 'health' ? (
           <section style={card}>
-            <h3 style={{ margin: 0, fontSize: 17 }}>💗 Universe Health</h3>
+            <h3 style={{ margin: 0, fontSize: 17 }}>💗 {level === 'galaxy' ? `${currentName} Health` : 'Universe Health'}</h3>
             <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>
-              Live status across {galaxies().length} galaxy, {armsOf(path.galaxy).length} spiral arm(s), and {systemsOf(path.arm).length} star system(s) inside {currentName}.
+              {level === 'galaxy'
+                ? `Live status for ${currentName}: ${armsOf(path.galaxy).length} spiral arm(s) and ${systemsOf(path.arm).length} star system(s) in active view.`
+                : `Live status across ${galaxies().length} galaxy, ${armsOf(path.galaxy).length} spiral arm(s), and ${systemsOf(path.arm).length} star system(s) inside ${currentName}.`}
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
               {[
-                { label: 'Void Status', value: 'Active · Ready' },
-                { label: 'Galaxies', value: String(galaxies().length) },
+                { label: level === 'galaxy' ? 'Galaxy Type' : 'Void Status', value: level === 'galaxy' ? (galaxy?.type ?? 'Spiral Galaxy') : 'Active · Ready' },
+                ...(level === 'galaxy' ? [] : [{ label: 'Galaxies', value: String(galaxies().length) }]),
                 { label: 'Spiral Arms', value: String(armsOf(path.galaxy).length) },
                 { label: 'Star Systems', value: String(systemsOf(path.arm).length) }
               ].map((h) => (
