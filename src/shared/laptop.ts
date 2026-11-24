@@ -47,3 +47,46 @@ export interface AgentBridgeStatus {
   mcp: { openclawRegistered: boolean; hermesRegistered: boolean; scriptPath: string }
 }
 
+export interface StorageEntry { label: string; path: string; bytes: number; category: 'system' | 'agent' | 'downloads' | 'cache' | 'workspace' }
+export interface DownloadItem { name: string; path: string; bytes: number; ext: string; modifiedAt: string }
+export interface GitRepoInfo { name: string; path: string; bytes: number; branch: string; dirtyCount: number; remote: string }
+export interface SafeCacheTarget { id: string; label: string; path: string; bytes: number }
+
+export interface LaptopStorageReport {
+  at: number
+  disks: Array<{ fs: string; mount: string; size: number; used: number; avail: number; pct: number }>
+  consumers: StorageEntry[]
+  downloads: DownloadItem[]
+  repos: GitRepoInfo[]
+  caches: SafeCacheTarget[]
+  totalDownloadsBytes: number
+  totalReposBytes: number
+  totalCleanableBytes: number
+}
+
+export interface CacheCleanResult {
+  cleaned: Array<{ id: string; path: string; freedBytes: number }>
+  rejected: string[]
+  totalFreedBytes: number
+}
+
+export interface SecurityPortInfo {
+  protocol: string
+  bind: string
+  port: number
+  process: string
+  exposed: boolean
+}
+
+export interface LaptopSecurityReport {
+  at: number
+  ports: SecurityPortInfo[]
+  exposedCount: number
+  localOnlyCount: number
+  firewall: { active: boolean; summary: string }
+  sshStatus: string
+  failedServices: HealthUnit[]
+  repos: GitRepoInfo[]
+  findings: Array<{ level: 'bad' | 'warn' | 'ok'; text: string }>
+}
+

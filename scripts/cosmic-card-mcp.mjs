@@ -84,6 +84,32 @@ const TOOLS = [
       },
       required: ['message']
     }
+  },
+  {
+    name: 'get_laptop_health',
+    description: 'Read live laptop CPU, memory, swap, temperatures, disks, battery, GPU, failed services, and open ports.',
+    inputSchema: { type: 'object', properties: {} }
+  },
+  {
+    name: 'get_laptop_storage',
+    description: 'Read full laptop storage analysis: disk partitions, top space consumers (including ~/.hermes, ~/.openclaw, ~/.cache), Downloads breakdown, downloaded Git repos, and cleanable caches.',
+    inputSchema: {
+      type: 'object',
+      properties: { force: { type: 'boolean', description: 'Bypass 60s cache and rescan' } }
+    }
+  },
+  {
+    name: 'get_laptop_security',
+    description: 'Read laptop security posture: open listening ports (localhost vs 0.0.0.0 exposed), firewall/SSH status, failed services, and Git repo dirty/clean status.',
+    inputSchema: { type: 'object', properties: {} }
+  },
+  {
+    name: 'clean_laptop_cache',
+    description: 'Safely clean whitelisted disposable caches (thumbnails, npm, pip, yarn, playwright) and return reclaimed bytes. Never touches user repos or personal files.',
+    inputSchema: {
+      type: 'object',
+      properties: { targets: { type: 'array', items: { type: 'string' }, description: 'Optional cache ids (thumbnails, npm-cache, pip-cache, yarn-cache, playwright-cache)' } }
+    }
   }
 ]
 
@@ -148,6 +174,22 @@ async function handleToolCall(name, args = {}) {
     case 'send_card_chat': {
       const res = await httpRequest('POST', '/api/profile/chat', { ...args, personId: TARGET_PERSON_ID })
       return { content: [{ type: 'text', text: `Card chat updated.` }] }
+    }
+    case 'get_laptop_health': {
+      const res = await httpRequest('GET', '/health.json')
+      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] }
+    }
+    case 'get_laptop_storage': {
+      const res = await httpRequest('GET', `/api/laptop/storage.json${args.force ? '?force=1' : ''}`)
+      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] }
+    }
+    case 'get_laptop_security': {
+      const res = await httpRequest('GET', '/api/laptop/security.json')
+      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] }
+    }
+    case 'clean_laptop_cache': {
+      const res = await httpRequest('POST', '/api/laptop/cleanup', { targets: args.targets })
+      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] }
     }
     default:
       throw new Error(`Unknown tool: ${name}`)

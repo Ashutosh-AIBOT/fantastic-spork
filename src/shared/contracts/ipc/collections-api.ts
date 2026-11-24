@@ -1,4 +1,4 @@
-import type { AgentBridgeStatus, LaptopStatus } from '../../laptop'
+import type { AgentBridgeStatus, CacheCleanResult, LaptopSecurityReport, LaptopStatus, LaptopStorageReport } from '../../laptop'
 import type { SystemTree, SystemUserId } from '../../system'
 import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
@@ -43,6 +43,10 @@ export interface CollectionsApi {
   agentTrace: (n: number) => Promise<CollectionsResult<{ row: AgentTraceRow; detail: AgentAnswer }>>
   /** A live reading of this laptop and the AI agents found on it (the Smart AI card's Dashboard). */
   laptopStatus: () => Promise<CollectionsResult<LaptopStatus>>
+  laptopStorage: (force?: boolean) => Promise<CollectionsResult<LaptopStorageReport>>
+  laptopSecurity: () => Promise<CollectionsResult<LaptopSecurityReport>>
+  laptopCleanCache: (targetIds?: string[]) => Promise<CollectionsResult<CacheCleanResult>>
+  laptopAnalyze: (kind: 'storage' | 'security') => Promise<CollectionsResult<string>>
   /** A2A bridge connection and sync status with Hermes and OpenClaw. */
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>

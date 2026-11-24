@@ -2,6 +2,8 @@ import React from 'react'
 import { pageOf } from '../../../../../shared/person-pages'
 import { CardTypePage } from './CardTypePage'
 import { CheckIn } from './CheckIn'
+import { ComputerSecurityPage } from './ComputerSecurityPage'
+import { ComputerStoragePage } from './ComputerStoragePage'
 import { Dashboard } from './Dashboard'
 import { Fields } from './Fields'
 import { More } from './More'
@@ -13,6 +15,8 @@ import { usePerson } from './use-person-data'
 
 /** One page of a person's old Home (About me, Home, School, a way to earn, Money, Targets, Tries, Check-in, or the person Dashboard), now a page of the person's Smart AI card. The same pages and the same saved answers as before. */
 export function PersonPage({ personId, page, go }: { personId: string; page: string; go: (page: string) => void }): React.JSX.Element {
+  if (page === 'computer-storage') return <ComputerStoragePage />
+  if (page === 'computer-security') return <ComputerSecurityPage />
   if (page.startsWith('cardtype:')) {
     return <CardTypePage personId={personId} cardTypeId={page.slice('cardtype:'.length)} />
   }
