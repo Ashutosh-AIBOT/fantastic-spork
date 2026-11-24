@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { lifeOf } from '../../../shared/cosmos'
 import { personById } from '../../../voidsplan'
 import { isProfileHomeId, profileHomeCardId } from '../../../shared/profile-home'
 import { useDashboardStore } from '../hooks/useDashboard'
@@ -7,6 +8,7 @@ import { useNavMode } from './nav-mode'
 import { useOpenCard } from './open-card'
 import { usePeople, usePersonOn } from './people'
 import { switchTo } from './switch'
+import { useWorld, worldReady } from './world'
 
 /** Resolves the slug for the active person, robustly mapping Earth and Voids account IDs. */
 export function resolveHomeSlug(person?: { id?: string; name?: string } | null): string {
@@ -25,13 +27,19 @@ export function resolveHomeSlug(person?: { id?: string; name?: string } | null):
   return 'ashutosh'
 }
 
-/** Opens the Profile Home card atomically, ensuring the world is void-plans and topbar is card. */
+/** Opens the Profile Home card atomically, ensuring the world is void-plans and snapshot is loaded. */
 export async function openProfileHome(targetSlug?: string): Promise<void> {
+  const cosmos = useCosmos.getState()
+  if (!lifeOf(cosmos.path.planet).possible) cosmos.goHome()
   const planet = useCosmos.getState().path.planet
   const person = usePeople.getState().people.find((p) => p.id === usePeople.getState().activeId && p.planetId === planet)
   const slug = targetSlug || resolveHomeSlug(person)
   const cardId = profileHomeCardId(slug)
   await switchTo({ mode: 'home', view: 'voidplans' })
+  const hasCard = useDashboardStore.getState().snapshot?.projects.some((p) => p.project.id === cardId)
+  if (!hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
+    await useDashboardStore.getState().loadSnapshot().catch(() => undefined)
+  }
   useOpenCard.getState().open(cardId)
   useDashboardStore.getState().setCosmicNavigation('all', cardId)
   useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
@@ -42,19 +50,31 @@ export async function openProfileHome(targetSlug?: string): Promise<void> {
  * Mount once, in the top bar.
  */
 export function useProfileHomeOpen(): void {
-  const mode = useNavMode((s) => s.mode); const view = useObservatory((s) => s.view); const shows = useShowsPeople()
+  const mode = useNavMode((s) => s.mode)
+  const view = useObservatory((s) => s.view)
+  const shows = useShowsPeople()
   const planet = useCosmos((s) => s.path.planet)
   const person = usePersonOn(planet)
   const slug = resolveHomeSlug(person)
+  const cardId = profileHomeCardId(slug)
   const selected = useDashboardStore((s) => s.cosmicSelectedCardId)
+  const world = useWorld((s) => s.world)
+  const ready = useWorld(worldReady)
+  const hasCard = useDashboardStore((s) => Boolean(s.snapshot?.projects.some((p) => p.project.id === cardId)))
 
   useEffect(() => {
     if (mode === 'home') {
-      if (view !== 'voidplans') {
+      if (!lifeOf(planet).possible) {
+        useCosmos.getState().goHome()
+        return
+      }
+      if (view !== 'voidplans' || (ready && world !== 'void-plans')) {
         void switchTo({ view: 'voidplans' })
         return
       }
-      const cardId = profileHomeCardId(slug)
+      if (ready && world === 'void-plans' && !hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
+        void useDashboardStore.getState().loadSnapshot().catch(() => undefined)
+      }
       if (selected !== cardId) {
         useOpenCard.getState().open(cardId)
         useDashboardStore.getState().setCosmicNavigation('all', cardId)
@@ -63,5 +83,5 @@ export function useProfileHomeOpen(): void {
     } else if (isProfileHomeId(selected)) {
       useDashboardStore.getState().setCosmicNavigation('all', null) // left Home: the card is not part of Working Space
     }
-  }, [mode, view, shows, slug, selected])
+  }, [mode, view, shows, planet, slug, cardId, selected, world, ready, hasCard])
 }
