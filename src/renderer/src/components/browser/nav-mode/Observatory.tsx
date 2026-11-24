@@ -1,16 +1,13 @@
 import React, { useState } from 'react'
-import { factsOf } from '../../../../../shared/planet-facts'
 import { planetsOf } from '../../../../../shared/cosmos'
 import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
 import { switchTo, usePendingSwitch } from '../../../lib/switch'
-import { useAgentPages } from '../../../lib/agent-pages'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownItem } from '../../dropdown'
 import { ModalShell } from '../../../layout/ModalShell'
-import { ComingSoon, PlanetStats } from './PlanetPages'
+import { ComingSoon } from './PlanetPages'
 
 type Item = { id: ObservatoryView; icon: string; name: string }
-const INFO: ReadonlyArray<Item> = [{ id: 'stats', icon: '📊', name: 'Planet Stats' }, { id: 'growth', icon: '📈', name: 'Planet Growth' }]
 const PLACES: ReadonlyArray<Item> = [
   { id: 'people', icon: '👥', name: 'Earthly Being' },
   { id: 'system', icon: '🛰️', name: 'WorldEScrapers' },
@@ -20,9 +17,8 @@ const PLACES: ReadonlyArray<Item> = [
   { id: 'starbusiness', icon: '⭐', name: 'Star System Business' },
   { id: 'plans63', icon: '🗓️', name: '63 Years Plans' }
 ]
-const PAGES: ReadonlyArray<Item> = [...INFO, ...PLACES]
 
-/** Observatory dropdown: Information (Planet Card, Stats, Growth, Xomni) + 7 Places with dedicated Place Cards. */
+/** Observatory dropdown: Planet Card + 7 Places with dedicated Place Cards. */
 export function Observatory(): React.JSX.Element | null {
   const { system, planet } = useCosmos((s) => s.path)
   const view = useObservatory((s) => s.view)
@@ -30,7 +26,6 @@ export function Observatory(): React.JSX.Element | null {
   const canLive = useCanLive()
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const specialPlace = useSpecialCardUi((s) => s.placeId)
-  const xomni = useAgentPages((s) => s.xomni)?.scope === 'planet'
   const [page, setPage] = useState<ObservatoryView | null>(null)
   const current = planetsOf(system).find((p) => p.id === planet)
   if (!current) return null
@@ -40,11 +35,9 @@ export function Observatory(): React.JSX.Element | null {
       ? { id: view, icon: '🪐', name: `Planet Card: ${current.name}` }
       : specialKind === 'place'
         ? PLACES.find((p) => p.id === specialPlace) ?? PLACES[0]!
-        : xomni
-          ? { id: view, icon: '🤖', name: 'Planet Xomni' }
-          : PAGES.find((p) => p.id === view) ?? PLACES[0]!
+        : PLACES.find((p) => p.id === view) ?? PLACES[0]!
 
-  const shown = PAGES.find((p) => p.id === page)
+  const shown = PLACES.find((p) => p.id === page)
 
   const choose = (id: ObservatoryView): void => {
     if (id === 'xomni' || id === 'business' || id === 'starbusiness' || id === 'plans63') {
@@ -61,7 +54,7 @@ export function Observatory(): React.JSX.Element | null {
     <DropdownItem
       key={p.id}
       testId={`observatory-${p.id}`}
-      selected={specialKind === 'place' ? specialPlace === p.id : p.id === view && !xomni && specialKind !== 'planet'}
+      selected={specialKind === 'place' ? specialPlace === p.id : p.id === view && specialKind !== 'planet'}
       pending={p.id === pending}
       onSelect={() => {
         choose(p.id)
@@ -83,7 +76,7 @@ export function Observatory(): React.JSX.Element | null {
       after={shown ? (
         <ModalShell title={shown.name} icon={shown.icon} subtitle={current.name} label={`${shown.name} of ${current.name}`} onClose={() => setPage(null)}>
           <div data-testid={`observatory-page-${shown.id}`} style={{ padding: '4px 8px' }}>
-            {shown.id === 'stats' ? <PlanetStats facts={factsOf(current.id)} /> : <ComingSoon />}
+            <ComingSoon />
           </div>
         </ModalShell>
       ) : null}
@@ -103,18 +96,6 @@ export function Observatory(): React.JSX.Element | null {
               }}
             >
               🪐 Planet Card: {current.name}
-            </DropdownItem>
-            {INFO.map((p) => item(p, close))}
-            <DropdownItem
-              testId="observatory-planet-xomni"
-              selected={xomni && specialKind !== 'planet'}
-              onSelect={() => {
-                useSpecialCardUi.getState().closeSpecialCard()
-                useAgentPages.getState().openXomni('planet', planet)
-                close()
-              }}
-            >
-              🤖 Planet Xomni
             </DropdownItem>
           </div>
           <div className="cosmic-navbar-dropdown-header">{current.name}</div>
