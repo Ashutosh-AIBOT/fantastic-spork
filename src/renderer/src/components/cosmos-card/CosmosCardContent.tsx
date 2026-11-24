@@ -1,0 +1,132 @@
+import React from 'react'
+import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../shared/cosmos'
+import { UNIVERSE, aboutPage, hasInfo } from '../../../../shared/cosmos-info'
+import { useCosmos } from '../../lib/cosmos'
+import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { VOIDS, useVoidUi } from '../../lib/void-ui'
+import { ScopeAgentChat } from '../agents'
+import { card, muted } from '../smart-ai/person/ui'
+import { COSMOS_LEVEL_META } from './cosmos-pages'
+
+/** Main content area for Void, Galaxy, Spiral Arm, and Solar/Star System Cards. */
+export function CosmosCardContent(): React.JSX.Element {
+  const level = useSpecialCardUi((s) => s.cosmosLevel)
+  const activeTab = useSpecialCardUi((s) => s.activeTab)
+  const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const openCosmos = useSpecialCardUi((s) => s.openCosmosCard)
+  const openPlanet = useSpecialCardUi((s) => s.openPlanetCard)
+  const { path, pick } = useCosmos()
+  const voidCurrent = useVoidUi((s) => s.current)
+
+  const galaxy = galaxies().find((g) => g.id === path.galaxy)
+  const arm = armsOf(path.galaxy).find((a) => a.id === path.arm)
+  const system = systemsOf(path.arm).find((s) => s.id === path.system)
+  const voidObj = VOIDS.find((v) => v.id === voidCurrent)
+
+  const currentName =
+    level === 'void'
+      ? voidObj?.name ?? 'Void 01'
+      : level === 'galaxy'
+        ? galaxy?.name ?? 'Milky Way'
+        : level === 'arm'
+          ? arm?.name ?? 'Orion Arm'
+          : system?.name ?? 'Solar System'
+
+  const meta = COSMOS_LEVEL_META[level]
+  const titlePrefix = level === 'system' && currentName === 'Solar System' ? 'Solar System Card' : meta.label
+  const infoScope = level === 'void' ? UNIVERSE : level === 'galaxy' ? path.galaxy : UNIVERSE
+  const about = hasInfo(infoScope) ? aboutPage(infoScope) : null
+
+  const childItems: Array<CosmosItem & { next: 'galaxy' | 'arm' | 'system' | 'planet' }> =
+    level === 'void'
+      ? galaxies().map((g) => ({ ...g, next: 'galaxy' as const }))
+      : level === 'galaxy'
+        ? armsOf(path.galaxy).map((a) => ({ ...a, next: 'arm' as const }))
+        : level === 'arm'
+          ? systemsOf(path.arm).map((s) => ({ ...s, next: 'system' as const }))
+          : planetsOf(path.system).map((p) => ({ ...p, next: 'planet' as const }))
+
+  if (activeTab === 'xomni') {
+    return (
+      <div data-testid={`cosmos-xomni-${level}`} style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
+        <ScopeAgentChat
+          scope="planet"
+          id={path.planet}
+          title={`${currentName} Xomni`}
+          hint={`Ask about ${currentName} and everything inside it.`}
+          suggestions={[`What is inside ${currentName}?`, 'Summarize all worlds and systems here']}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <section className="ws-content is-bare" data-testid={`cosmos-card-${level}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+      <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
+        <header style={{ ...card, background: `linear-gradient(135deg, rgba(${meta.accent}, 0.16), rgba(15,23,42,0.9))`, border: `1px solid rgba(${meta.accent}, 0.36)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+          <div>
+            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
+              {meta.icon} {titlePrefix}: {currentName}
+            </h1>
+            <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
+              {level === 'system' && system?.stars?.length ? `Stars: ${system.stars.join(', ')} · ` : ''}
+              {level === 'galaxy' && galaxy?.type ? `${galaxy.type} · ` : ''}
+              {childItems.length} items inside {currentName}.
+            </p>
+          </div>
+          <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid rgba(${meta.accent}, 0.5)`, background: `rgba(${meta.accent}, 0.22)`, color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            🤖 Open {currentName} Xomni
+          </button>
+        </header>
+
+        {activeTab === 'details' && about ? (
+          <section style={card}>
+            <h3 style={{ margin: 0, fontSize: 17 }}>{about.title}</h3>
+            {about.summary.map((line, i) => <p key={i} style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>{line}</p>)}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+              {about.highlights.map((h) => (
+                <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{h.value}</div>
+                  <div style={{ fontSize: 12, color: muted }}>{h.label}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section style={card}>
+            <h3 style={{ margin: 0, fontSize: 17 }}>Inside {currentName} ({childItems.length})</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+              {childItems.map((item) => (
+                <div key={item.id} style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.78)', border: `1px solid rgba(${meta.accent}, 0.3)`, display: 'grid', gap: 8 }}>
+                  <strong style={{ fontSize: 16, color: '#f8fafc' }}>{item.icon ?? meta.icon} {item.name}</strong>
+                  {item.note ? <div style={{ fontSize: 12, color: '#cbd5e1' }}>{item.note}</div> : null}
+                  {item.moons?.length ? <div style={{ fontSize: 11.5, color: muted }}>Moons: {item.moons.join(', ')}</div> : null}
+                  {item.life ? (
+                    <div style={{ fontSize: 11.5, color: item.life.possible ? '#86efac' : muted }}>
+                      {item.life.possible ? '✓ Life supported' : item.life.reason}
+                    </div>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (item.next === 'planet') {
+                        pick('planet', item.id)
+                        openPlanet('dashboard')
+                      } else {
+                        pick(item.next, item.id)
+                        openCosmos(item.next, 'overview')
+                      }
+                    }}
+                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    Open {item.next === 'planet' ? 'Planet Card' : 'Card'} →
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </section>
+  )
+}

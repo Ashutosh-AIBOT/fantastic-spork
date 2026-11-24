@@ -4,6 +4,7 @@ import { UNIVERSE, hasInfo } from '../../../../../shared/cosmos-info'
 import { InfoSection, useInfoShown } from './InfoSection'
 import { useCanLive, useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
+import { useSpecialCardUi, type CosmosLevel } from '../../../lib/special-card-ui'
 import { NavModeButton } from './NavModeButton'
 import { Observatory } from './Observatory'
 import type { SetupNav } from '../../welcome'
@@ -16,22 +17,39 @@ const ICON = { Galaxy: '🌌', 'Spiral Arm': '🌀', 'Star System': '⭐', Plane
 type Label = keyof typeof ICON
 
 const LEVEL: Record<Label, number> = { Galaxy: 1, 'Spiral Arm': 2, 'Star System': 3, Planet: 4 }
+const CARD_LEVEL: Partial<Record<Label, CosmosLevel>> = { Galaxy: 'galaxy', 'Spiral Arm': 'arm', 'Star System': 'system' }
 
 /** One place dropdown. `info` is what the Information section at its top is about: what was chosen in the dropdown before it (the universe for Galaxy, the galaxy for Spiral Arm, and so on). */
 function Level({ label, items, value, onPick, locked, info }: { label: Label; items: readonly CosmosItem[]; value: string; onPick: (id: string) => void; locked?: boolean; info?: string | null }): React.JSX.Element | null {
   const shown = useInfoShown(info ?? null)
+  const cardLevel = CARD_LEVEL[label]
   if (items.length === 0) return null
   const cur = items.find((i) => i.id === value) ?? items[0]!
   const you = (i: CosmosItem): React.JSX.Element | null => i.ours ? <span role="img" aria-label="You are here" title="You are here" className="cosmos-you" data-testid="cosmos-you" style={{ color: '#3ecf8e', marginLeft: 6 }}>●</span> : null
+  const cardLabel = label === 'Star System' && cur.name === 'Solar System' ? 'Solar System Card' : `${label} Card`
   return (
     <Dropdown testId={`cosmos-${label.toLowerCase().replace(' ', '-')}`} ariaLabel={`${label} selector`} title={`Choose ${label.toLowerCase()}`} infoLevel={LEVEL[label]} containerClass="cosmos-level" locked={locked} noArrow={locked}
       icon={shown?.icon ?? cur.icon ?? ICON[label]} label={shown?.short ?? cur.name} badge={shown ? null : you(cur)}>
       {(close) => (
         <>
           {info && hasInfo(info) ? <InfoSection scope={info} level={LEVEL[label]} close={close} /> : null}
+          {!locked && cardLevel ? (
+            <DropdownItem
+              testId={`cosmos-card-open-${cardLevel}`}
+              radio={false}
+              onSelect={() => {
+                void window.api?.profiles?.setEmbedVisible?.(false)
+                void window.api?.profiles?.clearCardSlackEmbed?.()
+                useSpecialCardUi.getState().openCosmosCard(cardLevel, 'overview')
+                close()
+              }}
+            >
+              {cur.icon ?? ICON[label]} {cardLabel}
+            </DropdownItem>
+          ) : null}
           <div className="cosmic-navbar-dropdown-header">{label}</div>
           {items.map((i) => (
-            <DropdownItem key={i.id} selected={!shown && i.id === cur.id} onSelect={() => { onPick(i.id); close() }}>
+            <DropdownItem key={i.id} selected={!shown && i.id === cur.id} onSelect={() => { useSpecialCardUi.getState().closeSpecialCard(); onPick(i.id); close() }}>
               {i.icon ?? ICON[label]} {i.name}{you(i)}{i.stars?.length ? <small style={{ display: 'block', opacity: 0.6 }}>{i.stars.join(', ')}</small> : null}
             </DropdownItem>
           ))}

@@ -1,0 +1,110 @@
+import React, { useState } from 'react'
+import { armsOf, galaxies, planetsOf, systemsOf } from '../../../../shared/cosmos'
+import { useCosmos } from '../../lib/cosmos'
+import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { COSMOS_ROWS } from './cosmos-pages'
+
+const groupBtnStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '100%',
+  background: 'rgba(255,255,255,0.03)',
+  border: '1px solid rgba(255,255,255,0.06)',
+  borderRadius: 6,
+  color: '#94a3b8',
+  letterSpacing: '.12em',
+  textTransform: 'uppercase',
+  padding: '5px 8px',
+  fontSize: 10,
+  fontWeight: 700,
+  cursor: 'pointer',
+  textAlign: 'left'
+}
+
+/** Collapsible sidebar rows for Void, Galaxy, Spiral Arm, and Solar/Star System Cards. */
+export function CosmosCardRows(): React.JSX.Element {
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  const level = useSpecialCardUi((s) => s.cosmosLevel)
+  const activeTab = useSpecialCardUi((s) => s.activeTab)
+  const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const openCosmos = useSpecialCardUi((s) => s.openCosmosCard)
+  const openPlanet = useSpecialCardUi((s) => s.openPlanetCard)
+  const { path, pick } = useCosmos()
+
+  const children =
+    level === 'void'
+      ? galaxies().map((g) => ({ id: g.id, name: g.name, icon: g.icon ?? '🌌', next: 'galaxy' as const }))
+      : level === 'galaxy'
+        ? armsOf(path.galaxy).map((a) => ({ id: a.id, name: a.name, icon: a.icon ?? '🌀', next: 'arm' as const }))
+        : level === 'arm'
+          ? systemsOf(path.arm).map((s) => ({ id: s.id, name: s.name, icon: s.icon ?? '⭐', next: 'system' as const }))
+          : planetsOf(path.system).map((p) => ({ id: p.id, name: p.name, icon: p.icon ?? '🪐', next: 'planet' as const }))
+
+  const childTitle = level === 'void' ? 'Galaxies' : level === 'galaxy' ? 'Spiral Arms' : level === 'arm' ? 'Star Systems' : 'Planets'
+  const groups = [...new Set(COSMOS_ROWS.map((r) => r.group))]
+  const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
+
+  return (
+    <div data-testid="cosmos-card-rows" style={{ display: 'grid', gap: 6, padding: '8px 10px' }}>
+      {groups.map((g) => {
+        const isOpen = !collapsed[g]
+        return (
+          <div key={g} style={{ display: 'grid', gap: 2 }}>
+            <button type="button" onClick={() => toggle(g)} aria-expanded={isOpen} style={groupBtnStyle}>
+              <span>{g}</span>
+              <span aria-hidden>{isOpen ? '▾' : '▸'}</span>
+            </button>
+            {isOpen ? (
+              <div style={{ display: 'grid', gap: 1 }}>
+                {COSMOS_ROWS.filter((r) => r.group === g).map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    data-testid={`cosmos-row-${r.id}`}
+                    className={`basic-project-tab-btn${activeTab === r.id ? ' is-active' : ''}`}
+                    onClick={() => setTab(r.id)}
+                  >
+                    <span style={{ fontSize: 13 }} aria-hidden>{r.icon}</span>
+                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        )
+      })}
+
+      <div style={{ display: 'grid', gap: 2 }}>
+        <button type="button" onClick={() => toggle('Children')} aria-expanded={!collapsed['Children']} style={groupBtnStyle}>
+          <span>{childTitle} ({children.length})</span>
+          <span aria-hidden>{collapsed['Children'] ? '▸' : '▾'}</span>
+        </button>
+        {!collapsed['Children'] ? (
+          <div style={{ display: 'grid', gap: 1 }}>
+            {children.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                data-testid={`cosmos-child-${c.id}`}
+                className="basic-project-tab-btn"
+                onClick={() => {
+                  if (c.next === 'planet') {
+                    pick('planet', c.id)
+                    openPlanet('dashboard')
+                  } else {
+                    pick(c.next, c.id)
+                    openCosmos(c.next, 'overview')
+                  }
+                }}
+              >
+                <span style={{ fontSize: 13 }} aria-hidden>{c.icon}</span>
+                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  )
+}
