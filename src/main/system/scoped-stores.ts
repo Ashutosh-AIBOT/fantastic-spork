@@ -145,7 +145,7 @@ export class ScopedMonitorStore extends MonitorStore {
       const keep = new Set(items.map((i) => i.id)) // a card the system no longer gives (a renamed section, an old model) is removed, as the profile store does
       for (const id of [...byId.keys()]) if (isSystemId(id) && !keep.has(id)) { byId.delete(id); changed = true }
       this.own = [...byId.values()].filter((p) => isSystemId(p.id))
-      if (changed) { data.projects = [...byId.values()]; await this.write(data) }
+      if (changed) { data.projects = [...byId.values()]; this.sqliteStore.upsertCardsBatch(data.projects); await this.write(data) }
     })
   }
 }

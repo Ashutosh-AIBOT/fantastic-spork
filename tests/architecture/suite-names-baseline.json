@@ -50,7 +50,7 @@
   "main/dashboard/chat-send/send.ts": 4,
   "main/dashboard/chat-send/slack-send.ts": 4,
   "main/dashboard/direct-dispatch-helper.ts": 4,
-  "main/dashboard/monitor-store.ts": 10,
+  "main/dashboard/monitor-store.ts": 9,
   "main/dashboard/project-chat-service.ts": 6,
   "main/dashboard/scheduler.ts": 2,
   "main/dashboard/sync-engine.ts": 6,

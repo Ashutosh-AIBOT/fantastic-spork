@@ -3,6 +3,7 @@ import { registerCardSession, loadCardSessionRegistrySync } from '../profiles/ca
 import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { FileCache } from '../storage/file-cache'
+import { CardSqliteStore } from '../storage/card-sqlite-store'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
 import { join } from 'node:path'
 import { assertProfileCardRules, type ProfileCardRuleDeps } from './profile-card-cap'
@@ -54,6 +55,7 @@ export class MonitorStore {
   private readonly filePath: string
   private readonly fileCache: FileCache<MonitorFile>
   private encryptionAvailable: boolean
+  public readonly sqliteStore: CardSqliteStore
 
   private vaultOverride: EncryptedVault | null
   /** The company wall: a card may only use profiles of its own company. */
@@ -68,6 +70,7 @@ export class MonitorStore {
     this.encryptionAvailable = options.encryptionAvailable
     this.vaultOverride = options.vault ?? null
     loadCardSessionRegistrySync(this.filePath)
+    this.sqliteStore = new CardSqliteStore(options.rootDir === ':memory:' ? ':memory:' : join(options.rootDir, 'cosmic-cards.db'))
   }
 
   protected enqueueMutation<T>(operation: () => Promise<T>): Promise<T> {
@@ -155,6 +158,7 @@ export class MonitorStore {
         }))
       }
       data.projects[projectIndex] = nextProject
+      this.sqliteStore.upsertCard(nextProject)
       await this.write(data)
       return updated
     })
@@ -190,6 +194,13 @@ export class MonitorStore {
       await this.write(data)
       return defaults
     })
+  }
+
+  async getProject(id: string): Promise<DashboardProject | null> {
+    const fromDb = this.sqliteStore.getCard(id)
+    if (fromDb) return fromDb
+    const data = await this.read()
+    return data.projects.find((p) => p.id === id) ?? null
   }
 
   async listProjects(): Promise<DashboardProject[]> {
@@ -315,12 +326,14 @@ export class MonitorStore {
     data.channelOwners = nextOwners
     if (!existing && project.companyId && !project.sessionScheme) project.sessionScheme = 'v2'
     data.projects.push(project)
+    this.sqliteStore.upsertCard(project)
     await this.write(data)
     registerCardSession(project)
     return project
   }
 
   async deleteProject(projectId: string): Promise<void> {
+    this.sqliteStore.deleteCard(projectId)
     const data = await this.read()
     data.projects = data.projects.filter((p) => p.id !== projectId)
     data.pinnedOrder = (data.pinnedOrder ?? []).filter((id) => id !== projectId)
@@ -352,6 +365,7 @@ export class MonitorStore {
       return true
     })
     if (deletedIds.length > 0) {
+      for (const id of deletedIds) this.sqliteStore.deleteCard(id)
       const deletedSet = new Set(deletedIds)
       data.pinnedOrder = (data.pinnedOrder ?? []).filter((id) => !deletedSet.has(id))
       await this.write(data)
@@ -457,8 +471,7 @@ export class MonitorStore {
 
   /** Channel → owning workspace map (used by the workspace migration). */
   async listChannelOwners(): Promise<Record<string, string>> {
-    const data = await this.read()
-    return { ...(data.channelOwners ?? {}) }
+    return { ...((await this.read()).channelOwners ?? {}) }
   }
 
   /** Store workspace metadata discovered during token validation. */
@@ -469,8 +482,7 @@ export class MonitorStore {
   }
 
   async syncIntervalSeconds(): Promise<number> {
-    const data = await this.read()
-    const v = data.syncIntervalSeconds
+    const v = (await this.read()).syncIntervalSeconds
     return typeof v === 'number' && v >= 30 ? v : 300
   }
 
@@ -486,6 +498,9 @@ export class MonitorStore {
       const raw = await readFile(this.filePath, 'utf8')
       const data = JSON.parse(raw) as MonitorFile
       if (Array.isArray(data.projects)) {
+        if (this.sqliteStore.count() === 0 && data.projects.length > 0) {
+          this.sqliteStore.upsertCardsBatch(data.projects)
+        }
         for (const project of data.projects) {
           if (!project || !Array.isArray(project.sources)) continue
           project.sources.forEach(healLegacyInterval)
@@ -493,30 +508,15 @@ export class MonitorStore {
             project.teamId && project.teamId.startsWith('T')
               ? project.teamId
               : project.sources.find((s) => s.platform === 'slack' && s.workspaceId?.startsWith('T'))?.workspaceId
-          // 1. Heal Slack sources with contaminated or empty workspaceId
           for (const s of project.sources) {
-            if (s.platform === 'slack') {
-              if (
-                effectiveSlackTeamId &&
-                (s.workspaceId === 'teams-home' || !s.workspaceId || s.workspaceId === 'default')
-              ) {
-                s.workspaceId = effectiveSlackTeamId
-                if (!s.workspaceName || s.workspaceName === 'Personal' || s.workspaceName === 'default') {
-                  s.workspaceName = project.teamName || 'Slack Workspace'
-                }
-              }
+            if (s.platform !== 'slack') continue
+            if (effectiveSlackTeamId && (s.workspaceId === 'teams-home' || !s.workspaceId || s.workspaceId === 'default')) {
+              s.workspaceId = effectiveSlackTeamId
+              if (!s.workspaceName || s.workspaceName === 'Personal' || s.workspaceName === 'default') s.workspaceName = project.teamName || 'Slack Workspace'
             }
-          }
-
-          // 2. Heal channelOwners for Slack channels
-          if (data.channelOwners && effectiveSlackTeamId) {
-            for (const s of project.sources) {
-              if (s.platform === 'slack') {
-                for (const c of s.channels ?? []) {
-                  if (data.channelOwners[c.id] === 'teams-home' || !data.channelOwners[c.id]) {
-                    data.channelOwners[c.id] = effectiveSlackTeamId
-                      }
-                }
+            if (data.channelOwners && effectiveSlackTeamId) {
+              for (const c of s.channels ?? []) {
+                if (data.channelOwners[c.id] === 'teams-home' || !data.channelOwners[c.id]) data.channelOwners[c.id] = effectiveSlackTeamId
               }
             }
           }
