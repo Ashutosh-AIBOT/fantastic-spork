@@ -1,13 +1,15 @@
 import { randomUUID } from 'crypto'
-import { promises as fs } from 'fs'
+import { existsSync, promises as fs } from 'fs'
 import { join } from 'path'
 import { app } from 'electron'
 import { atomicWriteFile } from '../storage/atomic-write'
+import { CompanySqliteStore } from '../storage/company-sqlite-store'
 import type { Company, UpdateCompanyPayload } from '../../shared/company-contract'
 
 export interface CompanyStoreOptions {
   baseDir?: string
   filePath?: string
+  sqliteStore?: CompanySqliteStore
 }
 
 interface CompaniesFile {
@@ -19,6 +21,7 @@ export class CompanyStore {
   private readonly baseDir: string
   private readonly filePath: string
   private cache: Company[] | null = null
+  public readonly sqliteStore: CompanySqliteStore
 
   constructor(options: CompanyStoreOptions = {}) {
     if (options.baseDir) {
@@ -32,6 +35,9 @@ export class CompanyStore {
       this.baseDir = userData
       this.filePath = join(this.baseDir, 'companies.json')
     }
+    const candidate = join(this.baseDir, 'dashboard', 'cosmic-cards.db')
+    const dbPath = this.filePath === ':memory:' ? ':memory:' : (existsSync(candidate) || existsSync(join(this.baseDir, 'dashboard')) ? candidate : join(this.baseDir, 'cosmic-cards.db'))
+    this.sqliteStore = options.sqliteStore ?? new CompanySqliteStore(dbPath)
   }
 
   private loading: Promise<Company[]> | null = null
@@ -43,9 +49,9 @@ export class CompanyStore {
       try {
         const raw = await fs.readFile(this.filePath, 'utf-8')
         const data = JSON.parse(raw) as CompaniesFile
-        this.cache ??= Array.isArray(data.companies) ? data.companies : []
+        this.cache = Array.isArray(data.companies) ? data.companies : []
       } catch {
-        this.cache ??= []
+        this.cache = this.sqliteStore.listCompanies()
       }
       return this.cache
     })().finally(() => { this.loading = null })
@@ -54,6 +60,7 @@ export class CompanyStore {
 
   protected async save(companies: Company[]): Promise<void> {
     this.cache = companies
+    this.sqliteStore.upsertCompaniesBatch(companies)
     const payload: CompaniesFile = {
       companies,
       updatedAt: new Date().toISOString()
@@ -66,6 +73,8 @@ export class CompanyStore {
   }
 
   async getCompany(id: string): Promise<Company | null> {
+    const fromDb = this.sqliteStore.getCompany(id)
+    if (fromDb) return fromDb
     const list = await this.load()
     return list.find((c) => c.id === id) || null
   }
@@ -141,6 +150,7 @@ export class CompanyStore {
     }
 
     await this.save(filtered)
+    this.sqliteStore.deleteCompany(id)
     // Clean up isolated company folder safely
     try {
       const companyDir = join(this.baseDir, 'companies', id)

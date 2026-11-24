@@ -6,7 +6,7 @@ import { LogSqliteStore } from '../../src/main/storage/log-sqlite-store'
 
 describe('Unified SQLite Store System', () => {
   it('ProfileSqliteStore auto-heals and seeds all 1,821 profiles on empty database', () => {
-    const store = new ProfileSqliteStore(':memory:')
+    const store = new ProfileSqliteStore(':memory:', { autoSeed: true })
     expect(store.count()).toBe(1821)
 
     const profile = store.getProfile('vp-ashutosh-pr-content-1')
@@ -32,7 +32,7 @@ describe('Unified SQLite Store System', () => {
   })
 
   it('CompanySqliteStore auto-heals and seeds all 171 companies on empty database', () => {
-    const store = new CompanySqliteStore(':memory:')
+    const store = new CompanySqliteStore(':memory:', { autoSeed: true })
     expect(store.count()).toBe(171)
 
     const company = store.getCompany('vp-ashutosh-co-content')
@@ -134,8 +134,8 @@ describe('Unified SQLite Store System', () => {
 
   it('all stores seamlessly operate over a shared DatabaseSync connection', () => {
     const sharedDb = new DatabaseSync(':memory:')
-    const profileStore = new ProfileSqliteStore(sharedDb)
-    const companyStore = new CompanySqliteStore(sharedDb)
+    const profileStore = new ProfileSqliteStore(sharedDb, { autoSeed: true })
+    const companyStore = new CompanySqliteStore(sharedDb, { autoSeed: true })
     const logStore = new LogSqliteStore(sharedDb)
 
     expect(profileStore.count()).toBe(1821)

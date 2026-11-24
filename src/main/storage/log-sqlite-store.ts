@@ -3,33 +3,22 @@ import { dirname } from 'node:path'
 import { DatabaseSync, StatementSync } from 'node:sqlite'
 import type { ScrapeRunLog } from '../../shared/dashboard-contract'
 import type { LogCategory, LogEntry, LogLevel } from '../../shared/ipc-contract'
+import { TabSqliteStore, type TabActivityEntry } from './tab-sqlite-store'
 
-export interface TabActivityEntry {
-  id?: number
-  profileId: string
-  projectId?: string
-  linkId?: string
-  url: string
-  action: string
-  durationMs?: number
-  ts: string
-}
+export type { TabActivityEntry } from './tab-sqlite-store'
 
 export class LogSqliteStore {
   private readonly db: DatabaseSync
   private readonly filePath: string
   private initialized = false
+  public readonly tabStore: TabSqliteStore
 
   private stmtAppendCardLog?: StatementSync
   private stmtQueryCardLogsByProject?: StatementSync
   private stmtQueryRecentCardLogs?: StatementSync
-  private stmtAppendTabActivity?: StatementSync
-  private stmtQueryTabActivityByProfile?: StatementSync
-  private stmtQueryTabActivityByProject?: StatementSync
   private stmtAppendSystemLog?: StatementSync
   private stmtQuerySystemLogs?: StatementSync
   private stmtCountCardLogs?: StatementSync
-  private stmtCountTabLogs?: StatementSync
   private stmtCountSystemLogs?: StatementSync
 
   constructor(filePathOrDb: string | DatabaseSync) {
@@ -43,6 +32,7 @@ export class LogSqliteStore {
       this.db = filePathOrDb
       this.filePath = ':shared:'
     }
+    this.tabStore = new TabSqliteStore(this.db)
     this.initSchema()
     this.prepareStatements()
   }
@@ -82,20 +72,6 @@ export class LogSqliteStore {
       CREATE INDEX IF NOT EXISTS idx_card_logs_proj_ts ON card_run_logs(project_id, ts DESC);
       CREATE INDEX IF NOT EXISTS idx_card_logs_ts ON card_run_logs(ts DESC);
 
-      CREATE TABLE IF NOT EXISTS tab_activity_logs (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        profile_id TEXT NOT NULL,
-        project_id TEXT,
-        link_id TEXT,
-        url TEXT NOT NULL,
-        action TEXT NOT NULL,
-        duration_ms INTEGER,
-        ts TEXT NOT NULL
-      );
-
-      CREATE INDEX IF NOT EXISTS idx_tab_logs_prof_ts ON tab_activity_logs(profile_id, ts DESC);
-      CREATE INDEX IF NOT EXISTS idx_tab_logs_proj_ts ON tab_activity_logs(project_id, ts DESC);
-
       CREATE TABLE IF NOT EXISTS system_logs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         entry_id TEXT NOT NULL,
@@ -133,19 +109,6 @@ export class LogSqliteStore {
       'SELECT payload_json FROM card_run_logs ORDER BY ts DESC LIMIT ?'
     )
 
-    this.stmtAppendTabActivity = this.db.prepare(`
-      INSERT INTO tab_activity_logs (profile_id, project_id, link_id, url, action, duration_ms, ts)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `)
-
-    this.stmtQueryTabActivityByProfile = this.db.prepare(
-      'SELECT id, profile_id, project_id, link_id, url, action, duration_ms, ts FROM tab_activity_logs WHERE profile_id = ? ORDER BY ts DESC LIMIT ?'
-    )
-
-    this.stmtQueryTabActivityByProject = this.db.prepare(
-      'SELECT id, profile_id, project_id, link_id, url, action, duration_ms, ts FROM tab_activity_logs WHERE project_id = ? ORDER BY ts DESC LIMIT ?'
-    )
-
     this.stmtAppendSystemLog = this.db.prepare(`
       INSERT INTO system_logs (entry_id, level, category, message, project_id, card_name, meta_json, ts)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -156,7 +119,6 @@ export class LogSqliteStore {
     )
 
     this.stmtCountCardLogs = this.db.prepare('SELECT count(*) as count FROM card_run_logs')
-    this.stmtCountTabLogs = this.db.prepare('SELECT count(*) as count FROM tab_activity_logs')
     this.stmtCountSystemLogs = this.db.prepare('SELECT count(*) as count FROM system_logs')
   }
 
@@ -203,47 +165,17 @@ export class LogSqliteStore {
     return row?.count ?? 0
   }
 
-  // --- Tab Activity Logs ---
+  // --- Tab Activity Logs (Delegated) ---
   public appendTabActivity(entry: Omit<TabActivityEntry, 'id'>): void {
-    const ts = entry.ts || new Date().toISOString()
-    this.stmtAppendTabActivity?.run(
-      entry.profileId,
-      entry.projectId ?? null,
-      entry.linkId ?? null,
-      entry.url,
-      entry.action,
-      entry.durationMs ?? null,
-      ts
-    )
+    this.tabStore.appendTabActivity(entry)
   }
 
   public queryTabActivity(options?: { profileId?: string; projectId?: string; limit?: number }): TabActivityEntry[] {
-    const limit = options?.limit ?? 50
-    let rows: Array<Record<string, unknown>> = []
-
-    if (options?.profileId) {
-      rows = (this.stmtQueryTabActivityByProfile?.all(options.profileId, limit) ?? []) as Array<Record<string, unknown>>
-    } else if (options?.projectId) {
-      rows = (this.stmtQueryTabActivityByProject?.all(options.projectId, limit) ?? []) as Array<Record<string, unknown>>
-    } else {
-      rows = (this.db.prepare('SELECT id, profile_id, project_id, link_id, url, action, duration_ms, ts FROM tab_activity_logs ORDER BY ts DESC LIMIT ?').all(limit) ?? []) as Array<Record<string, unknown>>
-    }
-
-    return rows.map((r) => ({
-      id: Number(r.id),
-      profileId: String(r.profile_id),
-      projectId: r.project_id ? String(r.project_id) : undefined,
-      linkId: r.link_id ? String(r.link_id) : undefined,
-      url: String(r.url),
-      action: String(r.action),
-      durationMs: typeof r.duration_ms === 'number' ? r.duration_ms : undefined,
-      ts: String(r.ts)
-    }))
+    return this.tabStore.queryTabActivity(options)
   }
 
   public tabLogsCount(): number {
-    const row = this.stmtCountTabLogs?.get() as { count: number } | undefined
-    return row?.count ?? 0
+    return this.tabStore.count()
   }
 
   // --- System Logs ---

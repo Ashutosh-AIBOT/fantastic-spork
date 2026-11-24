@@ -16,7 +16,7 @@ export class ProfileSqliteStore {
   private stmtListByCompany?: StatementSync
   private stmtCount?: StatementSync
 
-  constructor(filePathOrDb: string | DatabaseSync) {
+  constructor(filePathOrDb: string | DatabaseSync, options: { autoSeed?: boolean } = {}) {
     if (typeof filePathOrDb === 'string') {
       this.filePath = filePathOrDb
       if (filePathOrDb !== ':memory:') {
@@ -29,7 +29,11 @@ export class ProfileSqliteStore {
     }
     this.initSchema()
     this.prepareStatements()
-    this.ensureHardcodedProfiles()
+    const isUserDataDir = typeof filePathOrDb === 'string' && (filePathOrDb.includes('.config/cosmic-dashboard') || filePathOrDb.includes('AppData/Roaming/cosmic-dashboard') || filePathOrDb.includes('Application Support/cosmic-dashboard'))
+    const shouldSeed = options.autoSeed ?? isUserDataDir
+    if (shouldSeed) {
+      this.ensureHardcodedProfiles()
+    }
   }
 
   public getDbPath(): string {

@@ -1,7 +1,8 @@
 import { randomUUID } from 'crypto'
-import { promises as fs } from 'fs'
+import { existsSync, promises as fs } from 'fs'
 import { atomicWriteFile } from '../storage/atomic-write'
-import { join } from 'path'
+import { dirname, join } from 'path'
+import { ProfileSqliteStore } from '../storage/profile-sqlite-store'
 import type {
   AppId,
   AppSession,
@@ -52,26 +53,12 @@ function profileAuthScore(p: Profile): number {
 
 export interface ProfileStoreOptions {
   filePath: string
+  sqliteStore?: ProfileSqliteStore
 }
 
-const SLACK_TRANSITIONS: Record<SlackSessionStatus, readonly SlackSessionStatus[]> = {
-  'not-signed-in': ['signing-in-google', 'signing-in-slack'],
-  'signing-in-google': ['signing-in-slack', 'not-signed-in'],
-  'signing-in-slack': ['signed-in', 'not-signed-in'],
-  'signed-in': ['signing-in-google', 'signing-in-slack', 'not-signed-in']
-}
-
-const TEAMS_TRANSITIONS: Record<TeamsSessionStatus, readonly TeamsSessionStatus[]> = {
-  'not-signed-in': ['signing-in'],
-  'signing-in': ['signed-in', 'not-signed-in'],
-  'signed-in': ['signing-in', 'not-signed-in']
-}
-
-const WHATSAPP_TRANSITIONS: Record<WhatsAppSessionStatus, readonly WhatsAppSessionStatus[]> = {
-  'not-signed-in': ['signing-in'],
-  'signing-in': ['signed-in', 'not-signed-in'],
-  'signed-in': ['signing-in', 'not-signed-in']
-}
+const SLACK_TRANSITIONS: Record<SlackSessionStatus, readonly SlackSessionStatus[]> = { 'not-signed-in': ['signing-in-google', 'signing-in-slack'], 'signing-in-google': ['signing-in-slack', 'not-signed-in'], 'signing-in-slack': ['signed-in', 'not-signed-in'], 'signed-in': ['signing-in-google', 'signing-in-slack', 'not-signed-in'] }
+const TEAMS_TRANSITIONS: Record<TeamsSessionStatus, readonly TeamsSessionStatus[]> = { 'not-signed-in': ['signing-in'], 'signing-in': ['signed-in', 'not-signed-in'], 'signed-in': ['signing-in', 'not-signed-in'] }
+const WHATSAPP_TRANSITIONS: Record<WhatsAppSessionStatus, readonly WhatsAppSessionStatus[]> = { 'not-signed-in': ['signing-in'], 'signing-in': ['signed-in', 'not-signed-in'], 'signed-in': ['signing-in', 'not-signed-in'] }
 
 function normalizeSlackStatus(raw: unknown): SlackSessionStatus {
   if (raw === 'signing-in') {
@@ -570,14 +557,19 @@ function updateApp(profile: Profile, appId: AppId, session: AppSession): Profile
 }
 
 export class ProfileStore {
-  private readonly filePath: string
+  protected readonly filePath: string
   /** Serialize disk writes — concurrent writeFile races corrupt profiles.json. */
-  private writeChain: Promise<void> = Promise.resolve()
+  protected writeChain: Promise<void> = Promise.resolve()
   /** In-memory snapshot — avoids re-reading profiles.json on every list/get. */
-  private cache: Profile[] | null = null
+  protected cache: Profile[] | null = null
+  public readonly sqliteStore: ProfileSqliteStore
 
   constructor(options: ProfileStoreOptions) {
     this.filePath = options.filePath
+    const dbDir = dirname(options.filePath)
+    const candidate = join(dbDir, 'dashboard', 'cosmic-cards.db')
+    const dbPath = options.filePath === ':memory:' ? ':memory:' : (existsSync(candidate) || existsSync(join(dbDir, 'dashboard')) ? candidate : join(dbDir, 'cosmic-cards.db'))
+    this.sqliteStore = options.sqliteStore ?? new ProfileSqliteStore(dbPath)
   }
 
   async list(): Promise<Profile[]> {
@@ -1234,6 +1226,9 @@ export class ProfileStore {
   }
 
   async get(profileId: string): Promise<Profile | undefined> {
+    if (this.cache) return this.cache.find((p) => p.id === profileId)
+    const fromDb = this.sqliteStore.getProfile(profileId)
+    if (fromDb) return fromDb
     const data = await this.read()
     return data.profiles.find((p) => p.id === profileId)
   }
@@ -1470,8 +1465,9 @@ export class ProfileStore {
     } catch (err) {
       const code = (err as NodeJS.ErrnoException).code
       if (code === 'ENOENT') {
-        this.cache = []
-        return { profiles: [] }
+        const fromDb = this.sqliteStore.listProfiles()
+        this.cache = fromDb
+        return { profiles: [...fromDb] }
       }
       throw err
     }
@@ -1479,6 +1475,7 @@ export class ProfileStore {
 
   protected async write(data: { profiles: Profile[] }): Promise<void> {
     this.cache = [...data.profiles]
+    this.sqliteStore.upsertProfilesBatch(data.profiles)
     const payload = `${JSON.stringify(data, null, 2)}\n`
     const run = async (): Promise<void> => {
       await atomicWriteFile(this.filePath, payload)
