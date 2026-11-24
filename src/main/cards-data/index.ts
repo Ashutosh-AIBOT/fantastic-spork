@@ -17,6 +17,7 @@ export const ALL_HARDCODED_CARDS: readonly DashboardProject[] = [
 ]
 
 export const TOTAL_HARDCODED_CARD_COUNT = ALL_HARDCODED_CARDS.length
+export const TOTAL_HARDCODED_CARDS = TOTAL_HARDCODED_CARD_COUNT
 
 const cardMap = new Map<string, DashboardProject>()
 for (const c of ALL_HARDCODED_CARDS) {
