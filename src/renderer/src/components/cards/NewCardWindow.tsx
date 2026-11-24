@@ -12,6 +12,7 @@ export interface NewCardWindowProps {
   profiles: readonly Profile[]
   activeProfileId: string | null
   companyName?: string
+  initialCardType?: ProjectCardType
   onClose: () => void
   onCreated: (projectId: string) => void
   onAddProfile?: () => void
@@ -20,8 +21,8 @@ export interface NewCardWindowProps {
 const field: React.CSSProperties = { width: '100%', padding: '11px 14px', borderRadius: 10, background: '#1e293b', border: '1px solid rgba(255,255,255,0.14)', color: '#f8fafc', fontSize: 14, boxSizing: 'border-box' }
 
 /** The one window that creates a card, from every "add card" button. Freelancing Project is chosen; only a name and an optional domain are asked: the card goes into the profile you are in. */
-export function NewCardWindow({ profiles, activeProfileId, companyName, onClose, onCreated, onAddProfile }: NewCardWindowProps): React.JSX.Element {
-  const [cardType, setCardType] = useState<ProjectCardType>('freelance')
+export function NewCardWindow({ profiles, activeProfileId, companyName, initialCardType, onClose, onCreated, onAddProfile }: NewCardWindowProps): React.JSX.Element {
+  const [cardType, setCardType] = useState<ProjectCardType>(initialCardType ?? 'freelance')
   const [name, setName] = useState('')
   const [domain, setDomain] = useState<number | null>(null)
   const [country, setCountry] = useState<string>('')

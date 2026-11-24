@@ -6,6 +6,7 @@ import { Fields } from './Fields'
 import { More } from './More'
 import { Targets } from './Targets'
 import { TriesLog } from './TriesLog'
+import { WayProjectCards } from './WayProjectCards'
 import { muted } from './ui'
 import { usePerson } from './use-person-data'
 
@@ -17,11 +18,11 @@ export function PersonPage({ personId, page, go }: { personId: string; page: str
     <div data-testid="person-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
       <header><h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>{def.icon} {def.title}</h1><p style={{ margin: '4px 0 0', color: muted }}>{def.blurb}</p></header>
       {def.type === 'dashboard' ? <Dashboard personId={personId} values={p.values} entries={p.entries} go={go} />
-        : def.type === 'more' ? <More personId={personId} values={p.values} />
+        : def.type === 'more' ? <><WayProjectCards personId={personId} wayId={def.id} /><More personId={personId} values={p.values} /></>
         : def.type === 'targets' ? <Targets personId={personId} entries={p.entries} values={p.values} />
         : def.type === 'tries' ? <TriesLog personId={personId} entries={p.entries} />
         : def.type === 'checkin' ? <CheckIn personId={personId} entries={p.entries} />
-        : <><Fields personId={personId} page={def} values={p.values} />{def.type === 'way' ? <TriesLog personId={personId} entries={p.entries} way={def.id} /> : null}</>}
+        : <>{def.type === 'way' ? <WayProjectCards personId={personId} wayId={def.id} /> : null}<Fields personId={personId} page={def} values={p.values} />{def.type === 'way' ? <TriesLog personId={personId} entries={p.entries} way={def.id} /> : null}</>}
     </div>
   )
 }

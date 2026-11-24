@@ -24,6 +24,7 @@ export function CreateCardHost({ profiles, activeProfileId, companyName, isBasic
       profiles={profiles}
       activeProfileId={activeProfileId}
       companyName={companyName}
+      initialCardType={type}
       onAddProfile={onAddProfile}
       onClose={close}
       onCreated={(projectId) => {
