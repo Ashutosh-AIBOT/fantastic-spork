@@ -22,7 +22,7 @@ const cleanData = (d: unknown): PersonEntry['data'] => {
 /** What each person has written on their Home page: answers to fields and a history (targets, wishes, tries, daily check-ins). One small file; the main process owns it so an AI agent can read it too. */
 export class PersonDataStore {
   private cache: Record<string, PersonData> | null = null
-  constructor(private readonly filePath: string, private readonly newId: () => string = randomUUID, private readonly now: () => string = () => new Date().toISOString(), private readonly seeds: (id: string) => PersonEntry[] = seedEntriesOf) {}
+  constructor(private readonly filePath: string, private readonly newId: () => string = randomUUID, private readonly now: () => string = () => new Date().toISOString(), private readonly seeds: (id: string) => PersonEntry[] = seedEntriesOf, private readonly onChanged?: (id: string) => void) {}
   /** A person nobody has written for yet starts with their hand-written history (if they have one); once anything is saved the history is theirs. */
   private cur(all: Record<string, PersonData>, id: string): PersonData { return all[id] ?? { values: {}, entries: this.seeds(id) } }
 
@@ -33,6 +33,7 @@ export class PersonDataStore {
   }
   private async save(all: Record<string, PersonData>, id: string): Promise<PersonData> {
     await fs.mkdir(dirname(this.filePath), { recursive: true }); await atomicWriteFile(this.filePath, JSON.stringify(all, null, 2)); this.cache = all
+    this.onChanged?.(id)
     return this.cur(all, id)
   }
   private static id(personId: unknown): string { const s = String(personId ?? ''); if (!s || s.length > 100) throw new Error('No such person.'); return s }

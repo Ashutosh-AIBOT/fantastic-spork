@@ -1,5 +1,7 @@
 import { createServer, type Server } from 'node:http'
+import { ASHUTOSH_ID } from '../../voidsplan'
 import { log } from '../logging'
+import { getPersonBrief, getPersonDataStore } from '../people'
 import { readHealth } from './health'
 
 export const HEALTH_PORT = 47321
@@ -34,6 +36,8 @@ export function startHealthServer(): void {
     const path = (req.url ?? '/').split('?')[0]
     if (req.method !== 'GET') { res.writeHead(405).end(); return }
     if (path === '/health.json') { void readHealth().then((h) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(h)) }).catch(() => { res.writeHead(500).end('{}') }); return }
+    if (path === '/api/profile/context' || path === '/profile/context') { void getPersonBrief(ASHUTOSH_ID).then((ctx) => { res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' }).end(ctx) }).catch(() => { res.writeHead(500).end('') }); return }
+    if (path === '/api/profile/data' || path === '/profile.json') { void (async () => { const data = await getPersonDataStore()?.get(ASHUTOSH_ID); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(data ?? {})) })().catch(() => { res.writeHead(500).end('{}') }); return }
     if (path === '/' || path === '/health') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(PAGE); return }
     res.writeHead(404).end()
   })

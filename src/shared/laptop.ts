@@ -38,3 +38,11 @@ export interface DetectedAgent {
 
 /** What the Smart AI card's Dashboard shows: one live reading and the agents found. */
 export interface LaptopStatus { health: HealthSnapshot; agents: DetectedAgent[] }
+
+/** State of the A2A bridge connecting Xomni & the Profile Card with Hermes and OpenClaw. */
+export interface AgentBridgeStatus {
+  hermes: { online: boolean; connected: boolean; port: number; lastSyncedAt: string | null }
+  openclaw: { online: boolean; connected: boolean; port: number; lastSyncedAt: string | null }
+  syncedItems: { goal: boolean; stages: number; bio: boolean; checkins: number; ways: number }
+}
+

@@ -4,3 +4,6 @@ export const profileHomeCardId = (slug: string): string => `vp-${slug}-card-prof
 /** Is a card shown in a Working Space list? Every card, except a Profile Home card that is not the open one. */
 export const shownInWorkingSpace = (p: { id: string; cardType?: string | null }, openId?: string | null): boolean => !isProfileHomeCard(p) || p.id === openId
 export const isProfileHomeId = (id: string | null | undefined): boolean => typeof id === 'string' && /^vp-[a-z]+-card-profilehome$/.test(id)
+/** Extracts the person slug from a card ID (e.g. `vp-ashutosh-card-profilehome` -> `ashutosh`), or null if not a Voids Plans card. */
+export const slugOfCard = (cardId: string | null | undefined): string | null => (typeof cardId === 'string' ? (/^vp-([a-z]+)-card-/.exec(cardId)?.[1] ?? null) : null)
+

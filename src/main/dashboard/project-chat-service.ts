@@ -373,7 +373,7 @@ export class ProjectChatService {
       const insight = await this.insightEngine.existingInsight(projectId)
       const retrieval = await this.retriever.retrieve(projectId, question)
       let channelPermissionsContext = project ? formatChannelPermissionsContext(project) : undefined
-      if (project?.cardType === 'smart_ai') channelPermissionsContext = [channelPermissionsContext, await smartCardContext()].filter(Boolean).join('\n\n')
+      if (project?.cardType === 'smart_ai') channelPermissionsContext = [channelPermissionsContext, await smartCardContext(project.id)].filter(Boolean).join('\n\n')
 
       // If scoped to a channel, inject recent scraped channel messages directly into the context!
       if (channelId && this.chatService) {
