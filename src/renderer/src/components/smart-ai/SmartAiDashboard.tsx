@@ -12,7 +12,7 @@ export function SmartAiDashboard({ project }: { project: DashboardProject }): Re
   const { status, error } = useLaptopStatus(); const h = status?.health
   const open = (id: string): void => { void window.api?.profiles?.setEmbedVisible?.(true); useDashboardStore.getState().setBasicNavigation(project.id, `c:preset:${AGENT_TAB[id]}`) }
   return (
-    <section aria-label="This laptop and its agents" data-testid="smart-ai-dashboard" style={{ width: 'min(1000px, 100%)', margin: '24px auto 0' }}>
+    <section aria-label="This laptop and its agents" data-testid="smart-ai-dashboard" style={{ width: 'min(1600px, 100%)', margin: '24px auto 0' }}>
       <h3 style={{ margin: '0 0 12px' }}>This laptop and its agents</h3>
       {error ? <p role="alert" style={{ color: '#fca5a5' }}>{error}</p> : null}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 18 }} data-testid="smart-ai-health">

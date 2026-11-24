@@ -15,6 +15,8 @@ import { useSiteTabs } from '../lib/card-websites'
 import { useCardTabSelected } from '../lib/card-tab-events'
 import { pinnedProjectsFor, selectProjectFromNavbar, visibleNavbarProjects } from './navbar-project'
 import { useAgentUrl } from '../lib/agent-pages'
+import { cardLabel } from '../../../shared/card-label'
+import { navigateCosmicUrl } from './cosmic-url-navigate'
 export interface UseCardOmniboxProps {
   companies: Company[]
   setCompanies: React.Dispatch<React.SetStateAction<Company[]>>
@@ -145,8 +147,10 @@ export function useCardOmnibox({
         const item = (activeCardProject.system ? siteTabs : layoutItemsFor(settings.baseAppLayout, activeCardProject.cardType, settings.jobCardLayout)).find((it) => `c:preset:${it.id}` === basicActiveTab)
         return item?.url || `https://${basicActiveTab}`
       }
-      if (isDashboardActive) return `cosmic://${activeCardProject.name || 'project'}/dashboard`
-      return `cosmic://${activeCardProject.name || 'project'}/${basicActiveTab}`
+      const label = cardLabel(activeCardProject) || activeCardProject.name || 'project'
+      const cleanTab = basicActiveTab?.startsWith('smart:') ? basicActiveTab.slice(6) : (basicActiveTab || 'dashboard')
+      if (isDashboardActive) return `cosmic://${label}/dashboard`
+      return `cosmic://${label}/${cleanTab}`
     }
     return browserUrl
   }, [topbarMode, tabs, activeTabId, activeCardProject, basicActiveTab, isDashboardActive, browserUrl, settings.baseAppLayout, settings.jobCardLayout, siteTabs])
@@ -284,7 +288,7 @@ export function useCardOmnibox({
   }, [setShowCompanyObservability, setActiveHub])
 
   const handleOmniboxNavigate = useCallback(
-    (url: string) => {
+    async (url: string) => {
       if (!url) {
         setIsNewTab(true)
         setTopbarMode('browser')
@@ -298,45 +302,8 @@ export function useCardOmnibox({
         return
       }
 
-      if (url.startsWith('cosmic://')) {
-        const path = url.replace('cosmic://', '').toLowerCase()
-        if (path.startsWith('dashboard')) {
-          setTopbarMode('card')
-          setIsNewTab(false)
-          setShowCompanyObservability(false)
-          setActiveHub(null)
-          void window.api?.profiles?.setEmbedVisible?.(false)
-          void window.api?.profiles?.clearCardSlackEmbed?.()
-          if (activeCardProject) {
-            useDashboardStore.getState().setBasicNavigation(activeCardProject.id, 'dashboard')
-          } else {
-            useDashboardStore.getState().openDashboard()
-          }
-          return
-        }
-        if (path.startsWith('xomni') || path.startsWith('agent') || path.startsWith('ai')) {
-          setTopbarMode('card')
-          setIsNewTab(false)
-          setShowCompanyObservability(false)
-          setActiveHub(null)
-          void window.api?.profiles?.setEmbedVisible?.(false)
-          void window.api?.profiles?.clearCardSlackEmbed?.()
-          if (activeCardProject) {
-            useDashboardStore.getState().setBasicNavigation(activeCardProject.id, 'xomni')
-          }
-          return
-        }
-        if (path.startsWith('slack') || path.startsWith('teams') || path.startsWith('whatsapp')) {
-          const plat = path.startsWith('slack') ? 'slack' : path.startsWith('teams') ? 'teams' : 'whatsapp'
-          setTopbarMode('card')
-          setIsNewTab(false)
-          setShowCompanyObservability(false)
-          setActiveHub(null)
-          if (activeCardProject) {
-            useDashboardStore.getState().setBasicNavigation(activeCardProject.id, plat)
-          }
-          return
-        }
+      if (await navigateCosmicUrl(url, activeCardProject, { setTopbarMode, setIsNewTab, setShowCompanyObservability, setActiveHub })) {
+        return
       }
 
       const targetUrl = /^https?:\/\//i.test(url) ? url : `https://${url}`
