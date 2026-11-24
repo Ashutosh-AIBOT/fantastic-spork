@@ -1,7 +1,18 @@
 import React from 'react'
-import sky from '../../assets/void-sky.jpg'
+import { CosmosCardContent } from '../cosmos-card'
 
-/** The Absolute Void: one page that is only the artwork, filling the whole screen. The round logo lives in the dropdown, not here. */
+/** The Absolute Void overlay: renders the full Void Card instead of a plain background image. */
 export function VoidPage({ top }: { top: number }): React.JSX.Element {
-  return <div className="info-page void-sky" role="dialog" aria-modal="true" aria-label="The Void" data-testid="void-page" style={{ top, backgroundColor: '#05030d', backgroundImage: `url(${sky})` }} />
+  return (
+    <div
+      className="info-page"
+      role="dialog"
+      aria-modal="true"
+      aria-label="The Void"
+      data-testid="void-page"
+      style={{ top, backgroundColor: '#05030d', display: 'flex', flexDirection: 'column' }}
+    >
+      <CosmosCardContent overrideLevel="void" />
+    </div>
+  )
 }
