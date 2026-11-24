@@ -1,21 +1,26 @@
 import React, { useMemo, useState } from 'react'
 import { flagOf } from '../../../../../shared/countries'
-import { useCosmos } from '../../../lib/cosmos'
+import { useCosmos, useObservatory } from '../../../lib/cosmos'
 import { usePeople, usePersonOn } from '../../../lib/people'
-import { hasInfo } from '../../../../../shared/cosmos-info'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { VOIDS_PEOPLE } from '../../../../../voidsplan'
 import { profileHomeCardId } from '../../../../../shared/profile-home'
 import { useOpenCard } from '../../../lib/open-card'
+import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { switchTo } from '../../../lib/switch'
 import { Dropdown, DropdownItem } from '../../dropdown'
 import { CreateAccount } from './CreateAccount'
-import { InfoSection, useInfoShown } from './InfoSection'
+import { useInfoShown } from './InfoSection'
 
-/** The People dropdown after Planet People: the people living on the chosen planet (tick = the active one) and Create account. Its label is the active person's name, never a made-up one. */
+/** The People dropdown after Planet People: active Place Card at top, then people living on the chosen planet and Create account. */
 export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
   const shown = useInfoShown(info ?? null)
   const planet = useCosmos((s) => s.path.planet)
+  const obsView = useObservatory((s) => s.view)
+  const placeId = obsView === 'voidplans' ? 'voidplans' : 'people'
+  const placeLabel = placeId === 'voidplans' ? '◉ Voids Plans Card' : '👥 Earthly Being Card'
+  const specialKind = useSpecialCardUi((s) => s.activeKind)
+  const specialPlace = useSpecialCardUi((s) => s.placeId)
   const everyone = usePeople((s) => s.people)
   const here = useMemo(() => everyone.filter((p) => p.planetId === planet), [everyone, planet])
   const setActive = usePeople((s) => s.setActive)
@@ -29,7 +34,19 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
       after={creating ? <CreateAccount onClose={() => setCreating(false)} /> : null}>
       {(close) => (
         <>
-          {info && hasInfo(info) ? <InfoSection scope={info} level={6} close={close} /> : null}
+          <DropdownItem
+            radio={false}
+            selected={specialKind === 'place' && specialPlace === placeId}
+            testId="people-place-card-open"
+            onSelect={() => {
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              void window.api?.profiles?.clearCardSlackEmbed?.()
+              useSpecialCardUi.getState().openPlaceCard(placeId, 'overview')
+              close()
+            }}
+          >
+            {placeLabel}
+          </DropdownItem>
           <div className="cosmic-navbar-dropdown-header">People</div>
           {here.map((p) => (
             <DropdownItem key={p.id} selected={p.id === active?.id} onSelect={() => { useCosmosInfo.getState().close(); void setActive(p.id); close() }}>👤 {p.name}{p.country ? ` ${flagOf(p.country)}` : ''}</DropdownItem>

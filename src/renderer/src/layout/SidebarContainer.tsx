@@ -8,7 +8,7 @@ import { ProfileSidebar } from '../components/ProfileSidebar'
 import { WorkspaceCardRows } from '../components/workspace-card'
 import { IdentityCardRows } from '../components/identity-card'
 import { PlanetCardRows } from '../components/planet-card'
-import { PlaceCardRows } from '../components/place-card'
+import { PLACE_META, PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
 import { armsOf, galaxies, systemsOf } from '../../../shared/cosmos'
 import { useCosmos } from '../lib/cosmos'
@@ -112,6 +112,7 @@ export function SidebarContainer({
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
+  const placeId = useSpecialCardUi((s) => s.placeId)
   const cosmosPath = useCosmos((s) => s.path)
   const galaxyName = galaxies().find((g) => g.id === cosmosPath.galaxy)?.name ?? 'Milky Way'
   const armName = armsOf(cosmosPath.galaxy).find((a) => a.id === cosmosPath.arm)?.name ?? 'Orion Arm'
@@ -132,7 +133,7 @@ export function SidebarContainer({
       : specialKind === 'planet'
         ? 'Planet'
         : specialKind === 'place'
-          ? 'Earth'
+          ? (PLACE_META.find((p) => p.id === placeId)?.name ?? 'Earth')
           : specialKind === 'identity'
             ? 'Identity'
             : specialKind === 'workspace'
