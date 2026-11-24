@@ -36,39 +36,44 @@ let server: Server | null = null
 export function startHealthServer(): void {
   if (server) return
   server = createServer((req, res) => {
-    const path = (req.url ?? '/').split('?')[0]
+    const rawUrl = req.url ?? '/'
+    const path = rawUrl.split('?')[0]
+    const query = new URLSearchParams(rawUrl.includes('?') ? rawUrl.slice(rawUrl.indexOf('?') + 1) : '')
+    const queryPerson = query.get('personId')
     if (req.method === 'POST') {
       void (async () => {
         const body = await readJson(req); const store = getPersonDataStore()
+        const target = String(body.personId ?? queryPerson ?? ASHUTOSH_ID)
         if (path === '/api/profile/checkin' && store) {
-          await store.addEntry(ASHUTOSH_ID, { kind: 'checkin', data: { note: String(body.note ?? 'Daily check-in via Agent') } })
+          await store.addEntry(target, { kind: 'checkin', data: { note: String(body.note ?? 'Daily check-in via Agent') } })
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         if (path === '/api/profile/stage' && store && typeof body.stage === 'number') {
-          if (body.target !== undefined) await store.setValue(ASHUTOSH_ID, `stage_${body.stage}_target`, String(body.target))
-          if (body.done !== undefined) await store.setValue(ASHUTOSH_ID, `stage_${body.stage}_done`, String(body.done))
+          if (body.target !== undefined) await store.setValue(target, `stage_${body.stage}_target`, String(body.target))
+          if (body.done !== undefined) await store.setValue(target, `stage_${body.stage}_done`, String(body.done))
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         if (path === '/api/profile/target' && store) {
-          await store.addEntry(ASHUTOSH_ID, { kind: 'target', data: { title: String(body.title ?? ''), deadline: String(body.deadline ?? '') } })
+          await store.addEntry(target, { kind: 'target', data: { title: String(body.title ?? ''), deadline: String(body.deadline ?? '') } })
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         if (path === '/api/profile/try' && store) {
-          await store.addEntry(ASHUTOSH_ID, { kind: 'try', data: { title: String(body.title ?? ''), result: String(body.result ?? '') } })
+          await store.addEntry(target, { kind: 'try', data: { title: String(body.title ?? ''), result: String(body.result ?? '') } })
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         if (path === '/api/profile/chat' && store && body.message) {
-          await store.addEntry(ASHUTOSH_ID, { kind: 'checkin', data: { note: `[Chat: ${body.sender ?? 'agent'}] ${body.message}` } })
+          await store.addEntry(target, { kind: 'checkin', data: { note: `[Chat: ${body.sender ?? 'agent'}] ${body.message}` } })
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         res.writeHead(404).end('{"error":"not_found"}')
       })().catch((err) => { res.writeHead(500).end(JSON.stringify({ error: String(err) })) }); return
     }
     if (req.method !== 'GET') { res.writeHead(405).end(); return }
+    const target = queryPerson ?? ASHUTOSH_ID
     if (path === '/health.json') { void readHealth().then((h) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(h)) }).catch(() => { res.writeHead(500).end('{}') }); return }
-    if (path === '/api/profile/context' || path === '/profile/context') { void getPersonBrief(ASHUTOSH_ID).then((ctx) => { res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' }).end(ctx) }).catch(() => { res.writeHead(500).end('') }); return }
-    if (path === '/api/profile/data' || path === '/profile.json') { void (async () => { const data = await getPersonDataStore()?.get(ASHUTOSH_ID); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(data ?? {})) })().catch(() => { res.writeHead(500).end('{}') }); return }
-    if (path === '/api/profile/chats') { void (async () => { const store = getPersonDataStore(); const data = store ? await store.get(ASHUTOSH_ID) : null; const chats = (data?.entries ?? []).filter((e) => e.kind === 'checkin').slice(-20); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(chats)) })().catch(() => { res.writeHead(500).end('[]') }); return }
+    if (path === '/api/profile/context' || path === '/profile/context') { void getPersonBrief(target).then((ctx) => { res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' }).end(ctx) }).catch(() => { res.writeHead(500).end('') }); return }
+    if (path === '/api/profile/data' || path === '/profile.json') { void (async () => { const data = await getPersonDataStore()?.get(target); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(data ?? {})) })().catch(() => { res.writeHead(500).end('{}') }); return }
+    if (path === '/api/profile/chats') { void (async () => { const store = getPersonDataStore(); const data = store ? await store.get(target) : null; const chats = (data?.entries ?? []).filter((e) => e.kind === 'checkin').slice(-20); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(chats)) })().catch(() => { res.writeHead(500).end('[]') }); return }
     if (path === '/' || path === '/health') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(PAGE); return }
     res.writeHead(404).end()
   })

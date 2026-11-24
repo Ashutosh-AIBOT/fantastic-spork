@@ -79,6 +79,6 @@ describe('AgentBridgePanel', () => {
     fireEvent.click(regBtn)
     await act(async () => undefined)
 
-    expect(agentBridgeMcpRegister).toHaveBeenCalledWith('openclaw')
+    expect(agentBridgeMcpRegister).toHaveBeenCalledWith('openclaw', 'vp-person-ashutosh')
   })
 })

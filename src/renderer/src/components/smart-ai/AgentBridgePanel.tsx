@@ -34,7 +34,8 @@ export function AgentBridgePanel({ project }: { project: DashboardProject }): Re
   const h = status?.hermes; const o = status?.openclaw; const s = status?.syncedItems; const mcp = status?.mcp
   const hConnected = Boolean(h?.connected && h?.online)
   const oConnected = Boolean(o?.connected && o?.online)
-  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}`
+  const personArg = person?.id ? ` ${person.id}` : ''
+  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}${personArg}`
 
   const copyConfig = (): void => {
     void navigator.clipboard.writeText(mcpCmd).then(() => {
@@ -141,9 +142,13 @@ export function AgentBridgePanel({ project }: { project: DashboardProject }): Re
             )}
           </div>
         </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, background: 'rgba(56,189,248,0.08)', padding: '3px 8px', borderRadius: 4, color: '#38bdf8' }}>
+          <span>Target Profile:</span>
+          <b>{person?.name ?? 'Ashutosh'} ({person?.id ?? 'vp-person-ashutosh'})</b>
+        </div>
         <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
           <button type="button" className="cosmic-btn-secondary" style={{ fontSize: 10, padding: '3px 8px', width: '100%' }} onClick={copyConfig} title={mcpCmd}>
-            {copied ? '✓ Copied MCP Command!' : '📋 Copy MCP Command (Claude/Cursor)'}
+            {copied ? `✓ Copied MCP Command for ${person?.name ?? 'Profile'}!` : `📋 Copy MCP Command (${person?.name ?? 'Profile'})`}
           </button>
         </div>
       </div>

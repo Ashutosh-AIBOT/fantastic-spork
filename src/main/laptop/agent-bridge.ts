@@ -47,22 +47,22 @@ async function checkMcpStatus(): Promise<{ openclawRegistered: boolean; hermesRe
   return { openclawRegistered, hermesRegistered, scriptPath: MCP_SCRIPT }
 }
 
-/** Register Cosmic Card MCP server into OpenClaw or Hermes. */
-export async function registerAgentMcp(agent: 'openclaw' | 'hermes'): Promise<AgentBridgeStatus> {
+/** Register Cosmic Card MCP server into OpenClaw or Hermes for a specific person profile. */
+export async function registerAgentMcp(agent: 'openclaw' | 'hermes', personId = ASHUTOSH_ID): Promise<AgentBridgeStatus> {
   if (agent === 'openclaw') {
     try {
-      await out('openclaw', ['mcp', 'set', 'cosmic-card', JSON.stringify({ command: 'node', args: [MCP_SCRIPT] })], 15000)
+      await out('openclaw', ['mcp', 'set', 'cosmic-card', JSON.stringify({ command: 'node', args: [MCP_SCRIPT, personId] })], 15000)
     } catch { /* fallback */ }
   } else if (agent === 'hermes' && existsSync(join(home, '.hermes'))) {
     try {
       const cfg = existsSync(HERMES_CONFIG) ? await fs.readFile(HERMES_CONFIG, 'utf8') : ''
+      const snippet = `\nmcp_servers:\n  cosmic_card:\n    command: node\n    args:\n      - ${MCP_SCRIPT}\n      - ${personId}\n`
       if (!cfg.includes('cosmic_card')) {
-        const snippet = `\nmcp_servers:\n  cosmic_card:\n    command: node\n    args:\n      - ${MCP_SCRIPT}\n`
         await fs.appendFile(HERMES_CONFIG, snippet, 'utf8')
       }
     } catch { /* ignore */ }
   }
-  return getAgentBridgeStatus()
+  return getAgentBridgeStatus(personId)
 }
 
 /** Query OpenClaw or Hermes directly from Xomni and store conversation in the Card. */

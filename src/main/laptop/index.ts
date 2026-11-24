@@ -22,7 +22,11 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>): void {
   handleInvoke(IpcChannels.AgentBridgeStatus, async (personId?: string) => { try { return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSet, async (p: { agent: 'hermes' | 'openclaw'; connected: boolean; personId?: string }) => { try { return { ok: true as const, value: await setAgentBridge(p.agent, p.connected, p.personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSync, async (personId?: string) => { try { await syncProfileToAgents(personId); return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
-  handleInvoke(IpcChannels.AgentBridgeMcpRegister, async (agent: 'openclaw' | 'hermes') => { try { return { ok: true as const, value: await registerAgentMcp(agent) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.AgentBridgeMcpRegister, async (payload: { agent: 'openclaw' | 'hermes'; personId?: string } | 'openclaw' | 'hermes') => {
+    const agent = typeof payload === 'string' ? payload : payload.agent
+    const personId = typeof payload === 'string' ? undefined : payload.personId
+    try { return { ok: true as const, value: await registerAgentMcp(agent, personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
+  })
   handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes'; message: string; personId?: string }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   setTimeout(() => {
     void hasSmartCard().then(async (yes) => {

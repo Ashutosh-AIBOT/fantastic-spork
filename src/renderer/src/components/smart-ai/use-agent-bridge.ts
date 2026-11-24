@@ -7,7 +7,7 @@ export function useAgentBridge(personId?: string, everyMs = 4000): {
   busy: boolean
   toggle: (agent: 'hermes' | 'openclaw', connected: boolean) => Promise<void>
   sync: () => Promise<void>
-  registerMcp: (agent: 'hermes' | 'openclaw') => Promise<void>
+  registerMcp: (agent: 'hermes' | 'openclaw', targetPersonId?: string) => Promise<void>
 } {
   const [status, setStatus] = useState<AgentBridgeStatus | null>(null)
   const [busy, setBusy] = useState(false)
@@ -44,10 +44,10 @@ export function useAgentBridge(personId?: string, everyMs = 4000): {
     }
   }
 
-  const registerMcp = async (agent: 'hermes' | 'openclaw'): Promise<void> => {
+  const registerMcp = async (agent: 'hermes' | 'openclaw', targetPersonId = personId): Promise<void> => {
     setBusy(true)
     try {
-      const r = await window.api?.collections?.agentBridgeMcpRegister?.(agent)
+      const r = await window.api?.collections?.agentBridgeMcpRegister?.(agent, targetPersonId)
       if (r?.ok) setStatus(r.value)
     } finally {
       setBusy(false)

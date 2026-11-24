@@ -47,7 +47,7 @@ export interface CollectionsApi {
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
-  agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw') => Promise<CollectionsResult<AgentBridgeStatus>>
+  agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes'; message: string }) => Promise<CollectionsResult<string>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>

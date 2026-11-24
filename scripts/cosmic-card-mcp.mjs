@@ -11,6 +11,7 @@ import readline from 'node:readline'
 const PORT = 47321
 const SERVER_NAME = 'cosmic-card'
 const SERVER_VERSION = '1.0.0'
+const TARGET_PERSON_ID = process.argv[2] || process.env.COSMIC_PERSON_ID || 'vp-person-ashutosh'
 
 const TOOLS = [
   {
@@ -121,31 +122,31 @@ function httpRequest(method, path, body = null) {
 async function handleToolCall(name, args = {}) {
   switch (name) {
     case 'get_project_card': {
-      const res = await httpRequest('GET', '/api/profile/context')
+      const res = await httpRequest('GET', `/api/profile/context?personId=${encodeURIComponent(TARGET_PERSON_ID)}`)
       return { content: [{ type: 'text', text: typeof res.data === 'string' ? res.data : JSON.stringify(res.data, null, 2) }] }
     }
     case 'update_profile_stage': {
-      const res = await httpRequest('POST', '/api/profile/stage', args)
+      const res = await httpRequest('POST', '/api/profile/stage', { ...args, personId: TARGET_PERSON_ID })
       return { content: [{ type: 'text', text: `Stage ${args.stage} updated successfully.` }] }
     }
     case 'log_card_checkin': {
-      const res = await httpRequest('POST', '/api/profile/checkin', args)
+      const res = await httpRequest('POST', '/api/profile/checkin', { ...args, personId: TARGET_PERSON_ID })
       return { content: [{ type: 'text', text: `Check-in recorded: ${args.note}` }] }
     }
     case 'add_card_target': {
-      const res = await httpRequest('POST', '/api/profile/target', args)
+      const res = await httpRequest('POST', '/api/profile/target', { ...args, personId: TARGET_PERSON_ID })
       return { content: [{ type: 'text', text: `Target added: ${args.title}` }] }
     }
     case 'add_card_try': {
-      const res = await httpRequest('POST', '/api/profile/try', args)
+      const res = await httpRequest('POST', '/api/profile/try', { ...args, personId: TARGET_PERSON_ID })
       return { content: [{ type: 'text', text: `Try recorded: ${args.title}` }] }
     }
     case 'get_card_chat_history': {
-      const res = await httpRequest('GET', '/api/profile/chats')
+      const res = await httpRequest('GET', `/api/profile/chats?personId=${encodeURIComponent(TARGET_PERSON_ID)}`)
       return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] }
     }
     case 'send_card_chat': {
-      const res = await httpRequest('POST', '/api/profile/chat', args)
+      const res = await httpRequest('POST', '/api/profile/chat', { ...args, personId: TARGET_PERSON_ID })
       return { content: [{ type: 'text', text: `Card chat updated.` }] }
     }
     default:
@@ -171,7 +172,7 @@ rl.on('line', async (line) => {
       sendResponse(id, {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: SERVER_NAME, version: SERVER_VERSION }
+        serverInfo: { name: SERVER_NAME, version: SERVER_VERSION, targetPerson: TARGET_PERSON_ID }
       })
       return
     }
