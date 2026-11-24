@@ -191,18 +191,10 @@ if (!app.requestSingleInstanceLock()) {
 
     mainWindow.on('ready-to-show', () => {
       if (!mainWindow || mainWindow.isDestroyed()) return
-      mainWindow.webContents.setZoomFactor(1)
-      mainWindow.setSize(1280, 800)
-      mainWindow.center()
-      mainWindow.show()
-      mainWindow.focus()
+      mainWindow.webContents.setZoomFactor(1); mainWindow.setSize(1280, 800); mainWindow.center(); mainWindow.show(); mainWindow.focus()
     })
-
     setTimeout(() => {
-      if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) {
-        mainWindow.show()
-        mainWindow.focus()
-      }
+      if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) { mainWindow.show(); mainWindow.focus() }
     }, 1200)
 
     mainWindow.webContents.on('before-input-event', (event, input) => {

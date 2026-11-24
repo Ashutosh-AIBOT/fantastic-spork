@@ -5,6 +5,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { DEFAULT_APP_SETTINGS } from '../../shared/ipc-contract'
 import App from './App'
+import { RootErrorBoundary } from './components/common/RootErrorBoundary'
 import { applyDocumentTheme, applySidebarWidth } from './lib/workspace-theme'
 
 applyDocumentTheme('dark')
@@ -16,7 +17,9 @@ if (demo === 'sparse' || demo === 'rich') {
 } else {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      <RootErrorBoundary>
+        <App />
+      </RootErrorBoundary>
     </StrictMode>
   )
 }
