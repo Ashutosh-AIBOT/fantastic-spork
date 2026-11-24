@@ -1,13 +1,12 @@
 import React, { useMemo, useState } from 'react'
 import { CARD_TYPES } from '../../../../shared/card-types'
 import { useDashboardStore } from '../../hooks/useDashboard'
-import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { useCreateCardUi } from '../../lib/create-card-ui'
-import { personCards } from './person/way-cards'
+import { cardCountsByType } from './person/way-cards'
 import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
 
 const EMPTY_ITEMS: never[] = []
-const cardTypeIcon = new Map(CARD_TYPES.map((t) => [t.id, t.label.split(' ')[0] || '📁']))
+const USER_CARD_TYPES = CARD_TYPES.filter((t) => !t.system)
 const groupSlug = (g: string): string => g.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const groupBtnStyle: React.CSSProperties = {
@@ -28,7 +27,7 @@ const groupBtnStyle: React.CSSProperties = {
   textAlign: 'left'
 }
 
-/** The rows of a Smart AI card in the card sidebar, with collapsible dropdown sections and an Add Cards flow under Ways to earn. */
+/** The rows of a Smart AI card in the card sidebar, with collapsible sections, all 31 card types under More ways, and an Add cards button. */
 export function SmartAiRows({
   projectId,
   selected,
@@ -41,12 +40,12 @@ export function SmartAiRows({
   onSelect: (projectId: string, tab: string) => void
 }): React.JSX.Element {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
-  const [cardsCollapsed, setCardsCollapsed] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(true)
 
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const personSlug = slugOfCard(projectId) ?? 'ashutosh'
-  const addedCards = useMemo(
-    () => personCards(entries.map((e) => e.project), personSlug),
+  const counts = useMemo(
+    () => cardCountsByType(entries.map((e) => e.project), personSlug),
     [entries, personSlug]
   )
 
@@ -78,6 +77,7 @@ export function SmartAiRows({
               <div style={{ display: 'grid', gap: 1, paddingLeft: 2 }}>
                 {SMART_ROWS.filter((r) => r.group === g).map((r) => {
                   const key = keyOf(r)
+                  const isMore = r.id === 'more'
                   const on =
                     selected &&
                     (key === 'dashboard'
@@ -86,78 +86,94 @@ export function SmartAiRows({
                         ? active === 'xomni' || active === 'ai'
                         : active === key)
                   return (
-                    <button
-                      key={r.id}
-                      type="button"
-                      data-testid={`smart-row-${r.id}`}
-                      className={`basic-project-tab-btn${on ? ' is-active' : ''}`}
-                      onClick={() => onSelect(projectId, key)}
-                    >
-                      <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{r.icon}</span>
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
-                    </button>
+                    <React.Fragment key={r.id}>
+                      <button
+                        type="button"
+                        data-testid={`smart-row-${r.id}`}
+                        className={`basic-project-tab-btn${on ? ' is-active' : ''}`}
+                        onClick={() => {
+                          onSelect(projectId, key)
+                          if (isMore) setMoreOpen((v) => !v)
+                        }}
+                      >
+                        <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{r.icon}</span>
+                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
+                        {isMore ? (
+                          <span aria-hidden style={{ fontSize: 10, opacity: 0.7 }}>{moreOpen ? '▾' : '▸'}</span>
+                        ) : null}
+                      </button>
+
+                      {isMore && moreOpen ? (
+                        <div
+                          data-testid="smart-more-card-types"
+                          style={{
+                            display: 'grid',
+                            gap: 1,
+                            paddingLeft: 10,
+                            marginLeft: 6,
+                            borderLeft: '1px solid rgba(255,255,255,0.08)'
+                          }}
+                        >
+                          {USER_CARD_TYPES.map((t) => {
+                            const typeKey = `${PAGE_KEY}cardtype:${t.id}`
+                            const isTypeOn = selected && active === typeKey
+                            const count = counts.get(t.id) ?? 0
+                            const [icon, ...rest] = t.label.split(' ')
+                            const name = rest.join(' ') || t.label
+                            return (
+                              <button
+                                key={t.id}
+                                type="button"
+                                data-testid={`smart-cardtype-${t.id}`}
+                                className={`basic-project-tab-btn${isTypeOn ? ' is-active' : ''}`}
+                                onClick={() => onSelect(projectId, typeKey)}
+                                title={t.description}
+                              >
+                                <span style={{ fontSize: 12, lineHeight: 1 }} aria-hidden>{icon}</span>
+                                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 12 }}>
+                                  {name}
+                                </span>
+                                {count > 0 ? (
+                                  <span
+                                    style={{
+                                      fontSize: 10,
+                                      fontWeight: 700,
+                                      padding: '1px 6px',
+                                      borderRadius: 99,
+                                      background: `rgba(${t.accent}, 0.2)`,
+                                      color: `rgb(${t.accent})`
+                                    }}
+                                  >
+                                    {count}
+                                  </span>
+                                ) : null}
+                              </button>
+                            )
+                          })}
+                        </div>
+                      ) : null}
+                    </React.Fragment>
                   )
                 })}
 
                 {isWaysGroup ? (
-                  <div style={{ display: 'grid', gap: 2, marginTop: 4 }}>
-                    {addedCards.length > 0 ? (
-                      <>
-                        <button
-                          type="button"
-                          data-testid="smart-added-cards-toggle"
-                          aria-expanded={!cardsCollapsed}
-                          onClick={() => setCardsCollapsed((c) => !c)}
-                          style={{
-                            ...groupBtnStyle,
-                            background: 'rgba(139, 92, 246, 0.08)',
-                            borderColor: 'rgba(139, 92, 246, 0.2)',
-                            color: '#c4b5fd'
-                          }}
-                        >
-                          <span>Added cards ({addedCards.length})</span>
-                          <span aria-hidden style={{ fontSize: 10 }}>{cardsCollapsed ? '▸' : '▾'}</span>
-                        </button>
-                        {!cardsCollapsed
-                          ? addedCards.map((c) => (
-                              <button
-                                key={c.id}
-                                type="button"
-                                data-testid={`smart-added-card-${c.id}`}
-                                className="basic-project-tab-btn"
-                                onClick={() => selectProjectFromNavbar(c.id, c.profileId)}
-                                title={c.name}
-                              >
-                                <span style={{ fontSize: 12, lineHeight: 1 }} aria-hidden>
-                                  {cardTypeIcon.get(c.cardType ?? 'freelance') ?? '📁'}
-                                </span>
-                                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                  {c.name}
-                                </span>
-                              </button>
-                            ))
-                          : null}
-                      </>
-                    ) : null}
-
-                    <button
-                      type="button"
-                      data-testid="smart-add-cards-btn"
-                      className="basic-project-tab-btn"
-                      onClick={() => useCreateCardUi.getState().open('freelance')}
-                      style={{
-                        marginTop: 2,
-                        color: '#a78bfa',
-                        border: '1px dashed rgba(139, 92, 246, 0.35)',
-                        background: 'rgba(139, 92, 246, 0.06)'
-                      }}
-                    >
-                      <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>➕</span>
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
-                        {addedCards.length > 0 ? 'Add more card' : 'Add cards'}
-                      </span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    data-testid="smart-add-cards-btn"
+                    className="basic-project-tab-btn"
+                    onClick={() => useCreateCardUi.getState().open('freelance')}
+                    style={{
+                      marginTop: 4,
+                      color: '#a78bfa',
+                      border: '1px dashed rgba(139, 92, 246, 0.35)',
+                      background: 'rgba(139, 92, 246, 0.06)'
+                    }}
+                  >
+                    <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>➕</span>
+                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
+                      Add cards
+                    </span>
+                  </button>
                 ) : null}
               </div>
             ) : null}

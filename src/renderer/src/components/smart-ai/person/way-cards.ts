@@ -86,3 +86,25 @@ export function cardsForWay(
   const relatedTypes = CARD_TYPES.filter((t) => !t.system && allowedSet.has(t.id))
   return { matchingCards, relatedTypes }
 }
+
+/** Returns all active cards of one exact CardType belonging to the given person. */
+export function cardsOfType(
+  projects: readonly DashboardProject[],
+  personId: string,
+  cardTypeId: ProjectCardType
+): DashboardProject[] {
+  return personCards(projects, personId).filter((p) => (p.cardType ?? 'freelance') === cardTypeId)
+}
+
+/** Counts active cards per CardType for the given person. */
+export function cardCountsByType(
+  projects: readonly DashboardProject[],
+  personId: string
+): Map<ProjectCardType, number> {
+  const counts = new Map<ProjectCardType, number>()
+  for (const p of personCards(projects, personId)) {
+    const t: ProjectCardType = p.cardType ?? 'freelance'
+    counts.set(t, (counts.get(t) ?? 0) + 1)
+  }
+  return counts
+}

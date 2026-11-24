@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DashboardProject } from '../../../src/shared/dashboard-contract'
-import { cardsForWay, defaultCardTypeForWay } from '../../../src/renderer/src/components/smart-ai/person/way-cards'
+import { cardCountsByType, cardsForWay, cardsOfType, defaultCardTypeForWay } from '../../../src/renderer/src/components/smart-ai/person/way-cards'
 
 const makeCard = (overrides: Partial<DashboardProject> & { id: string; name: string }): DashboardProject => ({
   clientName: overrides.name,
@@ -62,5 +62,15 @@ describe('cardsForWay', () => {
       expect(ids).not.toContain('sys-001')
       expect(ids).not.toContain('vp-ashutosh-card-removed')
     }
+  })
+
+  it('cardsOfType and cardCountsByType return exact counts and cards per CardType', () => {
+    const free = cardsOfType(SAMPLE_PROJECTS, 'vp-person-ashutosh', 'freelance')
+    expect(free.map((c) => c.id)).toEqual(['vp-ashutosh-card-freelancer-1', 'proj-custom-free'])
+    const counts = cardCountsByType(SAMPLE_PROJECTS, 'vp-person-ashutosh')
+    expect(counts.get('freelance')).toBe(2)
+    expect(counts.get('content_creation')).toBe(1)
+    expect(counts.get('auto_job_apply')).toBe(1)
+    expect(counts.get('smart_ai')).toBeUndefined()
   })
 })
