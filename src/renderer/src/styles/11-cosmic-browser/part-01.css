@@ -70,7 +70,7 @@ svg {
   overflow-y: hidden;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
-  -webkit-app-region: drag;
+  -webkit-app-region: no-drag;
 }
 
 .cosmic-tabs-scroll-area::-webkit-scrollbar {

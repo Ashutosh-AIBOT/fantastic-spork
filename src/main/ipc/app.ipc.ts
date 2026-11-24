@@ -1,4 +1,4 @@
-import { BrowserWindow } from 'electron'
+import { BrowserWindow, screen } from 'electron'
 import { handleInvoke } from './handle'
 import { APP_DISPLAY_NAME } from '../../shared/brand'
 import { IpcChannels, type AppSettings } from '../../shared/ipc-contract'
@@ -140,9 +140,15 @@ export function registerAppIpc(deps: {
 
   handleInvoke(IpcChannels.WindowMaximize, async () => {
     const win = deps.getMainWindow?.()
-    if (win && !win.isDestroyed()) {
+    if (!win || win.isDestroyed()) return
+    const bounds = win.getBounds()
+    const { workArea } = screen.getDisplayMatching(bounds)
+    const fillsWorkArea = bounds.width >= workArea.width - 20 && bounds.height >= workArea.height - 20
+    if (win.isMaximized() && fillsWorkArea) {
+      win.unmaximize()
+    } else {
       if (win.isMaximized()) win.unmaximize()
-      else win.maximize()
+      win.maximize()
     }
   })
 
