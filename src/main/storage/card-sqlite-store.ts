@@ -214,6 +214,10 @@ export class CardSqliteStore {
     return this.filePath
   }
 
+  public getDatabase(): DatabaseSync {
+    return this.db
+  }
+
   public count(): number {
     const row = this.db.prepare('SELECT COUNT(*) AS total FROM cards').get() as { total: number } | undefined
     return row?.total ?? 0
