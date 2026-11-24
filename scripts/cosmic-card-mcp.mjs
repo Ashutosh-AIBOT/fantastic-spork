@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+/**
+ * Universal Cosmic Card MCP Server
+ * Standard Model Context Protocol (JSON-RPC 2.0 stdio) server connecting OpenClaw,
+ * Hermes, Claude Code, and Cursor to Cosmic Browser's live Profile and Project Cards.
+ */
+
+import http from 'node:http'
+import readline from 'node:readline'
+
+const PORT = 47321
+const SERVER_NAME = 'cosmic-card'
+const SERVER_VERSION = '1.0.0'
+
+const TOOLS = [
+  {
+    name: 'get_project_card',
+    description: 'Read complete Profile and Project Card data: Life Goal, 5 Stages to Top 1, Identity/Bio, 8 Ways to Earn, streak, targets, and tries.',
+    inputSchema: { type: 'object', properties: {} }
+  },
+  {
+    name: 'update_profile_stage',
+    description: 'Update the target description or completion status of one of the 5 Stages to Top 1.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        stage: { type: 'integer', minimum: 1, maximum: 5, description: 'Stage number (1 to 5)' },
+        target: { type: 'string', description: 'Target description for this stage' },
+        done: { type: 'boolean', description: 'Whether this stage is achieved' }
+      },
+      required: ['stage']
+    }
+  },
+  {
+    name: 'log_card_checkin',
+    description: 'Log today daily check-in with notes or reflections, advancing the check-in streak.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        note: { type: 'string', description: 'Check-in reflection or summary of daily progress' }
+      },
+      required: ['note']
+    }
+  },
+  {
+    name: 'add_card_target',
+    description: 'Add a new target or wish to the card.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        title: { type: 'string', description: 'Target title or wish' },
+        deadline: { type: 'string', description: 'Target date or timeframe' }
+      },
+      required: ['title']
+    }
+  },
+  {
+    name: 'add_card_try',
+    description: 'Record an attempted effort, experiment, outcome, or failure learning.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        title: { type: 'string', description: 'What was tried' },
+        result: { type: 'string', description: 'Outcome or lesson learned' },
+        success: { type: 'boolean', description: 'Whether it succeeded' }
+      },
+      required: ['title']
+    }
+  },
+  {
+    name: 'get_card_chat_history',
+    description: 'Retrieve the recent conversation history stored inside the Project Card.',
+    inputSchema: { type: 'object', properties: {} }
+  },
+  {
+    name: 'send_card_chat',
+    description: 'Post a message or turn directly into the Project Card chat thread.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        message: { type: 'string', description: 'Message to record in card history' },
+        sender: { type: 'string', description: 'Agent name (e.g. openclaw, hermes)' }
+      },
+      required: ['message']
+    }
+  }
+]
+
+function httpRequest(method, path, body = null) {
+  return new Promise((resolve, reject) => {
+    const payload = body ? JSON.stringify(body) : null
+    const req = http.request(
+      {
+        hostname: '127.0.0.1',
+        port: PORT,
+        path,
+        method,
+        headers: {
+          'content-type': 'application/json',
+          ...(payload ? { 'content-length': Buffer.byteLength(payload) } : {})
+        }
+      },
+      (res) => {
+        let data = ''
+        res.on('data', (chunk) => { data += chunk })
+        res.on('end', () => {
+          try {
+            resolve({ status: res.statusCode, data: data.startsWith('{') || data.startsWith('[') ? JSON.parse(data) : data })
+          } catch {
+            resolve({ status: res.statusCode, data })
+          }
+        })
+      }
+    )
+    req.on('error', reject)
+    if (payload) req.write(payload)
+    req.end()
+  })
+}
+
+async function handleToolCall(name, args = {}) {
+  switch (name) {
+    case 'get_project_card': {
+      const res = await httpRequest('GET', '/api/profile/context')
+      return { content: [{ type: 'text', text: typeof res.data === 'string' ? res.data : JSON.stringify(res.data, null, 2) }] }
+    }
+    case 'update_profile_stage': {
+      const res = await httpRequest('POST', '/api/profile/stage', args)
+      return { content: [{ type: 'text', text: `Stage ${args.stage} updated successfully.` }] }
+    }
+    case 'log_card_checkin': {
+      const res = await httpRequest('POST', '/api/profile/checkin', args)
+      return { content: [{ type: 'text', text: `Check-in recorded: ${args.note}` }] }
+    }
+    case 'add_card_target': {
+      const res = await httpRequest('POST', '/api/profile/target', args)
+      return { content: [{ type: 'text', text: `Target added: ${args.title}` }] }
+    }
+    case 'add_card_try': {
+      const res = await httpRequest('POST', '/api/profile/try', args)
+      return { content: [{ type: 'text', text: `Try recorded: ${args.title}` }] }
+    }
+    case 'get_card_chat_history': {
+      const res = await httpRequest('GET', '/api/profile/chats')
+      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] }
+    }
+    case 'send_card_chat': {
+      const res = await httpRequest('POST', '/api/profile/chat', args)
+      return { content: [{ type: 'text', text: `Card chat updated.` }] }
+    }
+    default:
+      throw new Error(`Unknown tool: ${name}`)
+  }
+}
+
+function sendResponse(id, result, error = null) {
+  const msg = { jsonrpc: '2.0', id }
+  if (error) msg.error = error
+  else msg.result = result
+  process.stdout.write(JSON.stringify(msg) + '\n')
+}
+
+const rl = readline.createInterface({ input: process.stdin, terminal: false })
+rl.on('line', async (line) => {
+  const trimmed = line.trim()
+  if (!trimmed) return
+  try {
+    const msg = JSON.parse(trimmed)
+    const { id, method, params } = msg
+    if (method === 'initialize') {
+      sendResponse(id, {
+        protocolVersion: '2024-11-05',
+        capabilities: { tools: {} },
+        serverInfo: { name: SERVER_NAME, version: SERVER_VERSION }
+      })
+      return
+    }
+    if (method === 'notifications/initialized') return
+    if (method === 'tools/list') {
+      sendResponse(id, { tools: TOOLS })
+      return
+    }
+    if (method === 'tools/call') {
+      const toolName = params?.name
+      const toolArgs = params?.arguments ?? {}
+      try {
+        const result = await handleToolCall(toolName, toolArgs)
+        sendResponse(id, result)
+      } catch (err) {
+        sendResponse(id, { content: [{ type: 'text', text: `Error: ${err.message}` }], isError: true })
+      }
+      return
+    }
+    if (id !== undefined) {
+      sendResponse(id, null, { code: -32601, message: `Method not found: ${method}` })
+    }
+  } catch (err) {
+    // silent parse drop or stderr
+  }
+})

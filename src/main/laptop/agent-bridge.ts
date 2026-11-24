@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, promises as fs } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { AgentBridgeStatus } from '../../shared/laptop'
@@ -10,6 +10,9 @@ import { atomicWriteFile } from '../storage/atomic-write'
 const home = homedir()
 const HERMES_USER_MD = join(home, '.hermes', 'USER.md')
 const OPENCLAW_USER_MD = join(home, '.openclaw', 'workspace', 'USER.md')
+const HERMES_CONFIG = join(home, '.hermes', 'config.yaml')
+const OPENCLAW_CONFIG = join(home, '.openclaw', 'openclaw.json')
+const MCP_SCRIPT = '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'
 
 interface BridgeState { hermesConnected: boolean; openclawConnected: boolean; lastSyncedAt: string | null }
 let state: BridgeState = { hermesConnected: true, openclawConnected: true, lastSyncedAt: null }
@@ -23,6 +26,74 @@ async function checkPorts(): Promise<{ hermesOnline: boolean; openclawOnline: bo
   } catch {
     return { hermesOnline: false, openclawOnline: false }
   }
+}
+
+/** Check if MCP server is registered in OpenClaw and Hermes configs. */
+async function checkMcpStatus(): Promise<{ openclawRegistered: boolean; hermesRegistered: boolean; scriptPath: string }> {
+  let openclawRegistered = false
+  let hermesRegistered = false
+  try {
+    if (existsSync(OPENCLAW_CONFIG)) {
+      const txt = await fs.readFile(OPENCLAW_CONFIG, 'utf8')
+      openclawRegistered = txt.includes('cosmic-card')
+    }
+  } catch { /* ignore */ }
+  try {
+    if (existsSync(HERMES_CONFIG)) {
+      const txt = await fs.readFile(HERMES_CONFIG, 'utf8')
+      hermesRegistered = txt.includes('cosmic_card')
+    }
+  } catch { /* ignore */ }
+  return { openclawRegistered, hermesRegistered, scriptPath: MCP_SCRIPT }
+}
+
+/** Register Cosmic Card MCP server into OpenClaw or Hermes. */
+export async function registerAgentMcp(agent: 'openclaw' | 'hermes'): Promise<AgentBridgeStatus> {
+  if (agent === 'openclaw') {
+    try {
+      await out('openclaw', ['mcp', 'set', 'cosmic-card', JSON.stringify({ command: 'node', args: [MCP_SCRIPT] })], 15000)
+    } catch { /* fallback */ }
+  } else if (agent === 'hermes' && existsSync(join(home, '.hermes'))) {
+    try {
+      const cfg = existsSync(HERMES_CONFIG) ? await fs.readFile(HERMES_CONFIG, 'utf8') : ''
+      if (!cfg.includes('cosmic_card')) {
+        const snippet = `\nmcp_servers:\n  cosmic_card:\n    command: node\n    args:\n      - ${MCP_SCRIPT}\n`
+        await fs.appendFile(HERMES_CONFIG, snippet, 'utf8')
+      }
+    } catch { /* ignore */ }
+  }
+  return getAgentBridgeStatus()
+}
+
+/** Query OpenClaw or Hermes directly from Xomni and store conversation in the Card. */
+export async function askAgentEngine(engine: 'openclaw' | 'hermes', message: string, personId = ASHUTOSH_ID): Promise<string> {
+  let reply = ''
+  if (engine === 'openclaw') {
+    try {
+      const raw = await out('openclaw', ['agent', '--agent', 'main', '--message', message, '--json'], 60000)
+      const parsed = JSON.parse(raw) as { result?: { terminalReply?: { text?: string }; payloads?: Array<{ text?: string }>; finalAssistantVisibleText?: string } }
+      reply = parsed.result?.finalAssistantVisibleText || parsed.result?.terminalReply?.text || parsed.result?.payloads?.[0]?.text || raw
+    } catch (e) {
+      reply = `OpenClaw turn error: ${e instanceof Error ? e.message : String(e)}`
+    }
+  } else if (engine === 'hermes') {
+    try {
+      const raw = await out('hermes', ['chat', '-q', message, '--oneshot', '-Q'], 60000)
+      reply = raw.split('\nsession_id:')[0].trim() || raw
+    } catch (e) {
+      reply = `Hermes turn error: ${e instanceof Error ? e.message : String(e)}`
+    }
+  }
+
+  // Persist conversation turns directly into the Card store
+  try {
+    const store = getPersonDataStore()
+    if (store) {
+      await store.addEntry(personId, { kind: 'checkin', data: { note: `[Chat with ${engine}] ${message} -> ${reply.slice(0, 100)}` } })
+    }
+  } catch { /* chat history best effort */ }
+
+  return reply
 }
 
 /** Formats and writes the user's full Profile card brief to Hermes and OpenClaw USER.md. */
@@ -49,13 +120,15 @@ export async function syncProfileToAgents(personId = ASHUTOSH_ID): Promise<boole
 /** Returns the live bridge status, connection states, and synced categories. */
 export async function getAgentBridgeStatus(personId = ASHUTOSH_ID): Promise<AgentBridgeStatus> {
   const { hermesOnline, openclawOnline } = await checkPorts()
+  const mcp = await checkMcpStatus()
   const data = await getPersonDataStore()?.get(personId)
   const checkins = data?.entries.filter((e) => e.kind === 'checkin').length ?? 0
   const targets = data?.entries.filter((e) => e.kind === 'target').length ?? 0
   return {
     hermes: { online: hermesOnline, connected: state.hermesConnected, port: 9119, lastSyncedAt: state.lastSyncedAt },
     openclaw: { online: openclawOnline, connected: state.openclawConnected, port: 18789, lastSyncedAt: state.lastSyncedAt },
-    syncedItems: { goal: true, stages: 5, bio: true, checkins, ways: 8 + targets }
+    syncedItems: { goal: true, stages: 5, bio: true, checkins, ways: 8 + targets },
+    mcp
   }
 }
 

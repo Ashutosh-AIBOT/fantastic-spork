@@ -28,11 +28,19 @@ const pill = (active: boolean, online: boolean): React.CSSProperties => ({
 
 export function AgentBridgePanel({ project }: { project: DashboardProject }): React.JSX.Element {
   const person = personBySlug(slugOfCard(project.id) ?? undefined)
-  const { status, busy, toggle, sync } = useAgentBridge(person?.id)
+  const { status, busy, toggle, sync, registerMcp } = useAgentBridge(person?.id)
+  const [copied, setCopied] = React.useState(false)
 
-  const h = status?.hermes; const o = status?.openclaw; const s = status?.syncedItems
+  const h = status?.hermes; const o = status?.openclaw; const s = status?.syncedItems; const mcp = status?.mcp
   const hConnected = Boolean(h?.connected && h?.online)
   const oConnected = Boolean(o?.connected && o?.online)
+  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}`
+
+  const copyConfig = (): void => {
+    void navigator.clipboard.writeText(mcpCmd).then(() => {
+      setCopied(true); setTimeout(() => setCopied(false), 2000)
+    })
+  }
 
   return (
     <div data-testid="agent-bridge-panel" style={{ display: 'grid', gap: 10, marginBottom: 16 }}>
@@ -98,6 +106,46 @@ export function AgentBridgePanel({ project }: { project: DashboardProject }): Re
         >
           {o?.connected ? 'Disconnect' : 'Connect to OpenClaw'}
         </button>
+      </div>
+
+      {/* MCP Presets & Status */}
+      <div style={{ ...cardStyle, background: 'rgba(56,189,248,0.04)', borderColor: 'rgba(56,189,248,0.15)' }} data-testid="bridge-mcp-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: 12, fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span>⚡</span> Card MCP Presets
+          </span>
+          <span style={{ fontSize: 10, color: '#94a3b8' }}>JSON-RPC Stdio</span>
+        </div>
+        <small style={{ color: '#94a3b8', fontSize: 11 }}>
+          Exposes 2-way tools: read card, update stages, log check-in, and card chat.
+        </small>
+        <div style={{ display: 'grid', gap: 6, marginTop: 4 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 11, color: '#cbd5e1' }}>OpenClaw MCP</span>
+            {mcp?.openclawRegistered ? (
+              <span style={pill(true, true)}>● Registered</span>
+            ) : (
+              <button type="button" disabled={busy} className="cosmic-btn-secondary" style={{ fontSize: 10, padding: '2px 8px', width: 'auto' }} onClick={() => void registerMcp('openclaw')}>
+                Register in OpenClaw
+              </button>
+            )}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 11, color: '#cbd5e1' }}>Hermes MCP</span>
+            {mcp?.hermesRegistered ? (
+              <span style={pill(true, true)}>● Registered</span>
+            ) : (
+              <button type="button" disabled={busy} className="cosmic-btn-secondary" style={{ fontSize: 10, padding: '2px 8px', width: 'auto' }} onClick={() => void registerMcp('hermes')}>
+                Register in Hermes
+              </button>
+            )}
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
+          <button type="button" className="cosmic-btn-secondary" style={{ fontSize: 10, padding: '3px 8px', width: '100%' }} onClick={copyConfig} title={mcpCmd}>
+            {copied ? '✓ Copied MCP Command!' : '📋 Copy MCP Command (Claude/Cursor)'}
+          </button>
+        </div>
       </div>
 
       {/* Synced Context Details */}

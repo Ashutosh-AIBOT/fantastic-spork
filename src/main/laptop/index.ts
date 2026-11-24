@@ -4,13 +4,13 @@ import { detectAgents, setAgent } from './agents'
 import { log } from '../logging'
 import { startHealthServer } from './health-server'
 import { readHealth } from './health'
-import { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents } from './agent-bridge'
+import { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 
 export { laptopAnswer } from './answer'
 export { smartCardContext, smartCardReply } from './card-chat'
 export { XOMNI_MISSION } from './mission'
 export { readHealth } from './health'
-export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents } from './agent-bridge'
+export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 
 /**
  * The laptop side of a Smart AI card: serves its System health page and A2A Agent Bridge, and, when the person has a Smart AI card, starts Hermes and Paperclip if they are not running
@@ -22,6 +22,8 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>): void {
   handleInvoke(IpcChannels.AgentBridgeStatus, async (personId?: string) => { try { return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSet, async (p: { agent: 'hermes' | 'openclaw'; connected: boolean; personId?: string }) => { try { return { ok: true as const, value: await setAgentBridge(p.agent, p.connected, p.personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSync, async (personId?: string) => { try { await syncProfileToAgents(personId); return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.AgentBridgeMcpRegister, async (agent: 'openclaw' | 'hermes') => { try { return { ok: true as const, value: await registerAgentMcp(agent) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes'; message: string; personId?: string }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   setTimeout(() => {
     void hasSmartCard().then(async (yes) => {
       if (!yes) return

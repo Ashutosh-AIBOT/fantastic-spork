@@ -8,7 +8,8 @@ const project = { id: 'vp-ashutosh-card-profilehome', name: 'Profile Home', card
 const mockStatus = {
   hermes: { online: true, connected: true, port: 9119, lastSyncedAt: '2026-11-24T16:00:00.000Z' },
   openclaw: { online: true, connected: false, port: 18789, lastSyncedAt: null },
-  syncedItems: { goal: true, stages: 5, bio: true, checkins: 3, ways: 8 }
+  syncedItems: { goal: true, stages: 5, bio: true, checkins: 3, ways: 8 },
+  mcp: { openclawRegistered: false, hermesRegistered: false, scriptPath: '/test/cosmic-card-mcp.mjs' }
 }
 
 const agentBridgeStatus = vi.fn(async () => ({ ok: true, value: mockStatus }))
@@ -17,18 +18,21 @@ const agentBridgeSet = vi.fn(async (agent: string, connected: boolean) => ({
   value: { ...mockStatus, [agent]: { ...mockStatus[agent as 'hermes' | 'openclaw'], connected } }
 }))
 const agentBridgeSync = vi.fn(async () => ({ ok: true, value: mockStatus }))
+const agentBridgeMcpRegister = vi.fn(async () => ({ ok: true, value: mockStatus }))
 
 beforeEach(() => {
   ;(window as any).api = {
     collections: {
       agentBridgeStatus,
       agentBridgeSet,
-      agentBridgeSync
+      agentBridgeSync,
+      agentBridgeMcpRegister
     }
   }
   agentBridgeStatus.mockClear()
   agentBridgeSet.mockClear()
   agentBridgeSync.mockClear()
+  agentBridgeMcpRegister.mockClear()
 })
 
 afterEach(cleanup)
@@ -65,5 +69,16 @@ describe('AgentBridgePanel', () => {
     await act(async () => undefined)
 
     expect(agentBridgeSync).toHaveBeenCalledWith('vp-person-ashutosh')
+  })
+
+  it('clicking Register in OpenClaw invokes agentBridgeMcpRegister', async () => {
+    render(<AgentBridgePanel project={project} />)
+    await act(async () => undefined)
+
+    const regBtn = screen.getByText('Register in OpenClaw')
+    fireEvent.click(regBtn)
+    await act(async () => undefined)
+
+    expect(agentBridgeMcpRegister).toHaveBeenCalledWith('openclaw')
   })
 })

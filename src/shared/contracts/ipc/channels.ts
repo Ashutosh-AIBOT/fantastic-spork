@@ -191,6 +191,8 @@ export const IpcChannels = {
   AgentBridgeStatus: 'agent-bridge:status',
   AgentBridgeSet: 'agent-bridge:set',
   AgentBridgeSync: 'agent-bridge:sync',
+  AgentBridgeMcpRegister: 'agent-bridge:mcp-register',
+  AgentBridgeAskEngine: 'agent-bridge:ask-engine',
   CollectionsScrapingToggle: 'collections:scraping-toggle',
   CollectionsTraceRead: 'collections:trace-read',
   CollectionsSessionsAudit: 'collections:sessions-audit',
