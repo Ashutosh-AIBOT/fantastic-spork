@@ -27,7 +27,9 @@ export function PlanetDashboardPage({
       <header style={{ ...card, background: 'linear-gradient(135deg, rgba(14,165,233,0.18), rgba(15,23,42,0.9))', border: '1px solid rgba(14,165,233,0.38)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
           <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🪐 {planetName} · Planet Card</h1>
-          <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>{facts.summary || `Live telemetry, growth, and all Earthly Being identities on ${planetName}.`}</p>
+          <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
+            {facts?.stats[0] ? `${facts.stats[0].label}: ${facts.stats[0].value} · ` : ''}Live telemetry, growth, and all Earthly Being identities on {planetName}.
+          </p>
         </div>
         <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: '1px solid rgba(139,92,246,0.5)', background: 'rgba(139,92,246,0.22)', color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
           🤖 Open Earth Intelligence Xomni

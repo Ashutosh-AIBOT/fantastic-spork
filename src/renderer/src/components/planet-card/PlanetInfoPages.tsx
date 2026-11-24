@@ -1,8 +1,9 @@
 import React from 'react'
 import { CARD_TYPES } from '../../../../shared/card-types'
+import type { Person } from '../../../../shared/contracts/ipc'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { factsOf } from '../../../../shared/planet-facts'
-import { usePeople, type Person } from '../../lib/people'
+import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { card, muted } from '../smart-ai/person/ui'
 
@@ -39,12 +40,12 @@ export function PlanetAboutPage({ planetId, planetName }: { planetId: string; pl
     <div data-testid="planet-about-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
       <header style={card}>
         <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>ℹ️ About {planetName}</h1>
-        <p style={{ margin: '4px 0 0', color: muted, fontSize: 13 }}>{facts.summary}</p>
+        <p style={{ margin: '4px 0 0', color: muted, fontSize: 13 }}>Planetary numbers, atmosphere, and life-support metrics for {planetName}.</p>
       </header>
       <section style={card}>
         <h3 style={{ margin: 0, fontSize: 17 }}>Planetary Facts</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
-          {facts.facts.map((f) => (
+          {(facts?.stats ?? []).map((f) => (
             <div key={f.label} style={{ padding: '10px 12px', borderRadius: 10, background: 'rgba(15,23,42,0.7)', border: '1px solid rgba(255,255,255,0.08)' }}>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>{f.label}</div>
               <div style={{ fontSize: 14, fontWeight: 700, color: '#f8fafc', marginTop: 2 }}>{f.value}</div>
@@ -74,7 +75,7 @@ export function PlanetIdentitiesPage({ people, planetName }: { people: readonly 
               <button
                 type="button"
                 onClick={() => {
-                  usePeople.getState().pick(p.id)
+                  void usePeople.getState().setActive(p.id)
                   openIdentityCard('overview')
                 }}
                 style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: '1px solid rgba(139,92,246,0.45)', background: 'rgba(139,92,246,0.2)', color: '#f8fafc', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}

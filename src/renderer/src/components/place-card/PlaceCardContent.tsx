@@ -79,7 +79,7 @@ export function PlaceCardContent(): React.JSX.Element {
                   <button
                     type="button"
                     onClick={() => {
-                      usePeople.getState().pick(idItem.id)
+                      void usePeople.getState().setActive(idItem.id)
                       openIdentityCard('overview')
                     }}
                     style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
