@@ -1,0 +1,89 @@
+import React, { type RefObject } from 'react'
+import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
+import { useAgentPages } from '../../lib/agent-pages'
+import { FormattedAnswer } from './FormattedAnswer'
+import { ToolCalls } from './ToolCalls'
+import type { EngineTheme } from './engine-themes'
+
+export interface ChatMsg {
+  id: number
+  mine: boolean
+  text: string
+  ai?: boolean | string
+  answer?: AgentAnswer
+}
+
+export function ChatMessageThread({
+  messages,
+  busy,
+  theme,
+  scope,
+  endRef,
+  onActive
+}: {
+  messages: ChatMsg[]
+  busy: boolean
+  theme: EngineTheme
+  scope: AgentScope
+  endRef: RefObject<HTMLDivElement | null>
+  onActive?: (a: AgentAnswer | null) => void
+}): React.JSX.Element {
+  return (
+    <div data-testid="chat-thread" className="pa-thread">
+      {messages.map((m) =>
+        m.mine ? (
+          <div key={m.id} className="pa-row me">
+            <div className="pa-bub" data-testid="msg-user">
+              {m.text}
+            </div>
+          </div>
+        ) : (
+          <div key={m.id} className="pa-row agent">
+            <span
+              className="pa-mark"
+              aria-hidden
+              style={{
+                border: `1px solid ${m.ai === 'openclaw' ? '#ef4444' : m.ai === 'hermes' ? '#06b6d4' : m.ai === 'claude' ? '#f59e0b' : theme.accentColor}`,
+                fontSize: 16
+              }}
+            >
+              {m.ai === 'openclaw' ? '🦞' : m.ai === 'hermes' ? '🪽' : m.ai === 'claude' ? '🤖' : theme.emblem}
+            </span>
+            <div className="pa-reply" data-testid="msg-agent" onClick={() => m.answer && onActive?.(m.answer)}>
+              {m.answer ? <ToolCalls answer={m.answer} /> : null}
+              <FormattedAnswer text={m.text} />
+              <div className="pa-actions">
+                {m.answer?.traceId !== undefined ? (
+                  <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>
+                    Show information
+                  </button>
+                ) : null}
+                <button type="button" className="pa-info-btn" onClick={() => void navigator.clipboard?.writeText(m.text)}>
+                  Copy
+                </button>
+                {m.ai === false && scope !== 'card' ? (
+                  <span className="pa-note">Joined from the agents' replies (no AI key worked)</span>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        )
+      )}
+      {busy ? (
+        <div className="pa-row agent" role="status" data-testid="agent-typing">
+          <span className="pa-mark" aria-hidden style={{ border: `1px solid ${theme.accentColor}` }}>
+            {theme.emblem}
+          </span>
+          <div className="pa-reply">
+            <span className="pa-dots" aria-label={`Asking ${theme.name}`}>
+              <span />
+              <span />
+              <span />
+            </span>
+          </div>
+        </div>
+      ) : null}
+      <div ref={endRef} />
+    </div>
+  )
+}
