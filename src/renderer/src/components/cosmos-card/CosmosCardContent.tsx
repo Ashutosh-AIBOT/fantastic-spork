@@ -2,21 +2,32 @@ import React from 'react'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../shared/cosmos'
 import { UNIVERSE, aboutPage, hasInfo } from '../../../../shared/cosmos-info'
 import { useCosmos } from '../../lib/cosmos'
+import type { CosmosLevel } from '../../lib/special-card-ui'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { VOIDS, useVoidUi } from '../../lib/void-ui'
-import { ScopeAgentChat } from '../agents'
+import { CardXomniView } from '../cards/CardShell'
 import { card, muted } from '../smart-ai/person/ui'
 import { COSMOS_LEVEL_META } from './cosmos-pages'
 
+interface CosmosCardContentProps {
+  overrideLevel?: CosmosLevel
+  overrideTab?: string
+  onNavigateTab?: (tab: string) => void
+}
+
 /** Main content area for Void, Galaxy, Spiral Arm, and Solar/Star System Cards. */
-export function CosmosCardContent(): React.JSX.Element {
-  const level = useSpecialCardUi((s) => s.cosmosLevel)
-  const activeTab = useSpecialCardUi((s) => s.activeTab)
-  const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }: CosmosCardContentProps = {}): React.JSX.Element {
+  const storeLevel = useSpecialCardUi((s) => s.cosmosLevel)
+  const storeTab = useSpecialCardUi((s) => s.activeTab)
+  const storeSetTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const level = overrideLevel ?? storeLevel
+  const activeTab = overrideTab ?? storeTab
+  const setTab = onNavigateTab ?? storeSetTab
   const openCosmos = useSpecialCardUi((s) => s.openCosmosCard)
   const openPlanet = useSpecialCardUi((s) => s.openPlanetCard)
   const { path, pick } = useCosmos()
   const voidCurrent = useVoidUi((s) => s.current)
+  const pickVoid = useVoidUi((s) => s.pick)
 
   const galaxy = galaxies().find((g) => g.id === path.galaxy)
   const arm = armsOf(path.galaxy).find((a) => a.id === path.arm)
@@ -25,38 +36,41 @@ export function CosmosCardContent(): React.JSX.Element {
 
   const currentName =
     level === 'void'
-      ? voidObj?.name ?? 'Void 01'
-      : level === 'galaxy'
-        ? galaxy?.name ?? 'Milky Way'
-        : level === 'arm'
-          ? arm?.name ?? 'Orion Arm'
-          : system?.name ?? 'Solar System'
+      ? 'Absolute Void'
+      : level === 'void_instance'
+        ? voidObj?.name ?? 'Void 01'
+        : level === 'galaxy'
+          ? galaxy?.name ?? 'Milky Way'
+          : level === 'arm'
+            ? arm?.name ?? 'Orion Arm'
+            : system?.name ?? 'Solar System'
 
   const meta = COSMOS_LEVEL_META[level]
   const titlePrefix = level === 'system' && currentName === 'Solar System' ? 'Solar System Card' : meta.label
-  const infoScope = level === 'void' ? UNIVERSE : level === 'galaxy' ? path.galaxy : UNIVERSE
+  const infoScope = level === 'void' || level === 'void_instance' ? UNIVERSE : level === 'galaxy' ? path.galaxy : UNIVERSE
   const about = hasInfo(infoScope) ? aboutPage(infoScope) : null
 
-  const childItems: Array<CosmosItem & { next: 'galaxy' | 'arm' | 'system' | 'planet' }> =
+  const childItems: Array<CosmosItem & { next: 'void_instance' | 'galaxy' | 'arm' | 'system' | 'planet'; ready?: boolean }> =
     level === 'void'
-      ? galaxies().map((g) => ({ ...g, next: 'galaxy' as const }))
-      : level === 'galaxy'
-        ? armsOf(path.galaxy).map((a) => ({ ...a, next: 'arm' as const }))
-        : level === 'arm'
-          ? systemsOf(path.arm).map((s) => ({ ...s, next: 'system' as const }))
-          : planetsOf(path.system).map((p) => ({ ...p, next: 'planet' as const }))
+      ? VOIDS.map((v) => ({ id: v.id, name: v.name, icon: '◉', note: v.note, ready: v.ready, next: 'void_instance' as const }))
+      : level === 'void_instance'
+        ? galaxies().map((g) => ({ ...g, next: 'galaxy' as const }))
+        : level === 'galaxy'
+          ? armsOf(path.galaxy).map((a) => ({ ...a, next: 'arm' as const }))
+          : level === 'arm'
+            ? systemsOf(path.arm).map((s) => ({ ...s, next: 'system' as const }))
+            : planetsOf(path.system).map((p) => ({ ...p, next: 'planet' as const }))
 
   if (activeTab === 'xomni') {
     return (
-      <div data-testid={`cosmos-xomni-${level}`} style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
-        <ScopeAgentChat
-          scope="planet"
-          id={path.planet}
-          title={`${currentName} Xomni`}
-          hint={`Ask about ${currentName} and everything inside it.`}
-          suggestions={[`What is inside ${currentName}?`, 'Summarize all worlds and systems here']}
-        />
-      </div>
+      <CardXomniView
+        testId={`cosmos-xomni-${level}`}
+        scope="planet"
+        id={path.planet}
+        title={`${currentName} Xomni`}
+        hint={`Ask about ${currentName} and everything inside it.`}
+        suggestions={[`What is inside ${currentName}?`, 'Summarize all worlds and systems here']}
+      />
     )
   }
 
@@ -108,18 +122,23 @@ export function CosmosCardContent(): React.JSX.Element {
                   ) : null}
                   <button
                     type="button"
+                    disabled={item.ready === false}
                     onClick={() => {
+                      if (item.ready === false) return
                       if (item.next === 'planet') {
                         pick('planet', item.id)
                         openPlanet('dashboard')
+                      } else if (item.next === 'void_instance') {
+                        pickVoid(item.id)
+                        openCosmos('void_instance', 'overview')
                       } else {
                         pick(item.next, item.id)
                         openCosmos(item.next, 'overview')
                       }
                     }}
-                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 700, cursor: item.ready === false ? 'not-allowed' : 'pointer', opacity: item.ready === false ? 0.5 : 1 }}
                   >
-                    Open {item.next === 'planet' ? 'Planet Card' : 'Card'} →
+                    {item.ready === false ? 'Coming soon' : `Open ${item.next === 'planet' ? 'Planet Card' : item.next === 'void_instance' ? `${item.name} Card` : 'Card'} →`}
                   </button>
                 </div>
               ))}

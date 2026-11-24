@@ -29,7 +29,20 @@ export function VoidButton(): React.JSX.Element {
               close()
             }}
           >
-            ◉ Void Card <small style={{ opacity: 0.6 }}>· Galaxies & Structure</small>
+            ◉ Void Card <small style={{ opacity: 0.6 }}>· All Voids & Universe</small>
+          </DropdownItem>
+          <DropdownItem
+            radio={false}
+            selected={specialKind === 'cosmos' && cosmosLevel === 'void_instance'}
+            testId="void01-card-open"
+            onSelect={() => {
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              void window.api?.profiles?.clearCardSlackEmbed?.()
+              useSpecialCardUi.getState().openCosmosCard('void_instance', 'overview')
+              close()
+            }}
+          >
+            ◉ Void 01 Card <small style={{ opacity: 0.6 }}>· Galaxies & Structure</small>
           </DropdownItem>
           <div className="cosmic-navbar-dropdown-header">Voids</div>
           {VOIDS.map((v) => (

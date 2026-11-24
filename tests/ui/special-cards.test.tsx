@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
-import { WORKSPACE_BASE_ROWS } from '../../src/renderer/src/components/workspace-card'
-import { IDENTITY_BASE_ROWS } from '../../src/renderer/src/components/identity-card'
-import { PLANET_ROWS } from '../../src/renderer/src/components/planet-card'
-import { PLACE_META } from '../../src/renderer/src/components/place-card'
-import { COSMOS_ROWS, COSMOS_LEVEL_META } from '../../src/renderer/src/components/cosmos-card'
+import { WORKSPACE_BASE_ROWS, WorkspaceCardContent, WorkspaceCardRows } from '../../src/renderer/src/components/workspace-card'
+import { IDENTITY_BASE_ROWS, IdentityCardContent, IdentityCardRows } from '../../src/renderer/src/components/identity-card'
+import { PLANET_ROWS, PlanetCardContent, PlanetCardRows } from '../../src/renderer/src/components/planet-card'
+import { PLACE_META, PlaceCardContent, PlaceCardRows } from '../../src/renderer/src/components/place-card'
+import { COSMOS_ROWS, COSMOS_LEVEL_META, CosmosCardContent, CosmosCardRows } from '../../src/renderer/src/components/cosmos-card'
+import { CardXomniView } from '../../src/renderer/src/components/cards/CardShell'
 
 describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
   it('manages special card state transitions cleanly', () => {
@@ -24,7 +25,7 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     expect(useSpecialCardUi.getState().activeKind).toBe('place')
     expect(useSpecialCardUi.getState().placeId).toBe('plans63')
 
-    for (const lvl of ['void', 'galaxy', 'arm', 'system'] as const) {
+    for (const lvl of ['void', 'void_instance', 'galaxy', 'arm', 'system'] as const) {
       useSpecialCardUi.getState().openCosmosCard(lvl, 'overview')
       expect(useSpecialCardUi.getState().activeKind).toBe('cosmos')
       expect(useSpecialCardUi.getState().cosmosLevel).toBe(lvl)
@@ -40,6 +41,24 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     expect(PLANET_ROWS.map((r) => r.id)).toEqual(['dashboard', 'growth', 'about', 'xomni', 'identities'])
     expect(PLACE_META.map((p) => p.id)).toEqual(['people', 'system', 'xomni', 'business', 'voidplans', 'starbusiness', 'plans63'])
     expect(COSMOS_ROWS.map((r) => r.id)).toEqual(['overview', 'details', 'xomni'])
-    expect(Object.keys(COSMOS_LEVEL_META)).toEqual(['void', 'galaxy', 'arm', 'system'])
+    expect(Object.keys(COSMOS_LEVEL_META)).toEqual(['void', 'void_instance', 'galaxy', 'arm', 'system'])
+  })
+
+  it('exports separated Rows, Content, and shared CardXomniView from public barrels', () => {
+    for (const comp of [
+      WorkspaceCardRows,
+      WorkspaceCardContent,
+      IdentityCardRows,
+      IdentityCardContent,
+      PlanetCardRows,
+      PlanetCardContent,
+      PlaceCardRows,
+      PlaceCardContent,
+      CosmosCardRows,
+      CosmosCardContent,
+      CardXomniView
+    ]) {
+      expect(typeof comp).toBe('function')
+    }
   })
 })

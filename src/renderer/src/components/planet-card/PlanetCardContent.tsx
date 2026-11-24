@@ -1,52 +1,44 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import { planetsOf } from '../../../../shared/cosmos'
-import type { Company } from '../../../../shared/company-contract'
-import { useDashboardStore } from '../../hooks/useDashboard'
 import { useProfileStore } from '../../hooks/useProfiles'
+import { useActiveUserCards, useCompaniesList } from '../../lib/card-data'
 import { useCosmos, type ObservatoryView } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { ScopeAgentChat } from '../agents'
+import { CardXomniView } from '../cards/CardShell'
 import { PlaceCardContent } from '../place-card'
 import { PlanetDashboardPage } from './PlanetDashboardPage'
 import { PlanetAboutPage, PlanetGrowthPage, PlanetIdentitiesPage } from './PlanetInfoPages'
 
-const EMPTY_ITEMS: never[] = []
+interface PlanetCardContentProps {
+  overridePlanetId?: string
+  overrideTab?: string
+}
 
 /** Main content router for the dedicated Planet Card. */
-export function PlanetCardContent(): React.JSX.Element {
-  const activeTab = useSpecialCardUi((s) => s.activeTab)
-  const { system, planet } = useCosmos((s) => s.path)
+export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardContentProps = {}): React.JSX.Element {
+  const storeTab = useSpecialCardUi((s) => s.activeTab)
+  const activeTab = overrideTab ?? storeTab
+  const { system, planet: storePlanet } = useCosmos((s) => s.path)
+  const planet = overridePlanetId ?? storePlanet
   const planetName = planetsOf(system).find((p) => p.id === planet)?.name ?? 'Earth'
   const allPeople = usePeople((s) => s.people)
   const peopleOnPlanet = useMemo(() => allPeople.filter((p) => p.planetId === planet), [allPeople, planet])
 
-  const [companies, setCompanies] = useState<Company[]>([])
-  useEffect(() => {
-    void window.api?.company?.list?.().then((res) => { if (Array.isArray(res)) setCompanies(res) }).catch(() => undefined)
-  }, [])
+  const { companies } = useCompaniesList()
   const profiles = useProfileStore((s) => s.profiles)
-  const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
-  const userCards = useMemo(
-    () => entries.map((e) => e.project).filter((p) => p.workflowStatus !== 'completed' && p.workflowStatus !== 'removed' && p.cardType !== 'smart_ai' && p.cardType !== 'domain_scraper'),
-    [entries]
-  )
+  const userCards = useActiveUserCards()
 
   if (activeTab === 'xomni') {
-    if (activeTab.startsWith('place:')) {
-    return <PlaceCardContent overridePlaceId={activeTab.slice('place:'.length) as ObservatoryView} />
-  }
-
-  return (
-      <div data-testid="planet-card-xomni" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
-        <ScopeAgentChat
-          scope="planet"
-          id={planet}
-          title={`${planetName} Intelligence Xomni`}
-          hint={`Ask about everything on ${planetName}: identities, workspaces, growth, and project cards.`}
-          suggestions={[`Summarize all identities on ${planetName}`, 'What is growing fastest?']}
-        />
-      </div>
+    return (
+      <CardXomniView
+        testId="planet-card-xomni"
+        scope="planet"
+        id={planet}
+        title={`${planetName} Intelligence Xomni`}
+        hint={`Ask about everything on ${planetName}: identities, workspaces, growth, and project cards.`}
+        suggestions={[`Summarize all identities on ${planetName}`, 'What is growing fastest?']}
+      />
     )
   }
 

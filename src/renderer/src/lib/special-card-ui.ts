@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { ObservatoryView } from './cosmos'
 
-export type CosmosLevel = 'void' | 'galaxy' | 'arm' | 'system'
+export type CosmosLevel = 'void' | 'void_instance' | 'galaxy' | 'arm' | 'system'
 export type SpecialCardKind = 'workspace' | 'identity' | 'planet' | 'place' | 'cosmos' | null
 
 interface SpecialCardState {

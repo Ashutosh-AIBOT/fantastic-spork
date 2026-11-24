@@ -1,27 +1,30 @@
 import React, { useMemo } from 'react'
 import { VOIDS_PEOPLE } from '../../../../voidsplan'
-import { useDashboardStore } from '../../hooks/useDashboard'
+import { useActiveUserCards } from '../../lib/card-data'
 import type { ObservatoryView } from '../../lib/cosmos'
 import { useCosmos } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { ScopeAgentChat } from '../agents'
+import { CardXomniView } from '../cards/CardShell'
 import { card, muted } from '../smart-ai/person/ui'
 import { placeMetaOf } from './place-pages'
 
-const EMPTY_ITEMS: never[] = []
+interface PlaceCardContentProps {
+  overridePlaceId?: ObservatoryView
+  overrideTab?: string
+}
 
 /** Main content router for the 7 dedicated Observatory Place Cards (zero hardcoded user accounts). */
-export function PlaceCardContent({ overridePlaceId }: { overridePlaceId?: ObservatoryView } = {}): React.JSX.Element {
+export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardContentProps = {}): React.JSX.Element {
   const storePlaceId = useSpecialCardUi((s) => s.placeId)
   const placeId = overridePlaceId ?? storePlaceId
-  const activeTab = useSpecialCardUi((s) => s.activeTab)
+  const storeTab = useSpecialCardUi((s) => s.activeTab)
+  const activeTab = overrideTab ?? storeTab
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const openIdentityCard = useSpecialCardUi((s) => s.openIdentityCard)
 
   const planet = useCosmos((s) => s.path.planet)
   const allPeople = usePeople((s) => s.people)
-  const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const meta = placeMetaOf(placeId)
 
   const dynamicIdentities = useMemo(() => {
@@ -31,22 +34,18 @@ export function PlaceCardContent({ overridePlaceId }: { overridePlaceId?: Observ
     return allPeople.filter((p) => p.planetId === planet).map((p) => ({ id: p.id, name: p.name }))
   }, [placeId, allPeople, planet])
 
-  const userCards = useMemo(
-    () => entries.map((e) => e.project).filter((p) => p.workflowStatus !== 'completed' && p.workflowStatus !== 'removed'),
-    [entries]
-  )
+  const userCards = useActiveUserCards()
 
   if (activeTab === 'xomni') {
     return (
-      <div data-testid={`place-xomni-${placeId}`} style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
-        <ScopeAgentChat
-          scope="planet"
-          id={planet}
-          title={`${meta.name} Xomni`}
-          hint={meta.description}
-          suggestions={[`Summarize ${meta.name}`, 'What identities and cards exist here?']}
-        />
-      </div>
+      <CardXomniView
+        testId={`place-xomni-${placeId}`}
+        scope="planet"
+        id={planet}
+        title={`${meta.name} Xomni`}
+        hint={meta.description}
+        suggestions={[`Summarize ${meta.name}`, 'What identities and cards exist here?']}
+      />
     )
   }
 

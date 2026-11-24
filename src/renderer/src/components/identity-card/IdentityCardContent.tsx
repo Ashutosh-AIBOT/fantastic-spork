@@ -1,51 +1,37 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import type { Company } from '../../../../shared/company-contract'
-import { useDashboardStore } from '../../hooks/useDashboard'
+import React from 'react'
 import { useProfileStore } from '../../hooks/useProfiles'
+import { useActiveUserCards, useCompaniesList } from '../../lib/card-data'
 import { useCosmos } from '../../lib/cosmos'
 import { usePersonOn } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { ScopeAgentChat } from '../agents'
+import { CardXomniView } from '../cards/CardShell'
 import { IdentityOverviewPage } from './IdentityOverviewPage'
 import { IdentityWorkspacesPage } from './IdentityWorkspacesPage'
 
-const EMPTY_ITEMS: never[] = []
+interface IdentityCardContentProps {
+  overrideTab?: string
+}
 
 /** Main content router for the dedicated Planet-User-Identity Card. */
-export function IdentityCardContent(): React.JSX.Element {
-  const activeTab = useSpecialCardUi((s) => s.activeTab)
+export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = {}): React.JSX.Element {
+  const storeTab = useSpecialCardUi((s) => s.activeTab)
+  const activeTab = overrideTab ?? storeTab
   const planet = useCosmos((s) => s.path.planet)
   const person = usePersonOn(planet)
-  const [companies, setCompanies] = useState<Company[]>([])
-  useEffect(() => {
-    void window.api?.company?.list?.().then((res) => {
-      if (Array.isArray(res)) setCompanies(res)
-    }).catch(() => undefined)
-  }, [])
+  const { workspaces, userCompanies } = useCompaniesList()
   const profiles = useProfileStore((s) => s.profiles)
-  const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
-
-  const workspaces = useMemo(() => companies.filter((c) => !c.id.startsWith('vp-mc-')), [companies])
-  const userCompanies = useMemo(() => companies.filter((c) => c.id.startsWith('vp-mc-')), [companies])
-  const userCards = useMemo(
-    () =>
-      entries
-        .map((e) => e.project)
-        .filter((p) => p.workflowStatus !== 'completed' && p.workflowStatus !== 'removed' && p.cardType !== 'smart_ai' && p.cardType !== 'domain_scraper'),
-    [entries]
-  )
+  const userCards = useActiveUserCards()
 
   if (activeTab === 'xomni') {
     return (
-      <div data-testid="identity-card-xomni" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 20 }}>
-        <ScopeAgentChat
-          scope="workspace"
-          id={workspaces[0]?.id ?? 'all'}
-          title="Observer Xomni"
-          hint="Ask across all workspaces, profiles, and project cards of this identity."
-          suggestions={['Summarize all 8 working spaces', 'What needs attention across my identity?']}
-        />
-      </div>
+      <CardXomniView
+        testId="identity-card-xomni"
+        scope="workspace"
+        id={workspaces[0]?.id ?? 'all'}
+        title="Observer Xomni"
+        hint="Ask across all workspaces, profiles, and project cards of this identity."
+        suggestions={['Summarize all 8 working spaces', 'What needs attention across my identity?']}
+      />
     )
   }
 
