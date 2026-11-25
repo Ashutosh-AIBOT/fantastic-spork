@@ -6,9 +6,7 @@ import { useAgentPages } from '../../../lib/agent-pages'
 import { useProfileStore } from '../../../hooks/useProfiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useObservatory } from '../../../lib/cosmos'
-import { useOpenCard } from '../../../lib/open-card'
-import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { profileHomeCardId } from '../../../../../shared/profile-home'
+import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 import { cardLabel } from '../../../../../shared/card-label'
 
@@ -28,7 +26,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
   const agentPage = useAgentPages((s) => s.page) // while a profile page is open, it (not a card) is what the selector shows as chosen
   const activeProfile = useProfileStore((s) => s.profiles.find((p) => p.id === s.activeProfileId))
   const profileName = activeProfile ? (activeProfile.customName || activeProfile.displayName) : 'Profile'
-  const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef, availableProjects } = c
+  const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef } = c
   return (
     <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
       <button
@@ -53,15 +51,8 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
               data-testid="card-dropdown-profile-card"
               role="menuitem"
               onClick={() => {
-                useSpecialCardUi.getState().closeSpecialCard()
                 setCardDropdownOpen(false)
-                const homeId = profileHomeCardId(activeProfile.id)
-                if (availableProjects.some((p) => p.id === homeId)) {
-                  useAgentPages.getState().close()
-                  useOpenCard.getState().open(homeId)
-                } else {
-                  useAgentPages.getState().open('dashboard', activeProfile.id)
-                }
+                void openProfileHomeCardOnly(resolveHomeSlug({ name: profileName }))
               }}
             >
               <span>🗂️ Profile Card: {profileName}</span>

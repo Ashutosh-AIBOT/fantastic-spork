@@ -4,10 +4,8 @@ import { useCosmos, useObservatory } from '../../../lib/cosmos'
 import { usePeople, usePersonOn } from '../../../lib/people'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { VOIDS_PEOPLE } from '../../../../../voidsplan'
-import { profileHomeCardId } from '../../../../../shared/profile-home'
-import { useOpenCard } from '../../../lib/open-card'
+import { openProfileHomeCardOnly } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { switchTo } from '../../../lib/switch'
 import { Dropdown, DropdownItem } from '../../dropdown'
 import { CreateAccount } from './CreateAccount'
 import { useInfoShown } from './InfoSection'
@@ -35,8 +33,8 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
     () => (obsView === 'voidplans' ? VOIDS_PEOPLE.filter((v) => !here.some((p) => p.id === v.id)) : []),
     [obsView, here]
   )
-  /** Opens a Voids Plans person: the world switches to Voids Plans, that person is chosen and their Smart AI card opens. */
-  const openVoidsPerson = (v: (typeof VOIDS_PEOPLE)[number]): void => { void (async () => { await switchTo({ view: 'voidplans' }); await usePeople.getState().reload(); await setActive(v.id); useOpenCard.getState().open(profileHomeCardId(v.slug)) })() }
+  /** Opens a Voids Plans person: switches to Voids Plans, selects the person, and opens their full Profile Home card. */
+  const openVoidsPerson = (v: (typeof VOIDS_PEOPLE)[number]): void => { void (async () => { await openProfileHomeCardOnly(v.slug); await usePeople.getState().reload(); await setActive(v.id) })() }
   return (
     <Dropdown testId="people-btn" ariaLabel="People selector" title="People: the accounts living on this planet" infoLevel={6} icon={shown?.icon ?? '👤'} label={shown?.short ?? active?.name ?? 'Create account'}
       after={creating ? <CreateAccount onClose={() => setCreating(false)} /> : null}>

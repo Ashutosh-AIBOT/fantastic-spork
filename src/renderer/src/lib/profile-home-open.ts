@@ -3,10 +3,12 @@ import { lifeOf } from '../../../shared/cosmos'
 import { personById } from '../../../voidsplan'
 import { isProfileHomeId, profileHomeCardId } from '../../../shared/profile-home'
 import { useDashboardStore } from '../hooks/useDashboard'
+import { useAgentPages } from './agent-pages'
 import { useCosmos, useObservatory, useShowsPeople } from './cosmos'
 import { useNavMode } from './nav-mode'
 import { useOpenCard } from './open-card'
 import { usePeople, usePersonOn } from './people'
+import { useSpecialCardUi } from './special-card-ui'
 import { switchTo } from './switch'
 import { useWorld, worldReady } from './world'
 
@@ -25,6 +27,26 @@ export function resolveHomeSlug(person?: { id?: string; name?: string } | null):
     if (active.name.toLowerCase() === 'ashutosh') return 'ashutosh'
   }
   return 'ashutosh'
+}
+
+/** Opens the full Profile Home card (Start, Smart AI: Xomni/Hermes/Paperclip/OpenClaw, Ways to earn, My Computer) while keeping the top bar visible. */
+export async function openProfileHomeCardOnly(targetSlug?: string): Promise<void> {
+  const cosmos = useCosmos.getState()
+  if (!lifeOf(cosmos.path.planet).possible) cosmos.goHome()
+  const planet = useCosmos.getState().path.planet
+  const person = usePeople.getState().people.find((p) => p.id === usePeople.getState().activeId && p.planetId === planet)
+  const slug = targetSlug || resolveHomeSlug(person)
+  const cardId = profileHomeCardId(slug)
+  useSpecialCardUi.getState().closeSpecialCard()
+  useAgentPages.getState().close()
+  await switchTo({ view: 'voidplans' })
+  const hasCard = useDashboardStore.getState().snapshot?.projects.some((p) => p.project.id === cardId)
+  if (!hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
+    await useDashboardStore.getState().loadSnapshot().catch(() => undefined)
+  }
+  useOpenCard.getState().open(cardId)
+  useDashboardStore.getState().setCosmicNavigation('all', cardId)
+  useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
 }
 
 /** Opens the Profile Home card atomically, ensuring the world is void-plans and snapshot is loaded. */

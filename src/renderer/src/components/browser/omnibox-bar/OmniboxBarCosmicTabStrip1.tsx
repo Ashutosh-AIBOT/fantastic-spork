@@ -3,10 +3,8 @@ import { groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
-import { useAgentPages } from '../../../lib/agent-pages'
-import { useOpenCard } from '../../../lib/open-card'
+import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { profileHomeCardId } from '../../../../../shared/profile-home'
 import { CompanyButton, CosmosPath, CountriesButton, DomainsButton, PinNavButton } from '../nav-mode'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
@@ -85,15 +83,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       className="cosmic-navbar-dropdown-item"
                       data-testid="profile-dropdown-profile-card"
                       onClick={() => {
-                        useSpecialCardUi.getState().closeSpecialCard()
                         setProfileDropdownOpen(false)
-                        const homeId = profileHomeCardId(activeProfile.id)
-                        if (availableProjects.some((p) => p.id === homeId)) {
-                          useAgentPages.getState().close()
-                          useOpenCard.getState().open(homeId)
-                        } else {
-                          useAgentPages.getState().open('dashboard', activeProfile.id)
-                        }
+                        void openProfileHomeCardOnly(resolveHomeSlug({ name: activeProfile.customName || activeProfile.displayName }))
                       }}
                       role="menuitem"
                     >
