@@ -49,8 +49,8 @@ export function IdentityCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab),
     {
-      id: 'workspaces',
-      title: `Workspaces (${workspaces.length})`,
+      id: 'our-scope',
+      title: `Our Scope · Workspaces (${workspaces.length})`,
       items: [
         {
           id: 'workspaces',

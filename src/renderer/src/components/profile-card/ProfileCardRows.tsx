@@ -44,8 +44,8 @@ export function ProfileCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab),
     {
-      id: 'profile-home',
-      title: 'Profile Home (L11)',
+      id: 'our-scope',
+      title: 'Our Scope · Profile Home (L11)',
       items: [
         {
           id: 'open-profile-home',

@@ -86,11 +86,12 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     }
   })
 
-  it('renders START (Dashboard, About) and full SMART AI (Xomni, Hermes, Paperclip, OpenClaw) in every L1-L10 card sidebar', () => {
+  it('renders START (Dashboard, About), full SMART AI (Xomni, Hermes, Paperclip, OpenClaw), and Our Scope in every L1-L10 card sidebar', () => {
     for (const Sidebar of [CosmosCardRows, PlanetCardRows, PlaceCardRows, IdentityCardRows, WorkspaceCardRows, ProfileCardRows]) {
       const { unmount } = render(<Sidebar />)
       expect(screen.getByTestId('level-group-start')).toBeTruthy()
       expect(screen.getByTestId('level-group-smart-ai')).toBeTruthy()
+      expect(screen.getByTestId('level-group-our-scope')).toBeTruthy()
       expect(screen.getByTestId('smart-ai-row-xomni')).toBeTruthy()
       expect(screen.getByTestId('smart-ai-row-hermes')).toBeTruthy()
       expect(screen.getByTestId('smart-ai-row-paperclip')).toBeTruthy()
@@ -99,15 +100,31 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     }
   })
 
-  it('renders Scope Area (Void 01, Void 02, Void 03) in L1 The Void sidebar and opens dedicated void pages', () => {
+  it('renders Our Scope (Void 01, Void 02, Void 03) in L1 The Void sidebar and 3-column CardXomniView with scoped MCP', () => {
     useSpecialCardUi.getState().openCosmosCard('void', 'overview')
     render(<CosmosCardRows />)
-    expect(screen.getByTestId('level-group-scope-area').textContent).toContain('Scope Area')
+    expect(screen.getByTestId('level-group-our-scope').textContent).toContain('Our Scope')
     expect(screen.getByTestId('cosmos-child-v1')).toBeTruthy()
     expect(screen.getByTestId('cosmos-child-v2')).toBeTruthy()
     expect(screen.getByTestId('cosmos-child-v3')).toBeTruthy()
 
     fireEvent.click(screen.getByTestId('cosmos-child-v1'))
     expect(useSpecialCardUi.getState().activeTab).toBe('void-page:v1')
+
+    render(
+      <CardXomniView
+        testId="cosmos-xomni-void"
+        level="L1"
+        id="l1:void"
+        title="Void AI"
+        hint="Ask about The Void"
+        suggestions={[]}
+        initialEngine="openclaw"
+      />
+    )
+    expect(screen.getByTestId('card-xomni-left')).toBeTruthy()
+    expect(screen.getByTestId('new-chat')).toBeTruthy()
+    expect(screen.getByTestId('card-xomni-right')).toBeTruthy()
+    expect(screen.getByTestId('scoped-mcp-badge').textContent).toContain('L1')
   })
 })

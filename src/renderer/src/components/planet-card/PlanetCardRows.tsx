@@ -47,8 +47,8 @@ export function PlanetCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab),
     {
-      id: 'places',
-      title: `${planetName} Places (${PLACE_META.length})`,
+      id: 'our-scope',
+      title: `Our Scope · ${planetName} Places (${PLACE_META.length})`,
       items: [
         ...PLACE_META.map((p) => ({
           id: `place:${p.id}`,

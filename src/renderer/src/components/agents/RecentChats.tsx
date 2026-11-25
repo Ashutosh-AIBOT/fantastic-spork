@@ -6,7 +6,11 @@ const day = (t: number): string => { const d = new Date(t); const n = new Date()
 /** Earlier questions of one agent (saved with how they were answered), newest first, with a search box; picking one brings its answer back. */
 export function RecentChats({ scope, id, version, onOpen }: { scope: AgentScope; id: string; version: number; onOpen: (n: number) => void }): React.JSX.Element {
   const [rows, setRows] = useState<AgentTraceRow[]>([]); const [q, setQ] = useState('')
-  useEffect(() => { void window.api.collections.agentTraces({ scope, id }).then((r) => { if (r.ok) setRows(r.value) }).catch(() => undefined) }, [scope, id, version])
+  useEffect(() => {
+    const fn = window.api?.collections?.agentTraces
+    if (!fn) return
+    void fn({ scope, id }).then((r) => { if (r.ok) setRows(r.value) }).catch(() => undefined)
+  }, [scope, id, version])
   const shown = rows.filter((r) => !q.trim() || r.question.toLowerCase().includes(q.trim().toLowerCase()))
   const groups = ['Today', 'Yesterday', 'Earlier'].map((g) => [g, shown.filter((r) => day(r.at) === g)] as const).filter(([, l]) => l.length)
   return (

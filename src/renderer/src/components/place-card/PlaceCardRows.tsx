@@ -48,8 +48,8 @@ export function PlaceCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab),
     {
-      id: 'identities',
-      title: `${meta.name} Identities (${identities.length})`,
+      id: 'our-scope',
+      title: `Our Scope · ${meta.name} Identities (${identities.length})`,
       items: identities.map((idItem) => ({
         id: idItem.id,
         icon: '👤',

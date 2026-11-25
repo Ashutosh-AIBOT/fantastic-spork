@@ -1,4 +1,6 @@
 import React from 'react'
+import type { CardLevelId } from '../../../../shared/card-levels'
+import type { AgentScope } from '../../../../shared/contracts/collections'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { slugOfCard } from '../../../../shared/profile-home'
 import { personBySlug } from '../../../../voidsplan'
@@ -26,8 +28,20 @@ const pill = (active: boolean, online: boolean): React.CSSProperties => ({
   color: active && online ? '#86efac' : online ? '#fde68a' : '#8b8fa8'
 })
 
-export function AgentBridgePanel({ project }: { project: DashboardProject }): React.JSX.Element {
-  const person = personBySlug(slugOfCard(project.id) ?? undefined)
+export function AgentBridgePanel({
+  project,
+  level,
+  scope,
+  entityId,
+  entityTitle
+}: {
+  project?: DashboardProject
+  level?: CardLevelId
+  scope?: AgentScope
+  entityId?: string
+  entityTitle?: string
+}): React.JSX.Element {
+  const person = personBySlug((project ? slugOfCard(project.id) : undefined) ?? undefined)
   const { status, busy, toggle, sync, registerMcp } = useAgentBridge(person?.id)
   const [copied, setCopied] = React.useState(false)
 
@@ -35,7 +49,8 @@ export function AgentBridgePanel({ project }: { project: DashboardProject }): Re
   const hConnected = Boolean(h?.connected && h?.online)
   const oConnected = Boolean(o?.connected && o?.online)
   const personArg = person?.id ? ` ${person.id}` : ''
-  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}${personArg}`
+  const scopeFlags = level || entityId ? `${level ? ` --level ${level}` : ''}${scope ? ` --scope ${scope}` : ''}${entityId ? ` --id ${entityId}` : ''}` : ''
+  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}${personArg}${scopeFlags}`
 
   const copyConfig = (): void => {
     void navigator.clipboard.writeText(mcpCmd).then(() => {
@@ -62,8 +77,13 @@ export function AgentBridgePanel({ project }: { project: DashboardProject }): Re
       </div>
 
       <small style={{ color: '#8b8fa8', fontSize: 11, lineHeight: 1.4 }}>
-        Connects Xomni & your Profile Card to local open-source agents with end-to-end context.
+        Connects Xomni & your Card to local open-source agents with scoped context.
       </small>
+      {level || entityTitle ? (
+        <div data-testid="scoped-mcp-badge" style={{ fontSize: 11, color: '#38bdf8', background: 'rgba(56,189,248,0.1)', border: '1px solid rgba(56,189,248,0.25)', borderRadius: 7, padding: '5px 8px' }}>
+          🔒 Scoped MCP Access: <b>{level ?? 'Card'}</b>{entityTitle ? ` · ${entityTitle}` : ''}
+        </div>
+      ) : null}
 
       {/* Hermes */}
       <div style={cardStyle} data-testid="bridge-hermes-card">

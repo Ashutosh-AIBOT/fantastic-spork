@@ -5,7 +5,6 @@ import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards } from '../../lib/card-data'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
-import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { WorkspaceOverviewPage } from './WorkspaceOverviewPage'
 import { WorkspaceProfilePage } from './WorkspaceProfilePage'
 
@@ -34,12 +33,7 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
     [allUserCards, activeCompany, profileIds]
   )
 
-  const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const wsName = activeCompany?.name ?? 'Workspace'
-
-  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
-    return <SmartAiAgentPanel agent={activeTab} levelLabel="L9" entityName={wsName} onBack={() => setTab('overview')} />
-  }
 
   if (activeTab === 'about') {
     return (
@@ -54,15 +48,17 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
     )
   }
 
-  if (activeTab === 'xomni') {
+  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return (
       <CardXomniView
         testId="workspace-card-xomni"
+        level="L9"
         scope="workspace"
-        id={activeCompany?.id ?? 'default'}
+        id={`l9:${activeCompany?.id ?? 'default'}`}
         title={`${activeCompany?.name ?? 'Workspace'} Xomni`}
         hint="Ask about all profiles and project cards inside this workspace."
         suggestions={['Summarize all profiles in this workspace', 'Which cards need attention?']}
+        initialEngine={activeTab}
       />
     )
   }

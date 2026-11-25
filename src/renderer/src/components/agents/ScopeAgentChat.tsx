@@ -19,7 +19,8 @@ export function ScopeAgentChat({
   onResult,
   session = '0',
   seed,
-  onActive
+  onActive,
+  initialEngine = 'xomni'
 }: {
   scope: AgentScope
   id: string
@@ -30,13 +31,15 @@ export function ScopeAgentChat({
   session?: string
   seed?: AgentAnswer | null
   onActive?: (a: AgentAnswer | null) => void
+  initialEngine?: EngineType
 }): React.JSX.Element {
   const key = `${scope}|${id}|${session}`
   const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
   const [messages, setMessages] = useState<ChatMsg[]>(kept.get(key) ?? seeded())
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
-  const [engine, setEngine] = useState<EngineType>('xomni')
+  const [engine, setEngine] = useState<EngineType>(initialEngine)
+  useEffect(() => { setEngine(initialEngine) }, [initialEngine])
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
 

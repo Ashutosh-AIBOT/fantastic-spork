@@ -6,7 +6,6 @@ import { useCosmos, type ObservatoryView } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
-import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { PlaceCardContent } from '../place-card'
 import { PlanetDashboardPage } from './PlanetDashboardPage'
 import { PlanetAboutPage, PlanetGrowthPage, PlanetIdentitiesPage } from './PlanetInfoPages'
@@ -32,19 +31,16 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
   const profiles = useProfileStore((s) => s.profiles)
   const userCards = useActiveUserCards()
 
-  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
-    return <SmartAiAgentPanel agent={activeTab} levelLabel="L6" entityName={planetName} onBack={() => useSpecialCardUi.getState().setSpecialTab('dashboard')} />
-  }
-
-  if (activeTab === 'xomni') {
+  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return (
       <CardXomniView
         testId="planet-card-xomni"
         level="L6"
-        id={planet || 'earth'}
+        id={`l6:${planet || 'earth'}`}
         title={`${planetName} Intelligence Xomni`}
         hint={`Ask about everything on ${planetName}: identities, workspaces, growth, and project cards.`}
         suggestions={[`Summarize all identities on ${planetName}`, 'What is growing fastest?']}
+        initialEngine={activeTab}
       />
     )
   }

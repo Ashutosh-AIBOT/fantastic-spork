@@ -65,8 +65,8 @@ export function WorkspaceCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab, 'Xomni (Observer)'),
     {
-      id: 'profiles',
-      title: `Profiles (${wsProfiles.length})`,
+      id: 'our-scope',
+      title: `Our Scope · Profiles (${wsProfiles.length})`,
       items: wsProfiles.map((p) => ({
         id: `profile:${p.id}`,
         icon: '🙂',

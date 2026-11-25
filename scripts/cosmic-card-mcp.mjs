@@ -11,7 +11,15 @@ import readline from 'node:readline'
 const PORT = 47321
 const SERVER_NAME = 'cosmic-card'
 const SERVER_VERSION = '1.0.0'
-const TARGET_PERSON_ID = process.argv[2] || process.env.COSMIC_PERSON_ID || 'vp-person-ashutosh'
+const args = process.argv.slice(2)
+const flagVal = (flag) => { const idx = args.indexOf(flag); return idx >= 0 ? args[idx + 1] : undefined }
+const positional = args.find((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1]?.startsWith('--'))
+const TARGET_PERSON_ID = positional || process.env.COSMIC_PERSON_ID || 'vp-person-ashutosh'
+const ACCESS_SCOPE = {
+  level: flagVal('--level') || process.env.COSMIC_LEVEL || 'L11',
+  scope: flagVal('--scope') || process.env.COSMIC_SCOPE || 'profile',
+  entityId: flagVal('--id') || process.env.COSMIC_ENTITY_ID || TARGET_PERSON_ID
+}
 
 const TOOLS = [
   {
@@ -149,7 +157,8 @@ async function handleToolCall(name, args = {}) {
   switch (name) {
     case 'get_project_card': {
       const res = await httpRequest('GET', `/api/profile/context?personId=${encodeURIComponent(TARGET_PERSON_ID)}`)
-      return { content: [{ type: 'text', text: typeof res.data === 'string' ? res.data : JSON.stringify(res.data, null, 2) }] }
+      const payload = typeof res.data === 'object' && res.data ? { ...res.data, accessScope: ACCESS_SCOPE } : { data: res.data, accessScope: ACCESS_SCOPE }
+      return { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }] }
     }
     case 'update_profile_stage': {
       const res = await httpRequest('POST', '/api/profile/stage', { ...args, personId: TARGET_PERSON_ID })

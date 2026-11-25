@@ -6,7 +6,6 @@ import { useCosmos } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
-import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { card, muted } from '../smart-ai/person/ui'
 import { placeMetaOf } from './place-pages'
 
@@ -37,10 +36,6 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
 
   const userCards = useActiveUserCards()
 
-  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
-    return <SmartAiAgentPanel agent={activeTab} levelLabel="L7" entityName={meta.name} accent={meta.accent} onBack={() => setTab('overview')} />
-  }
-
   if (activeTab === 'about') {
     return (
       <section className="ws-content is-bare" data-testid={`place-card-about-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
@@ -55,15 +50,17 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
     )
   }
 
-  if (activeTab === 'xomni') {
+  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return (
       <CardXomniView
         testId={`place-xomni-${placeId}`}
+        level="L7"
         scope="planet"
-        id={planet}
+        id={`l7:${placeId}:${planet || 'earth'}`}
         title={`${meta.name} Xomni`}
         hint={meta.description}
         suggestions={[`Summarize ${meta.name}`, 'What identities and cards exist here?']}
+        initialEngine={activeTab}
       />
     )
   }

@@ -5,7 +5,6 @@ import { useCosmos, useObservatory } from '../../lib/cosmos'
 import { usePersonOn } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
-import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { IdentityOverviewPage } from './IdentityOverviewPage'
 import { IdentityWorkspacesPage } from './IdentityWorkspacesPage'
 
@@ -24,12 +23,7 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
   const profiles = useProfileStore((s) => s.profiles)
   const userCards = useActiveUserCards()
 
-  const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const personName = person?.name ?? 'Identity'
-
-  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
-    return <SmartAiAgentPanel agent={activeTab} levelLabel="L8" entityName={personName} onBack={() => setTab('overview')} />
-  }
 
   if (activeTab === 'about') {
     return (
@@ -44,15 +38,17 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
     )
   }
 
-  if (activeTab === 'xomni') {
+  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return (
       <CardXomniView
         testId="identity-card-xomni"
+        level="L8"
         scope="workspace"
-        id={workspaces[0]?.id ?? 'all'}
+        id={`l8:${person?.id ?? 'identity'}`}
         title="Observer Xomni"
         hint="Ask across all workspaces, profiles, and project cards of this identity."
         suggestions={['Summarize all 8 working spaces', 'What needs attention across my identity?']}
+        initialEngine={activeTab}
       />
     )
   }

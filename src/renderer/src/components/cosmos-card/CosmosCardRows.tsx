@@ -76,8 +76,8 @@ export function CosmosCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab),
     {
-      id: level === 'void' ? 'scope-area' : 'children',
-      title: `${childTitle} (${children.length})`,
+      id: 'our-scope',
+      title: `Our Scope · ${level === 'void' ? 'Voids' : childTitle} (${children.length})`,
       items: children.map((ch) => ({
         id: ch.id,
         icon: ch.icon,

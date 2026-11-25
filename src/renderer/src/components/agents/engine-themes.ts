@@ -1,4 +1,4 @@
-export type EngineType = 'xomni' | 'hermes' | 'openclaw' | 'claude'
+export type EngineType = 'xomni' | 'hermes' | 'paperclip' | 'openclaw' | 'claude'
 
 export interface EngineTheme {
   id: EngineType
@@ -37,6 +37,18 @@ export const ENGINE_THEMES: Record<EngineType, EngineTheme> = {
     title: 'Hermes Agent',
     hint: 'Autonomous agent connected via local Hermes gateway & MCP.',
     placeholder: 'Ask Hermes… (type / for commands)'
+  },
+  paperclip: {
+    id: 'paperclip',
+    name: 'Paperclip',
+    emblem: '📎',
+    accentColor: '#10b981',
+    glowAura: '0 0 28px rgba(16, 185, 129, 0.45)',
+    pillBackground: 'rgba(16, 185, 129, 0.22)',
+    borderAccent: 'rgba(16, 185, 129, 0.5)',
+    title: 'Paperclip',
+    hint: 'Task orchestration, checklists & execution pipelines scoped to this card.',
+    placeholder: 'Ask Paperclip… (type / for commands)'
   },
   openclaw: {
     id: 'openclaw',
