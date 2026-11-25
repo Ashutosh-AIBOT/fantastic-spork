@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest'
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { SmartAiRows } from '../../src/renderer/src/components/smart-ai/SmartAiRows'
 import { isProfileHomeId, profileHomeIdForProfile } from '../../src/shared/profile-home'
 import { SYSTEM_CONTROLLED_ID, VOID_PLANS_CARDS, VOID_PLANS_PROFILES, VOID_PLANS_SEED_PEOPLE, VOID_PLANS_WORKSPACES } from '../../src/voidsplan'
 import { ASHUTOSH_CLONES_WORKSPACE } from '../../src/voidsplan/structure'
@@ -68,5 +71,52 @@ describe('Profile Home separation & Void Plans System-Controlled / Ashutosh Clon
       expect(VOID_PLANS_CARDS.some((c) => c.profileId === p.id && c.cardType === 'smart_ai')).toBe(true)
       expect(VOID_PLANS_CARDS.some((c) => c.profileId === p.id && c.cardType === 'content_creation')).toBe(true)
     }
+  })
+
+  it('renders Individual Profile cards and Profile cards hub in order inside Profile Home sidebar', () => {
+    useDashboardStore.setState({
+      snapshot: {
+        projects: [
+          {
+            project: {
+              id: 'profile-home-prof-1',
+              name: 'Profile Home',
+              clientName: 'User One',
+              profileId: 'prof-1',
+              companyId: 'co-1',
+              teamId: 't1',
+              appId: 'slack',
+              tokenSource: 'oauth',
+              monitors: [],
+              cardType: 'smart_ai',
+              createdAt: ''
+            }
+          },
+          {
+            project: {
+              id: 'proj-content-1',
+              name: 'Content Card 01',
+              clientName: 'Client A',
+              profileId: 'prof-1',
+              companyId: 'co-1',
+              teamId: 't2',
+              appId: 'slack',
+              tokenSource: 'oauth',
+              monitors: [],
+              cardType: 'content_creation',
+              createdAt: ''
+            }
+          }
+        ] as never,
+        pinnedOrder: [],
+        syncStatus: {} as never
+      } as never
+    })
+    render(<SmartAiRows projectId="profile-home-prof-1" selected active="dashboard" onSelect={vi.fn()} />)
+    expect(screen.getByTestId('smart-group-individual-profile-cards')).toBeTruthy()
+    expect(screen.getByTestId('smart-group-profile-cards-hub')).toBeTruthy()
+    expect(screen.queryByTestId('smart-group-ways-to-earn')).toBeNull()
+    expect(screen.getByTestId('smart-row-profile-cards-hub').textContent).toContain('All Profile Cards')
+    expect(screen.getByTestId('smart-hub-card-proj-content-1').textContent).toContain('Content Card 01')
   })
 })

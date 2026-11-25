@@ -1,6 +1,7 @@
 import React from 'react'
 import { pageOf } from '../../../../../shared/person-pages'
 import { CardTypePage } from './CardTypePage'
+import { ProfileCardsHubPage } from './ProfileCardsHubPage'
 import { CheckIn } from './CheckIn'
 import { ComputerSecurityPage } from './ComputerSecurityPage'
 import { ComputerStoragePage } from './ComputerStoragePage'
@@ -17,6 +18,7 @@ import { usePerson } from './use-person-data'
 export function PersonPage({ personId, profileId, page, go }: { personId: string; profileId?: string; page: string; go: (page: string) => void }): React.JSX.Element {
   if (page === 'computer-storage') return <ComputerStoragePage />
   if (page === 'computer-security') return <ComputerSecurityPage />
+  if (page === 'profile-cards-hub') return <ProfileCardsHubPage personId={personId} profileId={profileId} />
   if (page.startsWith('cardtype:')) {
     return <CardTypePage personId={personId} profileId={profileId} cardTypeId={page.slice('cardtype:'.length)} />
   }

@@ -14,7 +14,7 @@ export const keyOf = (page: string, label: string, slot?: number): string => (sl
 const t = (...labels: string[]): FieldDef[] => labels.map((label) => ({ label }))
 const long = (...labels: string[]): FieldDef[] => labels.map((label) => ({ label, kind: 'long' as const }))
 const wayTop: SectionDef = { title: 'This way', fields: [{ label: 'Status', kind: 'select', options: WAY_STATUS }, { label: 'Monthly income', kind: 'number' }, { label: 'Hours per week', kind: 'number' }, ...t('Started'), ...long('Why this way, and the plan')] }
-const way = (id: string, title: string, icon: string, blurb: string, sections: SectionDef[] = [], slots?: PageDef['slots']): PageDef => ({ id, group: 'Ways to earn', title, icon, blurb, type: 'way', sections: [wayTop, ...sections], slots })
+const way = (id: string, title: string, icon: string, blurb: string, sections: SectionDef[] = [], slots?: PageDef['slots']): PageDef => ({ id, group: 'Individual Profile cards', title, icon, blurb, type: 'way', sections: [wayTop, ...sections], slots })
 
 /** Every ways to earn that have no page of their own: each is a row with a status, an income and a note. */
 export const MORE_WAYS = ['Gaming (streams, tournaments)', 'Software and app development', 'Game development', 'E-commerce and dropshipping', 'Affiliate marketing', 'Digital products and courses', 'Teaching and tutoring', 'Investing and dividends', 'Real estate and rentals', 'Writing and blogging', 'Photography and video editing', 'Music and art', 'Consulting and agency'] as const
@@ -37,7 +37,7 @@ export const PAGES: readonly PageDef[] = [
   way('trader', 'Trader', '📈', 'Markets: what, with how much and by which rules.', [{ title: 'Trading', fields: [...t('Markets', 'Broker or exchange'), { label: 'Capital', kind: 'number' }, ...long('Strategy and rules', 'Maximum loss I accept')] }]),
   way('freelancer', 'Freelancer', '💻', 'Client work: skill, places, rate and clients.', [{ title: 'Freelancing', fields: [...t('Main skill', 'Platforms', 'Rate'), { label: 'Active clients', kind: 'number' }, ...long('Best past project')] }]),
   way('business', 'Business', '🏗️', 'Creating a business: idea, stage, money and customers.', [{ title: 'The business', fields: [...t('Name', 'Idea', 'Stage'), { label: 'Money put in', kind: 'number' }, { label: 'Customers', kind: 'number' }, ...long('Product or service')] }]),
-  { id: 'more', group: 'Ways to earn', title: 'More ways', icon: '✨', blurb: 'Every other way to make money: set a status for each.', type: 'more', sections: [] },
+  { id: 'more', group: 'Individual Profile cards', title: 'More ways', icon: '✨', blurb: 'Every other way to make money: set a status for each.', type: 'more', sections: [] },
   { id: 'money', group: 'Money', title: 'Money and risks', icon: '💰', blurb: 'What goes out, what is saved, the rules of my country and what can stop me.', type: 'fields', sections: [
     { title: 'Money map', fields: [{ label: 'Monthly expenses', kind: 'number' }, { label: 'Savings', kind: 'number' }, { label: 'Runway (months)', kind: 'number' }, ...t('Debts')] },
     { title: 'Money rules of my country', fields: long('How I get paid', 'Tax or legal form', 'Platform payout limits') },

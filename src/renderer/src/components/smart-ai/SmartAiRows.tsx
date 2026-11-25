@@ -2,7 +2,9 @@ import React, { useMemo, useState } from 'react'
 import { CARD_TYPES } from '../../../../shared/card-types'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useCreateCardUi } from '../../lib/create-card-ui'
-import { cardCountsByType } from './person/way-cards'
+import { cardCountsByType, personCards } from './person/way-cards'
+import { selectProjectFromNavbar } from '../../layout/navbar-project'
+import { cardLabel } from '../../../../shared/card-label'
 import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
 
 const EMPTY_ITEMS: never[] = []
@@ -48,6 +50,10 @@ export function SmartAiRows({
     () => cardCountsByType(entries.map((e) => e.project), personSlug, profileId),
     [entries, personSlug, profileId]
   )
+  const hubCards = useMemo(
+    () => personCards(entries.map((e) => e.project), personSlug, profileId),
+    [entries, personSlug, profileId]
+  )
 
   const groups = [...new Set(SMART_ROWS.map((r) => r.group))]
   const keyOf = (r: (typeof SMART_ROWS)[number]): string =>
@@ -59,7 +65,8 @@ export function SmartAiRows({
     <div data-testid="smart-ai-rows" style={{ display: 'grid', gap: 4 }}>
       {groups.map((g) => {
         const isOpen = !collapsed[g]
-        const isWaysGroup = g === 'Ways to earn'
+        const isWaysGroup = g === 'Individual Profile cards'
+        const isHubGroup = g === 'Profile cards hub'
         return (
           <div key={g} style={{ display: 'grid', gap: 2, marginTop: 2 }}>
             <button
@@ -131,6 +138,37 @@ export function SmartAiRows({
                         Add cards
                       </span>
                     </button>
+                  </>
+                ) : isHubGroup ? (
+                  <>
+                    <button
+                      type="button"
+                      data-testid="smart-row-profile-cards-hub"
+                      className={`basic-project-tab-btn${selected && active === `${PAGE_KEY}profile-cards-hub` ? ' is-active' : ''}`}
+                      onClick={() => onSelect(projectId, `${PAGE_KEY}profile-cards-hub`)}
+                    >
+                      <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>🗂️</span>
+                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>All Profile Cards</span>
+                      {hubCards.length > 0 ? (
+                        <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: 'rgba(139, 92, 246, 0.2)', color: '#c4b5fd' }}>
+                          {hubCards.length}
+                        </span>
+                      ) : null}
+                    </button>
+                    {hubCards.map((hc) => (
+                      <button
+                        key={hc.id}
+                        type="button"
+                        data-testid={`smart-hub-card-${hc.id}`}
+                        className="basic-project-tab-btn"
+                        onClick={() => selectProjectFromNavbar(hc.id, hc.profileId)}
+                      >
+                        <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>📁</span>
+                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {cardLabel(hc) || hc.name}
+                        </span>
+                      </button>
+                    ))}
                   </>
                 ) : (
                   SMART_ROWS.filter((r) => r.group === g).map((r) => {

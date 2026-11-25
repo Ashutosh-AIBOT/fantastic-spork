@@ -9,16 +9,21 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'paperclip', group: 'Smart AI', title: 'Paperclip', icon: '📎', kind: 'tab' },
   { id: 'openclaw', group: 'Smart AI', title: 'OpenClaw', icon: '🦞', kind: 'tab' }
 ]
+const HUB_ROWS: readonly SmartRow[] = [
+  { id: 'profile-cards-hub', group: 'Profile cards hub', title: 'All Profile Cards', icon: '🗂️', kind: 'page' }
+]
 const MY_COMPUTER_ROWS: readonly SmartRow[] = [
   { id: 'system-health', group: 'My Computer', title: 'System health', icon: '🩺', kind: 'tab' },
   { id: 'computer-storage', group: 'My Computer', title: 'Space & Disk', icon: '💾', kind: 'page' },
   { id: 'computer-security', group: 'My Computer', title: 'Security & Repos', icon: '🛡️', kind: 'page' }
 ]
-/** Order: Start, Smart AI, Life, Ways to earn, Money, Journey, My Computer. */
+/** Order: Start, Smart AI, Life, Individual Profile cards, Profile cards hub, Money, Journey, My Computer. */
 export const SMART_ROWS: readonly SmartRow[] = [
   ...PAGE_ROWS.filter((r) => r.group === 'Start'),
   ...SMART_AI_ROWS,
-  ...PAGE_ROWS.filter((r) => r.group !== 'Start'),
+  ...PAGE_ROWS.filter((r) => r.group === 'Life' || r.group === 'Individual Profile cards'),
+  ...HUB_ROWS,
+  ...PAGE_ROWS.filter((r) => r.group !== 'Start' && r.group !== 'Life' && r.group !== 'Individual Profile cards'),
   ...MY_COMPUTER_ROWS
 ]
 export const PAGE_KEY = 'smart:'
