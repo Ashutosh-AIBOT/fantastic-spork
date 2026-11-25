@@ -59,10 +59,10 @@ export async function openProfileHomeCardOnly(targetSlug?: string): Promise<void
     useActiveCompanyId.setState({ id: cardEntry.project.companyId })
   }
   clearOverlays()
-  useOpenCard.getState().open(cardId)
   useDashboardStore.getState().setCosmicNavigation('all', cardId)
   useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
   useDashboardStore.getState().openDashboard()
+  setTimeout(() => useOpenCard.getState().open(cardId), 0)
 }
 
 /** Opens the Profile Home card atomically, ensuring the world is void-plans and snapshot is loaded. */

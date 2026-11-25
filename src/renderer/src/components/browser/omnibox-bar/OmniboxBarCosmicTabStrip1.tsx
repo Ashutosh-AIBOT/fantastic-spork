@@ -1,6 +1,5 @@
 import React, { useRef } from 'react'
-import { groupProfilesByKind } from '../../../../../shared/company-tree'
-import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
+import { cardsOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardLabel } from '../../../../../shared/card-label'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
@@ -95,7 +94,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       <span>🏠 Profile Home Card: {displayProfile.customName || displayProfile.displayName}</span>
                     </button>
                   )}
-                  {profileCards.length > 0 && (
+                  {profileCards.length > 0 ? (
                     <div className="cosmic-navbar-card-section" data-testid="profile-dropdown-project-cards">
                       <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Project Cards ({profileCards.length})</span></div>
                       {profileCards.map((p) => (
@@ -116,46 +115,9 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                         </button>
                       ))}
                     </div>
+                  ) : (
+                    <div className="cosmic-navbar-dropdown-empty">No project cards yet.</div>
                   )}
-                  <button
-                    type="button"
-                    className={`cosmic-navbar-dropdown-item ${!displayProfile ? 'is-selected' : ''}`}
-                    onClick={() => {
-                      useSpecialCardUi.getState().closeSpecialCard()
-                      onSelectProfile(null); useObserverUi.getState().hide() // All Profiles shows the cards, not the Observer page
-                      setProfileDropdownOpen(false)
-                    }}
-                    role="menuitem"
-                  >
-                    <span>▦ All Profiles</span>
-                    {!displayProfile && <span className="cosmic-navbar-check">✓</span>}
-                  </button>
-                  {groupProfilesByKind(profilesOfCompany(activeCompany, companies, profiles).filter((p) => p.id !== 'global-account-profile')).filter((sec) => sec.kind !== 'observer').map((sec) => (
-                    <div key={sec.kind} data-testid={`profile-section-${sec.kind}`}>
-                      <div className="cosmic-navbar-section-header">{sec.label} ({sec.items.length})</div>
-                      {sec.items.length === 0 ? <div className="cosmic-navbar-section-empty">None yet</div> : null}
-                      {sec.items.map((p) => {
-                        const label = p.customName || p.displayName
-                        const isSelected = activeProfile?.id === p.id
-                        return (
-                          <button
-                            key={`${sec.kind}-${p.id}`}
-                            type="button"
-                            className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`}
-                            onClick={() => {
-                              useSpecialCardUi.getState().closeSpecialCard()
-                              onSelectProfile(p); useObserverUi.getState().hide()
-                              setProfileDropdownOpen(false)
-                            }}
-                            role="menuitem"
-                          >
-                            <span>👤 {label}</span>
-                            {isSelected && <span className="cosmic-navbar-check">✓</span>}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  ))}
                   {c.onOpenAddProfile && !system ? (
                     <div className="cosmic-navbar-dropdown-footer">
                       <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="profile-add-btn" role="menuitem" onClick={() => { setProfileDropdownOpen(false); c.onOpenAddProfile?.() }}>
