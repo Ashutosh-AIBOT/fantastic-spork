@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import type { Company } from '../../../../shared/company-contract'
+import React, { useState } from 'react'
 import { useActiveCompanyId } from '../../lib/active-company'
+import { useCompaniesList } from '../../lib/card-data'
 import { openProfileHome } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { switchTo } from '../../lib/switch'
@@ -31,14 +31,7 @@ export function IdentityCardRows(): React.JSX.Element {
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const openWorkspaceCard = useSpecialCardUi((s) => s.openWorkspaceCard)
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
-
-  const [companies, setCompanies] = useState<Company[]>([])
-  useEffect(() => {
-    void window.api?.company?.list?.().then((res) => {
-      if (Array.isArray(res)) setCompanies(res)
-    }).catch(() => undefined)
-  }, [])
-  const workspaces = useMemo(() => companies.filter((c) => !c.id.startsWith('vp-mc-')), [companies])
+  const { workspaces } = useCompaniesList()
   const toggle = (g: string): void => setCollapsed((prev) => ({ ...prev, [g]: !prev[g] }))
   const groups = ['Identity', 'Working Spaces', 'Companies', 'Smart AI']
 
@@ -88,9 +81,11 @@ export function IdentityCardRows(): React.JSX.Element {
                         data-testid={`identity-ws-${ws.id}`}
                         className="basic-project-tab-btn"
                         onClick={() => {
-                          useActiveCompanyId.setState({ id: ws.id })
-                          void switchTo({ mode: 'company' })
-                          openWorkspaceCard('overview')
+                          void (async () => {
+                            await switchTo({ mode: 'company' })
+                            useActiveCompanyId.setState({ id: ws.id })
+                            openWorkspaceCard('overview')
+                          })()
                         }}
                       >
                         <span style={{ fontSize: 12 }} aria-hidden>🗂️</span>

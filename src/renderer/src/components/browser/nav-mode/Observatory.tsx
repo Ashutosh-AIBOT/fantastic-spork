@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { planetsOf } from '../../../../../shared/cosmos'
+import { getMergedCelestials, useCelestialStore } from '../../../lib/celestial-store'
 import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
 import { switchTo, usePendingSwitch } from '../../../lib/switch'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
@@ -27,12 +27,14 @@ export function Observatory(): React.JSX.Element | null {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const specialPlace = useSpecialCardUi((s) => s.placeId)
   const [page, setPage] = useState<ObservatoryView | null>(null)
-  const current = planetsOf(system).find((p) => p.id === planet)
+  const entities = useCelestialStore((s) => s.entities)
+  const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
   if (!current) return null
 
+  const kindLabel = current.kind === 'star' ? 'Star Card' : current.kind === 'moon' ? 'Moon Card' : 'Planet Card'
   const active =
     specialKind === 'planet'
-      ? { id: view, icon: '🪐', name: `Planet Card: ${current.name}` }
+      ? { id: view, icon: current.icon ?? '🪐', name: `${kindLabel}: ${current.name}` }
       : specialKind === 'place'
         ? PLACES.find((p) => p.id === specialPlace) ?? PLACES[0]!
         : PLACES.find((p) => p.id === view) ?? PLACES[0]!
@@ -83,21 +85,19 @@ export function Observatory(): React.JSX.Element | null {
     >
       {(close) => (
         <>
-          <div className="cosmos-info-section" data-testid="observatory-information">
-            <div className="cosmic-navbar-dropdown-header">Information</div>
-            <DropdownItem
-              testId="observatory-planet-card"
-              selected={specialKind === 'planet'}
-              onSelect={() => {
-                void window.api?.profiles?.setEmbedVisible?.(false)
-                void window.api?.profiles?.clearCardSlackEmbed?.()
-                useSpecialCardUi.getState().openPlanetCard('dashboard')
-                close()
-              }}
-            >
-              🪐 Planet Card: {current.name}
-            </DropdownItem>
-          </div>
+          <DropdownItem
+            radio={false}
+            testId="observatory-planet-card"
+            selected={specialKind === 'planet'}
+            onSelect={() => {
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              void window.api?.profiles?.clearCardSlackEmbed?.()
+              useSpecialCardUi.getState().openPlanetCard('dashboard')
+              close()
+            }}
+          >
+            {current.icon ?? '🪐'} {current.kind === 'star' ? 'Star Card' : current.kind === 'moon' ? 'Moon Card' : 'Planet Card'}: {current.name}
+          </DropdownItem>
           <div className="cosmic-navbar-dropdown-header">{current.name}</div>
           {PLACES.map((p) => item(p, close))}
         </>

@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
-import { planetsOf } from '../../../../shared/cosmos'
+import { getMergedCelestials, useCelestialStore } from '../../lib/celestial-store'
 import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { PLACE_META } from '../place-card/place-pages'
-import { PLANET_ROWS } from './planet-pages'
+import { rowsForCelestial } from './planet-pages'
 
 const groupBtnStyle: React.CSSProperties = {
   display: 'flex',
@@ -23,14 +23,17 @@ const groupBtnStyle: React.CSSProperties = {
   textAlign: 'left'
 }
 
-/** Collapsible sidebar rows for the dedicated Planet Card, including all 7 Places on the planet. */
+/** Collapsible sidebar rows for the dedicated L6 Celestial Body Card, including all 7 Places. */
 export function PlanetCardRows(): React.JSX.Element {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const { system, planet } = useCosmos((s) => s.path)
-  const planetName = planetsOf(system).find((p) => p.id === planet)?.name ?? 'Earth'
-  const groups = [...new Set(PLANET_ROWS.map((r) => r.group))]
+  const entities = useCelestialStore((s) => s.entities)
+  const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
+  const planetName = current?.name ?? 'Celestial Body'
+  const rows = rowsForCelestial(planetName, current?.kind ?? 'planet')
+  const groups = [...new Set(rows.map((r) => r.group))]
   const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
 
   return (
@@ -45,7 +48,7 @@ export function PlanetCardRows(): React.JSX.Element {
             </button>
             {isOpen ? (
               <div style={{ display: 'grid', gap: 1 }}>
-                {PLANET_ROWS.filter((r) => r.group === g).map((r) => (
+                {rows.filter((r) => r.group === g).map((r) => (
                   <button
                     key={r.id}
                     type="button"

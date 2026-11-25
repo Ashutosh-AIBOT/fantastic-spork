@@ -13,6 +13,7 @@ interface Props {
   infoLevel?: number
   /** Extra class of the container (cosmos-level, void-slot ...). */
   containerClass?: string
+  buttonClass?: string
   menuClass?: string
   /** Hides the small arrow (a locked level). */
   noArrow?: boolean
@@ -27,13 +28,13 @@ interface Props {
 }
 
 /** The one top-bar dropdown: a button (icon, label, arrow) and, when open, a menu that fades in. Click outside, Escape and the arrow keys come from `useDropdown`. */
-export function Dropdown({ testId, ariaLabel, title, icon, label, active = true, infoLevel, containerClass, menuClass, noArrow, locked, badge, children, after }: Props): React.JSX.Element {
+export function Dropdown({ testId, ariaLabel, title, icon, label, active = true, infoLevel, containerClass, buttonClass, menuClass, noArrow, locked, badge, children, after }: Props): React.JSX.Element {
   const { open, toggle, close, ref } = useDropdown()
   return (
     <div className={`cosmic-navbar-selector-container${containerClass ? ` ${containerClass}` : ''}`} data-info-level={infoLevel} ref={ref}>
-      <button type="button" className={`cosmic-navbar-selector-btn${active ? ' is-active' : ''}`} aria-label={ariaLabel} aria-expanded={open} title={title} data-testid={testId} onClick={() => { if (!locked) toggle() }}>
+      <button type="button" className={buttonClass ?? `cosmic-navbar-selector-btn${active ? ' is-active' : ''}`} aria-label={ariaLabel} aria-expanded={open} title={title} data-testid={testId} onClick={() => { if (!locked) toggle() }}>
         <span className="cosmic-navbar-selector-icon">{icon}</span>
-        <span className="cosmic-navbar-selector-label">{label}</span>{badge}
+        {label ? <span className="cosmic-navbar-selector-label">{label}</span> : null}{badge}
         {noArrow ? null : <span className="cosmic-navbar-selector-arrow">▾</span>}
       </button>
       {open && !locked ? <div className={`cosmic-navbar-dropdown-menu${menuClass ? ` ${menuClass}` : ''}`} role="menu">{children(close)}</div> : null}

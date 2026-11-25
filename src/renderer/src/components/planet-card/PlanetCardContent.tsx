@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
-import { planetsOf } from '../../../../shared/cosmos'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards, useCompaniesList } from '../../lib/card-data'
+import { getMergedCelestials, useCelestialStore } from '../../lib/celestial-store'
 import { useCosmos, type ObservatoryView } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
@@ -15,13 +15,15 @@ interface PlanetCardContentProps {
   overrideTab?: string
 }
 
-/** Main content router for the dedicated Planet Card. */
+/** Main content router for the dedicated L6 Celestial Body Card (Planets, Stars, Moons). */
 export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardContentProps = {}): React.JSX.Element {
   const storeTab = useSpecialCardUi((s) => s.activeTab)
   const activeTab = overrideTab ?? storeTab
   const { system, planet: storePlanet } = useCosmos((s) => s.path)
   const planet = overridePlanetId ?? storePlanet
-  const planetName = planetsOf(system).find((p) => p.id === planet)?.name ?? 'Earth'
+  const entities = useCelestialStore((s) => s.entities)
+  const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
+  const planetName = current?.name ?? 'Celestial Body'
   const allPeople = usePeople((s) => s.people)
   const peopleOnPlanet = useMemo(() => allPeople.filter((p) => p.planetId === planet), [allPeople, planet])
 
@@ -33,8 +35,8 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
     return (
       <CardXomniView
         testId="planet-card-xomni"
-        scope="planet"
-        id={planet}
+        level="L6"
+        id={planet || 'earth'}
         title={`${planetName} Intelligence Xomni`}
         hint={`Ask about everything on ${planetName}: identities, workspaces, growth, and project cards.`}
         suggestions={[`Summarize all identities on ${planetName}`, 'What is growing fastest?']}
@@ -58,6 +60,8 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
         <PlanetDashboardPage
           planetId={planet}
           planetName={planetName}
+          kind={current?.kind}
+          customFields={current?.customFields}
           identityCount={peopleOnPlanet.length}
           workspaceCount={companies.filter((c) => !c.id.startsWith('vp-mc-')).length}
           profileCount={profiles.length}

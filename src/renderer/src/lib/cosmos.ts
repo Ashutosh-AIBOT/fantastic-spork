@@ -1,45 +1,114 @@
 import { create } from 'zustand'
 import { useNavMode } from './nav-mode'
-import { HOME_PATH, lifeOf, normalizePath, type CosmosPath } from '../../../shared/cosmos'
+import { HOME_PATH, lifeOf, type CosmosPath } from '../../../shared/cosmos'
 import { usePeople, usePersonOn } from './people'
+import { getMergedCelestials, useCelestialStore } from './celestial-store'
 
 const KEY = 'cosmic:cosmos-path'
+export const EMPTY_COSMOS_PATH: CosmosPath = { galaxy: '', arm: '', system: '', planet: '' }
+
 function read(): CosmosPath {
-  try { return normalizePath(JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<CosmosPath> | null) } catch { return HOME_PATH }
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return EMPTY_COSMOS_PATH
+    const parsed = JSON.parse(raw) as Partial<CosmosPath> | null
+    if (!parsed || typeof parsed !== 'object') return EMPTY_COSMOS_PATH
+    return {
+      galaxy: typeof parsed.galaxy === 'string' ? parsed.galaxy : '',
+      arm: typeof parsed.arm === 'string' ? parsed.arm : '',
+      system: typeof parsed.system === 'string' ? parsed.system : '',
+      planet: typeof parsed.planet === 'string' ? parsed.planet : ''
+    }
+  } catch {
+    return EMPTY_COSMOS_PATH
+  }
 }
 
-interface CosmosState { path: CosmosPath; pick: (level: keyof CosmosPath, id: string) => void; goHome: () => void; setPath: (path: CosmosPath) => void }
+function savePath(next: CosmosPath): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next))
+  } catch {
+    /* storage may be blocked; the choice then lasts for this run only */
+  }
+}
+
+interface CosmosState {
+  path: CosmosPath
+  pick: (level: keyof CosmosPath, id: string) => void
+  clear: () => void
+  goHome: () => void
+  setPath: (path: CosmosPath) => void
+}
 const ORDER: Array<keyof CosmosPath> = ['galaxy', 'arm', 'system', 'planet']
 
-/** Which galaxy, arm, star system and planet is chosen. Picking a level resets the levels below it to their home or first choice. Remembered between starts. */
+/** Which galaxy, arm, star system and planet is chosen. Picking a level clears downstream levels until clicked. Remembered between starts. */
 export const useCosmos = create<CosmosState>((set, get) => ({
   path: read(),
   pick: (level, id) => {
-    const keep = ORDER.slice(0, ORDER.indexOf(level)).reduce<Partial<CosmosPath>>((p, k) => ({ ...p, [k]: get().path[k] }), {})
-    const next = normalizePath({ ...keep, [level]: id })
-    try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* storage may be blocked; the choice then lasts for this run only */ }
+    const idx = ORDER.indexOf(level)
+    const next: CosmosPath = { ...EMPTY_COSMOS_PATH }
+    for (let i = 0; i < idx; i++) {
+      const k = ORDER[i]!
+      next[k] = get().path[k]
+    }
+    next[level] = id
+    savePath(next)
     set({ path: next })
+  },
+  clear: () => {
+    savePath(EMPTY_COSMOS_PATH)
+    set({ path: EMPTY_COSMOS_PATH })
   },
   setPath: (p) => {
-    const next = normalizePath(p)
-    try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* lasts for this run only */ }
+    const next: CosmosPath = {
+      galaxy: typeof p.galaxy === 'string' ? p.galaxy : '',
+      arm: typeof p.arm === 'string' ? p.arm : '',
+      system: typeof p.system === 'string' ? p.system : '',
+      planet: typeof p.planet === 'string' ? p.planet : ''
+    }
+    savePath(next)
     set({ path: next })
   },
-  goHome: () => { try { localStorage.setItem(KEY, JSON.stringify(HOME_PATH)) } catch { /* lasts for this run only */ } set({ path: HOME_PATH }) }
+  goHome: () => {
+    savePath(HOME_PATH)
+    set({ path: HOME_PATH })
+  }
 }))
 
 export type ObservatoryView = 'stats' | 'people' | 'growth' | 'system' | 'xomni' | 'business' | 'voidplans' | 'starbusiness' | 'plans63'
 const VIEW_KEY = 'cosmic:observatory-view'
-const readView = (): ObservatoryView => { try { const v = localStorage.getItem(VIEW_KEY); return v === 'stats' || v === 'growth' || v === 'system' || v === 'xomni' || v === 'business' || v === 'voidplans' || v === 'starbusiness' || v === 'plans63' ? v : 'people' } catch { return 'people' } }
+const readView = (): ObservatoryView => {
+  try {
+    const v = localStorage.getItem(VIEW_KEY)
+    return v === 'stats' || v === 'growth' || v === 'system' || v === 'xomni' || v === 'business' || v === 'voidplans' || v === 'starbusiness' || v === 'plans63' ? v : 'people'
+  } catch {
+    return 'people'
+  }
+}
 
 /** Which Observatory page is chosen. People (and Voids Plans, its own separate copy) is the one that shows Home, working spaces, profiles and cards. Remembered between starts. */
 export const useObservatory = create<{ view: ObservatoryView; setView: (v: ObservatoryView) => void }>((set) => ({
   view: readView(),
-  setView: (view) => { try { localStorage.setItem(VIEW_KEY, view) } catch { /* the choice then lasts for this run only */ } set({ view }) }
+  setView: (view) => {
+    try {
+      localStorage.setItem(VIEW_KEY, view)
+    } catch {
+      /* the choice then lasts for this run only */
+    }
+    set({ view })
+  }
 }))
 
-/** True when a person can live on the chosen planet (the data says so). */
-export const useCanLive = (): boolean => lifeOf(useCosmos((s) => s.path.planet)).possible
+/** True when a person can live on the chosen planet/celestial body (built-in or custom L6). */
+export const useCanLive = (): boolean => {
+  const { system, planet } = useCosmos((s) => s.path)
+  const entities = useCelestialStore((s) => s.entities)
+  if (!planet) return false
+  const builtIn = lifeOf(planet)
+  if (builtIn.possible) return true
+  const custom = getMergedCelestials(system, entities).find((c) => c.id === planet && c.isCustom)
+  return Boolean(custom?.life?.possible)
+}
 
 /** True when Home, working spaces, profiles and cards are shown: Planet People is chosen, life is possible on the planet and a person lives there. */
 export function useShowsPeople(): boolean {
@@ -53,14 +122,19 @@ export function useShowsPeople(): boolean {
 export function useHomeView(): boolean {
   const shows = useShowsPeople()
   const mode = useNavMode((s) => s.mode)
-  const profileHome = useObservatory((s) => s.view === 'voidplans') // Home in Voids Plans is the person's Profile Home card, drawn with the full card screen
+  const profileHome = useObservatory((s) => s.view === 'voidplans')
   return !shows || (mode === 'home' && !profileHome)
 }
 
 /** The title of the start tab in the Home view: Create account when a new person is expected, Home where people live, Coming soon anywhere else. */
 export function homeTabTitle(): string {
-  const { planet } = useCosmos.getState().path
-  if (!lifeOf(planet).possible) return 'Coming soon'
+  const { system, planet } = useCosmos.getState().path
+  const entities = useCelestialStore.getState().entities
+  const builtIn = lifeOf(planet).possible
+  const custom = getMergedCelestials(system, entities).find((c) => c.id === planet && c.isCustom)?.life?.possible
+  if (!builtIn && !custom) return 'Coming soon'
   const { people, activeId } = usePeople.getState()
-  return people.some((p) => p.id === activeId && p.planetId === planet) || !['people', 'voidplans'].includes(useObservatory.getState().view) ? 'Home' : 'Create account'
+  return people.some((p) => p.id === activeId && p.planetId === planet) || !['people', 'voidplans'].includes(useObservatory.getState().view)
+    ? 'Home'
+    : 'Create account'
 }

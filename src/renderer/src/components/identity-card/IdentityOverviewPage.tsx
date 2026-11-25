@@ -8,6 +8,7 @@ import { card, muted } from '../smart-ai/person/ui'
 export function IdentityOverviewPage({
   personName,
   planetId,
+  isVoidPlans = false,
   workspaceCount,
   companyCount,
   profileCount,
@@ -15,6 +16,7 @@ export function IdentityOverviewPage({
 }: {
   personName: string
   planetId: string
+  isVoidPlans?: boolean
   workspaceCount: number
   companyCount: number
   profileCount: number
@@ -22,12 +24,13 @@ export function IdentityOverviewPage({
 }): React.JSX.Element {
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
+  const worldLabel = isVoidPlans ? 'Void Plans Identity' : 'Earthly Being Identity'
 
   return (
     <div data-testid="identity-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
       <header style={{ ...card, background: 'linear-gradient(135deg, rgba(139,92,246,0.18), rgba(15,23,42,0.9))', border: '1px solid rgba(139,92,246,0.38)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🪐 {personName} · Identity Card</h1>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>{isVoidPlans ? '◉' : '🪐'} {worldLabel}: {personName}</h1>
           <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
             Planet: <strong>{planetId}</strong> · Central hub for Home, all Working Spaces, User Companies & Observer Xomni.
           </p>

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards, useCompaniesList } from '../../lib/card-data'
-import { useCosmos } from '../../lib/cosmos'
+import { useCosmos, useObservatory } from '../../lib/cosmos'
 import { usePersonOn } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
@@ -17,6 +17,7 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
   const storeTab = useSpecialCardUi((s) => s.activeTab)
   const activeTab = overrideTab ?? storeTab
   const planet = useCosmos((s) => s.path.planet)
+  const isVoidPlans = useObservatory((s) => s.view) === 'voidplans'
   const person = usePersonOn(planet)
   const { workspaces, userCompanies } = useCompaniesList()
   const profiles = useProfileStore((s) => s.profiles)
@@ -46,8 +47,9 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
   return (
     <section className="ws-content is-bare" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       <IdentityOverviewPage
-        personName={person?.name ?? 'Ashutosh'}
+        personName={person?.name ?? 'Identity'}
         planetId={planet}
+        isVoidPlans={isVoidPlans}
         workspaceCount={workspaces.length}
         companyCount={userCompanies.length}
         profileCount={profiles.length}

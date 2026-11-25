@@ -1,8 +1,15 @@
 import React, { useState } from 'react'
-import { armsOf, galaxies, planetsOf, systemsOf } from '../../../../shared/cosmos'
+import {
+  getMergedArms,
+  getMergedCelestials,
+  getMergedGalaxies,
+  getMergedSystems,
+  getMergedVoids,
+  useCelestialStore
+} from '../../lib/celestial-store'
 import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { VOIDS, useVoidUi } from '../../lib/void-ui'
+import { useVoidUi } from '../../lib/void-ui'
 import { rowsForCosmosLevel } from './cosmos-pages'
 
 const groupBtnStyle: React.CSSProperties = {
@@ -23,7 +30,7 @@ const groupBtnStyle: React.CSSProperties = {
   textAlign: 'left'
 }
 
-/** Collapsible sidebar rows for Void, Galaxy, Spiral Arm, and Solar/Star System Cards. */
+/** Collapsible sidebar rows for Void, Galaxy, Spiral Arm, and Star System Cards (L1–L5). */
 export function CosmosCardRows(): React.JSX.Element {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const level = useSpecialCardUi((s) => s.cosmosLevel)
@@ -32,24 +39,33 @@ export function CosmosCardRows(): React.JSX.Element {
   const openCosmos = useSpecialCardUi((s) => s.openCosmosCard)
   const openPlanet = useSpecialCardUi((s) => s.openPlanetCard)
   const { path, pick } = useCosmos()
+  const voidCurrent = useVoidUi((s) => s.current)
   const pickVoid = useVoidUi((s) => s.pick)
+  const entities = useCelestialStore((s) => s.entities)
+
+  const voids = getMergedVoids(entities)
+  const galaxiesList = getMergedGalaxies(voidCurrent, entities)
+  const armsList = getMergedArms(path.galaxy, entities)
+  const systemsList = getMergedSystems(path.arm, entities)
+  const celestialsList = getMergedCelestials(path.system, entities)
 
   const children =
     level === 'void'
-      ? VOIDS.map((v) => ({ id: v.id, name: v.name, icon: '◉', next: 'void_instance' as const, ready: v.ready }))
+      ? voids.map((v) => ({ id: v.id, name: v.name, icon: '◉', next: 'void_instance' as const, ready: v.ready }))
       : level === 'void_instance'
-        ? galaxies().map((g) => ({ id: g.id, name: g.name, icon: g.icon ?? '🌌', next: 'galaxy' as const, ready: true }))
+        ? galaxiesList.map((g) => ({ id: g.id, name: g.name, icon: g.icon ?? '🌌', next: 'galaxy' as const, ready: true }))
         : level === 'galaxy'
-          ? armsOf(path.galaxy).map((a) => ({ id: a.id, name: a.name, icon: a.icon ?? '🌀', next: 'arm' as const, ready: true }))
+          ? armsList.map((a) => ({ id: a.id, name: a.name, icon: a.icon ?? '🌀', next: 'arm' as const, ready: true }))
           : level === 'arm'
-            ? systemsOf(path.arm).map((s) => ({ id: s.id, name: s.name, icon: s.icon ?? '⭐', next: 'system' as const, ready: true }))
-            : planetsOf(path.system).map((p) => ({ id: p.id, name: p.name, icon: p.icon ?? '🪐', next: 'planet' as const, ready: true }))
+            ? systemsList.map((s) => ({ id: s.id, name: s.name, icon: s.icon ?? '⭐', next: 'system' as const, ready: true }))
+            : celestialsList.map((p) => ({ id: p.id, name: p.name, icon: p.icon ?? '🪐', next: 'planet' as const, ready: true }))
 
-  const childTitle = level === 'void' ? 'Voids' : level === 'void_instance' ? 'Galaxies' : level === 'galaxy' ? 'Spiral Arms' : level === 'arm' ? 'Star Systems' : 'Planets'
-  const galaxyName = galaxies().find((g) => g.id === path.galaxy)?.name ?? 'Milky Way'
-  const armName = armsOf(path.galaxy).find((a) => a.id === path.arm)?.name ?? 'Orion Arm'
-  const systemName = systemsOf(path.arm).find((s) => s.id === path.system)?.name ?? 'Solar System'
-  const entityName = level === 'galaxy' ? galaxyName : level === 'arm' ? armName : systemName
+  const childTitle = level === 'void' ? 'Voids' : level === 'void_instance' ? 'Galaxies' : level === 'galaxy' ? 'Spiral Arms' : level === 'arm' ? 'Star Systems' : 'Celestial Bodies'
+  const voidName = voids.find((v) => v.id === voidCurrent)?.name ?? 'Void 01'
+  const galaxyName = galaxiesList.find((g) => g.id === path.galaxy)?.name ?? 'Galaxy'
+  const armName = armsList.find((a) => a.id === path.arm)?.name ?? 'Spiral Arm'
+  const systemName = systemsList.find((s) => s.id === path.system)?.name ?? 'Star System'
+  const entityName = level === 'void_instance' ? voidName : level === 'galaxy' ? galaxyName : level === 'arm' ? armName : systemName
   const rows = rowsForCosmosLevel(level, entityName)
   const groups = [...new Set(rows.map((r) => r.group))]
   const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
@@ -104,7 +120,7 @@ export function CosmosCardRows(): React.JSX.Element {
                     pick('planet', c.id)
                     openPlanet('dashboard')
                   } else if (c.next === 'void_instance') {
-                    pickVoid(c.id)
+                    pickVoid(c.id, true)
                     openCosmos('void_instance', 'overview')
                   } else {
                     pick(c.next, c.id)

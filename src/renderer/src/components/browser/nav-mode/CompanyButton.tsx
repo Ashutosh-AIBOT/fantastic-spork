@@ -22,7 +22,7 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onCre
     [profiles, current]
   )
   return (
-    <Dropdown testId="company-btn" ariaLabel={`${noun} selector`} title="Workspace Card and Profiles" infoLevel={7} icon="🏢" label={current?.name ?? `No ${noun.toLowerCase()}`} active={Boolean(current)}
+    <Dropdown testId="company-btn" ariaLabel={`${noun} selector`} title="Workspace Card and Profiles" infoLevel={8} icon="🏢" label={current?.name ?? `No ${noun.toLowerCase()}`} active={Boolean(current)}
       after={creating && onCreateCompany ? <NewWorkspaceWindow noun={noun} onCreate={onCreateCompany} onClose={() => setCreating(false)} /> : null}>
       {(close) => (
         <>

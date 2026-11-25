@@ -8,13 +8,11 @@ import { ProfileSidebar } from '../components/ProfileSidebar'
 import { WorkspaceCardRows } from '../components/workspace-card'
 import { IdentityCardRows } from '../components/identity-card'
 import { PlanetCardRows } from '../components/planet-card'
-import { PLACE_META, PlaceCardRows } from '../components/place-card'
+import { PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
-import { isProfileHomeId } from '../../../shared/profile-home'
-import { armsOf, galaxies, systemsOf } from '../../../shared/cosmos'
-import { useCosmos } from '../lib/cosmos'
-import { usePersonOn } from '../lib/people'
+import { ProfileCardRows } from '../components/profile-card'
 import { useSpecialCardUi } from '../lib/special-card-ui'
+import { useSidebarTitle } from './sidebar-title'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
 import { XomniLogo } from '../components/XomniLogo'
@@ -114,37 +112,7 @@ export function SidebarContainer({
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const selectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
-  const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
-  const placeId = useSpecialCardUi((s) => s.placeId)
-  const cosmosPath = useCosmos((s) => s.path)
-  const personName = usePersonOn(cosmosPath.planet)?.name ?? 'Identity'
-  const galaxyName = galaxies().find((g) => g.id === cosmosPath.galaxy)?.name ?? 'Milky Way'
-  const armName = armsOf(cosmosPath.galaxy).find((a) => a.id === cosmosPath.arm)?.name ?? 'Orion Arm'
-  const systemName = systemsOf(cosmosPath.arm).find((s) => s.id === cosmosPath.system)?.name ?? 'Solar System'
-  const sidebarTitle =
-    specialKind === 'cosmos'
-      ? cosmosLevel === 'void'
-        ? 'The Void'
-        : cosmosLevel === 'void_instance'
-          ? 'Void 01'
-          : cosmosLevel === 'galaxy'
-            ? `Galaxy Card: ${galaxyName}`
-            : cosmosLevel === 'arm'
-              ? `Spiral Arm Card: ${armName}`
-              : systemName === 'Solar System'
-                ? 'Solar System Card'
-                : `Star System Card: ${systemName}`
-      : specialKind === 'planet'
-        ? 'Planet'
-        : specialKind === 'place'
-          ? (PLACE_META.find((p) => p.id === placeId)?.name ?? 'Earth')
-          : specialKind === 'identity'
-            ? `Earthly Being Identity: ${personName}`
-            : specialKind === 'workspace'
-              ? 'Working Space'
-              : isProfileHomeId(selectedCardId)
-                ? 'Profile Home Card'
-                : 'Projects & Workspaces'
+  const sidebarTitle = useSidebarTitle(selectedCardId)
   return (
     <>
       <div
@@ -177,7 +145,7 @@ export function SidebarContainer({
               </div>
             </div>
             <div className="sidebar-panel-body">
-              {specialKind === 'workspace' ? <WorkspaceCardRows /> : specialKind === 'identity' ? <IdentityCardRows /> : specialKind === 'planet' ? <PlanetCardRows /> : specialKind === 'place' ? <PlaceCardRows /> : specialKind === 'cosmos' ? <CosmosCardRows /> : (
+              {specialKind === 'workspace' ? <WorkspaceCardRows /> : specialKind === 'identity' ? <IdentityCardRows /> : specialKind === 'planet' ? <PlanetCardRows /> : specialKind === 'place' ? <PlaceCardRows /> : specialKind === 'cosmos' ? <CosmosCardRows /> : specialKind === 'profile' ? <ProfileCardRows /> : (
               <ProfileSidebar
                 dashboardSlot={<DashboardRail />}
                 profiles={companyProfiles}

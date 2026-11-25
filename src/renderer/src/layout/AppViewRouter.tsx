@@ -21,6 +21,7 @@ import { IdentityCardContent } from '../components/identity-card'
 import { PlanetCardContent } from '../components/planet-card'
 import { PlaceCardContent } from '../components/place-card'
 import { CosmosCardContent } from '../components/cosmos-card'
+import { ProfileCardContent } from '../components/profile-card'
 import { SmartAiContent } from '../components/smart-ai/SmartAiContent'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
@@ -118,6 +119,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         <PlaceCardContent />
       ) : specialKind === 'cosmos' ? (
         <CosmosCardContent />
+      ) : specialKind === 'profile' ? (
+        <ProfileCardContent activeProfile={activeProfile} />
       ) : isProfileHome && cosmicSelectedCardId ? (
         <SmartAiContent
           project={

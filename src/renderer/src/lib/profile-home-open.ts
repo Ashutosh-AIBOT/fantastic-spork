@@ -3,6 +3,7 @@ import { lifeOf } from '../../../shared/cosmos'
 import { personById } from '../../../voidsplan'
 import { isProfileHomeId, profileHomeCardId, profileHomeIdForProfile } from '../../../shared/profile-home'
 import { useDashboardStore } from '../hooks/useDashboard'
+import { useProfileStore } from '../hooks/useProfiles'
 import { useActiveCompanyId } from './active-company'
 import { useAgentPages } from './agent-pages'
 import { useCosmos, useObservatory, useShowsPeople } from './cosmos'
@@ -92,26 +93,34 @@ export async function openProfileHomeCardOnly(targetSlug?: string): Promise<void
   setTimeout(() => useOpenCard.getState().open(cardId), 0)
 }
 
-/** Opens the Profile Home card atomically, ensuring the world is void-plans and snapshot is loaded. */
+/** Opens the active person/profile's Profile Home card in the current world (without hijacking Earthly Being into Void Plans). */
 export async function openProfileHome(targetSlug?: string): Promise<void> {
   const cosmos = useCosmos.getState()
   if (!lifeOf(cosmos.path.planet).possible) cosmos.goHome()
-  const planet = useCosmos.getState().path.planet
-  const person = usePeople.getState().people.find((p) => p.id === usePeople.getState().activeId && p.planetId === planet)
-  const slug = targetSlug || resolveHomeSlug(person)
-  const cardId = profileHomeCardId(slug)
-  await switchTo({ mode: 'home', view: 'voidplans' })
-  const hasCard = useDashboardStore.getState().snapshot?.projects.some((p) => p.project.id === cardId)
-  if (!hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
-    await useDashboardStore.getState().loadSnapshot().catch(() => undefined)
+  const view = useObservatory.getState().view
+  if (view === 'voidplans') {
+    const planet = useCosmos.getState().path.planet
+    const person = usePeople.getState().people.find((p) => p.id === usePeople.getState().activeId && p.planetId === planet)
+    const slug = targetSlug || resolveHomeSlug(person)
+    const cardId = profileHomeCardId(slug)
+    await switchTo({ mode: 'home', view: 'voidplans' })
+    const hasCard = useDashboardStore.getState().snapshot?.projects.some((p) => p.project.id === cardId)
+    if (!hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
+      await useDashboardStore.getState().loadSnapshot().catch(() => undefined)
+    }
+    useOpenCard.getState().open(cardId)
+    useDashboardStore.getState().setCosmicNavigation('all', cardId)
+    useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
+    return
   }
-  useOpenCard.getState().open(cardId)
-  useDashboardStore.getState().setCosmicNavigation('all', cardId)
-  useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
+  const { profiles, activeProfileId } = useProfileStore.getState()
+  const activeProfile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0] ?? null
+  await openProfileHomeForProfile(activeProfile)
 }
 
 /**
  * Home in Voids Plans is the person's Profile Home card: choosing Home opens it (with the full card screen: tabs, thin bar, sidebars); leaving Home closes it, so it never stays open in Working Space.
+ * In Earthly Being, Home stays in Earthly Being (`view === 'people'`) without switching worlds.
  * Mount once, in the top bar.
  */
 export function useProfileHomeOpen(): void {
@@ -136,8 +145,7 @@ export function useProfileHomeOpen(): void {
         useCosmos.getState().goHome()
         return
       }
-      if (view !== 'voidplans' || (ready && world !== 'void-plans')) {
-        void switchTo({ view: 'voidplans' })
+      if (view !== 'voidplans') {
         return
       }
       if (ready && world === 'void-plans' && !hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {

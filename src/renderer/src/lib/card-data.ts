@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Company } from '../../../shared/company-contract'
 import { useDashboardStore } from '../hooks/useDashboard'
+import { usePeople } from './people'
+import { useWorld } from './world'
 
 const EMPTY_ITEMS: never[] = []
 
@@ -29,6 +31,9 @@ export function useCompaniesList(): {
   userCompanies: Company[]
 } {
   const [companies, setCompanies] = useState<Company[]>([])
+  const world = useWorld((s) => s.world)
+  const epoch = useWorld((s) => s.epoch)
+  const activePersonId = usePeople((s) => s.activeId)
 
   useEffect(() => {
     let cancelled = false
@@ -41,7 +46,7 @@ export function useCompaniesList(): {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [world, epoch, activePersonId])
 
   const workspaces = useMemo(() => companies.filter((c) => !c.id.startsWith('vp-mc-')), [companies])
   const userCompanies = useMemo(() => companies.filter((c) => c.id.startsWith('vp-mc-')), [companies])

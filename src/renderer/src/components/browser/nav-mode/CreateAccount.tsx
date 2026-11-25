@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { lifeOf, planetsOf } from '../../../../../shared/cosmos'
+import { lifeOf } from '../../../../../shared/cosmos'
+import { getMergedCelestials, useCelestialStore } from '../../../lib/celestial-store'
 import { useCosmos } from '../../../lib/cosmos'
 import { usePeople } from '../../../lib/people'
 import { COUNTRIES, flagOf } from '../../../../../shared/countries'
@@ -10,12 +11,18 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
   const { system, planet } = useCosmos((s) => s.path)
   const goHome = useCosmos((s) => s.goHome)
   const create = usePeople((s) => s.create)
+  const entities = useCelestialStore((s) => s.entities)
   const [name, setName] = useState('')
   const [country, setCountry] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const place = planetsOf(system).find((p) => p.id === planet)
-  const life = lifeOf(planet)
+  const place = getMergedCelestials(system, entities).find((p) => p.id === planet)
+  const builtInLife = lifeOf(planet)
+  const life = builtInLife.possible
+    ? builtInLife
+    : place?.isCustom && place.life
+      ? place.life
+      : builtInLife
   const submit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     setBusy(true)
