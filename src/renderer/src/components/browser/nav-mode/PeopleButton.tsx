@@ -23,10 +23,18 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
   const specialPlace = useSpecialCardUi((s) => s.placeId)
   const everyone = usePeople((s) => s.people)
   const here = useMemo(() => everyone.filter((p) => p.planetId === planet), [everyone, planet])
+  const voidsIds = useMemo(() => new Set<string>(VOIDS_PEOPLE.map((v) => v.id)), [])
+  const visiblePeople = useMemo(
+    () => (obsView === 'voidplans' ? here : here.filter((p) => !voidsIds.has(p.id))),
+    [obsView, here, voidsIds]
+  )
   const setActive = usePeople((s) => s.setActive)
   const active = usePersonOn(planet)
   const [creating, setCreating] = useState(false)
-  const others = useMemo(() => VOIDS_PEOPLE.filter((v) => !here.some((p) => p.id === v.id)), [here]) // the hand-written people of Voids Plans, shown by name wherever you are
+  const others = useMemo(
+    () => (obsView === 'voidplans' ? VOIDS_PEOPLE.filter((v) => !here.some((p) => p.id === v.id)) : []),
+    [obsView, here]
+  )
   /** Opens a Voids Plans person: the world switches to Voids Plans, that person is chosen and their Smart AI card opens. */
   const openVoidsPerson = (v: (typeof VOIDS_PEOPLE)[number]): void => { void (async () => { await switchTo({ view: 'voidplans' }); await usePeople.getState().reload(); await setActive(v.id); useOpenCard.getState().open(profileHomeCardId(v.slug)) })() }
   return (
@@ -48,7 +56,7 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
             {placeLabel}
           </DropdownItem>
           <div className="cosmic-navbar-dropdown-header">People</div>
-          {here.map((p) => (
+          {visiblePeople.map((p) => (
             <DropdownItem key={p.id} selected={p.id === active?.id} onSelect={() => { useCosmosInfo.getState().close(); void setActive(p.id); close() }}>👤 {p.name}{p.country ? ` ${flagOf(p.country)}` : ''}</DropdownItem>
           ))}
           {others.length ? <div className="cosmic-navbar-dropdown-header" data-testid="people-voids-header">Voids Plans</div> : null}
