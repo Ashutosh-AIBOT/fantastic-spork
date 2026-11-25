@@ -10,7 +10,7 @@ import { CompanyButton, CosmosPath, PinNavButton } from '../nav-mode'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useHomeView, useObservatory } from '../../../lib/cosmos'
-import { CardDropdown } from './CardDropdown'
+import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useSetupNav } from '../../welcome'
 import { useInfoClass } from '../../../lib/cosmos-info'
 import { useNavPin } from '../../../lib/nav-pin'
@@ -27,9 +27,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const setup = useSetupNav(companies, profiles)
   const infoClass = useInfoClass()
   const specialKind = activeProfile ? profileKind(activeProfile) : null
-  /** An Observer or Global profile has one entry in the card dropdown: the profile itself. */
-  const special = specialKind === 'observer' || specialKind === 'global'
-  const specialName = activeProfile ? activeProfile.customName || activeProfile.displayName : ''
   const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id) && cardInCountry(countries, p.id))
   const displayProfile = activeProfile && specialKind !== 'observer' ? activeProfile : null
   const profileCards = visibleCards.filter((p) => !displayProfile || p.profileId === displayProfile.id)
@@ -118,6 +115,20 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                   ) : (
                     <div className="cosmic-navbar-dropdown-empty">No project cards yet.</div>
                   )}
+                  {!system && (
+                    <button
+                      type="button"
+                      className="cosmic-navbar-dropdown-item cosmic-navbar-add-card"
+                      data-testid="profile-dropdown-add-card"
+                      role="menuitem"
+                      onClick={() => {
+                        setProfileDropdownOpen(false)
+                        useCreateCardUi.getState().open('freelance')
+                      }}
+                    >
+                      <span>➕ Add card</span>
+                    </button>
+                  )}
                   {c.onOpenAddProfile && !system ? (
                     <div className="cosmic-navbar-dropdown-footer">
                       <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="profile-add-btn" role="menuitem" onClick={() => { setProfileDropdownOpen(false); c.onOpenAddProfile?.() }}>
@@ -129,7 +140,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               )}
             </div>
     
-            {!setup && <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />}
             </>)}
           </div>
     
