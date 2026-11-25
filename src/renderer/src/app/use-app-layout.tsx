@@ -8,11 +8,21 @@ import { pickControlProject } from '../layout/platform-control'
 import { useActivePlatformControl } from '../layout/suite-controls'
 import { useTopbarMenuStore } from '../lib/topbar-menu-store'
 import { useCreateCardUi } from '../lib/create-card-ui'
+import { useSpecialCardUi } from '../lib/special-card-ui'
 
 import type { AppStateA } from './use-app-state'
 
+/** Returns true only for card tabs backed by a native WebContentsView embed (not React pages like dashboard, xomni, or c:page:*). */
+export function isCardEmbedTab(tab: string | null | undefined): boolean {
+  if (!tab) return false
+  if (tab === 'slack' || tab === 'teams' || tab === 'whatsapp') return true
+  if (tab.startsWith('c:preset:') || tab.startsWith('c:link:')) return true
+  return tab.startsWith('c:slack') || tab.startsWith('c:teams') || tab.startsWith('c:whatsapp')
+}
+
 export function useAppLayout(a: AppStateA) {
   const createCardOpen = useCreateCardUi((s) => s.type !== null)
+  const hasSpecialCard = useSpecialCardUi((s) => s.activeKind !== null)
   const { profiles, activeProfileId, activeAppId, email, setEmail, localAuthPhase, setLocalAuthPhase, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, setUnifiedSettingsTab, platformSettings, newProfileModalOpen, setNewProfileModalOpen, setInitialNewProfileEmail, accountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, settings, setSettings, locked, adminAuthenticated, showOnboarding, splitSecondary, companies, setCompanies, activeCompany, setActiveCompany, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, showAgentPromptHub, showAgentWorkingHub, tabObservabilityOpen, activeHub, setActiveHub, apiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, showToast, setToast, browserAuthBusy, snapshot, basicActiveTab, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject } = a
   const {
     setSidebarCollapsed,
@@ -138,6 +148,7 @@ export function useAppLayout(a: AppStateA) {
     links: profiles.find((p) => p.id === activeProfileId)?.customLinks })
 
   const showEmbed = Boolean(
+    !hasSpecialCard &&
     !showObserverView &&
     !showDashboard &&
     !showCosmicCard &&
@@ -181,7 +192,10 @@ export function useAppLayout(a: AppStateA) {
     } else {
       const shouldBeVisible = Boolean(
         adminAuthenticated &&
+        !hasSpecialCard &&
         !isNewTab &&
+        !showObserverView &&
+        !showCosmicCard &&
         !showCompanyObservability &&
         !showDashboardSettingsHub &&
         !activeHub &&
@@ -189,16 +203,21 @@ export function useAppLayout(a: AppStateA) {
         !browserAuthBusy &&
         !locked &&
         ((topbarMode === 'browser' && activeCustomLinkId) ||
-         (topbarMode === 'card' && (basicActiveTab === 'slack' || basicActiveTab === 'teams' || basicActiveTab === 'whatsapp' || basicActiveTab?.startsWith('c:'))))
+         (topbarMode === 'card' && isCardEmbedTab(basicActiveTab)))
       )
       if (shouldBeVisible) {
         void window.api?.profiles?.setEmbedVisible?.(true)
+      } else {
+        void window.api?.profiles?.setEmbedVisible?.(false)
       }
     }
   }, [
     isAnyOverlayModalOpen,
     adminAuthenticated,
+    hasSpecialCard,
     isNewTab,
+    showObserverView,
+    showCosmicCard,
     showCompanyObservability,
     showDashboardSettingsHub,
     activeHub,

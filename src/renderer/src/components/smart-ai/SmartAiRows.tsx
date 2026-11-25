@@ -189,6 +189,9 @@ export function SmartAiRows({
                         onClick={() => {
                           if (r.kind === 'tab') {
                             void window.api?.profiles?.setEmbedVisible?.(true)
+                          } else {
+                            void window.api?.profiles?.setEmbedVisible?.(false)
+                            void window.api?.profiles?.clearCardSlackEmbed?.()
                           }
                           onSelect(projectId, key)
                         }}

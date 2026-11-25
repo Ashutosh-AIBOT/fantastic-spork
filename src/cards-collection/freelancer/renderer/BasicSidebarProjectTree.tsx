@@ -124,7 +124,7 @@ export function BasicSidebarProjectTree({
   }
 
   const handleSelectTab = (projectId: string, tab: string): void => {
-    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:')) {
+    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:') || tab.startsWith('c:page:')) {
       void window.api?.profiles?.setEmbedVisible?.(false)
       void window.api?.profiles?.clearCardSlackEmbed?.()
     } else {

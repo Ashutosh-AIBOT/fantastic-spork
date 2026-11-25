@@ -10,6 +10,7 @@ import { COSMOS_ROWS, COSMOS_LEVEL_META, rowsForCosmosLevel, CosmosCardContent, 
 import { ProfileCardRows } from '../../src/renderer/src/components/profile-card'
 import { CardXomniView } from '../../src/renderer/src/components/cards/CardShell'
 import { LiveAgentTabView } from '../../src/renderer/src/components/cards/LiveAgentTabView'
+import { isCardEmbedTab } from '../../src/renderer/src/app/use-app-layout'
 import { layoutItemsFor } from '../../src/shared/base-app-presets'
 
 describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
@@ -144,5 +145,20 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     expect(projectTabs).toContain('hermes')
     expect(projectTabs).toContain('paperclip')
     expect(projectTabs).toContain('openclaw')
+  })
+
+  it('distinguishes native embed tabs from React pages and unmounts live agent tabs when switching to About', () => {
+    for (const tab of ['slack', 'teams', 'whatsapp', 'c:preset:openclaw', 'c:preset:hermes', 'c:preset:paperclip', 'c:link:custom-1']) {
+      expect(isCardEmbedTab(tab)).toBe(true)
+    }
+    for (const page of [null, undefined, 'dashboard', 'xomni', 'about', 'overview', 'c:page:about', 'c:page:targets', 'smart:overview']) {
+      expect(isCardEmbedTab(page)).toBe(false)
+    }
+
+    const { rerender } = render(<CosmosCardContent overrideLevel="void" overrideTab="openclaw" />)
+    expect(screen.getByTestId('live-agent-tab-openclaw')).toBeTruthy()
+    rerender(<CosmosCardContent overrideLevel="void" overrideTab="about" />)
+    expect(screen.queryByTestId('live-agent-tab-openclaw')).toBeNull()
+    expect(screen.getByTestId('cosmos-card-void')).toBeTruthy()
   })
 })
