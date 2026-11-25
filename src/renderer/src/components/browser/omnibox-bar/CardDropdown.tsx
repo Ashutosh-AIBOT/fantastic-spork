@@ -9,6 +9,7 @@ import { useObservatory } from '../../../lib/cosmos'
 import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 import { cardLabel } from '../../../../../shared/card-label'
+import { isProfileHomeCard, isProfileHomeId } from '../../../../../shared/profile-home'
 
 export interface CardDropdownProps {
   c: OmniboxBarCtx
@@ -27,6 +28,8 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
   const activeProfile = useProfileStore((s) => s.profiles.find((p) => p.id === s.activeProfileId))
   const profileName = activeProfile ? (activeProfile.customName || activeProfile.displayName) : 'Profile'
   const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef } = c
+  const projectCards = visibleCards.filter((p) => !isProfileHomeId(p.id) && !isProfileHomeCard(p))
+  const isProfileHomeActive = isProfileHomeId(activeProjectId)
   return (
     <div className="cosmic-navbar-selector-container" ref={cardDropdownRef}>
       <button
@@ -47,7 +50,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
           {activeProfile ? (
             <button
               type="button"
-              className="cosmic-navbar-dropdown-item"
+              className={`cosmic-navbar-dropdown-item ${isProfileHomeActive ? 'is-selected' : ''}`}
               data-testid="card-dropdown-profile-card"
               role="menuitem"
               onClick={() => {
@@ -55,7 +58,8 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
                 void openProfileHomeCardOnly(resolveHomeSlug({ name: profileName }))
               }}
             >
-              <span>🏠 Profile Home Card: {profileName}</span>
+              <span>🏠 Profile Home</span>
+              {isProfileHomeActive && <span className="cosmic-navbar-check">✓</span>}
             </button>
           ) : null}
           {special ? (
@@ -63,10 +67,10 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
               <span>{specialKind === 'observer' ? '🔭' : '👤'} {specialName}</span>
               <span className="cosmic-navbar-check">✓</span>
             </button>
-          ) : visibleCards.length === 0 ? (
+          ) : projectCards.length === 0 ? (
             <div className="cosmic-navbar-dropdown-empty">{domainFiltered ? 'No cards in this domain' : 'No project cards available'}</div>
           ) : (
-            groupCardsByType(visibleCards).map((section) => (
+            groupCardsByType(projectCards).map((section) => (
               <div key={section.typeId} className="cosmic-navbar-card-section" data-testid={`card-section-${section.typeId}`}>
                 <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Cards · {section.label} ({section.items.length})</span></div>
                 {section.items.map((p) => {

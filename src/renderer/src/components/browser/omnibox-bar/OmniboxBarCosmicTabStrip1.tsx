@@ -2,6 +2,7 @@ import React, { useRef } from 'react'
 import { cardsOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardLabel } from '../../../../../shared/card-label'
+import { isProfileHomeCard, isProfileHomeId } from '../../../../../shared/profile-home'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useAgentPages } from '../../../lib/agent-pages'
 import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
@@ -29,7 +30,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const specialKind = activeProfile ? profileKind(activeProfile) : null
   const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id) && cardInCountry(countries, p.id))
   const displayProfile = activeProfile && specialKind !== 'observer' ? activeProfile : null
-  const profileCards = visibleCards.filter((p) => !displayProfile || p.profileId === displayProfile.id)
+  const profileCards = visibleCards.filter((p) => !isProfileHomeId(p.id) && !isProfileHomeCard(p) && (!displayProfile || p.profileId === displayProfile.id))
+  const isProfileHomeActive = isProfileHomeId(c.activeProjectId)
   return (
     <>
         <div className="cosmic-tab-strip" role="tablist">
@@ -80,7 +82,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                   {displayProfile && (
                     <button
                       type="button"
-                      className="cosmic-navbar-dropdown-item"
+                      className={`cosmic-navbar-dropdown-item ${isProfileHomeActive ? 'is-selected' : ''}`}
                       data-testid="profile-dropdown-profile-card"
                       onClick={() => {
                         setProfileDropdownOpen(false)
@@ -88,7 +90,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       }}
                       role="menuitem"
                     >
-                      <span>🏠 Profile Home Card: {displayProfile.customName || displayProfile.displayName}</span>
+                      <span>🏠 Profile Home</span>
+                      {isProfileHomeActive && <span className="cosmic-navbar-check">✓</span>}
                     </button>
                   )}
                   {profileCards.length > 0 ? (

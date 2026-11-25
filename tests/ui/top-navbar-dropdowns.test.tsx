@@ -193,4 +193,37 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByRole('menu')).toBeNull()
   })
+
+  it('shows Profile Home button at top of profile dropdown without duplicating it under Project Cards', () => {
+    const profileHomeProject: DashboardProject = {
+      id: 'vp-ashutosh-card-profilehome',
+      name: 'Profile Home (Ashutosh)',
+      clientName: 'Ashutosh',
+      profileId: 'prof-1',
+      teamId: 'team-home',
+      appId: 'slack',
+      tokenSource: 'oauth',
+      monitors: [],
+      cardType: 'smart_ai',
+      createdAt: ''
+    }
+    render(
+      <OmniboxBar
+        {...baseProps}
+        activeProjectId="vp-ashutosh-card-profilehome"
+        activeProjectName="Profile Home (Ashutosh)"
+        allProjects={[...mockProjects, profileHomeProject]}
+      />
+    )
+    fireEvent.click(screen.getByRole('button', { name: /profile selector/i }))
+
+    const topBtn = screen.getByTestId('profile-dropdown-profile-card')
+    expect(topBtn.textContent).toContain('🏠 Profile Home')
+    expect(topBtn.textContent).toContain('✓')
+    expect(topBtn.className).toContain('is-selected')
+
+    const projectCardsSection = screen.getByTestId('profile-dropdown-project-cards')
+    expect(projectCardsSection.textContent).toContain('Project Cards (2)')
+    expect(projectCardsSection.textContent).not.toContain('Profile Home (Ashutosh)')
+  })
 })
