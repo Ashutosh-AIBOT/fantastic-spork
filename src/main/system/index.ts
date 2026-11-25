@@ -7,6 +7,7 @@ import { log } from '../logging'
 import { boardIds, COMPANIES_IDS, DOMAINS_LORD_IDS as DOMAINS_IDS, LEADERS_IDS, seedSystemUsers, type SystemStores } from './seed'
 import { VOID_PLANS_CARDS, VOID_PLANS_COMPANIES, VOID_PLANS_PROFILES, VOID_PLANS_WORKSPACES } from '../../shared/void-plans'
 import { asSpace, asSystemUser, asWorld, personNow, setSpace, setSystemUser, setWorld } from '../world'
+import { ensureProfileHomeCardsForAll } from '../profiles/profile-home-ensure'
 import { isSystemId, setSystemActive } from './visibility'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { createSystemCards, type SystemCards } from './system-cards'
@@ -51,7 +52,7 @@ export function wireSystem(system: ReturnType<typeof createSystem> | undefined, 
   if (deps.profileStore instanceof ScopedProfileStore && deps.monitorStore instanceof ScopedMonitorStore) {
     // Voids Plans' profiles and cards (names only): after its workspaces are stored; created once, never changed after.
     const profiles = deps.profileStore; const monitor = deps.monitorStore
-    stored = stored.then(() => profiles.ensureVoidPlansProfiles(VOID_PLANS_PROFILES)).then(() => monitor.ensureVoidPlansCards(VOID_PLANS_CARDS)).catch((err) => log.warn('could not store the Voids Plans profiles and cards', { error: String(err) }))
+    stored = stored.then(() => profiles.ensureVoidPlansProfiles(VOID_PLANS_PROFILES)).then(() => monitor.ensureVoidPlansCards(VOID_PLANS_CARDS)).then(() => ensureProfileHomeCardsForAll(profiles, monitor)).catch((err) => log.warn('could not store the Voids Plans profiles and cards', { error: String(err) }))
   }
   if (system && stores.companyStore && stores.profileStore && stores.monitorStore) {
     // All the users in one call to each store (a store keeps exactly what it was last given as the system's items).

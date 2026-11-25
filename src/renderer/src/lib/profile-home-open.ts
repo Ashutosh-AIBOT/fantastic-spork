@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { lifeOf } from '../../../shared/cosmos'
 import { personById } from '../../../voidsplan'
-import { isProfileHomeId, profileHomeCardId } from '../../../shared/profile-home'
+import { isProfileHomeId, profileHomeCardId, profileHomeIdForProfile } from '../../../shared/profile-home'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useActiveCompanyId } from './active-company'
 import { useAgentPages } from './agent-pages'
@@ -31,6 +31,33 @@ export function resolveHomeSlug(person?: { id?: string; name?: string } | null):
     if (active.name.toLowerCase() === 'ashutosh') return 'ashutosh'
   }
   return 'ashutosh'
+}
+
+/** Opens the active profile's own Profile Home card right in the current world/view (never hijacking to Void Plans). */
+export async function openProfileHomeForProfile(profile?: { id?: string; customName?: string; displayName?: string; companyId?: string } | null): Promise<void> {
+  const clearOverlays = (): void => {
+    useSpecialCardUi.getState().closeSpecialCard()
+    useAgentPages.getState().close()
+    useCosmosInfo.getState().close()
+    useCountryUi.getState().close()
+    useObserverUi.getState().hide()
+  }
+  clearOverlays()
+  const store = useDashboardStore.getState()
+  if (!store.snapshot && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
+    await store.loadSnapshot().catch(() => undefined)
+  }
+  const projects = useDashboardStore.getState().snapshot?.projects ?? []
+  const byProfile = profile?.id ? projects.find((p) => p.project.cardType === 'smart_ai' && p.project.profileId === profile.id)?.project : undefined
+  const cardId = byProfile?.id ?? (profile?.id ? profileHomeIdForProfile(profile.id) : profileHomeCardId(resolveHomeSlug({ name: profile?.customName || profile?.displayName })))
+  if (byProfile?.companyId || profile?.companyId) {
+    useActiveCompanyId.setState({ id: byProfile?.companyId ?? profile?.companyId })
+  }
+  clearOverlays()
+  useDashboardStore.getState().setCosmicNavigation('all', cardId)
+  useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
+  useDashboardStore.getState().openDashboard()
+  setTimeout(() => useOpenCard.getState().open(cardId), 0)
 }
 
 /** Opens the full Profile Home card (Start, Smart AI: Xomni/Hermes/Paperclip/OpenClaw, Ways to earn, My Computer) while keeping the top bar visible. */

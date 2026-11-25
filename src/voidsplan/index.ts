@@ -6,7 +6,7 @@ import { MATEO } from './mateo'
 import { THIAGO } from './thiago'
 import { WEI } from './wei'
 import type { VoidsPerson } from './person'
-import { cardsOf, companiesOf, profilesOf, workspacesOf } from './structure'
+import { ashutoshClonesCards, ashutoshClonesProfiles, ASHUTOSH_CLONES_WORKSPACE, cardsOf, companiesOf, profilesOf, workspacesOf } from './structure'
 
 export type { VoidsPerson } from './person'
 export type { VoidPlansCard, VoidPlansProfile, VoidPlansWorkspace } from './structure'
@@ -14,15 +14,29 @@ export { PROFILES_PER_WORKSPACE } from './structure'
 export { ASHUTOSH_ID } from './ashutosh/home'
 export { THIAGO_ID } from './thiago/home'
 
+export const SYSTEM_CONTROLLED_ID = 'vp-person-system-controlled'
+export const SYSTEM_CONTROLLED: VoidsPerson = {
+  slug: 'system',
+  id: SYSTEM_CONTROLLED_ID,
+  name: 'System-Controlled',
+  first: 'System-Controlled',
+  planetId: 'earth',
+  defaults: {},
+  entries: []
+}
+
 /** The 7 hand-written people of Voids Plans, in this order. Hardcoded here, not stored: the app adds them at every start and never deletes them. */
 export const VOIDS_PEOPLE: ReadonlyArray<VoidsPerson> = [ASHUTOSH, THIAGO, AMARA, MATEO, LIAM, WEI, KWAME]
-export const personBySlug = (slug: string | null | undefined): VoidsPerson | undefined => VOIDS_PEOPLE.find((p) => p.slug === slug)
-export const personById = (id: string | null | undefined): VoidsPerson | undefined => VOIDS_PEOPLE.find((p) => p.id === id)
+export const VOID_PLANS_SEED_PEOPLE: ReadonlyArray<VoidsPerson> = [SYSTEM_CONTROLLED, ...VOIDS_PEOPLE]
+export const personBySlug = (slug: string | null | undefined): VoidsPerson | undefined =>
+  slug === SYSTEM_CONTROLLED.slug ? SYSTEM_CONTROLLED : VOIDS_PEOPLE.find((p) => p.slug === slug)
+export const personById = (id: string | null | undefined): VoidsPerson | undefined =>
+  id === SYSTEM_CONTROLLED_ID ? SYSTEM_CONTROLLED : VOIDS_PEOPLE.find((p) => p.id === id)
 
-export const VOID_PLANS_WORKSPACES = VOIDS_PEOPLE.flatMap((p) => workspacesOf(p.slug))
+export const VOID_PLANS_WORKSPACES = [...VOIDS_PEOPLE.flatMap((p) => workspacesOf(p.slug)), ASHUTOSH_CLONES_WORKSPACE]
 export const VOID_PLANS_COMPANIES = VOIDS_PEOPLE.flatMap((p) => companiesOf(p.slug))
-export const VOID_PLANS_PROFILES = VOIDS_PEOPLE.flatMap((p) => profilesOf(p.slug, p.first))
-export const VOID_PLANS_CARDS = VOIDS_PEOPLE.flatMap((p) => cardsOf(p.slug))
+export const VOID_PLANS_PROFILES = [...VOIDS_PEOPLE.flatMap((p) => profilesOf(p.slug, p.first)), ...ashutoshClonesProfiles(VOIDS_PEOPLE)]
+export const VOID_PLANS_CARDS = [...VOIDS_PEOPLE.flatMap((p) => cardsOf(p.slug)), ...ashutoshClonesCards(VOIDS_PEOPLE)]
 export { cardsOf, companiesOf, profilesOf, workspacesOf }
 
 const ids = (list: ReadonlyArray<{ id: string }>): Set<string> => new Set(list.map((i) => i.id))

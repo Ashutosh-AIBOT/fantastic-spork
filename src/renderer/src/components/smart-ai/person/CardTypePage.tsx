@@ -14,9 +14,11 @@ const typeMeta = new Map(CARD_TYPES.map((t) => [t.id, t]))
 /** Rich, systematic hub page for one CardType, displaying KPIs, search, and detailed project card tiles. */
 export function CardTypePage({
   personId,
+  profileId,
   cardTypeId
 }: {
   personId: string
+  profileId?: string
   cardTypeId: string
 }): React.JSX.Element {
   const [query, setQuery] = useState('')
@@ -28,8 +30,8 @@ export function CardTypePage({
   const profileMap = useMemo(() => new Map(profiles.map((pr) => [pr.id, pr.displayName])), [profiles])
 
   const cards = useMemo(
-    () => (meta ? cardsOfType(entries.map((e) => e.project), personId, meta.id) : []),
-    [entries, personId, meta]
+    () => (meta ? cardsOfType(entries.map((e) => e.project), personId, meta.id, profileId) : []),
+    [entries, personId, meta, profileId]
   )
 
   const filtered = useMemo(() => {

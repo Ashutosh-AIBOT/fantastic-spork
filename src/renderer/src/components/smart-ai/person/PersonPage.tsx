@@ -14,11 +14,11 @@ import { muted } from './ui'
 import { usePerson } from './use-person-data'
 
 /** One page of a person's old Home (About me, Home, School, a way to earn, Money, Targets, Tries, Check-in, or the person Dashboard), now a page of the person's Smart AI card. The same pages and the same saved answers as before. */
-export function PersonPage({ personId, page, go }: { personId: string; page: string; go: (page: string) => void }): React.JSX.Element {
+export function PersonPage({ personId, profileId, page, go }: { personId: string; profileId?: string; page: string; go: (page: string) => void }): React.JSX.Element {
   if (page === 'computer-storage') return <ComputerStoragePage />
   if (page === 'computer-security') return <ComputerSecurityPage />
   if (page.startsWith('cardtype:')) {
-    return <CardTypePage personId={personId} cardTypeId={page.slice('cardtype:'.length)} />
+    return <CardTypePage personId={personId} profileId={profileId} cardTypeId={page.slice('cardtype:'.length)} />
   }
   const p = usePerson(personId); const def = pageOf(page)
   if (!def) return <p style={{ color: muted }}>This page does not exist.</p>

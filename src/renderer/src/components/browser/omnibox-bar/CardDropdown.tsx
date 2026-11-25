@@ -6,7 +6,7 @@ import { useAgentPages } from '../../../lib/agent-pages'
 import { useProfileStore } from '../../../hooks/useProfiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useObservatory } from '../../../lib/cosmos'
-import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
+import { openProfileHomeForProfile } from '../../../lib/profile-home-open'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 import { cardLabel } from '../../../../../shared/card-label'
 import { isProfileHomeCard, isProfileHomeId } from '../../../../../shared/profile-home'
@@ -26,7 +26,6 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
   const system = useObservatory((s) => s.view) === 'system'
   const agentPage = useAgentPages((s) => s.page) // while a profile page is open, it (not a card) is what the selector shows as chosen
   const activeProfile = useProfileStore((s) => s.profiles.find((p) => p.id === s.activeProfileId))
-  const profileName = activeProfile ? (activeProfile.customName || activeProfile.displayName) : 'Profile'
   const { activeProjectName, activeProjectId, onSelectProject, cardDropdownOpen, setCardDropdownOpen, setProfileDropdownOpen, cardDropdownRef } = c
   const projectCards = visibleCards.filter((p) => !isProfileHomeId(p.id) && !isProfileHomeCard(p))
   const isProfileHomeActive = isProfileHomeId(activeProjectId)
@@ -55,7 +54,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
               role="menuitem"
               onClick={() => {
                 setCardDropdownOpen(false)
-                void openProfileHomeCardOnly(resolveHomeSlug({ name: profileName }))
+                void openProfileHomeForProfile(activeProfile)
               }}
             >
               <span>🏠 Profile Home</span>

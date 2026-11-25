@@ -5,7 +5,7 @@ import { cardLabel } from '../../../../../shared/card-label'
 import { isProfileHomeCard, isProfileHomeId } from '../../../../../shared/profile-home'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useAgentPages } from '../../../lib/agent-pages'
-import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
+import { openProfileHomeForProfile } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { CompanyButton, CosmosPath, PinNavButton } from '../nav-mode'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
@@ -86,7 +86,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       data-testid="profile-dropdown-profile-card"
                       onClick={() => {
                         setProfileDropdownOpen(false)
-                        void openProfileHomeCardOnly(resolveHomeSlug({ name: displayProfile.customName || displayProfile.displayName }))
+                        void openProfileHomeForProfile(displayProfile)
                       }}
                       role="menuitem"
                     >

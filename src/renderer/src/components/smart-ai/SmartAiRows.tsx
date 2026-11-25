@@ -43,9 +43,10 @@ export function SmartAiRows({
 
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const personSlug = slugOfCard(projectId) ?? 'ashutosh'
+  const profileId = entries.find((e) => e.project.id === projectId)?.project.profileId
   const counts = useMemo(
-    () => cardCountsByType(entries.map((e) => e.project), personSlug),
-    [entries, personSlug]
+    () => cardCountsByType(entries.map((e) => e.project), personSlug, profileId),
+    [entries, personSlug, profileId]
   )
 
   const groups = [...new Set(SMART_ROWS.map((r) => r.group))]

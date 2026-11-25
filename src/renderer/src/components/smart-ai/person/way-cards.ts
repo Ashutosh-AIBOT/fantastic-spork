@@ -63,13 +63,14 @@ export function defaultCardTypeForWay(wayId: string): ProjectCardType {
   return DEFAULT_ADD_TYPE[wayId] ?? 'freelance'
 }
 
-/** Returns all non-system, active project cards belonging to the given person. */
-export function personCards(projects: readonly DashboardProject[], personId: string): DashboardProject[] {
+/** Returns all non-system, active project cards belonging to the given person (or strictly to `profileId` when provided). */
+export function personCards(projects: readonly DashboardProject[], personId: string, profileId?: string): DashboardProject[] {
   const slug = resolvePersonSlug(personId)
   return projects.filter((p) => {
     if (p.workflowStatus === 'completed' || p.workflowStatus === 'removed') return false
     const cardType: ProjectCardType = p.cardType ?? 'freelance'
     if (cardType === 'smart_ai' || cardType === 'domain_scraper') return false
+    if (profileId) return p.profileId === profileId
     return belongsToPerson(p, slug)
   })
 }
@@ -78,31 +79,34 @@ export function personCards(projects: readonly DashboardProject[], personId: str
 export function cardsForWay(
   projects: readonly DashboardProject[],
   personId: string,
-  wayId: string
+  wayId: string,
+  profileId?: string
 ): WayCardsResult {
   const allowedTypes = WAY_CARD_TYPES[wayId] ?? []
   const allowedSet = new Set<ProjectCardType>(allowedTypes)
-  const matchingCards = personCards(projects, personId).filter((p) => allowedSet.has(p.cardType ?? 'freelance'))
+  const matchingCards = personCards(projects, personId, profileId).filter((p) => allowedSet.has(p.cardType ?? 'freelance'))
   const relatedTypes = CARD_TYPES.filter((t) => !t.system && allowedSet.has(t.id))
   return { matchingCards, relatedTypes }
 }
 
-/** Returns all active cards of one exact CardType belonging to the given person. */
+/** Returns all active cards of one exact CardType belonging to the given person (or `profileId`). */
 export function cardsOfType(
   projects: readonly DashboardProject[],
   personId: string,
-  cardTypeId: ProjectCardType
+  cardTypeId: ProjectCardType,
+  profileId?: string
 ): DashboardProject[] {
-  return personCards(projects, personId).filter((p) => (p.cardType ?? 'freelance') === cardTypeId)
+  return personCards(projects, personId, profileId).filter((p) => (p.cardType ?? 'freelance') === cardTypeId)
 }
 
-/** Counts active cards per CardType for the given person. */
+/** Counts active cards per CardType for the given person (or `profileId`). */
 export function cardCountsByType(
   projects: readonly DashboardProject[],
-  personId: string
+  personId: string,
+  profileId?: string
 ): Map<ProjectCardType, number> {
   const counts = new Map<ProjectCardType, number>()
-  for (const p of personCards(projects, personId)) {
+  for (const p of personCards(projects, personId, profileId)) {
     const t: ProjectCardType = p.cardType ?? 'freelance'
     counts.set(t, (counts.get(t) ?? 0) + 1)
   }

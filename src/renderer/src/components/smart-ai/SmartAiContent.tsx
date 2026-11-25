@@ -15,13 +15,13 @@ export function SmartAiContent({ project, openGroup }: { project: DashboardProje
     const hide = (): void => { void window.api?.profiles?.setEmbedVisible?.(false); void window.api?.profiles?.clearCardSlackEmbed?.() }
     hide(); const timers = [60, 250, 800].map((ms) => setTimeout(hide, ms)); return () => timers.forEach(clearTimeout)
   }, [active, openGroup])
-  const person = personBySlug(slugOfCard(project.id) ?? undefined)
+  const person = personBySlug(slugOfCard(project.id) ?? undefined) ?? personBySlug('ashutosh')
   const go = (page: string): void => useDashboardStore.getState().setBasicNavigation(project.id, page === 'dashboard' ? 'dashboard' : `${PAGE_KEY}${page}`)
   if (openGroup === 'xomni') return <SmartAiXomni project={project} />
   const page = active?.startsWith(PAGE_KEY) ? active.slice(PAGE_KEY.length) : 'dashboard'
   return (
     <section className="ws-content is-bare" aria-label={project.name} data-testid="smart-ai-page" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
-      {person ? <PersonPage personId={person.id} page={page} go={go} /> : null}
+      {person ? <PersonPage personId={person.id} profileId={project.profileId} page={page} go={go} /> : null}
       {page === 'dashboard' ? <SmartAiDashboard project={project} /> : null}
     </section>
   )

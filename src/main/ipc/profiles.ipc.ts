@@ -42,6 +42,7 @@ import { platformBackendRegistry } from '../platforms'
 import { appLoginContext, defaultBounds } from './app-login-context'
 import type { TokenStore } from '../slack/token-store'
 import type { MonitorStore } from '../dashboard/monitor-store'
+import { syncCreatedProfileHome } from '../profiles/profile-home-ensure'
 import type { AiSettingsService } from '../dashboard/ai-settings'
 import { handleInvoke } from './handle'
 
@@ -369,16 +370,9 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
   handleInvoke(IpcChannels.ProfileList, async () => deps.profileStore.list())
 
   handleInvoke(IpcChannels.ProfileCreate, async (payload: CreateProfileInput) => {
-    const { profile, created } = await deps.profileStore.createOrGet(
-      payload.displayName,
-      payload.companyId
-    )
-    if (created) {
-      freshUnsignedProfileIds.add(profile.id)
-    }
-    log.info(created ? 'profile created' : 'profile reused (same email)', {
-      profileId: profile.id
-    })
+    const { profile, created } = await deps.profileStore.createOrGet(payload.displayName, payload.companyId)
+    if (created) { freshUnsignedProfileIds.add(profile.id); await syncCreatedProfileHome(deps, profile) }
+    log.info(created ? 'profile created' : 'profile reused (same email)', { profileId: profile.id })
     return profile
   })
 

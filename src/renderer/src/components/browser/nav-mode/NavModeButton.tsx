@@ -2,7 +2,7 @@ import React from 'react'
 import { Dropdown, DropdownItem } from '../../dropdown'
 import { useActiveCompanyId } from '../../../lib/active-company'
 import { useCompaniesList } from '../../../lib/card-data'
-import { useCosmos } from '../../../lib/cosmos'
+import { useCosmos, useObservatory } from '../../../lib/cosmos'
 import { useNavMode, type NavMode } from '../../../lib/nav-mode'
 import { usePersonOn } from '../../../lib/people'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
@@ -20,13 +20,15 @@ export function NavModeButton(): React.JSX.Element {
   const activeCompanyId = useActiveCompanyId((s) => s.id)
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const planet = useCosmos((s) => s.path.planet)
+  const isVoidPlans = useObservatory((s) => s.view) === 'voidplans'
+  const identityPrefix = isVoidPlans ? 'Void Plans Identity' : 'Earthly Being Identity'
   const personName = usePersonOn(planet)?.name ?? 'Identity'
   const { companies } = useCompaniesList()
 
   const activeWs = companies.find((c) => c.id === activeCompanyId) ?? null
   const current =
     specialKind === 'identity'
-      ? { icon: '🪐', label: `Earthly Being Identity: ${personName}` }
+      ? { icon: isVoidPlans ? '◉' : '🪐', label: `${identityPrefix}: ${personName}` }
       : activeWs
         ? { icon: '🏢', label: activeWs.name }
         : MODE_META[mode]
@@ -45,7 +47,7 @@ export function NavModeButton(): React.JSX.Element {
               close()
             }}
           >
-            🪐 Earthly Being Identity: {personName} <small className="nav-mode-hint">Home, all working spaces, companies & Observer Xomni</small>
+            {isVoidPlans ? '◉' : '🪐'} {identityPrefix}: {personName} <small className="nav-mode-hint">Home, all working spaces, companies & Observer Xomni</small>
           </DropdownItem>
           <div className="cosmic-navbar-dropdown-header">Workspace</div>
           {companies.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No workspaces yet.</div> : null}

@@ -28,3 +28,31 @@ export function cardsOf(slug: string): VoidPlansCard[] {
   const make = (key: string, per: number, cardType: VoidPlansCard['cardType'], label: string, profiles = [1, 2]): VoidPlansCard[] => profiles.flatMap((p) => Array.from({ length: per }, (_, c) => { const n = (p - 1) * per + c + 1; return { id: `vp-${slug}-card-${key}-${n}`, companyId: `vp-${slug}-co-${key}`, profileId: `vp-${slug}-pr-${key}-${p}`, name: `${label} Card ${two(n)}`, cardType } }))
   return [...make('freelancer', 1, 'freelance', 'Freelancer'), ...make('content', 2, 'content_creation', 'Content'), profileHomeCard(slug)]
 }
+
+/** System-Controlled in Void Plans: the "Ashutosh Clones" workspace holding all 7 clone profiles with their own Profile Home & starter cards. */
+export const ASHUTOSH_CLONES_WORKSPACE: VoidPlansWorkspace = {
+  id: 'vp-system-co-ashutosh-clones',
+  no: '01',
+  name: '01 · Ashutosh Clones',
+  plainName: 'Ashutosh Clones',
+  way: 'Clones'
+}
+
+export function ashutoshClonesProfiles(people: ReadonlyArray<{ slug: string; name: string }>): VoidPlansProfile[] {
+  return people.map((p) => ({
+    id: `vp-system-pr-clone-${p.slug}`,
+    companyId: ASHUTOSH_CLONES_WORKSPACE.id,
+    name: p.name
+  }))
+}
+
+export function ashutoshClonesCards(people: ReadonlyArray<{ slug: string; name: string }>): VoidPlansCard[] {
+  return people.flatMap((p) => {
+    const profileId = `vp-system-pr-clone-${p.slug}`
+    return [
+      { id: `profile-home-${profileId}`, companyId: ASHUTOSH_CLONES_WORKSPACE.id, profileId, name: 'Profile Home', cardType: 'smart_ai' },
+      { id: `vp-system-card-clone-${p.slug}-content-1`, companyId: ASHUTOSH_CLONES_WORKSPACE.id, profileId, name: 'Content Card 01', cardType: 'content_creation' },
+      { id: `vp-system-card-clone-${p.slug}-freelance-1`, companyId: ASHUTOSH_CLONES_WORKSPACE.id, profileId, name: 'Freelancer Card 01', cardType: 'freelance' }
+    ]
+  })
+}

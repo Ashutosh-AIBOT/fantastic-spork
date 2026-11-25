@@ -13,8 +13,6 @@ dist-electron/
 *.tsbuildinfo
 
 # Env & secrets (keep .env.example)
-.env
-.env.*
 !.env.example
 
 # Logs & caches
@@ -35,3 +33,4 @@ chrome-login-profiles/
 branch_structure.json
 .agents/teamwork/
 .superpowers/
+config.bat
