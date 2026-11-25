@@ -88,7 +88,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       }}
                       role="menuitem"
                     >
-                      <span>🗂️ Profile Card: {activeProfile.customName || activeProfile.displayName}</span>
+                      <span>🏠 Profile Home Card: {activeProfile.customName || activeProfile.displayName}</span>
                     </button>
                   )}
                   <button

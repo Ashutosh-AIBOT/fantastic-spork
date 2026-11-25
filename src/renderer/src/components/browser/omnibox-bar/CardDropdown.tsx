@@ -55,22 +55,8 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
                 void openProfileHomeCardOnly(resolveHomeSlug({ name: profileName }))
               }}
             >
-              <span>🗂️ Profile Card: {profileName}</span>
+              <span>🏠 Profile Home Card: {profileName}</span>
             </button>
-          ) : null}
-          {!special ? (
-            <div data-testid="profile-agent-buttons">
-              <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Profile</span></div>
-              {(['info', 'dashboard'] as const).map((kind) => {
-                const on = agentPage?.kind === kind
-                return (
-                  <button key={kind} type="button" className={`cosmic-navbar-dropdown-item ${on ? 'is-selected' : ''}`} role="menuitem" aria-current={on ? 'page' : undefined} data-testid={`profile-${kind}-btn`} onClick={() => { const id = useProfileStore.getState().activeProfileId; setCardDropdownOpen(false); if (id) useAgentPages.getState().open(kind, id) }}>
-                    <span>{kind === 'info' ? 'Profile info' : 'Profile dashboard'}</span>
-                    {on && <span className="cosmic-navbar-check">✓</span>}
-                  </button>
-                )
-              })}
-            </div>
           ) : null}
           {special ? (
             <button type="button" className="cosmic-navbar-dropdown-item is-selected" data-testid="card-profile-entry" role="menuitem" onClick={() => { setCardDropdownOpen(false); if (specialKind === 'observer') c.onObserver?.() }}>
