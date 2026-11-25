@@ -6,6 +6,7 @@ import { useCosmos } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { card, muted } from '../smart-ai/person/ui'
 import { placeMetaOf } from './place-pages'
 
@@ -50,7 +51,11 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
     )
   }
 
-  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <LiveAgentTabView agent={activeTab} cardId={`l7:${placeId}:${planet || 'earth'}`} entityName={meta.name} />
+  }
+
+  if (activeTab === 'xomni') {
     return (
       <CardXomniView
         testId={`place-xomni-${placeId}`}
@@ -60,7 +65,6 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
         title={`${meta.name} Xomni`}
         hint={meta.description}
         suggestions={[`Summarize ${meta.name}`, 'What identities and cards exist here?']}
-        initialEngine={activeTab}
       />
     )
   }

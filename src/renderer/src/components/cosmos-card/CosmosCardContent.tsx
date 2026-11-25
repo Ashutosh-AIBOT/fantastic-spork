@@ -14,6 +14,7 @@ import type { CosmosLevel } from '../../lib/special-card-ui'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { useVoidUi } from '../../lib/void-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { VoidScopePage } from './VoidScopePage'
 import { card, muted } from '../smart-ai/person/ui'
 import { COSMOS_LEVEL_META } from './cosmos-pages'
@@ -113,18 +114,23 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
     )
   }
 
-  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+  const uniqueCardId =
+    level === 'void'
+      ? 'l1:void'
+      : level === 'void_instance'
+        ? `l2:${voidCurrent}`
+        : level === 'galaxy'
+          ? `l3:${path.galaxy}`
+          : level === 'arm'
+            ? `l4:${path.arm}`
+            : `l5:${path.system}`
+
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <LiveAgentTabView agent={activeTab} cardId={uniqueCardId} entityName={currentName} />
+  }
+
+  if (activeTab === 'xomni') {
     const aiTitle = level === 'void' ? 'Void AI' : `${currentName} Xomni`
-    const uniqueCardId =
-      level === 'void'
-        ? 'l1:void'
-        : level === 'void_instance'
-          ? `l2:${voidCurrent}`
-          : level === 'galaxy'
-            ? `l3:${path.galaxy}`
-            : level === 'arm'
-              ? `l4:${path.arm}`
-              : `l5:${path.system}`
     return (
       <CardXomniView
         testId={`cosmos-xomni-${level}`}
@@ -133,7 +139,6 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
         title={aiTitle}
         hint={`Ask about ${currentName} and everything inside it.`}
         suggestions={[`What is inside ${currentName}?`, 'Summarize all worlds and systems here']}
-        initialEngine={activeTab}
       />
     )
   }

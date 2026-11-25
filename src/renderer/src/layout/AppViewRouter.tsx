@@ -121,7 +121,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         <CosmosCardContent />
       ) : specialKind === 'profile' ? (
         <ProfileCardContent activeProfile={activeProfile} />
-      ) : isProfileHome && cosmicSelectedCardId ? (
+      ) : isProfileHome && cosmicSelectedCardId && !basicActiveTab?.startsWith('c:preset:') && !basicActiveTab?.startsWith('c:link:') ? (
         <SmartAiContent
           project={
             projectsList.find((p) => p.id === cosmicSelectedCardId) ?? {

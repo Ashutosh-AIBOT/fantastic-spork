@@ -186,7 +186,12 @@ export function SmartAiRows({
                         type="button"
                         data-testid={`smart-row-${r.id}`}
                         className={`basic-project-tab-btn${on ? ' is-active' : ''}`}
-                        onClick={() => onSelect(projectId, key)}
+                        onClick={() => {
+                          if (r.kind === 'tab') {
+                            void window.api?.profiles?.setEmbedVisible?.(true)
+                          }
+                          onSelect(projectId, key)
+                        }}
                       >
                         <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{r.icon}</span>
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>

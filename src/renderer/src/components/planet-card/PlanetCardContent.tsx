@@ -6,6 +6,7 @@ import { useCosmos, type ObservatoryView } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { PlaceCardContent } from '../place-card'
 import { PlanetDashboardPage } from './PlanetDashboardPage'
 import { PlanetAboutPage, PlanetGrowthPage, PlanetIdentitiesPage } from './PlanetInfoPages'
@@ -31,7 +32,11 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
   const profiles = useProfileStore((s) => s.profiles)
   const userCards = useActiveUserCards()
 
-  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <LiveAgentTabView agent={activeTab} cardId={`l6:${planet || 'earth'}`} entityName={planetName} />
+  }
+
+  if (activeTab === 'xomni') {
     return (
       <CardXomniView
         testId="planet-card-xomni"
@@ -40,7 +45,6 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
         title={`${planetName} Intelligence Xomni`}
         hint={`Ask about everything on ${planetName}: identities, workspaces, growth, and project cards.`}
         suggestions={[`Summarize all identities on ${planetName}`, 'What is growing fastest?']}
-        initialEngine={activeTab}
       />
     )
   }

@@ -9,6 +9,8 @@ import { PLACE_META, PlaceCardContent, PlaceCardRows } from '../../src/renderer/
 import { COSMOS_ROWS, COSMOS_LEVEL_META, rowsForCosmosLevel, CosmosCardContent, CosmosCardRows } from '../../src/renderer/src/components/cosmos-card'
 import { ProfileCardRows } from '../../src/renderer/src/components/profile-card'
 import { CardXomniView } from '../../src/renderer/src/components/cards/CardShell'
+import { LiveAgentTabView } from '../../src/renderer/src/components/cards/LiveAgentTabView'
+import { layoutItemsFor } from '../../src/shared/base-app-presets'
 
 describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
   afterEach(cleanup)
@@ -126,5 +128,21 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
     expect(screen.getByTestId('new-chat')).toBeTruthy()
     expect(screen.getByTestId('card-xomni-right')).toBeTruthy()
     expect(screen.getByTestId('scoped-mcp-badge').textContent).toContain('L1')
+  })
+
+  it('renders real live Hermes/Paperclip/OpenClaw webview tabs in L1-L10 and includes them in L12 Project Card layouts', () => {
+    for (const [agent, url] of [
+      ['hermes', 'http://127.0.0.1:9119/'],
+      ['paperclip', 'http://127.0.0.1:3100/'],
+      ['openclaw', 'http://127.0.0.1:18789/']
+    ] as const) {
+      const { unmount } = render(<LiveAgentTabView agent={agent} cardId="l1:void" entityName="The Void" />)
+      expect(screen.getByTestId(`live-agent-tab-${agent}`).textContent).toContain(url)
+      unmount()
+    }
+    const projectTabs = layoutItemsFor('standard', 'freelance').map((i) => i.id)
+    expect(projectTabs).toContain('hermes')
+    expect(projectTabs).toContain('paperclip')
+    expect(projectTabs).toContain('openclaw')
   })
 })

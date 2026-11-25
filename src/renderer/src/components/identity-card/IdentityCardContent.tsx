@@ -5,6 +5,7 @@ import { useCosmos, useObservatory } from '../../lib/cosmos'
 import { usePersonOn } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { IdentityOverviewPage } from './IdentityOverviewPage'
 import { IdentityWorkspacesPage } from './IdentityWorkspacesPage'
 
@@ -38,7 +39,11 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
     )
   }
 
-  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <LiveAgentTabView agent={activeTab} cardId={`l8:${person?.id ?? 'identity'}`} entityName={personName} />
+  }
+
+  if (activeTab === 'xomni') {
     return (
       <CardXomniView
         testId="identity-card-xomni"
@@ -48,7 +53,6 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
         title="Observer Xomni"
         hint="Ask across all workspaces, profiles, and project cards of this identity."
         suggestions={['Summarize all 8 working spaces', 'What needs attention across my identity?']}
-        initialEngine={activeTab}
       />
     )
   }

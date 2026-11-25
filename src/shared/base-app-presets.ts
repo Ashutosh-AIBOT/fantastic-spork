@@ -111,8 +111,16 @@ export const JOB_LAYOUT_OPTIONS: ReadonlyArray<{ value: JobLayoutKey; label: str
 /** The tabs a card shows: an Auto Job Apply card uses its own job layout, other cards the chosen layout. */
 export function layoutItemsFor(layout: BaseAppLayoutKey | undefined, cardType?: string | null, jobLayout?: JobLayoutKey): BaseAppPresetItem[] {
   if (cardType === 'smart_ai') return layout === 'none' ? [] : [HERMES_ITEM, PAPERCLIP_ITEM, OPENCLAW_ITEM, HEALTH_ITEM] // a Smart AI card: Hermes, Paperclip, OpenClaw and System health, nothing else
-  if (cardType === 'content_creation') return layout === 'none' ? [] : [...getBaseLayoutItems(layout), NOTEBOOKLM_ITEM] // a Content Creation card also has its NotebookLM tab
-  return cardType === 'auto_job_apply' ? JOB_LAYOUTS[jobLayout ?? DEFAULT_JOB_LAYOUT] ?? JOB_LAYOUTS[DEFAULT_JOB_LAYOUT] : getBaseLayoutItems(layout)
+  if (layout === 'none') return []
+  const base =
+    cardType === 'content_creation'
+      ? [...getBaseLayoutItems(layout), NOTEBOOKLM_ITEM]
+      : cardType === 'auto_job_apply'
+        ? JOB_LAYOUTS[jobLayout ?? DEFAULT_JOB_LAYOUT] ?? JOB_LAYOUTS[DEFAULT_JOB_LAYOUT]
+        : getBaseLayoutItems(layout)
+  const seen = new Set(base.map((i) => i.id))
+  const agents = [HERMES_ITEM, PAPERCLIP_ITEM, OPENCLAW_ITEM].filter((a) => !seen.has(a.id))
+  return [...base, ...agents]
 }
 
 /** Any built-in tab by id: found in every layout and in the job portals. */

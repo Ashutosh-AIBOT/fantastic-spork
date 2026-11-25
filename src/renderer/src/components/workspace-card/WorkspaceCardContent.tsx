@@ -5,6 +5,7 @@ import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards } from '../../lib/card-data'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { WorkspaceOverviewPage } from './WorkspaceOverviewPage'
 import { WorkspaceProfilePage } from './WorkspaceProfilePage'
 
@@ -48,7 +49,11 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
     )
   }
 
-  if (activeTab === 'xomni' || activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <LiveAgentTabView agent={activeTab} cardId={`l9:${activeCompany?.id ?? 'default'}`} entityName={wsName} />
+  }
+
+  if (activeTab === 'xomni') {
     return (
       <CardXomniView
         testId="workspace-card-xomni"
@@ -58,7 +63,6 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
         title={`${activeCompany?.name ?? 'Workspace'} Xomni`}
         hint="Ask about all profiles and project cards inside this workspace."
         suggestions={['Summarize all profiles in this workspace', 'Which cards need attention?']}
-        initialEngine={activeTab}
       />
     )
   }
