@@ -2,10 +2,12 @@ import React, { useRef } from 'react'
 import { groupProfilesByKind } from '../../../../../shared/company-tree'
 import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company-scope'
 import { profileKind } from '../../../../../shared/contracts/profiles'
+import { cardLabel } from '../../../../../shared/card-label'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
+import { useAgentPages } from '../../../lib/agent-pages'
 import { openProfileHomeCardOnly, resolveHomeSlug } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { CompanyButton, CosmosPath, CountriesButton, DomainsButton, PinNavButton } from '../nav-mode'
+import { CompanyButton, CosmosPath, PinNavButton } from '../nav-mode'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useHomeView, useObservatory } from '../../../lib/cosmos'
@@ -30,6 +32,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const special = specialKind === 'observer' || specialKind === 'global'
   const specialName = activeProfile ? activeProfile.customName || activeProfile.displayName : ''
   const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id) && cardInCountry(countries, p.id))
+  const displayProfile = activeProfile && specialKind !== 'observer' ? activeProfile : null
+  const profileCards = visibleCards.filter((p) => !displayProfile || p.profileId === displayProfile.id)
   return (
     <>
         <div className="cosmic-tab-strip" role="tablist">
@@ -55,7 +59,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             <div className="cosmic-navbar-selector-container" data-info-level={7} ref={profileDropdownRef}>
               <button
                 type="button"
-                className={`cosmic-navbar-selector-btn cosmic-profile-selector-btn ${activeProfile ? 'is-active' : ''}`}
+                className={`cosmic-navbar-selector-btn cosmic-profile-selector-btn ${displayProfile ? 'is-active' : ''}`}
                 onClick={() => {
                   setProfileDropdownOpen((prev) => !prev)
                   setCardDropdownOpen(false)
@@ -66,7 +70,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               >
                 <span className="cosmic-navbar-selector-icon">🙂</span>
                 <span className="cosmic-navbar-selector-label">
-                  {activeProfile ? (activeProfile.customName || activeProfile.displayName) : 'All Profiles'}
+                  {displayProfile ? (displayProfile.customName || displayProfile.displayName) : 'All Profiles'}
                 </span>
                 <span className="cosmic-navbar-selector-arrow">▾</span>
               </button>
@@ -77,23 +81,45 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       <span className="cosmic-navbar-company-badge">🏢 {activeCompany.name}</span>
                     </div>
                   )}
-                  {activeProfile && (
+                  {displayProfile && (
                     <button
                       type="button"
                       className="cosmic-navbar-dropdown-item"
                       data-testid="profile-dropdown-profile-card"
                       onClick={() => {
                         setProfileDropdownOpen(false)
-                        void openProfileHomeCardOnly(resolveHomeSlug({ name: activeProfile.customName || activeProfile.displayName }))
+                        void openProfileHomeCardOnly(resolveHomeSlug({ name: displayProfile.customName || displayProfile.displayName }))
                       }}
                       role="menuitem"
                     >
-                      <span>🏠 Profile Home Card: {activeProfile.customName || activeProfile.displayName}</span>
+                      <span>🏠 Profile Home Card: {displayProfile.customName || displayProfile.displayName}</span>
                     </button>
+                  )}
+                  {profileCards.length > 0 && (
+                    <div className="cosmic-navbar-card-section" data-testid="profile-dropdown-project-cards">
+                      <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Project Cards ({profileCards.length})</span></div>
+                      {profileCards.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className={`cosmic-navbar-dropdown-item ${c.activeProjectId === p.id ? 'is-selected' : ''}`}
+                          onClick={() => {
+                            useSpecialCardUi.getState().closeSpecialCard()
+                            useAgentPages.getState().close()
+                            c.onSelectProject?.(p.id)
+                            setProfileDropdownOpen(false)
+                          }}
+                          role="menuitem"
+                        >
+                          <span>📁 {cardLabel(p) || 'Project'}</span>
+                          {c.activeProjectId === p.id && <span className="cosmic-navbar-check">✓</span>}
+                        </button>
+                      ))}
+                    </div>
                   )}
                   <button
                     type="button"
-                    className={`cosmic-navbar-dropdown-item ${!activeProfile ? 'is-selected' : ''}`}
+                    className={`cosmic-navbar-dropdown-item ${!displayProfile ? 'is-selected' : ''}`}
                     onClick={() => {
                       useSpecialCardUi.getState().closeSpecialCard()
                       onSelectProfile(null); useObserverUi.getState().hide() // All Profiles shows the cards, not the Observer page
@@ -102,7 +128,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                     role="menuitem"
                   >
                     <span>▦ All Profiles</span>
-                    {!activeProfile && <span className="cosmic-navbar-check">✓</span>}
+                    {!displayProfile && <span className="cosmic-navbar-check">✓</span>}
                   </button>
                   {groupProfilesByKind(profilesOfCompany(activeCompany, companies, profiles).filter((p) => p.id !== 'global-account-profile')).filter((sec) => sec.kind !== 'observer').map((sec) => (
                     <div key={sec.kind} data-testid={`profile-section-${sec.kind}`}>
@@ -141,10 +167,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               )}
             </div>
     
-            {/* Countries, then Domains: filter the cards by country and by one of the 101 knowledge domains */}
-            {!setup && <CountriesButton locked={special} />}
-            {!setup && <DomainsButton locked={special} />}
-
             {!setup && <CardDropdown c={c} visibleCards={visibleCards} special={special} specialKind={specialKind} specialName={specialName} domainFiltered={domains.filter !== null} />}
             </>)}
           </div>
