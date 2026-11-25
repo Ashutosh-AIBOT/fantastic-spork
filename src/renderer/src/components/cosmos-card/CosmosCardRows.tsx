@@ -21,7 +21,6 @@ export function CosmosCardRows(): React.JSX.Element {
   const openPlanet = useSpecialCardUi((s) => s.openPlanetCard)
   const { path, pick } = useCosmos()
   const voidCurrent = useVoidUi((s) => s.current)
-  const pickVoid = useVoidUi((s) => s.pick)
   const entities = useCelestialStore((s) => s.entities)
 
   const voids = getMergedVoids(entities)
@@ -43,7 +42,7 @@ export function CosmosCardRows(): React.JSX.Element {
 
   const childTitle =
     level === 'void'
-      ? 'Voids'
+      ? 'Scope Area'
       : level === 'void_instance'
         ? 'Galaxies'
         : level === 'galaxy'
@@ -77,16 +76,17 @@ export function CosmosCardRows(): React.JSX.Element {
     },
     buildSmartAiGroup(activeTab, setTab),
     {
-      id: 'children',
+      id: level === 'void' ? 'scope-area' : 'children',
       title: `${childTitle} (${children.length})`,
       items: children.map((ch) => ({
         id: ch.id,
         icon: ch.icon,
         label: ch.name,
         badge: ch.ready === false ? 'Soon' : undefined,
+        active: level === 'void' && activeTab === `void-page:${ch.id}`,
         testId: `cosmos-child-${ch.id}`,
         onClick: () => {
-          if (level === 'void') { pickVoid(ch.id); openCosmos('void_instance', 'overview') }
+          if (level === 'void') { setTab(`void-page:${ch.id}`) }
           else if (level === 'void_instance') { pick('galaxy', ch.id); openCosmos('galaxy', 'overview') }
           else if (level === 'galaxy') { pick('arm', ch.id); openCosmos('arm', 'overview') }
           else if (level === 'arm') { pick('system', ch.id); openCosmos('system', 'overview') }

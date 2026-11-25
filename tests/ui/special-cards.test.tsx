@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
 import { WORKSPACE_BASE_ROWS, WorkspaceCardContent, WorkspaceCardRows } from '../../src/renderer/src/components/workspace-card'
@@ -97,5 +97,17 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
       expect(screen.getByTestId('smart-ai-row-openclaw')).toBeTruthy()
       unmount()
     }
+  })
+
+  it('renders Scope Area (Void 01, Void 02, Void 03) in L1 The Void sidebar and opens dedicated void pages', () => {
+    useSpecialCardUi.getState().openCosmosCard('void', 'overview')
+    render(<CosmosCardRows />)
+    expect(screen.getByTestId('level-group-scope-area').textContent).toContain('Scope Area')
+    expect(screen.getByTestId('cosmos-child-v1')).toBeTruthy()
+    expect(screen.getByTestId('cosmos-child-v2')).toBeTruthy()
+    expect(screen.getByTestId('cosmos-child-v3')).toBeTruthy()
+
+    fireEvent.click(screen.getByTestId('cosmos-child-v1'))
+    expect(useSpecialCardUi.getState().activeTab).toBe('void-page:v1')
   })
 })

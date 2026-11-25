@@ -15,6 +15,7 @@ import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { useVoidUi } from '../../lib/void-ui'
 import { CardXomniView } from '../cards/CardShell'
 import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
+import { VoidScopePage } from './VoidScopePage'
 import { card, muted } from '../smart-ai/person/ui'
 import { COSMOS_LEVEL_META } from './cosmos-pages'
 
@@ -97,6 +98,21 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
           : level === 'arm'
             ? systemsList.map((s) => ({ ...s, next: 'system' as const }))
             : celestialsList.map((p) => ({ ...p, next: 'planet' as const }))
+
+  if (activeTab.startsWith('void-page:')) {
+    const targetVoidId = activeTab.slice('void-page:'.length)
+    return (
+      <VoidScopePage
+        targetVoidId={targetVoidId}
+        targetVoid={voids.find((v) => v.id === targetVoidId)}
+        targetGalaxies={getMergedGalaxies(targetVoidId, entities)}
+        accent={meta.accent}
+        onOpenL2={() => { pickVoid(targetVoidId, true); openCosmos('void_instance', 'overview') }}
+        onOpenGalaxy={(gId) => { pickVoid(targetVoidId, true); pick('galaxy', gId); openCosmos('galaxy', 'overview') }}
+        onBack={() => setTab('overview')}
+      />
+    )
+  }
 
   if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return <SmartAiAgentPanel agent={activeTab} levelLabel={meta.cardLevel} entityName={currentName} accent={meta.accent} onBack={() => setTab('overview')} />

@@ -10,6 +10,7 @@ import { RightTabActionSidebar } from '../platforms/components/RightTabActionSid
 import { viewportBounds } from '../layout/AppGeometry'
 import { AppViewRouter } from '../layout/AppViewRouter'
 import { useActiveCompanyId } from '../lib/active-company'
+import { useSpecialCardUi } from '../lib/special-card-ui'
 
 import type { AppCtx } from './use-app'
 
@@ -20,6 +21,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const suiteId = activePlatformControl?.platform === 'website-control' ? undefined : activePlatformControl?.platform // the website control is not a power: it is always there on a website tab
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId), projectId: powerProject.id } : null
   const home = useHomeView()
+  const specialKind = useSpecialCardUi((s) => s.activeKind)
   const companyId = c.activeCompany?.id ?? null
   useEffect(() => { useActiveCompanyId.setState({ id: companyId }) }, [companyId])
   const hubMode = false
@@ -33,7 +35,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   return (
     <>
       <div className="app-body flex flex-1 w-full h-[calc(100vh-76px)] overflow-hidden relative" data-view={home ? 'home' : 'work'}>
-        {!home && !hubMode && (
+        {(!home || Boolean(specialKind)) && !hubMode && (
         <SidebarContainer
           settings={settings}
           setSettings={setSettings}
