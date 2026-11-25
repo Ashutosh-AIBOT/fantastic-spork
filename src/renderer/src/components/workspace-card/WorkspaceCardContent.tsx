@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import type { Company } from '../../../../shared/company-contract'
+import { profileKind } from '../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards } from '../../lib/card-data'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
@@ -20,7 +21,7 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
   const allUserCards = useActiveUserCards()
 
   const wsProfiles = useMemo(
-    () => profiles.filter((p) => !activeCompany || p.companyId === activeCompany.id),
+    () => profiles.filter((p) => profileKind(p) !== 'observer' && (!activeCompany || p.companyId === activeCompany.id)),
     [profiles, activeCompany]
   )
   const profileIds = useMemo(() => new Set(wsProfiles.map((p) => p.id)), [wsProfiles])

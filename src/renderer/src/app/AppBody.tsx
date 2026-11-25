@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { isPowerOn } from '../../../shared/powers'
 import { suiteRegistry } from '../../../shared/suites'
 import { useHomeView } from '../lib/cosmos'
-import { useCardsMode } from '../lib/cards-mode'
 import { useAddPowerUi } from '../lib/add-power-ui'
 import type { AppId } from '../../../shared/types'
 import { SidebarContainer } from '../layout/SidebarContainer'
@@ -23,7 +22,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const home = useHomeView()
   const companyId = c.activeCompany?.id ?? null
   useEffect(() => { useActiveCompanyId.setState({ id: companyId }) }, [companyId])
-  const hubMode = useCardsMode((s) => s.mode) === 'hub' && !home
+  const hubMode = false
   // Site tabs are native views drawn above the page: hide them while the hub page is shown, bring them back after.
   useEffect(() => {
     if (!hubMode) return undefined

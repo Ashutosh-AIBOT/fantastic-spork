@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { profileKind } from '../../../../shared/contracts/profiles'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveCompanyId } from '../../lib/active-company'
@@ -38,7 +39,7 @@ export function WorkspaceCardRows(): React.JSX.Element {
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
 
   const wsProfiles = useMemo(
-    () => profiles.filter((p) => !companyId || p.companyId === companyId),
+    () => profiles.filter((p) => profileKind(p) !== 'observer' && (!companyId || p.companyId === companyId)),
     [profiles, companyId]
   )
   const profileIds = useMemo(() => new Set(wsProfiles.map((p) => p.id)), [wsProfiles])

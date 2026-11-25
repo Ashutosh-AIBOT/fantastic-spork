@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react'
 import type { Company } from '../../../../../shared/company-contract'
+import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../../hooks/useProfiles'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownItem } from '../../dropdown'
 import { NewWorkspaceWindow } from './NewWorkspaceWindow'
 
-/** Workspace/Company dropdown: single Workspace Card button at top, followed by Profile section for this workspace. */
-export function CompanyButton({ companies, activeCompany, onCreateCompany }: { companies: Company[]; activeCompany: Company | null; onSelectCompany?: (company: Company) => void; onCreateCompany?: (name: string) => Promise<void> }): React.JSX.Element {
+/** Workspace/Company dropdown: single Workspace Card button at top, followed by Profile section for this workspace (excluding Observer, which lives inside Workspace Card). */
+export function CompanyButton({ companies, activeCompany, onSelectProfile, onCreateCompany }: { companies: Company[]; activeCompany: Company | null; onSelectCompany?: (company: Company) => void; onSelectProfile?: (profileId: string | null) => void; onCreateCompany?: (name: string) => Promise<void> }): React.JSX.Element {
   const noun = useNavMode((s) => (s.mode === 'companies' ? 'Company' : 'Working Space'))
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const profiles = useProfileStore((s) => s.profiles)
@@ -17,7 +18,7 @@ export function CompanyButton({ companies, activeCompany, onCreateCompany }: { c
   const current = activeCompany ?? companies[0] ?? null
   const cardLabel = `${noun === 'Company' ? 'Company Card' : 'Workspace Card'}${current ? `: ${current.name}` : ''}`
   const wsProfiles = useMemo(
-    () => profiles.filter((p) => !current || p.companyId === current.id),
+    () => profiles.filter((p) => profileKind(p) !== 'observer' && (!current || p.companyId === current.id)),
     [profiles, current]
   )
   return (
@@ -47,7 +48,11 @@ export function CompanyButton({ companies, activeCompany, onCreateCompany }: { c
               selected={p.id === activeProfileId && !specialKind}
               onSelect={() => {
                 useSpecialCardUi.getState().closeSpecialCard()
-                void activateProfile(p.id, { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight })
+                if (onSelectProfile) {
+                  onSelectProfile(p.id)
+                } else {
+                  void activateProfile(p.id, { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight })
+                }
                 close()
               }}
             >

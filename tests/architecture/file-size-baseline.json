@@ -75,7 +75,7 @@
   "src/renderer/src/demo/fixtures.ts": 356,
   "src/renderer/src/hooks/useProfiles.ts": 476,
   "src/renderer/src/layout/ModalOrchestrator.tsx": 503,
-  "src/renderer/src/layout/SidebarContainer.tsx": 426,
+  "src/renderer/src/layout/SidebarContainer.tsx": 404,
   "src/renderer/src/layout/useAppNavigation.ts": 458,
   "src/renderer/src/layout/useCardOmnibox.ts": 570,
   "src/renderer/src/platforms/components/right-tab-action-sidebar/RightTabActionSidebardiv2.tsx": 392,
