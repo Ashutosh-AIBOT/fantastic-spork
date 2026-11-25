@@ -77,7 +77,7 @@ export function BasicSidebarProjectTree({
       (p) =>
         p.project.workflowStatus !== 'completed' &&
         p.project.workflowStatus !== 'removed' &&
-        !p.project.hiddenInSidebar && shownInWorkingSpace(p.project, cosmicSelectedCardId) && (!homeOnly || p.project.id === cosmicSelectedCardId) && (!p.project.system || ((!companyId || p.project.companyId === companyId) && (!profileId?.startsWith('sys-pr-') || p.project.profileId === profileId)))
+        !p.project.hiddenInSidebar && shownInWorkingSpace(p.project, cosmicSelectedCardId) && (!cosmicSelectedCardId || p.project.id === cosmicSelectedCardId) && (!p.project.system || ((!companyId || p.project.companyId === companyId) && (!profileId?.startsWith('sys-pr-') || p.project.profileId === profileId)))
     )
 
     return [...uncompleted].sort((a, b) => {
