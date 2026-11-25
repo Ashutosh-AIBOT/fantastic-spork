@@ -1,66 +1,73 @@
 import React from 'react'
 import { Dropdown, DropdownItem } from '../../dropdown'
+import { useActiveCompanyId } from '../../../lib/active-company'
+import { useCompaniesList } from '../../../lib/card-data'
 import { useCosmos } from '../../../lib/cosmos'
 import { useNavMode, type NavMode } from '../../../lib/nav-mode'
 import { usePersonOn } from '../../../lib/people'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { switchTo, usePendingSwitch } from '../../../lib/switch'
+import { switchTo } from '../../../lib/switch'
 
-const OPTIONS: Array<{ mode: NavMode; icon: string; label: string; hint: string }> = [
-  { mode: 'home', icon: '🏡', label: 'Home', hint: 'A plain browser, nothing about working spaces' },
-  { mode: 'company', icon: '🏙️', label: 'Working Space', hint: 'Your working spaces, profiles and cards' },
-  { mode: 'companies', icon: '🏢', label: 'User Company', hint: 'Your own companies, apart from working spaces' }
-]
+const MODE_META: Record<NavMode, { icon: string; label: string }> = {
+  home: { icon: '🏡', label: 'Home' },
+  company: { icon: '🏙️', label: 'Working Space' },
+  companies: { icon: '🏢', label: 'User Company' }
+}
 
-/** First button of the navbar: Earthly Being Identity Card at top, followed by Home, Working Space, or User Company. */
+/** Navbar button: Earthly Being Identity Card at top, followed by the Workspace list for this identity. */
 export function NavModeButton(): React.JSX.Element {
   const mode = useNavMode((s) => s.mode)
-  const pending = usePendingSwitch((s) => s.mode)
+  const activeCompanyId = useActiveCompanyId((s) => s.id)
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const planet = useCosmos((s) => s.path.planet)
   const personName = usePersonOn(planet)?.name ?? 'Identity'
+  const { companies } = useCompaniesList()
 
+  const activeWs = companies.find((c) => c.id === activeCompanyId) ?? null
   const current =
     specialKind === 'identity'
-      ? { mode, icon: '🪐', label: `Earthly Being Identity: ${personName}`, hint: '' }
-      : OPTIONS.find((o) => o.mode === mode) ?? OPTIONS[1]!
-
-  const clearSpecial = (): void => {
-    useSpecialCardUi.getState().closeSpecialCard()
-  }
+      ? { icon: '🪐', label: `Earthly Being Identity: ${personName}` }
+      : activeWs
+        ? { icon: '🏢', label: activeWs.name }
+        : MODE_META[mode]
 
   return (
-    <Dropdown testId="nav-mode-btn" ariaLabel="Mode: Home, Working Space or User Company" infoLevel={7} icon={current.icon} label={current.label}>
-      {(close) => [
-        <DropdownItem
-          key="identity-card"
-          testId="nav-mode-identity-card"
-          selected={specialKind === 'identity'}
-          onSelect={() => {
-            void window.api?.profiles?.setEmbedVisible?.(false)
-            void window.api?.profiles?.clearCardSlackEmbed?.()
-            useSpecialCardUi.getState().openIdentityCard('overview')
-            close()
-          }}
-        >
-          🪐 Earthly Being Identity: {personName} <small className="nav-mode-hint">Home, all working spaces, companies & Observer Xomni</small>
-        </DropdownItem>,
-        ...OPTIONS.map((o) => (
+    <Dropdown testId="nav-mode-btn" ariaLabel="Identity and Workspace selector" infoLevel={7} icon={current.icon} label={current.label}>
+      {(close) => (
+        <>
           <DropdownItem
-            key={o.mode}
-            testId={`nav-mode-${o.mode}`}
-            selected={o.mode === mode && !specialKind}
-            pending={o.mode === pending}
+            testId="nav-mode-identity-card"
+            selected={specialKind === 'identity'}
             onSelect={() => {
-              clearSpecial()
-              void switchTo({ mode: o.mode })
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              void window.api?.profiles?.clearCardSlackEmbed?.()
+              useSpecialCardUi.getState().openIdentityCard('overview')
               close()
             }}
           >
-            {o.icon} {o.label} <small className="nav-mode-hint">{o.hint}</small>
+            🪐 Earthly Being Identity: {personName} <small className="nav-mode-hint">Home, all working spaces, companies & Observer Xomni</small>
           </DropdownItem>
-        ))
-      ]}
+          <div className="cosmic-navbar-dropdown-header">Workspace</div>
+          {companies.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No workspaces yet.</div> : null}
+          {companies.map((ws) => (
+            <DropdownItem
+              key={ws.id}
+              testId={`nav-mode-workspace-${ws.id}`}
+              selected={ws.id === activeCompanyId && !specialKind}
+              onSelect={() => {
+                useSpecialCardUi.getState().closeSpecialCard()
+                const targetMode: NavMode = ws.id.startsWith('vp-mc-') ? 'companies' : 'company'
+                void switchTo({ mode: targetMode }, () => {
+                  useActiveCompanyId.setState({ id: ws.id })
+                })
+                close()
+              }}
+            >
+              🏢 {ws.name}
+            </DropdownItem>
+          ))}
+        </>
+      )}
     </Dropdown>
   )
 }
