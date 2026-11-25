@@ -107,7 +107,19 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         </div>
       ) : null}
 
-      {hubsPage ? (
+      {specialKind === 'workspace' ? (
+        <WorkspaceCardContent activeCompany={activeCompany} />
+      ) : specialKind === 'identity' ? (
+        <IdentityCardContent />
+      ) : specialKind === 'planet' ? (
+        <PlanetCardContent />
+      ) : specialKind === 'place' ? (
+        <PlaceCardContent />
+      ) : specialKind === 'cosmos' ? (
+        <CosmosCardContent />
+      ) : isProfileHome ? (
+        <CosmicWorkspaceView sidebarLook={sidebarLook} />
+      ) : hubsPage ? (
         <HubsPage companyId={hubsPage.companyId} readOnly={hubsPage.readOnly} />
       ) : showCompanyObservability ? (
         <CompanyObservabilityView
@@ -135,17 +147,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
             useDashboardStore.getState().openDashboard()
           }}
         />
-      ) : specialKind === 'workspace' ? (
-        <WorkspaceCardContent activeCompany={activeCompany} />
-      ) : specialKind === 'identity' ? (
-        <IdentityCardContent />
-      ) : specialKind === 'planet' ? (
-        <PlanetCardContent />
-      ) : specialKind === 'place' ? (
-        <PlaceCardContent />
-      ) : specialKind === 'cosmos' ? (
-        <CosmosCardContent />
-      ) : isProfileHome || (showCosmicCard && topbarMode === 'card') ? (
+      ) : (showCosmicCard && topbarMode === 'card') ? (
         <CosmicWorkspaceView sidebarLook={sidebarLook} />
       ) : topbarMode === 'browser' ? (
         isNewTab && homeStart ? (

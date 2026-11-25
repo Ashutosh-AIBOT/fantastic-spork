@@ -5,7 +5,10 @@ import { isProfileHomeId, profileHomeCardId } from '../../../shared/profile-home
 import { useDashboardStore } from '../hooks/useDashboard'
 import { useAgentPages } from './agent-pages'
 import { useCosmos, useObservatory, useShowsPeople } from './cosmos'
+import { useCosmosInfo } from './cosmos-info'
+import { useCountryUi } from './country-ui'
 import { useNavMode } from './nav-mode'
+import { useObserverUi } from './observer-ui'
 import { useOpenCard } from './open-card'
 import { usePeople, usePersonOn } from './people'
 import { useSpecialCardUi } from './special-card-ui'
@@ -37,16 +40,24 @@ export async function openProfileHomeCardOnly(targetSlug?: string): Promise<void
   const person = usePeople.getState().people.find((p) => p.id === usePeople.getState().activeId && p.planetId === planet)
   const slug = targetSlug || resolveHomeSlug(person)
   const cardId = profileHomeCardId(slug)
-  useSpecialCardUi.getState().closeSpecialCard()
-  useAgentPages.getState().close()
+  const clearOverlays = (): void => {
+    useSpecialCardUi.getState().closeSpecialCard()
+    useAgentPages.getState().close()
+    useCosmosInfo.getState().close()
+    useCountryUi.getState().close()
+    useObserverUi.getState().hide()
+  }
+  clearOverlays()
   await switchTo({ view: 'voidplans' })
   const hasCard = useDashboardStore.getState().snapshot?.projects.some((p) => p.project.id === cardId)
   if (!hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
     await useDashboardStore.getState().loadSnapshot().catch(() => undefined)
   }
+  clearOverlays()
   useOpenCard.getState().open(cardId)
   useDashboardStore.getState().setCosmicNavigation('all', cardId)
   useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
+  useDashboardStore.getState().openDashboard()
 }
 
 /** Opens the Profile Home card atomically, ensuring the world is void-plans and snapshot is loaded. */
