@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react'
+import { useDashboardStore } from '../hooks/useDashboard'
+import { useSpecialCardUi } from '../lib/special-card-ui'
 
 interface Snapshot { image: string; bounds: { x: number; y: number; width: number; height: number } }
 
@@ -8,7 +10,11 @@ interface Snapshot { image: string; bounds: { x: number; y: number; width: numbe
  */
 export function EmbedSnapshot(): React.JSX.Element | null {
   const [snap, setSnap] = useState<Snapshot | null>(null)
+  const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
+  const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
+  const hasSpecialCard = useSpecialCardUi((s) => s.activeKind !== null)
   useEffect(() => window.api?.collections?.onEmbedSnapshot?.(setSnap), [])
+  useEffect(() => { setSnap(null) }, [basicActiveTab, cosmicSelectedCardId, hasSpecialCard])
   if (!snap) return null
   const { x, y, width, height } = snap.bounds
   return <img alt="" aria-hidden data-testid="embed-snapshot" data-embed-ignore src={`data:image/jpeg;base64,${snap.image}`} style={{ position: 'fixed', left: x, top: y, width, height, objectFit: 'fill', zIndex: 5, pointerEvents: 'none' }} />

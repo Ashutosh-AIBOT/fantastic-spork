@@ -209,6 +209,9 @@ export function useAppLayout(a: AppStateA) {
         void window.api?.profiles?.setEmbedVisible?.(true)
       } else {
         void window.api?.profiles?.setEmbedVisible?.(false)
+        if (topbarMode === 'card' && (!isCardEmbedTab(basicActiveTab) || hasSpecialCard || showDashboard)) {
+          void window.api?.profiles?.clearCardSlackEmbed?.()
+        }
       }
     }
   }, [
