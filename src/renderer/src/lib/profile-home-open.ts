@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { lifeOf } from '../../../shared/cosmos'
 import { personById } from '../../../voidsplan'
 import { isProfileHomeId, profileHomeCardId } from '../../../shared/profile-home'
@@ -99,8 +99,11 @@ export function useProfileHomeOpen(): void {
   const world = useWorld((s) => s.world)
   const ready = useWorld(worldReady)
   const hasCard = useDashboardStore((s) => Boolean(s.snapshot?.projects.some((p) => p.project.id === cardId)))
+  const prevModeRef = useRef(mode)
 
   useEffect(() => {
+    const prevMode = prevModeRef.current
+    prevModeRef.current = mode
     if (mode === 'home') {
       if (!lifeOf(planet).possible) {
         useCosmos.getState().goHome()
@@ -118,7 +121,7 @@ export function useProfileHomeOpen(): void {
         useDashboardStore.getState().setCosmicNavigation('all', cardId)
         useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
       }
-    } else if (isProfileHomeId(selected)) {
+    } else if (prevMode === 'home' && isProfileHomeId(selected)) {
       useDashboardStore.getState().setCosmicNavigation('all', null) // left Home: the card is not part of Working Space
     }
   }, [mode, view, shows, planet, slug, cardId, selected, world, ready, hasCard])
