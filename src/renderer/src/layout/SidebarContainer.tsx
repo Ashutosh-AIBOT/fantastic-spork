@@ -12,6 +12,7 @@ import { PLACE_META, PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
 import { armsOf, galaxies, systemsOf } from '../../../shared/cosmos'
 import { useCosmos } from '../lib/cosmos'
+import { usePersonOn } from '../lib/people'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { resolveControlSource } from './platform-control'
 import { DashboardRail } from '../../../cards-collection/freelancer/renderer'
@@ -114,6 +115,7 @@ export function SidebarContainer({
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
   const placeId = useSpecialCardUi((s) => s.placeId)
   const cosmosPath = useCosmos((s) => s.path)
+  const personName = usePersonOn(cosmosPath.planet)?.name ?? 'Identity'
   const galaxyName = galaxies().find((g) => g.id === cosmosPath.galaxy)?.name ?? 'Milky Way'
   const armName = armsOf(cosmosPath.galaxy).find((a) => a.id === cosmosPath.arm)?.name ?? 'Orion Arm'
   const systemName = systemsOf(cosmosPath.arm).find((s) => s.id === cosmosPath.system)?.name ?? 'Solar System'
@@ -135,7 +137,7 @@ export function SidebarContainer({
         : specialKind === 'place'
           ? (PLACE_META.find((p) => p.id === placeId)?.name ?? 'Earth')
           : specialKind === 'identity'
-            ? 'Identity'
+            ? `Earthly Being Identity: ${personName}`
             : specialKind === 'workspace'
               ? 'Working Space'
               : 'Projects & Workspaces'
