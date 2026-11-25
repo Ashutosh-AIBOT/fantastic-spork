@@ -3,6 +3,7 @@ import { lifeOf } from '../../../shared/cosmos'
 import { personById } from '../../../voidsplan'
 import { isProfileHomeId, profileHomeCardId } from '../../../shared/profile-home'
 import { useDashboardStore } from '../hooks/useDashboard'
+import { useActiveCompanyId } from './active-company'
 import { useAgentPages } from './agent-pages'
 import { useCosmos, useObservatory, useShowsPeople } from './cosmos'
 import { useCosmosInfo } from './cosmos-info'
@@ -52,6 +53,10 @@ export async function openProfileHomeCardOnly(targetSlug?: string): Promise<void
   const hasCard = useDashboardStore.getState().snapshot?.projects.some((p) => p.project.id === cardId)
   if (!hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
     await useDashboardStore.getState().loadSnapshot().catch(() => undefined)
+  }
+  const cardEntry = useDashboardStore.getState().snapshot?.projects.find((p) => p.project.id === cardId)
+  if (cardEntry?.project.companyId) {
+    useActiveCompanyId.setState({ id: cardEntry.project.companyId })
   }
   clearOverlays()
   useOpenCard.getState().open(cardId)

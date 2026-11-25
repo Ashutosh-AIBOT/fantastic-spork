@@ -10,6 +10,7 @@ import { IdentityCardRows } from '../components/identity-card'
 import { PlanetCardRows } from '../components/planet-card'
 import { PLACE_META, PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
+import { isProfileHomeId } from '../../../shared/profile-home'
 import { armsOf, galaxies, systemsOf } from '../../../shared/cosmos'
 import { useCosmos } from '../lib/cosmos'
 import { usePersonOn } from '../lib/people'
@@ -112,6 +113,7 @@ export function SidebarContainer({
   snapshot
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
+  const selectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
   const placeId = useSpecialCardUi((s) => s.placeId)
   const cosmosPath = useCosmos((s) => s.path)
@@ -140,7 +142,9 @@ export function SidebarContainer({
             ? `Earthly Being Identity: ${personName}`
             : specialKind === 'workspace'
               ? 'Working Space'
-              : 'Projects & Workspaces'
+              : isProfileHomeId(selectedCardId)
+                ? 'Profile Home Card'
+                : 'Projects & Workspaces'
   return (
     <>
       <div
