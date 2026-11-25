@@ -5,7 +5,25 @@ import { usePeople, usePersonOn } from './people'
 import { getMergedCelestials, useCelestialStore } from './celestial-store'
 
 const KEY = 'cosmic:cosmos-path'
+const OBS_OPEN_KEY = 'cosmic:observatory-open'
 export const EMPTY_COSMOS_PATH: CosmosPath = { galaxy: '', arm: '', system: '', planet: '' }
+
+function readObservatoryOpen(): boolean {
+  try {
+    return localStorage.getItem(OBS_OPEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function saveObservatoryOpen(open: boolean): void {
+  try {
+    if (open) localStorage.setItem(OBS_OPEN_KEY, '1')
+    else localStorage.removeItem(OBS_OPEN_KEY)
+  } catch {
+    /* storage may be blocked */
+  }
+}
 
 function read(): CosmosPath {
   try {
@@ -34,16 +52,19 @@ function savePath(next: CosmosPath): void {
 
 interface CosmosState {
   path: CosmosPath
+  observatoryOpen: boolean
   pick: (level: keyof CosmosPath, id: string) => void
   clear: () => void
   goHome: () => void
   setPath: (path: CosmosPath) => void
+  setObservatoryOpen: (open: boolean) => void
 }
 const ORDER: Array<keyof CosmosPath> = ['galaxy', 'arm', 'system', 'planet']
 
 /** Which galaxy, arm, star system and planet is chosen. Picking a level clears downstream levels until clicked. Remembered between starts. */
 export const useCosmos = create<CosmosState>((set, get) => ({
   path: read(),
+  observatoryOpen: readObservatoryOpen(),
   pick: (level, id) => {
     const idx = ORDER.indexOf(level)
     const next: CosmosPath = { ...EMPTY_COSMOS_PATH }
@@ -53,11 +74,13 @@ export const useCosmos = create<CosmosState>((set, get) => ({
     }
     next[level] = id
     savePath(next)
-    set({ path: next })
+    saveObservatoryOpen(false)
+    set({ path: next, observatoryOpen: false })
   },
   clear: () => {
     savePath(EMPTY_COSMOS_PATH)
-    set({ path: EMPTY_COSMOS_PATH })
+    saveObservatoryOpen(false)
+    set({ path: EMPTY_COSMOS_PATH, observatoryOpen: false })
   },
   setPath: (p) => {
     const next: CosmosPath = {
@@ -66,12 +89,24 @@ export const useCosmos = create<CosmosState>((set, get) => ({
       system: typeof p.system === 'string' ? p.system : '',
       planet: typeof p.planet === 'string' ? p.planet : ''
     }
+    const prev = get().path
+    const changed = prev.galaxy !== next.galaxy || prev.arm !== next.arm || prev.system !== next.system || prev.planet !== next.planet
     savePath(next)
-    set({ path: next })
+    if (changed) {
+      saveObservatoryOpen(false)
+      set({ path: next, observatoryOpen: false })
+    } else {
+      set({ path: next })
+    }
   },
   goHome: () => {
     savePath(HOME_PATH)
-    set({ path: HOME_PATH })
+    saveObservatoryOpen(false)
+    set({ path: HOME_PATH, observatoryOpen: false })
+  },
+  setObservatoryOpen: (open) => {
+    saveObservatoryOpen(open)
+    set({ observatoryOpen: open })
   }
 }))
 

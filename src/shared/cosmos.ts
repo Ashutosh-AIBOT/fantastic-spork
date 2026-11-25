@@ -2,7 +2,7 @@ import data from './cosmos.json'
 
 /** One place on the cosmic path: a galaxy, a spiral arm, a star system or a planet. `ours` marks the user's own path (🌍). */
 export interface CosmosLife { possible: boolean; reason: string }
-export interface CosmosItem { id: string; name: string; icon?: string; life?: CosmosLife; ours?: boolean; marker?: string; removed?: boolean; note?: string; stars?: string[]; status?: string; moons?: string[] }
+export interface CosmosItem { id: string; name: string; icon?: string; kind?: string; life?: CosmosLife; ours?: boolean; marker?: string; removed?: boolean; note?: string; stars?: string[]; status?: string; moons?: string[] }
 export interface CosmosSystem extends CosmosItem { planets: CosmosItem[] }
 export interface CosmosArm extends CosmosItem { systems: CosmosSystem[] }
 export interface CosmosGalaxy extends CosmosItem { arms: CosmosArm[]; alsoCalled?: string; type?: string }

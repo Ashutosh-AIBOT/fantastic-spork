@@ -103,7 +103,7 @@
                 },
                 {
                   "id": "mars",
-                  "name": "Mars",
+                  "name": "Mars / Mangal",
                   "kind": "planet",
                   "moons": [
                     "Phobos",
@@ -170,6 +170,26 @@
                   "life": {
                     "possible": false,
                     "reason": "It is an icy giant with no solid surface and winds faster than 2,000 km/h."
+                  }
+                },
+                {
+                  "id": "sun",
+                  "name": "Sun",
+                  "kind": "star",
+                  "icon": "☀️",
+                  "life": {
+                    "possible": false,
+                    "reason": "It is a G-type main-sequence star with a surface temperature around 5,500 °C."
+                  }
+                },
+                {
+                  "id": "moon",
+                  "name": "Moon",
+                  "kind": "moon",
+                  "icon": "🌙",
+                  "life": {
+                    "possible": false,
+                    "reason": "It has no breathable atmosphere or liquid surface water."
                   }
                 }
               ],

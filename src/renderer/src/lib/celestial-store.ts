@@ -145,7 +145,7 @@ export function getMergedSystems(armId: string, entities: readonly InheritedCard
 
 export function getMergedCelestials(systemId: string, entities: readonly InheritedCardEntity[]): MergedCosmosItem[] {
   if (!systemId) return []
-  const staticList: MergedCosmosItem[] = planetsOf(systemId).map((p) => ({ ...p, kind: 'planet' }))
+  const staticList: MergedCosmosItem[] = planetsOf(systemId).map((p) => ({ ...p, kind: p.kind ?? 'planet' }))
   const custom: MergedCosmosItem[] = entities
     .filter((e) => e.level === 'L6' && e.parentId === systemId)
     .map((e) => ({

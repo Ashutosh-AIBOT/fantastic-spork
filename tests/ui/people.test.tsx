@@ -10,7 +10,7 @@ const created = { people: [{ id: 'p1', name: 'Asha Rao', planetId: 'earth', crea
 const create = vi.fn()
 beforeEach(() => {
   localStorage.clear()
-  useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' })
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' })
   usePeople.setState({ people: [], activeId: null, loaded: true })
   create.mockReset().mockResolvedValue({ ok: true, value: created })
   ;(window as unknown as { api: unknown }).api = { people: { list: vi.fn(), create, setActive: vi.fn() } }
@@ -19,20 +19,21 @@ afterEach(cleanup)
 
 const pickPlanet = (name: RegExp): void => { fireEvent.click(screen.getByTestId('cosmos-planet')); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
-describe('People and accounts', () => {
-  it('a new member sees the path and People (Create account) but no Home / Working Space, and the welcome page', () => {
+describe('People and accounts (D8/D9)', () => {
+  it('a new member sees D8 Earthly Being but no D9 Identity/Workspace, and the welcome page', () => {
     render(<><CosmosPath /><HomeMessage /></>)
-    expect(screen.getByTestId('people-btn').textContent).toContain('Create account')
+    expect(screen.getByTestId('people-btn').textContent).toContain('Earthly Being')
     expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
     expect(screen.getByText(/Welcome to Earth/)).toBeTruthy()
     expect(homeTabTitle()).toBe('Create account')
   })
-  it('People sits after Observatory and before Home / Working Space once there is an account', () => {
+  it('D8 Earthly Being sits after D7 Observatory and before D9 Identity once there is an account', () => {
     usePeople.setState({ ...created, loaded: true })
     const { container } = render(<CosmosPath />)
     const order = [...container.querySelectorAll('[data-testid="observatory-btn"],[data-testid="people-btn"],[data-testid="nav-mode-btn"]')].map((e) => e.getAttribute('data-testid'))
     expect(order).toEqual(['observatory-btn', 'people-btn', 'nav-mode-btn'])
-    expect(screen.getByTestId('people-btn').textContent).toContain('Asha Rao')
+    expect(screen.getByTestId('people-btn').textContent).toContain('Earthly Being')
+    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Asha Rao')
   })
   it('creating an account on Earth asks for a name (nothing pre-filled), then shows Home / Working Space', async () => {
     render(<CosmosPath />)
@@ -57,8 +58,10 @@ describe('People and accounts', () => {
   it('on Mars the window explains why and sends the person to Earth', () => {
     render(<CosmosPath />)
     pickPlanet(/Mars/)
+    fireEvent.click(screen.getByTestId('cosmos-celestial'))
+    fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
     fireEvent.click(screen.getByTestId('people-btn')); fireEvent.click(screen.getByTestId('people-create'))
-    expect(screen.getByText(/Life is not possible on Mars yet/)).toBeTruthy()
+    expect(screen.getByText(/Life is not possible on Mars \/ Mangal yet/)).toBeTruthy()
     expect(screen.getByText(/no liquid water/)).toBeTruthy()
     expect(screen.getByText(/create your account on Earth/i)).toBeTruthy()
     expect(screen.queryByLabelText('Your name')).toBeNull()

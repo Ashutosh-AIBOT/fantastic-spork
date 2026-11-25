@@ -66,11 +66,11 @@ describe('The top bar during the first-time setup', () => {
     expect(tabsHidden(container)).toBe(true)
   })
   it('when the setup is over everything shows as before', () => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
     useWelcomeUi.setState({ placeConfirmed: true, profileDone: true, tail: null })
     usePeople.setState({ people: [person], activeId: 'u1', loaded: true })
     const { container } = render(bar([company], [observer, indiv]))
-    for (const id of ['cosmos-galaxy', 'observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'cards-mode-btn']) expect(ids(container), id).toContain(id)
-    expect(screen.getByRole('button', { name: /project card selector/i })).toBeTruthy()
+    for (const id of ['cosmos-galaxy', 'cosmos-celestial', 'observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) expect(ids(container), id).toContain(id)
     expect(tabsHidden(container)).toBe(false)
   })
 })

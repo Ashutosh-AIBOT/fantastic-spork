@@ -1,0 +1,69 @@
+import React from 'react'
+import { getMergedCelestials, useCelestialStore } from '../../../lib/celestial-store'
+import { useCosmos } from '../../../lib/cosmos'
+import { useCosmosInfo } from '../../../lib/cosmos-info'
+import { useSpecialCardUi } from '../../../lib/special-card-ui'
+import { Dropdown, DropdownItem } from '../../dropdown'
+import { useInfoShown } from './InfoSection'
+
+/** D6 dropdown: shows the active L6 Celestial Body on its pill, L6 Card at top, and the single Observatory option below to reveal D7. */
+export function CelestialBodyButton(): React.JSX.Element | null {
+  const { system, planet } = useCosmos((s) => s.path)
+  const observatoryOpen = useCosmos((s) => s.observatoryOpen)
+  const entities = useCelestialStore((s) => s.entities)
+  const specialKind = useSpecialCardUi((s) => s.activeKind)
+  const shown = useInfoShown(planet)
+  const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
+  if (!current) return null
+
+  const cardName =
+    current.kind === 'star'
+      ? `${current.name} Star Card`
+      : current.kind === 'moon'
+        ? `${current.name} Moon Card`
+        : `${current.name} Card`
+
+  return (
+    <Dropdown
+      testId="cosmos-celestial"
+      ariaLabel="Celestial body selector"
+      title={current.name}
+      infoLevel={5}
+      containerClass="cosmos-level"
+      active
+      icon={shown?.icon ?? current.icon ?? '🪐'}
+      label={shown?.short ?? current.name}
+    >
+      {(close) => (
+        <>
+          <DropdownItem
+            radio={false}
+            selected={specialKind === 'planet'}
+            testId="cosmos-card-open-planet"
+            onSelect={() => {
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              void window.api?.profiles?.clearCardSlackEmbed?.()
+              useSpecialCardUi.getState().openPlanetCard('dashboard')
+              close()
+            }}
+          >
+            {current.icon ?? '🪐'} L6 · {cardName}
+          </DropdownItem>
+          <div className="cosmic-navbar-dropdown-header">Observatory</div>
+          <DropdownItem
+            testId="cosmos-open-observatory"
+            selected={observatoryOpen && !specialKind}
+            onSelect={() => {
+              useCosmosInfo.getState().close()
+              useSpecialCardUi.getState().closeSpecialCard()
+              useCosmos.getState().setObservatoryOpen(true)
+              close()
+            }}
+          >
+            🔭 Observatory
+          </DropdownItem>
+        </>
+      )}
+    </Dropdown>
+  )
+}

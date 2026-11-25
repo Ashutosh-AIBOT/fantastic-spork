@@ -1,29 +1,26 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import type { Company } from '../../../../../shared/company-contract'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../../hooks/useProfiles'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownItem } from '../../dropdown'
-import { NewWorkspaceWindow } from './NewWorkspaceWindow'
 
-/** Workspace/Company dropdown: single Workspace Card button at top, followed by Profile section for this workspace (excluding Observer, which lives inside Workspace Card). */
-export function CompanyButton({ companies, activeCompany, onSelectProfile, onCreateCompany }: { companies: Company[]; activeCompany: Company | null; onSelectCompany?: (company: Company) => void; onSelectProfile?: (profileId: string | null) => void; onCreateCompany?: (name: string) => Promise<void> }): React.JSX.Element {
-  const noun = useNavMode((s) => (s.mode === 'companies' ? 'Company' : 'Working Space'))
+/** D10 Workspace/Company dropdown: L9 Workspace Card at top (Overview + Xomni = Observer), followed by Profiles / Accounts (L10) and + New Profile below. */
+export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpenAddProfile }: { companies: Company[]; activeCompany: Company | null; onSelectCompany?: (company: Company) => void; onSelectProfile?: (profileId: string | null) => void; onCreateCompany?: (name: string) => Promise<void>; onOpenAddProfile?: () => void }): React.JSX.Element {
+  const noun = useNavMode((s) => (s.mode === 'companies' ? 'Company' : 'Workspace'))
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const profiles = useProfileStore((s) => s.profiles)
   const activeProfileId = useProfileStore((s) => s.activeProfileId)
   const activateProfile = useProfileStore((s) => s.activateProfile)
-  const [creating, setCreating] = useState(false)
   const current = activeCompany ?? companies[0] ?? null
-  const cardLabel = `${noun === 'Company' ? 'Company Card' : 'Workspace Card'}${current ? `: ${current.name}` : ''}`
+  const cardLabel = `L9 · ${noun} Card${current ? `: ${current.name}` : ''}`
   const wsProfiles = useMemo(
     () => profiles.filter((p) => profileKind(p) !== 'observer' && (!current || p.companyId === current.id)),
     [profiles, current]
   )
   return (
-    <Dropdown testId="company-btn" ariaLabel={`${noun} selector`} title="Workspace Card and Profiles" infoLevel={8} icon="🏢" label={current?.name ?? `No ${noun.toLowerCase()}`} active={Boolean(current)}
-      after={creating && onCreateCompany ? <NewWorkspaceWindow noun={noun} onCreate={onCreateCompany} onClose={() => setCreating(false)} /> : null}>
+    <Dropdown testId="company-btn" ariaLabel={`${noun} selector`} title="Workspace Card (L9) and Profiles (L10)" infoLevel={9} icon="🏢" label={current?.name ?? `No ${noun.toLowerCase()}`} active={Boolean(current)}>
       {(close) => (
         <>
           <DropdownItem
@@ -37,9 +34,9 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onCre
               close()
             }}
           >
-            🗂️ {cardLabel}
+            🏢 {cardLabel}
           </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">Profile</div>
+          <div className="cosmic-navbar-dropdown-header">Profiles / Accounts (L10)</div>
           {wsProfiles.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No profiles in this workspace yet.</div> : null}
           {wsProfiles.map((p) => (
             <DropdownItem
@@ -56,12 +53,12 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onCre
                 close()
               }}
             >
-              📁 {p.displayName || p.id}
+              🙂 {p.customName || p.displayName || p.id}
             </DropdownItem>
           ))}
-          {onCreateCompany ? (
+          {onOpenAddProfile ? (
             <div className="cosmic-navbar-dropdown-footer">
-              <button type="button" role="menuitem" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="company-add-btn" onClick={() => { close(); setCreating(true) }}><span>➕ New {noun}</span></button>
+              <button type="button" role="menuitem" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="profile-add-btn" onClick={() => { close(); onOpenAddProfile() }}><span>➕ New Profile</span></button>
             </div>
           ) : null}
         </>

@@ -8,7 +8,7 @@ import { HOME_PATH } from '../../src/shared/cosmos'
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }) })
 afterEach(cleanup)
 
-const open = (testId: string): string[] => { fireEvent.click(screen.getByTestId(testId)); return screen.getAllByRole('menuitemradio').filter((b) => !b.getAttribute('data-testid')?.startsWith('cosmos-info')).map((b) => b.textContent ?? '') }
+const open = (testId: string): string[] => { fireEvent.click(screen.getByTestId(testId)); return screen.queryAllByRole('menuitemradio').filter((b) => !b.getAttribute('data-testid')?.startsWith('cosmos-info')).map((b) => b.textContent ?? '') }
 const choose = (testId: string, name: RegExp): void => { fireEvent.click(screen.getByTestId(testId)); fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => name.test(b.textContent ?? ''))!) }
 
 describe('Cosmic path dropdowns', () => {
@@ -26,28 +26,31 @@ describe('Cosmic path dropdowns', () => {
     expect(items.map((i) => i.replace(/^\S+ /, '').replace(/●.*$/, '').replace(/✓/, ''))).toEqual(['Scutum–Centaurus Arm', 'Perseus Arm', 'Sagittarius Arm', 'Norma Arm', 'Outer Arm', 'Orion Spur (Orion Arm)'])
     expect(items[5]).toMatch(/Orion Spur/)
   })
-  it('Star System shows the 5 systems and Planet shows all 8 planets of the Solar System', () => {
+  it('Star System shows the 5 systems and Celestial Bodies (D5) shows the 10 Solar System bodies (8 planets + Sun + Moon)', () => {
     render(<CosmosPath />)
     expect(open('cosmos-star-system')).toHaveLength(5)
     fireEvent.keyDown(document, { key: 'Escape' })
-    expect(open('cosmos-planet')).toHaveLength(8)
+    expect(open('cosmos-planet')).toHaveLength(10)
   })
-  it('picking another system changes the planets; Sirius has none so no Planet button shows', () => {
+  it('picking another system changes the planets; Sirius has none so no D6 Celestial Body button shows', () => {
     render(<CosmosPath />)
     choose('cosmos-star-system', /Barnard's Star/)
     expect(open('cosmos-planet')).toHaveLength(4)
     fireEvent.keyDown(document, { key: 'Escape' })
     choose('cosmos-star-system', /Sirius System/)
-    expect(screen.queryByTestId('cosmos-planet')).toBeNull()
+    expect(open('cosmos-planet')).toHaveLength(0)
+    expect(screen.queryByTestId('cosmos-celestial')).toBeNull()
   })
-  it('Andromeda has nothing real below it: no arm, system or planet button', () => {
+  it('Andromeda has nothing real below it: no star system, planet or celestial body button', () => {
     render(<CosmosPath />)
     choose('cosmos-galaxy', /Andromeda/)
-    for (const id of ['cosmos-spiral-arm', 'cosmos-star-system', 'cosmos-planet']) expect(screen.queryByTestId(id)).toBeNull()
+    expect(open('cosmos-spiral-arm')).toHaveLength(0)
+    for (const id of ['cosmos-star-system', 'cosmos-planet', 'cosmos-celestial']) expect(screen.queryByTestId(id)).toBeNull()
   })
-  it('Home / Working Space shows only on Earth', () => {
+  it('D9 Identity / Workspace shows only on Earth once Observatory is opened', () => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
     render(<CosmosPath />)
-    expect(screen.queryByLabelText(/Working Space|Home/i)).toBeTruthy()
+    expect(screen.getByTestId('nav-mode-btn')).toBeTruthy()
     choose('cosmos-planet', /Mars/)
     expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
   })

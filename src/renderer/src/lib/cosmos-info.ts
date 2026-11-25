@@ -47,12 +47,12 @@ export function useInfoClass(): string {
       return ' is-info is-info-4'
     }
     if (specialKind === 'planet') return ' is-info is-info-5'
-    if (specialKind === 'place') return ' is-info is-info-6'
-    if (specialKind === 'identity') return ' is-info is-info-7'
-    if (specialKind === 'workspace') return ' is-info is-info-8'
-    if (specialKind === 'profile') return ' is-info is-info-9'
+    if (specialKind === 'place') return ' is-info is-info-7'
+    if (specialKind === 'identity') return ' is-info is-info-8'
+    if (specialKind === 'workspace') return ' is-info is-info-9'
+    if (specialKind === 'profile') return ' is-info is-info-10'
   }
-  if (page === null && country) return ' is-info is-info-9'
-  if (page === null && observer) return ' is-info is-info-7'
+  if (page === null && country) return ' is-info is-info-10'
+  if (page === null && observer) return ' is-info is-info-8'
   return page === null ? '' : ` is-info is-info-${level}`
 }

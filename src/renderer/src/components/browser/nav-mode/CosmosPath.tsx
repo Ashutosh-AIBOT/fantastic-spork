@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import type { CardLevelId } from '../../../../../shared/card-levels'
+import type { Company } from '../../../../../shared/company-contract'
 import { armsOf, galaxies, planetsOf, systemsOf, type CosmosItem } from '../../../../../shared/cosmos'
 import { UNIVERSE } from '../../../../../shared/cosmos-info'
 import {
@@ -17,6 +18,7 @@ import { useVoidUi } from '../../../lib/void-ui'
 import { Dropdown, DropdownItem, SlotFade } from '../../dropdown'
 import { VoidButton } from '../../void'
 import type { SetupNav } from '../../welcome'
+import { CelestialBodyButton } from './CelestialBodyButton'
 import { CreateCelestialModal } from './CreateCelestialModal'
 import { useInfoShown } from './InfoSection'
 import { NavModeButton } from './NavModeButton'
@@ -40,7 +42,7 @@ interface ParentCardBtn {
   label: string
 }
 
-/** One place dropdown. `parentCard` at the top opens the dedicated card for the item chosen in the dropdown before it. */
+/** One place dropdown. `parentCard` at the top opens the dedicated card for the item shown on this pill, and lists `L(k+1)` options below. */
 function Level({
   label,
   items,
@@ -50,7 +52,11 @@ function Level({
   info,
   parentCard,
   parentId,
-  parentName
+  parentName,
+  pillIcon,
+  pillLabel,
+  sectionHeader,
+  createLabel
 }: {
   label: Label
   items: readonly CosmosItem[]
@@ -61,6 +67,10 @@ function Level({
   parentCard?: ParentCardBtn
   parentId?: string | null
   parentName?: string
+  pillIcon?: string
+  pillLabel?: string
+  sectionHeader?: string
+  createLabel?: string
 }): React.JSX.Element | null {
   const shown = useInfoShown(info ?? null)
   const [creating, setCreating] = useState(false)
@@ -74,15 +84,15 @@ function Level({
     <Dropdown
       testId={`cosmos-${label.toLowerCase().replace(' ', '-')}`}
       ariaLabel={`${label} selector`}
-      title={`Choose ${label.toLowerCase()}`}
+      title={pillLabel ?? `Choose ${label.toLowerCase()}`}
       infoLevel={LEVEL[label]}
       containerClass="cosmos-level"
       locked={locked}
       noArrow={locked}
-      active={Boolean(cur)}
-      icon={shown?.icon ?? cur?.icon ?? ICON[label]}
-      label={shown?.short ?? cur?.name ?? `Select ${label}`}
-      badge={shown || !cur ? null : you(cur)}
+      active={Boolean(pillLabel) || Boolean(cur)}
+      icon={shown?.icon ?? pillIcon ?? cur?.icon ?? ICON[label]}
+      label={shown?.short ?? pillLabel ?? cur?.name ?? `Select ${label}`}
+      badge={shown || pillLabel || !cur ? null : you(cur)}
       after={
         creating ? (
           <CreateCelestialModal
@@ -114,7 +124,7 @@ function Level({
               {parentCard.icon} {parentCard.label}
             </DropdownItem>
           ) : null}
-          <div className="cosmic-navbar-dropdown-header">{label}</div>
+          <div className="cosmic-navbar-dropdown-header">{sectionHeader ?? label}</div>
           {items.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No {label.toLowerCase()}s yet.</div> : null}
           {items.map((i) => (
             <DropdownItem
@@ -141,7 +151,7 @@ function Level({
                   setCreating(true)
                 }}
               >
-                <span>➕ Create {label === 'Planet' ? 'Celestial (L6)' : `${label} (${CARD_LEVEL[label]})`}</span>
+                <span>➕ {createLabel ?? (label === 'Planet' ? 'Create L6 Body' : `Create ${label}`)}</span>
               </button>
             </div>
           ) : null}
@@ -151,9 +161,19 @@ function Level({
   )
 }
 
-/** The cosmic buttons before the working space: Void -> Galaxy -> Spiral Arm -> Star System -> Planet -> Observatory. Downstream levels stay hidden until an option is clicked. */
-export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.Element {
-  const { path, pick } = useCosmos()
+/** The cosmic buttons before the working space: D1 Void -> D2 Void 01 -> D3 Galaxy -> D4 Spiral Arm -> D5 Star System -> D6 Celestial Body -> D7 Observatory -> D8 Place -> D9 Identity. */
+export function CosmosPath({
+  setup,
+  companies,
+  onSelectCompany,
+  onCreateCompany
+}: {
+  setup?: SetupNav | null
+  companies?: Company[]
+  onSelectCompany?: (company: Company) => void
+  onCreateCompany?: (name: string) => Promise<void>
+}): React.JSX.Element {
+  const { path, observatoryOpen, pick } = useCosmos()
   const shows = useShowsPeople()
   const view = useObservatory((s) => s.view)
   const peopleView = view === 'people' || view === 'voidplans'
@@ -180,9 +200,13 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
   const systemsList = path.arm ? getMergedSystems(path.arm, entities) : []
   const celestialsList = path.system ? getMergedCelestials(path.system, entities) : []
 
-  const galaxyName = galaxiesList.find((g) => g.id === path.galaxy)?.name ?? 'Milky Way'
-  const armName = armsList.find((a) => a.id === path.arm)?.name ?? 'Orion Arm'
-  const systemName = systemsList.find((s) => s.id === path.system)?.name ?? 'Solar System'
+  const galaxyObj = galaxiesList.find((g) => g.id === path.galaxy)
+  const armObj = armsList.find((a) => a.id === path.arm)
+  const systemObj = systemsList.find((s) => s.id === path.system)
+
+  const galaxyName = galaxyObj?.name ?? 'Milky Way'
+  const armName = armObj?.name ?? 'Orion Spur'
+  const systemName = systemObj?.name ?? 'Solar System'
 
   return (
     <>
@@ -196,7 +220,11 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
           info={UNIVERSE}
           parentId={voidCurrent}
           parentName={voidName}
-          parentCard={{ level: 'void_instance', icon: '◉', label: `${voidName} Card` }}
+          pillIcon="🕳️"
+          pillLabel={voidName}
+          sectionHeader="Galaxies (L3)"
+          createLabel="Create Galaxy"
+          parentCard={{ level: 'void_instance', icon: '🕳️', label: `L2 · ${voidName} Card` }}
         />
       ) : null}
       {path.galaxy ? (
@@ -208,7 +236,11 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
           info={path.galaxy}
           parentId={path.galaxy}
           parentName={galaxyName}
-          parentCard={{ level: 'galaxy', icon: '🌌', label: `Galaxy Card: ${galaxyName}` }}
+          pillIcon={galaxyObj?.icon ?? '🌀'}
+          pillLabel={galaxyName}
+          sectionHeader="Spiral Arms (L4)"
+          createLabel="Create Spiral Arm"
+          parentCard={{ level: 'galaxy', icon: '🌀', label: `L3 · ${galaxyName} Card` }}
         />
       ) : null}
       {path.arm ? (
@@ -220,7 +252,11 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
           info={path.arm}
           parentId={path.arm}
           parentName={armName}
-          parentCard={{ level: 'arm', icon: '🌀', label: `Spiral Arm Card: ${armName}` }}
+          pillIcon={armObj?.icon ?? '💫'}
+          pillLabel={armName}
+          sectionHeader="Star Systems (L5)"
+          createLabel="Create Star System"
+          parentCard={{ level: 'arm', icon: '💫', label: `L4 · ${armName} Card` }}
         />
       ) : null}
       {path.system ? (
@@ -232,13 +268,18 @@ export function CosmosPath({ setup }: { setup?: SetupNav | null }): React.JSX.El
           info={path.system}
           parentId={path.system}
           parentName={systemName}
-          parentCard={{ level: 'system', icon: '☀️', label: systemName === 'Solar System' ? 'Solar System Card' : `Star System Card: ${systemName}` }}
+          pillIcon={systemObj?.icon ?? '☀️'}
+          pillLabel={systemName}
+          sectionHeader="Celestial Bodies (L6)"
+          createLabel="Create L6 Body"
+          parentCard={{ level: 'system', icon: '☀️', label: `L5 · ${systemName} Card` }}
         />
       ) : null}
-      {path.planet ? <Observatory /> : null}
-      {peopleView && path.planet ? <SlotFade><PeopleButton info={path.planet} /></SlotFade> : null}
-      {view === 'system' && canLive && path.planet ? <SlotFade><SystemButton /></SlotFade> : null}
-      {shows ? <SlotFade><NavModeButton /></SlotFade> : null}
+      {path.planet ? <CelestialBodyButton /> : null}
+      {path.planet && observatoryOpen ? <Observatory /> : null}
+      {peopleView && path.planet && observatoryOpen ? <SlotFade><PeopleButton info={path.planet} /></SlotFade> : null}
+      {view === 'system' && canLive && path.planet && observatoryOpen ? <SlotFade><SystemButton /></SlotFade> : null}
+      {shows && observatoryOpen ? <SlotFade><NavModeButton companies={companies} onSelectCompany={onSelectCompany} onCreateCompany={onCreateCompany} /></SlotFade> : null}
     </>
   )
 }

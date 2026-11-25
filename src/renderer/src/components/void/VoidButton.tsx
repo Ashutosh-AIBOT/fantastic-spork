@@ -62,9 +62,9 @@ export function VoidButton(): React.JSX.Element {
               close()
             }}
           >
-            <VoidMark size={16} /> The Void <small style={{ opacity: 0.6 }}>· Void Card</small>
+            <VoidMark size={16} /> L1 · The Void Card
           </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">Voids</div>
+          <div className="cosmic-navbar-dropdown-header">Voids (L2)</div>
           {voids.map((v) => (
             <DropdownItem
               key={v.id}
@@ -94,7 +94,7 @@ export function VoidButton(): React.JSX.Element {
                 setCreating(true)
               }}
             >
-              <span>➕ Create Void (L2)</span>
+              <span>➕ Create Void</span>
             </button>
           </div>
         </>

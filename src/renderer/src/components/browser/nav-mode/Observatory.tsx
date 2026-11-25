@@ -10,15 +10,15 @@ import { ComingSoon } from './PlanetPages'
 type Item = { id: ObservatoryView; icon: string; name: string }
 const PLACES: ReadonlyArray<Item> = [
   { id: 'people', icon: '👥', name: 'Earthly Being' },
+  { id: 'voidplans', icon: '◉', name: 'Voids Plans' },
   { id: 'system', icon: '🛰️', name: 'WorldEScrapers' },
   { id: 'xomni', icon: '🤖', name: 'XomniSystem' },
   { id: 'business', icon: '💼', name: 'EarthlyBusiness' },
-  { id: 'voidplans', icon: '◉', name: 'Voids Plans' },
   { id: 'starbusiness', icon: '⭐', name: 'Star System Business' },
   { id: 'plans63', icon: '🗓️', name: '63 Years Plans' }
 ]
 
-/** Observatory dropdown: Planet Card + 7 Places with dedicated Place Cards. */
+/** D7 Observatory dropdown: Observatory Places at top + 7 Places (L7). */
 export function Observatory(): React.JSX.Element | null {
   const { system, planet } = useCosmos((s) => s.path)
   const view = useObservatory((s) => s.view)
@@ -30,14 +30,6 @@ export function Observatory(): React.JSX.Element | null {
   const entities = useCelestialStore((s) => s.entities)
   const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
   if (!current) return null
-
-  const kindLabel = current.kind === 'star' ? 'Star Card' : current.kind === 'moon' ? 'Moon Card' : 'Planet Card'
-  const active =
-    specialKind === 'planet'
-      ? { id: view, icon: current.icon ?? '🪐', name: `${kindLabel}: ${current.name}` }
-      : specialKind === 'place'
-        ? PLACES.find((p) => p.id === specialPlace) ?? PLACES[0]!
-        : PLACES.find((p) => p.id === view) ?? PLACES[0]!
 
   const shown = PLACES.find((p) => p.id === page)
 
@@ -72,9 +64,10 @@ export function Observatory(): React.JSX.Element | null {
       testId="observatory-btn"
       ariaLabel="Observatory selector"
       title={`Observatory: ${current.name}`}
-      infoLevel={5}
-      icon={active.icon}
-      label={active.name}
+      infoLevel={6}
+      icon="🔭"
+      label="Observatory"
+      active
       after={shown ? (
         <ModalShell title={shown.name} icon={shown.icon} subtitle={current.name} label={`${shown.name} of ${current.name}`} onClose={() => setPage(null)}>
           <div data-testid={`observatory-page-${shown.id}`} style={{ padding: '4px 8px' }}>
@@ -87,18 +80,18 @@ export function Observatory(): React.JSX.Element | null {
         <>
           <DropdownItem
             radio={false}
-            testId="observatory-planet-card"
-            selected={specialKind === 'planet'}
+            testId="observatory-places-top"
+            selected={specialKind === 'place'}
             onSelect={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
-              useSpecialCardUi.getState().openPlanetCard('dashboard')
+              useSpecialCardUi.getState().openPlaceCard(view, 'overview')
               close()
             }}
           >
-            {current.icon ?? '🪐'} {current.kind === 'star' ? 'Star Card' : current.kind === 'moon' ? 'Moon Card' : 'Planet Card'}: {current.name}
+            🔭 Observatory Places
           </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">{current.name}</div>
+          <div className="cosmic-navbar-dropdown-header">Places (L7)</div>
           {PLACES.map((p) => item(p, close))}
         </>
       )}

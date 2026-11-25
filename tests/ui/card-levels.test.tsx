@@ -99,24 +99,34 @@ describe('L1–L12 Base Reference Cards, Cascading Dropdowns & Unified Flow', ()
     expect(screen.getByTestId('cosmos-star-system')).toBeTruthy()
     expect(screen.queryByTestId('cosmos-planet')).toBeNull()
 
-    // Click Solar System -> Planet appears, Observatory still hidden
+    // Click Solar System -> Celestial Bodies (D5) appears, D6 Celestial Body & D7 Observatory still hidden
     fireEvent.click(screen.getByTestId('cosmos-star-system'))
     fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => /Solar System/.test(b.textContent ?? ''))!)
     expect(screen.getByTestId('cosmos-planet')).toBeTruthy()
+    expect(screen.queryByTestId('cosmos-celestial')).toBeNull()
     expect(screen.queryByTestId('observatory-btn')).toBeNull()
 
-    // Click Earth -> Observatory appears
+    // Click Earth -> D6 Celestial Body (Earth) appears, D7 Observatory still hidden until clicked
     fireEvent.click(screen.getByTestId('cosmos-planet'))
     fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => /Earth/.test(b.textContent ?? ''))!)
+    expect(screen.getByTestId('cosmos-celestial')).toBeTruthy()
+    expect(screen.getByTestId('cosmos-celestial').textContent).toContain('Earth')
+    expect(screen.queryByTestId('observatory-btn')).toBeNull()
+
+    // Click Observatory inside D6 -> D7 Observatory appears
+    fireEvent.click(screen.getByTestId('cosmos-celestial'))
+    fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
     expect(screen.getByTestId('observatory-btn')).toBeTruthy()
 
     // Change ancestor Galaxy to Andromeda -> downstream levels clear and hide (L4 Spiral Arm shows for Andromeda Card & + Create L4)
     fireEvent.click(screen.getByTestId('cosmos-galaxy'))
     fireEvent.click(screen.getAllByRole('menuitemradio').find((b) => /Andromeda/.test(b.textContent ?? ''))!)
     expect(useCosmos.getState().path).toEqual({ galaxy: 'andromeda', arm: '', system: '', planet: '' })
+    expect(useCosmos.getState().observatoryOpen).toBe(false)
     expect(screen.getByTestId('cosmos-spiral-arm')).toBeTruthy()
     expect(screen.queryByTestId('cosmos-star-system')).toBeNull()
     expect(screen.queryByTestId('cosmos-planet')).toBeNull()
+    expect(screen.queryByTestId('cosmos-celestial')).toBeNull()
     expect(screen.queryByTestId('observatory-btn')).toBeNull()
   })
 
@@ -124,11 +134,20 @@ describe('L1–L12 Base Reference Cards, Cascading Dropdowns & Unified Flow', ()
     act(() => useSpecialCardUi.getState().openCosmosCard('galaxy', 'overview'))
     expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-2')
 
-    act(() => useSpecialCardUi.getState().openWorkspaceCard('overview'))
+    act(() => useSpecialCardUi.getState().openPlanetCard('dashboard'))
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-5')
+
+    act(() => useSpecialCardUi.getState().openPlaceCard('people', 'overview'))
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-7')
+
+    act(() => useSpecialCardUi.getState().openIdentityCard('overview'))
     expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-8')
 
-    act(() => useSpecialCardUi.getState().openProfileCard('overview'))
+    act(() => useSpecialCardUi.getState().openWorkspaceCard('overview'))
     expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-9')
+
+    act(() => useSpecialCardUi.getState().openProfileCard('overview'))
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-10')
 
     expect(typeof ProfileCardContent).toBe('function')
     expect(typeof ProfileCardRows).toBe('function')
@@ -204,7 +223,9 @@ describe('L1–L12 Base Reference Cards, Cascading Dropdowns & Unified Flow', ()
     useSpecialCardUi.getState().openPlanetCard('dashboard')
 
     render(React.createElement(React.Fragment, null, React.createElement(CosmosPath), React.createElement(PlanetCardContent)))
-    expect(screen.getByTestId('observatory-btn').textContent).toContain('Star Card: Sun')
+    expect(screen.getByTestId('cosmos-celestial').textContent).toContain('Sun')
+    fireEvent.click(screen.getByTestId('cosmos-celestial'))
+    expect(screen.getByTestId('cosmos-card-open-planet').textContent).toContain('Sun Star Card')
     expect(screen.getByTestId('planet-dashboard-page').textContent).toContain('L6 · Star Card: Sun')
     expect(screen.getByTestId('planet-custom-fields').textContent).toContain('Spectral')
     expect(screen.getByTestId('planet-custom-fields').textContent).toContain('G2V')

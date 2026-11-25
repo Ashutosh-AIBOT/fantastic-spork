@@ -24,8 +24,8 @@ describe('cosmos directory', () => {
     expect(systemsOf('orion-spur').map((s) => s.id)).toEqual(['solar-system', 'alpha-centauri', 'barnards-star', 'sirius', 'epsilon-eridani'])
     expect(systemsOf('orion-spur')[1]!.stars).toEqual(['Rigil Kentaurus (Alpha Centauri A)', 'Toliman (Alpha Centauri B)', 'Proxima Centauri'])
   })
-  it('the Solar System lists all 8 planets in order', () => {
-    expect(planetsOf('solar-system').map((p) => p.name)).toEqual(['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'])
+  it('the Solar System lists all 8 planets plus Sun and Moon in order', () => {
+    expect(planetsOf('solar-system').map((p) => p.name)).toEqual(['Mercury', 'Venus', 'Earth', 'Mars / Mangal', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Sun', 'Moon'])
   })
   it('levels with nothing real below them are empty, not invented', () => {
     expect(armsOf('andromeda')).toEqual([])

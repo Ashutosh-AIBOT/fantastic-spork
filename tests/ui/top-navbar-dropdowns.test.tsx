@@ -1,12 +1,25 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, within, cleanup } from '@testing-library/react'
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { useNavMode } from '../../src/renderer/src/lib/nav-mode'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import type { Company } from '../../src/shared/company-contract'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
 
 describe('Top navbar: mode, working space, profile and card buttons', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useObservatory.setState({ view: 'people' })
+    usePeople.setState({ people: [{ id: 'u1', name: 'Ashutosh', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+    useProfileStore.setState({ profiles: mockProfiles, activeProfileId: 'prof-1' })
+    useNavMode.setState({ mode: 'company' })
+  })
   afterEach(cleanup)
 
   const mockCompany: Company = {
@@ -19,6 +32,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
   const mockProfiles: Profile[] = [
     {
       id: 'prof-1',
+      companyId: 'comp-1',
       displayName: 'Ashutosh-Profile',
       customName: 'Ashutosh-Profile',
       avatarColor: '#f97316',
@@ -30,6 +44,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     },
     {
       id: 'prof-2',
+      companyId: 'comp-1',
       displayName: 'Secondary-Profile',
       customName: 'Secondary-Profile',
       avatarColor: '#6366f1',
@@ -89,43 +104,41 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     onOpenObservability: vi.fn()
   }
 
-  it('shows four buttons in Working Space mode: mode, working space, profile, card (the last two unchanged)', () => {
+  it('shows D9 Identity, D10 Workspace, and D11 Profile buttons in Working Space mode', () => {
     render(<OmniboxBar {...baseProps} />)
-    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Working Space')
+    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Ashutosh')
     expect(screen.getByTestId('company-btn').textContent).toContain('Orbit Tech Inc')
     expect(screen.getByRole('button', { name: /profile selector/i }).textContent).toContain('Ashutosh-Profile')
-    expect(screen.getByRole('button', { name: /project card selector/i }).textContent).toContain('ashutosh-test-02')
   })
 
-  it('the working space button lists working spaces and selects one', () => {
-    const onSelectCompany = vi.fn()
-    const other = { id: 'comp-2', name: 'Beta Co', createdAt: '', updatedAt: '' }
-    render(<OmniboxBar {...baseProps} companies={[mockCompany, other]} onSelectCompany={onSelectCompany} />)
+  it('D10 workspace dropdown lists profiles and selects one', () => {
+    const onSelectProfile = vi.fn()
+    render(<OmniboxBar {...baseProps} onSelectProfile={onSelectProfile} />)
     fireEvent.click(screen.getByTestId('company-btn'))
-    fireEvent.click(screen.getByText('🏢 Beta Co'))
-    expect(onSelectCompany).toHaveBeenCalledWith(other)
+    expect(screen.getByText('Profiles / Accounts (L10)')).toBeTruthy()
+    fireEvent.click(screen.getByText('🙂 Secondary-Profile'))
+    expect(onSelectProfile).toHaveBeenCalledWith(mockProfiles[1])
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('the card dropdown has one section per card type, each with its own cards', () => {
+  it('D11 profile dropdown lists project cards for the active profile', () => {
     const mixed = [...mockProjects, { ...mockProjects[0], id: 'proj-3', name: 'blog-calendar', cardType: 'content_creation' as const }]
     render(<OmniboxBar {...baseProps} allProjects={mixed} />)
-    fireEvent.click(screen.getByRole('button', { name: /project card selector/i }))
-    const free = screen.getByTestId('card-section-freelance'); const content = screen.getByTestId('card-section-content_creation')
-    expect(within(free).getByText('design-system-v2')).toBeTruthy()
-    expect(within(free).queryByText('blog-calendar')).toBeNull()
-    expect(within(content).getByText('blog-calendar')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /profile selector/i }))
+    const section = screen.getByTestId('profile-dropdown-project-cards')
+    expect(within(section).getByText(/design-system-v2/)).toBeTruthy()
+    expect(within(section).getByText(/blog-calendar/)).toBeTruthy()
   })
 
-  it('renders profile and project card buttons in top navbar', () => {
+  it('renders D10 and D11 buttons in top navbar outside tabs scroll area', () => {
     const { container } = render(<OmniboxBar {...baseProps} />)
     const profileBtn = screen.getByRole('button', { name: /profile selector/i })
-    const cardBtn = screen.getByRole('button', { name: /project card selector/i })
+    const companyBtn = screen.getByTestId('company-btn')
 
     expect(profileBtn).toBeTruthy()
-    expect(cardBtn).toBeTruthy()
+    expect(companyBtn).toBeTruthy()
     expect(profileBtn.textContent).toContain('Ashutosh-Profile')
-    expect(cardBtn.textContent).toContain('ashutosh-test-02')
+    expect(companyBtn.textContent).toContain('Orbit Tech Inc')
 
     // Verify .cosmic-navbar-selectors-group is NOT inside .cosmic-tabs-scroll-area
     const scrollArea = container.querySelector('.cosmic-tabs-scroll-area')
@@ -135,61 +148,39 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     expect(scrollArea?.contains(selectorsGroup)).toBe(false)
   })
 
-  it('toggles profile dropdown menu and displays working space header and profile items', () => {
-    const onSelectProfile = vi.fn()
-    render(<OmniboxBar {...baseProps} onSelectProfile={onSelectProfile} />)
+  it('toggles D11 profile dropdown menu and displays Profile Home and Project Cards (L12)', () => {
+    const onSelectProject = vi.fn()
+    render(<OmniboxBar {...baseProps} onSelectProject={onSelectProject} />)
 
     const profileBtn = screen.getByRole('button', { name: /profile selector/i })
     expect(screen.queryByRole('menu')).toBeNull()
 
-    // Click to open
     fireEvent.click(profileBtn)
     expect(screen.getByRole('menu')).toBeTruthy()
-    expect(screen.getByText('🏢 Orbit Tech Inc')).toBeTruthy()
-    expect(screen.getByText('▦ All Profiles')).toBeTruthy()
-    expect(screen.getByText('👤 Secondary-Profile')).toBeTruthy()
+    expect(screen.getByTestId('profile-dropdown-profile-card').textContent).toContain('🏠 Profile Home')
+    expect(screen.getByTestId('profile-dropdown-project-cards').textContent).toContain('Project Cards (L12) (2)')
 
-    // Select secondary profile
-    fireEvent.click(screen.getByText('👤 Secondary-Profile'))
-    expect(onSelectProfile).toHaveBeenCalledWith(mockProfiles[1])
-    expect(screen.queryByRole('menu')).toBeNull()
-  })
-
-  it('toggles project card dropdown and calls onSelectProject with selected card id', () => {
-    const onSelectProject = vi.fn()
-    render(<OmniboxBar {...baseProps} onSelectProject={onSelectProject} />)
-
-    const cardBtn = screen.getByRole('button', { name: /project card selector/i })
-    fireEvent.click(cardBtn)
-
-    const menu = screen.getByRole('menu')
-    expect(menu).toBeTruthy()
-    expect(within(menu).getByText(/Freelancing Project \(2\)/)).toBeTruthy() // the card dropdown lists cards in sections by type
-    expect(within(menu).getByText('ashutosh-test-02')).toBeTruthy()
-    expect(within(menu).getByText('design-system-v2')).toBeTruthy()
-    expect(within(menu).getByText('[Acme-Corp]')).toBeTruthy()
-
-    // Click second card
-    fireEvent.click(within(menu).getByText('design-system-v2'))
+    fireEvent.click(within(screen.getByTestId('profile-dropdown-project-cards')).getByText(/design-system-v2/))
     expect(onSelectProject).toHaveBeenCalledWith('proj-2')
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('opening card selector closes profile selector, and pressing Escape closes active dropdown', () => {
+  it('opening D11 profile selector closes D10 company selector, and pressing Escape closes active dropdown', () => {
     render(<OmniboxBar {...baseProps} />)
+    const companyBtn = screen.getByTestId('company-btn')
     const profileBtn = screen.getByRole('button', { name: /profile selector/i })
-    const cardBtn = screen.getByRole('button', { name: /project card selector/i })
 
-    // Open profile
+    // Open D10 workspace/profile selector
+    fireEvent.click(companyBtn)
+    expect(screen.getByText('🙂 Secondary-Profile')).toBeTruthy()
+
+    // Open D11 -> closes D10 (real browser click fires mouseDown then click)
+    fireEvent.mouseDown(profileBtn)
     fireEvent.click(profileBtn)
-    expect(screen.getByText('👤 Secondary-Profile')).toBeTruthy()
+    expect(screen.queryByText('🙂 Secondary-Profile')).toBeNull()
+    expect(screen.getByTestId('profile-dropdown-profile-card')).toBeTruthy()
 
-    // Open card -> closes profile
-    fireEvent.click(cardBtn)
-    expect(screen.queryByText('👤 Secondary-Profile')).toBeNull()
-    expect(screen.getByText('design-system-v2')).toBeTruthy()
-
-    // Press Escape -> closes card menu
+    // Press Escape -> closes D11 menu
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByRole('menu')).toBeNull()
   })
@@ -223,7 +214,30 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     expect(topBtn.className).toContain('is-selected')
 
     const projectCardsSection = screen.getByTestId('profile-dropdown-project-cards')
-    expect(projectCardsSection.textContent).toContain('Project Cards (2)')
+    expect(projectCardsSection.textContent).toContain('Project Cards (L12) (2)')
     expect(projectCardsSection.textContent).not.toContain('Profile Home (Ashutosh)')
+  })
+
+  it('hides D7–D11 until Observatory is clicked in D6, and D9 workspace selection calls onSelectCompany', () => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: false })
+    const onSelectCompany = vi.fn()
+    render(<OmniboxBar {...baseProps} onSelectCompany={onSelectCompany} />)
+
+    expect(screen.getByTestId('cosmos-celestial')).toBeTruthy()
+    for (const id of ['observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) {
+      expect(screen.queryByTestId(id)).toBeNull()
+    }
+
+    fireEvent.click(screen.getByTestId('cosmos-celestial'))
+    fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
+
+    for (const id of ['observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) {
+      expect(screen.getByTestId(id)).toBeTruthy()
+    }
+
+    fireEvent.click(screen.getByTestId('nav-mode-btn'))
+    const firstWs = screen.getAllByRole('menuitemradio')[0]!
+    fireEvent.click(firstWs)
+    expect(onSelectCompany).toHaveBeenCalledTimes(1)
   })
 })

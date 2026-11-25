@@ -9,9 +9,8 @@ export function SystemButton(): React.JSX.Element {
   const chosen = useWorld((s) => s.user)
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const specialPlace = useSpecialCardUi((s) => s.placeId)
-  const user = SYSTEM_USERS.find((u) => u.id === chosen) ?? SYSTEM_USERS.find((u) => u.id === 'domains-lord')!
   return (
-    <Dropdown testId="system-btn" ariaLabel="WorldEScrapers selector" title="WorldEScrapers: the users the system made" infoLevel={6} icon={user.icon} label={user.name}>
+    <Dropdown testId="system-btn" ariaLabel="WorldEScrapers selector" title="WorldEScrapers (L7) and Identities (L8)" infoLevel={7} active icon="🛰️" label="WorldEScrapers">
       {(close) => (
         <>
           <DropdownItem
@@ -25,9 +24,9 @@ export function SystemButton(): React.JSX.Element {
               close()
             }}
           >
-            🛰️ WorldEScrapers Card
+            🛰️ L7 · WorldEScrapers Card
           </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">WorldEScrapers</div>
+          <div className="cosmic-navbar-dropdown-header">Identities (L8)</div>
           {SYSTEM_USERS.map((u) => (
             <DropdownItem key={u.id} selected={u.id === chosen} disabled={!u.ready} testId={`system-user-${u.id}`} onSelect={() => { void chooseSystemUser(u.id); close() }}>{u.icon} {u.name}{u.ready ? '' : ' · coming soon'}</DropdownItem>
           ))}

@@ -16,7 +16,9 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
   const planet = useCosmos((s) => s.path.planet)
   const obsView = useObservatory((s) => s.view)
   const placeId = obsView === 'voidplans' ? 'voidplans' : 'people'
-  const placeLabel = placeId === 'voidplans' ? '◉ Voids Plans Card' : '👥 Earthly Being Card'
+  const placeIcon = placeId === 'voidplans' ? '◉' : '👥'
+  const placeName = placeId === 'voidplans' ? 'Voids Plans' : 'Earthly Being'
+  const placeLabel = placeId === 'voidplans' ? '◉ L7 · Voids Plans Card' : '👥 L7 · Earthly Being Card'
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const specialPlace = useSpecialCardUi((s) => s.placeId)
   const everyone = usePeople((s) => s.people)
@@ -36,7 +38,7 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
   /** Opens a Voids Plans person: switches to Voids Plans, selects the person, and opens their full Profile Home card. */
   const openVoidsPerson = (v: (typeof VOIDS_PEOPLE)[number]): void => { void (async () => { await openProfileHomeCardOnly(v.slug); await usePeople.getState().reload(); await setActive(v.id) })() }
   return (
-    <Dropdown testId="people-btn" ariaLabel="People selector" title="People: the accounts living on this planet" infoLevel={6} icon={shown?.icon ?? '👤'} label={shown?.short ?? active?.name ?? 'Create account'}
+    <Dropdown testId="people-btn" ariaLabel="Place and Identities selector" title="Place (L7) and Identities (L8)" infoLevel={7} active icon={shown?.icon ?? placeIcon} label={shown?.short ?? placeName}
       after={creating ? <CreateAccount onClose={() => setCreating(false)} /> : null}>
       {(close) => (
         <>
@@ -53,13 +55,15 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
           >
             {placeLabel}
           </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">People</div>
+          <div className="cosmic-navbar-dropdown-header">Identities (L8)</div>
           {visiblePeople.map((p) => (
             <DropdownItem key={p.id} selected={p.id === active?.id} onSelect={() => { useCosmosInfo.getState().close(); void setActive(p.id); close() }}>👤 {p.name}{p.country ? ` ${flagOf(p.country)}` : ''}</DropdownItem>
           ))}
           {others.length ? <div className="cosmic-navbar-dropdown-header" data-testid="people-voids-header">Voids Plans</div> : null}
           {others.map((v) => <DropdownItem key={v.id} testId={`people-voids-${v.slug}`} onSelect={() => { close(); openVoidsPerson(v) }}>🪐 {v.name}</DropdownItem>)}
-          <button type="button" role="menuitem" data-testid="people-create" className="cosmic-navbar-dropdown-item" onClick={() => { close(); setCreating(true) }}><span>➕ Create account</span></button>
+          <div className="cosmic-navbar-dropdown-footer">
+            <button type="button" role="menuitem" data-testid="people-create" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" onClick={() => { close(); setCreating(true) }}><span>➕ Create Identity</span></button>
+          </div>
         </>
       )}
     </Dropdown>

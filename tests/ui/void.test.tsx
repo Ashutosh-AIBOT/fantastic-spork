@@ -6,10 +6,11 @@ import { CosmosInfoHost } from '../../src/renderer/src/components/cosmos-info'
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { useInfoClass } from '../../src/renderer/src/lib/cosmos-info'
 import { useObserverUi } from '../../src/renderer/src/lib/observer-ui'
+import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
 import { useVoidUi } from '../../src/renderer/src/lib/void-ui'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
-beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useVoidUi.setState({ open: false, current: 'v1' }); useObserverUi.setState({ open: false }) })
+beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useVoidUi.setState({ open: false, current: 'v1' }); useObserverUi.setState({ open: false }); useSpecialCardUi.getState().closeSpecialCard() })
 afterEach(cleanup)
 
 describe('The Void', () => {
@@ -22,14 +23,13 @@ describe('The Void', () => {
     expect(screen.getAllByRole('menuitemradio').map((b) => b.textContent)).toEqual(['◉ Void 01 · our universe✓', '◉ Void 02 · coming soon', '◉ Void 03 · coming soon'])
     expect((screen.getByTestId('void-v2') as HTMLButtonElement).disabled).toBe(true)
   })
-  it('The Void opens one page that is only the full-screen artwork (no round logo); every other dropdown hides; Esc returns', () => {
+  it('The Void top item opens L1 The Void Card and hides every other dropdown via is-info-0', () => {
     render(<><CosmosPath /><CosmosInfoHost /></>)
     fireEvent.click(screen.getByTestId('void-btn')); fireEvent.click(screen.getByTestId('void-absolute'))
-    const page = screen.getByTestId('void-page')
-    expect(page.querySelectorAll('img').length).toBe(0); expect(page.textContent).toBe(''); expect(page.style.backgroundImage).toContain('url(')
+    expect(useSpecialCardUi.getState().activeKind).toBe('cosmos')
+    expect(useSpecialCardUi.getState().cosmosLevel).toBe('void')
     expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-0')
     expect(screen.getByTestId('void-btn').getAttribute('title')).toBe('The Void')
-    fireEvent.keyDown(window, { key: 'Escape' }); expect(screen.queryByTestId('void-page')).toBeNull()
   })
   it('Void 01 brings our universe back, and another page replaces the Void page', () => {
     render(<CosmosInfoHost />)

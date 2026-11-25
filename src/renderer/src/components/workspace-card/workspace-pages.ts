@@ -7,5 +7,5 @@ export interface WorkspaceRow {
 
 export const WORKSPACE_BASE_ROWS: readonly WorkspaceRow[] = [
   { id: 'overview', group: 'Workspace', title: 'Workspace Overview', icon: '🗂️' },
-  { id: 'xomni', group: 'Smart AI', title: 'Workspace Xomni', icon: '🪐' }
+  { id: 'xomni', group: 'Smart AI', title: 'Xomni = Observer', icon: '🪐' }
 ]

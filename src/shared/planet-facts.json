@@ -258,6 +258,28 @@
           "value": "11.0 m/s²"
         }
       ]
+    },
+    "sun": {
+      "stats": [
+        { "label": "Diameter", "value": "1,392,700 km" },
+        { "label": "Mass", "value": "1.99 × 10³⁰ kg" },
+        { "label": "Day (one rotation)", "value": "25.4 Earth days" },
+        { "label": "Year (one orbit)", "value": "230 million years (galactic)" },
+        { "label": "Moons", "value": "0" },
+        { "label": "Average temperature", "value": "5,500 °C" },
+        { "label": "Gravity", "value": "274.0 m/s²" }
+      ]
+    },
+    "moon": {
+      "stats": [
+        { "label": "Diameter", "value": "3,475 km" },
+        { "label": "Mass", "value": "7.35 × 10²² kg" },
+        { "label": "Day (one rotation)", "value": "27.3 Earth days" },
+        { "label": "Year (one orbit)", "value": "27.3 Earth days" },
+        { "label": "Moons", "value": "0" },
+        { "label": "Average temperature", "value": "−23 °C" },
+        { "label": "Gravity", "value": "1.62 m/s²" }
+      ]
     }
   }
 }
