@@ -5,7 +5,10 @@
  * Hermes, Claude Code, and Cursor to Cosmic Browser's live Profile and Project Cards.
  */
 
+import { readFileSync } from 'node:fs'
 import http from 'node:http'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import readline from 'node:readline'
 
 const PORT = 47321
@@ -121,8 +124,14 @@ const TOOLS = [
   }
 ]
 
+function loadMcpToken() {
+  if (process.env.COSMIC_MCP_TOKEN) return process.env.COSMIC_MCP_TOKEN
+  try { return readFileSync(join(homedir(), '.cosmic-mcp.token'), 'utf8').trim() } catch { return '' }
+}
+
 function httpRequest(method, path, body = null) {
   return new Promise((resolve, reject) => {
+    const token = loadMcpToken()
     const payload = body ? JSON.stringify(body) : null
     const req = http.request(
       {
@@ -132,6 +141,11 @@ function httpRequest(method, path, body = null) {
         method,
         headers: {
           'content-type': 'application/json',
+          ...(token ? { 'x-mcp-token': token } : {}),
+          'x-mcp-person': TARGET_PERSON_ID,
+          'x-mcp-level': ACCESS_SCOPE.level,
+          'x-mcp-scope': ACCESS_SCOPE.scope,
+          'x-mcp-entity': ACCESS_SCOPE.entityId,
           ...(payload ? { 'content-length': Buffer.byteLength(payload) } : {})
         }
       },
@@ -139,11 +153,14 @@ function httpRequest(method, path, body = null) {
         let data = ''
         res.on('data', (chunk) => { data += chunk })
         res.on('end', () => {
-          try {
-            resolve({ status: res.statusCode, data: data.startsWith('{') || data.startsWith('[') ? JSON.parse(data) : data })
-          } catch {
-            resolve({ status: res.statusCode, data })
+          const parsed = (() => {
+            try { return data.startsWith('{') || data.startsWith('[') ? JSON.parse(data) : data } catch { return data }
+          })()
+          if ((res.statusCode ?? 500) >= 400) {
+            reject(new Error(`HTTP ${res.statusCode}: ${typeof parsed === 'string' ? parsed : JSON.stringify(parsed)}`))
+            return
           }
+          resolve({ status: res.statusCode, data: parsed })
         })
       }
     )

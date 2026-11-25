@@ -1,3 +1,7 @@
+import { randomBytes } from 'node:crypto'
+import { writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { ASHUTOSH_ID } from '../../voidsplan'
 import { log } from '../logging'
@@ -35,9 +39,31 @@ tick();setInterval(tick,3000)
 </script></body></html>`
 
 let server: Server | null = null
+let mcpToken = process.env.COSMIC_MCP_TOKEN || ''
+
+function ensureMcpToken(): string {
+  if (!mcpToken) {
+    mcpToken = randomBytes(32).toString('hex')
+    try { writeFileSync(join(homedir(), '.cosmic-mcp.token'), mcpToken, { mode: 0o600 }) } catch { /* best-effort */ }
+  }
+  return mcpToken
+}
+
+function checkMcpAuth(req: IncomingMessage, target: string): { ok: true } | { ok: false; status: number; error: string } {
+  const token = String(req.headers['x-mcp-token'] ?? '')
+  if (!mcpToken || token !== mcpToken) return { ok: false, status: 401, error: 'unauthorized' }
+  const scopedPerson = req.headers['x-mcp-person'] ? String(req.headers['x-mcp-person']) : null
+  const scopeKind = req.headers['x-mcp-scope'] ? String(req.headers['x-mcp-scope']) : null
+  if (scopedPerson && (scopeKind === 'profile' || scopeKind === 'card') && target !== scopedPerson) {
+    return { ok: false, status: 403, error: 'scope_forbidden' }
+  }
+  return { ok: true }
+}
+
 /** The System health and card API page, served to this laptop only (127.0.0.1:47321). */
 export function startHealthServer(): void {
   if (server) return
+  ensureMcpToken()
   server = createServer((req, res) => {
     const rawUrl = req.url ?? '/'
     const path = rawUrl.split('?')[0]
@@ -47,6 +73,10 @@ export function startHealthServer(): void {
       void (async () => {
         const body = await readJson(req); const store = getPersonDataStore()
         const target = String(body.personId ?? queryPerson ?? ASHUTOSH_ID)
+        if (path.startsWith('/api/profile/') || path === '/api/laptop/cleanup' || path === '/api/laptop/analyze') {
+          const auth = checkMcpAuth(req, target)
+          if (!auth.ok) { res.writeHead(auth.status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: auth.error })); return }
+        }
         if (path === '/api/profile/checkin' && store) {
           await store.addEntry(target, { kind: 'checkin', data: { note: String(body.note ?? 'Daily check-in via Agent') } })
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
@@ -87,6 +117,10 @@ export function startHealthServer(): void {
     if (path === '/health.json') { void readHealth().then((h) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(h)) }).catch(() => { res.writeHead(500).end('{}') }); return }
     if (path === '/api/laptop/storage.json') { void readStorageAnalysis(query.get('force') === '1').then((s) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(s)) }).catch(() => { res.writeHead(500).end('{}') }); return }
     if (path === '/api/laptop/security.json') { void readSecurityReport().then((s) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(s)) }).catch(() => { res.writeHead(500).end('{}') }); return }
+    if (path.startsWith('/api/profile/') || path === '/profile/context' || path === '/profile.json') {
+      const auth = checkMcpAuth(req, target)
+      if (!auth.ok) { res.writeHead(auth.status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: auth.error })); return }
+    }
     if (path === '/api/profile/context' || path === '/profile/context') { void getPersonBrief(target).then((ctx) => { res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' }).end(ctx) }).catch(() => { res.writeHead(500).end('') }); return }
     if (path === '/api/profile/data' || path === '/profile.json') { void (async () => { const data = await getPersonDataStore()?.get(target); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(data ?? {})) })().catch(() => { res.writeHead(500).end('{}') }); return }
     if (path === '/api/profile/chats') { void (async () => { const store = getPersonDataStore(); const data = store ? await store.get(target) : null; const chats = (data?.entries ?? []).filter((e) => e.kind === 'checkin').slice(-20); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(chats)) })().catch(() => { res.writeHead(500).end('[]') }); return }

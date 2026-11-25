@@ -1,9 +1,8 @@
 import React, { useState } from 'react'
 import { BASE_CARD_LEVELS, type CardLevelId } from '../../../../shared/card-levels'
 import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
-import { AnswerSources, RecentChats, ScopeAgentChat } from '../agents'
-import type { EngineType } from '../agents/engine-themes'
-import { AgentBridgePanel } from '../smart-ai/AgentBridgePanel'
+import { AnswerSources, RecentChats, ScopeAgentChat, type EngineType } from '../agents'
+import { AgentBridgePanel } from '../smart-ai'
 
 const KEY = 'cosmic:smart-ai-panels'
 const read = (): { l: boolean; r: boolean } => {

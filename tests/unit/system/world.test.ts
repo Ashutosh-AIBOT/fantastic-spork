@@ -57,10 +57,10 @@ describe('what Voids Plans starts with: each person has their own', () => {
   const all = [...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES]
   it('the same 8 numbered workspaces, 5 profiles in each, starter cards and Company01 for each of the 7 people; ids carry the person', () => {
     expect(VOIDS_PEOPLE.map((p) => p.slug)).toEqual(['ashutosh', 'thiago', 'amara', 'mateo', 'liam', 'wei', 'kwame'])
-    expect(VOID_PLANS_WORKSPACES).toHaveLength(7 * 8); expect(VOID_PLANS_COMPANIES).toHaveLength(7); expect(VOID_PLANS_PROFILES).toHaveLength(7 * 40); expect(VOID_PLANS_CARDS).toHaveLength(7 * 7)
+    expect(VOID_PLANS_WORKSPACES).toHaveLength(7 * 8 + 1); expect(VOID_PLANS_COMPANIES).toHaveLength(7); expect(VOID_PLANS_PROFILES).toHaveLength(7 * 40 + 7); expect(VOID_PLANS_CARDS).toHaveLength(7 * 7 + 21)
     expect(workspacesOf('thiago').slice(0, 3).map((w) => w.name)).toEqual(['01 \u00b7 ContentCreationWorkspace', '02 \u00b7 FreelancerWorkspace', '03 \u00b7 TradingWorkspace'])
     expect(new Set(VOID_PLANS_PROFILES.map((p) => p.name)).size).toBe(VOID_PLANS_PROFILES.length) // two profiles never share a name (same name = duplicate)
-    expect(new Set([...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES, ...VOID_PLANS_PROFILES, ...VOID_PLANS_CARDS].map((i) => i.id)).size).toBe(7 * (8 + 1 + 40 + 7))
+    expect(new Set([...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES, ...VOID_PLANS_PROFILES, ...VOID_PLANS_CARDS].map((i) => i.id)).size).toBe(7 * (8 + 1 + 40 + 7) + 1 + 7 + 21)
     expect(cardsOf('wei').filter((c) => c.cardType === 'smart_ai').map((c) => [c.id, c.companyId, c.profileId, c.name])).toEqual([['vp-wei-card-profilehome', 'vp-wei-co-content', 'vp-wei-pr-content-1', 'Profile Home']])
     const cards = (slug: string, co: string): ReturnType<typeof cardsOf> => cardsOf(slug).filter((c) => c.cardType !== 'smart_ai' && c.companyId === `vp-${slug}-co-${co}`)
     expect(cards('amara', 'freelancer').map((c) => [c.profileId, c.cardType])).toEqual([['vp-amara-pr-freelancer-1', 'freelance'], ['vp-amara-pr-freelancer-2', 'freelance']])

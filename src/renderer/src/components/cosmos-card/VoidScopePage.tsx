@@ -1,5 +1,5 @@
 import React from 'react'
-import { card, muted } from '../smart-ai/person/ui'
+import { card, muted } from '../smart-ai'
 
 interface VoidScopePageProps {
   targetVoidId: string
