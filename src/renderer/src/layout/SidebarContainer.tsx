@@ -11,6 +11,7 @@ import { PlanetCardRows } from '../components/planet-card'
 import { PLACE_META, PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
 import { armsOf, galaxies, systemsOf } from '../../../shared/cosmos'
+import { useCardsMode } from '../lib/cards-mode'
 import { useCosmos } from '../lib/cosmos'
 import { usePersonOn } from '../lib/people'
 import { useSpecialCardUi } from '../lib/special-card-ui'
@@ -112,6 +113,7 @@ export function SidebarContainer({
   snapshot
 }: SidebarContainerProps): React.JSX.Element {
   const specialKind = useSpecialCardUi((s) => s.activeKind)
+  const { mode: cardsMode, setMode: setCardsMode } = useCardsMode()
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
   const placeId = useSpecialCardUi((s) => s.placeId)
   const cosmosPath = useCosmos((s) => s.path)
@@ -174,7 +176,26 @@ export function SidebarContainer({
             </div>
             <div className="sidebar-panel-body">
               {specialKind === 'workspace' ? <WorkspaceCardRows /> : specialKind === 'identity' ? <IdentityCardRows /> : specialKind === 'planet' ? <PlanetCardRows /> : specialKind === 'place' ? <PlaceCardRows /> : specialKind === 'cosmos' ? <CosmosCardRows /> : (
-              <ProfileSidebar
+              <>
+                <div data-testid="sidebar-cards-mode" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, padding: '8px 10px 4px' }}>
+                  <button
+                    type="button"
+                    data-testid="sidebar-cards-mode-individual"
+                    onClick={() => setCardsMode('individual')}
+                    style={{ padding: '5px 6px', borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: 'pointer', border: `1px solid ${cardsMode === 'individual' ? 'rgba(99,102,241,0.55)' : 'rgba(255,255,255,0.08)'}`, background: cardsMode === 'individual' ? 'rgba(99,102,241,0.2)' : 'rgba(255,255,255,0.03)', color: cardsMode === 'individual' ? '#e0e7ff' : '#94a3b8' }}
+                  >
+                    🗂️ Individual Profile Cards
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="sidebar-cards-mode-hub"
+                    onClick={() => setCardsMode('hub')}
+                    style={{ padding: '5px 6px', borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: 'pointer', border: `1px solid ${cardsMode === 'hub' ? 'rgba(99,102,241,0.55)' : 'rgba(255,255,255,0.08)'}`, background: cardsMode === 'hub' ? 'rgba(99,102,241,0.2)' : 'rgba(255,255,255,0.03)', color: cardsMode === 'hub' ? '#e0e7ff' : '#94a3b8' }}
+                  >
+                    🧩 Profile Card Hub
+                  </button>
+                </div>
+                <ProfileSidebar
                 dashboardSlot={<DashboardRail />}
                 profiles={companyProfiles}
                 activeProfileId={activeProfileId}
@@ -274,6 +295,7 @@ export function SidebarContainer({
                 }}
                 onToast={setToast}
               />
+              </>
               )}
             </div>
           </div>

@@ -4,7 +4,7 @@ import { cardsOfCompany, profilesOfCompany } from '../../../../../shared/company
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { cardInDomain, useDomainPick } from '../../../lib/domain-pick'
 import { useCardsMode } from '../../../lib/cards-mode'
-import { CardsModeButton, CompanyButton, CosmosPath, CountriesButton, DomainsButton, PinNavButton } from '../nav-mode'
+import { CompanyButton, CosmosPath, CountriesButton, DomainsButton, PinNavButton } from '../nav-mode'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useHomeView, useObservatory } from '../../../lib/cosmos'
@@ -39,7 +39,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             {(setup ? setup.hasCompany : !home) && (
               <CompanyButton companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} onCreateCompany={system ? undefined : c.onCreateCompany} />
             )}
-            {!setup && !home && <CardsModeButton />}
             {(setup ? setup.hasProfile : !home && !hubMode) && (<>
             {/* 1. Profile Selector Dropdown */}
             <div className="cosmic-navbar-selector-container" data-info-level={7} ref={profileDropdownRef}>
@@ -104,6 +103,31 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       })}
                     </div>
                   ))}
+                  {!setup ? (
+                    <div className="cosmic-navbar-card-section" data-testid="profile-cards-mode-section">
+                      <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Cards Mode</span></div>
+                      <button
+                        type="button"
+                        className={`cosmic-navbar-dropdown-item ${!hubMode ? 'is-selected' : ''}`}
+                        data-testid="profile-cards-mode-individual"
+                        role="menuitem"
+                        onClick={() => { useCardsMode.getState().setMode('individual'); setProfileDropdownOpen(false) }}
+                      >
+                        <span>🗂️ Individual Profile Cards</span>
+                        {!hubMode && <span className="cosmic-navbar-check">✓</span>}
+                      </button>
+                      <button
+                        type="button"
+                        className={`cosmic-navbar-dropdown-item ${hubMode ? 'is-selected' : ''}`}
+                        data-testid="profile-cards-mode-hub"
+                        role="menuitem"
+                        onClick={() => { useCardsMode.getState().setMode('hub'); setProfileDropdownOpen(false) }}
+                      >
+                        <span>🧩 Profile Card Hub</span>
+                        {hubMode && <span className="cosmic-navbar-check">✓</span>}
+                      </button>
+                    </div>
+                  ) : null}
                   {c.onOpenAddProfile && !system ? (
                     <div className="cosmic-navbar-dropdown-footer">
                       <button type="button" className="cosmic-navbar-dropdown-item cosmic-navbar-add-card" data-testid="profile-add-btn" role="menuitem" onClick={() => { setProfileDropdownOpen(false); c.onOpenAddProfile?.() }}>
