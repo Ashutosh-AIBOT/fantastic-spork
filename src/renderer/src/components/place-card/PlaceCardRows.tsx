@@ -1,85 +1,79 @@
-import React, { useState } from 'react'
+import React, { useMemo } from 'react'
+import { VOIDS_PEOPLE } from '../../../../voidsplan'
+import { useCosmos } from '../../lib/cosmos'
+import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
 import { PLACE_META, placeMetaOf } from './place-pages'
 
-const groupBtnStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  width: '100%',
-  background: 'rgba(255,255,255,0.03)',
-  border: '1px solid rgba(255,255,255,0.06)',
-  borderRadius: 6,
-  color: '#94a3b8',
-  letterSpacing: '.12em',
-  textTransform: 'uppercase',
-  padding: '5px 8px',
-  fontSize: 10,
-  fontWeight: 700,
-  cursor: 'pointer',
-  textAlign: 'left'
-}
-
-/** Collapsible sidebar rows for the 7 Observatory Place Cards. */
+/** Collapsible sidebar rows for L7 Observatory Place Cards: START, full SMART AI, Identities, and All 7 Places. */
 export function PlaceCardRows(): React.JSX.Element {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const placeId = useSpecialCardUi((s) => s.placeId)
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const openPlace = useSpecialCardUi((s) => s.openPlaceCard)
+  const openIdentityCard = useSpecialCardUi((s) => s.openIdentityCard)
+  const planet = useCosmos((s) => s.path.planet)
+  const allPeople = usePeople((s) => s.people)
   const meta = placeMetaOf(placeId)
-  const toggle = (g: string): void => setCollapsed((p) => ({ ...p, [g]: !p[g] }))
 
-  return (
-    <div data-testid="place-card-rows" style={{ display: 'grid', gap: 6, padding: '8px 10px' }}>
-      <div style={{ display: 'grid', gap: 2 }}>
-        <button type="button" onClick={() => toggle('Place')} aria-expanded={!collapsed['Place']} style={groupBtnStyle}>
-          <span>{meta.name}</span>
-          <span aria-hidden>{collapsed['Place'] ? '▸' : '▾'}</span>
-        </button>
-        {!collapsed['Place'] ? (
-          <div style={{ display: 'grid', gap: 1 }}>
-            {[
-              { id: 'overview', icon: meta.icon, title: 'Overview & Identities' },
-              { id: 'xomni', icon: '🤖', title: `${meta.name} Xomni` }
-            ].map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                data-testid={`place-row-${r.id}`}
-                className={`basic-project-tab-btn${activeTab === r.id ? ' is-active' : ''}`}
-                onClick={() => setTab(r.id)}
-              >
-                <span style={{ fontSize: 13 }} aria-hidden>{r.icon}</span>
-                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
+  const identities = useMemo(() => {
+    if (placeId === 'voidplans') return VOIDS_PEOPLE.map((vp) => ({ id: vp.id, name: vp.name }))
+    if (placeId === 'people') return allPeople.filter((p) => p.planetId === planet).map((p) => ({ id: p.id, name: p.name }))
+    return []
+  }, [placeId, allPeople, planet])
 
-      <div style={{ display: 'grid', gap: 2 }}>
-        <button type="button" onClick={() => toggle('Places')} aria-expanded={!collapsed['Places']} style={groupBtnStyle}>
-          <span>All 7 Places</span>
-          <span aria-hidden>{collapsed['Places'] ? '▸' : '▾'}</span>
-        </button>
-        {!collapsed['Places'] ? (
-          <div style={{ display: 'grid', gap: 1 }}>
-            {PLACE_META.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                data-testid={`place-switch-${p.id}`}
-                className={`basic-project-tab-btn${placeId === p.id ? ' is-active' : ''}`}
-                onClick={() => openPlace(p.id, 'overview')}
-              >
-                <span style={{ fontSize: 13 }} aria-hidden>{p.icon}</span>
-                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  )
+  const groups: SidebarGroup[] = [
+    {
+      id: 'start',
+      title: 'Start',
+      items: [
+        {
+          id: 'overview',
+          icon: '🧭',
+          label: 'Dashboard',
+          active: !activeTab || activeTab === 'overview' || activeTab === 'dashboard',
+          testId: 'place-row-overview',
+          onClick: () => setTab('overview')
+        },
+        {
+          id: 'about',
+          icon: '🪪',
+          label: 'About',
+          active: activeTab === 'about',
+          testId: 'place-row-about',
+          onClick: () => setTab('about')
+        }
+      ]
+    },
+    buildSmartAiGroup(activeTab, setTab),
+    {
+      id: 'identities',
+      title: `${meta.name} Identities (${identities.length})`,
+      items: identities.map((idItem) => ({
+        id: idItem.id,
+        icon: '👤',
+        label: idItem.name,
+        testId: `place-identity-${idItem.id}`,
+        onClick: () => {
+          void usePeople.getState().setActive(idItem.id)
+          openIdentityCard('overview')
+        }
+      }))
+    },
+    {
+      id: 'places',
+      title: 'All 7 Places',
+      items: PLACE_META.map((p) => ({
+        id: p.id,
+        icon: p.icon,
+        label: p.name,
+        active: placeId === p.id,
+        testId: `place-switch-${p.id}`,
+        onClick: () => openPlace(p.id, 'overview')
+      }))
+    }
+  ]
+
+  return <LevelCardSidebar testId="place-card-rows" groups={groups} />
 }

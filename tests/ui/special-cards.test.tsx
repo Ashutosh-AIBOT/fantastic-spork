@@ -1,13 +1,17 @@
-import { describe, expect, it } from 'vitest'
+// @vitest-environment jsdom
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
 import { WORKSPACE_BASE_ROWS, WorkspaceCardContent, WorkspaceCardRows } from '../../src/renderer/src/components/workspace-card'
 import { IDENTITY_BASE_ROWS, IdentityCardContent, IdentityCardRows } from '../../src/renderer/src/components/identity-card'
 import { PLANET_ROWS, PlanetCardContent, PlanetCardRows } from '../../src/renderer/src/components/planet-card'
 import { PLACE_META, PlaceCardContent, PlaceCardRows } from '../../src/renderer/src/components/place-card'
 import { COSMOS_ROWS, COSMOS_LEVEL_META, rowsForCosmosLevel, CosmosCardContent, CosmosCardRows } from '../../src/renderer/src/components/cosmos-card'
+import { ProfileCardRows } from '../../src/renderer/src/components/profile-card'
 import { CardXomniView } from '../../src/renderer/src/components/cards/CardShell'
 
 describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
+  afterEach(cleanup)
   it('manages special card state transitions cleanly', () => {
     useSpecialCardUi.getState().closeSpecialCard()
     expect(useSpecialCardUi.getState().activeKind).toBeNull()
@@ -79,6 +83,19 @@ describe('Workspace, Identity, Planet, Place & Cosmos Cards', () => {
       CardXomniView
     ]) {
       expect(typeof comp).toBe('function')
+    }
+  })
+
+  it('renders START (Dashboard, About) and full SMART AI (Xomni, Hermes, Paperclip, OpenClaw) in every L1-L10 card sidebar', () => {
+    for (const Sidebar of [CosmosCardRows, PlanetCardRows, PlaceCardRows, IdentityCardRows, WorkspaceCardRows, ProfileCardRows]) {
+      const { unmount } = render(<Sidebar />)
+      expect(screen.getByTestId('level-group-start')).toBeTruthy()
+      expect(screen.getByTestId('level-group-smart-ai')).toBeTruthy()
+      expect(screen.getByTestId('smart-ai-row-xomni')).toBeTruthy()
+      expect(screen.getByTestId('smart-ai-row-hermes')).toBeTruthy()
+      expect(screen.getByTestId('smart-ai-row-paperclip')).toBeTruthy()
+      expect(screen.getByTestId('smart-ai-row-openclaw')).toBeTruthy()
+      unmount()
     }
   })
 })

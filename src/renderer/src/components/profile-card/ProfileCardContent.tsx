@@ -8,6 +8,7 @@ import { useActiveUserCards } from '../../lib/card-data'
 import { openProfileHomeForProfile } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 
 const muted = '#94a3b8'
 const card: React.CSSProperties = {
@@ -37,6 +38,10 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
   const profileCards = allCards.filter((c) => !isProfileHomeId(c.id) && !isProfileHomeCard(c) && (!profile || c.profileId === profile.id))
   const name = profile ? (profile.customName || profile.displayName) : 'Profile'
   const meta = BASE_CARD_LEVELS.L10
+
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <SmartAiAgentPanel agent={activeTab} levelLabel="L10" entityName={name} accent={meta.accent} onBack={() => setTab('dashboard')} />
+  }
 
   if (activeTab === 'xomni') {
     return (

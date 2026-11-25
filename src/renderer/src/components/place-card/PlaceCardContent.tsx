@@ -6,6 +6,7 @@ import { useCosmos } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { card, muted } from '../smart-ai/person/ui'
 import { placeMetaOf } from './place-pages'
 
@@ -35,6 +36,24 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
   }, [placeId, allPeople, planet])
 
   const userCards = useActiveUserCards()
+
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <SmartAiAgentPanel agent={activeTab} levelLabel="L7" entityName={meta.name} accent={meta.accent} onBack={() => setTab('overview')} />
+  }
+
+  if (activeTab === 'about') {
+    return (
+      <section className="ws-content is-bare" data-testid={`place-card-about-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+        <div style={{ width: 'min(1200px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
+          <div style={card}>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🪪 About {meta.name}</h1>
+            <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>{meta.description}</p>
+            <p style={{ margin: 0, color: muted, fontSize: 12 }}>Level: L7 · Observatory Place · Identities: {dynamicIdentities.length}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   if (activeTab === 'xomni') {
     return (

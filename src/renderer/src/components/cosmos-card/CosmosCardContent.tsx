@@ -14,6 +14,7 @@ import type { CosmosLevel } from '../../lib/special-card-ui'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { useVoidUi } from '../../lib/void-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { card, muted } from '../smart-ai/person/ui'
 import { COSMOS_LEVEL_META } from './cosmos-pages'
 
@@ -96,6 +97,10 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
           : level === 'arm'
             ? systemsList.map((s) => ({ ...s, next: 'system' as const }))
             : celestialsList.map((p) => ({ ...p, next: 'planet' as const }))
+
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <SmartAiAgentPanel agent={activeTab} levelLabel={meta.cardLevel} entityName={currentName} accent={meta.accent} onBack={() => setTab('overview')} />
+  }
 
   if (activeTab === 'xomni') {
     const aiTitle = level === 'void' ? 'Void AI' : `${currentName} Xomni`

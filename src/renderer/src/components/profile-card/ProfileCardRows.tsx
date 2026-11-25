@@ -1,27 +1,79 @@
 import React from 'react'
-import { DEFAULT_LEVEL_TABS } from '../../../../shared/card-levels'
+import { cardLabel } from '../../../../shared/card-label'
+import { isProfileHomeCard, isProfileHomeId } from '../../../../shared/profile-home'
+import { useProfileStore } from '../../hooks/useProfiles'
+import { useActiveUserCards } from '../../lib/card-data'
+import { openProfileHomeForProfile } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { selectProjectFromNavbar } from '../../layout/navbar-project'
+import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
 
-/** Sidebar rows for the dedicated L10 Profile Card. */
+/** Sidebar rows for L10 Profile Card: START (Dashboard, About), full SMART AI, Profile Home (L11), and Project Cards (L12). */
 export function ProfileCardRows(): React.JSX.Element {
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
+  const profiles = useProfileStore((s) => s.profiles)
+  const activeProfileId = useProfileStore((s) => s.activeProfileId)
+  const profile = profiles.find((p) => p.id === activeProfileId) ?? null
+  const allCards = useActiveUserCards()
+  const profileCards = allCards.filter((c) => !isProfileHomeId(c.id) && !isProfileHomeCard(c) && (!profile || c.profileId === profile.id))
 
-  return (
-    <div data-testid="profile-card-rows" style={{ display: 'grid', gap: 4, padding: '8px 10px' }}>
-      {DEFAULT_LEVEL_TABS.map((t) => (
-        <button
-          key={t.id}
-          type="button"
-          data-testid={`profile-card-row-${t.id}`}
-          className={`basic-project-tab-btn${activeTab === t.id ? ' is-active' : ''}`}
-          onClick={() => (t.id === 'exit' ? closeSpecial() : setTab(t.id))}
-        >
-          <span style={{ fontSize: 13 }} aria-hidden>{t.icon}</span>
-          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.label}</span>
-        </button>
-      ))}
-    </div>
-  )
+  const groups: SidebarGroup[] = [
+    {
+      id: 'start',
+      title: 'Start',
+      items: [
+        {
+          id: 'dashboard',
+          icon: '🧭',
+          label: 'Dashboard',
+          active: !activeTab || activeTab === 'dashboard' || activeTab === 'overview',
+          testId: 'profile-card-row-dashboard',
+          onClick: () => setTab('dashboard')
+        },
+        {
+          id: 'about',
+          icon: '🪪',
+          label: 'About',
+          active: activeTab === 'about',
+          testId: 'profile-card-row-about',
+          onClick: () => setTab('about')
+        }
+      ]
+    },
+    buildSmartAiGroup(activeTab, setTab),
+    {
+      id: 'profile-home',
+      title: 'Profile Home (L11)',
+      items: [
+        {
+          id: 'open-profile-home',
+          icon: '🏠',
+          label: 'Profile Home',
+          testId: 'profile-card-row-home',
+          onClick: () => {
+            closeSpecial()
+            void openProfileHomeForProfile(profile)
+          }
+        }
+      ]
+    },
+    {
+      id: 'project-cards',
+      title: `Project Cards (${profileCards.length})`,
+      items: profileCards.map((c) => ({
+        id: c.id,
+        icon: '📁',
+        label: cardLabel(c) || c.name,
+        testId: `profile-card-project-${c.id}`,
+        onClick: () => {
+          closeSpecial()
+          selectProjectFromNavbar(c.id, c.profileId)
+        }
+      }))
+    }
+  ]
+
+  return <LevelCardSidebar testId="profile-card-rows" groups={groups} />
 }

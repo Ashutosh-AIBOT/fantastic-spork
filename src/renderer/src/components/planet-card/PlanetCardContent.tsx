@@ -6,6 +6,7 @@ import { useCosmos, type ObservatoryView } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
+import { SmartAiAgentPanel } from '../cards/SmartAiAgentPanel'
 import { PlaceCardContent } from '../place-card'
 import { PlanetDashboardPage } from './PlanetDashboardPage'
 import { PlanetAboutPage, PlanetGrowthPage, PlanetIdentitiesPage } from './PlanetInfoPages'
@@ -30,6 +31,10 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
   const { companies } = useCompaniesList()
   const profiles = useProfileStore((s) => s.profiles)
   const userCards = useActiveUserCards()
+
+  if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
+    return <SmartAiAgentPanel agent={activeTab} levelLabel="L6" entityName={planetName} onBack={() => useSpecialCardUi.getState().setSpecialTab('dashboard')} />
+  }
 
   if (activeTab === 'xomni') {
     return (
