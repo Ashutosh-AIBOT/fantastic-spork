@@ -13,6 +13,8 @@ dist-electron/
 *.tsbuildinfo
 
 # Env & secrets (keep .env.example)
+.env
+.env.*
 !.env.example
 
 # Logs & caches
@@ -30,7 +32,5 @@ Thumbs.db
 
 # Local Chrome auth profiles (runtime)
 chrome-login-profiles/
-branch_structure.json
 .agents/teamwork/
 .superpowers/
-config.bat
