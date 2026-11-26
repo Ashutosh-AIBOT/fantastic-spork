@@ -3,6 +3,9 @@ import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
 
+/** Ignored files that may be the only copy: env files, keys, local databases and data dumps. */
+const ONLY_COPY = /(^|\/)(\.env[^/]*|[^/]+\.(pem|key|p12|pfx|kdbx|sqlite3?|db|dump|bak))$|(^|\/)(secrets?|credentials)(\/|$)/i
+
 export type BackupCompleteness = 'full' | 'partial' | 'none'
 
 export interface RepoBackupAssessment {
@@ -94,8 +97,11 @@ export async function assessRepoBackup(
     if (!raw.trim()) continue
     const code = raw.slice(0, 2)
     const file = raw.slice(3).trim()
-    if (code === '??' || code === '!!') {
+    if (code === '??' || (code === '!!' && ONLY_COPY.test(file))) {
       untrackedFiles.push(file)
+    } else if (code === '!!') {
+      // Ignored build output and dependencies (node_modules/, dist/, .venv/ …) can be rebuilt from the repo: not a loss.
+      continue
     } else {
       dirtyTracked = true
     }

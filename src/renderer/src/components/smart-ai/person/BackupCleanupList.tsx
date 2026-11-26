@@ -43,9 +43,9 @@ export function BackupCleanupList({
               <input type="checkbox" disabled={!r.safeToDelete} checked={selectedRepos.has(r.path)} onChange={() => onToggleRepo(r.path)} />
               <strong>{r.name}</strong>
               <span data-testid={`repo-badge-${r.name}`} style={{ padding: '2px 6px', borderRadius: 4, fontSize: 10.5, fontWeight: 700, background: r.safeToDelete ? 'rgba(16,185,129,0.18)' : 'rgba(245,158,11,0.16)', color: r.safeToDelete ? '#86efac' : '#fcd34d' }}>
-                {r.safeToDelete ? 'SAFE TO DELETE' : [!r.hasRemote && 'NO REMOTE', r.dirtyCount > 0 && `${r.dirtyCount} DIRTY`, r.aheadCount > 0 && `${r.aheadCount} AHEAD`, r.stashCount > 0 && `${r.stashCount} STASH`].filter(Boolean).join(' · ')}
+                {r.safeToDelete ? 'SAFE TO DELETE' : [!r.hasRemote && 'NO REMOTE', r.dirtyCount > 0 && `${r.dirtyCount} DIRTY`, r.aheadCount > 0 && `${r.aheadCount} AHEAD`, r.stashCount > 0 && `${r.stashCount} STASH`, r.backupMissing?.length && 'NOT FULLY BACKED UP'].filter(Boolean).join(' · ')}
               </span>
-              <span style={{ color: muted, fontSize: 11 }}>{r.path}</span>
+              <span style={{ color: muted, fontSize: 11 }} title={r.backupMissing?.length ? `Not on the remote yet: ${r.backupMissing.join('; ')}` : undefined}>{r.path}</span>
             </span>
             <span style={{ color: '#cbd5e1', fontWeight: 600 }}>{fmtSize(r.bytes)}</span>
           </label>

@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { SafeDelete, safeDeleter } from '../../../security-scanner/cleanup/safe-delete'
+import { assessRepoBackup, type AssessRepoOptions } from '../../../security-scanner/cleanup/advisor-v2'
 import { homedir } from 'node:os'
 import { resolve } from 'node:path'
 import { promisify } from 'node:util'
@@ -106,11 +107,22 @@ export async function discoverReclaimableTargets(): Promise<ReclaimableTarget[]>
   return targets.sort((a, b) => b.bytes - a.bytes)
 }
 
+/**
+ * Cleanup Advisor v2 on top of the quick check: every local branch must be on the remote and no env/key/data file may be
+ * the only copy. Anything missing makes the repo not safe and says why.
+ */
+export async function withAdvisorV2<T extends { path: string; safeToDelete: boolean }>(repo: T, opts: AssessRepoOptions = {}): Promise<T & { backupMissing: string[] }> {
+  const a = await assessRepoBackup(repo.path, opts)
+  const backupMissing = a.backedUp === 'full' ? [] : a.missing
+  return { ...repo, safeToDelete: repo.safeToDelete && backupMissing.length === 0, backupMissing }
+}
+
 export async function readBackupCleanupPlan(force = false): Promise<BackupCleanupPlan> {
-  const [repos, reclaimable] = await Promise.all([
+  const [scanned, reclaimable] = await Promise.all([
     scanGitRepos(force),
     discoverReclaimableTargets()
   ])
+  const repos = await Promise.all(scanned.map((r) => (r.safeToDelete ? withAdvisorV2(r) : r)))
   const safeRepos = repos.filter((r) => r.safeToDelete)
   return {
     at: Date.now(),
@@ -124,7 +136,7 @@ export async function readBackupCleanupPlan(force = false): Promise<BackupCleanu
 
 export async function executeApprovedCleanup(
   req: BackupCleanupRequest,
-  opts: { homeDir?: string; by?: string; deleter?: SafeDelete } = {}
+  opts: { homeDir?: string; by?: string; deleter?: SafeDelete; advisor?: AssessRepoOptions } = {}
 ): Promise<BackupCleanupResult> {
   const homeRoot = resolve(opts.homeDir ?? homedir())
   const deleter = opts.deleter ?? (opts.homeDir ? new SafeDelete(homeRoot) : safeDeleter())
@@ -139,9 +151,10 @@ export async function executeApprovedCleanup(
       rejected.push(rawPath)
       continue
     }
-    const info = await inspectGitRepo(absPath)
+    const quick = await inspectGitRepo(absPath)
+    const info = quick && quick.safeToDelete ? await withAdvisorV2(quick, opts.advisor) : null
     if (!info || !info.safeToDelete) {
-      rejected.push(rawPath)
+      rejected.push(info?.backupMissing.length ? `${rawPath} (not fully backed up: ${info.backupMissing.join('; ')})` : rawPath)
       continue
     }
     const out = deleter.delete([absPath], { mode: 'trash', reason: 'backup-aware cleanup: fully backed up on GitHub', by: opts.by ?? 'card' })
