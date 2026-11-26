@@ -27,6 +27,7 @@ import { PlaceCardContent } from '../components/place-card'
 import { CosmosCardContent } from '../components/cosmos-card'
 import { ProfileCardContent } from '../components/profile-card'
 import { SmartAiContent } from '../components/smart-ai/SmartAiContent'
+import { CardCommonPage } from '../components/smart-ai'
 import { CardErrorBoundary } from '../components/CardErrorBoundary'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
@@ -133,6 +134,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         <CosmosCardContent />
       ) : specialKind === 'profile' ? (
         <ProfileCardContent activeProfile={activeProfile} />
+      ) : cosmicSelectedCardId && !isProfileHome && basicActiveTab === 'card-logs' ? (
+        <section className="ws-content is-bare" style={{ flex: '1 1 0%', minHeight: 0, display: 'flex' }}><CardCommonPage tab="card-logs" /></section>
       ) : isProfileHome && cosmicSelectedCardId && !basicActiveTab?.startsWith('c:preset:') && !basicActiveTab?.startsWith('c:link:') ? (
         <SmartAiContent
           project={

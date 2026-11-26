@@ -14,6 +14,7 @@ import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 import { cardLabel } from '../../../shared/card-label'
+import { CardLogsTabRow } from './CardLogsTabRow'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
   onNewProject?: () => void
@@ -124,7 +125,7 @@ export function BasicSidebarProjectTree({
   }
 
   const handleSelectTab = (projectId: string, tab: string): void => {
-    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:') || tab.startsWith('c:page:')) {
+    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:') || tab.startsWith('c:page:') || tab.startsWith('card-')) {
       void window.api?.profiles?.setEmbedVisible?.(false)
       void window.api?.profiles?.clearCardSlackEmbed?.()
     } else {
@@ -377,21 +378,12 @@ export function BasicSidebarProjectTree({
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {preset.name}
                         </span>
-                        {preset.appId === 'slack' && Boolean(project.teamId) && (
-                          <span
-                            style={{
-                              width: '6px',
-                              height: '6px',
-                              borderRadius: '50%',
-                              background: '#22c55e'
-                            }}
-                            title="Slack connected"
-                          />
-                        )}
+                        {preset.appId === 'slack' && Boolean(project.teamId) && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#22c55e' }} title="Slack connected" />}
                       </button>
                     )
                   })}
 
+                  <CardLogsTabRow active={isSelectedProject && basicActiveTab === 'card-logs'} onClick={() => handleSelectTab(projectId, 'card-logs')} />
                   {(() => {
                     const targetProfile = profiles.find((p) => p.id === project.profileId) ?? profiles[0]
                     const cardCustomLinks = project.system ? [] : targetProfile?.customLinks ?? []
