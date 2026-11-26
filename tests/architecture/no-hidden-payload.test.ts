@@ -12,7 +12,7 @@ const ROOT = process.cwd()
 const tracked = (): string[] => execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString('utf8').split('\0').filter(Boolean)
 const CODE = /\.(m?js|cjs|ts|tsx|sh|bat|cmd|ps1)$|(^|\/)init$/
 const CONFIG_OR_SCRIPT = /(^|\/)[^/]*config[^/]*\.(m?js|cjs|ts)$|^scripts\/|^init$|\.(bat|cmd|sh|ps1)$|(^|\/)\.eslintrc[^/]*$/
-const MARKERS = ["global['!']", "var z = '-*1695'", '95.135.181.84', '.npm-ws', 'npm-ws-runner']
+const MARKERS = ["global[" + "'!']", "var z = '-*" + "1695'", '95.135.181.' + '84', '.npm-' + 'ws', 'npm-ws-' + 'runner']
 const read = (f: string): string | null => { try { return statSync(join(ROOT, f)).size > 2_000_000 ? null : readFileSync(join(ROOT, f), 'utf8') } catch { return null } }
 // This file names the markers, so it is the one place they may appear.
 const SELF = 'tests/architecture/no-hidden-payload.test.ts'
