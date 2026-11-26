@@ -29,7 +29,26 @@ export interface MorningRoutineReport {
   weeklyFullScanNote?: string
   vaultBackup?: VaultMorningSummary
   cardActivityStats?: { totalEventsToday: number; activeCardsCount: number }
+  /** Morning Report v2: one-line verdict plus the parts it is built from. */
+  verdict?: MorningVerdictSummary
+  /** Morning Report v2: the last 30 mornings, oldest first, today included. */
+  trend?: MorningTrendPoint[]
   requiresUserApproval: boolean
+}
+
+export interface MorningTrendPoint {
+  date: string
+  findingsCount: number
+  syncedRepos: number
+  vaultOk: boolean
+}
+
+export interface MorningVerdictSummary {
+  allGood: boolean
+  headline: string
+  vaultSummary: string
+  activitySummary: string
+  cleanupSummary: string
 }
 
 export interface MorningTimerStatus {

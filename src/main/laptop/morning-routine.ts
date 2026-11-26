@@ -18,6 +18,8 @@ import { readBackupCleanupPlan } from './backup-cleanup'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { SafeDelete, safeDeleter } from '../../../security-scanner/cleanup/safe-delete'
 import { runNightlyVaultBackup } from '../data-vault'
+import { cardActivity } from '../card-activity'
+import { cardActivityToday, withMorningV2 } from './morning-report-v2'
 import type { VaultMorningSummary } from '../../shared/data-vault'
 
 const execFileAsync = promisify(execFile)
@@ -112,6 +114,7 @@ export interface MorningRoutineOptions {
   /** Empties Cosmic-trash items past their 7 days; returns how many. */
   purgeTrashFn?: () => number
   vaultBackupFn?: () => Promise<VaultMorningSummary>
+  activityStatsFn?: () => MorningRoutineReport['cardActivityStats']
 }
 
 export async function runMorningRoutine(opts: MorningRoutineOptions = {}): Promise<MorningRoutineReport> {
@@ -198,9 +201,10 @@ export async function runMorningRoutine(opts: MorningRoutineOptions = {}): Promi
         (vaultBackup.ran && !vaultBackup.ok)
     }
 
+    const final = withMorningV2(report, reportsDir, (opts.activityStatsFn ?? (() => cardActivityToday(cardActivity(), dateStr)))())
     mkdirSync(reportsDir, { recursive: true, mode: 0o700 })
-    atomicWriteFileSync(reportPath, JSON.stringify(report, null, 2), { mode: 0o600 })
-    return report
+    atomicWriteFileSync(reportPath, JSON.stringify(final, null, 2), { mode: 0o600 })
+    return final
   })
 }
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { MorningVerdict } from './MorningVerdict'
 import type { MorningRoutineReport, MorningTimerStatus } from '../../../../../shared/laptop'
 import { card, muted } from './ui'
 
@@ -77,6 +78,8 @@ export function MorningRoutineBanner(): React.JSX.Element {
           <div>
             Report <strong>{report.date}</strong> ({report.trigger}) · Synced: <strong>{report.syncSummary.syncedCount}</strong> · Mini findings: <strong>{report.miniScan.findings.length}</strong> · Safe cleanup repos: <strong>{report.cleanupProposal.safeReposCount}</strong>
           </div>
+          <MorningVerdict report={report} />
+          {report.miniScan.skipped?.length ? <div style={{ color: muted }}>Not checked this morning: {report.miniScan.skipped.map((x) => x.tool).join(', ')} (see Toolkit to install)</div> : null}
           {report.weeklyFullScanDue ? <div style={{ color: '#fde68a' }}>⚠ {report.weeklyFullScanNote ?? 'Weekly full scan is due.'}</div> : null}
           {report.syncSummary.notes.length > 0 ? <div style={{ color: muted }}>Notes: {report.syncSummary.notes.join(' · ')}</div> : null}
           {report.requiresUserApproval && !acked ? (
