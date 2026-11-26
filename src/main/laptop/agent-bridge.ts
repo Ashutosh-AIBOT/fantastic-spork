@@ -1,4 +1,5 @@
 import { existsSync, promises as fs } from 'node:fs'
+import { mcpScriptPath } from './mcp-connect'
 import type { CardLevelId } from '../../shared/card-levels'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -16,7 +17,7 @@ const HERMES_USER_MD = join(home, '.hermes', 'USER.md')
 const OPENCLAW_USER_MD = join(home, '.openclaw', 'workspace', 'USER.md')
 const HERMES_CONFIG = join(home, '.hermes', 'config.yaml')
 const OPENCLAW_CONFIG = join(home, '.openclaw', 'openclaw.json')
-const MCP_SCRIPT = '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'
+const MCP_SCRIPT = mcpScriptPath()
 
 interface BridgeState { hermesConnected: boolean; openclawConnected: boolean; lastSyncedAt: string | null }
 let state: BridgeState = { hermesConnected: true, openclawConnected: true, lastSyncedAt: null }

@@ -5,10 +5,11 @@ import { approvalBelongsTo } from '../../../lib/cards/card-permissions'
 import { AgentApprovalsPage } from '../person/AgentApprovalsPage'
 import { CardLogsPage } from './CardLogsPage'
 import { CardSchedulesPage } from './CardSchedulesPage'
+import { CardMcpPage } from './CardMcpPage'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs' } as const
+export const COMMON_TABS = { permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 export const isCommonTab = (tab: string | null | undefined): tab is (typeof COMMON_TABS)[keyof typeof COMMON_TABS] => Boolean(tab && ALL.has(tab))
 
@@ -57,6 +58,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
 export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | null {
   const ctx = useCurrentCard((s) => s.ctx)
   if (tab === COMMON_TABS.logs) return <CardLogsPage ctx={ctx} />
+  if (tab === COMMON_TABS.mcp) return <CardMcpPage ctx={ctx} />
   if (tab === COMMON_TABS.schedules) return <CardSchedulesPage ctx={ctx} />
   if (tab === COMMON_TABS.permissions) {
     return (

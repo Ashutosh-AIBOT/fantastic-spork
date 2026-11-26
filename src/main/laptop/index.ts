@@ -29,6 +29,9 @@ import type { McpRoute } from './health-server'
 import { registerProtectionIpc } from './protection-ipc'
 import { readToolkit } from '../../../security-scanner/tools/detect'
 import { startScanSchedule } from './scan-schedule'
+import { hasCardToken, rotateCardToken } from './mcp-card-tokens'
+import { mcpConnectSnippets } from './mcp-connect'
+import type { McpCardStatus } from '../../shared/card-control'
 import { stopCardActivity } from '../card-activity'
 
 export { laptopAnswer } from './answer'
@@ -40,6 +43,7 @@ export { laptopControlDeps } from './control-deps'
 export type { McpRoute } from './health-server'
 export { getLatestMorningReport, readLastFullScanAt, runMorningCatchUpIfMissing, runMorningRoutine } from './morning-routine'
 export { startScanSchedule } from './scan-schedule'
+export { mcpScriptPath, mcpConnectSnippets } from './mcp-connect'
 export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 
 /**
@@ -47,6 +51,17 @@ export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgen
  * (once, a few seconds after the app starts; each with its one fixed command).
  */
 let stopScanSchedule: (() => void) | null = null
+
+/** P15: a card's MCP & access page: its tools for its level, whether it has its own token, and how to connect agents. */
+export function mcpCardStatus(control: CardControl, cardId: string, level: string): McpCardStatus {
+  const card = level === 'app' ? undefined : { id: cardId, level: level as never, path: [] }
+  return {
+    cardId,
+    tokenPresent: hasCardToken(cardId),
+    tools: control.tiersFor({ card }),
+    connect: mcpConnectSnippets(cardId)
+  }
+}
 
 /** Stops the automatic scans (app quit). */
 export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null }
@@ -63,6 +78,8 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
     const { control } = card
     handleInvoke(IpcChannels.CardControlTools, async () => ({ ok: true as const, value: control.list() }))
     handleInvoke(IpcChannels.CardControlApprovals, async () => ({ ok: true as const, value: control.approvals() }))
+    handleInvoke(IpcChannels.McpCardStatus, async (q: { cardId: string; level: string }) => { try { return { ok: true as const, value: mcpCardStatus(control, String(q?.cardId ?? ''), String(q?.level ?? 'app')) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+    handleInvoke(IpcChannels.McpCardRotate, async (q: { cardId: string }) => { try { if (!q?.cardId) throw new Error('no card'); rotateCardToken(String(q.cardId)); return { ok: true as const, value: true } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
     handleInvoke(IpcChannels.CardControlDecide, async (req: { approvalId: string; approved: boolean }) => { try { return { ok: true as const, value: await control.decide(String(req?.approvalId), req?.approved === true) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   }
   handleInvoke(IpcChannels.LaptopStatus, async () => { try { const [health, agents, host] = await Promise.all([readLaptopHealth(), detectAgents(), getHost()]); return { ok: true as const, value: { health, agents, host } } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })

@@ -52,14 +52,18 @@ export function buildSmartAiGroup(
   return {
     id: 'smart-ai',
     title: 'Smart AI',
-    items: SMART_AI_AGENTS.map((a) => ({
-      id: a.id,
-      icon: a.icon,
-      label: a.id === 'xomni' ? xomniLabel : a.label,
-      active: activeTab === a.id,
-      testId: `smart-ai-row-${a.id}`,
-      onClick: () => setTab(a.id)
-    }))
+    items: [
+      ...SMART_AI_AGENTS.map((a) => ({
+        id: a.id,
+        icon: a.icon,
+        label: a.id === 'xomni' ? xomniLabel : a.label,
+        active: activeTab === a.id,
+        testId: `smart-ai-row-${a.id}`,
+        onClick: () => setTab(a.id)
+      })),
+      // P14/P15: which agents can reach this card over MCP, and how to connect one.
+      { id: 'card-mcp', icon: '🔌', label: 'MCP & access', active: activeTab === 'card-mcp', testId: 'smart-ai-row-mcp', onClick: () => setTab('card-mcp') }
+    ]
   }
 }
 

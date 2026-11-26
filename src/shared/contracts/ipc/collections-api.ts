@@ -25,7 +25,7 @@ import type {
   WorkshopSyncResult
 } from '../../laptop'
 import type { SystemTree, SystemUserId } from '../../system'
-import type { ApprovalsState, CardToolInfo, DecidedApproval, ProtectedItemView, TrashItemView } from '../../card-control'
+import type { ApprovalsState, CardToolInfo, DecidedApproval, McpCardStatus, ProtectedItemView, TrashItemView } from '../../card-control'
 import type { ToolkitReport } from '../../toolkit'
 import type { ActivityEvent, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../card-activity'
 import type {
@@ -128,6 +128,8 @@ export interface CollectionsApi {
   activityCombined: (q: CombinedActivityQuery) => Promise<CollectionsResult<ActivityEvent[]>>
   activityExport: (q: CombinedActivityQuery, format: 'jsonl' | 'csv') => Promise<CollectionsResult<string>>
   schedulesSystem: () => Promise<CollectionsResult<SystemJob[]>>
+  mcpCardStatus: (q: { cardId: string; level: CardLevelId | 'app' }) => Promise<CollectionsResult<McpCardStatus>>
+  mcpCardRotate: (q: { cardId: string }) => Promise<CollectionsResult<boolean>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>

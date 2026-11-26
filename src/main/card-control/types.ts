@@ -1,3 +1,4 @@
+import type { CardLevelId } from '../../shared/card-levels'
 /**
  * Card control: one list of tools that lets an agent (Hermes, OpenClaw, Claude Code…) read and change
  * everything of one Profile Home card — the profile, its project cards, logs, laptop health, security
@@ -31,6 +32,11 @@ export interface ToolContext {
   personId: string
   /** Who called: `mcp:<agent>` or `ui`. */
   caller: string
+  /**
+   * P15: the card an MCP session was launched for (`--card <id>`), with its hierarchy path (root first, the card last).
+   * Absent for the classic person session (`--person`), which acts as that person's Profile Home.
+   */
+  card?: { id: string; level: CardLevelId; path: Array<{ level: CardLevelId; id: string; name?: string }> }
 }
 
 export type ToolArgs = Record<string, unknown>
@@ -40,6 +46,8 @@ export interface CardTool {
   title: string
   description: string
   tier: ToolTier
+  /** P15: a card-pack tool works on any level's card (scoped by its path); the rest belong to a person's Profile Home. */
+  cardPack?: boolean
   input: ArgSchema
   run: (args: ToolArgs, ctx: ToolContext) => Promise<unknown>
 }

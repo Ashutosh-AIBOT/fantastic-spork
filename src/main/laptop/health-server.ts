@@ -5,6 +5,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { ASHUTOSH_ID } from '../../voidsplan'
 import type { IncomingMessage as Req, ServerResponse } from 'node:http'
 import { log } from '../logging'
+import { checkCardToken } from './mcp-card-tokens'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { getPersonBrief, getPersonDataStore } from '../people'
 import { analyzeLaptopWithNim } from './ai-analyze'
@@ -52,7 +53,11 @@ export function ensureMcpToken(): string {
 
 function checkMcpAuth(req: IncomingMessage, target: string): { ok: true } | { ok: false; status: number; error: string } {
   const token = String(req.headers['x-mcp-token'] ?? '')
-  if (!mcpToken || token.length !== mcpToken.length || !timingSafeEqual(Buffer.from(token), Buffer.from(mcpToken))) return { ok: false, status: 401, error: 'unauthorized' }
+  const card = req.headers['x-mcp-card'] ? String(req.headers['x-mcp-card']) : null
+  const mainOk = Boolean(mcpToken) && token.length === mcpToken.length && timingSafeEqual(Buffer.from(token), Buffer.from(mcpToken))
+  // P15: a card's own token opens only that card's session (the main token opens any).
+  if (!mainOk && !(card && target === '__card__' && checkCardToken(card, token))) return { ok: false, status: 401, error: 'unauthorized' }
+  if (card && target === '__card__') return { ok: true } // scoped by the card (card-control checks every call against it)
   const scopedPerson = req.headers['x-mcp-person'] ? String(req.headers['x-mcp-person']) : null
   const scopeKind = req.headers['x-mcp-scope'] ? String(req.headers['x-mcp-scope']) : null
   if (scopedPerson && (scopeKind === 'profile' || scopeKind === 'card') && target !== scopedPerson) {
@@ -82,7 +87,7 @@ export function createHealthServer(mcpRoute?: McpRoute): Server {
     const queryPerson = query.get('personId')
     if (path.startsWith('/api/mcp/')) {
       const person = String(req.headers['x-mcp-person'] ?? ASHUTOSH_ID)
-      const auth = checkMcpAuth(req, person)
+      const auth = req.headers['x-mcp-card'] ? checkMcpAuth(req, '__card__') : checkMcpAuth(req, person)
       if (!auth.ok) { res.writeHead(auth.status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: auth.error })); return }
       if (mcpRoute?.(req, res, path, person)) return
       res.writeHead(404, { 'content-type': 'application/json' }).end('{"error":"not_found"}'); return

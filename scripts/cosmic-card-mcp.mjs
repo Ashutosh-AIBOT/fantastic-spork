@@ -7,11 +7,16 @@
  * current list. Calls go to /api/mcp/call with the token from ~/.cosmic-mcp.token.
  *
  *   node scripts/cosmic-card-mcp.mjs [personId] [--agent hermes] [--level L11] [--scope profile] [--id <entity>]
+ *   node scripts/cosmic-card-mcp.mjs --card <card id> [--agent claude]
+ *
+ * With --card the session is scoped to that one card (any level L1–L12) and the cards inside it; it uses that
+ * card's own token (~/.cosmic-mcp-tokens/, made with "Rotate" on the card's MCP & access page) when there is one.
  *
  * Actions that can delete or promote things come back as "waiting for approval": the person approves them in
  * the Profile Home card (Command Center → Approvals). This server cannot approve anything.
  */
 
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import http from 'node:http'
 import { homedir } from 'node:os'
@@ -27,6 +32,7 @@ const flagVal = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args[i
 const positional = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'))
 const PERSON_ID = positional || process.env.COSMIC_PERSON_ID || 'vp-person-ashutosh'
 const AGENT = (flagVal('--agent') || process.env.COSMIC_AGENT || 'agent').replace(/[^a-z0-9._-]/gi, '').slice(0, 40) || 'agent'
+const CARD = (flagVal('--card') || process.env.COSMIC_CARD || '').trim()
 const SCOPE = {
   level: flagVal('--level') || process.env.COSMIC_LEVEL || 'L11',
   scope: flagVal('--scope') || process.env.COSMIC_SCOPE || 'profile',
@@ -35,6 +41,10 @@ const SCOPE = {
 
 function token() {
   if (process.env.COSMIC_MCP_TOKEN) return process.env.COSMIC_MCP_TOKEN
+  if (CARD) {
+    const f = join(homedir(), '.cosmic-mcp-tokens', `${createHash('sha256').update(CARD).digest('hex').slice(0, 32)}.token`)
+    try { const t = readFileSync(f, 'utf8').trim(); if (t) return t } catch { /* no card token: the main token */ }
+  }
   try { return readFileSync(join(homedir(), '.cosmic-mcp.token'), 'utf8').trim() } catch { return '' }
 }
 
@@ -47,6 +57,7 @@ function request(method, path, body) {
         'content-type': 'application/json',
         'x-mcp-token': token(), 'x-mcp-person': PERSON_ID, 'x-mcp-agent': AGENT,
         'x-mcp-level': SCOPE.level, 'x-mcp-scope': SCOPE.scope, 'x-mcp-entity': SCOPE.entityId,
+        ...(CARD ? { 'x-mcp-card': CARD } : {}),
         ...(payload ? { 'content-length': Buffer.byteLength(payload) } : {})
       }
     }, (res) => {
@@ -90,7 +101,9 @@ async function handle(msg) {
         protocolVersion: SUPPORTED_PROTOCOLS.includes(asked) ? asked : SUPPORTED_PROTOCOLS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
-        instructions: `Controls the Cosmic Profile Home card of ${PERSON_ID}: profile, project cards, logs, laptop health, security scans, repo sync and cleanup. Destructive actions wait for the person's approval in the card.`
+        instructions: CARD
+          ? `Controls the Cosmic card ${CARD} and the cards inside it (never its siblings or parents). Start with get_card and list_cards_in_scope. Destructive actions wait for the person's approval in the card.`
+          : `Controls the Cosmic Profile Home card of ${PERSON_ID}: profile, project cards, logs, laptop health, security scans, repo sync and cleanup. Destructive actions wait for the person's approval in the card.`
       })
       return
     }

@@ -7,7 +7,8 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'xomni', group: 'Smart AI', title: 'Xomni', icon: '🪐', kind: 'xomni' },
   { id: 'hermes', group: 'Smart AI', title: 'Hermes', icon: '🪽', kind: 'tab' },
   { id: 'paperclip', group: 'Smart AI', title: 'Paperclip', icon: '📎', kind: 'tab' },
-  { id: 'openclaw', group: 'Smart AI', title: 'OpenClaw', icon: '🦞', kind: 'tab' }
+  { id: 'openclaw', group: 'Smart AI', title: 'OpenClaw', icon: '🦞', kind: 'tab' },
+  { id: 'card-mcp', group: 'Smart AI', title: 'MCP & access', icon: '🔌', kind: 'page' }
 ]
 /** P13 rows every card has: Permissions and Schedules & checks in Start (after About), Logs as the last group. */
 const COMMON_START: readonly SmartRow[] = [

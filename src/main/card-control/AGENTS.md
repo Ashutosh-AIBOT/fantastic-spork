@@ -6,6 +6,7 @@
 
 **Rules:**
 - Every tool declares a tier: `read` / `write` / `act` run at once; `approve` (anything that deletes or promotes) is queued and runs only after the person decides in the card (Command Center → Approvals, IPC `card-control:decide`). There is no HTTP or MCP route that approves — keep it that way.
+- **Card sessions (P15):** `cosmic-card-mcp.mjs --card <id>` scopes a session to one card of any level. Its path comes from the activity log's `path.json` (`resolveAppCard`); an unseen card is refused (`unknown_card`). Card-pack tools (`tools/card.ts`, `cardPack: true`) check every target with `isInScope` (itself and below; never siblings or parents). Any other card than The Void (L1) or a Profile Home (L11) sees only the card pack (`toolAllowed`); a refused call is audited as `out_of_scope`. A card may have its own token (`laptop/mcp-card-tokens.ts`, 0600 file read by the forwarder, never shown); the main token still opens any card.
 - A caller is scoped to one person: tools never return or change another person's card, project cards or logs. App-wide logs are readable only by the laptop owner's card.
 - Arguments are validated against each tool's schema; unknown keys are dropped. The audit records tool, tier, caller and argument names, never argument values.
 - Tools reach stores and laptop modules only through `CardControlDeps` (no imports), so each tool is testable with fakes. Project views never include vault keys.

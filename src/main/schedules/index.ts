@@ -14,6 +14,12 @@ export { listSystemJobs } from './system-jobs'
 export { UserScheduleStore } from './user-store'
 
 let timer: ReturnType<typeof setInterval> | null = null
+let appStore: UserScheduleStore | null = null
+let appSources: ReturnType<typeof realJobSources> | null = null
+
+/** The app's schedule store and system jobs, for agent tools (null before registerSchedules ran). */
+export const appSchedules = (): UserScheduleStore | null => appStore
+export const appSystemJobs = (): ReturnType<typeof listSystemJobs> => (appSources ? listSystemJobs(appSources) : [])
 
 const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof Error ? e.message : String(e) })
 
@@ -33,7 +39,9 @@ export function fireDue(store: UserScheduleStore, notify: (title: string, body: 
 /** "Schedules & checks" on every card: the system jobs (read-only) and the person's own schedules per card. */
 export function registerSchedules(userData: string): UserScheduleStore {
   const store = new UserScheduleStore(join(userData, 'card-schedules.json'))
+  appStore = store
   const sources = realJobSources({ morningReport: () => getLatestMorningReport(), lastFullAt: () => readLastFullScanAt(), intelAgeDays: () => intelAgeDays(), activity: activityJobsState })
+  appSources = sources
   handleInvoke(IpcChannels.SchedulesSystem, async () => { try { return { ok: true as const, value: listSystemJobs(sources) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.SchedulesList, async (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => { try { return { ok: true as const, value: store.list({ cardId: String(q?.cardId ?? ''), path: Array.isArray(q?.path) ? q.path : undefined, includeChildren: q?.includeChildren === true }) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.SchedulesAdd, async (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => { try { return { ok: true as const, value: store.add({ cardId: String(q?.cardId ?? ''), cardPath: Array.isArray(q?.cardPath) ? q.cardPath : undefined, title: String(q?.title ?? ''), note: q?.note, cadence: q?.cadence }) } } catch (e) { return fail(e) } })

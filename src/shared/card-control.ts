@@ -46,3 +46,11 @@ export interface TrashItemView {
   by: string
   purgeAfter: string
 }
+
+/** P15: what the card's MCP & access page shows. Never a token: only whether the card has its own. */
+export interface McpCardStatus {
+  cardId: string
+  tokenPresent: boolean
+  tools: Array<{ name: string; title: string; tier: 'read' | 'write' | 'act' | 'approve' }>
+  connect: { claude: string; hermes: string; openclaw: string }
+}

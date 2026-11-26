@@ -135,6 +135,11 @@ export class CardActivityStore {
     }
   }
 
+  /** The hierarchy path last seen for a card (from its events), or null when it never logged one. Never invented. */
+  pathOf(cardId: string): ActivityPathSegment[] | null {
+    return this.readSavedPath(cardFolder(cardId))
+  }
+
   private saveCardPath(folder: string, path: ActivityPathSegment[]): void {
     const dir = join(this.root, folder)
     mkdirSync(dir, { recursive: true, mode: 0o700 })

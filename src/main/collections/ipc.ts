@@ -27,7 +27,7 @@ import { electronVault } from './vault'
 import { startLaptop } from '../laptop'
 import { registerCardActivity } from '../card-activity'
 import { registerSchedules } from '../schedules'
-import { createAppCardControl, handleCardControlHttp, type CardControl } from '../card-control'
+import { createAppCardControl, handleCardControlHttp, resolveAppCard, type CardControl } from '../card-control'
 import { initAppVaultService, registerVaultIpc } from '../data-vault'
 import type { McpRoute } from '../laptop'
 
@@ -69,7 +69,7 @@ function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRo
       await deps.monitorStore.deleteProject(projectId); changed()
     }
   })
-  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId) }
+  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, resolveAppCard) }
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */

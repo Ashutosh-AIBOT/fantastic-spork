@@ -1,3 +1,5 @@
+import type { Cadence, SystemJob, UserSchedule } from '../../shared/schedules'
+import type { CardLevelId } from '../../shared/card-levels'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import type { EntryKind, LogEntry, LogFilter, PersonData, PersonEntry } from '../../shared/ipc-contract'
 import type { ActivityEvent, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../shared/card-activity'
@@ -23,6 +25,13 @@ export interface CardControlDeps {
   }
   logs: { recent: (filter: LogFilter) => LogEntry[] }
   activity: { read: (q: ActivityQuery) => ActivityEvent[]; cards: () => CardActivitySummary[]; readCombined?: (q: CombinedActivityQuery) => ActivityEvent[]; dir?: string }
+  /** P15 card pack: where a card sits (its saved path) and its schedules; optional so older fakes keep working. */
+  cards?: {
+    pathOf: (cardId: string) => Array<{ level: CardLevelId; id: string; name?: string }> | null
+    schedules: (q: { cardId: string; path?: Array<{ level: CardLevelId; id: string; name?: string }>; includeChildren?: boolean }) => UserSchedule[]
+    addSchedule: (q: { cardId: string; cardPath?: Array<{ level: CardLevelId; id: string; name?: string }>; title: string; note?: string; cadence: Cadence }) => UserSchedule
+    systemJobs: () => SystemJob[]
+  }
   laptop: {
     host: () => Promise<unknown>
     toolkit: (force: boolean) => Promise<unknown>

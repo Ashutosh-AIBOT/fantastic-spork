@@ -6,6 +6,8 @@ import { getPersonBrief, getPersonDataStore } from '../people'
 import { cardActivity, readCombined } from '../card-activity'
 import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
+import type { ToolContext } from './types'
+import { appSchedules, appSystemJobs } from '../schedules'
 import type { CardControlDeps } from './deps'
 import type { AuditEntry, CardControl } from './registry'
 
@@ -16,10 +18,13 @@ function people(): NonNullable<ReturnType<typeof getPersonDataStore>> {
   return store
 }
 
+const schedules = (): NonNullable<ReturnType<typeof appSchedules>> => { const s = appSchedules(); if (!s) throw new Error('Schedules are not ready yet; try again in a few seconds.'); return s }
+const systemJobs = (): ReturnType<typeof appSystemJobs> => appSystemJobs()
+
 /** Every agent call lands in the log of the person's Profile Home card, so the card's Activity shows it. */
 function auditToCardLog(e: AuditEntry): void {
   const level = e.status === 'error' ? 'warn' : 'info'
-  log.project(profileHomeCardId(resolvePersonSlug(e.personId)), level, 'a2a', `agent ${e.caller} · ${e.tool} · ${e.status}`, { tier: e.tier, args: e.argKeys, ...(e.error ? { error: e.error } : {}) })
+  log.project(e.cardId ?? profileHomeCardId(resolvePersonSlug(e.personId)), level, 'a2a', `agent ${e.caller} · ${e.tool} · ${e.status}`, { tier: e.tier, args: e.argKeys, ...(e.error ? { error: e.error } : {}) })
 }
 
 /** The real card control of the app: card data, project cards, logs and every laptop module. */
@@ -47,6 +52,24 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       backup: (label) => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.backup(label) },
       verify: (id) => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.verify(id) }
     },
+    cards: {
+      pathOf: (id) => cardActivity()?.pathOf(id) ?? null,
+      schedules: (q) => schedules().list(q),
+      addSchedule: (q) => schedules().add(q),
+      systemJobs: () => systemJobs()
+    },
     ...laptopControlDeps()
   }, auditToCardLog)
+}
+
+/**
+ * P15: a card for a `--card` session. Its level and path come from what the app recorded when the card was on screen
+ * (the activity log's path.json); The Void is always known. Never guessed: an unseen card is refused.
+ */
+export function resolveAppCard(cardId: string): NonNullable<ToolContext['card']> | null {
+  if (cardId === 'L1:the-void') return { id: cardId, level: 'L1', path: [{ level: 'L1', id: cardId, name: 'The Void' }] }
+  const path = cardActivity()?.pathOf(cardId)
+  const me = path?.at(-1)
+  if (!path || !me || me.id !== cardId) return null
+  return { id: cardId, level: me.level, path: path.map((p) => ({ level: p.level, id: p.id, name: p.name })) }
 }
