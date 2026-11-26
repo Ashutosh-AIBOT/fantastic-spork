@@ -1,13 +1,21 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ScopeAvatarMenu } from '../../src/renderer/src/components/browser/ScopeAvatarMenu'
 import { ChromiumColonMenu } from '../../src/renderer/src/components/browser/ChromiumColonMenu'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import type { Company } from '../../src/shared/company-contract'
 import type { Profile } from '../../src/shared/types'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
+  beforeEach(() => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useObservatory.setState({ view: 'people' })
+    usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+  })
   afterEach(cleanup)
   const mockCompany: Company = {
     id: 'comp-1',

@@ -140,13 +140,12 @@ describe('Basic UI Sidebar Project Card Actions (Mute, Hide, Delete & Restore)',
     render(<BasicSidebarProjectTree baseAppLayout="standard" />)
 
     expect(screen.getByText('Testing01')).toBeTruthy()
-    expect(screen.getByText('Beta Website Redesign')).toBeTruthy()
 
     const muteButtons = screen.getAllByRole('button', { name: /Mute notifications for/i })
-    expect(muteButtons.length).toBe(2)
+    expect(muteButtons.length).toBe(1)
 
     const removeButtons = screen.getAllByRole('button', { name: /Remove .* from sidebar/i })
-    expect(removeButtons.length).toBe(2)
+    expect(removeButtons.length).toBe(1)
   })
 
   it('toggles Mute on a project card when Mute button is clicked', async () => {

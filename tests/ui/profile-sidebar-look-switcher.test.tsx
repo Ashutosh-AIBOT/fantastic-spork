@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
 import { render, fireEvent } from '@testing-library/react'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ProfileSidebar } from '../../src/renderer/src/components/ProfileSidebar'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 
 describe('ProfileSidebar & Bookmarks Bar Look Switcher', () => {
+  beforeEach(() => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useObservatory.setState({ view: 'people' })
+    usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+  })
   const defaultProps = {
     profiles: [],
     activeProfileId: null,

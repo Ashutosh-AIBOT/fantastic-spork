@@ -6,6 +6,9 @@ import WorkspaceContent from '../../src/cards-collection/freelancer/renderer/Wor
 import WorkspaceSidebar from '../../src/cards-collection/freelancer/renderer/WorkspaceSidebar'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import type { DashboardProject, DashboardProjectSnapshot } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
 import { buildCardView, buildCardSummary } from '../../src/cards-collection/freelancer/renderer/card-view'
@@ -13,15 +16,10 @@ import { DEFAULT_NAV } from '../../src/cards-collection/freelancer/renderer/work
 
 describe('3-Mode Resizable Split View & Chat with Socials', () => {
   beforeEach(() => {
-    class MockResizeObserver {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-    }
-    window.ResizeObserver = MockResizeObserver as any
-    global.ResizeObserver = MockResizeObserver as any
-
+    class MockResizeObserver { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn() }
+    window.ResizeObserver = MockResizeObserver as any; global.ResizeObserver = MockResizeObserver as any
     localStorage.clear()
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' }); usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
 
     window.api = {
       dashboard: {

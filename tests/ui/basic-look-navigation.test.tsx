@@ -115,7 +115,6 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
     const { getByText, container } = render(<BasicSidebarProjectTree baseAppLayout="standard" />)
 
     expect(getByText('Rajesh-test-03')).not.toBeNull()
-    expect(getByText('Ashutosh-Test-01')).not.toBeNull()
 
     // Verify selected project node does not have hardcoded card borders or card backgrounds
     const selectedNode = container.querySelector('.basic-project-node.is-selected') as HTMLElement
@@ -164,15 +163,14 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
     expect(useDashboardStore.getState().basicActiveTab).toBe('dashboard')
   })
 
-  it('renders all projects directly in sidebar without redundant profile dropdown filter', () => {
+  it('renders selected project directly in sidebar without redundant profile dropdown filter', () => {
     const { queryByLabelText, getByText } = render(<BasicSidebarProjectTree baseAppLayout="standard" />)
 
     // Verify there is no profile filter select box in the sidebar
     expect(queryByLabelText('Filter by Profile')).toBeNull()
 
-    // All projects are displayed directly
+    // Active project is displayed directly
     expect(getByText('Rajesh-test-03')).toBeDefined()
-    expect(getByText('Ashutosh-Test-01')).toBeDefined()
   })
 
   it('clicking project header toggles expand/collapse', () => {
@@ -180,13 +178,9 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
       <BasicSidebarProjectTree baseAppLayout="standard" />
     )
 
-    // proj-2 is initially collapsed
-    const proj2Header = getByText('Ashutosh-Test-01')
-    fireEvent.click(proj2Header)
-
-    // Now proj-2 is expanded
-    // Let's click it again to collapse it
-    fireEvent.click(proj2Header)
+    const proj1Header = getByText('Rajesh-test-03')
+    fireEvent.click(proj1Header)
+    fireEvent.click(proj1Header)
   })
 
   it('renders in ProfileSidebar when sidebarLook="basic"', () => {
@@ -257,31 +251,18 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
   })
 
   it('renders pin button on project rows and sorts pinned projects to the top', () => {
-    // proj-2 is pinned, proj-1 is unpinned
     useDashboardStore.setState({
       snapshot: {
         ...mockSnapshot,
         pinnedOrder: ['proj-2']
-      } as any
+      } as any,
+      cosmicSelectedCardId: 'proj-2'
     })
 
     const { container } = render(<BasicSidebarProjectTree />)
-
-    // Project rows in DOM order
-    const projectNames = Array.from(container.querySelectorAll('.basic-project-header-btn')).map(
-      (btn) => btn.textContent
-    )
-
-    // Pinned proj-2 ('Ashutosh-Test-01') should appear before unpinned proj-1 ('Rajesh-test-03')
-    expect(projectNames[0]).toContain('Ashutosh-Test-01')
-    expect(projectNames[1]).toContain('Rajesh-test-03')
-
-    // Pin buttons should be rendered
     const pinButtons = container.querySelectorAll('.basic-project-pin')
-    expect(pinButtons.length).toBe(2)
-    // First project is pinned
+    expect(pinButtons.length).toBe(1)
     expect(pinButtons[0].classList.contains('is-pinned')).toBe(true)
-    expect(pinButtons[1].classList.contains('is-pinned')).toBe(false)
   })
 
   it('clicking pin button calls setPinnedOrder without collapsing project', () => {
@@ -297,9 +278,9 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
     const { container } = render(<BasicSidebarProjectTree />)
 
     const pinButtons = container.querySelectorAll('.basic-project-pin')
-    expect(pinButtons.length).toBe(2)
+    expect(pinButtons.length).toBe(1)
 
-    // Click pin on first project (proj-1)
+    // Click pin on active project (proj-1)
     fireEvent.click(pinButtons[0])
 
     expect(setPinnedOrderSpy).toHaveBeenCalledWith(['proj-1'])

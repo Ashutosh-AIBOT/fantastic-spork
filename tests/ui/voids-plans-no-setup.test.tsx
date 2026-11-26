@@ -8,7 +8,7 @@ import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
 
 beforeEach(() => {
-  localStorage.clear(); useCosmos.setState({ path: HOME_PATH }); useObservatory.setState({ view: 'people' })
+  localStorage.clear(); useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' })
   usePeople.setState({ people: [{ id: 'a', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'a', loaded: true })
 })
 afterEach(cleanup)

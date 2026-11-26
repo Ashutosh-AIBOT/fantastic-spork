@@ -1,12 +1,15 @@
 // @vitest-environment jsdom
 import type { ComponentProps } from 'react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ScopeAvatarMenu } from '../../src/renderer/src/components/browser/ScopeAvatarMenu'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
 import { useNavMode } from '../../src/renderer/src/lib/nav-mode'
 import { useCardsMode } from '../../src/renderer/src/lib/cards-mode'
 import { useDomainPick } from '../../src/renderer/src/lib/domain-pick'
 import { useCreateCardUi } from '../../src/renderer/src/lib/create-card-ui'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 
 const company = { id: 'c1', name: 'Orbit Tech', createdAt: '', updatedAt: '' }
 const profile = { id: 'p1', accountScope: 'individual', displayName: 'priya@x.com', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, apps: {}, customLinks: [] } as never
@@ -15,6 +18,11 @@ const base = { activeCompany: company, companies: [company], activeProfile: prof
 
 const props = base as unknown as ComponentProps<typeof ScopeAvatarMenu>
 
+beforeEach(() => {
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+  useObservatory.setState({ view: 'people' })
+  usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+})
 afterEach(() => { cleanup(); useNavMode.setState({ mode: 'company' }); useCardsMode.setState({ mode: 'individual' }); useCreateCardUi.setState({ type: null }); useDomainPick.setState({ byCard: {}, filter: null }) })
 
 describe('avatar menu', () => {

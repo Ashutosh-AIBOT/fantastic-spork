@@ -1,13 +1,21 @@
 // @vitest-environment jsdom
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ProfileSidebar } from '../../src/renderer/src/components/ProfileSidebar'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import { ChromiumColonMenu } from '../../src/renderer/src/components/browser/ChromiumColonMenu'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import { DEFAULT_APP_SETTINGS } from '../../src/shared/ipc-contract'
 import type { Profile } from '../../src/shared/types'
 
 describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
+  beforeEach(() => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useObservatory.setState({ view: 'people' })
+    usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+  })
   afterEach(() => {
     cleanup()
   })

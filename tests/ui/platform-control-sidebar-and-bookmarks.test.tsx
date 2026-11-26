@@ -5,17 +5,16 @@ import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar
 import { RightTabActionSidebar } from '../../src/renderer/src/platforms/components/RightTabActionSidebar'
 import { CosmicSidebarNav } from '../../src/cards-collection/freelancer/renderer/CosmicSidebarNav'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
   beforeEach(() => {
-    class MockResizeObserver {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-    }
-    window.ResizeObserver = MockResizeObserver as any
-    global.ResizeObserver = MockResizeObserver as any
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' }); usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+    class MockResizeObserver { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn() }
+    window.ResizeObserver = MockResizeObserver as any; global.ResizeObserver = MockResizeObserver as any
 
     window.api = {
       dashboard: {

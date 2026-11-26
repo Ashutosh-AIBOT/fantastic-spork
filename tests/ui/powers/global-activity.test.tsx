@@ -17,7 +17,7 @@ describe('Global Settings > Agent Activity', () => {
   it('is listed after App Logs and nothing else was dropped', () => {
     const keys = GLOBAL_NAV_ITEMS.map((i) => i.key)
     expect(keys.indexOf('activity')).toBe(keys.indexOf('logs') + 1)
-    expect(keys).toEqual(['general', 'dashboard', 'advance', 'card-defaults', 'domain-scrapers', 'sidebar', 'ai', 'accounts', 'logs', 'activity', 'scrape-logs', 'maintenance'])
+    expect(keys).toEqual(['general', 'dashboard', 'advance', 'card-defaults', 'base-cards', 'domain-scrapers', 'sidebar', 'ai', 'accounts', 'logs', 'activity', 'scrape-logs', 'maintenance'])
   })
   it('reads the global trace of the only working space, with no picker', async () => {
     render(<GlobalActivity />)

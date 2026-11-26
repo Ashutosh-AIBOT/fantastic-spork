@@ -30,7 +30,7 @@ describe('Away from Earth › Earthly Being', () => {
     act(() => useCosmos.getState().pick('planet', 'mars'))
     render(<HomeMessage />)
     expect(screen.getByText('Coming soon')).toBeTruthy()
-    expect(screen.getByText(/Mars has nothing here yet/)).toBeTruthy()
+    expect(screen.getByText(/Mars \/ Mangal\s+has nothing here yet/)).toBeTruthy()
     cleanup()
     act(() => useCosmos.getState().pick('galaxy', 'andromeda'))
     render(<HomeMessage />)

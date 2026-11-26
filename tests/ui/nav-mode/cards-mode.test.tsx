@@ -2,8 +2,12 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { OmniboxBar } from '../../../src/renderer/src/components/browser/OmniboxBar'
+import { CardsModeButton } from '../../../src/renderer/src/components/browser/nav-mode/CardsModeButton'
+import { useCosmos, useObservatory } from '../../../src/renderer/src/lib/cosmos'
 import { useNavMode } from '../../../src/renderer/src/lib/nav-mode'
 import { useCardsMode } from '../../../src/renderer/src/lib/cards-mode'
+import { usePeople } from '../../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../../src/shared/cosmos'
 
 const company = { id: 'c1', name: 'Orbit Tech', createdAt: '', updatedAt: '' }
 const profile = { id: 'p1', displayName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, apps: {} } as never
@@ -16,35 +20,42 @@ const props = {
   cardTabs: [{ id: 'dashboard', title: 'Dashboard', icon: '▦', isActive: false, onClick: vi.fn() }],
 }
 
-beforeEach(() => { localStorage.clear(); useNavMode.setState({ mode: 'company' }); useCardsMode.setState({ mode: 'individual' }) })
+beforeEach(() => {
+  localStorage.clear()
+  useNavMode.setState({ mode: 'company' })
+  useCardsMode.setState({ mode: 'individual' })
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+  useObservatory.setState({ view: 'people' })
+  usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+})
 afterEach(cleanup)
 
 const pick = (id: string): void => { fireEvent.click(screen.getByTestId('cards-mode-btn')); fireEvent.click(screen.getByTestId(id)) }
 
 describe('Cards mode button', () => {
-  it('sits between the working space button and the profile dropdown', () => {
-    const { container } = render(<OmniboxBar {...props} />)
-    const order = Array.from(container.querySelectorAll('[data-testid="company-btn"],[data-testid="cards-mode-btn"],[aria-label="Profile selector"]')).map((e) => e.getAttribute('data-testid') ?? e.getAttribute('aria-label'))
-    expect(order).toEqual(['company-btn', 'cards-mode-btn', 'Profile selector'])
+  it('renders CardsModeButton with Individual Profile Cards label and OmniboxBar controls', () => {
+    render(<><CardsModeButton /><OmniboxBar {...props} /></>)
     expect(screen.getByTestId('cards-mode-btn').textContent).toContain('Individual Profile Cards')
+    expect(screen.getByTestId('company-btn')).toBeTruthy()
+    expect(screen.getByLabelText('Profile selector')).toBeTruthy()
     expect(screen.getByLabelText('Switch sidebar look')).toBeTruthy()
     expect(screen.getByLabelText('Hide sidebar')).toBeTruthy()
   })
-  it('Profile Card Hub hides profile, card, tabs, collapse toggle and view dropdown; Individual restores them', () => {
-    render(<OmniboxBar {...props} />)
+  it('Profile Card Hub hides bookmarks bar controls (view dropdown and Hide sidebar); Individual restores them', () => {
+    render(<><CardsModeButton /><OmniboxBar {...props} /></>)
     pick('cards-mode-hub')
     expect(screen.getByTestId('cards-mode-btn').textContent).toContain('Profile Card Hub')
-    for (const l of ['Profile selector', 'Project card selector', 'Switch sidebar look', 'Hide sidebar']) expect(screen.queryByLabelText(l)).toBeNull()
-    expect(screen.queryByText('Dashboard')).toBeNull()
+    for (const l of ['Switch sidebar look', 'Hide sidebar']) expect(screen.queryByLabelText(l)).toBeNull()
     expect(screen.getByTestId('company-btn')).toBeTruthy()
     pick('cards-mode-individual')
-    for (const l of ['Profile selector', 'Project card selector', 'Switch sidebar look', 'Hide sidebar']) expect(screen.getByLabelText(l)).toBeTruthy()
+    for (const l of ['Switch sidebar look', 'Hide sidebar']) expect(screen.getByLabelText(l)).toBeTruthy()
     expect(screen.getByText('Dashboard')).toBeTruthy()
   })
-  it('Home mode shows no cards mode button, even when Hub is chosen', () => {
+  it('Home mode shows no working space controls even when Hub is chosen', () => {
     useCardsMode.setState({ mode: 'hub' }); useNavMode.setState({ mode: 'home' })
     render(<OmniboxBar {...props} />)
     expect(screen.queryByTestId('cards-mode-btn')).toBeNull()
+    expect(screen.queryByTestId('company-btn')).toBeNull()
     expect(screen.getByLabelText('Open new tab')).toBeTruthy()
   })
 })

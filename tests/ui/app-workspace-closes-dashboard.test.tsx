@@ -5,6 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../src/renderer/src/App'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import type { DashboardSnapshot } from '../../src/shared/dashboard-contract'
 import { DEFAULT_APP_SETTINGS, type AppSettings } from '../../src/shared/ipc-contract'
 import type { Profile } from '../../src/shared/types'
@@ -178,6 +181,9 @@ function clickRecentWorkspace(): void {
 }
 
 beforeEach(() => {
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+  useObservatory.setState({ view: 'people' })
+  usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
   useWelcomeUi.setState({ placeConfirmed: true, profileDone: true, tail: null })
   localStorage.clear()
   localStorage.setItem('onboardingDone', '1')

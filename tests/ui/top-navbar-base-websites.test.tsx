@@ -1,12 +1,20 @@
 // @vitest-environment jsdom
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { OmniboxBar, type ProjectCardTabItem } from '../../src/renderer/src/components/browser/OmniboxBar'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { usePeople } from '../../src/renderer/src/lib/people'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import { getBaseLayoutItems } from '../../src/shared/base-app-presets'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
 
 describe('Top Tab Navbar Base Websites & App Presets Synchronization', () => {
+  beforeEach(() => {
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useObservatory.setState({ view: 'people' })
+    usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+  })
   afterEach(cleanup)
 
   const mockProject: DashboardProject = {

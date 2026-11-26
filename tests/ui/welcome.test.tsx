@@ -95,7 +95,7 @@ describe('Welcome page', () => {
     goTo('orion-spur')
     expect(screen.getByTestId('welcome-level-system').textContent).toContain('5 charted')
     goTo('solar-system')
-    expect(screen.getByTestId('welcome-level-planet').textContent).toContain('8 charted')
+    expect(screen.getByTestId('welcome-level-planet').textContent).toContain('10 charted')
     expect(screen.getByTestId('welcome-journey').textContent).toBe('Milky Way  ›  Orion Spur (Orion Arm)  ›  Solar System')
     goTo('perseus')
     expect(screen.queryByTestId('welcome-level-system')?.textContent).toContain('No star systems are charted in Perseus Arm yet.')
@@ -112,7 +112,7 @@ describe('Welcome page', () => {
   it('a planet without life explains why; Go to Earth selects Earth; Continue sets the path and opens the identity step', () => {
     render(<Harness />)
     goTo('milky-way', 'orion-spur', 'solar-system', 'mars')
-    expect(screen.getByTestId('welcome-no-life').textContent).toMatch(/Life is not possible on Mars yet.*no liquid water.*create your identity on Earth/s)
+    expect(screen.getByTestId('welcome-no-life').textContent).toMatch(/Life is not possible on Mars \/ Mangal yet.*no liquid water.*create your identity on Earth/s)
     expect((screen.getByTestId('welcome-place-next') as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByTestId('welcome-go-earth'))
     expect(screen.getByTestId('welcome-pick-earth').getAttribute('aria-checked')).toBe('true')

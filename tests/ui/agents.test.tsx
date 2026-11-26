@@ -26,7 +26,7 @@ describe('agents', () => {
   })
   it('an agent that cannot answer says so in the chat', async () => {
     agentAsk.mockResolvedValue({ ok: false, error: 'No key' }); render(<ScopeAgentChat scope="workspace" id="w" title="Observer" />)
-    fireEvent.change(screen.getByLabelText('Ask Observer'), { target: { value: 'hello' } }); fireEvent.submit(screen.getByLabelText('Ask Observer').closest('form')!)
+    fireEvent.change(screen.getByLabelText('Ask Xomni'), { target: { value: 'hello' } }); fireEvent.submit(screen.getByLabelText('Ask Xomni').closest('form')!)
     await waitFor(() => expect(screen.getByTestId('msg-agent').textContent).toContain('I could not answer: No key'))
   })
   it('Profile info lists the cards with the key each agent uses, and sets a card key (then the global key again)', async () => {
@@ -40,7 +40,7 @@ describe('agents', () => {
   it('Profile dashboard has the profile agent, and a card can be picked to talk to alone', async () => {
     useAgentPages.getState().open('dashboard', 'p1'); render(<ProfileAgentPage top={100} />)
     await waitFor(() => expect(screen.getAllByTestId('dash-card')).toHaveLength(2)); expect(screen.getByLabelText('Profile agent')).toBeTruthy()
-    fireEvent.click(screen.getAllByTestId('dash-card')[0]!); expect(screen.getByLabelText('Agent of Crime · News')).toBeTruthy()
+    fireEvent.click(screen.getAllByTestId('dash-card')[0]!); expect(screen.getByLabelText('Card agent')).toBeTruthy()
     expect(screen.getByTestId('cx-right').textContent).toContain('Ask something')
     fireEvent.click(screen.getByText('What is new today?')); await waitFor(() => expect(screen.getAllByTestId('source-agent')).toHaveLength(2)); expect(screen.getByTestId('panel-agents').textContent).toContain('card reply')
     fireEvent.click(screen.getByRole('tab', { name: 'Profile info' })); expect(useAgentPages.getState().page).toEqual({ kind: 'info', profileId: 'p1' })

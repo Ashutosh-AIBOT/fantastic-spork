@@ -58,7 +58,7 @@ describe('L1–L12 Base Reference Cards, Cascading Dropdowns & Unified Flow', ()
     expect(moon.kind).toBe('moon')
     expect(mangal.kind).toBe('planet')
     expect(() => createFromLevelBase('L6', { name: '   ' })).toThrow()
-    expect(() => createFromLevelBase('L6', { name: 'Invalid', kind: 'galaxy' })).toThrow()
+    expect(createFromLevelBase('L6', { name: 'Halley', kind: 'comet' }).icon).toBe('✨')
   })
 
   it('persists and merges custom L2 voids and L6 celestial bodies in useCelestialStore', () => {

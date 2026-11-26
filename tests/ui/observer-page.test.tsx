@@ -38,7 +38,7 @@ describe('Observer page', () => {
     expect(renderHook(() => useInfoClass()).result.current).toBe('')
     render(<CosmosInfoHost />)
     act(() => useObserverUi.getState().show())
-    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-7')
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-8')
     const { fireEvent } = await import('@testing-library/react')
     fireEvent.keyDown(window, { key: 'Escape' }); expect(useObserverUi.getState().open).toBe(false); expect(screen.queryByTestId('observer-page')).toBeNull()
   })
