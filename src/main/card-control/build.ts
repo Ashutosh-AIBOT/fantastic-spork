@@ -6,6 +6,7 @@ import { logsTools } from './tools/logs'
 import { profileTools } from './tools/profile'
 import { projectTools } from './tools/projects'
 import { protectionTools } from './tools/protection'
+import { activityTools } from './tools/activity'
 import { securityTools } from './tools/security'
 import { workshopTools } from './tools/workshop'
 import type { CardTool } from './types'
@@ -16,6 +17,7 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...profileTools(d),
     ...projectTools(d),
     ...logsTools(d),
+    ...activityTools(d),
     ...laptopTools(d),
     ...securityTools(d),
     ...workshopTools(d),

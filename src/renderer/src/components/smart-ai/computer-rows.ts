@@ -40,7 +40,8 @@ export const COMPUTER_GROUPS: readonly ComputerGroup[] = [
     label: '🤖 Command Center',
     items: [
       { id: 'agent-approvals', title: 'Approvals', icon: '✅', key: 'c:page:agent-approvals' },
-      { id: 'agent-access', title: 'Agent Access', icon: '🔌', key: 'c:page:agent-access' }
+      { id: 'agent-access', title: 'Agent Access', icon: '🔌', key: 'c:page:agent-access' },
+      { id: 'card-activity', title: 'Card Activity', icon: '🧾', key: 'c:page:card-activity' }
     ]
   }
 ]

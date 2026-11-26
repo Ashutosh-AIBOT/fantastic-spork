@@ -1,0 +1,43 @@
+import { join } from 'node:path'
+import type { ActivityQuery } from '../../shared/card-activity'
+import { IpcChannels } from '../../shared/ipc-contract'
+import { handleInvoke } from '../ipc/handle'
+import { log } from '../logging'
+import { CardActivityStore } from './store'
+
+export { CardActivityStore, cardFolder, cleanEvent } from './store'
+
+let store: CardActivityStore | null = null
+let purgeTimer: ReturnType<typeof setInterval> | null = null
+
+/** Stops the daily purge (app shutdown, tests). */
+export function stopCardActivity(): void { if (purgeTimer) { clearInterval(purgeTimer); purgeTimer = null } }
+/** The app's activity store (null before `registerCardActivity` ran). */
+export const cardActivity = (): CardActivityStore | null => store
+
+const LEVEL_OF_ID = (id: string): string => {
+  const m = /^(L(?:[1-9]|1[0-2])):/.exec(id)
+  if (m) return m[1]!
+  if (/card-profilehome$|^profile-home-/.test(id)) return 'L11'
+  return 'L12'
+}
+
+/**
+ * Card activity: per-card daily JSON-lines logs under `<userData>/card-activity`. The renderer sends batches of
+ * clicks, cursor stops and edits; every app log line that names a card is copied in as `log`, so agent calls and
+ * card work sit next to what the person did. Files older than 30 days are deleted at start and every day.
+ */
+export function registerCardActivity(userData: string): CardActivityStore {
+  store ??= new CardActivityStore(join(userData, 'card-activity'))
+  const s = store
+  try { s.purge() } catch (e) { log.warn('card activity purge failed', { error: String(e) }) }
+  if (!purgeTimer) { purgeTimer = setInterval(() => { try { s.purge() } catch { /* next day */ } }, 24 * 60 * 60 * 1000); purgeTimer.unref?.() }
+  log.subscribe((entry) => {
+    if (!entry.projectId) return
+    try { s.append([{ t: Date.parse(entry.ts) || Date.now(), kind: entry.category === 'a2a' ? 'agent' : 'log', cardId: entry.projectId, level: LEVEL_OF_ID(entry.projectId), detail: `[${entry.level}] ${entry.message}` }]) } catch { /* logging must not fail */ }
+  })
+  handleInvoke(IpcChannels.ActivityAppend, async (batch: unknown) => ({ ok: true as const, value: Array.isArray(batch) ? s.append(batch) : 0 }))
+  handleInvoke(IpcChannels.ActivityRead, async (q: ActivityQuery) => { try { return { ok: true as const, value: s.read({ cardId: String(q?.cardId ?? ''), ...(q?.day ? { day: String(q.day) } : {}), ...(Array.isArray(q?.kinds) ? { kinds: q.kinds } : {}), limit: Math.min(Number(q?.limit) || 500, 5000) }) } } catch (e) { return { ok: false as const, error: String(e) } } })
+  handleInvoke(IpcChannels.ActivityCards, async () => { try { return { ok: true as const, value: s.cards() } } catch (e) { return { ok: false as const, error: String(e) } } })
+  return s
+}

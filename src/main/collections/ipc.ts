@@ -25,6 +25,7 @@ import { registerPeopleIpc } from '../people'
 import { createCollectionsHandlers } from './handlers'
 import { electronVault } from './vault'
 import { startLaptop } from '../laptop'
+import { registerCardActivity } from '../card-activity'
 import { createAppCardControl, handleCardControlHttp, type CardControl } from '../card-control'
 import type { McpRoute } from '../laptop'
 
@@ -105,6 +106,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
   handleInvoke(IpcChannels.CollectionsSessionsAudit, async () => { try { return { ok: true as const, value: await runSessionAudit(await cards()) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
-  if (deps.userData) { const siteChat = deps.aiProvider ? async (m: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => { const p = await deps.aiProvider!(projectId); return p ? (await p.chat(m, { maxTokens: 500, temperature: 0.2 })).content : null } : undefined; const scraping = wireScraping(deps.userData, deps.monitorStore, sc, system?.cards, siteChat); wireAgents(deps, scraping.ask, siteChat, { sites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id).length : 0), websites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id) : []) }); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData) }
+  if (deps.userData) { const siteChat = deps.aiProvider ? async (m: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => { const p = await deps.aiProvider!(projectId); return p ? (await p.chat(m, { maxTokens: 500, temperature: 0.2 })).content : null } : undefined; const scraping = wireScraping(deps.userData, deps.monitorStore, sc, system?.cards, siteChat); wireAgents(deps, scraping.ask, siteChat, { sites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id).length : 0), websites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id) : []) }); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData); registerCardActivity(deps.userData) }
   return { agents }
 }

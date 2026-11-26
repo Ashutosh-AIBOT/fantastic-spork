@@ -166,3 +166,15 @@ describe('protection tools', () => {
     expect(result(await c.call('restore_from_trash', { id: 't1' }, ASH))).toEqual({ restored: 't1' })
   })
 })
+
+describe('activity tools', () => {
+  it('lists and reads only the person’s own cards (and the shared level cards for the laptop owner)', async () => {
+    const { c } = setup()
+    expect((result(await c.call('list_card_activity', {}, ASH)) as Array<{ cardId: string }>).map((x) => x.cardId)).toEqual(['vp-ashutosh-card-freelance-1', 'L1:the-void'])
+    expect((result(await c.call('list_card_activity', {}, THIAGO)) as Array<{ cardId: string }>).map((x) => x.cardId)).toEqual(['vp-thiago-card-content-1'])
+    expect(result(await c.call('read_card_activity', { cardId: 'vp-ashutosh-card-freelance-1', kinds: ['click', 'bogus'] }, ASH))).toEqual([{ t: 1, kind: 'click', cardId: 'vp-ashutosh-card-freelance-1', level: 'L12' }])
+    expect(await c.call('read_card_activity', { cardId: 'vp-thiago-card-content-1' }, ASH)).toMatchObject({ status: 'error', error: 'No such card on this profile.' })
+    expect(await c.call('read_card_activity', { cardId: 'L1:the-void' }, THIAGO)).toMatchObject({ status: 'error' })
+    expect(await c.call('read_card_activity', { cardId: 'vp-ashutosh-card-freelance-1', day: '26-11-2026' }, ASH)).toMatchObject({ status: 'error' })
+  })
+})

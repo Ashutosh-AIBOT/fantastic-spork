@@ -9,5 +9,8 @@ export const CardControlChannels = {
   TrashList: 'protection:trash-list',
   TrashRestore: 'protection:trash-restore',
   TrashPurge: 'protection:trash-purge',
-  LaptopToolkit: 'laptop:toolkit'
+  LaptopToolkit: 'laptop:toolkit',
+  ActivityAppend: 'activity:append',
+  ActivityRead: 'activity:read',
+  ActivityCards: 'activity:cards'
 } as const
