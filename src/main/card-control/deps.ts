@@ -70,4 +70,10 @@ export interface CardControlDeps {
     status: (personId: string) => Promise<unknown>
     syncProfile: (personId: string) => Promise<unknown>
   }
+  vault?: {
+    status: () => Promise<unknown>
+    listSnapshots: () => Promise<unknown>
+    backup: (label?: string) => Promise<unknown>
+    verify: (snapshotId: string) => Promise<unknown>
+  }
 }

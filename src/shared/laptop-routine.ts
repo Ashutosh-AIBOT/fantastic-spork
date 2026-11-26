@@ -1,5 +1,7 @@
 import type { MalwareScanReport } from './laptop'
 
+import type { VaultMorningSummary } from './data-vault'
+
 export interface MorningRoutineReport {
   date: string
   startedAt: string
@@ -25,6 +27,7 @@ export interface MorningRoutineReport {
   /** Cosmic-trash items past their 7 days that this run emptied. */
   trashPurged?: number
   weeklyFullScanNote?: string
+  vaultBackup?: VaultMorningSummary
   requiresUserApproval: boolean
 }
 

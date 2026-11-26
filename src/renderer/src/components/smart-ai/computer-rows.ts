@@ -32,7 +32,8 @@ export const COMPUTER_GROUPS: readonly ComputerGroup[] = [
     items: [
       { id: 'backup-cleanup', title: 'Cleanup Advisor', icon: '🧹', key: 'c:page:backup-cleanup' },
       { id: 'workshop-sync', title: 'Workshop Sync', icon: '🔄', key: 'c:page:workshop-sync' },
-      { id: 'protected-items', title: 'Protected Items', icon: '🔒', key: 'c:page:protected-items' }
+      { id: 'protected-items', title: 'Protected Items', icon: '🔒', key: 'c:page:protected-items' },
+      { id: 'data-vault', title: 'Vault', icon: '🔐', key: 'c:page:data-vault' }
     ]
   },
   {

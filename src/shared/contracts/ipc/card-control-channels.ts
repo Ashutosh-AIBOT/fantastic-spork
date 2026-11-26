@@ -14,5 +14,15 @@ export const CardControlChannels = {
   ActivityRead: 'activity:read',
   ActivityCards: 'activity:cards',
   ActivityCombined: 'activity:combined',
-  ActivityExport: 'activity:export'
+  ActivityExport: 'activity:export',
+  VaultStatus: 'vault:status',
+  VaultInit: 'vault:init',
+  VaultRecover: 'vault:recover',
+  VaultConfigSave: 'vault:config-save',
+  VaultHfTokenSet: 'vault:hf-token-set',
+  VaultCreateRepo: 'vault:create-repo',
+  VaultBackup: 'vault:backup',
+  VaultVerify: 'vault:verify',
+  VaultRestore: 'vault:restore',
+  VaultChooseEmptyDir: 'vault:choose-empty-dir'
 } as const

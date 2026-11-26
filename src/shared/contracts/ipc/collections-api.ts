@@ -29,6 +29,14 @@ import type { ApprovalsState, CardToolInfo, DecidedApproval, ProtectedItemView, 
 import type { ToolkitReport } from '../../toolkit'
 import type { ActivityEvent, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../card-activity'
 import type {
+  VaultBackendConfig,
+  VaultBackupRunResult,
+  VaultConfigFile,
+  VaultRestoreRunResult,
+  VaultStatus,
+  VaultVerifyRunResult
+} from '../../data-vault'
+import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
 
@@ -117,6 +125,16 @@ export interface CollectionsApi {
   activityCards: () => Promise<CollectionsResult<CardActivitySummary[]>>
   activityCombined: (q: CombinedActivityQuery) => Promise<CollectionsResult<ActivityEvent[]>>
   activityExport: (q: CombinedActivityQuery, format: 'jsonl' | 'csv') => Promise<CollectionsResult<string>>
+  vaultStatus: () => Promise<CollectionsResult<VaultStatus>>
+  vaultInit: () => Promise<CollectionsResult<{ recoveryCode: string; keyId: string }>>
+  vaultRecover: (code: string) => Promise<CollectionsResult<{ keyId: string }>>
+  vaultConfigSave: (backends: VaultBackendConfig[]) => Promise<CollectionsResult<VaultConfigFile>>
+  vaultHfTokenSet: (token: string) => Promise<CollectionsResult<{ saved: true }>>
+  vaultCreateRepo: (req: { type: 'github' | 'huggingface'; repo: string; account?: string }) => Promise<CollectionsResult<{ repo: string; url: string }>>
+  vaultBackup: (label?: string) => Promise<CollectionsResult<VaultBackupRunResult>>
+  vaultVerify: (snapshotId: string) => Promise<CollectionsResult<VaultVerifyRunResult>>
+  vaultRestore: (req: { snapshotId: string; targetDir: string }) => Promise<CollectionsResult<VaultRestoreRunResult>>
+  vaultChooseEmptyDir: () => Promise<CollectionsResult<string | null>>
   laptopAnalyze: (kind: 'storage' | 'security') => Promise<CollectionsResult<string>>
   /** A2A bridge connection and sync status with Hermes and OpenClaw. */
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>

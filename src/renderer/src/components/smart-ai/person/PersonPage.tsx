@@ -12,6 +12,7 @@ import { BackupCleanupPage } from './BackupCleanupPage'
 import { AgentApprovalsPage } from './AgentApprovalsPage'
 import { AgentAccessPage } from './AgentAccessPage'
 import { ProtectedItemsPage } from './ProtectedItemsPage'
+import { DataVaultPage } from './DataVaultPage'
 import { ComputerOverviewPage } from './ComputerOverviewPage'
 import { ToolkitPage } from './ToolkitPage'
 import { CardActivityPage } from './CardActivityPage'
@@ -55,6 +56,7 @@ export function PersonPage({ personId, profileId, page, go }: { personId: string
   if (page === 'agent-access') return <AgentAccessPage personId={personId} />
   if (page === 'card-activity') return <CardActivityPage />
   if (page === 'protected-items') return <ProtectedItemsPage />
+  if (page === 'data-vault') return <DataVaultPage />
   if (page === 'profile-cards-hub') return <ProfileCardsHubPage personId={personId} profileId={profileId} />
   if (page.startsWith('cardtype:')) {
     return <CardTypePage personId={personId} profileId={profileId} cardTypeId={page.slice('cardtype:'.length)} />

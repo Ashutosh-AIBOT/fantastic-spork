@@ -4,6 +4,7 @@ import { laptopControlDeps } from '../laptop'
 import { log } from '../logging'
 import { getPersonBrief, getPersonDataStore } from '../people'
 import { cardActivity, readCombined } from '../card-activity'
+import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
 import type { CardControlDeps } from './deps'
 import type { AuditEntry, CardControl } from './registry'
@@ -39,6 +40,12 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       cards: () => cardActivity()?.cards() ?? [],
       readCombined: (q) => (cardActivity() ? readCombined(cardActivity()!.dir, q) : []),
       dir: cardActivity()?.dir
+    },
+    vault: {
+      status: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.status() },
+      listSnapshots: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.listSnapshots() },
+      backup: (label) => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.backup(label) },
+      verify: (id) => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.verify(id) }
     },
     ...laptopControlDeps()
   }, auditToCardLog)

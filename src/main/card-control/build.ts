@@ -8,6 +8,7 @@ import { projectTools } from './tools/projects'
 import { protectionTools } from './tools/protection'
 import { activityTools } from './tools/activity'
 import { securityTools } from './tools/security'
+import { vaultTools } from './tools/vault'
 import { workshopTools } from './tools/workshop'
 import type { CardTool } from './types'
 
@@ -22,6 +23,7 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...securityTools(d),
     ...workshopTools(d),
     ...protectionTools(d),
+    ...vaultTools(d),
     {
       name: 'list_approvals', title: 'List approval requests', tier: 'read',
       description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',

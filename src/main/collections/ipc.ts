@@ -27,6 +27,7 @@ import { electronVault } from './vault'
 import { startLaptop } from '../laptop'
 import { registerCardActivity } from '../card-activity'
 import { createAppCardControl, handleCardControlHttp, type CardControl } from '../card-control'
+import { initAppVaultService, registerVaultIpc } from '../data-vault'
 import type { McpRoute } from '../laptop'
 
 const tabKeyStores = new Map<string, TabKeyStore>()
@@ -95,6 +96,13 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
     new CardTypeSqliteStore(dbPath)
     new DomainSqliteStore(dbPath)
     new CosmosSqliteStore(dbPath)
+    initAppVaultService({
+      vaultDir: join(deps.userData, 'data-vault'),
+      userDataDir: deps.userData,
+      osVault: electronVault(),
+      exportAppLogs: () => log.export().content
+    })
+    registerVaultIpc()
   }
   handleInvoke(IpcChannels.CollectionsScrapingView, sc.view)
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)

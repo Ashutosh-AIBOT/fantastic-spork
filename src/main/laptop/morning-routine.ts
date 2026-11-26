@@ -17,6 +17,8 @@ import { syncWorkshopRepo } from '../../../security-scanner/sync/workshop-sync'
 import { readBackupCleanupPlan } from './backup-cleanup'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { SafeDelete, safeDeleter } from '../../../security-scanner/cleanup/safe-delete'
+import { runNightlyVaultBackup } from '../data-vault'
+import type { VaultMorningSummary } from '../../shared/data-vault'
 
 const execFileAsync = promisify(execFile)
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
@@ -109,6 +111,7 @@ export interface MorningRoutineOptions {
   memAvailableFn?: () => number | null
   /** Empties Cosmic-trash items past their 7 days; returns how many. */
   purgeTrashFn?: () => number
+  vaultBackupFn?: () => Promise<VaultMorningSummary>
 }
 
 export async function runMorningRoutine(opts: MorningRoutineOptions = {}): Promise<MorningRoutineReport> {
@@ -160,6 +163,13 @@ export async function runMorningRoutine(opts: MorningRoutineOptions = {}): Promi
         : `Weekly full laptop scan is due, but MemAvailable (${memMiB ?? 'unknown'} MiB) <= 1843 MiB; clamscan will be skipped.`
       : undefined
 
+    let vaultBackup: VaultMorningSummary = { ran: false, ok: true, note: 'Vault not configured' }
+    try {
+      vaultBackup = await (opts.vaultBackupFn ?? (() => runNightlyVaultBackup(dateStr)))()
+    } catch (err) {
+      vaultBackup = { ran: true, ok: false, note: err instanceof Error ? err.message : String(err) }
+    }
+
     const report: MorningRoutineReport = {
       date: dateStr,
       startedAt,
@@ -177,13 +187,15 @@ export async function runMorningRoutine(opts: MorningRoutineOptions = {}): Promi
       weeklyFullScanDue: fullDue,
       trashPurged,
       weeklyFullScanNote,
+      vaultBackup,
       requiresUserApproval:
         plan.safeReposCount > 0 ||
         plan.reclaimable.length > 0 ||
         miniScan.counts.critical > 0 ||
         miniScan.counts.high > 0 ||
         conflictCount > 0 ||
-        blockedCount > 0
+        blockedCount > 0 ||
+        (vaultBackup.ran && !vaultBackup.ok)
     }
 
     mkdirSync(reportsDir, { recursive: true, mode: 0o700 })
