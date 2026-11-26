@@ -57,7 +57,7 @@ describe('Thiago, the made-up person', () => {
     const e = seedEntriesOf(THIAGO_ID); const by = (k: string): number => e.filter((x) => x.kind === k).length
     expect([by('target'), by('wish'), by('try'), by('checkin')]).toEqual([3, 3, 5, 7]); expect(new Set(e.map((x) => x.id)).size).toBe(e.length)
   })
-  it('the seeded people are the 7 of Voids Plans, Ashutosh first, each with their own id', () => { expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['Ashutosh', 'Thiago Barbosa Lima', 'Amara Okafor', 'Mateo Fernández', 'Liam O’Connor', 'Wei Chen', 'Kwame Mensah']); expect(new Set(SEED_PEOPLE.map((p) => p.id)).size).toBe(7) })
+  it('the seeded people are the 8 of Voids Plans, System-Controlled & Ashutosh first, each with their own id', () => { expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['System-Controlled', 'Ashutosh', 'Thiago Barbosa Lima', 'Amara Okafor', 'Mateo Fernández', 'Liam O’Connor', 'Wei Chen', 'Kwame Mensah']); expect(new Set(SEED_PEOPLE.map((p) => p.id)).size).toBe(8) })
   it('every answer of every person is a real field of the Home page, in the same format; only Ashutosh is nearly empty', () => {
     const real = new Set(PAGES.flatMap((p) => [...p.sections.flatMap((s) => s.fields.map((f) => keyOf(p.id, f.label))), ...(p.slots ? Array.from({ length: p.slots.count }, (_, i) => p.slots!.fields.map((f) => keyOf(p.id, f.label, i + 1))).flat() : [])]))
     const extra = (k: string): boolean => /^stage\.[1-5]\.(target|unit|due|status)$/.test(k) || /^more\.[a-z0-9-]+-(status|income|note)$/.test(k)

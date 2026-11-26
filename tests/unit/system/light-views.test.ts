@@ -7,6 +7,7 @@ vi.mock('../../../src/main/profiles/browser-view-manager', () => ({
     views = new Map<string, any>(); activeKey: string | null = null; secondaryKey: string | null = null; cardEmbedKey: string | null = null; calls: Array<[string, string]> = []
     async activateCardWebEmbed(projectId: string, profileId: string, linkId: string): Promise<void> { this.calls.push([projectId, profileId]); this.views.set(`card:link:${projectId}:${linkId}`, view()) }
     clearCardSlackEmbed(): void { /* hide only */ }
+    setEmbedVisible(): void { /* hide only */ }
   }
 }))
 const view = () => ({ webContents: { isDestroyed: () => false, close: vi.fn() } })

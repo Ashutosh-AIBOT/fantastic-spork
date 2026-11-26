@@ -32,7 +32,7 @@ describe('the mission of Xomni', () => {
 
 import { layoutItemsFor } from '../../src/shared/base-app-presets'
 import { CARD_TYPES } from '../../src/shared/card-types'
-import { HEALTH_PORT, startHealthServer } from '../../src/main/laptop/health-server'
+import { createHealthServer } from '../../src/main/laptop/health-server'
 describe('the Smart AI card', () => {
   it('is a creatable card type whose tabs are Hermes, Paperclip, OpenClaw and System health', () => {
     expect(CARD_TYPES.find((c) => c.id === 'smart_ai')).toMatchObject({ folder: 'smart-ai', ready: true, system: true, label: '🏠 Profile Home' })
@@ -40,10 +40,16 @@ describe('the Smart AI card', () => {
     expect(layoutItemsFor('none', 'smart_ai')).toEqual([])
   })
   it('serves the System health page to this laptop only', async () => {
-    startHealthServer(); await new Promise((r) => setTimeout(r, 300))
-    const page = await fetch(`http://127.0.0.1:${HEALTH_PORT}/health`); expect(page.status).toBe(200); expect(await page.text()).toContain('System health')
-    const json = await (await fetch(`http://127.0.0.1:${HEALTH_PORT}/health.json`)).json() as { host: string; notes: unknown[] }; expect(json.host).toBeTruthy(); expect(json.notes.length).toBeGreaterThan(0)
-    expect((await fetch(`http://127.0.0.1:${HEALTH_PORT}/health`, { method: 'POST' })).status).toBe(405)
+    const srv = createHealthServer()
+    await new Promise<void>((resolve) => srv.listen(0, '127.0.0.1', resolve))
+    try {
+      const addr = srv.address() as { port: number }
+      const page = await fetch(`http://127.0.0.1:${addr.port}/health`); expect(page.status).toBe(200); expect(await page.text()).toContain('System health')
+      const json = await (await fetch(`http://127.0.0.1:${addr.port}/health.json`)).json() as { host: string; notes: unknown[] }; expect(json.host).toBeTruthy(); expect(json.notes.length).toBeGreaterThan(0)
+      expect((await fetch(`http://127.0.0.1:${addr.port}/health`, { method: 'DELETE' })).status).toBe(405)
+    } finally {
+      await new Promise<void>((resolve) => srv.close(() => resolve()))
+    }
   })
 })
 

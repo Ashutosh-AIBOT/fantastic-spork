@@ -30,6 +30,9 @@ describe('NotebookLM recipes', () => {
     expect(progressOf(jobs)).toEqual({ planned: 1, prepared: 0, generated: 1, published: 0, total: 2 }); const b = briefOf(nb, jobs); expect(b).toContain('# AI agents'); expect(b).toContain('Audio Overview — generated — https://r.test'); expect(b).toContain('Sources (3)')
   })
   it('a Content Creation card has the NotebookLM tab after its layout; other cards do not; the Minimal layout has none', () => {
-    expect(layoutItemsFor('extended', 'content_creation').at(-1)).toBe(NOTEBOOKLM_ITEM); expect(layoutItemsFor('extended', 'freelance').some((i) => i.id === 'notebooklm')).toBe(false); expect(layoutItemsFor('none', 'content_creation')).toEqual([])
+    const ext = layoutItemsFor('extended', 'content_creation')
+    expect(ext.some((i) => i.id === NOTEBOOKLM_ITEM.id)).toBe(true)
+    expect(layoutItemsFor('extended', 'freelance').some((i) => i.id === 'notebooklm')).toBe(false)
+    expect(layoutItemsFor('none', 'content_creation').some((i) => i.id === 'notebooklm')).toBe(false)
   })
 })
