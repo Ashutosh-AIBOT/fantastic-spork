@@ -75,4 +75,9 @@ export interface CombinedActivityQuery {
   to?: string
   kinds?: ActivityKind[]
   limit?: number
+  /**
+   * P12 isolation: the reading card's path (root first). Only events of that card and its descendants are returned;
+   * events without a path can never be placed in a scope and are left out.
+   */
+  scope?: Array<Pick<ActivityPathSegment, 'level' | 'id'>>
 }

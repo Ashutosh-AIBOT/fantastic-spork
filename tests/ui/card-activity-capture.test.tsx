@@ -117,4 +117,27 @@ describe('each Void is its own card (isolation)', () => {
     const galaxyInTwo = cardContextOf({ specialKind: 'cosmos', cosmosLevel: 'galaxy', voidId: 'v2', path: { galaxy: 'andromeda' } })
     expect(galaxyInTwo.path?.[1]).toEqual({ level: 'L2', id: 'L2:v2', name: 'Void 02' })
   })
+
+  it('the same name under another parent is another card: places per planet, everything per Void', () => {
+    const homeEarth = cardContextOf({ specialKind: 'place', placeId: 'home', path: { planet: 'earth' } })
+    const homeMars = cardContextOf({ specialKind: 'place', placeId: 'home', path: { planet: 'mars' } })
+    expect(homeEarth.cardId).toBe('L7:home')
+    expect(homeMars.cardId).toBe('L7:mars/home')
+    const mw1 = cardContextOf({ specialKind: 'cosmos', cosmosLevel: 'galaxy', path: { galaxy: 'milky-way' } })
+    const mw2 = cardContextOf({ specialKind: 'cosmos', cosmosLevel: 'galaxy', voidId: 'v2', path: { galaxy: 'milky-way' } })
+    expect(mw1.cardId).toBe('L3:milky-way')
+    expect(mw2.cardId).toBe('L3:v2/milky-way')
+  })
+
+  it('a card\'s id is always the last element of its own path', () => {
+    for (const view of [
+      { specialKind: 'cosmos' as const, cosmosLevel: 'galaxy' as const },
+      { specialKind: 'planet' as const },
+      { specialKind: 'identity' as const, personId: 'p1' },
+      { specialKind: null, selectedCardId: 'c1' }
+    ]) {
+      const c = cardContextOf(view)
+      expect(c.path?.at(-1)?.id).toBe(c.cardId)
+    }
+  })
 })

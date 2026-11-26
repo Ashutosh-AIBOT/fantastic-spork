@@ -4,6 +4,7 @@ import type { ActivityEvent, CombinedActivityQuery } from '../../shared/card-act
 import { formatActivityTime, formatPathBreadcrumb } from '../../shared/activity-time'
 import { maskSecrets } from '../../shared/secrets'
 import { cardFolder } from './store'
+import { isInScope } from '../../shared/card-scope'
 
 const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.jsonl$/
 const MAX_LIMIT = 20_000
@@ -83,6 +84,8 @@ export function readCombined(root: string, q: CombinedActivityQuery): ActivityEv
   const cap = Math.min(Math.max(1, q.limit ?? 500), MAX_LIMIT)
   const levelSet = q.levels?.length ? new Set(q.levels) : null
   const kindSet = q.kinds?.length ? new Set(q.kinds) : null
+  // The scope comes over IPC: keep only well-formed segments; a malformed scope matches nothing rather than everything.
+  const scope = q.scope === undefined ? null : Array.isArray(q.scope) ? q.scope.filter((x) => x && typeof x.id === 'string') : []
   const { files, cardSet } = matchingFiles(root, q)
   if (!files.length) return []
 
@@ -104,6 +107,7 @@ export function readCombined(root: string, q: CombinedActivityQuery): ActivityEv
       if (cardSet && !cardSet.has(ev.cardId)) continue
       if (levelSet && !levelSet.has(ev.level)) continue
       if (kindSet && !kindSet.has(ev.kind)) continue
+      if (scope && !(scope.length && ev.path && isInScope(scope, ev.path))) continue
       out.push(ev)
       if (out.length > cap * 2) out.splice(0, out.length - cap)
     }
