@@ -7,11 +7,13 @@ import { openProfileHomeForProfile } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
+import { usePendingInScope, withCommonRows } from '../smart-ai'
 
 /** Sidebar rows for L10 Profile Card: START (Dashboard, About), full SMART AI, Profile Home (L11), and Project Cards (L12). */
 export function ProfileCardRows(): React.JSX.Element {
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const pending = usePendingInScope()
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
   const profiles = useProfileStore((s) => s.profiles)
   const activeProfileId = useProfileStore((s) => s.activeProfileId)
@@ -75,5 +77,5 @@ export function ProfileCardRows(): React.JSX.Element {
     }
   ]
 
-  return <LevelCardSidebar testId="profile-card-rows" groups={groups} />
+  return <LevelCardSidebar testId="profile-card-rows" groups={withCommonRows(groups, activeTab, setTab, pending, 'profile')} />
 }

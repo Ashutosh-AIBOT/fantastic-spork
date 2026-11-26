@@ -15,6 +15,13 @@ export { ActivityClock, checkNetworkClockSkew, computeMedian } from './clock'
 let store: CardActivityStore | null = null
 let clock: ActivityClock | null = null
 let purgeTimer: ReturnType<typeof setInterval> | null = null
+let lastPurge: { at: number; ok: boolean } | null = null
+
+/** For "Schedules & checks": when the 30-day purge and the network clock check last ran. */
+export const activityJobsState = (): { purge: { at: number; ok: boolean } | null; clock: { checkedAt: number; skewMs: number | null } | null } => {
+  const c = clock?.current()
+  return { purge: lastPurge, clock: c && c.checkedAt ? { checkedAt: c.checkedAt, skewMs: c.skewMs } : null }
+}
 
 /** Stops the daily purge & clock timer (app shutdown, tests). */
 export function stopCardActivity(): void {
@@ -43,8 +50,9 @@ export function registerCardActivity(userData: string): CardActivityStore {
   clock.start()
   store ??= new CardActivityStore(activityRoot, { skewMs: () => clock?.current().skewMs ?? null })
   const s = store
-  try { s.purge() } catch (e) { log.warn('card activity purge failed', { error: String(e) }) }
-  if (!purgeTimer) { purgeTimer = setInterval(() => { try { s.purge() } catch { /* next day */ } }, 24 * 60 * 60 * 1000); purgeTimer.unref?.() }
+  const purge = (): void => { try { s.purge(); lastPurge = { at: Date.now(), ok: true } } catch (e) { lastPurge = { at: Date.now(), ok: false }; log.warn('card activity purge failed', { error: String(e) }) } }
+  purge()
+  if (!purgeTimer) { purgeTimer = setInterval(purge, 24 * 60 * 60 * 1000); purgeTimer.unref?.() }
   log.subscribe((entry) => {
     if (!entry.projectId) return
     try { s.append([{ t: Date.parse(entry.ts) || Date.now(), kind: entry.category === 'a2a' ? 'agent' : 'log', cardId: entry.projectId, level: LEVEL_OF_ID(entry.projectId), detail: `[${entry.level}] ${entry.message}` }]) } catch { /* logging must not fail */ }

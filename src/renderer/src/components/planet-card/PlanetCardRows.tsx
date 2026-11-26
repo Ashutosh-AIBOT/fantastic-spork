@@ -3,12 +3,14 @@ import { getMergedCelestials, useCelestialStore } from '../../lib/celestial-stor
 import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
+import { usePendingInScope, withCommonRows } from '../smart-ai'
 import { PLACE_META } from '../place-card/place-pages'
 
 /** Collapsible sidebar rows for the L6 Celestial Body Card: START, full SMART AI, and Places (7). */
 export function PlanetCardRows(): React.JSX.Element {
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const pending = usePendingInScope()
   const { system, planet } = useCosmos((s) => s.path)
   const entities = useCelestialStore((s) => s.entities)
   const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
@@ -70,5 +72,5 @@ export function PlanetCardRows(): React.JSX.Element {
     }
   ]
 
-  return <LevelCardSidebar testId="planet-card-rows" groups={groups} />
+  return <LevelCardSidebar testId="planet-card-rows" groups={withCommonRows(groups, activeTab, setTab, pending, 'planet')} />
 }

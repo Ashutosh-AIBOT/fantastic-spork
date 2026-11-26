@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { CardCommonPage, isCommonTab } from '../smart-ai'
 import type { Company } from '../../../../shared/company-contract'
 import { profileKind } from '../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../hooks/useProfiles'
@@ -36,6 +37,7 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
 
   const wsName = activeCompany?.name ?? 'Workspace'
 
+  if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab === 'about') {
     return (
       <section className="ws-content is-bare" data-testid="workspace-card-about" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>

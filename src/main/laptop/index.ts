@@ -38,7 +38,7 @@ export { readHealth } from './health'
 export { getHost, readLaptopHealth, readLaptopSecurity } from './platform'
 export { laptopControlDeps } from './control-deps'
 export type { McpRoute } from './health-server'
-export { runMorningCatchUpIfMissing, runMorningRoutine } from './morning-routine'
+export { getLatestMorningReport, readLastFullScanAt, runMorningCatchUpIfMissing, runMorningRoutine } from './morning-routine'
 export { startScanSchedule } from './scan-schedule'
 export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 

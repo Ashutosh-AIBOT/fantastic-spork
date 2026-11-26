@@ -8,6 +8,7 @@ import { personBySlug } from '../../../../voidsplan'
 import { SmartAiDashboard } from './SmartAiDashboard'
 import { SmartAiXomni } from './SmartAiXomni'
 import { PAGE_KEY, slugOfCard } from './smart-pages'
+import { CardCommonPage, isCommonTab } from './card-common/card-common'
 
 /** The middle of a Smart AI card: a page of the old profile Home (About me, Targets, Check-in ... and the person Dashboard with the goal), Xomni, or the laptop and agents overview. Hermes, Paperclip, OpenClaw and System health are tabs (live pages at their own addresses), so they never come here. */
 export function SmartAiContent({ project, openGroup }: { project: DashboardProject; openGroup: string }): React.JSX.Element {
@@ -32,6 +33,7 @@ export function SmartAiContent({ project, openGroup }: { project: DashboardProje
     : active?.startsWith(C_PAGE_KEY)
       ? active.slice(C_PAGE_KEY.length)
       : 'dashboard'
+  if (isCommonTab(page)) return <section className="ws-content is-bare" aria-label={project.name} style={{ flex: '1 1 0%', minHeight: 0, display: 'flex' }}><CardCommonPage tab={page} /></section>
   return (
     <section className="ws-content is-bare" aria-label={project.name} data-testid="smart-ai-page" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       {person ? <PersonPage personId={person.id} profileId={project.profileId} page={page} go={go} /> : null}

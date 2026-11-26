@@ -1,4 +1,5 @@
 import React from 'react'
+import { CardCommonPage, isCommonTab } from '../smart-ai'
 import { BASE_CARD_LEVELS } from '../../../../shared/card-levels'
 import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeCard, isProfileHomeId } from '../../../../shared/profile-home'
@@ -39,6 +40,7 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
   const name = profile ? (profile.customName || profile.displayName) : 'Profile'
   const meta = BASE_CARD_LEVELS.L10
 
+  if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return <LiveAgentTabView agent={activeTab} cardId={`l10:${profile?.id ?? 'profile'}`} entityName={name} />
   }

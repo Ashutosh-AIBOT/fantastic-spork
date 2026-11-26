@@ -24,5 +24,10 @@ export const CardControlChannels = {
   VaultBackup: 'vault:backup',
   VaultVerify: 'vault:verify',
   VaultRestore: 'vault:restore',
-  VaultChooseEmptyDir: 'vault:choose-empty-dir'
+  VaultChooseEmptyDir: 'vault:choose-empty-dir',
+  SchedulesSystem: 'schedules:system',
+  SchedulesList: 'schedules:list',
+  SchedulesAdd: 'schedules:add',
+  SchedulesSetEnabled: 'schedules:set-enabled',
+  SchedulesRemove: 'schedules:remove'
 } as const

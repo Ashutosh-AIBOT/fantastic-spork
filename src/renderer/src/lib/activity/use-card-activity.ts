@@ -1,8 +1,12 @@
 import { useEffect, useRef } from 'react'
+import { create } from 'zustand'
 import { startActivityCapture, type CardContext } from './capture'
 import { cardContextOf, type ViewState } from './card-context'
 
 let current: CardContext = { cardId: 'app', level: 'app', label: 'App' }
+
+/** The card on screen, for pages that act on "this card" (Permissions, Schedules & checks, Logs). */
+export const useCurrentCard = create<{ ctx: CardContext }>(() => ({ ctx: current }))
 let capture: ReturnType<typeof startActivityCapture> | null = null
 
 /** Starts the one activity capture of this window (idempotent) and returns its `record` for app-level events. */
@@ -23,6 +27,7 @@ export function useCardActivity(view: ViewState): CardContext {
     const was = prev.current
     if (was && was.cardId === ctx.cardId) {
       current = ctx
+      useCurrentCard.setState({ ctx })
       return
     }
     if (was && was.cardId !== 'app') {
@@ -38,6 +43,7 @@ export function useCardActivity(view: ViewState): CardContext {
     }
     current = ctx
     prev.current = ctx
+    useCurrentCard.setState({ ctx })
     if (ctx.cardId !== 'app') {
       cap?.record({
         kind: 'open',

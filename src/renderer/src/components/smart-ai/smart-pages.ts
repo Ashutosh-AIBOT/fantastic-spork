@@ -9,16 +9,24 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'paperclip', group: 'Smart AI', title: 'Paperclip', icon: '📎', kind: 'tab' },
   { id: 'openclaw', group: 'Smart AI', title: 'OpenClaw', icon: '🦞', kind: 'tab' }
 ]
+/** P13 rows every card has: Permissions and Schedules & checks in Start (after About), Logs as the last group. */
+const COMMON_START: readonly SmartRow[] = [
+  { id: 'card-permissions', group: 'Start', title: 'Permissions', icon: '🛂', kind: 'page' },
+  { id: 'card-schedules', group: 'Start', title: 'Schedules & checks', icon: '⏰', kind: 'page' }
+]
+const LOGS_ROWS: readonly SmartRow[] = [{ id: 'card-logs', group: 'Logs', title: 'Card logs', icon: '📜', kind: 'page' }]
 const HUB_ROWS: readonly SmartRow[] = [
   { id: 'profile-cards-hub', group: 'Profile cards hub', title: 'All Profile Cards', icon: '🗂️', kind: 'page' }
 ]
-/** Order: Start, Smart AI, Life, Individual Profile cards, Profile cards hub, Money, Journey. The laptop sections are Profile Home only (see computer-rows.ts). */
+/** Order: Start, Smart AI, Life, Individual Profile cards, Profile cards hub, Money, Journey, then (Profile Home only) the laptop sections (computer-rows.ts), and Logs last. */
 export const SMART_ROWS: readonly SmartRow[] = [
   ...PAGE_ROWS.filter((r) => r.group === 'Start'),
+  ...COMMON_START,
   ...SMART_AI_ROWS,
   ...PAGE_ROWS.filter((r) => r.group === 'Life' || r.group === 'Individual Profile cards'),
   ...HUB_ROWS,
-  ...PAGE_ROWS.filter((r) => r.group !== 'Start' && r.group !== 'Life' && r.group !== 'Individual Profile cards')
+  ...PAGE_ROWS.filter((r) => r.group !== 'Start' && r.group !== 'Life' && r.group !== 'Individual Profile cards'),
+  ...LOGS_ROWS
 ]
 export const PAGE_KEY = 'smart:'
 /** The person a Voids Plans Profile Home card belongs to (`vp-thiago-card-profilehome` → `thiago`), or null for any other card. */

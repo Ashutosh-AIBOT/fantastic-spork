@@ -6,6 +6,7 @@ import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CreateCelestialModal } from '../browser/nav-mode'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
+import { usePendingInScope, withCommonRows } from '../smart-ai'
 import { PLACE_META, placeMetaOf } from './place-pages'
 
 /** Collapsible sidebar rows for L7 Observatory Place Cards: START, full SMART AI, Identities, and All Places (+ Create place). */
@@ -16,6 +17,7 @@ export function PlaceCardRows(): React.JSX.Element {
   const placeId = useSpecialCardUi((s) => s.placeId)
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const pending = usePendingInScope()
   const openPlace = useSpecialCardUi((s) => s.openPlaceCard)
   const openIdentityCard = useSpecialCardUi((s) => s.openIdentityCard)
   const planet = useCosmos((s) => s.path.planet)
@@ -99,7 +101,7 @@ export function PlaceCardRows(): React.JSX.Element {
 
   return (
     <>
-      <LevelCardSidebar testId="place-card-rows" groups={groups} />
+      <LevelCardSidebar testId="place-card-rows" groups={withCommonRows(groups, activeTab, setTab, pending, 'place')} />
       {creating ? <CreateCelestialModal level="L7" parentId={planet} parentName="Earth" onCreated={() => setCreating(false)} onClose={() => setCreating(false)} /> : null}
     </>
   )

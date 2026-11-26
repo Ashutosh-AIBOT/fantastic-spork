@@ -1,4 +1,5 @@
 import React from 'react'
+import { CardCommonPage, isCommonTab } from '../smart-ai'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards, useCompaniesList } from '../../lib/card-data'
 import { useCosmos, useObservatory } from '../../lib/cosmos'
@@ -26,6 +27,7 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
 
   const personName = person?.name ?? 'Identity'
 
+  if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab === 'about') {
     return (
       <section className="ws-content is-bare" data-testid="identity-card-about" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>

@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { CardCommonPage, isCommonTab } from '../smart-ai'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards, useCompaniesList } from '../../lib/card-data'
 import { getMergedCelestials, useCelestialStore } from '../../lib/celestial-store'
@@ -32,6 +33,7 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
   const profiles = useProfileStore((s) => s.profiles)
   const userCards = useActiveUserCards()
 
+  if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab === 'hermes' || activeTab === 'paperclip' || activeTab === 'openclaw') {
     return <LiveAgentTabView agent={activeTab} cardId={`l6:${planet || 'earth'}`} entityName={planetName} />
   }

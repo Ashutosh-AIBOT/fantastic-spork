@@ -25,7 +25,7 @@ describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About me', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🏡Home', '🏫School', '🎓College', '🗂️All Profile Cards', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in'])
+    expect(titles).toEqual(['🧭Dashboard', '🪪About me', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🏡Home', '🏫School', '🎓College', '🗂️All Profile Cards', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '📜Card logs'])
     for (const g of ['my-computer', 'security-center', 'cleanup-and-sync', 'command-center']) expect(screen.queryByTestId(`smart-group-${g}`)).toBeNull()
     for (const id of ['dashboard', 'about', 'xomni', 'hermes']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
     expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes'])
@@ -33,8 +33,9 @@ describe('Smart AI card', () => {
   it('Profile Home groups its laptop sections into 4 dropdowns by kind of job, keeping the old page keys', async () => {
     const picked: string[] = []
     render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
-    const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid')).slice(-4)
-    expect(groups).toEqual(['smart-group-my-computer', 'smart-group-security-center', 'smart-group-cleanup-and-sync', 'smart-group-command-center'])
+    const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid')).slice(-5)
+    // The 4 laptop dropdowns come right before Logs, which is always the last group (P13).
+    expect(groups).toEqual(['smart-group-my-computer', 'smart-group-security-center', 'smart-group-cleanup-and-sync', 'smart-group-command-center', 'smart-group-logs'])
     for (const id of ['computer-overview', 'system-health', 'computer-storage', 'computer-toolkit', 'malware-scanner', 'computer-security', 'docker-sandbox', 'backup-cleanup', 'workshop-sync', 'protected-items']) {
       fireEvent.click(screen.getByTestId(`smart-row-${id}`))
     }

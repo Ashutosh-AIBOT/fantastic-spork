@@ -23,8 +23,14 @@ function PendingRow({ item, busy, onDecide }: { item: PendingApproval; busy: boo
 }
 
 /** Agent actions that can delete or promote something wait here until the person approves or rejects them. */
-export function AgentApprovalsPage(): React.JSX.Element {
-  const [state, setState] = useState<ApprovalsState>(EMPTY)
+export function AgentApprovalsPage({ belongs, title = '✅ Approvals', intro }: {
+  /** Shows only the requests of one card's scope (P13 Permissions); all requests when left out. */
+  belongs?: (a: PendingApproval) => boolean
+  title?: string
+  intro?: string
+} = {}): React.JSX.Element {
+  const [raw, setState] = useState<ApprovalsState>(EMPTY)
+  const state: ApprovalsState = belongs ? { pending: raw.pending.filter(belongs), history: raw.history.filter(belongs) } : raw
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
 
@@ -57,8 +63,8 @@ export function AgentApprovalsPage(): React.JSX.Element {
   return (
     <div data-testid="agent-approvals-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
       <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>✅ Approvals</h1>
-        <p style={{ margin: '4px 0 0', color: muted }}>Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.</p>
+        <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>{title}</h1>
+        <p style={{ margin: '4px 0 0', color: muted }}>{intro ?? 'Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.'}</p>
       </header>
       {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
       <section style={card}>

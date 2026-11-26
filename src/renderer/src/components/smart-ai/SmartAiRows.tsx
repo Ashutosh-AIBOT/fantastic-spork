@@ -8,6 +8,7 @@ import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
 import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
+import { usePendingInScope } from './card-common/card-common'
 
 const EMPTY_ITEMS: never[] = []
 const USER_CARD_TYPES = CARD_TYPES.filter((t) => !t.system)
@@ -58,6 +59,7 @@ export function SmartAiRows({
   )
 
   const groups = [...new Set(SMART_ROWS.map((r) => r.group))]
+  const pending = usePendingInScope()
   const keyOf = (r: (typeof SMART_ROWS)[number]): string =>
     r.kind === 'xomni' ? 'xomni' : r.kind === 'tab' ? `c:preset:${r.id}` : r.id === 'dashboard' ? 'dashboard' : `${PAGE_KEY}${r.id}`
 
@@ -66,11 +68,16 @@ export function SmartAiRows({
   return (
     <div data-testid="smart-ai-rows" style={{ display: 'grid', gap: 4 }}>
       {groups.map((g) => {
+        const computerBeforeLogs = g === 'Logs' && isProfileHomeId(projectId) ? (
+          <ProfileComputerDropdowns key="computer" projectId={projectId} selected={selected} active={active} groupBtnStyle={groupBtnStyle} onSelect={onSelect} />
+        ) : null
         const isOpen = !collapsed[g]
         const isWaysGroup = g === 'Individual Profile cards'
         const isHubGroup = g === 'Profile cards hub'
         return (
-          <div key={g} style={{ display: 'grid', gap: 2, marginTop: 2 }}>
+          <React.Fragment key={g}>
+          {computerBeforeLogs}
+          <div style={{ display: 'grid', gap: 2, marginTop: 2 }}>
             <button
               type="button"
               data-testid={`smart-group-${groupSlug(g)}`}
@@ -200,6 +207,7 @@ export function SmartAiRows({
                       >
                         <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{r.icon}</span>
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
+                        {r.id === 'card-permissions' && pending > 0 ? <span data-testid="smart-row-card-permissions-badge" style={{ fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'rgba(239,68,68,.22)', color: '#fca5a5' }}>{pending}</span> : null}
                       </button>
                     )
                   })
@@ -207,17 +215,9 @@ export function SmartAiRows({
               </div>
             ) : null}
           </div>
+          </React.Fragment>
         )
       })}
-      {isProfileHomeId(projectId) ? (
-        <ProfileComputerDropdowns
-          projectId={projectId}
-          selected={selected}
-          active={active}
-          groupBtnStyle={groupBtnStyle}
-          onSelect={onSelect}
-        />
-      ) : null}
     </div>
   )
 }

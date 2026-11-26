@@ -1,4 +1,5 @@
 import React from 'react'
+import { CardCommonPage, isCommonTab } from '../smart-ai'
 import type { CosmosItem } from '../../../../shared/cosmos'
 import { UNIVERSE, aboutPage, hasInfo } from '../../../../shared/cosmos-info'
 import { useCosmos } from '../../lib/cosmos'
@@ -99,6 +100,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             ? systemsList.map((s) => ({ ...s, next: 'system' as const }))
             : celestialsList.map((p) => ({ ...p, next: 'planet' as const }))
 
+  if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab.startsWith('void-page:')) {
     const targetVoidId = activeTab.slice('void-page:'.length)
     return (

@@ -5,11 +5,13 @@ import { openProfileHome } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { switchTo } from '../../lib/switch'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
+import { usePendingInScope, withCommonRows } from '../smart-ai'
 
 /** Sidebar rows for L8 Identity Card: START (Dashboard, About, Home), full SMART AI, and Workspaces & Companies. */
 export function IdentityCardRows(): React.JSX.Element {
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
+  const pending = usePendingInScope()
   const openWorkspaceCard = useSpecialCardUi((s) => s.openWorkspaceCard)
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
   const { workspaces, userCompanies } = useCompaniesList()
@@ -106,5 +108,5 @@ export function IdentityCardRows(): React.JSX.Element {
     }
   ]
 
-  return <LevelCardSidebar testId="identity-card-rows" groups={groups} />
+  return <LevelCardSidebar testId="identity-card-rows" groups={withCommonRows(groups, activeTab, setTab, pending, 'identity')} />
 }

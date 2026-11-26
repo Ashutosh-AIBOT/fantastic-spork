@@ -5,6 +5,8 @@ export interface SidebarRowItem {
   icon: string
   label: string
   badge?: string | number
+  /** `alert` = a red count that needs the person (Permissions); default is a quiet count. */
+  badgeTone?: 'alert'
   active?: boolean
   testId?: string
   onClick: () => void
@@ -103,7 +105,7 @@ export function LevelCardSidebar({
                       {item.label}
                     </span>
                     {item.badge !== undefined ? (
-                      <span style={{ fontSize: 10, opacity: 0.7 }}>{item.badge}</span>
+                      <span data-testid={item.testId ? `${item.testId}-badge` : undefined} style={item.badgeTone === 'alert' ? { fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'rgba(239,68,68,.22)', color: '#fca5a5' } : { fontSize: 10, opacity: 0.7 }}>{item.badge}</span>
                     ) : null}
                   </button>
                 ))}
