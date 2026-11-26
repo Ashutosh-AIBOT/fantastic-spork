@@ -77,4 +77,20 @@ describe('P13: every card has Permissions, Schedules & checks and Logs, in the P
     fireEvent.click(await screen.findByTestId('schedules-tab-system'))
     expect(await screen.findByTestId('system-job-morning-routine')).toBeTruthy()
   })
+
+  it('P17 badges only when something needs you: a failed job on Schedules, today\'s errors on Logs', async () => {
+    useCurrentCard.setState({ ctx: { cardId: 'L6:earth', level: 'L6', label: 'Earth', path: EARTH_PATH } })
+    api().collections.schedulesSystem = vi.fn(async () => ({ ok: true, value: [{ ...job('clock-check', 'all-cards'), lastOutcome: 'error' }, { ...job('activity-purge', 'all-cards'), lastOutcome: 'ok' }, { ...job('morning-routine', 'laptop'), lastOutcome: 'error' }] }))
+    api().collections.activityRead = vi.fn(async () => ({ ok: true, value: [{ t: 1, kind: 'error' }, { t: 2, kind: 'error' }] }))
+    render(<PlanetCardRows />)
+    expect((await screen.findByTestId('planet-row-schedules-badge')).textContent).toBe('1') // the laptop job is not on a planet
+    expect((await screen.findByTestId('planet-row-logs-badge')).textContent).toBe('2')
+    cleanup()
+    api().collections.schedulesSystem = vi.fn(async () => ({ ok: true, value: [job('clock-check', 'all-cards')] }))
+    api().collections.activityRead = vi.fn(async () => ({ ok: true, value: [] }))
+    render(<PlanetCardRows />)
+    await act(async () => { await Promise.resolve(); await Promise.resolve() })
+    expect(screen.queryByTestId('planet-row-schedules-badge')).toBeNull()
+    expect(screen.queryByTestId('planet-row-logs-badge')).toBeNull()
+  })
 })

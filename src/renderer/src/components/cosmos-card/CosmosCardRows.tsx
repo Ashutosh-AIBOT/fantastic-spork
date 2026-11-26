@@ -11,7 +11,7 @@ import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { useVoidUi } from '../../lib/void-ui'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
-import { previewChild, usePendingInScope, withCommonRows } from '../smart-ai'
+import { previewChild, useCardBadges, withCommonRows } from '../smart-ai'
 
 /** Collapsible sidebar rows for L1–L5 Cards: START (Dashboard, About), full SMART AI, and Children. */
 const CHILD_LEVEL = { void: 'L2', void_instance: 'L3', galaxy: 'L4', arm: 'L5', system: 'L6' } as const
@@ -22,7 +22,7 @@ export function CosmosCardRows(): React.JSX.Element {
   const level = useSpecialCardUi((s) => s.cosmosLevel)
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
-  const pending = usePendingInScope()
+  const pending = useCardBadges()
   const openCosmos = useSpecialCardUi((s) => s.openCosmosCard)
   const openPlanet = useSpecialCardUi((s) => s.openPlanetCard)
   const { path, pick } = useCosmos()

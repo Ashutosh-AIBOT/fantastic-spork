@@ -4,7 +4,7 @@ import { useCurrentCard } from '../../../lib/activity/use-card-activity'
 import { approvalBelongsTo } from '../../../lib/cards/card-permissions'
 import { AgentApprovalsPage } from '../person/AgentApprovalsPage'
 import { CardLogsPage } from './CardLogsPage'
-import { CardSchedulesPage } from './CardSchedulesPage'
+import { CardSchedulesPage, systemJobsFor } from './CardSchedulesPage'
 import { CardMcpPage } from './CardMcpPage'
 import { CardKeysPage } from './CardKeysPage'
 import { ChildCardPage } from './ChildCardPage'
@@ -31,11 +31,42 @@ export function usePendingInScope(): number {
   return pending.filter((a) => approvalBelongsTo(ctx, a)).length
 }
 
-/** START rows every card gets after About (Permissions with its count, Schedules & checks). */
-export function commonStartRows(activeTab: string | null | undefined, setTab: (t: string) => void, pending: number, prefix: string): SidebarRowItem[] {
+/** P17: counts shown only when something needs the person: waiting requests, failed jobs, errors logged today. */
+export interface CardBadges { pending: number; failedJobs: number; errorsToday: number }
+const NO_BADGES: CardBadges = { pending: 0, failedJobs: 0, errorsToday: 0 }
+const asBadges = (b: number | CardBadges): CardBadges => (typeof b === 'number' ? { ...NO_BADGES, pending: b } : b)
+const alert = (n: number): Pick<SidebarRowItem, 'badge' | 'badgeTone'> => (n > 0 ? { badge: n, badgeTone: 'alert' } : {})
+const localDay = (d = new Date()): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** All three badges for the card on screen (refreshed every 30 s). */
+export function useCardBadges(): CardBadges {
+  const ctx = useCurrentCard((s) => s.ctx)
+  const pending = usePendingInScope()
+  const [rest, setRest] = useState({ failedJobs: 0, errorsToday: 0 })
+  useEffect(() => {
+    const api = window.api?.collections
+    if (!api || ctx.cardId === 'app') { setRest({ failedJobs: 0, errorsToday: 0 }); return }
+    let live = true
+    const load = (): void => {
+      void Promise.all([api.schedulesSystem?.(), api.activityRead?.({ cardId: ctx.cardId, kinds: ['error'], day: localDay(), limit: 999 })]).then(([jobs, errs]) => {
+        if (!live) return
+        const shown = jobs?.ok ? systemJobsFor(ctx, jobs.value) : []
+        setRest({ failedJobs: shown.filter((j) => j.lastOutcome === 'error').length, errorsToday: errs?.ok ? errs.value.length : 0 })
+      }).catch(() => undefined)
+    }
+    load()
+    const t = setInterval(load, 30_000)
+    return () => { live = false; clearInterval(t) }
+  }, [ctx])
+  return { pending, ...rest }
+}
+
+/** START rows every card gets after About (Permissions with its count, Schedules & checks with failed jobs). */
+export function commonStartRows(activeTab: string | null | undefined, setTab: (t: string) => void, badges: number | CardBadges, prefix: string): SidebarRowItem[] {
+  const b = asBadges(badges)
   return [
-    { id: COMMON_TABS.permissions, icon: '🛂', label: 'Permissions', badge: pending > 0 ? pending : undefined, badgeTone: 'alert', active: activeTab === COMMON_TABS.permissions, testId: `${prefix}-row-permissions`, onClick: () => setTab(COMMON_TABS.permissions) },
-    { id: COMMON_TABS.schedules, icon: '⏰', label: 'Schedules & checks', active: activeTab === COMMON_TABS.schedules, testId: `${prefix}-row-schedules`, onClick: () => setTab(COMMON_TABS.schedules) }
+    { id: COMMON_TABS.permissions, icon: '🛂', label: 'Permissions', ...alert(b.pending), active: activeTab === COMMON_TABS.permissions, testId: `${prefix}-row-permissions`, onClick: () => setTab(COMMON_TABS.permissions) },
+    { id: COMMON_TABS.schedules, icon: '⏰', label: 'Schedules & checks', ...alert(b.failedJobs), active: activeTab === COMMON_TABS.schedules, testId: `${prefix}-row-schedules`, onClick: () => setTab(COMMON_TABS.schedules) }
   ]
 }
 
@@ -43,8 +74,8 @@ export function commonStartRows(activeTab: string | null | undefined, setTab: (t
  * Adds the common rows to a level's sidebar without changing its look: Permissions and Schedules & checks
  * go into START right after About (or at its end), KEYS & ACCESS comes next to last, and LOGS is always the last group.
  */
-export function withCommonRows(groups: SidebarGroup[], activeTab: string | null | undefined, setTab: (t: string) => void, pending: number, prefix: string): SidebarGroup[] {
-  const extra = commonStartRows(activeTab, setTab, pending, prefix)
+export function withCommonRows(groups: SidebarGroup[], activeTab: string | null | undefined, setTab: (t: string) => void, badges: number | CardBadges, prefix: string): SidebarGroup[] {
+  const extra = commonStartRows(activeTab, setTab, badges, prefix)
   const out = groups.map((g) => {
     if (g.id !== 'start') return g
     const at = g.items.findIndex((i) => i.id === 'about')
@@ -53,7 +84,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
     return { ...g, items }
   })
   out.push({ id: 'keys', title: 'Keys & access', items: [{ id: COMMON_TABS.keys, icon: '🔑', label: 'Keys & access', active: activeTab === COMMON_TABS.keys, testId: `${prefix}-row-keys`, onClick: () => setTab(COMMON_TABS.keys) }] })
-  out.push({ id: 'logs', title: 'Logs', items: [{ id: COMMON_TABS.logs, icon: '📜', label: 'Card logs', active: activeTab === COMMON_TABS.logs, testId: `${prefix}-row-logs`, onClick: () => setTab(COMMON_TABS.logs) }] })
+  out.push({ id: 'logs', title: 'Logs', items: [{ id: COMMON_TABS.logs, icon: '📜', label: 'Card logs', ...alert(asBadges(badges).errorsToday), active: activeTab === COMMON_TABS.logs, testId: `${prefix}-row-logs`, onClick: () => setTab(COMMON_TABS.logs) }] })
   return out
 }
 

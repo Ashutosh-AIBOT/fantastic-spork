@@ -7,7 +7,7 @@ import { useActiveCompanyId } from '../../lib/active-company'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
-import { usePendingInScope, withCommonRows } from '../smart-ai'
+import { useCardBadges, withCommonRows } from '../smart-ai'
 
 const EMPTY_ITEMS: never[] = []
 
@@ -15,7 +15,7 @@ const EMPTY_ITEMS: never[] = []
 export function WorkspaceCardRows(): React.JSX.Element {
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
-  const pending = usePendingInScope()
+  const pending = useCardBadges()
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
 
   const companyId = useActiveCompanyId((s) => s.id)
