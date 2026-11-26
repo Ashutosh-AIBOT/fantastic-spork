@@ -43,6 +43,8 @@ export interface L2ScanOptions {
   iocIps?: ReadonlySet<string>
   isInstalled?: (toolId: string) => boolean
   execTool?: (toolId: string, args: string[]) => Promise<string>
+  /** OS packs (macOS login items, Windows autostarts …) add their findings to a step. */
+  extraFindings?: (step: L2SubStep) => Promise<Finding[]>
 }
 
 export interface L2SkippedStep {
@@ -81,6 +83,7 @@ export async function runL2TargetedScan(opts: L2ScanOptions = {}): Promise<L2Sca
       const step = steps[i]!
       await ctx.waitIfPaused(`l2:${step}`, Math.round(((i + 1) / steps.length) * 90))
       stepsRun.push(step)
+      if (opts.extraFindings) findings.push(...(await opts.extraFindings(step).catch(() => [])))
 
       if (step === 'process') {
         const procs = opts.readProcesses ? await opts.readProcesses() : []

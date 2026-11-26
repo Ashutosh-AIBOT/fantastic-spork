@@ -7,7 +7,7 @@ import { getHost, readLaptopHealth, readLaptopSecurity } from './platform'
 import { cleanSafeCaches, readStorageAnalysis } from './storage'
 import { analyzeLaptopWithNim } from './ai-analyze'
 import { runMalwareScan } from '../../../security-scanner/core/runner'
-import { updateIocFeeds } from '../../../security-scanner/core/ioc-feeds'
+import { refreshThreatIntel } from '../../../security-scanner/intel/refresh'
 import { getTaxonomyWithToolStatus } from '../../../security-scanner/categories/tools-catalog'
 import { runCategoryScan } from '../../../security-scanner/categories/category-runner'
 import { discardSandboxItem, listSandboxItems, promoteSandboxItem, runDockerSandbox } from '../../../security-scanner/sandbox/docker-sandbox'
@@ -28,6 +28,8 @@ import type { CardControl } from '../card-control'
 import type { McpRoute } from './health-server'
 import { registerProtectionIpc } from './protection-ipc'
 import { readToolkit } from '../../../security-scanner/tools/detect'
+import { startScanSchedule } from './scan-schedule'
+import { stopCardActivity } from '../card-activity'
 
 export { laptopAnswer } from './answer'
 export { smartCardContext, smartCardReply } from './card-chat'
@@ -37,15 +39,25 @@ export { getHost, readLaptopHealth, readLaptopSecurity } from './platform'
 export { laptopControlDeps } from './control-deps'
 export type { McpRoute } from './health-server'
 export { runMorningCatchUpIfMissing, runMorningRoutine } from './morning-routine'
+export { startScanSchedule } from './scan-schedule'
 export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 
 /**
  * The laptop side of a Smart AI card: serves its System health page and A2A Agent Bridge, and, when the person has a Smart AI card, starts Hermes and Paperclip if they are not running
  * (once, a few seconds after the app starts; each with its one fixed command).
  */
+let stopScanSchedule: (() => void) | null = null
+
+/** Stops the automatic scans (app quit). */
+export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null }
+
 export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { control: CardControl; mcpRoute: McpRoute }): void {
   startHealthServer(card?.mcpRoute)
   registerProtectionIpc()
+  stopScanSchedule?.()
+  stopScanSchedule = startScanSchedule()
+  // Stop the scan schedule and the activity log timers when the app quits (kept here so src/main/index.ts stays at its size).
+  void import('electron').then(({ app }) => app?.once?.('before-quit', () => { stopLaptopSchedules(); stopCardActivity() })).catch(() => undefined)
   handleInvoke(IpcChannels.LaptopToolkit, async (force?: boolean) => { try { return { ok: true as const, value: await readToolkit(await getHost(), undefined, { force: Boolean(force) }) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (card) {
     const { control } = card
@@ -65,7 +77,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   handleInvoke(IpcChannels.LaptopSandboxRun, async (req: DockerSandboxRunRequest) => { try { return { ok: true as const, value: await runDockerSandbox(req) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopSandboxPromote, async (req: { id: string; approved: boolean }) => { try { return { ok: true as const, value: promoteSandboxItem(req.id, req.approved) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopSandboxDiscard, async (id: string) => { try { return { ok: true as const, value: discardSandboxItem(id) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
-  handleInvoke(IpcChannels.LaptopIocUpdate, async () => { try { return { ok: true as const, value: await updateIocFeeds() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.LaptopIocUpdate, async () => { try { return { ok: true as const, value: await refreshThreatIntel() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopWorkshopList, async () => { try { return { ok: true as const, value: await scanWorkshopRepos() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopWorkshopDiscover, async () => { try { return { ok: true as const, value: await discoverMissingUpstreams() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopWorkshopSetMode, async (req: { repoName: string; mode: WorkshopSyncMode }) => { try { return { ok: true as const, value: setWorkshopRepoMode(req.repoName, req.mode) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })

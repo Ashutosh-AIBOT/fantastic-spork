@@ -1,14 +1,13 @@
-import { execFile } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { promisify } from 'node:util'
+import { dirname, join, resolve } from 'node:path'
 import type { MalwareFinding, MalwareFindingLevel, MalwareScanMode, MalwareScanReport } from '../../src/shared/laptop'
 import { buildLowPriorityCommand, governor } from './governor'
 import { getDefaultIocFilePath } from './ioc-feeds'
 import { classifyFindingCategory, isBenignAllowlisted } from './taxonomy'
-
-const execFileAsync = promisify(execFile)
+import { realScanEnv, runScanV2, type ScanV2Env } from './scan-v2-app'
+import { computeFileOrTreeHash, VendorLockStore } from '../vendor/pipeline'
+import { atomicWriteFileSync } from '../../src/main/storage/atomic-write'
 
 /** Global single-lane mutex (concurrency = 1, reentrant within the same async chain) so heavy scans never compete for RAM or disk I/O. */
 export function runWithHeavyJobMutex<T>(fn: () => Promise<T>): Promise<T> {
@@ -86,18 +85,6 @@ export function parsePolinriderOutput(
   return { findings, suppressedAllowlistCount }
 }
 
-function countByLevel(findings: readonly MalwareFinding[]): MalwareScanReport['counts'] {
-  const counts = { critical: 0, high: 0, check: 0, login: 0, info: 0 }
-  for (const f of findings) {
-    if (f.level === 'CRITICAL') counts.critical++
-    else if (f.level === 'HIGH') counts.high++
-    else if (f.level === 'CHECK') counts.check++
-    else if (f.level === 'LOGIN') counts.login++
-    else counts.info++
-  }
-  return counts
-}
-
 export interface ScanRunOptions {
   mode: MalwareScanMode
   targetPath?: string
@@ -109,185 +96,47 @@ function recordLastFullScanAt(atMs: number): void {
   try {
     const dir = join(homedir(), '.cosmic', 'morning-reports')
     mkdirSync(dir, { recursive: true, mode: 0o700 })
-    writeFileSync(join(dir, 'last-full-scan.json'), JSON.stringify({ at: atMs }, null, 2), { mode: 0o600 })
+    atomicWriteFileSync(join(dir, 'last-full-scan.json'), JSON.stringify({ at: atMs }, null, 2), { mode: 0o600 })
   } catch { /* ignore */ }
 }
 
-export async function runMalwareScan(options: ScanRunOptions): Promise<MalwareScanReport> {
+const emptyReport = (mode: MalwareScanMode, started: number, memAvailableMiB: number | null, abortedReason: string): MalwareScanReport => ({
+  at: started, mode, durationMs: Date.now() - started, exitCode: 3, abortedReason, memAvailableMiB, clamavRan: false, iocFileUsed: null,
+  suppressedAllowlistCount: 0, findings: [], counts: { critical: 0, high: 0, check: 0, login: 0, info: 0 }, toolsRun: []
+})
+
+/**
+ * Ticket 24: the bundled PolinRider script runs only while its SHA-256 matches security-scanner/vendor/lock.json.
+ * A changed script (a worm editing it, a bad update) is refused and reported HIGH; a missing lock is a refusal too.
+ */
+export function verifyVendoredScanner(scriptPath: string, lockPath = resolve(dirname(scriptPath), '..', '..', 'vendor', 'lock.json')): { ok: true } | { ok: false; reason: string; finding: MalwareFinding } {
+  const entry = new VendorLockStore(lockPath).load().entries['scan-mac-linux.sh']
+  const fail = (reason: string): { ok: false; reason: string; finding: MalwareFinding } => ({
+    ok: false, reason,
+    finding: { id: 'vendor-integrity-scan-mac-linux', level: 'HIGH', categoryId: 'supply-chain-repos', categoryTitle: 'Supply chain & repos', tool: 'vendor-integrity', path: scriptPath, summary: reason }
+  })
+  if (!entry) return fail(`Refused to run the scanner: it is not pinned in ${lockPath}`)
+  const actual = computeFileOrTreeHash(scriptPath)
+  return actual === entry.sha256 ? { ok: true } : fail(`Refused to run a modified scanner: SHA-256 ${actual.slice(0, 12)} is not the pinned ${entry.sha256.slice(0, 12)}`)
+}
+
+/**
+ * The one scan entry point of the app (IPC, agents, morning routine, workshop sync, sandbox).
+ * Mini, L2 (targeted) and Full run as v2 on the shared finding format (security-scanner/core/scan-v2-app.ts):
+ * every tool through its adapter, merged, allowlisted, and each missing tool reported with its install command.
+ */
+export async function runMalwareScan(options: ScanRunOptions, env?: ScanV2Env, lockPath?: string): Promise<MalwareScanReport> {
   return runWithHeavyJobMutex(async () => {
     const started = Date.now()
     const memAvailableMiB = readMemAvailableMiB()
-
-    if (isEmergencyOom(memAvailableMiB)) {
-      return {
-        at: started,
-        mode: options.mode,
-        durationMs: Date.now() - started,
-        exitCode: 3,
-        abortedReason: `Emergency OOM guard: MemAvailable is ${memAvailableMiB} MiB (< 512 MiB)`,
-        memAvailableMiB,
-        clamavRan: false,
-        iocFileUsed: null,
-        suppressedAllowlistCount: 0,
-        findings: [],
-        counts: { critical: 0, high: 0, check: 0, login: 0, info: 0 },
-        toolsRun: []
-      }
-    }
-
-    const scriptPath = resolvePolinriderScript()
-    if (!existsSync(scriptPath)) {
-      return {
-        at: started,
-        mode: options.mode,
-        durationMs: Date.now() - started,
-        exitCode: 3,
-        abortedReason: `Scanner script not found: ${scriptPath}`,
-        memAvailableMiB,
-        clamavRan: false,
-        iocFileUsed: null,
-        suppressedAllowlistCount: 0,
-        findings: [],
-        counts: { critical: 0, high: 0, check: 0, login: 0, info: 0 },
-        toolsRun: []
-      }
-    }
-    const iocCandidate = options.iocFilePath ?? getDefaultIocFilePath()
-    const iocFileUsed = existsSync(iocCandidate) ? iocCandidate : null
-    const defaultTarget = options.mode === 'mini' ? join(homedir(), 'Downloads') : homedir()
-    const target = options.targetPath?.trim() || defaultTarget
-
-    const scriptArgs: string[] = []
-    if (options.mode === 'mini') scriptArgs.push('--no-history')
-    if (options.mode === 'full') scriptArgs.push('--full')
-    if (iocFileUsed) scriptArgs.push('--ioc-file', iocFileUsed)
-    if (options.mode !== 'full' || options.targetPath?.trim()) scriptArgs.push('--', target)
-
-    const cmd = buildNiceIoniceCommand('bash', [scriptPath, ...scriptArgs])
-    const timeoutMs = options.mode === 'mini' ? 180_000 : options.mode === 'targeted' ? 480_000 : 1_200_000
-    const ctrl = new AbortController()
-    let abortedReason: string | undefined
-
-    const oomWatcher = setInterval(() => {
-      const m = readMemAvailableMiB()
-      if (isEmergencyOom(m)) {
-        abortedReason = `Emergency OOM guard: MemAvailable dropped to ${m} MiB (< 512 MiB)`
-        ctrl.abort()
-      }
-    }, 5000)
-
-    let stdout = ''
-    let exitCode = 0
-    const toolsRun = ['scan-mac-linux.sh']
-
-    try {
-      const res = await execFileAsync(cmd.bin, cmd.args, { timeout: timeoutMs, maxBuffer: 8_000_000, signal: ctrl.signal })
-      stdout = res.stdout
-    } catch (e) {
-      const err = e as { code?: number | string; stdout?: string; message?: string; killed?: boolean; signal?: string }
-      stdout = typeof err.stdout === 'string' ? err.stdout : ''
-      exitCode = typeof err.code === 'number' && !err.killed ? err.code : 3
-      if (!abortedReason && exitCode > 2) {
-        abortedReason = err.message ?? 'Scanner exited unexpectedly'
-      }
-    } finally {
-      clearInterval(oomWatcher)
-    }
-
-    const parsed = parsePolinriderOutput(stdout, 'scan-mac-linux.sh')
-    const findings = [...parsed.findings]
-    let clamavRan = false
-
-    if (options.mode === 'full' && !abortedReason) {
-      const memNow = readMemAvailableMiB()
-      if (isClamavAllowed(memNow)) {
-        const clam = buildNiceIoniceCommand('clamscan', [
-          '--recursive',
-          '--infected',
-          '--no-summary',
-          '--max-filesize=25M',
-          '--max-scansize=100M',
-          target
-        ])
-        const clamCtrl = new AbortController()
-        const clamOom = setInterval(() => {
-          const m = readMemAvailableMiB()
-          if (isEmergencyOom(m)) {
-            abortedReason = `Emergency OOM guard: MemAvailable dropped to ${m} MiB (< 512 MiB)`
-            clamCtrl.abort()
-          }
-        }, 5000)
-        let clamOut = ''
-        try {
-          const clamRes = await execFileAsync(clam.bin, clam.args, {
-            timeout: 600_000,
-            maxBuffer: 4_000_000,
-            signal: clamCtrl.signal
-          })
-          clamavRan = true
-          toolsRun.push('clamscan')
-          clamOut = clamRes.stdout
-        } catch (e) {
-          const err = e as { code?: number; stdout?: string }
-          if (clamCtrl.signal.aborted) {
-            exitCode = 3
-          } else if ((err.code === 1 || err.code === 2) && typeof err.stdout === 'string') {
-            clamavRan = true
-            toolsRun.push('clamscan')
-            clamOut = err.stdout
-          }
-        } finally {
-          clearInterval(clamOom)
-        }
-        for (const line of clamOut.split('\n')) {
-          if (line.includes(' FOUND')) {
-            findings.push({
-              id: `clamscan-${findings.length + 1}`,
-              level: 'CRITICAL',
-              categoryId: 'ransomware-wipers',
-              categoryTitle: 'Ransomware, Wipers & Sabotage',
-              tool: 'clamscan',
-              path: line.split(':')[0]?.trim(),
-              summary: line.trim()
-            })
-          }
-        }
-      } else {
-        findings.push({
-          id: 'clamscan-skipped-ram',
-          level: 'INFO',
-          categoryId: 'ransomware-wipers',
-          categoryTitle: 'Ransomware, Wipers & Sabotage',
-          tool: 'clamscan',
-          summary: `Skipped clamscan: MemAvailable ${memNow ?? 'unknown'} MiB <= 1843 MiB (1.8 GiB guard)`
-        })
-      }
-      if (!options.elevatedSudo) {
-        findings.push({
-          id: 'full-scan-sudo-guidance',
-          level: 'INFO',
-          categoryId: 'rootkits-kernel',
-          categoryTitle: 'Rootkits & Kernel/Binary Tampering',
-          tool: 'sudo-guidance',
-          summary: `Root-owned paths scanned in user-space. For elevated rootkit/system scan run: sudo nice -n 19 ionice -c 3 bash ${scriptPath} --full`
-        })
-      }
-      recordLastFullScanAt(started)
-    }
-
-    return {
-      at: started,
-      mode: options.mode,
-      durationMs: Date.now() - started,
-      exitCode,
-      abortedReason,
-      memAvailableMiB,
-      clamavRan,
-      iocFileUsed,
-      suppressedAllowlistCount: parsed.suppressedAllowlistCount,
-      findings,
-      counts: countByLevel(findings),
-      toolsRun
-    }
+    if (isEmergencyOom(memAvailableMiB)) return emptyReport(options.mode, started, memAvailableMiB, `Emergency OOM guard: MemAvailable is ${memAvailableMiB} MiB (< 512 MiB)`)
+    const realEnv = env ?? (await realScanEnv())
+    if (!existsSync(realEnv.polinrider)) return emptyReport(options.mode, started, memAvailableMiB, `Scanner script not found: ${realEnv.polinrider}`)
+    const integrity = verifyVendoredScanner(realEnv.polinrider, lockPath)
+    if (!integrity.ok) return { ...emptyReport(options.mode, started, memAvailableMiB, integrity.reason), findings: [integrity.finding], counts: { critical: 0, high: 1, check: 0, login: 0, info: 0 } }
+    const report = await runScanV2(options.mode, options.targetPath, realEnv)
+    const iocFile = options.iocFilePath ?? getDefaultIocFilePath()
+    if (options.mode === 'full') recordLastFullScanAt(started)
+    return { ...report, memAvailableMiB, iocFileUsed: existsSync(iocFile) ? iocFile : null }
   })
 }

@@ -63,6 +63,8 @@ export interface GitRepoInfo {
   stashCount: number
   lastCommitAt: string | null
   safeToDelete: boolean
+  /** Cleanup Advisor v2: what is NOT on the remote yet (other unpushed branches, env/key files…); empty when fully backed up. */
+  backupMissing?: string[]
 }
 export interface SafeCacheTarget { id: string; label: string; path: string; bytes: number }
 
@@ -130,6 +132,15 @@ export interface MalwareScanReport {
   findings: MalwareFinding[]
   counts: { critical: number; high: number; check: number; login: number; info: number }
   toolsRun: string[]
+  /** v2 scans: each tool or step that did not run, with the reason (e.g. "not installed: sudo pacman -S clamav"). */
+  skipped?: Array<{ tool: string; reason: string }>
+  /** Mini v2: files changed since the last Mini, out of all files under the target. */
+  changedFiles?: number
+  totalFiles?: number
+  /** Mini v2: the `.cosmic-quarantine` marker written into a repo with a HIGH finding. */
+  quarantinedMarkerPath?: string | null
+  /** Full v2: never "clean" — "no known malware found by N engines; confidence X/100". */
+  confidence?: { score: number; summary: string; notChecked: string[]; raise: string[] }
 }
 
 export interface IocFeedUpdateResult {

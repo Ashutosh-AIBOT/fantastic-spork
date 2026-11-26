@@ -57,6 +57,8 @@ export interface FullScanCheckpoint {
   enginesRan: string[]
   skippedSteps: Array<{ layer: FullLayerId; toolId: string; reason: string }>
   filesScannedPerEngine: Record<string, number>
+  /** Set when every layer ran; such a checkpoint is never resumed. */
+  finishedAt?: number
 }
 
 export interface FullScanV2Options {
@@ -128,7 +130,9 @@ export function computeConfidenceScore(input: {
 function loadCheckpoint(path?: string): FullScanCheckpoint | null {
   if (!path || !existsSync(path)) return null
   try {
-    return JSON.parse(readFileSync(path, 'utf8')) as FullScanCheckpoint
+    const cp = JSON.parse(readFileSync(path, 'utf8')) as FullScanCheckpoint
+    // A finished run is history, not something to resume: the next weekly run starts fresh.
+    return cp.finishedAt ? null : cp
   } catch {
     return null
   }
@@ -196,6 +200,8 @@ export async function runFullWeeklyScanV2(opts: FullScanV2Options = {}): Promise
       cp.completedSteps.push(layer.id)
       saveCheckpoint(opts.checkpointPath, cp)
     }
+
+    if (pausedAtLayer === null) saveCheckpoint(opts.checkpointPath, { ...cp, finishedAt: Date.now() })
 
     const merged = mergeFindings(cp.findings)
     const allowStore = opts.allowlistDir ? new AllowlistStore(opts.allowlistDir) : null
