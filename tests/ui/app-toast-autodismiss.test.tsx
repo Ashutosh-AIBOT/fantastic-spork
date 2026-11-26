@@ -136,6 +136,8 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
     cleanup()
   })
 
+  const getToast = (): HTMLElement | null => document.querySelector('.app-toast[role="status"]')
+
   it('renders toast message and automatically dismisses after 4500ms', async () => {
     render(<App />)
 
@@ -143,14 +145,14 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
       await Promise.resolve()
     })
 
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(getToast()).toBeNull()
 
     // Simulate sending a toast
     act(() => {
       toastCallback?.('Google verified! Account available in Global and Individual profiles.')
     })
 
-    const toastEl = screen.getByRole('status')
+    const toastEl = getToast()!
     expect(toastEl).toBeTruthy()
     expect(toastEl.textContent).toContain('Google verified! Account available in Global and Individual profiles.')
 
@@ -158,13 +160,13 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
     act(() => {
       vi.advanceTimersByTime(4000)
     })
-    expect(screen.getByRole('status')).toBeTruthy()
+    expect(getToast()).toBeTruthy()
 
     // Fast-forward remaining 500ms (total 4500ms)
     act(() => {
       vi.advanceTimersByTime(500)
     })
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(getToast()).toBeNull()
   })
 
   it('immediately dismisses when clicking the close button', async () => {
@@ -178,14 +180,14 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
       toastCallback?.('Test notification message')
     })
 
-    expect(screen.getByRole('status')).toBeTruthy()
+    expect(getToast()).toBeTruthy()
 
     const closeBtn = screen.getByRole('button', { name: 'Dismiss notification' })
     act(() => {
       fireEvent.click(closeBtn)
     })
 
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(getToast()).toBeNull()
   })
 
   it('immediately dismisses when clicking anywhere on the toast body', async () => {
@@ -199,12 +201,12 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
       toastCallback?.('Click me to dismiss')
     })
 
-    const toastEl = screen.getByRole('status')
+    const toastEl = getToast()!
     act(() => {
       fireEvent.click(toastEl)
     })
 
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(getToast()).toBeNull()
   })
 
   it('resets timer when a second toast message arrives before timeout', async () => {
@@ -241,6 +243,6 @@ describe('App toast auto-dismiss & interactive dismissal', () => {
     act(() => {
       vi.advanceTimersByTime(1500)
     })
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(getToast()).toBeNull()
   })
 })

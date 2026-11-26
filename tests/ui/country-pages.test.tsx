@@ -49,7 +49,7 @@ describe('Countries dropdown and the Information section of the Domains dropdown
     expect(renderHook(() => useInfoClass()).result.current).toBe('')
     render(<><CountriesButton /><DomainsButton /><CosmosInfoHost /></>)
     act(() => useCountryUi.getState().open('dashboard'))
-    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-9')
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-10')
     expect(screen.getByLabelText('Domain selector').textContent).toContain('India · About')
     expect(await screen.findByTestId('country-page')).toBeTruthy()
     fireEvent.keyDown(window, { key: 'Escape' }); expect(screen.queryByTestId('country-page')).toBeNull()
