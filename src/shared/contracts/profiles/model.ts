@@ -76,6 +76,9 @@ export type ProfileScope = 'global' | 'individual' | 'both' | 'observer'
 
 export interface Profile {
   id: string
+  level?: 'L10'
+  baseId?: 'L10'
+  customFields?: Record<string, string>
   /** Root multi-organization company ID this profile belongs to */
   companyId?: string
   displayName: string

@@ -4,7 +4,7 @@ import { useCelestialStore } from '../../../lib/celestial-store'
 import { ModalShell } from '../../../layout/ModalShell'
 
 interface CreateCelestialModalProps {
-  level: Extract<CardLevelId, 'L2' | 'L3' | 'L4' | 'L5' | 'L6'>
+  level: Extract<CardLevelId, 'L2' | 'L3' | 'L4' | 'L5' | 'L6' | 'L7'>
   parentId: string | null
   parentName?: string
   onCreated: (id: string) => void

@@ -1,4 +1,5 @@
 import type { DashboardProject } from '../../shared/dashboard-contract'
+import { createFromLevelBase } from '../../shared/card-levels'
 import type { Profile } from '../../shared/types'
 import { profileHomeIdForProfile } from '../../shared/profile-home'
 import { buildCardProject } from '../../shared/create-card'
@@ -18,9 +19,13 @@ export async function ensureProfileHomeCard(monitorStore: MonitorStore, profile:
   if (existing.some((c) => c.cardType === 'smart_ai' && c.profileId === profile.id)) return
   const id = profileHomeIdForProfile(profile.id)
   const base = buildCardProject({ name: 'Profile Home', profile })
+  const lvl = createFromLevelBase('L11', { id, name: 'Profile Home', parentId: profile.id })
   const project: DashboardProject = {
     ...base,
     id,
+    level: 'L11',
+    baseId: 'L11',
+    customFields: lvl.customFields,
     name: 'Profile Home',
     clientName: profile.customName || profile.displayName || 'Profile Home',
     profileId: profile.id,

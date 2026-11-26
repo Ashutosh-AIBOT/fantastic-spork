@@ -1,4 +1,5 @@
 import { getVaultOverride, type EncryptedVault } from './monitor-vault'
+import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
 import { registerCardSession, loadCardSessionRegistrySync } from '../profiles/card-session-registry'
 import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
@@ -7,12 +8,8 @@ import { CardSqliteStore } from '../storage/card-sqlite-store'
 import { healLegacyInterval, markExplicitInterval, normalizeSource } from './source-normalize'
 import { join } from 'node:path'
 import { assertProfileCardRules, type ProfileCardRuleDeps } from './profile-card-cap'
-import {
-  type DashboardProject,
-  type DashboardProjectDefaults,
-  type ProjectSource,
-  DASHBOARD_SCHEDULE_INTERVALS
-} from '../../shared/dashboard-contract'
+import type { DashboardProject, DashboardProjectDefaults, ProjectSource } from '../../shared/dashboard-contract'
+import { DASHBOARD_SCHEDULE_INTERVALS } from '../../shared/dashboard-contract'
 import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
 
 /** Workspace facts discovered when a manual token was validated. */
@@ -208,13 +205,13 @@ export class MonitorStore {
     const defaults = { ...DEFAULT_PROJECT_DEFAULTS, ...data.dashboardDefaults }
     return data.projects
       .filter((p) => p.id !== 'draft-project' && !p.id.startsWith('draft-'))
-      .map((p) => ({
+      .map((p) => migrateCardLevelRecord({
         ...p,
         sources: Array.isArray(p.sources)
           ? p.sources.map((source) => normalizeSource(source, defaults))
           : [],
         sourcePreference: p.sourcePreference ?? 'token_first'
-      }))
+      } as unknown as Record<string, unknown>, p.cardType === 'smart_ai' ? 'L11' : 'L12') as unknown as DashboardProject)
   }
 
   async upsertProject(input: {

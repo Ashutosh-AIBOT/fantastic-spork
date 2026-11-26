@@ -1,7 +1,8 @@
 export type PeopleResult<T> = { ok: true; value: T } | { ok: false; error: string }
 
 /** A person (account) on this computer. The name is whatever they typed; nothing is filled in for them. */
-export interface Person { id: string; name: string; planetId: string; createdAt: string; /** The country of the account (ISO code), chosen when it was made; optional. */ country?: string; /** Set on the accounts made in Voids Plans; the accounts of Earthly Being have none. */ world?: 'void-plans' }
+import type { CardLevelId } from '../../card-levels'
+export interface Person { id: string; name: string; planetId: string; createdAt: string; level?: CardLevelId; baseId?: CardLevelId; customFields?: Record<string, string>; /** The country of the account (ISO code), chosen when it was made; optional. */ country?: string; /** Set on the accounts made in Voids Plans; the accounts of Earthly Being have none. */ world?: 'void-plans' }
 export interface PeopleState { people: Person[]; activeId: string | null }
 
 /** What a person writes on their Home page. `values` are the answers to the fields (key `<page>.<field>`); `entries` is the history: targets, wishes, tries and failures, and the daily check-ins. */

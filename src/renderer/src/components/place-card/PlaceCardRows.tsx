@@ -1,13 +1,18 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { VOIDS_PEOPLE } from '../../../../voidsplan'
+import { useCelestialStore } from '../../lib/celestial-store'
 import { useCosmos } from '../../lib/cosmos'
 import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { CreateCelestialModal } from '../browser/nav-mode'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
 import { PLACE_META, placeMetaOf } from './place-pages'
 
-/** Collapsible sidebar rows for L7 Observatory Place Cards: START, full SMART AI, Identities, and All 7 Places. */
+/** Collapsible sidebar rows for L7 Observatory Place Cards: START, full SMART AI, Identities, and All Places (+ Create place). */
 export function PlaceCardRows(): React.JSX.Element {
+  const [creating, setCreating] = useState(false)
+  const entities = useCelestialStore((s) => s.entities)
+  const customPlaces = useMemo(() => entities.filter((e) => e.level === 'L7'), [entities])
   const placeId = useSpecialCardUi((s) => s.placeId)
   const activeTab = useSpecialCardUi((s) => s.activeTab)
   const setTab = useSpecialCardUi((s) => s.setSpecialTab)
@@ -63,17 +68,39 @@ export function PlaceCardRows(): React.JSX.Element {
     },
     {
       id: 'places',
-      title: 'All 7 Places',
-      items: PLACE_META.map((p) => ({
-        id: p.id,
-        icon: p.icon,
-        label: p.name,
-        active: placeId === p.id,
-        testId: `place-switch-${p.id}`,
-        onClick: () => openPlace(p.id, 'overview')
-      }))
+      title: `Places (${PLACE_META.length + customPlaces.length})`,
+      items: [
+        ...PLACE_META.map((p) => ({
+          id: p.id,
+          icon: p.icon,
+          label: p.name,
+          active: placeId === p.id,
+          testId: `place-switch-${p.id}`,
+          onClick: () => openPlace(p.id, 'overview')
+        })),
+        ...customPlaces.map((cp) => ({
+          id: cp.id,
+          icon: cp.icon,
+          label: cp.name,
+          active: false,
+          testId: `place-custom-${cp.id}`,
+          onClick: () => openPlace('people', 'overview')
+        })),
+        {
+          id: 'create-place',
+          icon: '+',
+          label: '+ Create place',
+          testId: 'place-create-btn',
+          onClick: () => setCreating(true)
+        }
+      ]
     }
   ]
 
-  return <LevelCardSidebar testId="place-card-rows" groups={groups} />
+  return (
+    <>
+      <LevelCardSidebar testId="place-card-rows" groups={groups} />
+      {creating ? <CreateCelestialModal level="L7" parentId={planet} parentName="Earth" onCreated={() => setCreating(false)} onClose={() => setCreating(false)} /> : null}
+    </>
+  )
 }

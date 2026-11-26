@@ -4,6 +4,8 @@ import { join } from 'path'
 import { app } from 'electron'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { CompanySqliteStore } from '../storage/company-sqlite-store'
+import { createFromLevelBase } from '../../shared/card-levels'
+import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
 import type { Company, UpdateCompanyPayload } from '../../shared/company-contract'
 
 export interface CompanyStoreOptions {
@@ -49,9 +51,9 @@ export class CompanyStore {
       try {
         const raw = await fs.readFile(this.filePath, 'utf-8')
         const data = JSON.parse(raw) as CompaniesFile
-        this.cache = Array.isArray(data.companies) ? data.companies : []
+        this.cache = (Array.isArray(data.companies) ? data.companies : []).map((c) => migrateCardLevelRecord(c as unknown as Record<string, unknown>, 'L9') as unknown as Company)
       } catch {
-        this.cache = this.sqliteStore.listCompanies()
+        this.cache = this.sqliteStore.listCompanies().map((c) => migrateCardLevelRecord(c as unknown as Record<string, unknown>, 'L9') as unknown as Company)
       }
       return this.cache
     })().finally(() => { this.loading = null })
@@ -91,9 +93,13 @@ export class CompanyStore {
     const companies = await this.load()
     const now = new Date().toISOString()
     const companyId = this.newCompanyId()
+    const base = createFromLevelBase('L9', { id: companyId, name: trimmed })
 
     const newCompany: Company = {
       id: companyId,
+      level: 'L9',
+      baseId: base.inheritsFrom,
+      customFields: base.customFields,
       name: trimmed,
       createdAt: now,
       updatedAt: now,

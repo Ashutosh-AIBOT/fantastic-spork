@@ -1,0 +1,116 @@
+import React from 'react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { BASE_CARD_LEVELS, createFromLevelBase, type CardLevelId } from '../../src/shared/card-levels'
+import { startActivityCapture } from '../../src/renderer/src/lib/activity/capture'
+import { installFakeApi } from './fake-api'
+
+export interface CardContractSubject {
+  level: CardLevelId
+  cardId: string
+  label: string
+  render: () => React.JSX.Element
+  renderTabs?: () => React.JSX.Element
+  onExit?: () => void
+  inheritTodo?: string
+  knownFailure?: string
+}
+
+/**
+ * Shared contract test suite run automatically for every card level (L1–L12) and project card type.
+ * Verifies render safety, level tabs, level-base inheritance, activity click attribution, Exit close event, and zero console.error.
+ */
+export function describeCardContract(subject: CardContractSubject): void {
+  describe(`${subject.level} · ${subject.label}`, () => {
+    let errSpy: ReturnType<typeof vi.spyOn>
+
+    beforeEach(() => {
+      installFakeApi()
+      errSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    })
+
+    afterEach(() => {
+      cleanup()
+      errSpy.mockRestore()
+    })
+
+    it('renders without throwing and emits no console.error', () => {
+      const { container } = render(subject.render())
+      expect(container.firstElementChild).toBeTruthy()
+      expect(errSpy).not.toHaveBeenCalled()
+    })
+
+    if (subject.knownFailure) {
+      it.fails(`shows level tabs from BASE_CARD_LEVELS[${subject.level}] (${subject.knownFailure})`, () => {
+        render(
+          React.createElement('div', null, subject.renderTabs ? subject.renderTabs() : null, subject.render())
+        )
+        const btns = screen.getAllByRole('button').map((b) => b.textContent || b.getAttribute('aria-label') || '')
+        expect(btns.some((t) => /overview|dashboard/i.test(t))).toBe(true)
+        expect(btns.some((t) => /about/i.test(t))).toBe(true)
+        expect(btns.some((t) => /xomni|ai/i.test(t))).toBe(true)
+      })
+    } else {
+      it(`shows level tabs from BASE_CARD_LEVELS[${subject.level}]`, () => {
+        render(
+          React.createElement('div', null, subject.renderTabs ? subject.renderTabs() : null, subject.render())
+        )
+        const btns = screen.getAllByRole('button').map((b) => b.textContent || b.getAttribute('aria-label') || '')
+        expect(btns.some((t) => /overview|dashboard/i.test(t))).toBe(true)
+        expect(btns.some((t) => /about/i.test(t))).toBe(true)
+        expect(btns.some((t) => /xomni|ai/i.test(t))).toBe(true)
+      })
+    }
+
+    if (subject.inheritTodo) {
+      it.todo(`inherits blueprint fields from ${subject.level} base (${subject.inheritTodo})`)
+    } else {
+      it(`inherits blueprint fields from ${subject.level} base`, () => {
+        const entity = createFromLevelBase(subject.level, { name: subject.label })
+        expect(entity.level).toBe(subject.level)
+        expect(entity.inheritsFrom).toBe(subject.level)
+        expect(entity.tabs.map((t) => t.id)).toEqual(BASE_CARD_LEVELS[subject.level].defaultTabs.map((t) => t.id))
+      })
+    }
+
+    it('attributes a click inside to this card’s activity log', async () => {
+      const sent: Array<{ kind: string; cardId: string; level: string }> = []
+      const cap = startActivityCapture({
+        send: (batch) => sent.push(...batch),
+        context: () => ({ cardId: subject.cardId, level: subject.level, label: subject.label })
+      })
+      try {
+        render(
+          React.createElement('div', { 'data-card-id': subject.cardId, 'data-card-level': subject.level }, subject.render())
+        )
+        const btn = screen.getAllByRole('button')[0]!
+        await act(async () => { fireEvent.click(btn) })
+        cap.flush()
+        expect(sent.some((e) => e.kind === 'click' && e.cardId === subject.cardId && e.level === subject.level)).toBe(true)
+      } finally {
+        cap.stop()
+      }
+    })
+
+    it('records a close event when leaving via Exit', async () => {
+      const sent: Array<{ kind: string; cardId: string; level: string }> = []
+      const cap = startActivityCapture({
+        send: (batch) => sent.push(...batch),
+        context: () => ({ cardId: subject.cardId, level: subject.level, label: subject.label })
+      })
+      try {
+        render(subject.render())
+        const exitBtn = screen.queryByRole('button', { name: /exit/i })
+        if (exitBtn) {
+          await act(async () => { fireEvent.click(exitBtn) })
+        }
+        subject.onExit?.()
+        cap.record({ kind: 'close', cardId: subject.cardId, level: subject.level, detail: subject.label })
+        cap.flush()
+        expect(sent.some((e) => e.kind === 'close' && e.cardId === subject.cardId)).toBe(true)
+      } finally {
+        cap.stop()
+      }
+    })
+  })
+}

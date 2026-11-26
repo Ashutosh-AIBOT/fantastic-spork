@@ -3,6 +3,8 @@ import { existsSync, promises as fs } from 'fs'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { dirname, join } from 'path'
 import { ProfileSqliteStore } from '../storage/profile-sqlite-store'
+import { createFromLevelBase } from '../../shared/card-levels'
+import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
 import type {
   AppId,
   AppSession,
@@ -461,7 +463,8 @@ function normalizeProfile(raw: RawProfile): Profile {
     ...(customName ? { customName } : {}),
     ...(avatarUrl ? { avatarUrl } : {}),
     apps,
-    customLinks: normalizeCustomLinks(raw.customLinks)
+    customLinks: normalizeCustomLinks(raw.customLinks),
+    ...(() => { const m = migrateCardLevelRecord(raw as unknown as Record<string, unknown>, 'L10'); return { level: 'L10' as const, baseId: 'L10' as const, customFields: m.customFields } })()
   }
 }
 
@@ -665,18 +668,13 @@ export class ProfileStore {
 
     const data = await this.read()
     const colorIndex = data.profiles.length % AVATAR_COLORS.length
+    const base = createFromLevelBase('L10', { id: randomUUID(), name: trimmed, parentId: companyId?.trim() || null })
     const profile: Profile = {
-      id: randomUUID(),
-      companyId: companyId?.trim() || undefined,
-      displayName: trimmed,
-      createdAt: new Date().toISOString(),
-      avatarColor: AVATAR_COLORS[colorIndex],
-      googleAuthStatus: 'not-signed-in',
-      sortOrder: data.profiles.length,
-      muted: false,
-      hiddenInSidebar: false,
-      apps: emptyProfileApps(),
-      customLinks: []
+      id: base.id, level: 'L10', baseId: 'L10', customFields: base.customFields,
+      companyId: companyId?.trim() || undefined, displayName: trimmed, createdAt: new Date().toISOString(),
+      avatarColor: AVATAR_COLORS[colorIndex], googleAuthStatus: 'not-signed-in',
+      sortOrder: data.profiles.length, muted: false, hiddenInSidebar: false,
+      apps: emptyProfileApps(), customLinks: []
     }
 
     data.profiles.push(profile)

@@ -3,6 +3,8 @@ import { randomUUID } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import { dirname } from 'node:path'
 import { lifeOf } from '../../shared/cosmos'
+import { createFromLevelBase } from '../../shared/card-levels'
+import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
 import type { Person, PeopleState } from '../../shared/ipc-contract'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { SEED_PEOPLE } from '../../shared/persons'
@@ -22,7 +24,7 @@ export class PeopleStore {
     if (this.cache) return this.cache
     try {
       const raw = JSON.parse(await fs.readFile(this.filePath, 'utf8')) as Partial<Stored>
-      const people = Array.isArray(raw.people) ? raw.people.filter((p): p is Person => Boolean(p && typeof p.id === 'string' && typeof p.name === 'string' && typeof p.planetId === 'string')) : []
+      const people = Array.isArray(raw.people) ? raw.people.filter((p): p is Person => Boolean(p && typeof p.id === 'string' && typeof p.name === 'string' && typeof p.planetId === 'string')).map((p) => migrateCardLevelRecord(p as unknown as Record<string, unknown>, 'L8') as unknown as Person) : []
       const active = (id: unknown, voids: boolean): string | null => (typeof id === 'string' && people.some((p) => p.id === id && (p.world === 'void-plans') === voids) ? id : null)
       this.cache = { people, activeId: active(raw.activeId, false), activeVoid: active(raw.activeVoid, true) }
     } catch { this.cache = { people: [], activeId: null, activeVoid: null } }
@@ -72,7 +74,8 @@ export class PeopleStore {
     const state = await this.load(); const voids = worldNow() === 'void-plans'
     if (this.view(state).people.some((p) => p.planetId === planetId && p.name.toLowerCase() === clean.toLowerCase())) throw new Error('This name already has an account on this planet.')
     const known = typeof country === 'string' && countryByCode(country) ? country : undefined // only a real country is kept
-    const person: Person = { id: this.newId(), name: clean, planetId, createdAt: new Date(this.now()).toISOString(), ...(known ? { country: known } : {}), ...(voids ? { world: 'void-plans' as const } : {}) }
+    const base = createFromLevelBase('L8', { id: this.newId(), name: clean, parentId: planetId })
+    const person: Person = { id: base.id, name: clean, planetId, level: 'L8', baseId: base.inheritsFrom, customFields: base.customFields, createdAt: new Date(this.now()).toISOString(), ...(known ? { country: known } : {}), ...(voids ? { world: 'void-plans' as const } : {}) }
     return this.save({ ...state, people: [...state.people, person], ...(voids ? { activeVoid: person.id } : { activeId: person.id }) })
   }
 

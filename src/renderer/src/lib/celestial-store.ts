@@ -55,7 +55,7 @@ function writeStored(items: InheritedCardEntity[]): void {
 
 interface CelestialStoreState {
   entities: InheritedCardEntity[]
-  createEntity: (level: Extract<CardLevelId, 'L2' | 'L3' | 'L4' | 'L5' | 'L6'>, input: CreateFromLevelInput) => InheritedCardEntity
+  createEntity: (level: Extract<CardLevelId, 'L2' | 'L3' | 'L4' | 'L5' | 'L6' | 'L7'>, input: CreateFromLevelInput) => InheritedCardEntity
   removeEntity: (id: string) => void
   reload: () => void
 }

@@ -263,11 +263,13 @@ export function createFromLevelBase(level: CardLevelId, input: CreateFromLevelIn
   if (!cleanName) {
     throw new Error(`Cannot create ${level} card without a name.`)
   }
-  const kind = input.kind?.trim() || (level === 'L6' ? 'planet' : undefined)
-  if (kind && blueprint.allowedKinds && !blueprint.allowedKinds.includes(kind)) {
+  const lower = cleanName.toLowerCase()
+  const inferred = level === 'L6' ? (lower === 'sun' ? 'star' : lower === 'moon' ? 'moon' : 'planet') : undefined
+  const kind = input.kind?.trim() || inferred
+  if (kind && level !== 'L6' && blueprint.allowedKinds && !blueprint.allowedKinds.includes(kind)) {
     throw new Error(`Kind "${kind}" is not valid for ${level} (${blueprint.title}).`)
   }
-  const fallbackIcon = (kind && KIND_ICONS[kind]) || blueprint.icon
+  const fallbackIcon = (kind && KIND_ICONS[kind]) || (level === 'L6' && kind ? KIND_ICONS.celestial : blueprint.icon)
   const id = input.id?.trim() || `${level.toLowerCase()}-${slugify(cleanName)}-${Date.now().toString(36)}`
   const customFields: Record<string, string> = {}
   if (input.customFields) {

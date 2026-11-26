@@ -15,9 +15,14 @@ export interface CompanyGlobalSettings {
   observabilityConfig?: CompanyObservabilityConfig
 }
 
+import type { CardLevelId } from './card-levels'
+
 export interface Company {
   id: string
   name: string
+  level?: CardLevelId
+  baseId?: CardLevelId
+  customFields?: Record<string, string>
   createdAt: string
   updatedAt: string
   defaultProfileId?: string
