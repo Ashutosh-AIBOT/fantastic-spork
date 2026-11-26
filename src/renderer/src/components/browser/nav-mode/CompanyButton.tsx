@@ -1,10 +1,11 @@
 import React, { useMemo } from 'react'
+import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import type { Company } from '../../../../../shared/company-contract'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../../hooks/useProfiles'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { Dropdown, DropdownItem } from '../../dropdown'
+import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
 
 /** D10 Workspace/Company dropdown: L9 Workspace Card at top (Overview + Xomni = Observer), followed by Profiles / Accounts (L10) and + New Profile below. */
 export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpenAddProfile }: { companies: Company[]; activeCompany: Company | null; onSelectCompany?: (company: Company) => void; onSelectProfile?: (profileId: string | null) => void; onCreateCompany?: (name: string) => Promise<void>; onOpenAddProfile?: () => void }): React.JSX.Element {
@@ -14,7 +15,6 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpe
   const activeProfileId = useProfileStore((s) => s.activeProfileId)
   const activateProfile = useProfileStore((s) => s.activateProfile)
   const current = activeCompany ?? companies[0] ?? null
-  const cardLabel = `L9 · ${noun} Card${current ? `: ${current.name}` : ''}`
   const wsProfiles = useMemo(
     () => profiles.filter((p) => profileKind(p) !== 'observer' && (!current || p.companyId === current.id)),
     [profiles, current]
@@ -23,20 +23,16 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpe
     <Dropdown testId="company-btn" ariaLabel={`${noun} selector`} title="Workspace Card (L9) and Profiles (L10)" infoLevel={9} icon="🏢" label={current?.name ?? `No ${noun.toLowerCase()}`} active={Boolean(current)}>
       {(close) => (
         <>
-          <DropdownItem
-            radio={false}
-            selected={specialKind === 'workspace'}
-            testId="company-workspace-card-open"
-            onSelect={() => {
+          <DropdownCardHeader
+            testId="company-workspace-card-open" selected={specialKind === 'workspace'} level="L9" icon={'🏢'} name={current ? current.name : noun} type={`${noun} card`} accent={BASE_CARD_LEVELS.L9.accent}
+            onOpen={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
               useSpecialCardUi.getState().openWorkspaceCard('overview')
               close()
             }}
-          >
-            🏢 {cardLabel}
-          </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">Profiles / Accounts (L10)</div>
+          />
+          <DropdownSection title="Profiles / Accounts" count={wsProfiles.length} />
           {wsProfiles.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No profiles in this workspace yet.</div> : null}
           {wsProfiles.map((p) => (
             <DropdownItem

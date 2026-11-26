@@ -1,9 +1,10 @@
 import React from 'react'
+import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { getMergedCelestials, useCelestialStore } from '../../../lib/celestial-store'
 import { useCosmos } from '../../../lib/cosmos'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
-import { Dropdown, DropdownItem } from '../../dropdown'
+import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
 import { useInfoShown } from './InfoSection'
 
 /** D6 dropdown: shows the active L6 Celestial Body on its pill, L6 Card at top, and the single Observatory option below to reveal D7. */
@@ -36,20 +37,16 @@ export function CelestialBodyButton(): React.JSX.Element | null {
     >
       {(close) => (
         <>
-          <DropdownItem
-            radio={false}
-            selected={specialKind === 'planet'}
-            testId="cosmos-card-open-planet"
-            onSelect={() => {
+          <DropdownCardHeader
+            testId="cosmos-card-open-planet" selected={specialKind === 'planet'} level="L6" icon={current.icon ?? '🪐'} name={cardName} type="Celestial Body card" accent={BASE_CARD_LEVELS.L6.accent}
+            onOpen={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
               useSpecialCardUi.getState().openPlanetCard('dashboard')
               close()
             }}
-          >
-            {current.icon ?? '🪐'} L6 · {cardName}
-          </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">Observatory</div>
+          />
+          <DropdownSection title="Observatory" />
           <DropdownItem
             testId="cosmos-open-observatory"
             selected={observatoryOpen && !specialKind}

@@ -1,8 +1,9 @@
 import React from 'react'
+import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { SYSTEM_USERS } from '../../../../../shared/system'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { chooseSystemUser, useWorld } from '../../../lib/world'
-import { Dropdown, DropdownItem } from '../../dropdown'
+import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
 
 /** The WorldEScrapers dropdown (where People is for your own accounts): WorldEScrapers Card at top, then system users. */
 export function SystemButton(): React.JSX.Element {
@@ -13,20 +14,16 @@ export function SystemButton(): React.JSX.Element {
     <Dropdown testId="system-btn" ariaLabel="WorldEScrapers selector" title="WorldEScrapers (L7) and Identities (L8)" infoLevel={7} active icon="🛰️" label="WorldEScrapers">
       {(close) => (
         <>
-          <DropdownItem
-            radio={false}
-            selected={specialKind === 'place' && specialPlace === 'system'}
-            testId="system-place-card-open"
-            onSelect={() => {
+          <DropdownCardHeader
+            testId="system-place-card-open" selected={specialKind === 'place' && specialPlace === 'system'} level="L7" icon={'🛰️'} name={'WorldEScrapers'} type="Place card" accent={BASE_CARD_LEVELS.L7.accent}
+            onOpen={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
               useSpecialCardUi.getState().openPlaceCard('system', 'overview')
               close()
             }}
-          >
-            🛰️ L7 · WorldEScrapers Card
-          </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">Identities (L8)</div>
+          />
+          <DropdownSection title="Identities" count={SYSTEM_USERS.length} />
           {SYSTEM_USERS.map((u) => (
             <DropdownItem key={u.id} selected={u.id === chosen} disabled={!u.ready} testId={`system-user-${u.id}`} onSelect={() => { void chooseSystemUser(u.id); close() }}>{u.icon} {u.name}{u.ready ? '' : ' · coming soon'}</DropdownItem>
           ))}

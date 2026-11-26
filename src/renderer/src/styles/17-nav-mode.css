@@ -96,3 +96,27 @@
 .app-body[data-view="home"] > * { animation: cosmic-body-home 0.16s ease-out; }
 .app-body[data-view="work"] > * { animation: cosmic-body-work 0.16s ease-out; }
 @media (prefers-reduced-motion: reduce) { .app-body > * { animation: none !important; } }
+/* P18: level dropdowns — the card first, a counted section, tidy rows, search for long lists, a quiet create. */
+.cosmic-navbar-dropdown-menu:has(.cosmic-dd-card) { min-width: 280px; max-width: 380px; max-height: 60vh; scrollbar-width: thin; }
+.cosmic-dd-card { --dd-accent: 139, 92, 246; display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(var(--dd-accent), .35); background: linear-gradient(135deg, rgba(var(--dd-accent), .16), rgba(255,255,255,.02)); color: #e2e8f0; text-align: left; cursor: pointer; margin-bottom: 4px; }
+.cosmic-dd-card:hover, .cosmic-dd-card:focus-visible { background: linear-gradient(135deg, rgba(var(--dd-accent), .26), rgba(255,255,255,.04)); outline: none; }
+.cosmic-dd-card:focus-visible { box-shadow: 0 0 0 2px rgba(var(--dd-accent), .7); }
+.cosmic-dd-chip { flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; background: rgba(var(--dd-accent), .28); color: rgb(var(--dd-accent)); }
+.cosmic-dd-card-text { display: grid; min-width: 0; flex: 1; }
+.cosmic-dd-card-text strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cosmic-dd-card-text small { font-size: 10.5px; color: #94a3b8; }
+.cosmic-dd-open { flex: none; font-size: 10.5px; color: #94a3b8; opacity: 0; transition: opacity .12s ease; }
+.cosmic-dd-card:hover .cosmic-dd-open, .cosmic-dd-card:focus-visible .cosmic-dd-open { opacity: 1; }
+.cosmic-dd-section { color: #94a3b8; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.cosmic-dd-tile { flex: none; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: rgba(255,255,255,.06); font-size: 13px; }
+.cosmic-dd-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.cosmic-dd-row-text { display: grid; min-width: 0; }
+.cosmic-dd-row-name, .cosmic-dd-row-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cosmic-dd-row-sub { font-size: 10.5px; color: #8b8fa8; font-weight: 400; }
+.cosmic-navbar-dropdown-item:has(.cosmic-dd-row) { min-height: 36px; }
+.cosmic-navbar-dropdown-item:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(129, 140, 248, .7); }
+.cosmic-dd-search { position: sticky; top: -6px; z-index: 1; width: 100%; box-sizing: border-box; margin: 0 0 4px; padding: 6px 9px; border-radius: 7px; border: 1px solid rgba(255,255,255,.12); background: #111218; color: #e2e8f0; font-size: 12px; }
+.cosmic-dd-create { position: sticky; bottom: -6px; width: 100%; margin-top: 4px; padding: 8px 10px; border: 0; border-top: 1px solid rgba(255,255,255,.08); background: #181920; color: #a78bfa; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
+.cosmic-dd-create:hover, .cosmic-dd-create:focus-visible { color: #c4b5fd; background: #1d1e27; outline: none; }
+.cosmic-navbar-selector-btn .cosmic-navbar-selector-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .cosmic-dd-open { transition: none; } }

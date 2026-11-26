@@ -115,7 +115,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     const onSelectProfile = vi.fn()
     render(<OmniboxBar {...baseProps} onSelectProfile={onSelectProfile} />)
     fireEvent.click(screen.getByTestId('company-btn'))
-    expect(screen.getByText('Profiles / Accounts (L10)')).toBeTruthy()
+    expect(screen.getByText(/^Profiles \/ Accounts · \d+$/)).toBeTruthy() // P18: section heading with its count
     fireEvent.click(screen.getByText('🙂 Secondary-Profile'))
     expect(onSelectProfile).toHaveBeenCalledWith(mockProfiles[1])
     expect(screen.queryByRole('menu')).toBeNull()

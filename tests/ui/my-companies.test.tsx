@@ -12,7 +12,7 @@ describe('My Companies', () => {
     const vpCompany = { id: 'vp-mc-1', name: 'User Co', createdAt: '', updatedAt: '' }
     render(<NavModeButton companies={[vpCompany]} />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
-    expect(screen.getByTestId('nav-mode-identity-card').textContent).toContain('L8 · Identity Card')
+    expect(screen.getByTestId('nav-mode-identity-card').textContent).toMatch(/^L8.*Identity card/)
     fireEvent.click(screen.getByTestId('nav-mode-workspace-vp-mc-1'))
     expect(useNavMode.getState().mode).toBe('companies')
   })
@@ -20,7 +20,7 @@ describe('My Companies', () => {
     useNavMode.setState({ mode: 'companies' })
     render(<CompanyButton companies={[]} activeCompany={null} onSelectCompany={() => undefined} onCreateCompany={async () => undefined} />)
     expect(screen.getByTestId('company-btn').textContent).toContain('No company')
-    fireEvent.click(screen.getByTestId('company-btn')); expect(screen.getByTestId('company-workspace-card-open').textContent).toContain('L9 · Company Card')
+    fireEvent.click(screen.getByTestId('company-btn')); { const h = screen.getByTestId('company-workspace-card-open').textContent ?? ''; expect(h).toMatch(/^L9.*Company card/); expect(h).not.toContain('Workspace') }
   })
   it('in Workspace mode the wording uses Workspace', () => {
     render(<CompanyButton companies={[]} activeCompany={null} onSelectCompany={() => undefined} onCreateCompany={async () => undefined} />)

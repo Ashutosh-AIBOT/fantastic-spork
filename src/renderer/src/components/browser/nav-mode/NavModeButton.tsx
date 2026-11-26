@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
+import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import type { Company } from '../../../../../shared/company-contract'
 import { SYSTEM_USERS } from '../../../../../shared/system'
-import { Dropdown, DropdownItem } from '../../dropdown'
+import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
 import { useActiveCompanyId } from '../../../lib/active-company'
 import { useCompaniesList } from '../../../lib/card-data'
 import { useCosmos, useObservatory } from '../../../lib/cosmos'
@@ -64,20 +65,16 @@ export function NavModeButton({
     >
       {(close) => (
         <>
-          <DropdownItem
-            radio={false}
-            testId="nav-mode-identity-card"
-            selected={specialKind === 'identity'}
-            onSelect={() => {
+          <DropdownCardHeader
+            testId="nav-mode-identity-card" selected={specialKind === 'identity'} level="L8" icon={current.icon} name={current.label} type="Identity card" accent={BASE_CARD_LEVELS.L8.accent}
+            onOpen={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
               useSpecialCardUi.getState().openIdentityCard('overview')
               close()
             }}
-          >
-            {current.icon} L8 · Identity Card <small className="nav-mode-hint">{current.label}</small>
-          </DropdownItem>
-          <div className="cosmic-navbar-dropdown-header">Workspaces / Companies (L9)</div>
+          />
+          <DropdownSection title="Workspaces / Companies" count={companies.length} />
           {companies.length === 0 ? <div className="cosmic-navbar-dropdown-empty">No workspaces yet.</div> : null}
           {companies.map((ws) => (
             <DropdownItem

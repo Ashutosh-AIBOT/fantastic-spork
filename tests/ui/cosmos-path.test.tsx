@@ -23,7 +23,10 @@ describe('Cosmic path dropdowns', () => {
   it('Spiral Arm shows the 6 arms, the Orion Spur with the green dot', () => {
     render(<CosmosPath />)
     const items = open('cosmos-spiral-arm')
-    expect(items.map((i) => i.replace(/^\S+ /, '').replace(/●.*$/, '').replace(/✓/, ''))).toEqual(['Scutum–Centaurus Arm', 'Perseus Arm', 'Sagittarius Arm', 'Norma Arm', 'Outer Arm', 'Orion Spur (Orion Arm)'])
+    // P18 rows: the icon sits in its own tile, the name in .cosmic-dd-row-name
+    const names = Array.from(document.querySelectorAll('[role="menuitemradio"] .cosmic-dd-row-name')).map((n) => (n.textContent ?? '').replace(/●.*$/, ''))
+    expect(items).toHaveLength(6)
+    expect(names).toEqual(['Scutum–Centaurus Arm', 'Perseus Arm', 'Sagittarius Arm', 'Norma Arm', 'Outer Arm', 'Orion Spur (Orion Arm)'])
     expect(items[5]).toMatch(/Orion Spur/)
   })
   it('Star System shows the 5 systems and Celestial Bodies (D5) shows the 10 Solar System bodies (8 planets + Sun + Moon)', () => {
