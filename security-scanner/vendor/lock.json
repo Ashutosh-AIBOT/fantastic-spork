@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entries": {
+    "scan-mac-linux.sh": {
+      "tool": "scan-mac-linux.sh",
+      "repo": "bundled/polinrider",
+      "tag": "v1.0.0",
+      "commit": "pinned-bundled-a69700d7",
+      "sha256": "a69700d7232e3aeaddff62643075353faf5706e8b6fb1b7dbe581ae36bbdf678",
+      "approvedAt": "2026-11-27T00:00:00.000Z",
+      "mode": "upstream-track",
+      "path": "security-scanner/modules/polinrider/scan-mac-linux.sh"
+    }
+  }
+}
