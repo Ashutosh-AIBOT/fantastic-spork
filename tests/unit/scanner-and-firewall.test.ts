@@ -23,7 +23,7 @@ import {
 
 describe('12-category taxonomy & benign allowlist', () => {
   it('defines 12 categories and at least 64 threat types', () => {
-    expect(MALWARE_TAXONOMY).toHaveLength(12)
+    expect(MALWARE_TAXONOMY).toHaveLength(20)
     expect(totalThreatTypesCount()).toBeGreaterThanOrEqual(64)
   })
 
@@ -44,7 +44,7 @@ describe('12-category taxonomy & benign allowlist', () => {
     expect(parsed.suppressedAllowlistCount).toBe(1)
     expect(parsed.findings).toHaveLength(3)
     expect(parsed.findings[0]?.level).toBe('HIGH')
-    expect(parsed.findings[1]?.categoryId).toBe('ide-workspace')
+    expect(parsed.findings[1]?.categoryId).toBe('ide-workspace-trojans')
     expect(parsed.findings[2]?.level).toBe('LOGIN')
   })
 })

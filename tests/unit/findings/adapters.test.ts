@@ -17,7 +17,7 @@ describe('text adapters', () => {
     ].join('\n'))
     expect(r.findings.map((f) => [f.severity, f.target.kind])).toEqual([['high', 'file'], ['high', 'branch'], ['high', 'system'], ['check', 'system'], ['info', 'system']])
     expect(r.findings[1]!.target.ref).toBe('/home/u/Orbit@agentcoders:Building-cosmic/eslint.config.mjs')
-    expect(r.findings[1]!.category).toBe('ide-workspace')
+    expect(r.findings[1]!.category).toBe('ide-workspace-trojans')
   })
 
   it('ClamAV, YARA (with severity meta), rkhunter, chkrootkit, Lynis and pacman -Qkk', () => {
@@ -74,10 +74,10 @@ describe('every adapter', () => {
 import { classifyFindingCategory } from '../../../security-scanner/core/taxonomy'
 describe('category guessing', () => {
   it('matches whole words: a home folder named "creator" is not "tor", a commit hash is not a miner port', () => {
-    expect(classifyFindingCategory("/home/creator/repo (branch x): .gitignore lists the worm's files").id).not.toBe('backdoors-c2')
+    expect(classifyFindingCategory("/home/creator/repo (branch x): .gitignore lists the worm's files").id).not.toBe('network-c2-exfil')
     expect(classifyFindingCategory('commit 34444abc rewritten').id).not.toBe('cryptominers')
-    expect(classifyFindingCategory('outbound connection through Tor to a C2 beacon').id).toBe('backdoors-c2')
+    expect(classifyFindingCategory('outbound connection through Tor to a C2 beacon').id).toBe('network-c2-exfil')
     expect(classifyFindingCategory('xmrig connects to pool.example:3333').id).toBe('cryptominers')
-    expect(classifyFindingCategory('/home/u/.vscode/tasks.json folderOpen').id).toBe('ide-workspace')
+    expect(classifyFindingCategory('/home/u/.vscode/tasks.json folderOpen').id).toBe('ide-workspace-trojans')
   })
 })

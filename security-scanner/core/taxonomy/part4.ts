@@ -72,7 +72,7 @@ export const TAXONOMY_PART_4: readonly MalwareCategory[] = [
       'unsigned out-of-tree kernel driver'
     ],
     platforms: ['linux', 'darwin', 'win32'],
-    tools: ['fwupdmgr', 'lynis'],
+    tools: ['fwupd', 'lynis'],
     modes: ['full'],
     agentEscalationTool: 'inspect_firmware_posture',
     aliases: []

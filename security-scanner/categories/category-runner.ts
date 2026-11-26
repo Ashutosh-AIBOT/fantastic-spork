@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import type { CategoryScanReport, CategoryToolStatus, MalwareFinding, MalwareScanReport } from '../../src/shared/laptop'
 import { buildNiceIoniceCommand, parsePolinriderOutput, resolvePolinriderScript, runWithHeavyJobMutex } from '../core/runner'
-import { isBenignAllowlisted, MALWARE_TAXONOMY } from '../core/taxonomy'
+import { isBenignAllowlisted, MALWARE_TAXONOMY, resolveCategoryById } from '../core/taxonomy'
 import { scanAiArtifacts, scanHighEntropyFiles, scanIdeWorkspaceFiles } from './entropy-and-fs'
 import { detectToolStatus, type WhichLookup } from './tools-catalog'
 
@@ -69,10 +69,10 @@ async function executeCategoryChecks(
       const res = await safeExec('bash', [resolvePolinriderScript(), '--no-history', '--', target], 90_000)
       findings.push(...parsePolinriderOutput(res.stdout, 'scan-mac-linux.sh').findings)
     }
-  } else if (catId === 'ide-workspace') {
+  } else if (catId === 'ide-workspace-trojans') {
     toolsRun.push('ide-inspector')
     findings.push(...scanIdeWorkspaceFiles(target))
-  } else if (catId === 'ai-llm-mcp') {
+  } else if (catId === 'ai-agent-threats') {
     toolsRun.push('ai-artifact-check')
     findings.push(...scanAiArtifacts(target))
     if (has('gitleaks')) {
@@ -82,7 +82,7 @@ async function executeCategoryChecks(
         findings.push({ id: 'gitleaks-ai-secret', level: 'HIGH', categoryId: catId, categoryTitle: catTitle, tool: 'gitleaks', path: target, summary: 'Gitleaks detected potential exposed API keys/secrets in AI workspace' })
       }
     }
-  } else if (catId === 'backdoors-c2' || catId === 'network-dns') {
+  } else if (catId === 'network-c2-exfil' || catId === 'network-dns-proxy') {
     if (has('ss')) {
       toolsRun.push('ss')
       const res = await safeExec('ss', ['-tulnp'])
@@ -92,7 +92,7 @@ async function executeCategoryChecks(
         }
       }
     }
-    if (catId === 'backdoors-c2' && has('ps')) {
+    if (catId === 'network-c2-exfil' && has('ps')) {
       toolsRun.push('ps')
       const res = await safeExec('ps', ['-eo', 'pid,comm,args'])
       for (const line of res.stdout.split('\n').slice(1)) {
@@ -101,7 +101,7 @@ async function executeCategoryChecks(
         }
       }
     }
-    if (catId === 'network-dns') {
+    if (catId === 'network-dns-proxy') {
       if (existsSync('/etc/hosts')) {
         toolsRun.push('/etc/hosts')
         const hosts = readFileSync('/etc/hosts', 'utf8')
@@ -128,7 +128,7 @@ async function executeCategoryChecks(
         }
       }
     }
-  } else if (catId === 'infostealers') {
+  } else if (catId === 'infostealers-creds') {
     if (has('gitleaks')) {
       toolsRun.push('gitleaks')
       const res = await safeExec('gitleaks', ['detect', '--source', target, '--no-git', '--exit-code', '2'])
@@ -136,7 +136,7 @@ async function executeCategoryChecks(
         findings.push({ id: 'gitleaks-secret', level: 'HIGH', categoryId: catId, categoryTitle: catTitle, tool: 'gitleaks', path: target, summary: 'Gitleaks detected exposed credentials/secrets in target' })
       }
     }
-  } else if (catId === 'rootkits') {
+  } else if (catId === 'rootkits-kernel') {
     if (existsSync('/etc/ld.so.preload')) {
       const preload = readFileSync('/etc/ld.so.preload', 'utf8').trim()
       if (preload) {
@@ -153,7 +153,7 @@ async function executeCategoryChecks(
         findings.push({ id: 'pacman-qkk', level: 'CHECK', categoryId: catId, categoryTitle: catTitle, tool: 'pacman -Qkk', summary: `${altered.length} Arch package binary/checksum integrity warning(s)` })
       }
     }
-  } else if (catId === 'persistence') {
+  } else if (catId === 'persistence-autoruns') {
     if (has('systemctl')) {
       toolsRun.push('systemctl')
       const res = await safeExec('systemctl', ['--user', 'list-unit-files', '--state=enabled', '--no-pager'])
@@ -235,7 +235,7 @@ export async function runCategoryScan(
   req: { categoryId: string; targetPath?: string },
   whichFn?: WhichLookup
 ): Promise<CategoryScanReport> {
-  const cat = MALWARE_TAXONOMY.find((c) => c.id === req.categoryId)
+  const cat = resolveCategoryById(req.categoryId)
   if (!cat) {
     throw new Error(`Unknown malware category: ${req.categoryId}`)
   }
