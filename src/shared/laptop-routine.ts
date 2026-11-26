@@ -28,6 +28,7 @@ export interface MorningRoutineReport {
   trashPurged?: number
   weeklyFullScanNote?: string
   vaultBackup?: VaultMorningSummary
+  cardActivityStats?: { totalEventsToday: number; activeCardsCount: number }
   requiresUserApproval: boolean
 }
 
