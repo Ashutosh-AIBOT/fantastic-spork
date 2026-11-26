@@ -1,5 +1,6 @@
 import React from 'react'
 import { ENGINE_THEMES, type EngineType } from './engine-themes'
+import { engineUnavailable } from './engine-chat'
 
 export function EngineSwitcher({
   currentEngine,
@@ -16,10 +17,14 @@ export function EngineSwitcher({
       {(['xomni', 'hermes', 'openclaw', 'claude'] as const).map((eng) => {
         const itemTheme = ENGINE_THEMES[eng]
         const isActive = currentEngine === eng
+        const why = engineUnavailable(eng)
         return (
           <button
             key={eng}
             type="button"
+            data-testid={`engine-${eng}`}
+            disabled={Boolean(why)}
+            title={why ?? `Ask ${itemTheme.name} about this card`}
             onClick={() => onSelectEngine(eng)}
             style={{
               border: isActive ? `1px solid ${itemTheme.accentColor}` : '1px solid rgba(255,255,255,0.08)',
@@ -27,7 +32,8 @@ export function EngineSwitcher({
               padding: '3px 10px',
               fontSize: 11,
               fontWeight: 700,
-              cursor: 'pointer',
+              cursor: why ? 'not-allowed' : 'pointer',
+              opacity: why ? 0.5 : 1,
               background: isActive ? itemTheme.pillBackground : 'rgba(255,255,255,0.04)',
               color: isActive ? itemTheme.accentColor : '#94a3b8',
               transition: 'all 0.15s ease'

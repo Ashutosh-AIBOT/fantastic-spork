@@ -6,6 +6,8 @@ import { executeLocalSlashCommand, matchSlashCommands, type SlashCommand } from 
 import { EngineSwitcher } from './EngineSwitcher'
 import { ScopeChatComposer } from './ScopeChatComposer'
 import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
+import { engineTurns, engineUnavailable, readEngine, saveEngine } from './engine-chat'
+import { useCurrentCard } from '../../lib/activity/use-card-activity'
 
 const NONE: ChatMsg[] = []
 const kept = new Map<string, ChatMsg[]>()
@@ -33,13 +35,16 @@ export function ScopeAgentChat({
   onActive?: (a: AgentAnswer | null) => void
   initialEngine?: EngineType
 }): React.JSX.Element {
-  const key = `${scope}|${id}|${session}`
+  const [engine, setEngineState] = useState<EngineType>(() => readEngine(id, initialEngine))
+  useEffect(() => { setEngineState(readEngine(id, initialEngine)) }, [id, initialEngine])
+  const setEngine = (e: EngineType): void => { setEngineState(e); saveEngine(id, e) }
+  const card = useCurrentCard((st) => st.ctx)
+  // One conversation per card AND per agent: switching agent never mixes their turns.
+  const key = `${scope}|${id}|${session}|${engine}`
   const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
   const [messages, setMessages] = useState<ChatMsg[]>(kept.get(key) ?? seeded())
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
-  const [engine, setEngine] = useState<EngineType>(initialEngine)
-  useEffect(() => { setEngine(initialEngine) }, [initialEngine])
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
 
@@ -51,6 +56,17 @@ export function ScopeAgentChat({
     const m = kept.get(key) ?? seeded()
     setMessages(m)
     onActive?.(m.findLast((x) => x.answer)?.answer ?? null)
+    // OpenClaw / Hermes: rebuild this card's earlier turns with that agent from the card's own log.
+    if (m.length || (engine !== 'openclaw' && engine !== 'hermes') || card.cardId === 'app') return
+    let live = true
+    void window.api?.collections?.activityRead?.({ cardId: card.cardId, kinds: ['agent'], limit: 400 }).then((r) => {
+      if (!live || !r?.ok) return
+      const turns = engineTurns(r.value, engine).slice(-20)
+      if (!turns.length || kept.get(key)?.length) return
+      const restored = turns.flatMap((tn, i): ChatMsg[] => [{ id: i * 2 + 1, mine: true, text: tn.question }, { id: i * 2 + 2, mine: false, text: tn.answer, ai: engine }])
+      kept.set(key, restored); setMessages(restored)
+    }).catch(() => undefined)
+    return () => { live = false }
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -96,8 +112,11 @@ export function ScopeAgentChat({
     onResult?.(null)
 
     try {
-      if (engine === 'openclaw' || engine === 'hermes') {
-        const r = await window.api.collections.agentBridgeAskEngine({ engine, message })
+      const unavailable = engineUnavailable(engine)
+      if (unavailable) {
+        push({ mine: false, text: unavailable, ai: engine })
+      } else if (engine === 'openclaw' || engine === 'hermes') {
+        const r = await window.api.collections.agentBridgeAskEngine({ engine, message, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
       } else {
         const r = await window.api.collections.agentAsk({ scope, id, message })

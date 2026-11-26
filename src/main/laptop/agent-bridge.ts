@@ -1,4 +1,5 @@
 import { existsSync, promises as fs } from 'node:fs'
+import type { CardLevelId } from '../../shared/card-levels'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { AgentBridgeStatus } from '../../shared/laptop'
@@ -69,7 +70,14 @@ export async function registerAgentMcp(agent: 'openclaw' | 'hermes', personId = 
 }
 
 /** Query OpenClaw or Hermes directly from Xomni and store conversation in the Card. */
-export async function askAgentEngine(engine: 'openclaw' | 'hermes', message: string, personId = ASHUTOSH_ID): Promise<string> {
+export interface EngineCardScope { cardId: string; level: CardLevelId | 'app'; label: string }
+
+/** The scope line every OpenClaw/Hermes turn starts with (P14): which card is asking, and that only its own subtree counts. */
+export const scopedEngineMessage = (message: string, card?: EngineCardScope): string =>
+  card ? `[Cosmic card "${card.label}" (${card.level}, id ${card.cardId}). Answer only about this card and the cards inside it; use the cosmic-card MCP tools for its data.]\n${message}` : message
+
+export async function askAgentEngine(engine: 'openclaw' | 'hermes', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope): Promise<string> {
+  const message = scopedEngineMessage(rawMessage, card)
   let reply = ''
   if (engine === 'openclaw') {
     try {
@@ -96,10 +104,11 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes', message: str
     }
   } catch { /* chat history best effort */ }
 
+  // Logged on the card that asked (its own log only), else on the person's Profile Home.
   logAgentChatActivity({
-    cardId: profileHomeCardId(resolvePersonSlug(personId)),
-    level: 'L11',
-    question: `[${engine}] ${message}`,
+    cardId: card?.cardId ?? profileHomeCardId(resolvePersonSlug(personId)),
+    level: card?.level ?? 'L11',
+    question: `[${engine}] ${rawMessage}`,
     answer: reply
   })
 

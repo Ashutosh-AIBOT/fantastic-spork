@@ -35,6 +35,19 @@ describe('hasBlockingOverlay', () => {
     }
   })
 
+  it('sees the Look dropdown and any floating menu or list (P14), but not an inline list that only uses the role', () => {
+    add('look', 220, 200, { class: 'cosmic-look-dropdown-menu' })
+    expect(hasBlockingOverlay(document, ENV)).toBe(true)
+    for (const role of ['menu', 'listbox']) {
+      document.body.innerHTML = ''
+      add('floating', 240, 180, { role, style: 'position: absolute; top: 40px' })
+      expect(hasBlockingOverlay(document, ENV), role).toBe(true)
+    }
+    document.body.innerHTML = ''
+    add('rail', 240, 400, { role: 'menu', class: 'dash-entry-apps' })
+    expect(hasBlockingOverlay(document, ENV)).toBe(false)
+  })
+
   it('sees a real modal dialog', () => {
     add('modal', 800, 600, { role: 'dialog' })
     expect(hasBlockingOverlay(document, ENV)).toBe(true)
