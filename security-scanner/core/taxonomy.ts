@@ -238,12 +238,12 @@ export function totalThreatTypesCount(): number {
 export function classifyFindingCategory(text: string): MalwareCategory {
   const lower = text.toLowerCase()
   if (/\.vscode|tasks\.json|eslint|vite\.config|woff2|\.git\/hooks/.test(lower)) return MALWARE_TAXONOMY[1]!
-  if (/\.pkl|\.pt|skill\.md|mcp|gitleaks|api[_-]?key|\.env/.test(lower)) return MALWARE_TAXONOMY[2]!
-  if (/reverse shell|authorized_keys|c2|beacon|socks|tor/.test(lower)) return MALWARE_TAXONOMY[3]!
+  if (/\.pkl\b|\.pt\b|skill\.md|\bmcp\b|gitleaks|api[_-]?key|\.env\b/.test(lower)) return MALWARE_TAXONOMY[2]!
+  if (/reverse shell|authorized_keys|\bc2\b|\bbeacon|\bsocks5?\b|\btor\b/.test(lower)) return MALWARE_TAXONOMY[3]!
   if (/cookie|keylogger|staging|clipboard|ssh\/id_/.test(lower)) return MALWARE_TAXONOMY[4]!
-  if (/ld_preload|rootkit|rkhunter|pam|pacman -qkk/.test(lower)) return MALWARE_TAXONOMY[5]!
+  if (/ld_preload|rootkit|rkhunter|\bpam\b|pacman -qkk/.test(lower)) return MALWARE_TAXONOMY[5]!
   if (/systemd|crontab|autostart|\.bashrc|\.zshrc|udev/.test(lower)) return MALWARE_TAXONOMY[6]!
-  if (/xmrig|miner|stratum|3333|4444|14444/.test(lower)) return MALWARE_TAXONOMY[7]!
+  if (/xmrig|\bminer\b|stratum|:(3333|4444|14444)\b/.test(lower)) return MALWARE_TAXONOMY[7]!
   if (/ransom|wiper|fork bomb|clamav/.test(lower)) return MALWARE_TAXONOMY[8]!
   if (/docker\.sock|privileged|container/.test(lower)) return MALWARE_TAXONOMY[9]!
   if (/\/etc\/hosts|firewall|proxy|tunnel|urlhaus/.test(lower)) return MALWARE_TAXONOMY[10]!

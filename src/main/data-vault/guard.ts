@@ -1,4 +1,5 @@
 import { basename } from 'node:path'
+import { redactSecrets } from '../../shared/secrets'
 
 /**
  * A second lock behind encryption: some things never leave the laptop at all, encrypted or not, because one leaked
@@ -13,13 +14,6 @@ const FORBIDDEN_NAMES: ReadonlyArray<[RegExp, string]> = [
 ]
 const FORBIDDEN_DIRS = /(^|[\\/])(\.ssh|\.gnupg|\.config[\\/]gh|\.aws|\.kube|\.docker[\\/]config)([\\/]|$)/
 
-/** Live credential shapes (GitHub, Hugging Face, OpenAI/Anthropic-style, Slack, Google, NVIDIA, AWS, private keys). */
-export const SECRET_PATTERNS: readonly RegExp[] = [
-  /\bgh[pousr]_[A-Za-z0-9]{30,}\b/g, /\bgithub_pat_[A-Za-z0-9_]{40,}\b/g, /\bhf_[A-Za-z0-9]{30,}\b/g, /\bsk-(ant-|proj-)?[A-Za-z0-9_-]{20,}\b/g,
-  /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g, /\bAIza[0-9A-Za-z_-]{35}\b/g, /\bnvapi-[A-Za-z0-9_-]{20,}\b/g, /\bAKIA[0-9A-Z]{16}\b/g,
-  /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g
-]
-
 /** Why a file must not be stored at all, or null when it may be. */
 export function refusedPath(path: string): string | null {
   if (FORBIDDEN_DIRS.test(path)) return 'it is inside a keys/credentials folder'
@@ -29,12 +23,7 @@ export function refusedPath(path: string): string | null {
 }
 
 /** Text with every credential replaced by [REDACTED]; `count` says how many were removed. */
-export function redact(text: string): { text: string; count: number } {
-  let count = 0
-  let out = text
-  for (const rx of SECRET_PATTERNS) out = out.replace(rx, () => { count++; return '[REDACTED]' })
-  return { text: out, count }
-}
+export const redact = (text: string): { text: string; count: number } => redactSecrets(text)
 
 const looksText = (b: Buffer): boolean => !b.subarray(0, 8000).includes(0)
 
