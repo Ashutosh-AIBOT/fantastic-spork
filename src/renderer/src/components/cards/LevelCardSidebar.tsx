@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { useCurrentCard } from '../../lib/activity/use-card-activity'
+import { matchesQuery, useCollapsedGroups } from '../../lib/cards/sidebar-memory'
 
 export interface SidebarRowItem {
   id: string
@@ -75,13 +77,26 @@ export function LevelCardSidebar({
   testId: string
   groups: SidebarGroup[]
 }): React.JSX.Element {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
-  const toggle = (id: string): void => setCollapsed((p) => ({ ...p, [id]: !p[id] }))
+  const cardId = useCurrentCard((st) => st.ctx.cardId)
+  const [collapsed, toggle] = useCollapsedGroups(cardId)
+  const [query, setQuery] = useState('')
+  // Search this card: only matching rows, every group open while searching; Enter opens the first match.
+  const shown = query.trim() ? groups.map((g) => ({ ...g, items: g.items.filter((i) => matchesQuery(i.label, query)) })).filter((g) => g.items.length > 0) : groups
 
   return (
     <div data-testid={testId} style={{ display: 'grid', gap: 6, padding: '8px 10px' }}>
-      {groups.map((g) => {
-        const isOpen = !collapsed[g.id]
+      <input
+        aria-label="Search this card"
+        data-testid={`${testId}-search`}
+        placeholder="Search this card…"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Enter') shown[0]?.items[0]?.onClick(); if (e.key === 'Escape') setQuery('') }}
+        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)', color: '#e2e8f0' }}
+      />
+      {query.trim() && shown.length === 0 ? <span style={{ fontSize: 12, color: '#94a3b8', padding: '2px 4px' }}>Nothing in this card matches.</span> : null}
+      {shown.map((g) => {
+        const isOpen = Boolean(query.trim()) || !collapsed[g.id]
         return (
           <div key={g.id} style={{ display: 'grid', gap: 2 }}>
             <button

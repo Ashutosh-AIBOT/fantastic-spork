@@ -9,6 +9,8 @@ import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
 import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
 import { useCardBadges } from './card-common/card-common'
+import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
+import { computerHits, SmartRowsSearch } from './SmartRowsSearch'
 
 const EMPTY_ITEMS: never[] = []
 const USER_CARD_TYPES = CARD_TYPES.filter((t) => !t.system)
@@ -44,7 +46,8 @@ export function SmartAiRows({
   active: string | null | undefined
   onSelect: (projectId: string, tab: string) => void
 }): React.JSX.Element {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  const [collapsed, toggleGroup] = useCollapsedGroups(projectId)
+  const [query, setQuery] = useState('')
 
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const personSlug = slugOfCard(projectId) ?? 'ashutosh'
@@ -64,11 +67,16 @@ export function SmartAiRows({
   const keyOf = (r: (typeof SMART_ROWS)[number]): string =>
     r.kind === 'xomni' ? 'xomni' : r.kind === 'tab' ? `c:preset:${r.id}` : r.id === 'dashboard' ? 'dashboard' : `${PAGE_KEY}${r.id}`
 
-  const toggleGroup = (g: string): void => setCollapsed((prev) => ({ ...prev, [g]: !prev[g] }))
 
   return (
     <div data-testid="smart-ai-rows" style={{ display: 'grid', gap: 4 }}>
-      {groups.map((g) => {
+      <input aria-label="Search this card" data-testid="smart-ai-search" placeholder="Search this card…" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery('') }}
+        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)', color: '#e2e8f0' }} />
+      {query.trim() ? <SmartRowsSearch query={query} hits={[
+        ...SMART_ROWS.map((r) => ({ id: r.id, icon: r.icon, title: r.title, where: r.group, pick: () => { void window.api?.profiles?.setEmbedVisible?.(r.kind === 'tab'); onSelect(projectId, keyOf(r)) } })),
+        ...(isProfileHomeId(projectId) ? computerHits(projectId, onSelect) : []),
+        ...hubCards.map((hc) => ({ id: `card-${hc.id}`, icon: '📁', title: cardLabel(hc) || hc.name, where: 'Profile card', pick: () => selectProjectFromNavbar(hc.id, hc.profileId) }))
+      ]} /> : groups.map((g) => {
         const computerBeforeLogs = g === 'Keys & access' && isProfileHomeId(projectId) ? (
           <ProfileComputerDropdowns key="computer" projectId={projectId} selected={selected} active={active} groupBtnStyle={groupBtnStyle} onSelect={onSelect} />
         ) : null
