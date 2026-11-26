@@ -8,22 +8,22 @@ beforeEach(() => { localStorage.clear(); useNavMode.setState({ mode: 'company' }
 afterEach(cleanup)
 
 describe('My Companies', () => {
-  it('is the third choice of the Home / Working Space dropdown and can be chosen', () => {
-    render(<NavModeButton />)
+  it('lists L8 Identity Card and Workspaces / Companies (L9), switching to companies mode when picking a vp-mc workspace', () => {
+    const vpCompany = { id: 'vp-mc-1', name: 'User Co', createdAt: '', updatedAt: '' }
+    render(<NavModeButton companies={[vpCompany]} />)
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
-    const items = screen.getAllByRole('menuitemradio').map((b) => b.textContent!)
-    expect(items).toHaveLength(4); expect(items[0]).toContain('Home'); expect(items[1]).toContain('Working Space'); expect(items[2]).toContain('User Company'); expect(items[3]).toContain('Observer Xomni')
-    fireEvent.click(screen.getByTestId('nav-mode-companies'))
-    expect(useNavMode.getState().mode).toBe('companies'); expect(screen.getByTestId('nav-mode-btn').textContent).toContain('User Company')
+    expect(screen.getByTestId('nav-mode-identity-card').textContent).toContain('L8 · Identity Card')
+    fireEvent.click(screen.getByTestId('nav-mode-workspace-vp-mc-1'))
+    expect(useNavMode.getState().mode).toBe('companies')
   })
-  it('in My Companies the company dropdown says Company, not Working Space', () => {
+  it('in My Companies the company dropdown says Company, not Workspace', () => {
     useNavMode.setState({ mode: 'companies' })
     render(<CompanyButton companies={[]} activeCompany={null} onSelectCompany={() => undefined} onCreateCompany={async () => undefined} />)
     expect(screen.getByTestId('company-btn').textContent).toContain('No company')
-    fireEvent.click(screen.getByTestId('company-btn')); expect(screen.getByTestId('company-add-btn').textContent).toContain('New Company')
+    fireEvent.click(screen.getByTestId('company-btn')); expect(screen.getByTestId('company-workspace-card-open').textContent).toContain('L9 · Company Card')
   })
-  it('in Working Space the words stay as they were', () => {
+  it('in Workspace mode the wording uses Workspace', () => {
     render(<CompanyButton companies={[]} activeCompany={null} onSelectCompany={() => undefined} onCreateCompany={async () => undefined} />)
-    expect(screen.getByTestId('company-btn').textContent).toContain('No working space')
+    expect(screen.getByTestId('company-btn').textContent).toContain('No workspace')
   })
 })

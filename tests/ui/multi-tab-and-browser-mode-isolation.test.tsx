@@ -2,6 +2,8 @@
 import { render, fireEvent, screen, cleanup } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
+import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
+import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 
 describe('Multi-Tab Creation & Browser Mode Isolation', () => {
   const baseProps = {
@@ -21,6 +23,7 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
   }
 
   beforeEach(() => {
+    useCosmos.setState({ path: { galaxy: 'milky-way', arm: 'orion-spur', system: 'solar-system', planet: 'earth' }, observatoryOpen: true })
     class MockResizeObserver {
       observe = vi.fn()
       unobserve = vi.fn()
@@ -160,6 +163,7 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
       {
         id: 'prof-alpha',
         displayName: 'Alpha Profile',
+        companyId: 'c1',
         avatarColor: '#6366f1',
         createdAt: '',
         googleAuthStatus: 'not-signed-in' as const,
@@ -208,25 +212,20 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
       />
     )
 
-    // 1. Profile selector renders in top navbar
-    const profileBtn = getByLabelText('Profile selector')
-    expect(profileBtn).toBeDefined()
-    expect(profileBtn.textContent).toContain('All Profiles')
-
-    // Click profile selector to open dropdown menu
-    fireEvent.click(profileBtn)
+    // 1. Workspace selector lists Profiles (L10) in top navbar
+    useProfileStore.setState({ profiles: mockProfiles })
+    const companyBtn = screen.getByTestId('company-btn')
+    expect(companyBtn).toBeDefined()
+    fireEvent.click(companyBtn)
     const profileOption = getByText(/Alpha Profile/)
     expect(profileOption).toBeDefined()
     fireEvent.click(profileOption)
     expect(handleSelectProfile).toHaveBeenCalledWith(mockProfiles[0])
 
-    // 2. Project card selector renders in top navbar
-    const cardBtn = getByLabelText('Project card selector')
-    expect(cardBtn).toBeDefined()
-    expect(cardBtn.textContent).toContain('Alpha Project 1')
-
-    // Click card selector to open dropdown menu
-    fireEvent.click(cardBtn)
+    // 2. Profile selector lists Project Cards (L12) in top navbar
+    const profileBtn = getByLabelText('Profile selector')
+    expect(profileBtn).toBeDefined()
+    fireEvent.click(profileBtn)
     const cardOption = getByText(/Beta Project 2/)
     expect(cardOption).toBeDefined()
     fireEvent.click(cardOption)
