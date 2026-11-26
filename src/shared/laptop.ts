@@ -1,3 +1,5 @@
+import type { HostInfo } from './laptop-host'
+
 /** What the app can tell about this laptop (read only, nothing leaves it) and about the AI agents installed on it. */
 export interface HealthDisk { mount: string; used: number; size: number; pct: number }
 export interface HealthProc { pid: number; name: string; cpu: number; mem: number }
@@ -37,7 +39,7 @@ export interface DetectedAgent {
 }
 
 /** What the Smart AI card's Dashboard shows: one live reading and the agents found. */
-export interface LaptopStatus { health: HealthSnapshot; agents: DetectedAgent[] }
+export interface LaptopStatus { health: HealthSnapshot; agents: DetectedAgent[]; /** Which computer this is (OS, distro, package managers). */ host?: HostInfo }
 
 /** State of the A2A bridge connecting Xomni & the Profile Card with Hermes and OpenClaw. */
 export interface AgentBridgeStatus {

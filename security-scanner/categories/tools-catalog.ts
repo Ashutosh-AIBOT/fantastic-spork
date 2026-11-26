@@ -6,6 +6,9 @@ import { promisify } from 'node:util'
 import type { CategoryCatalogItem, CategoryToolStatus } from '../../src/shared/laptop'
 import { resolvePolinriderScript } from '../core/runner'
 import { MALWARE_TAXONOMY } from '../core/taxonomy'
+import { thisHost } from '../platform/detect'
+import { installFor, toolById } from '../tools/registry'
+import type { HostInfo } from '../../src/shared/laptop-host'
 
 const execFileAsync = promisify(execFile)
 
@@ -74,15 +77,24 @@ export async function defaultWhichLookup(bin: string): Promise<string | null> {
   }
 }
 
+/** The install hint for this computer from the tool registry (falls back to the Arch hint when the tool is not in it). */
+function hintFor(toolName: string, fallback: string, host?: HostInfo): string {
+  const def = toolById(toolName)
+  if (!def || !host) return fallback
+  return installFor(def, host)?.command ?? `Not available on ${host.name}`
+}
+
 export async function detectToolStatus(
   toolName: string,
-  whichFn: WhichLookup = defaultWhichLookup
+  whichFn: WhichLookup = defaultWhichLookup,
+  host?: HostInfo
 ): Promise<CategoryToolStatus> {
-  const spec = TOOL_SPECS[toolName] ?? {
+  const base = TOOL_SPECS[toolName] ?? {
     bin: toolName.split(' ')[0]!,
     required: false,
     installHint: `Install ${toolName}`
   }
+  const spec = { ...base, installHint: hintFor(toolName, base.installHint, host) }
 
   if (toolName === 'scan-mac-linux.sh') {
     const p = resolvePolinriderScript()
@@ -103,15 +115,17 @@ export async function detectToolStatus(
 }
 
 export async function getTaxonomyWithToolStatus(
-  whichFn: WhichLookup = defaultWhichLookup
+  whichFn: WhichLookup = defaultWhichLookup,
+  host?: HostInfo
 ): Promise<CategoryCatalogItem[]> {
+  const where = host ?? (await thisHost())
   const uniqueTools = new Set<string>()
   for (const cat of MALWARE_TAXONOMY) {
     for (const t of cat.tools) uniqueTools.add(t)
   }
 
   const statusEntries = await Promise.all(
-    [...uniqueTools].map(async (t) => [t, await detectToolStatus(t, whichFn)] as const)
+    [...uniqueTools].map(async (t) => [t, await detectToolStatus(t, whichFn, where)] as const)
   )
   const statusMap = new Map<string, CategoryToolStatus>(statusEntries)
 

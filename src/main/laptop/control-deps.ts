@@ -7,14 +7,14 @@ import { discardSandboxItem, listSandboxItems, promoteSandboxItem, runDockerSand
 import { discoverMissingUpstreams, scanWorkshopRepos, setWorkshopRepoMode } from '../../../security-scanner/sync/workshop-manifest'
 import { syncWorkshopRepo } from '../../../security-scanner/sync/workshop-sync'
 import { safeDeleter } from '../../../security-scanner/cleanup/safe-delete'
+import { readToolkit } from '../../../security-scanner/tools/detect'
 import { getAgentBridgeStatus, syncProfileToAgents } from './agent-bridge'
 import { analyzeLaptopWithNim } from './ai-analyze'
 import { executeApprovedCleanup, readBackupCleanupPlan } from './backup-cleanup'
-import { readHealth } from './health'
+import { getHost, readLaptopHealth, readLaptopSecurity } from './platform'
 import { inspectInfectedBranches } from './infected-branches'
 import { MALWARE_AGENT_TOOLS, runMalwareAgentTool } from './malware-ai'
 import { getLatestMorningReport, getMorningTimerStatus, runMorningRoutine } from './morning-routine'
-import { readSecurityReport } from './security'
 import { cleanSafeCaches, readStorageAnalysis } from './storage'
 
 /** The laptop side of card control: live readings, scans, sandbox, repo sync, cleanup and the morning routine. */
@@ -22,8 +22,8 @@ export function laptopControlDeps(): Pick<CardControlDeps, 'laptop' | 'security'
   const del = safeDeleter()
   return {
     laptop: {
-      health: readHealth, storage: readStorageAnalysis, security: readSecurityReport, cleanCaches: cleanSafeCaches,
-      analyze: async (kind) => analyzeLaptopWithNim(kind, kind === 'storage' ? await readStorageAnalysis() : await readSecurityReport())
+      host: getHost, toolkit: async (force) => readToolkit(await getHost(), undefined, { force }), health: readLaptopHealth, storage: readStorageAnalysis, security: readLaptopSecurity, cleanCaches: cleanSafeCaches,
+      analyze: async (kind) => analyzeLaptopWithNim(kind, kind === 'storage' ? await readStorageAnalysis() : await readLaptopSecurity())
     },
     security: {
       agentToolNames: MALWARE_AGENT_TOOLS,

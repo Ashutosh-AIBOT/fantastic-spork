@@ -41,7 +41,7 @@ export function fakeDeps(): { deps: CardControlDeps; data: Record<string, Person
       remove: vi.fn(async (id: string) => { const i = projects.findIndex((x) => x.id === id); if (i >= 0) projects.splice(i, 1) })
     },
     logs: { recent: (f) => logs.filter((e) => (!f.projectId || e.projectId === f.projectId) && (!f.level || f.level === 'all' || e.level === f.level)) },
-    laptop: { health: async () => ({ cpu: 5 }), storage: async (force) => ({ force }), security: async () => ({ firewall: 'on' }), cleanCaches: vi.fn(async (t?: string[]) => ({ cleaned: t ?? 'all' })), analyze: async (k) => ({ k }) },
+    laptop: { host: async () => ({ os: 'linux', name: 'Arch Linux' }), toolkit: async (force) => ({ force }), health: async () => ({ cpu: 5 }), storage: async (force) => ({ force }), security: async () => ({ firewall: 'on' }), cleanCaches: vi.fn(async (t?: string[]) => ({ cleaned: t ?? 'all' })), analyze: async (k) => ({ k }) },
     security: {
       agentToolNames: ['inspect_network_socket'],
       scan: vi.fn(async (r) => ({ mode: r.mode })), categories: async () => [], categoryScan: async (r) => r, agentTool: async (t) => ({ t }),

@@ -8,8 +8,7 @@ import { log } from '../logging'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { getPersonBrief, getPersonDataStore } from '../people'
 import { analyzeLaptopWithNim } from './ai-analyze'
-import { readHealth } from './health'
-import { readSecurityReport } from './security'
+import { readLaptopHealth, readLaptopSecurity } from './platform'
 import { cleanSafeCaches, readStorageAnalysis } from './storage'
 
 export const HEALTH_PORT = 47321
@@ -124,7 +123,7 @@ export function createHealthServer(mcpRoute?: McpRoute): Server {
         }
         if (path === '/api/laptop/analyze') {
           const kind = body.kind === 'security' ? 'security' : 'storage'
-          const data = kind === 'storage' ? await readStorageAnalysis() : await readSecurityReport()
+          const data = kind === 'storage' ? await readStorageAnalysis() : await readLaptopSecurity()
           const analysis = await analyzeLaptopWithNim(kind, data)
           res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ analysis })); return
         }
@@ -133,9 +132,9 @@ export function createHealthServer(mcpRoute?: McpRoute): Server {
     }
     if (req.method !== 'GET') { res.writeHead(405).end(); return }
     const target = queryPerson ?? ASHUTOSH_ID
-    if (path === '/health.json') { void readHealth().then((h) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(h)) }).catch(() => { res.writeHead(500).end('{}') }); return }
+    if (path === '/health.json') { void readLaptopHealth().then((h) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(h)) }).catch(() => { res.writeHead(500).end('{}') }); return }
     if (path === '/api/laptop/storage.json') { void readStorageAnalysis(query.get('force') === '1').then((s) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(s)) }).catch(() => { res.writeHead(500).end('{}') }); return }
-    if (path === '/api/laptop/security.json') { void readSecurityReport().then((s) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(s)) }).catch(() => { res.writeHead(500).end('{}') }); return }
+    if (path === '/api/laptop/security.json') { void readLaptopSecurity().then((s) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(s)) }).catch(() => { res.writeHead(500).end('{}') }); return }
     if (path.startsWith('/api/profile/') || path === '/profile/context' || path === '/profile.json') {
       const auth = checkMcpAuth(req, target)
       if (!auth.ok) { res.writeHead(auth.status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: auth.error })); return }

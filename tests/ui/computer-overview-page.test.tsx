@@ -10,7 +10,7 @@ const morning = { date: '2026-11-26', miniScan: { counts: { critical: 0, high: 2
 beforeEach(() => {
   ;(window as unknown as { api: unknown }).api = {
     collections: {
-      laptopStatus: vi.fn(async () => ok({ health, agents: [] })),
+      laptopStatus: vi.fn(async () => ok({ health, agents: [], host: { os: 'linux', name: 'EndeavourOS', version: '', arch: 'x64', distro: 'arch', pkgManagers: ['pacman'], primaryPkgManager: 'pacman', isAdmin: false, initSystem: 'systemd' } })),
       laptopMorningReport: vi.fn(async () => ok(morning)),
       cardControlApprovals: vi.fn(async () => ok({ pending: [{ id: 'a' }, { id: 'b' }], history: [] })),
       protectionList: vi.fn(async () => ok([{}, {}, {}])),
@@ -25,6 +25,7 @@ describe('My Computer → Overview', () => {
     const go = vi.fn()
     render(<ComputerOverviewPage go={go} />)
     await act(async () => undefined)
+    expect(screen.getByTestId('computer-overview-page').textContent).toContain('EndeavourOS (x64) · box · up 2 h · 8 cores · installs with pacman')
     expect(screen.getByTestId('ov-cpu').textContent).toContain('12%')
     expect(screen.getByTestId('ov-mem').textContent).toContain('50%')
     expect(screen.getByTestId('ov-disk').textContent).toContain('90%')

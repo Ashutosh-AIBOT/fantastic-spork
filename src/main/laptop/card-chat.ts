@@ -2,7 +2,7 @@ import { slugOfCard } from '../../shared/profile-home'
 import { ASHUTOSH_ID, personBySlug } from '../../voidsplan'
 import { getPersonBrief } from '../people'
 import { laptopAnswer, reportOf } from './answer'
-import { readHealth } from './health'
+import { readLaptopHealth } from './platform'
 import { XOMNI_MISSION } from './mission'
 
 /** The direct answer of a Profile Home card's chat to a question about this laptop (a live reading, no AI), or null when the question is about something else. */
@@ -10,7 +10,7 @@ export async function smartCardReply(question: string): Promise<string | null> {
 
 /** What the AI is told about a Profile Home card: the user's complete profile context (goal, stages, bio, ways, targets, check-ins) and laptop health. */
 export async function smartCardContext(projectId?: string): Promise<string> {
-  let reading = ''; try { reading = reportOf(await readHealth()) } catch { /* the mission alone */ }
+  let reading = ''; try { reading = reportOf(await readLaptopHealth()) } catch { /* the mission alone */ }
   let profileBrief = ''
   try {
     const slug = slugOfCard(projectId) ?? 'ashutosh'

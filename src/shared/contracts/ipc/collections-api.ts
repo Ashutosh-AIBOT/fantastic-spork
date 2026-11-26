@@ -26,6 +26,7 @@ import type {
 } from '../../laptop'
 import type { SystemTree, SystemUserId } from '../../system'
 import type { ApprovalsState, CardToolInfo, DecidedApproval, ProtectedItemView, TrashItemView } from '../../card-control'
+import type { ToolkitReport } from '../../toolkit'
 import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
@@ -107,6 +108,8 @@ export interface CollectionsApi {
   trashList: () => Promise<CollectionsResult<TrashItemView[]>>
   trashRestore: (id: string) => Promise<CollectionsResult<TrashItemView>>
   trashPurge: (ids: string[]) => Promise<CollectionsResult<TrashItemView[]>>
+  /** Every security/health tool for this computer: installed or not, and the exact install command. */
+  laptopToolkit: (force?: boolean) => Promise<CollectionsResult<ToolkitReport>>
   laptopAnalyze: (kind: 'storage' | 'security') => Promise<CollectionsResult<string>>
   /** A2A bridge connection and sync status with Hermes and OpenClaw. */
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>

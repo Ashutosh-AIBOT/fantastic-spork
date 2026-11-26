@@ -13,6 +13,7 @@ import { AgentApprovalsPage } from './AgentApprovalsPage'
 import { AgentAccessPage } from './AgentAccessPage'
 import { ProtectedItemsPage } from './ProtectedItemsPage'
 import { ComputerOverviewPage } from './ComputerOverviewPage'
+import { ToolkitPage } from './ToolkitPage'
 import { Dashboard } from './Dashboard'
 import { Fields } from './Fields'
 import { More } from './More'
@@ -43,6 +44,7 @@ function PersonDetailPage({ personId, page, go }: { personId: string; page: stri
 export function PersonPage({ personId, profileId, page, go }: { personId: string; profileId?: string; page: string; go: (page: string) => void }): React.JSX.Element {
   if (page === 'computer-overview') return <ComputerOverviewPage go={go} />
   if (page === 'computer-storage') return <ComputerStoragePage />
+  if (page === 'computer-toolkit') return <ToolkitPage />
   if (page === 'computer-security') return <ComputerSecurityPage />
   if (page === 'malware-scanner') return <MalwareScannerPage />
   if (page === 'docker-sandbox') return <DockerSandboxPage />

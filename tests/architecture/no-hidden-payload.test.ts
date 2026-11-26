@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -16,9 +17,13 @@ const MARKERS = ["global[" + "'!']", "var z = '-*" + "1695'", '95.135.181.' + '8
 const read = (f: string): string | null => { try { return statSync(join(ROOT, f)).size > 2_000_000 ? null : readFileSync(join(ROOT, f), 'utf8') } catch { return null } }
 // This file names the markers, so it is the one place they may appear.
 const SELF = 'tests/architecture/no-hidden-payload.test.ts'
+// The vendored detector must contain the markers to find them; it is exempt only while it is byte-identical to the pinned original.
+const DETECTOR = 'security-scanner/modules/polinrider/scan-mac-linux.sh'
+const DETECTOR_SHA256 = 'a69700d7232e3aeaddff62643075353faf5706e8b6fb1b7dbe581ae36bbdf678'
+const pinnedDetector = (f: string): boolean => f === DETECTOR && (() => { try { return createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex') === DETECTOR_SHA256 } catch { return false } })()
 
 describe('no hidden payload in the repository', () => {
-  const files = tracked().filter((f) => f !== SELF)
+  const files = tracked().filter((f) => f !== SELF && !pinnedDetector(f))
   it('no tracked file carries a known marker of the loader', () => {
     const hits = files.filter((f) => CODE.test(f) || f.endsWith('.json') || f.endsWith('.md') ? MARKERS.some((m) => (read(f) ?? '').includes(m)) : false)
     expect(hits).toEqual([])

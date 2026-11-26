@@ -39,7 +39,7 @@ describe('Laptop Storage & Security', () => {
     const shared = SMART_ROWS.map((r) => r.id)
     for (const id of ['system-health', 'computer-storage', 'computer-security']) expect(shared).not.toContain(id)
     const ids = (slug: string): string[] => COMPUTER_GROUPS.find((g) => g.slug === slug)?.items.map((i) => i.id) ?? []
-    expect(ids('my-computer')).toEqual(['computer-overview', 'system-health', 'computer-storage'])
+    expect(ids('my-computer')).toEqual(['computer-overview', 'system-health', 'computer-storage', 'computer-toolkit'])
     expect(ids('security-center')).toContain('computer-security')
     expect(COMPUTER_GROUPS.at(-1)?.slug).toBe('command-center')
   })

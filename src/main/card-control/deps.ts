@@ -22,6 +22,8 @@ export interface CardControlDeps {
   }
   logs: { recent: (filter: LogFilter) => LogEntry[] }
   laptop: {
+    host: () => Promise<unknown>
+    toolkit: (force: boolean) => Promise<unknown>
     health: () => Promise<unknown>
     storage: (force: boolean) => Promise<unknown>
     security: () => Promise<unknown>

@@ -35,12 +35,12 @@ describe('Smart AI card', () => {
     render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid')).slice(-4)
     expect(groups).toEqual(['smart-group-my-computer', 'smart-group-security-center', 'smart-group-cleanup-and-sync', 'smart-group-command-center'])
-    for (const id of ['computer-overview', 'system-health', 'computer-storage', 'malware-scanner', 'computer-security', 'docker-sandbox', 'backup-cleanup', 'workshop-sync', 'protected-items']) {
+    for (const id of ['computer-overview', 'system-health', 'computer-storage', 'computer-toolkit', 'malware-scanner', 'computer-security', 'docker-sandbox', 'backup-cleanup', 'workshop-sync', 'protected-items']) {
       fireEvent.click(screen.getByTestId(`smart-row-${id}`))
     }
-    expect(picked).toEqual(['c:page:computer-overview', 'c:preset:system-health', 'smart:computer-storage', 'c:page:malware-scanner', 'smart:computer-security', 'c:page:docker-sandbox', 'c:page:backup-cleanup', 'c:page:workshop-sync', 'c:page:protected-items'])
+    expect(picked).toEqual(['c:page:computer-overview', 'c:preset:system-health', 'smart:computer-storage', 'c:page:computer-toolkit', 'c:page:malware-scanner', 'smart:computer-security', 'c:page:docker-sandbox', 'c:page:backup-cleanup', 'c:page:workshop-sync', 'c:page:protected-items'])
     const setEmbed = (window as unknown as { api: { profiles: { setEmbedVisible: ReturnType<typeof vi.fn> } } }).api.profiles.setEmbedVisible
-    expect(setEmbed.mock.calls.map((c) => c[0])).toEqual([false, true, false, false, false, false, false, false, false])
+    expect(setEmbed.mock.calls.map((c) => c[0])).toEqual([false, true, false, false, false, false, false, false, false, false])
     const mine = { ...(project as object), id: 'vp-ashutosh-card-profilehome' } as never
     for (const [tab, testId] of [
       ['c:page:malware-scanner', 'malware-scanner-page'],

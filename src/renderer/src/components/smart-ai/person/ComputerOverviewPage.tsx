@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import type { MorningRoutineReport } from '../../../../../shared/laptop-routine'
 import type { HealthSnapshot } from '../../../../../shared/laptop'
+import type { HostInfo } from '../../../../../shared/laptop-host'
 import { card, ghost, muted } from './ui'
 
 interface Overview {
   health: HealthSnapshot | null
+  host: HostInfo | null
   morning: MorningRoutineReport | null
   approvals: number
   protectedCount: number
   trashCount: number
 }
-const EMPTY: Overview = { health: null, morning: null, approvals: 0, protectedCount: 0, trashCount: 0 }
+const EMPTY: Overview = { health: null, host: null, morning: null, approvals: 0, protectedCount: 0, trashCount: 0 }
 const gb = (b: number): string => `${(b / 1e9).toFixed(1)} GB`
 const tone = (level: string): string => (level === 'bad' ? '#fca5a5' : level === 'warn' ? '#fde68a' : '#86efac')
 
@@ -22,6 +24,7 @@ async function readOverview(): Promise<Overview> {
   ])
   return {
     health: status?.ok ? status.value.health : null,
+    host: status?.ok ? (status.value.host ?? null) : null,
     morning: morning?.ok ? morning.value : null,
     approvals: approvals?.ok ? approvals.value.pending.length : 0,
     protectedCount: prot?.ok ? prot.value.length : 0,
@@ -59,7 +62,7 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
     <div data-testid="computer-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
       <header>
         <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>📊 Overview</h1>
-        <p style={{ margin: '4px 0 0', color: muted }}>{h ? `${h.host} · up ${Math.floor(h.uptimeSec / 3600)} h · ${h.cores} cores` : 'Reading this laptop…'}</p>
+        <p style={{ margin: '4px 0 0', color: muted }}>{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
       </header>
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
         <Tile testId="ov-cpu" label="CPU" value={h?.cpuPct == null ? '…' : `${h.cpuPct}%`} sub={h ? `load ${h.load[0].toFixed(2)}` : undefined} />

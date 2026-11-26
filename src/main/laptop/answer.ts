@@ -1,5 +1,5 @@
 import type { HealthSnapshot } from '../../shared/laptop'
-import { readHealth } from './health'
+import { readLaptopHealth } from './platform'
 
 const ASKS = /\b(laptop|my (system|computer|machine|pc)|system health|cpu|processor|ram|memory|swap|disk|storage|battery|temperature|temp|gpu|uptime|load average|services? failed|failed services?|ports?|containers?|docker)\b/i
 const gb = (b: number): string => `${(b / 1e9).toFixed(1)} GB`
@@ -26,5 +26,5 @@ export function reportOf(s: HealthSnapshot): string {
 /** The laptop tool of the agents: a question about the laptop is answered from a live reading, not from a model. */
 export async function laptopAnswer(question: string): Promise<{ text: string; call: string } | null> {
   if (!ASKS.test(question)) return null
-  try { return { text: reportOf(await readHealth()), call: 'laptop health (live reading of /proc, /sys and the Linux tools found here)' } } catch { return null }
+  try { return { text: reportOf(await readLaptopHealth()), call: 'laptop health (live reading of this computer, on Linux, macOS or Windows)' } } catch { return null }
 }

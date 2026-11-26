@@ -13,7 +13,8 @@ export const COMPUTER_GROUPS: readonly ComputerGroup[] = [
     items: [
       { id: 'computer-overview', title: 'Overview', icon: '📊', key: 'c:page:computer-overview' },
       { id: 'system-health', title: 'System health', icon: '🩺', key: 'c:preset:system-health', embed: true },
-      { id: 'computer-storage', title: 'Space & Disk', icon: '💾', key: 'smart:computer-storage' }
+      { id: 'computer-storage', title: 'Space & Disk', icon: '💾', key: 'smart:computer-storage' },
+      { id: 'computer-toolkit', title: 'Toolkit', icon: '🧰', key: 'c:page:computer-toolkit' }
     ]
   },
   {

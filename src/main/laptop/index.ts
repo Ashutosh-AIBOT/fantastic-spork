@@ -3,9 +3,8 @@ import { handleInvoke } from '../ipc/handle'
 import { detectAgents, setAgent } from './agents'
 import { log } from '../logging'
 import { startHealthServer } from './health-server'
-import { readHealth } from './health'
+import { getHost, readLaptopHealth, readLaptopSecurity } from './platform'
 import { cleanSafeCaches, readStorageAnalysis } from './storage'
-import { readSecurityReport } from './security'
 import { analyzeLaptopWithNim } from './ai-analyze'
 import { runMalwareScan } from '../../../security-scanner/core/runner'
 import { updateIocFeeds } from '../../../security-scanner/core/ioc-feeds'
@@ -28,11 +27,13 @@ import { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgen
 import type { CardControl } from '../card-control'
 import type { McpRoute } from './health-server'
 import { registerProtectionIpc } from './protection-ipc'
+import { readToolkit } from '../../../security-scanner/tools/detect'
 
 export { laptopAnswer } from './answer'
 export { smartCardContext, smartCardReply } from './card-chat'
 export { XOMNI_MISSION } from './mission'
 export { readHealth } from './health'
+export { getHost, readLaptopHealth, readLaptopSecurity } from './platform'
 export { laptopControlDeps } from './control-deps'
 export type { McpRoute } from './health-server'
 export { runMorningCatchUpIfMissing, runMorningRoutine } from './morning-routine'
@@ -45,15 +46,16 @@ export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgen
 export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { control: CardControl; mcpRoute: McpRoute }): void {
   startHealthServer(card?.mcpRoute)
   registerProtectionIpc()
+  handleInvoke(IpcChannels.LaptopToolkit, async (force?: boolean) => { try { return { ok: true as const, value: await readToolkit(await getHost(), undefined, { force: Boolean(force) }) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (card) {
     const { control } = card
     handleInvoke(IpcChannels.CardControlTools, async () => ({ ok: true as const, value: control.list() }))
     handleInvoke(IpcChannels.CardControlApprovals, async () => ({ ok: true as const, value: control.approvals() }))
     handleInvoke(IpcChannels.CardControlDecide, async (req: { approvalId: string; approved: boolean }) => { try { return { ok: true as const, value: await control.decide(String(req?.approvalId), req?.approved === true) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   }
-  handleInvoke(IpcChannels.LaptopStatus, async () => { try { const [health, agents] = await Promise.all([readHealth(), detectAgents()]); return { ok: true as const, value: { health, agents } } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.LaptopStatus, async () => { try { const [health, agents, host] = await Promise.all([readLaptopHealth(), detectAgents(), getHost()]); return { ok: true as const, value: { health, agents, host } } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopStorage, async (force?: boolean) => { try { return { ok: true as const, value: await readStorageAnalysis(Boolean(force)) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
-  handleInvoke(IpcChannels.LaptopSecurity, async () => { try { return { ok: true as const, value: await readSecurityReport() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.LaptopSecurity, async () => { try { return { ok: true as const, value: await readLaptopSecurity() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopMalwareScan, async (req: { mode: MalwareScanMode; targetPath?: string }) => { try { return { ok: true as const, value: await runMalwareScan(req) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopMalwareCategories, async () => { try { return { ok: true as const, value: await getTaxonomyWithToolStatus() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopMalwareCategoryScan, async (req: { categoryId: string; targetPath?: string }) => { try { return { ok: true as const, value: await runCategoryScan(req) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
@@ -76,7 +78,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   handleInvoke(IpcChannels.LaptopMorningTimerInstall, async () => { try { return { ok: true as const, value: await installMorningTimer() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopInfectedBranches, async () => { try { return { ok: true as const, value: await inspectInfectedBranches() } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopCleanCache, async (targetIds?: string[]) => { try { return { ok: true as const, value: await cleanSafeCaches(targetIds) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
-  handleInvoke(IpcChannels.LaptopAnalyze, async (kind: 'storage' | 'security') => { try { const data = kind === 'storage' ? await readStorageAnalysis() : await readSecurityReport(); return { ok: true as const, value: await analyzeLaptopWithNim(kind, data) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.LaptopAnalyze, async (kind: 'storage' | 'security') => { try { const data = kind === 'storage' ? await readStorageAnalysis() : await readLaptopSecurity(); return { ok: true as const, value: await analyzeLaptopWithNim(kind, data) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeStatus, async (personId?: string) => { try { return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSet, async (p: { agent: 'hermes' | 'openclaw'; connected: boolean; personId?: string }) => { try { return { ok: true as const, value: await setAgentBridge(p.agent, p.connected, p.personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSync, async (personId?: string) => { try { await syncProfileToAgents(personId); return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })

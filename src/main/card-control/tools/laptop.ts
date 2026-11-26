@@ -8,6 +8,16 @@ const CACHE_IDS = ['thumbnails', 'npm-cache', 'pip-cache', 'yarn-cache', 'playwr
 export function laptopTools(d: CardControlDeps): CardTool[] {
   return [
     {
+      name: 'get_host_info', title: 'Which computer is this', tier: 'read',
+      description: 'The OS (Linux distro, macOS or Windows), version, CPU architecture, package managers found and which one install hints use, and whether the app runs as admin.',
+      input: none, run: () => d.laptop.host()
+    },
+    {
+      name: 'list_toolkit', title: 'List the security and health tools', tier: 'read',
+      description: 'Every scanner and health tool for this OS: installed or not, version, which threat categories it covers, the exact install command for this computer, and whether it sends data out. Installing is up to the person.',
+      input: { type: 'object', properties: { force: { type: 'boolean' } } }, run: (a) => d.laptop.toolkit(a.force === true)
+    },
+    {
       name: 'get_laptop_health', title: 'Read laptop health', tier: 'read',
       description: 'Live CPU, memory, swap, temperatures, disks, battery, GPU, busiest programs, failed services and listening ports.',
       input: none, run: () => d.laptop.health()

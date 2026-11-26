@@ -55,6 +55,7 @@ export const collectionsApi: CollectionsApi = {
   trashList: () => ipcRenderer.invoke(IpcChannels.TrashList),
   trashRestore: (id) => ipcRenderer.invoke(IpcChannels.TrashRestore, id),
   trashPurge: (ids) => ipcRenderer.invoke(IpcChannels.TrashPurge, ids),
+  laptopToolkit: (force) => ipcRenderer.invoke(IpcChannels.LaptopToolkit, force),
   laptopAnalyze: (kind) => ipcRenderer.invoke(IpcChannels.LaptopAnalyze, kind),
   agentBridgeStatus: (personId) => ipcRenderer.invoke(IpcChannels.AgentBridgeStatus, personId),
   agentBridgeSet: (agent, connected, personId) => ipcRenderer.invoke(IpcChannels.AgentBridgeSet, { agent, connected, personId }),
