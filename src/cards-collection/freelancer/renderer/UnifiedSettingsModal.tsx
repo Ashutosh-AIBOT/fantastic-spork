@@ -1,22 +1,10 @@
-import { DomainScrapersTab } from './settings/global/DomainScrapersTab'
-import { CardDefaultsTab } from './settings/global/CardDefaultsTab'
-import { BaseCardsSettingsPanel } from './settings/global/BaseCardsSettingsPanel'
 import React from 'react'
 import { DeleteConfirmNoticeModal } from './DeleteConfirmNoticeModal'
-import { LogsObservabilityTab } from './LogsObservabilityTab'
-import { ScrapeLogsTab } from './ScrapeLogsTab'
-import { GlobalActivity } from './GlobalActivity'
 import { type SettingsTabKey } from './global-settings-nav'
 export type { SettingsTabKey }
 
 import { useSettingsState, type UnifiedSettingsModalProps } from './settings/global/use-settings-state'
-import { GeneralTab } from './settings/global/GeneralTab'
-import { DashboardPrefsTab } from './settings/global/DashboardPrefsTab'
-import { AdvanceTab } from './settings/global/AdvanceTab'
-import { SidebarTab } from './settings/global/SidebarTab'
-import { AiTab } from './settings/global/AiTab'
-import { AccountsTab } from './settings/global/AccountsTab'
-import { MaintenanceTab } from './settings/global/MaintenanceTab'
+import { UnifiedSettingsBody } from './settings/global/UnifiedSettingsBody'
 
 export type { UnifiedSettingsModalProps }
 
@@ -207,39 +195,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
           </aside>
 
           {/* Right Content Pane */}
-          <main
-            style={{
-              flex: 1,
-              overflowY: 'auto',
-              padding: '24px 32px',
-              background: 'var(--bg-page)'
-            }}
-          >
-            {/* TAB: GENERAL / PREFERENCES */}
-            {activeTab === 'general' && <GeneralTab c={c} />}
-
-            {activeTab === 'dashboard' && <DashboardPrefsTab c={c} />}
-
-            {activeTab === 'advance' && <AdvanceTab c={c} />}
-            {activeTab === 'card-defaults' && <CardDefaultsTab c={c} />}
-            {activeTab === 'base-cards' && <BaseCardsSettingsPanel />}
-            {activeTab === 'domain-scrapers' && <DomainScrapersTab />}
-
-            {activeTab === 'sidebar' && <SidebarTab c={c} />}
-
-            {activeTab === 'ai' && <AiTab c={c} />}
-
-
-            {/* TAB: ACCOUNTS & WORKSPACES */}
-            {activeTab === 'accounts' && <AccountsTab c={c} />}
-
-            {/* TAB: SYSTEM & MAINTENANCE */}
-            {activeTab === 'maintenance' && <MaintenanceTab c={c} />}
-
-            {activeTab === 'logs' && <LogsObservabilityTab />}
-            {activeTab === 'activity' && <GlobalActivity />}
-            {activeTab === 'scrape-logs' && <ScrapeLogsTab />}
-          </main>
+          <UnifiedSettingsBody activeTab={activeTab} c={c} />
         </div>
       </div>
 

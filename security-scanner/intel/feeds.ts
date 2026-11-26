@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { atomicWriteFileSync } from '../../src/main/storage/atomic-write'
@@ -146,26 +146,20 @@ export async function updateIntelFeed(opts: {
   const feedDir = join(intelRoot, opts.spec.id)
   const currentDir = join(feedDir, 'current')
   const prevDir = join(feedDir, 'previous')
-  const stagingDir = join(feedDir, 'staging')
 
-  rmSync(stagingDir, { recursive: true, force: true })
-  mkdirSync(stagingDir, { recursive: true, mode: 0o700 })
-  atomicWriteFileSync(join(stagingDir, 'payload.txt'), body, { mode: 0o600 })
+  if (existsSync(currentDir)) {
+    mkdirSync(prevDir, { recursive: true, mode: 0o700 })
+    cpSync(currentDir, prevDir, { recursive: true, force: true })
+  }
+  mkdirSync(currentDir, { recursive: true, mode: 0o700 })
+  atomicWriteFileSync(join(currentDir, 'payload.txt'), body, { mode: 0o600 })
   const meta: FeedMeta = {
     id: opts.spec.id,
     updatedAt: (opts.now ?? (() => new Date()))().toISOString(),
     sha256: digest,
     bytes: byteLen
   }
-  atomicWriteFileSync(join(stagingDir, 'meta.json'), JSON.stringify(meta, null, 2), { mode: 0o600 })
-
-  if (existsSync(currentDir)) {
-    rmSync(prevDir, { recursive: true, force: true })
-    cpSync(currentDir, prevDir, { recursive: true })
-  }
-  rmSync(currentDir, { recursive: true, force: true })
-  cpSync(stagingDir, currentDir, { recursive: true })
-  rmSync(stagingDir, { recursive: true, force: true })
+  atomicWriteFileSync(join(currentDir, 'meta.json'), JSON.stringify(meta, null, 2), { mode: 0o600 })
 
   return { id: opts.spec.id, ok: true, rolledBack: false }
 }
