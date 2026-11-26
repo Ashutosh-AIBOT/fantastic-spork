@@ -1,5 +1,5 @@
 import { getVaultOverride, type EncryptedVault } from './monitor-vault'
-import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
+import { migrateCardLevelRecord, stampKnownLevel } from '../../shared/card-level-migrate'
 import { registerCardSession, loadCardSessionRegistrySync } from '../profiles/card-session-registry'
 import { readFile } from 'node:fs/promises'
 import { atomicWriteFile } from '../storage/atomic-write'
@@ -322,7 +322,7 @@ export class MonitorStore {
     }
     data.channelOwners = nextOwners
     if (!existing && project.companyId && !project.sessionScheme) project.sessionScheme = 'v2'
-    data.projects.push(project)
+    data.projects.push(project = stampKnownLevel(project, project.cardType === 'smart_ai' ? 'L11' : 'L12'))
     this.sqliteStore.upsertCard(project)
     await this.write(data)
     registerCardSession(project)

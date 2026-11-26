@@ -5,7 +5,7 @@ import { app } from 'electron'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { CompanySqliteStore } from '../storage/company-sqlite-store'
 import { createFromLevelBase } from '../../shared/card-levels'
-import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
+import { migrateCardLevelRecord, stampKnownLevel } from '../../shared/card-level-migrate'
 import type { Company, UpdateCompanyPayload } from '../../shared/company-contract'
 
 export interface CompanyStoreOptions {
@@ -60,7 +60,8 @@ export class CompanyStore {
     return this.loading
   }
 
-  protected async save(companies: Company[]): Promise<void> {
+  protected async save(input: Company[]): Promise<void> {
+    const companies = input.map((c) => stampKnownLevel(c, 'L9'))
     this.cache = companies
     this.sqliteStore.upsertCompaniesBatch(companies)
     const payload: CompaniesFile = {

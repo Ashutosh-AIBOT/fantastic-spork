@@ -58,3 +58,15 @@ export function migrateCardLevelRecord<T extends Record<string, unknown>>(
       : {}
   return { ...record, level, baseId, customFields }
 }
+
+/**
+ * Write-time guard for every store: a record without a level gets its store's level (it was created there),
+ * a record with an unknown level ("L13", "x") is refused. Nothing level-less or wrong-level reaches disk.
+ */
+export function stampKnownLevel<T extends object>(record: T, defaultLevel: CardLevelId): T & { level: CardLevelId; baseId: CardLevelId; customFields: Record<string, string> } {
+  const raw = (record as { level?: unknown }).level
+  if (raw !== undefined && raw !== null && raw !== '') assertKnownLevel({ level: String(raw) })
+  const stamped = migrateCardLevelRecord(record as unknown as Record<string, unknown>, defaultLevel) as unknown as T & { level: CardLevelId; baseId: CardLevelId; customFields: Record<string, string> }
+  assertKnownLevel(stamped)
+  return stamped
+}

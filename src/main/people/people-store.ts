@@ -4,7 +4,7 @@ import { promises as fs } from 'node:fs'
 import { dirname } from 'node:path'
 import { lifeOf } from '../../shared/cosmos'
 import { createFromLevelBase } from '../../shared/card-levels'
-import { migrateCardLevelRecord } from '../../shared/card-level-migrate'
+import { migrateCardLevelRecord, stampKnownLevel } from '../../shared/card-level-migrate'
 import type { Person, PeopleState } from '../../shared/ipc-contract'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { SEED_PEOPLE } from '../../shared/persons'
@@ -50,6 +50,7 @@ export class PeopleStore {
 
   private async save(state: Stored): Promise<PeopleState> {
     await fs.mkdir(dirname(this.filePath), { recursive: true })
+    state = { ...state, people: state.people.map((p) => stampKnownLevel(p, 'L8')) }
     await atomicWriteFile(this.filePath, JSON.stringify(state, null, 2))
     this.cache = state; this.syncPerson(state)
     return this.view(state)
