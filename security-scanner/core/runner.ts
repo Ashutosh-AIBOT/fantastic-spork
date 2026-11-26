@@ -1,25 +1,18 @@
-import { AsyncLocalStorage } from 'node:async_hooks'
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import type { MalwareFinding, MalwareFindingLevel, MalwareScanMode, MalwareScanReport } from '../../src/shared/laptop'
+import { buildLowPriorityCommand, governor } from './governor'
 import { getDefaultIocFilePath } from './ioc-feeds'
 import { classifyFindingCategory, isBenignAllowlisted } from './taxonomy'
 
 const execFileAsync = promisify(execFile)
 
-let heavyJobTail: Promise<unknown> = Promise.resolve()
-const heavyJobContext = new AsyncLocalStorage<boolean>()
-
 /** Global single-lane mutex (concurrency = 1, reentrant within the same async chain) so heavy scans never compete for RAM or disk I/O. */
 export function runWithHeavyJobMutex<T>(fn: () => Promise<T>): Promise<T> {
-  if (heavyJobContext.getStore()) return fn()
-  const run = (): Promise<T> => heavyJobContext.run(true, fn)
-  const next = heavyJobTail.then(run, run)
-  heavyJobTail = next.catch(() => undefined)
-  return next
+  return governor.runHeavy('full', () => fn())
 }
 
 export function readMemAvailableMiB(meminfoPath = '/proc/meminfo'): number | null {
@@ -39,7 +32,8 @@ export const isEmergencyOom = (memAvailableMiB: number | null): boolean =>
   memAvailableMiB !== null && memAvailableMiB < 512
 
 export function buildNiceIoniceCommand(cmd: string, args: string[]): { bin: string; args: string[] } {
-  return { bin: 'nice', args: ['-n', '19', 'ionice', '-c', '3', cmd, ...args] }
+  const res = buildLowPriorityCommand(cmd, args)
+  return { bin: res.bin, args: res.args }
 }
 
 export function resolvePolinriderScript(): string {
