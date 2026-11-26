@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { HERMES_ITEM, OPENCLAW_ITEM, PAPERCLIP_ITEM } from '../../../../shared/base-app-presets'
+import { CardLiveWebEmbed } from '../../../../cards-collection/freelancer/renderer'
 
 const AGENT_PRESETS = {
   hermes: HERMES_ITEM,
@@ -9,7 +10,7 @@ const AGENT_PRESETS = {
 
 export type LiveAgentKind = keyof typeof AGENT_PRESETS
 
-/** Renders the real live Hermes (9119), Paperclip (3100), or OpenClaw (18789) web UI in an isolated Electron webview tab. */
+/** Renders the real live Hermes (9119), Paperclip (3100), or OpenClaw (18789) web UI in an isolated Electron WebContentsView (same engine as Profile Home L11 and Project Cards L12). */
 export function LiveAgentTabView({
   agent,
   cardId,
@@ -20,14 +21,11 @@ export function LiveAgentTabView({
   entityName: string
 }): React.JSX.Element {
   const preset = AGENT_PRESETS[agent]
-  const webviewRef = useRef<HTMLElement & { reload?: () => void }>(null)
-  const [loadError, setLoadError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
 
   const handleReload = (): void => {
-    setLoadError(null)
-    if (webviewRef.current && typeof webviewRef.current.reload === 'function') {
-      webviewRef.current.reload()
+    if (window.api?.profiles?.reloadCardEmbed) {
+      void window.api.profiles.reloadCardEmbed()
     } else {
       setReloadKey((k) => k + 1)
     }
@@ -80,39 +78,14 @@ export function LiveAgentTabView({
         </button>
       </div>
 
-      {loadError ? (
-        <div
-          data-testid={`live-agent-offline-${agent}`}
-          style={{
-            margin: 18,
-            padding: 16,
-            borderRadius: 12,
-            border: '1px solid rgba(245, 158, 11, 0.35)',
-            background: 'rgba(245, 158, 11, 0.08)',
-            color: '#fde68a',
-            fontSize: 13,
-            display: 'grid',
-            gap: 6
-          }}
-        >
-          <strong>{preset.icon} {preset.name} is not reachable at {preset.url}</strong>
-          <span style={{ color: '#cbd5e1', fontSize: 12 }}>
-            Start your local {preset.name} service on port {new URL(preset.url ?? 'http://127.0.0.1/').port} and click <strong>↻ Reload</strong>. ({loadError})
-          </span>
-        </div>
-      ) : null}
-
       <div style={{ flex: '1 1 0%', minHeight: 0, position: 'relative', display: 'flex' }}>
-        {React.createElement('webview', {
-          key: `${agent}:${cardId}:${reloadKey}`,
-          ref: webviewRef,
-          src: preset.url,
-          partition: `persist:card-${cardId}`,
-          style: { width: '100%', height: '100%', border: 'none', background: '#0b0f19' },
-          onDidFailLoad: (e: { errorDescription?: string }) => {
-            setLoadError(e?.errorDescription || 'Connection refused')
-          }
-        })}
+        <CardLiveWebEmbed
+          key={`${agent}:${cardId}:${reloadKey}`}
+          projectId={cardId}
+          profileId="default"
+          linkId={agent}
+          url={preset.url ?? ''}
+        />
       </div>
     </section>
   )

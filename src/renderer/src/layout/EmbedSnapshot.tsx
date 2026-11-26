@@ -13,8 +13,9 @@ export function EmbedSnapshot(): React.JSX.Element | null {
   const basicActiveTab = useDashboardStore((s) => s.basicActiveTab)
   const cosmicSelectedCardId = useDashboardStore((s) => s.cosmicSelectedCardId)
   const hasSpecialCard = useSpecialCardUi((s) => s.activeKind !== null)
+  const specialTab = useSpecialCardUi((s) => s.activeTab)
   useEffect(() => window.api?.collections?.onEmbedSnapshot?.(setSnap), [])
-  useEffect(() => { setSnap(null) }, [basicActiveTab, cosmicSelectedCardId, hasSpecialCard])
+  useEffect(() => { setSnap(null) }, [basicActiveTab, cosmicSelectedCardId, hasSpecialCard, specialTab])
   if (!snap) return null
   const { x, y, width, height } = snap.bounds
   return <img alt="" aria-hidden data-testid="embed-snapshot" data-embed-ignore src={`data:image/jpeg;base64,${snap.image}`} style={{ position: 'fixed', left: x, top: y, width, height, objectFit: 'fill', zIndex: 5, pointerEvents: 'none' }} />

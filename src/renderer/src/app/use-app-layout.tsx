@@ -23,6 +23,9 @@ export function isCardEmbedTab(tab: string | null | undefined): boolean {
 export function useAppLayout(a: AppStateA) {
   const createCardOpen = useCreateCardUi((s) => s.type !== null)
   const hasSpecialCard = useSpecialCardUi((s) => s.activeKind !== null)
+  const specialTab = useSpecialCardUi((s) => s.activeTab)
+  const isSpecialEmbedTab =
+    hasSpecialCard && (specialTab === 'hermes' || specialTab === 'paperclip' || specialTab === 'openclaw')
   const { profiles, activeProfileId, activeAppId, email, setEmail, localAuthPhase, setLocalAuthPhase, setStatusLine, cmdkOpen, setCmdkOpen, showObserverView, setShowObserverView, sidebarDeleteTarget, unifiedSettingsOpen, setUnifiedSettingsOpen, setUnifiedSettingsTab, platformSettings, newProfileModalOpen, setNewProfileModalOpen, setInitialNewProfileEmail, accountsModalOpen, activeCustomLinkId, setActiveCustomLinkId, controlModalSource, setControlModalSource, settings, setSettings, locked, adminAuthenticated, showOnboarding, splitSecondary, companies, setCompanies, activeCompany, setActiveCompany, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, showDashboardSettingsHub, showAgentPromptHub, showAgentWorkingHub, tabObservabilityOpen, activeHub, setActiveHub, apiDrawerState, lastAppByProfile, sidebarCollapsedRef, toastTimerRef, showToast, setToast, browserAuthBusy, snapshot, basicActiveTab, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject } = a
   const {
     setSidebarCollapsed,
@@ -148,7 +151,7 @@ export function useAppLayout(a: AppStateA) {
     links: profiles.find((p) => p.id === activeProfileId)?.customLinks })
 
   const showEmbed = Boolean(
-    !hasSpecialCard &&
+    (!hasSpecialCard || isSpecialEmbedTab) &&
     !showObserverView &&
     !showDashboard &&
     !showCosmicCard &&
@@ -192,7 +195,7 @@ export function useAppLayout(a: AppStateA) {
     } else {
       const shouldBeVisible = Boolean(
         adminAuthenticated &&
-        !hasSpecialCard &&
+        (!hasSpecialCard || isSpecialEmbedTab) &&
         !isNewTab &&
         !showObserverView &&
         !showCosmicCard &&
@@ -202,14 +205,15 @@ export function useAppLayout(a: AppStateA) {
         !showDashboard &&
         !browserAuthBusy &&
         !locked &&
-        ((topbarMode === 'browser' && activeCustomLinkId) ||
-         (topbarMode === 'card' && isCardEmbedTab(basicActiveTab)))
+        (isSpecialEmbedTab ||
+          (topbarMode === 'browser' && activeCustomLinkId) ||
+          (topbarMode === 'card' && isCardEmbedTab(basicActiveTab)))
       )
       if (shouldBeVisible) {
         void window.api?.profiles?.setEmbedVisible?.(true)
       } else {
         void window.api?.profiles?.setEmbedVisible?.(false)
-        if (topbarMode === 'card' && (!isCardEmbedTab(basicActiveTab) || hasSpecialCard || showDashboard)) {
+        if (topbarMode === 'card' && (!isCardEmbedTab(basicActiveTab) || (hasSpecialCard && !isSpecialEmbedTab) || showDashboard)) {
           void window.api?.profiles?.clearCardSlackEmbed?.()
         }
       }
@@ -218,6 +222,7 @@ export function useAppLayout(a: AppStateA) {
     isAnyOverlayModalOpen,
     adminAuthenticated,
     hasSpecialCard,
+    isSpecialEmbedTab,
     isNewTab,
     showObserverView,
     showCosmicCard,
