@@ -27,7 +27,7 @@ import type {
 import type { SystemTree, SystemUserId } from '../../system'
 import type { ApprovalsState, CardToolInfo, DecidedApproval, ProtectedItemView, TrashItemView } from '../../card-control'
 import type { ToolkitReport } from '../../toolkit'
-import type { ActivityEvent, ActivityQuery, CardActivitySummary } from '../../card-activity'
+import type { ActivityEvent, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../card-activity'
 import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
@@ -115,6 +115,8 @@ export interface CollectionsApi {
   activityAppend: (batch: ActivityEvent[]) => Promise<CollectionsResult<number>>
   activityRead: (q: ActivityQuery) => Promise<CollectionsResult<ActivityEvent[]>>
   activityCards: () => Promise<CollectionsResult<CardActivitySummary[]>>
+  activityCombined: (q: CombinedActivityQuery) => Promise<CollectionsResult<ActivityEvent[]>>
+  activityExport: (q: CombinedActivityQuery, format: 'jsonl' | 'csv') => Promise<CollectionsResult<string>>
   laptopAnalyze: (kind: 'storage' | 'security') => Promise<CollectionsResult<string>>
   /** A2A bridge connection and sync status with Hermes and OpenClaw. */
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>

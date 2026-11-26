@@ -1,11 +1,14 @@
 import { join } from 'node:path'
-import type { ActivityQuery } from '../../shared/card-activity'
+import type { ActivityQuery, CombinedActivityQuery } from '../../shared/card-activity'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
+import { exportCombined, readCombined } from './query'
 import { CardActivityStore } from './store'
 
 export { CardActivityStore, cardFolder, cleanEvent } from './store'
+export { exportCombined, readCombined } from './query'
+export { logAgentChatActivity } from './agent-log'
 
 let store: CardActivityStore | null = null
 let purgeTimer: ReturnType<typeof setInterval> | null = null
@@ -28,7 +31,8 @@ const LEVEL_OF_ID = (id: string): string => {
  * card work sit next to what the person did. Files older than 30 days are deleted at start and every day.
  */
 export function registerCardActivity(userData: string): CardActivityStore {
-  store ??= new CardActivityStore(join(userData, 'card-activity'))
+  const activityRoot = join(userData, 'card-activity')
+  store ??= new CardActivityStore(activityRoot)
   const s = store
   try { s.purge() } catch (e) { log.warn('card activity purge failed', { error: String(e) }) }
   if (!purgeTimer) { purgeTimer = setInterval(() => { try { s.purge() } catch { /* next day */ } }, 24 * 60 * 60 * 1000); purgeTimer.unref?.() }
@@ -39,5 +43,7 @@ export function registerCardActivity(userData: string): CardActivityStore {
   handleInvoke(IpcChannels.ActivityAppend, async (batch: unknown) => ({ ok: true as const, value: Array.isArray(batch) ? s.append(batch) : 0 }))
   handleInvoke(IpcChannels.ActivityRead, async (q: ActivityQuery) => { try { return { ok: true as const, value: s.read({ cardId: String(q?.cardId ?? ''), ...(q?.day ? { day: String(q.day) } : {}), ...(Array.isArray(q?.kinds) ? { kinds: q.kinds } : {}), limit: Math.min(Number(q?.limit) || 500, 5000) }) } } catch (e) { return { ok: false as const, error: String(e) } } })
   handleInvoke(IpcChannels.ActivityCards, async () => { try { return { ok: true as const, value: s.cards() } } catch (e) { return { ok: false as const, error: String(e) } } })
+  handleInvoke(IpcChannels.ActivityCombined, async (q: CombinedActivityQuery) => { try { return { ok: true as const, value: readCombined(s.dir, q ?? {}) } } catch (e) { return { ok: false as const, error: String(e) } } })
+  handleInvoke(IpcChannels.ActivityExport, async (p: { query?: CombinedActivityQuery; format?: 'jsonl' | 'csv' }) => { try { return { ok: true as const, value: exportCombined(s.dir, p?.query ?? {}, p?.format === 'csv' ? 'csv' : 'jsonl') } } catch (e) { return { ok: false as const, error: String(e) } } })
   return s
 }

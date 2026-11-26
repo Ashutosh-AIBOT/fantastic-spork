@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { smartCardContext, smartCardReply } from '../laptop'
+import { logAgentChatActivity } from '../card-activity'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type {
@@ -365,7 +366,7 @@ export class ProjectChatService {
       }
 
       const smartReply = project?.cardType === 'smart_ai' ? await smartCardReply(question) : null // a Profile Home card answers laptop questions from a live reading, like its other Xomni
-      if (smartReply) { await this.appendMessage(projectId, { role: 'assistant', content: smartReply, atIso: new Date().toISOString() }, channelId, sourceId); sink.chunk({ projectId, runId, chunk: smartReply }); sink.done({ projectId, runId, content: smartReply, sources: [], stopped: false }); return }
+      if (smartReply) { await this.appendMessage(projectId, { role: 'assistant', content: smartReply, atIso: new Date().toISOString() }, channelId, sourceId); logAgentChatActivity({ cardId: projectId, level: 'L11', question, answer: smartReply }); sink.chunk({ projectId, runId, chunk: smartReply }); sink.done({ projectId, runId, content: smartReply, sources: [], stopped: false }); return }
       const last = history.at(-1)
       const contextHistory =
         retry && last?.role === 'user' && last.content === question ? history.slice(0, -1) : history
@@ -519,17 +520,8 @@ export class ProjectChatService {
 
       const sources =
         content === PROJECT_CHAT_NO_ANSWER ? [] : resolveSourceRefs(finished.ids, built.refs)
-      await this.appendMessage(
-        projectId,
-        {
-          role: 'assistant',
-          content,
-          atIso: new Date().toISOString(),
-          sources
-        },
-        channelId,
-        sourceId
-      )
+      await this.appendMessage(projectId, { role: 'assistant', content, atIso: new Date().toISOString(), sources }, channelId, sourceId)
+      logAgentChatActivity({ cardId: projectId, level: project?.cardType === 'smart_ai' ? 'L11' : 'L12', question, answer: content })
       sink.done({ projectId, runId, content, sources, stopped: false })
     } catch (err) {
       const mapped = mapChatError(err)

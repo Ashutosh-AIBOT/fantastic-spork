@@ -26,3 +26,12 @@ export interface ActivityEvent {
 export interface CardActivitySummary { cardId: string; days: string[]; lastAt: number | null; events: number }
 
 export interface ActivityQuery { cardId: string; day?: string; kinds?: ActivityKind[]; limit?: number }
+
+export interface CombinedActivityQuery {
+  cardIds?: string[]
+  levels?: Array<CardLevelId | 'app'>
+  from?: string
+  to?: string
+  kinds?: ActivityKind[]
+  limit?: number
+}

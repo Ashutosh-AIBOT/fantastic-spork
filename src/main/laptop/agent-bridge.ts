@@ -4,6 +4,9 @@ import { join } from 'node:path'
 import type { AgentBridgeStatus } from '../../shared/laptop'
 import { ASHUTOSH_ID } from '../../voidsplan'
 import { getPersonBrief, getPersonDataStore } from '../people'
+import { logAgentChatActivity } from '../card-activity'
+import { profileHomeCardId } from '../../shared/profile-home'
+import { resolvePersonSlug } from '../../shared/person-cards'
 import { out, parsePorts } from './health'
 import { atomicWriteFile } from '../storage/atomic-write'
 
@@ -92,6 +95,13 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes', message: str
       await store.addEntry(personId, { kind: 'checkin', data: { note: `[Chat with ${engine}] ${message} -> ${reply.slice(0, 100)}` } })
     }
   } catch { /* chat history best effort */ }
+
+  logAgentChatActivity({
+    cardId: profileHomeCardId(resolvePersonSlug(personId)),
+    level: 'L11',
+    question: `[${engine}] ${message}`,
+    answer: reply
+  })
 
   return reply
 }

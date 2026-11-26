@@ -176,5 +176,6 @@ describe('activity tools', () => {
     expect(await c.call('read_card_activity', { cardId: 'vp-thiago-card-content-1' }, ASH)).toMatchObject({ status: 'error', error: 'No such card on this profile.' })
     expect(await c.call('read_card_activity', { cardId: 'L1:the-void' }, THIAGO)).toMatchObject({ status: 'error' })
     expect(await c.call('read_card_activity', { cardId: 'vp-ashutosh-card-freelance-1', day: '26-11-2026' }, ASH)).toMatchObject({ status: 'error' })
+    expect(await c.call('read_activity_combined', { cardIds: ['vp-thiago-card-content-1'] }, ASH)).toMatchObject({ status: 'error', error: 'One or more requested cards are not on this profile.' })
   })
 })

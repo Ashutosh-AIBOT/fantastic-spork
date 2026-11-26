@@ -1,4 +1,5 @@
 import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
+import { logAgentChatActivity } from '../card-activity'
 import { census, type CensusWorkspace } from './agent-census'
 import { laptopAnswer, XOMNI_MISSION } from '../laptop'
 import type { AgentMemory } from './agent-memory'
@@ -143,6 +144,18 @@ export function createAgentHub(deps: HubDeps) {
         if (req.scope === 'card' && !step.ok) return fail(step.answer)
         const value: AgentAnswer = { answer: step.answer, steps: [step], ai: Boolean(step.ai), question }
         value.traceId = mem.saveTrace(req.scope, id, question, step.answer, value); mem.prune()
+        const scopeLevel = req.scope === 'planet' ? 'L6' : req.scope === 'workspace' ? 'L9' : req.scope === 'profile' ? 'L10' : 'L12'
+        const parentCardId = req.scope === 'card' ? id : `${req.scope}:${id}`
+        logAgentChatActivity({ cardId: parentCardId, level: scopeLevel, question, answer: step.answer })
+        const logChildren = (children: AgentStep[] | undefined, parent: { cardId: string; level: typeof scopeLevel; label: string }): void => {
+          for (const ch of children ?? []) {
+            const chLevel = ch.scope === 'planet' ? 'L6' : ch.scope === 'workspace' ? 'L9' : ch.scope === 'profile' ? 'L10' : 'L12'
+            const chId = ch.scope === 'card' ? ch.id : `${ch.scope}:${ch.id}`
+            logAgentChatActivity({ cardId: chId, level: chLevel, question: ch.asked ?? question, answer: ch.answer, parentCard: parent })
+            logChildren(ch.children, { cardId: chId, level: chLevel, label: ch.name })
+          }
+        }
+        logChildren(step.children, { cardId: parentCardId, level: scopeLevel, label: step.name })
         return { ok: true, value }
       } catch (e) { return fail(e) }
     },

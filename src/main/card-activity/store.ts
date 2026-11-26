@@ -39,6 +39,7 @@ const dayOf = (t: number): string => new Date(t).toISOString().slice(0, 10)
  */
 export class CardActivityStore {
   constructor(private readonly root: string, private readonly opts: { maxDayBytes?: number; keepDays?: number; now?: () => number } = {}) {}
+  get dir(): string { return this.root }
   private get now(): number { return (this.opts.now ?? Date.now)() }
   private get cap(): number { return this.opts.maxDayBytes ?? 20 * 1024 * 1024 }
 

@@ -12,5 +12,7 @@ export const CardControlChannels = {
   LaptopToolkit: 'laptop:toolkit',
   ActivityAppend: 'activity:append',
   ActivityRead: 'activity:read',
-  ActivityCards: 'activity:cards'
+  ActivityCards: 'activity:cards',
+  ActivityCombined: 'activity:combined',
+  ActivityExport: 'activity:export'
 } as const

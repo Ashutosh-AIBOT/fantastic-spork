@@ -3,7 +3,7 @@ import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
 import { log } from '../logging'
 import { getPersonBrief, getPersonDataStore } from '../people'
-import { cardActivity } from '../card-activity'
+import { cardActivity, readCombined } from '../card-activity'
 import { buildCardControl } from './build'
 import type { CardControlDeps } from './deps'
 import type { AuditEntry, CardControl } from './registry'
@@ -34,7 +34,12 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
     brief: (id) => getPersonBrief(id),
     projects,
     logs: { recent: (f) => log.getRecent(f) },
-    activity: { read: (q) => cardActivity()?.read(q) ?? [], cards: () => cardActivity()?.cards() ?? [] },
+    activity: {
+      read: (q) => cardActivity()?.read(q) ?? [],
+      cards: () => cardActivity()?.cards() ?? [],
+      readCombined: (q) => (cardActivity() ? readCombined(cardActivity()!.dir, q) : []),
+      dir: cardActivity()?.dir
+    },
     ...laptopControlDeps()
   }, auditToCardLog)
 }

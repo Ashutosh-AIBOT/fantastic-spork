@@ -1,6 +1,6 @@
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import type { EntryKind, LogEntry, LogFilter, PersonData, PersonEntry } from '../../shared/ipc-contract'
-import type { ActivityEvent, ActivityQuery, CardActivitySummary } from '../../shared/card-activity'
+import type { ActivityEvent, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../shared/card-activity'
 import type { BackupCleanupRequest, DockerSandboxRunRequest, MalwareScanMode, WorkshopSyncMode } from '../../shared/laptop'
 
 /**
@@ -22,7 +22,7 @@ export interface CardControlDeps {
     remove: (projectId: string) => Promise<void>
   }
   logs: { recent: (filter: LogFilter) => LogEntry[] }
-  activity: { read: (q: ActivityQuery) => ActivityEvent[]; cards: () => CardActivitySummary[] }
+  activity: { read: (q: ActivityQuery) => ActivityEvent[]; cards: () => CardActivitySummary[]; readCombined?: (q: CombinedActivityQuery) => ActivityEvent[]; dir?: string }
   laptop: {
     host: () => Promise<unknown>
     toolkit: (force: boolean) => Promise<unknown>
