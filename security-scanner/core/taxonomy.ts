@@ -1,204 +1,28 @@
-export interface MalwareCategory {
-  id: string
-  num: number
-  title: string
-  threatLevel: 'Critical' | 'High' | 'Medium-High'
-  threatTypes: readonly string[]
-  tools: readonly string[]
-  agentEscalationTool: string
-}
+import { TAXONOMY_PART_1 } from './taxonomy/part1'
+import { TAXONOMY_PART_2 } from './taxonomy/part2'
+import { TAXONOMY_PART_3 } from './taxonomy/part3'
+import { TAXONOMY_PART_4 } from './taxonomy/part4'
+import type { MalwareCategory } from './taxonomy/types'
+
+export type { CategoryPlatform, CategoryScanMode, MalwareCategory } from './taxonomy/types'
 
 export const MALWARE_TAXONOMY: readonly MalwareCategory[] = [
-  {
-    id: 'supply-chain',
-    num: 1,
-    title: 'Supply-Chain & Package-Manager',
-    threatLevel: 'Critical',
-    threatTypes: [
-      'PolinRider',
-      'npm preinstall/postinstall worms',
-      'PyPI setup.py trojans',
-      'typosquatting',
-      'dependency confusion',
-      'compromised lockfiles',
-      'GitHub Action tag hijacking'
-    ],
-    tools: ['scan-mac-linux.sh', 'guarddog', 'osv-scanner', 'semgrep', 'trivy'],
-    agentEscalationTool: 'inspect_repo_supply_chain'
-  },
-  {
-    id: 'ide-workspace',
-    num: 2,
-    title: 'IDE, Workspace & Dev-Tool Trojans',
-    threatLevel: 'Critical',
-    threatTypes: [
-      '.vscode/tasks.json folderOpen',
-      'poisoned eslint config',
-      'poisoned vite/esbuild/tailwind config',
-      '200+ whitespace-padded payloads',
-      'fake font droppers (fa-solid-*.woff2)',
-      '.git/hooks backdoors'
-    ],
-    tools: ['scan-mac-linux.sh', 'semgrep', 'yara-forge'],
-    agentEscalationTool: 'inspect_ide_workspace'
-  },
-  {
-    id: 'ai-llm-mcp',
-    num: 3,
-    title: 'AI / LLM / MCP / Agent-Skill Threats',
-    threatLevel: 'Critical',
-    threatTypes: [
-      'malicious .pkl/.pt/.bin deserialization',
-      'poisoned SKILL.md prompt injection',
-      'malicious MCP tool handlers',
-      'RAG exfiltration',
-      '.env/API-key harvesters',
-      'rogue agent skill scripts'
-    ],
-    tools: ['modelscan', 'picklescan', 'fickling', 'SecureAI-Scan', 'skillscan-security', 'mcp-scan-action', 'gitleaks'],
-    agentEscalationTool: 'inspect_agent_and_mcp_config'
-  },
-  {
-    id: 'backdoors-c2',
-    num: 4,
-    title: 'Backdoors, Reverse Shells & C2 Implants',
-    threatLevel: 'Critical',
-    threatTypes: [
-      'bash reverse shells',
-      'python/node reverse shells',
-      'authorized_keys injection',
-      'webshells',
-      'bind shells',
-      'C2 beacons',
-      'covert SOCKS/Tor proxies'
-    ],
-    tools: ['ss', 'ps', 'signature-base', 'threatfox-ioc', 'osquery'],
-    agentEscalationTool: 'inspect_network_socket'
-  },
-  {
-    id: 'infostealers',
-    num: 5,
-    title: 'InfoStealers & Credential Harvesters',
-    threatLevel: 'Critical',
-    threatTypes: [
-      'browser cookie/session stealers',
-      'SSH/GPG key harvesters',
-      'cloud/GitHub token stealers',
-      'clipboard hijackers',
-      'X11/Wayland/evdev keyloggers',
-      '/tmp and ~/.npm staging archives'
-    ],
-    tools: ['scan-mac-linux.sh', 'gitleaks', 'trufflehog', 'yara', 'osquery'],
-    agentEscalationTool: 'run_secret_audit'
-  },
-  {
-    id: 'rootkits',
-    num: 6,
-    title: 'Rootkits & Kernel/Binary Tampering',
-    threatLevel: 'Critical',
-    threatTypes: [
-      'LD_PRELOAD userland rootkits',
-      'LKM/eBPF rootkits',
-      'trojanized /bin/* binaries',
-      'trojanized sshd',
-      'hidden processes/ports',
-      'PAM backdoors'
-    ],
-    tools: ['rkhunter', 'pacman -Qkk', 'osquery'],
-    agentEscalationTool: 'inspect_kernel_and_preload'
-  },
-  {
-    id: 'persistence',
-    num: 7,
-    title: 'Persistence & Auto-Start',
-    threatLevel: 'High',
-    threatTypes: [
-      'malicious systemd user/system units',
-      'cron/at jobs',
-      'XDG .desktop autostart',
-      '.bashrc/.zshrc injections',
-      'udev rules'
-    ],
-    tools: ['systemctl', 'crontab', 'lynis', 'osquery'],
-    agentEscalationTool: 'inspect_persistence_unit'
-  },
-  {
-    id: 'cryptominers',
-    num: 8,
-    title: 'Cryptominers & Resource Hijackers',
-    threatLevel: 'High',
-    threatTypes: [
-      'XMRig CPU miners',
-      'GPU miners',
-      'hidden container miners',
-      'Stratum ports (3333/4444/14444)',
-      'Wasm miners',
-      '[kworker] masquerading'
-    ],
-    tools: ['ps', 'nvidia-smi', 'ss', 'yara'],
-    agentEscalationTool: 'inspect_high_resource_proc'
-  },
-  {
-    id: 'ransomware-wipers',
-    num: 9,
-    title: 'Ransomware, Wipers & Sabotage',
-    threatLevel: 'Critical',
-    threatTypes: [
-      'mass encryption scripts',
-      'backup/shadow deletion',
-      'disk wipers',
-      'fork bombs',
-      'destructive rm -rf payloads'
-    ],
-    tools: ['signature-base', 'semgrep', 'clamav'],
-    agentEscalationTool: 'run_yara_or_clam_target'
-  },
-  {
-    id: 'container-escape',
-    num: 10,
-    title: 'Container & Docker Escape/Poisoning',
-    threatLevel: 'High',
-    threatTypes: [
-      'privileged containers',
-      'host-pid containers',
-      'docker.sock abuse',
-      'curl|bash Dockerfiles',
-      'trojanized base images'
-    ],
-    tools: ['trivy', 'docker ps'],
-    agentEscalationTool: 'inspect_container_posture'
-  },
-  {
-    id: 'network-dns',
-    num: 11,
-    title: 'Network & DNS Hijacking',
-    threatLevel: 'High',
-    threatTypes: [
-      '/etc/hosts poisoning',
-      'rogue proxy env vars',
-      'MITM tools',
-      'unauthorized SSH tunnels',
-      'disabled firewall'
-    ],
-    tools: ['firewalld', 'nft', 'ufw', 'ss', 'urlhaus'],
-    agentEscalationTool: 'inspect_network_socket'
-  },
-  {
-    id: 'obfuscated-corrupt',
-    num: 12,
-    title: 'Obfuscated, Packed & Corrupt Files',
-    threatLevel: 'Medium-High',
-    threatTypes: [
-      'high-entropy ELF packers',
-      'Base64/Hex/Eval JS/Python',
-      'zero-byte/corrupt binaries',
-      'polyglot font/image files',
-      'SUID/SGID anomalies'
-    ],
-    tools: ['file', 'entropy-scanner', 'pacman -Qkk', 'reversinglabs-yara-rules'],
-    agentEscalationTool: 'inspect_obfuscated_file'
-  }
+  ...TAXONOMY_PART_1,
+  ...TAXONOMY_PART_2,
+  ...TAXONOMY_PART_3,
+  ...TAXONOMY_PART_4
 ]
+
+const BY_ID_OR_ALIAS = new Map<string, MalwareCategory>()
+for (const cat of MALWARE_TAXONOMY) {
+  BY_ID_OR_ALIAS.set(cat.id, cat)
+  for (const alias of cat.aliases) BY_ID_OR_ALIAS.set(alias, cat)
+}
+
+/** Resolves either a v2 category ID or one of the legacy 12-category alias IDs. */
+export function resolveCategoryById(idOrAlias: string): MalwareCategory | undefined {
+  return BY_ID_OR_ALIAS.get(idOrAlias)
+}
 
 export interface BenignAllowlistEntry {
   id: string
@@ -237,16 +61,24 @@ export function totalThreatTypesCount(): number {
 
 export function classifyFindingCategory(text: string): MalwareCategory {
   const lower = text.toLowerCase()
-  if (/\.vscode|tasks\.json|eslint|vite\.config|woff2|\.git\/hooks/.test(lower)) return MALWARE_TAXONOMY[1]!
-  if (/\.pkl\b|\.pt\b|skill\.md|\bmcp\b|gitleaks|api[_-]?key|\.env\b/.test(lower)) return MALWARE_TAXONOMY[2]!
-  if (/reverse shell|authorized_keys|\bc2\b|\bbeacon|\bsocks5?\b|\btor\b/.test(lower)) return MALWARE_TAXONOMY[3]!
-  if (/cookie|keylogger|staging|clipboard|ssh\/id_/.test(lower)) return MALWARE_TAXONOMY[4]!
-  if (/ld_preload|rootkit|rkhunter|\bpam\b|pacman -qkk/.test(lower)) return MALWARE_TAXONOMY[5]!
-  if (/systemd|crontab|autostart|\.bashrc|\.zshrc|udev/.test(lower)) return MALWARE_TAXONOMY[6]!
-  if (/xmrig|\bminer\b|stratum|:(3333|4444|14444)\b/.test(lower)) return MALWARE_TAXONOMY[7]!
-  if (/ransom|wiper|fork bomb|clamav/.test(lower)) return MALWARE_TAXONOMY[8]!
-  if (/docker\.sock|privileged|container/.test(lower)) return MALWARE_TAXONOMY[9]!
-  if (/\/etc\/hosts|firewall|proxy|tunnel|urlhaus/.test(lower)) return MALWARE_TAXONOMY[10]!
-  if (/entropy|base64|suid|sgid|corrupt|polyglot/.test(lower)) return MALWARE_TAXONOMY[11]!
-  return MALWARE_TAXONOMY[0]!
+  if (/\.vscode|tasks\.json|eslint|vite\.config|woff2|\.git\/hooks/.test(lower)) return resolveCategoryById('ide-workspace-trojans')!
+  if (/\.pkl\b|\.pt\b|keras|safetensors|onnx/.test(lower)) return resolveCategoryById('ml-model-serialization')!
+  if (/github\/workflows|pull_request_target|\bci\/cd\b/.test(lower)) return resolveCategoryById('ci-cd-pipelines')!
+  if (/skill\.md|\bmcp\b|gitleaks|api[_-]?key|\.env\b/.test(lower)) return resolveCategoryById('ai-agent-threats')!
+  if (/reverse shell|authorized_keys|\bc2\b|\bbeacon|\bsocks5?\b|\btor\b/.test(lower)) return resolveCategoryById('network-c2-exfil')!
+  if (/cookie|keylogger|staging|clipboard|ssh\/id_/.test(lower)) return resolveCategoryById('infostealers-creds')!
+  if (/memfd|deleted\)|hollowing|reflective/.test(lower)) return resolveCategoryById('fileless-memory')!
+  if (/ld_preload|rootkit|rkhunter|\bpam\b|pacman -qkk/.test(lower)) return resolveCategoryById('rootkits-kernel')!
+  if (/systemd|crontab|autostart|\.bashrc|\.zshrc|udev|launchagent/.test(lower)) return resolveCategoryById('persistence-autoruns')!
+  if (/xmrig|\bminer\b|stratum|:(3333|4444|14444)\b/.test(lower)) return resolveCategoryById('cryptominers')!
+  if (/canary|vssadmin/.test(lower)) return resolveCategoryById('ransomware-canaries')!
+  if (/ransom|wiper|fork bomb|clamav/.test(lower)) return resolveCategoryById('ransomware-wipers')!
+  if (/docker\.sock|privileged|container/.test(lower)) return resolveCategoryById('container-escape')!
+  if (/\/etc\/hosts|firewall|proxy|tunnel|urlhaus/.test(lower)) return resolveCategoryById('network-dns-proxy')!
+  if (/extension|all_urls|native messaging/.test(lower)) return resolveCategoryById('browser-extensions')!
+  if (/sudoers|cap_sys_admin|polkit|unquoted/.test(lower)) return resolveCategoryById('privilege-escalation')!
+  if (/uefi|secure boot|fwupd|sip|bitlocker/.test(lower)) return resolveCategoryById('firmware-boot')!
+  if (/macro|\bpdf\b|\bpup\b|adware|\.lnk\b/.test(lower)) return resolveCategoryById('document-droppers-pup')!
+  if (/entropy|base64|suid|sgid|corrupt|polyglot/.test(lower)) return resolveCategoryById('obfuscated-corrupt')!
+  return resolveCategoryById('supply-chain-repos')!
 }
