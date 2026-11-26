@@ -1,5 +1,31 @@
-import type { AgentBridgeStatus, CacheCleanResult, LaptopSecurityReport, LaptopStatus, LaptopStorageReport } from '../../laptop'
+import type {
+  AgentBridgeStatus,
+  BackupCleanupPlan,
+  BackupCleanupRequest,
+  BackupCleanupResult,
+  CacheCleanResult,
+  CategoryCatalogItem,
+  CategoryScanReport,
+  DockerSandboxItem,
+  DockerSandboxRunRequest,
+  IocFeedUpdateResult,
+  InfectedBranchTriageItem,
+  LaptopSecurityReport,
+  LaptopStatus,
+  LaptopStorageReport,
+  MalwareAgentToolResult,
+  MalwareAiAnalysis,
+  MalwareScanMode,
+  MalwareScanReport,
+  MorningRoutineReport,
+  MorningTimerStatus,
+  WorkshopDiscoverResult,
+  WorkshopRepoEntry,
+  WorkshopSyncMode,
+  WorkshopSyncResult
+} from '../../laptop'
 import type { SystemTree, SystemUserId } from '../../system'
+import type { ApprovalsState, CardToolInfo, DecidedApproval, ProtectedItemView, TrashItemView } from '../../card-control'
 import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
@@ -45,7 +71,42 @@ export interface CollectionsApi {
   laptopStatus: () => Promise<CollectionsResult<LaptopStatus>>
   laptopStorage: (force?: boolean) => Promise<CollectionsResult<LaptopStorageReport>>
   laptopSecurity: () => Promise<CollectionsResult<LaptopSecurityReport>>
+  laptopMalwareScan: (req: { mode: MalwareScanMode; targetPath?: string }) => Promise<CollectionsResult<MalwareScanReport>>
+  laptopMalwareCategories: () => Promise<CollectionsResult<CategoryCatalogItem[]>>
+  laptopMalwareCategoryScan: (req: { categoryId: string; targetPath?: string }) => Promise<CollectionsResult<CategoryScanReport>>
+  laptopMalwareAiAnalyze: (report: Pick<MalwareScanReport, 'mode' | 'findings'>) => Promise<CollectionsResult<MalwareAiAnalysis>>
+  laptopMalwareAgentTool: (req: { tool: string; targetPath?: string }) => Promise<CollectionsResult<MalwareAgentToolResult>>
+  laptopSandboxList: () => Promise<CollectionsResult<DockerSandboxItem[]>>
+  laptopSandboxRun: (req: DockerSandboxRunRequest) => Promise<CollectionsResult<DockerSandboxItem>>
+  laptopSandboxPromote: (req: { id: string; approved: boolean }) => Promise<CollectionsResult<DockerSandboxItem>>
+  laptopSandboxDiscard: (id: string) => Promise<CollectionsResult<{ ok: true; id: string }>>
+  laptopIocUpdate: () => Promise<CollectionsResult<IocFeedUpdateResult>>
+  laptopWorkshopList: () => Promise<CollectionsResult<WorkshopRepoEntry[]>>
+  laptopWorkshopDiscover: () => Promise<CollectionsResult<WorkshopDiscoverResult>>
+  laptopWorkshopSetMode: (req: { repoName: string; mode: WorkshopSyncMode }) => Promise<CollectionsResult<WorkshopRepoEntry[]>>
+  laptopWorkshopSync: (req: { repoName: string }) => Promise<CollectionsResult<WorkshopSyncResult>>
+  laptopBackupCleanupPlan: (force?: boolean) => Promise<CollectionsResult<BackupCleanupPlan>>
+  laptopBackupCleanupExecute: (req: BackupCleanupRequest) => Promise<CollectionsResult<BackupCleanupResult>>
+  laptopMorningReport: () => Promise<CollectionsResult<MorningRoutineReport | null>>
+  laptopMorningRun: (req?: { force?: boolean }) => Promise<CollectionsResult<MorningRoutineReport>>
+  laptopMorningTimerStatus: () => Promise<CollectionsResult<MorningTimerStatus>>
+  laptopMorningTimerInstall: () => Promise<CollectionsResult<MorningTimerStatus>>
+  laptopInfectedBranches: () => Promise<CollectionsResult<InfectedBranchTriageItem[]>>
   laptopCleanCache: (targetIds?: string[]) => Promise<CollectionsResult<CacheCleanResult>>
+  /** The tools agents can call on the Profile Home card over MCP. */
+  cardControlTools: () => Promise<CollectionsResult<CardToolInfo[]>>
+  /** Agent actions waiting for the person's approval, and recent decisions. */
+  cardControlApprovals: () => Promise<CollectionsResult<ApprovalsState>>
+  /** Approve (runs it now) or reject one waiting action. */
+  cardControlDecide: (req: { approvalId: string; approved: boolean }) => Promise<CollectionsResult<DecidedApproval>>
+  /** Protected items: never deleted by any cleanup. */
+  protectionList: () => Promise<CollectionsResult<ProtectedItemView[]>>
+  protectionAdd: (req: { path: string; reason: string }) => Promise<CollectionsResult<ProtectedItemView>>
+  protectionRemove: (path: string) => Promise<CollectionsResult<ProtectedItemView>>
+  /** The Cosmic trash: what cleanups removed, restorable for 7 days. */
+  trashList: () => Promise<CollectionsResult<TrashItemView[]>>
+  trashRestore: (id: string) => Promise<CollectionsResult<TrashItemView>>
+  trashPurge: (ids: string[]) => Promise<CollectionsResult<TrashItemView[]>>
   laptopAnalyze: (kind: 'storage' | 'security') => Promise<CollectionsResult<string>>
   /** A2A bridge connection and sync status with Hermes and OpenClaw. */
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>

@@ -5,6 +5,7 @@
     "src/main/**/*",
     "src/preload/**/*",
     "src/shared/**/*",
+    "security-scanner/**/*",
     "src/voidsplan/**/*",
     "src/xomni/**/*",
     "src/hubs/**/*",

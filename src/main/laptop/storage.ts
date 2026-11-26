@@ -1,4 +1,5 @@
-import { existsSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
+import { safeDeleter } from '../../../security-scanner/cleanup/safe-delete'
 import { homedir } from 'node:os'
 import { extname, join } from 'node:path'
 import type { CacheCleanResult, DownloadItem, GitRepoInfo, LaptopStorageReport, SafeCacheTarget, StorageEntry } from '../../shared/laptop'
@@ -7,6 +8,12 @@ import { out } from './health'
 const HOME = homedir()
 const CACHE_TTL_MS = 60_000
 let cachedReport: LaptopStorageReport | null = null
+let cachedRepos: { at: number; repos: GitRepoInfo[] } | null = null
+
+export function invalidateStorageCache(): void {
+  cachedReport = null
+  cachedRepos = null
+}
 
 export const SAFE_CACHE_WHITELIST: ReadonlyArray<{ id: string; label: string; path: string }> = [
   { id: 'thumbnails', label: 'Desktop Thumbnails Cache', path: join(HOME, '.cache', 'thumbnails') },
@@ -78,30 +85,73 @@ async function scanDownloads(): Promise<{ items: DownloadItem[]; totalBytes: num
   return { items: items.slice(0, 30), totalBytes }
 }
 
-export async function scanGitRepos(): Promise<GitRepoInfo[]> {
-  const raw = await out('find', [HOME, '-maxdepth', '4', '-name', '.git', '-not', '-path', '*/node_modules/*', '-not', '-path', '*/.cache/*'], 5000)
-  const gitDirs = raw.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 25)
-  const repos: GitRepoInfo[] = []
-  for (const g of gitDirs) {
-    const repoPath = g.replace(/\/\.git$/, '')
-    const name = repoPath.split('/').pop() || repoPath
-    const [bytes, branchRaw, statusRaw, remoteRaw] = await Promise.all([
-      duBytes(repoPath),
-      out('git', ['-C', repoPath, 'rev-parse', '--abbrev-ref', 'HEAD'], 2000),
-      out('git', ['-C', repoPath, 'status', '--porcelain'], 2000),
-      out('git', ['-C', repoPath, 'remote', 'get-url', 'origin'], 2000)
-    ])
-    const dirtyCount = statusRaw.split('\n').filter((l) => l.trim().length > 0).length
-    repos.push({
-      name,
-      path: repoPath,
-      bytes,
-      branch: branchRaw.trim() || 'HEAD',
-      dirtyCount,
-      remote: remoteRaw.trim()
-    })
+export function computeSafeToDelete(info: Pick<GitRepoInfo, 'dirtyCount' | 'aheadCount' | 'stashCount' | 'hasRemote'>): boolean {
+  return info.dirtyCount === 0 && info.aheadCount === 0 && info.stashCount === 0 && info.hasRemote
+}
+
+export async function inspectGitRepo(repoPath: string): Promise<GitRepoInfo | null> {
+  if (!existsSync(join(repoPath, '.git'))) return null
+  const name = repoPath.split('/').pop() || repoPath
+  const [bytes, branchRaw, statusRaw, remoteRaw, aheadRaw, stashRaw, commitRaw] = await Promise.all([
+    duBytes(repoPath),
+    out('git', ['-C', repoPath, 'rev-parse', '--abbrev-ref', 'HEAD'], 2000),
+    out('git', ['-C', repoPath, 'status', '--porcelain'], 2000),
+    out('git', ['-C', repoPath, 'remote', 'get-url', 'origin'], 2000),
+    out('git', ['-C', repoPath, 'rev-list', '--count', '@{u}..HEAD'], 2000),
+    out('git', ['-C', repoPath, 'stash', 'list'], 2000),
+    out('git', ['-C', repoPath, 'log', '-1', '--format=%cI'], 2000)
+  ])
+  const dirtyCount = statusRaw.split('\n').filter((l) => l.trim().length > 0).length
+  const remote = remoteRaw.trim().replace(/^(https?:\/\/)([^/@\s]+@)/i, '$1')
+  const hasRemote = remote.length > 0
+  let aheadCount = 0
+  if (aheadRaw.trim() !== '') {
+    const aheadParsed = Number(aheadRaw.trim())
+    aheadCount = Number.isFinite(aheadParsed) ? aheadParsed : 0
+  } else {
+    const unpushedRaw = await out('git', ['-C', repoPath, 'rev-list', '--count', 'HEAD', '--not', '--remotes'], 2000)
+    const unpushedParsed = Number(unpushedRaw.trim())
+    aheadCount = Number.isFinite(unpushedParsed) && unpushedRaw.trim() !== '' ? unpushedParsed : 0
   }
-  return repos.sort((a, b) => b.bytes - a.bytes)
+  const stashCount = stashRaw.split('\n').filter((l) => l.trim().length > 0).length
+  const lastCommitAt = commitRaw.trim() || null
+  const safeToDelete = computeSafeToDelete({ dirtyCount, aheadCount, stashCount, hasRemote })
+
+  return {
+    name,
+    path: repoPath,
+    bytes,
+    branch: branchRaw.trim() || 'HEAD',
+    dirtyCount,
+    remote,
+    hasRemote,
+    aheadCount,
+    stashCount,
+    lastCommitAt,
+    safeToDelete
+  }
+}
+
+export async function scanGitRepos(force = false, rootDir = HOME): Promise<GitRepoInfo[]> {
+  if (!force && rootDir === HOME && cachedRepos && Date.now() - cachedRepos.at < CACHE_TTL_MS) {
+    return cachedRepos.repos
+  }
+  const raw = await out('find', [rootDir, '-maxdepth', '4', '-name', '.git', '-not', '-path', '*/node_modules/*', '-not', '-path', '*/.cache/*'], 15_000)
+  const gitDirs = raw.split('\n').map((s) => s.trim()).filter(Boolean)
+  const repos: GitRepoInfo[] = []
+  const BATCH_SIZE = 8
+  for (let i = 0; i < gitDirs.length; i += BATCH_SIZE) {
+    const chunk = gitDirs.slice(i, i + BATCH_SIZE)
+    const results = await Promise.all(chunk.map((g) => inspectGitRepo(g.replace(/\/\.git$/, ''))))
+    for (const r of results) {
+      if (r) repos.push(r)
+    }
+  }
+  const sorted = repos.sort((a, b) => b.bytes - a.bytes)
+  if (rootDir === HOME) {
+    cachedRepos = { at: Date.now(), repos: sorted }
+  }
+  return sorted
 }
 
 /** Reads whole-laptop disk usage, heavy space consumers, Downloads, Git repos, and cleanable caches. */
@@ -118,7 +168,7 @@ export async function readStorageAnalysis(force = false): Promise<LaptopStorageR
       }))
     ),
     scanDownloads(),
-    scanGitRepos(),
+    scanGitRepos(force),
     Promise.all(
       SAFE_CACHE_WHITELIST.filter((c) => existsSync(c.path)).map(async (c): Promise<SafeCacheTarget> => ({
         ...c,
@@ -160,7 +210,8 @@ export async function cleanSafeCaches(targetIds?: string[]): Promise<CacheCleanR
     if (!existsSync(entry.path)) continue
     const before = await duBytes(entry.path)
     try {
-      rmSync(entry.path, { recursive: true, force: true })
+      const out = safeDeleter().delete([entry.path], { mode: 'regenerable', reason: `safe cache clean: ${entry.id}`, by: 'card' })
+      if (out.refused.length) { rejected.push(`${id} (${out.refused[0]!.why})`); continue }
       const freed = Math.max(0, before - (await duBytes(entry.path)))
       cleaned.push({ id: entry.id, path: entry.path, freedBytes: freed })
       totalFreedBytes += freed
@@ -168,6 +219,6 @@ export async function cleanSafeCaches(targetIds?: string[]): Promise<CacheCleanR
       rejected.push(id)
     }
   }
-  cachedReport = null
+  invalidateStorageCache()
   return { cleaned, rejected, totalFreedBytes }
 }

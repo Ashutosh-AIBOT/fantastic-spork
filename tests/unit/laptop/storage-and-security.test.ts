@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { cleanSafeCaches, parseStorageDf } from '../../../src/main/laptop/storage'
 import { parseSecurityPorts } from '../../../src/main/laptop/security'
 import { SMART_ROWS } from '../../../src/renderer/src/components/smart-ai/smart-pages'
+import { COMPUTER_GROUPS } from '../../../src/renderer/src/components/smart-ai/computer-rows'
 
 describe('Laptop Storage & Security', () => {
   it('enforces safe cache whitelist and rejects non-cache paths', async () => {
@@ -34,12 +35,12 @@ describe('Laptop Storage & Security', () => {
     expect(ports[1]).toMatchObject({ port: 47321, process: 'electron', exposed: false })
   })
 
-  it('places My Computer as the final sidebar group with System health, Space & Disk, and Security & Repos', () => {
-    const groups = [...new Set(SMART_ROWS.map((r) => r.group))]
-    expect(groups.at(-1)).toBe('My Computer')
-    const smartAi = SMART_ROWS.filter((r) => r.group === 'Smart AI').map((r) => r.id)
-    expect(smartAi).not.toContain('system-health')
-    const myComputer = SMART_ROWS.filter((r) => r.group === 'My Computer').map((r) => r.id)
-    expect(myComputer).toEqual(['system-health', 'computer-storage', 'computer-security'])
+  it('keeps the laptop sections out of the shared Smart AI rows, in the Profile Home dropdowns (health and disk under My Computer, security under Security Center)', () => {
+    const shared = SMART_ROWS.map((r) => r.id)
+    for (const id of ['system-health', 'computer-storage', 'computer-security']) expect(shared).not.toContain(id)
+    const ids = (slug: string): string[] => COMPUTER_GROUPS.find((g) => g.slug === slug)?.items.map((i) => i.id) ?? []
+    expect(ids('my-computer')).toEqual(['computer-overview', 'system-health', 'computer-storage'])
+    expect(ids('security-center')).toContain('computer-security')
+    expect(COMPUTER_GROUPS.at(-1)?.slug).toBe('command-center')
   })
 })

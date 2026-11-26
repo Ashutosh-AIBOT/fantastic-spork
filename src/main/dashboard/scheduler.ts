@@ -46,15 +46,14 @@ export interface ScheduleStoreLike {
 export interface DashboardSchedulerDeps {
   /** Runs the morning re-ground for every project that has a token. */
   runDailyRecheck?: () => Promise<DailyRecheckResult>
+  /** Runs the L11 morning routine catch-up if today's report is missing. */
+  runMorningCatchUp?: () => Promise<unknown>
   /** Card sources, so the per-source scheduler can read schedule fields. */
   listProjects?: () => Promise<DashboardProject[]>
   /** Called after every state transition so the renderer can refresh. */
   onChanged?: (state: DashboardSchedulesState) => void
-  /** Broadcasts the updated snapshot to all windows so the UI updates automatically. */
   broadcastSnapshot?: (projectId?: string) => Promise<void>
-  /** Injectable clock for tests. */
   now?: () => number
-  /** Injectable id factory for tests. */
   newId?: () => string
 }
 
@@ -114,6 +113,7 @@ export class DashboardScheduler {
     this.armDaily(stored.settings)
     this.armSlack(stored, this.catchUpDue(stored))
     this.armSources()
+    void this.deps.runMorningCatchUp?.().catch(() => undefined)
   }
 
   stop(): void {

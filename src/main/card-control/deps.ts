@@ -1,0 +1,69 @@
+import type { DashboardProject } from '../../shared/dashboard-contract'
+import type { EntryKind, LogEntry, LogFilter, PersonData, PersonEntry } from '../../shared/ipc-contract'
+import type { BackupCleanupRequest, DockerSandboxRunRequest, MalwareScanMode, WorkshopSyncMode } from '../../shared/laptop'
+
+/**
+ * Everything the card tools reach, passed in (never imported) so each tool is a plain function that tests
+ * can drive with fakes. `wire.ts` fills it with the real stores and laptop modules.
+ */
+export interface CardControlDeps {
+  people: {
+    get: (personId: string) => Promise<PersonData>
+    setValue: (personId: string, key: string, value: string) => Promise<PersonData>
+    addEntry: (personId: string, entry: { kind: EntryKind; way?: string; data: PersonEntry['data'] }) => Promise<PersonData>
+    updateEntry: (personId: string, entryId: string, patch: PersonEntry['data']) => Promise<PersonData>
+    removeEntry: (personId: string, entryId: string) => Promise<PersonData>
+  }
+  brief: (personId: string) => Promise<string | null>
+  projects: {
+    list: () => Promise<DashboardProject[]>
+    upsert: (project: DashboardProject) => Promise<DashboardProject>
+    remove: (projectId: string) => Promise<void>
+  }
+  logs: { recent: (filter: LogFilter) => LogEntry[] }
+  laptop: {
+    health: () => Promise<unknown>
+    storage: (force: boolean) => Promise<unknown>
+    security: () => Promise<unknown>
+    cleanCaches: (targetIds?: string[]) => Promise<unknown>
+    analyze: (kind: 'storage' | 'security') => Promise<unknown>
+  }
+  security: {
+    agentToolNames: readonly string[]
+    scan: (req: { mode: MalwareScanMode; targetPath?: string }) => Promise<unknown>
+    categories: () => Promise<unknown>
+    categoryScan: (req: { categoryId: string; targetPath?: string }) => Promise<unknown>
+    agentTool: (tool: string, targetPath?: string) => Promise<unknown>
+    iocUpdate: () => Promise<unknown>
+    infectedBranches: () => Promise<unknown>
+    sandboxList: () => unknown
+    sandboxRun: (req: DockerSandboxRunRequest) => Promise<unknown>
+    sandboxPromote: (id: string) => unknown
+    sandboxDiscard: (id: string) => unknown
+  }
+  workshop: {
+    list: () => Promise<unknown>
+    discover: () => Promise<unknown>
+    setMode: (repoName: string, mode: WorkshopSyncMode) => unknown
+    sync: (repoName: string) => Promise<unknown>
+    cleanupPlan: (force: boolean) => Promise<unknown>
+    cleanupExecute: (req: BackupCleanupRequest) => Promise<unknown>
+    morningReport: () => unknown
+    morningRun: () => Promise<unknown>
+    timerStatus: () => Promise<unknown>
+  }
+  /** Protected items and the Cosmic trash (see security-scanner/cleanup). */
+  protection: {
+    list: () => unknown[]
+    add: (path: string, reason: string) => unknown
+    remove: (path: string) => unknown
+    check: (path: string) => string | null
+    listTrash: () => unknown[]
+    restore: (id: string) => unknown
+    purge: (ids?: readonly string[]) => unknown[]
+  }
+  agents: {
+    status: (personId: string) => Promise<unknown>
+    syncProfile: (personId: string) => Promise<unknown>
+  }
+}

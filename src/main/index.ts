@@ -38,6 +38,7 @@ import { WorkspaceMappingStore } from './dashboard/workspace-mapping-store'
 import { DashboardInsightSyncEngine } from './dashboard/sync-engine'
 import { initSlackUserStore, normalizeHistoricalDeltaUsers } from '../All-Scrapping/suites-collection/full-control/slack'
 import { DashboardScheduler } from './dashboard/scheduler'
+import { runMorningCatchUpIfMissing, runMorningRoutine } from './laptop'
 import { DashboardSidebarStateStore } from './dashboard/sidebar-state'
 import { TeamWorkspaceStore } from './dashboard/team-workspace-store'
 import { migrateWorkspaceCards } from './dashboard/workspace-migration'
@@ -83,6 +84,8 @@ nativeTheme.themeSource = 'dark'
 startDiagnostics()
 if (!app.requestSingleInstanceLock()) {
   app.quit()
+} else if (process.argv.includes('--morning-check')) {
+  void runMorningRoutine({ trigger: 'systemd' }).finally(() => app.exit(0))
 } else {
   if (process.defaultApp) {
     if (process.argv.length >= 2) {
@@ -120,10 +123,7 @@ if (!app.requestSingleInstanceLock()) {
   }
 
   function sendToast(message: string): void {
-    const win = mainWindow
-    if (win && !win.isDestroyed()) {
-      win.webContents.send(IpcChannels.AppToast, message)
-    }
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(IpcChannels.AppToast, message)
   }
 
   function focusMainWindow(): void {
@@ -157,6 +157,7 @@ if (!app.requestSingleInstanceLock()) {
   }
 
   app.on('second-instance', (_event, argv) => {
+    if (argv.includes('--morning-check')) { void runMorningRoutine({ trigger: 'systemd' }).catch(() => undefined); return }
     focusMainWindow()
     const url = deepLinkFromArgv(argv)
     if (url) handleDeepLink(url)
@@ -605,11 +606,10 @@ if (!app.requestSingleInstanceLock()) {
     }
     const dashboardScheduler = new DashboardScheduler(dashboardEngine, dashboardScheduleStore, {
       listProjects: () => dashboardMonitorStore.listProjects(),
+      runMorningCatchUp: () => runMorningCatchUpIfMissing(),
       runDailyRecheck: async () => {
         const projects = await dashboardMonitorStore.listProjects()
-        let checked = 0
-        let skipped = 0
-        let failed = 0
+        let checked = 0, skipped = 0, failed = 0
         for (const project of projects) {
           const token =
             project.tokenSource === 'manual'
@@ -684,7 +684,14 @@ if (!app.requestSingleInstanceLock()) {
     void companyStore.listCompanies().then((list) => Promise.all(list.map((c) => profileStore.ensureObserver(c.id)))).catch((err) => log.warn('observer ensure failed', err))
     registerNetworkMonitorIpc({ networkMonitor })
     registerAgentWorkIpc({ monitorStore: dashboardMonitorStore })
-    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => (profileStore as unknown as { listAll?: () => ReturnType<typeof profileStore.list> }).listAll?.() ?? profileStore.list(), workspaces: () => (companyStore as unknown as { listAllCompanies?: () => ReturnType<typeof companyStore.listCompanies> }).listAllCompanies?.() ?? companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' })
+    const broadcastDashboardSnapshot = async (): Promise<void> => {
+      const win = mainWindow
+      if (!win || win.isDestroyed()) return
+      const projects = await dashboardEngine.buildSnapshot()
+      const manualTokens = (await dashboardMonitorStore.listManualTokens()).map((t) => ({ key: t.key, validated: t.persisted }))
+      win.webContents.send(IpcChannels.DashboardSnapshotChanged, { projects, manualTokens, globalConfig: await configService.publicGlobalConfig() })
+    }
+    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, broadcastSnapshot: broadcastDashboardSnapshot, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => (profileStore as unknown as { listAll?: () => ReturnType<typeof profileStore.list> }).listAll?.() ?? profileStore.list(), workspaces: () => (companyStore as unknown as { listAllCompanies?: () => ReturnType<typeof companyStore.listCompanies> }).listAllCompanies?.() ?? companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' })
     registerProfileIpc({
       profileStore,
       browserViewManager,
@@ -692,21 +699,7 @@ if (!app.requestSingleInstanceLock()) {
       getMainWindow: () => mainWindow,
       monitorStore: dashboardMonitorStore,
       aiSettings,
-      broadcastSnapshot: async () => {
-        const win = mainWindow
-        if (win && !win.isDestroyed()) {
-          const projects = await dashboardEngine.buildSnapshot()
-          const manualTokens = (await dashboardMonitorStore.listManualTokens()).map((t) => ({
-            key: t.key,
-            validated: t.persisted
-          }))
-          win.webContents.send(IpcChannels.DashboardSnapshotChanged, {
-            projects,
-            manualTokens,
-            globalConfig: await configService.publicGlobalConfig()
-          })
-        }
-      },
+      broadcastSnapshot: broadcastDashboardSnapshot,
       onProfilesRemoved: async (ids) => {
         await settingsStore.removeRecentsForProfiles(ids)
         const win = mainWindow

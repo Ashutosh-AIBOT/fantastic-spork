@@ -5,6 +5,8 @@ import { useCreateCardUi } from '../../lib/create-card-ui'
 import { cardCountsByType, personCards } from './person/way-cards'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { cardLabel } from '../../../../shared/card-label'
+import { isProfileHomeId } from '../../../../shared/profile-home'
+import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
 import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
 
 const EMPTY_ITEMS: never[] = []
@@ -207,6 +209,15 @@ export function SmartAiRows({
           </div>
         )
       })}
+      {isProfileHomeId(projectId) ? (
+        <ProfileComputerDropdowns
+          projectId={projectId}
+          selected={selected}
+          active={active}
+          groupBtnStyle={groupBtnStyle}
+          onSelect={onSelect}
+        />
+      ) : null}
     </div>
   )
 }

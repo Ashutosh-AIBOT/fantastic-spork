@@ -9,16 +9,51 @@ const project = { id: 'card-smart', name: 'My Smart AI', clientName: 'Ashutosh',
 const status = { health: { at: 1, host: 'box', uptimeSec: 100, cores: 8, load: [0.5, 0.4, 0.3], cpuPct: 12, memTotal: 16e9, memUsed: 8e9, swapTotal: 0, swapUsed: 0, disks: [{ mount: '/', used: 9e10, size: 1e11, pct: 90 }], temps: [{ label: 'cpu', c: 55 }], battery: null, gpu: null, top: [], ports: [], failed: [], containers: [], tools: [], notes: [{ level: 'bad', text: 'Disk / is 90% full.' }] },
   agents: [{ id: 'hermes', name: 'Hermes', about: '', installed: true, running: true, url: 'http://127.0.0.1:9119/', startable: true, version: 'v1' }, { id: 'paperclip', name: 'Paperclip', about: '', installed: true, running: false, url: null, startable: true, version: '' }, { id: 'ollama', name: 'Ollama', about: '', installed: false, running: false, url: null, startable: false, version: '' }] }
 const agentTraces = vi.fn(async () => ({ ok: true, value: [{ n: 1, at: 1, scope: 'card', id: 'card-smart', question: 'How is my laptop?', answer: 'fine' }] }))
-beforeEach(() => { (window as any).api = { collections: { laptopStatus: vi.fn(async () => ({ ok: true, value: status })), agentTraces, agentTrace: vi.fn(), agentAsk: vi.fn() }, profiles: { setEmbedVisible: vi.fn() }, people: { data: vi.fn(async () => ({ ok: true, value: { values: {}, entries: [] } })) } }; agentTraces.mockClear(); usePersonStore.setState({ byId: {}, error: null }); useDashboardStore.setState({ basicActiveTab: 'dashboard' }) })
+beforeEach(() => {
+  ;(window as unknown as { api: unknown }).api = {
+    collections: { laptopStatus: vi.fn(async () => ({ ok: true, value: status })), agentTraces, agentTrace: vi.fn(), agentAsk: vi.fn() },
+    profiles: { setEmbedVisible: vi.fn() },
+    people: { data: vi.fn(async () => ({ ok: true, value: { values: {}, entries: [] } })) }
+  }
+  agentTraces.mockClear()
+  usePersonStore.setState({ byId: {}, error: null })
+  useDashboardStore.setState({ basicActiveTab: 'dashboard' })
+})
 afterEach(cleanup)
 
 describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About me', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🩺System health', '🏡Home', '🏫School', '🎓College', '🏢Company worker', '🎬Content creation', '📱Social media', '📈Trader', '💻Freelancer', '🏗️Business', '✨More ways', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in'])
-    for (const id of ['dashboard', 'about', 'xomni', 'hermes', 'system-health']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
-    expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes', 'c:preset:system-health'])
+    expect(titles).toEqual(['🧭Dashboard', '🪪About me', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🏡Home', '🏫School', '🎓College', '🗂️All Profile Cards', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in'])
+    for (const g of ['my-computer', 'security-center', 'cleanup-and-sync', 'command-center']) expect(screen.queryByTestId(`smart-group-${g}`)).toBeNull()
+    for (const id of ['dashboard', 'about', 'xomni', 'hermes']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
+    expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes'])
+  })
+  it('Profile Home groups its laptop sections into 4 dropdowns by kind of job, keeping the old page keys', async () => {
+    const picked: string[] = []
+    render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
+    const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid')).slice(-4)
+    expect(groups).toEqual(['smart-group-my-computer', 'smart-group-security-center', 'smart-group-cleanup-and-sync', 'smart-group-command-center'])
+    for (const id of ['computer-overview', 'system-health', 'computer-storage', 'malware-scanner', 'computer-security', 'docker-sandbox', 'backup-cleanup', 'workshop-sync', 'protected-items']) {
+      fireEvent.click(screen.getByTestId(`smart-row-${id}`))
+    }
+    expect(picked).toEqual(['c:page:computer-overview', 'c:preset:system-health', 'smart:computer-storage', 'c:page:malware-scanner', 'smart:computer-security', 'c:page:docker-sandbox', 'c:page:backup-cleanup', 'c:page:workshop-sync', 'c:page:protected-items'])
+    const setEmbed = (window as unknown as { api: { profiles: { setEmbedVisible: ReturnType<typeof vi.fn> } } }).api.profiles.setEmbedVisible
+    expect(setEmbed.mock.calls.map((c) => c[0])).toEqual([false, true, false, false, false, false, false, false, false])
+    const mine = { ...(project as object), id: 'vp-ashutosh-card-profilehome' } as never
+    for (const [tab, testId] of [
+      ['c:page:malware-scanner', 'malware-scanner-page'],
+      ['c:page:docker-sandbox', 'docker-sandbox-page'],
+      ['c:page:workshop-sync', 'workshop-sync-page'],
+      ['c:page:backup-cleanup', 'backup-cleanup-page']
+    ] as const) {
+      useDashboardStore.setState({ basicActiveTab: tab })
+      const { unmount } = render(<SmartAiContent project={mine} openGroup="dash" />)
+      await act(async () => undefined)
+      expect(screen.getByTestId(testId)).toBeTruthy()
+      unmount()
+    }
   })
   it('the Dashboard shows the person\'s goal and the laptop with its agents; About me is the old page', async () => {
     const mine = { ...(project as object), id: 'vp-ashutosh-card-profilehome' } as never
@@ -33,14 +68,21 @@ describe('Smart AI card', () => {
     render(<SmartAiContent project={project} openGroup="xomni" />); await act(async () => undefined)
     expect(agentTraces).toHaveBeenCalledWith({ scope: 'card', id: 'card-smart' }); expect(screen.getByTestId('smart-ai-left').textContent).toContain('This card')
     fireEvent.click(screen.getByTestId('toggle-left')); expect(screen.queryByTestId('new-chat')).toBeNull()
-    fireEvent.click(screen.getByTestId('toggle-right')); expect(screen.getByTestId('smart-ai-right').textContent).toBe('‹')
+    fireEvent.click(screen.getByTestId('toggle-right')); expect(screen.getByTestId('smart-ai-right').textContent).toBe('‹‹ BRIDGE')
   })
 })
 
 describe('Profile Home pages hide the native page of the tab that was open', () => {
   it('hides it when a page shows and again a moment later', async () => {
-    vi.useFakeTimers(); const hide = vi.fn(); ;(window as any).api.profiles = { setEmbedVisible: hide, clearCardSlackEmbed: hide }
-    useDashboardStore.setState({ basicActiveTab: 'smart:school' }); render(<SmartAiContent project={project} openGroup="dash" />)
-    expect(hide).toHaveBeenCalledWith(false); const first = hide.mock.calls.length; await act(async () => { vi.advanceTimersByTime(900) }); expect(hide.mock.calls.length).toBeGreaterThan(first); vi.useRealTimers()
+    vi.useFakeTimers()
+    const hide = vi.fn()
+    ;(window as unknown as { api: { profiles: unknown } }).api.profiles = { setEmbedVisible: hide, clearCardSlackEmbed: hide }
+    useDashboardStore.setState({ basicActiveTab: 'smart:school' })
+    render(<SmartAiContent project={project} openGroup="dash" />)
+    expect(hide).toHaveBeenCalledWith(false)
+    const first = hide.mock.calls.length
+    await act(async () => { vi.advanceTimersByTime(900) })
+    expect(hide.mock.calls.length).toBeGreaterThan(first)
+    vi.useRealTimers()
   })
 })

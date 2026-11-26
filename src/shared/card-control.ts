@@ -1,0 +1,48 @@
+/** Card control, as the card UI sees it: the tools agents can call and the actions waiting for approval. */
+
+export interface CardToolInfo {
+  name: string
+  title: string
+  description: string
+  annotations: { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean }
+}
+
+export interface PendingApproval {
+  id: string
+  tool: string
+  title: string
+  args: Record<string, unknown>
+  personId: string
+  caller: string
+  requestedAt: string
+  expiresAt: string
+}
+
+export interface DecidedApproval extends PendingApproval {
+  decision: 'approved' | 'rejected' | 'expired'
+  decidedAt: string
+  outcome?: { ok: boolean; result?: unknown; error?: string }
+}
+
+export interface ApprovalsState {
+  pending: PendingApproval[]
+  history: DecidedApproval[]
+}
+
+/** Something that can never be deleted by any cleanup. */
+export interface ProtectedItemView {
+  path: string
+  reason: string
+  addedAt: string
+  source: 'default' | 'user'
+}
+
+/** An item a cleanup moved to the Cosmic trash; restorable until `purgeAfter`. */
+export interface TrashItemView {
+  id: string
+  originalPath: string
+  trashedAt: string
+  reason: string
+  by: string
+  purgeAfter: string
+}

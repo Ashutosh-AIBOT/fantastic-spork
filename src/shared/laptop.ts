@@ -49,7 +49,19 @@ export interface AgentBridgeStatus {
 
 export interface StorageEntry { label: string; path: string; bytes: number; category: 'system' | 'agent' | 'downloads' | 'cache' | 'workspace' }
 export interface DownloadItem { name: string; path: string; bytes: number; ext: string; modifiedAt: string }
-export interface GitRepoInfo { name: string; path: string; bytes: number; branch: string; dirtyCount: number; remote: string }
+export interface GitRepoInfo {
+  name: string
+  path: string
+  bytes: number
+  branch: string
+  dirtyCount: number
+  remote: string
+  hasRemote: boolean
+  aheadCount: number
+  stashCount: number
+  lastCommitAt: string | null
+  safeToDelete: boolean
+}
 export interface SafeCacheTarget { id: string; label: string; path: string; bytes: number }
 
 export interface LaptopStorageReport {
@@ -89,4 +101,179 @@ export interface LaptopSecurityReport {
   repos: GitRepoInfo[]
   findings: Array<{ level: 'bad' | 'warn' | 'ok'; text: string }>
 }
+
+export type MalwareScanMode = 'mini' | 'targeted' | 'full'
+export type MalwareFindingLevel = 'CRITICAL' | 'HIGH' | 'CHECK' | 'LOGIN' | 'INFO'
+
+export interface MalwareFinding {
+  id: string
+  level: MalwareFindingLevel
+  categoryId: string
+  categoryTitle: string
+  tool: string
+  path?: string
+  summary: string
+}
+
+export interface MalwareScanReport {
+  at: number
+  mode: MalwareScanMode
+  durationMs: number
+  exitCode: number
+  abortedReason?: string
+  memAvailableMiB: number | null
+  clamavRan: boolean
+  iocFileUsed: string | null
+  suppressedAllowlistCount: number
+  findings: MalwareFinding[]
+  counts: { critical: number; high: number; check: number; login: number; info: number }
+  toolsRun: string[]
+}
+
+export interface IocFeedUpdateResult {
+  at: number
+  iocFilePath: string
+  totalIndicators: number
+  sources: Array<{ name: string; count: number; ok: boolean; note?: string }>
+}
+
+export interface CategoryToolStatus {
+  name: string
+  installed: boolean
+  required: boolean
+  installHint: string
+  path?: string
+}
+
+export interface CategoryCatalogItem {
+  id: string
+  num: number
+  title: string
+  threatLevel: 'Critical' | 'High' | 'Medium-High'
+  threatTypes: readonly string[]
+  tools: CategoryToolStatus[]
+  agentEscalationTool: string
+}
+
+export interface CategoryScanReport {
+  at: number
+  categoryId: string
+  categoryTitle: string
+  durationMs: number
+  toolsChecked: CategoryToolStatus[]
+  toolsRun: string[]
+  findings: MalwareFinding[]
+  counts: MalwareScanReport['counts']
+}
+
+export interface MalwareAiAnalysis {
+  at: number
+  escalated: boolean
+  usedNim: boolean
+  reason: string
+  summary: string
+  suggestedTools: string[]
+}
+
+export interface MalwareAgentToolResult {
+  tool: string
+  ok: boolean
+  summary: string
+  output: string
+  findingsCount: number
+}
+
+export interface DockerSandboxItem {
+  id: string
+  repoName: string
+  repoUrl: string
+  quarantinePath: string
+  clonedAt: number
+  diskFreeMiB: number | null
+  lowDiskWarning: boolean
+  miniScan: MalwareScanReport | null
+  sandboxRan: boolean
+  sandboxExitCode: number | null
+  sandboxOutput: string
+  status: 'quarantined' | 'passed' | 'blocked' | 'promoted' | 'discarded'
+  promotedPath?: string
+}
+
+export interface DockerSandboxRunRequest {
+  repoUrl: string
+  command?: string[]
+}
+
+export type WorkshopSyncMode = 'upstream-track' | 'yami-fork'
+
+export interface WorkshopRepoEntry {
+  name: string
+  path: string
+  mode: WorkshopSyncMode
+  originUrl: string
+  upstreamUrl: string | null
+  defaultBranch: string
+  customBranch: string
+  diskBytes: number
+  lastSyncedAt: string | null
+  lastStatus: 'idle' | 'synced' | 'conflict' | 'blocked' | 'error'
+  conflictReport?: string
+}
+
+export interface WorkshopSyncResult {
+  repoName: string
+  path: string
+  mode: WorkshopSyncMode
+  ok: boolean
+  status: 'synced' | 'conflict' | 'blocked' | 'error'
+  summary: string
+  conflictFiles?: string[]
+  conflictReport?: string
+  miniScan?: MalwareScanReport
+  syncedAt: string
+}
+
+export interface WorkshopDiscoverResult {
+  updated: number
+  repos: WorkshopRepoEntry[]
+  notes: string[]
+}
+
+export interface ReclaimableTarget {
+  id: string
+  kind: 'docker-dangling' | 'docker-build-cache' | 'pacman-cache' | 'safe-cache'
+  label: string
+  bytes: number
+  commandHint: string
+  requiresElevation?: boolean
+}
+
+export interface BackupCleanupPlan {
+  at: number
+  repos: GitRepoInfo[]
+  safeReposCount: number
+  reclaimable: ReclaimableTarget[]
+  totalSafeReposBytes: number
+  totalReclaimableBytes: number
+}
+
+export interface BackupCleanupRequest {
+  approvedRepoPaths: string[]
+  approvedTargetIds: string[]
+}
+
+export interface BackupCleanupResult {
+  /** Repos moved to the Cosmic trash (restorable for 7 days with `trashId`). */
+  deletedRepos: Array<{ path: string; freedBytes: number; trashId?: string }>
+  cleanedTargets: Array<{ id: string; freedBytes: number; note?: string }>
+  rejected: string[]
+  totalFreedBytes: number
+}
+
+export type {
+  InfectedBranchTriageItem,
+  MorningRoutineReport,
+  MorningTimerStatus
+} from './laptop-routine'
+
 

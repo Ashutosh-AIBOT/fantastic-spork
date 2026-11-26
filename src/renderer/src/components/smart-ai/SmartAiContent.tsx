@@ -26,7 +26,12 @@ export function SmartAiContent({ project, openGroup }: { project: DashboardProje
     (isVoidPlans ? personBySlug('ashutosh') : null)
   const go = (page: string): void => useDashboardStore.getState().setBasicNavigation(project.id, page === 'dashboard' ? 'dashboard' : `${PAGE_KEY}${page}`)
   if (openGroup === 'xomni') return <SmartAiXomni project={project} />
-  const page = active?.startsWith(PAGE_KEY) ? active.slice(PAGE_KEY.length) : 'dashboard'
+  const C_PAGE_KEY = 'c:page:'
+  const page = active?.startsWith(PAGE_KEY)
+    ? active.slice(PAGE_KEY.length)
+    : active?.startsWith(C_PAGE_KEY)
+      ? active.slice(C_PAGE_KEY.length)
+      : 'dashboard'
   return (
     <section className="ws-content is-bare" aria-label={project.name} data-testid="smart-ai-page" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       {person ? <PersonPage personId={person.id} profileId={project.profileId} page={page} go={go} /> : null}

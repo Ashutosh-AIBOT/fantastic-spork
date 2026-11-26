@@ -1,5 +1,7 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
+import { CardControlChannels } from './card-control-channels'
 export const IpcChannels = {
+  ...CardControlChannels,
   ProfileList: 'profile:list',
   ProfileCreate: 'profile:create',
   ProfileDelete: 'profile:delete',
@@ -190,6 +192,27 @@ export const IpcChannels = {
   LaptopStatus: 'laptop:status',
   LaptopStorage: 'laptop:storage',
   LaptopSecurity: 'laptop:security',
+  LaptopMalwareScan: 'laptop:malware-scan',
+  LaptopMalwareCategories: 'laptop:malware-categories',
+  LaptopMalwareCategoryScan: 'laptop:malware-category-scan',
+  LaptopMalwareAiAnalyze: 'laptop:malware-ai-analyze',
+  LaptopMalwareAgentTool: 'laptop:malware-agent-tool',
+  LaptopSandboxList: 'laptop:sandbox-list',
+  LaptopSandboxRun: 'laptop:sandbox-run',
+  LaptopSandboxPromote: 'laptop:sandbox-promote',
+  LaptopSandboxDiscard: 'laptop:sandbox-discard',
+  LaptopIocUpdate: 'laptop:ioc-update',
+  LaptopWorkshopList: 'laptop:workshop-list',
+  LaptopWorkshopDiscover: 'laptop:workshop-discover',
+  LaptopWorkshopSetMode: 'laptop:workshop-set-mode',
+  LaptopWorkshopSync: 'laptop:workshop-sync',
+  LaptopBackupCleanupPlan: 'laptop:backup-cleanup-plan',
+  LaptopBackupCleanupExecute: 'laptop:backup-cleanup-execute',
+  LaptopMorningReport: 'laptop:morning-report',
+  LaptopMorningRun: 'laptop:morning-run',
+  LaptopMorningTimerStatus: 'laptop:morning-timer-status',
+  LaptopMorningTimerInstall: 'laptop:morning-timer-install',
+  LaptopInfectedBranches: 'laptop:infected-branches',
   LaptopCleanCache: 'laptop:clean-cache',
   LaptopAnalyze: 'laptop:analyze',
   AgentBridgeStatus: 'agent-bridge:status',
@@ -267,14 +290,11 @@ export const IpcChannels = {
   NetworkClear: 'network:clear',
   NetworkGetCookies: 'network:get-cookies',
   NetworkExecuteRequest: 'network:execute-request',
-
   WindowMinimize: 'window:minimize',
   WindowMaximize: 'window:maximize',
   WindowClose: 'window:close',
   WindowIsMaximized: 'window:is-maximized'
 } as const
-
 export type IpcChannel = (typeof IpcChannels)[keyof typeof IpcChannels]
-
 /** Key: `${profileId}:${appId}` → unread count */
 export type UnreadCountsMap = Record<string, number>

@@ -1,0 +1,40 @@
+import { ApprovalQueue } from './approvals'
+import type { CardControlDeps } from './deps'
+import { createCardControl, type AuditEntry, type CardControl } from './registry'
+import { laptopTools } from './tools/laptop'
+import { logsTools } from './tools/logs'
+import { profileTools } from './tools/profile'
+import { projectTools } from './tools/projects'
+import { protectionTools } from './tools/protection'
+import { securityTools } from './tools/security'
+import { workshopTools } from './tools/workshop'
+import type { CardTool } from './types'
+
+/** Every tool of the card, in the order agents see them. */
+export function cardTools(d: CardControlDeps, approvals: () => ReturnType<ApprovalQueue['list']>): CardTool[] {
+  return [
+    ...profileTools(d),
+    ...projectTools(d),
+    ...logsTools(d),
+    ...laptopTools(d),
+    ...securityTools(d),
+    ...workshopTools(d),
+    ...protectionTools(d),
+    {
+      name: 'list_approvals', title: 'List approval requests', tier: 'read',
+      description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',
+      input: { type: 'object', properties: {} },
+      run: async (_a, ctx) => {
+        const all = approvals()
+        const mine = <T extends { personId: string }>(xs: T[]): T[] => xs.filter((x) => x.personId === ctx.personId)
+        return { pending: mine(all.pending), history: mine(all.history).slice(0, 30) }
+      }
+    }
+  ]
+}
+
+/** Builds the card control for the app: real tools, one approval queue, audit to the given sink. */
+export function buildCardControl(d: CardControlDeps, audit: (e: AuditEntry) => void): CardControl {
+  const queue = new ApprovalQueue()
+  return createCardControl(cardTools(d, () => queue.list()), audit, queue)
+}

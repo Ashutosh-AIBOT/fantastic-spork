@@ -51,12 +51,12 @@ async function checkMcpStatus(): Promise<{ openclawRegistered: boolean; hermesRe
 export async function registerAgentMcp(agent: 'openclaw' | 'hermes', personId = ASHUTOSH_ID): Promise<AgentBridgeStatus> {
   if (agent === 'openclaw') {
     try {
-      await out('openclaw', ['mcp', 'set', 'cosmic-card', JSON.stringify({ command: 'node', args: [MCP_SCRIPT, personId] })], 15000)
+      await out('openclaw', ['mcp', 'set', 'cosmic-card', JSON.stringify({ command: 'node', args: [MCP_SCRIPT, personId, '--agent', 'openclaw'] })], 15000)
     } catch { /* fallback */ }
   } else if (agent === 'hermes' && existsSync(join(home, '.hermes'))) {
     try {
       const cfg = existsSync(HERMES_CONFIG) ? await fs.readFile(HERMES_CONFIG, 'utf8') : ''
-      const snippet = `\nmcp_servers:\n  cosmic_card:\n    command: node\n    args:\n      - ${MCP_SCRIPT}\n      - ${personId}\n`
+      const snippet = `\nmcp_servers:\n  cosmic_card:\n    command: node\n    args:\n      - ${MCP_SCRIPT}\n      - ${personId}\n      - --agent\n      - hermes\n`
       if (!cfg.includes('cosmic_card')) {
         await fs.appendFile(HERMES_CONFIG, snippet, 'utf8')
       }

@@ -25,6 +25,8 @@ import { registerPeopleIpc } from '../people'
 import { createCollectionsHandlers } from './handlers'
 import { electronVault } from './vault'
 import { startLaptop } from '../laptop'
+import { createAppCardControl, handleCardControlHttp, type CardControl } from '../card-control'
+import type { McpRoute } from '../laptop'
 
 const tabKeyStores = new Map<string, TabKeyStore>()
 
@@ -36,7 +38,9 @@ export function tabKeyStoreFor(rootDir: string): TabKeyStore {
 }
 
 export interface CollectionsIpcDeps {
-  monitorStore: Pick<MonitorStore, 'listProjects' | 'upsertProject'>
+  monitorStore: Pick<MonitorStore, 'listProjects' | 'upsertProject'> & Partial<Pick<MonitorStore, 'deleteProject'>>
+  /** Tells the windows the project cards changed (after an agent changed one through card control). */
+  broadcastSnapshot?: () => Promise<void>
   chatService: Pick<DashboardChatService, 'sendMessage' | 'loadMessages'>
   dashboardRoot: string
   /** With userData, enables the collection hubs. */
@@ -49,6 +53,20 @@ export interface CollectionsIpcDeps {
   aiKeyLevel?: (projectId: string) => Promise<'tab' | 'card' | 'global' | 'none'>
   aiProvider?: (projectId?: string) => Promise<{ chat: (messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, opts?: { maxTokens?: number; temperature?: number }) => Promise<{ content: string }> } | null>
   companyStore?: Parameters<typeof registerHubsIpc>[0]['companyStore']
+}
+
+/** Card control over the dashboard's project cards; every change is broadcast so open windows update live. */
+function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRoute: McpRoute } {
+  const changed = (): void => { void deps.broadcastSnapshot?.().catch((err) => log.warn('could not broadcast project change', { error: String(err) })) }
+  const control = createAppCardControl({
+    list: () => deps.monitorStore.listProjects(),
+    upsert: async (project) => { const saved = await deps.monitorStore.upsertProject({ project }); changed(); return saved },
+    remove: async (projectId) => {
+      if (!deps.monitorStore.deleteProject) throw new Error('Deleting project cards is not available here.')
+      await deps.monitorStore.deleteProject(projectId); changed()
+    }
+  })
+  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId) }
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */
@@ -81,7 +99,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsScrapingSites, sc.sites)
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)
   handleInvoke(IpcChannels.CollectionsScrapingLinks, sc.links)
-  startLaptop(async () => (await deps.monitorStore.listProjects()).some((p) => p.cardType === 'smart_ai'))
+  startLaptop(async () => (await deps.monitorStore.listProjects()).some((p) => p.cardType === 'smart_ai'), cardControlFor(deps))
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)

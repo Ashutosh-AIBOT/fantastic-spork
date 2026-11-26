@@ -1,6 +1,8 @@
 import { CARD_TYPES, type CardTypeOption } from '../../../../../shared/card-types'
 import type { DashboardProject, ProjectCardType } from '../../../../../shared/dashboard-contract'
-import { personById, personBySlug } from '../../../../../voidsplan'
+import { personCards } from '../../../../../shared/person-cards'
+
+export { personCards }
 
 const WAY_CARD_TYPES: Record<string, readonly ProjectCardType[]> = {
   company: ['auto_job_apply'],
@@ -39,40 +41,9 @@ export interface WayCardsResult {
   relatedTypes: CardTypeOption[]
 }
 
-function resolvePersonSlug(personId: string): string {
-  const byId = personById(personId)
-  if (byId) return byId.slug
-  const bySlug = personBySlug(personId)
-  if (bySlug) return bySlug.slug
-  if (personId.startsWith('vp-person-')) return personId.slice('vp-person-'.length)
-  return 'ashutosh'
-}
-
-function belongsToPerson(project: DashboardProject, slug: string): boolean {
-  const prefix = `vp-${slug}-`
-  if (project.id.startsWith(prefix)) return true
-  if (project.companyId?.startsWith(prefix)) return true
-  if (project.profileId?.startsWith(prefix)) return true
-  const isOtherVoidPerson = /^vp-(?!person-)[a-z]+-/.test(project.id)
-  if (!isOtherVoidPerson && slug === 'ashutosh') return true
-  return false
-}
-
 /** Default card type pre-selected when clicking "+ Add Card" from a Way to Earn page. */
 export function defaultCardTypeForWay(wayId: string): ProjectCardType {
   return DEFAULT_ADD_TYPE[wayId] ?? 'freelance'
-}
-
-/** Returns all non-system, active project cards belonging to the given person (or strictly to `profileId` when provided). */
-export function personCards(projects: readonly DashboardProject[], personId: string, profileId?: string): DashboardProject[] {
-  const slug = resolvePersonSlug(personId)
-  return projects.filter((p) => {
-    if (p.workflowStatus === 'completed' || p.workflowStatus === 'removed') return false
-    const cardType: ProjectCardType = p.cardType ?? 'freelance'
-    if (cardType === 'smart_ai' || cardType === 'domain_scraper') return false
-    if (profileId) return p.profileId === profileId
-    return belongsToPerson(p, slug)
-  })
 }
 
 /** Returns only the project cards belonging to the person and matching the given Way to Earn. */

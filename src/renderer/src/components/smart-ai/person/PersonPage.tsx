@@ -5,6 +5,14 @@ import { ProfileCardsHubPage } from './ProfileCardsHubPage'
 import { CheckIn } from './CheckIn'
 import { ComputerSecurityPage } from './ComputerSecurityPage'
 import { ComputerStoragePage } from './ComputerStoragePage'
+import { MalwareScannerPage } from './MalwareScannerPage'
+import { DockerSandboxPage } from './DockerSandboxPage'
+import { WorkshopSyncPage } from './WorkshopSyncPage'
+import { BackupCleanupPage } from './BackupCleanupPage'
+import { AgentApprovalsPage } from './AgentApprovalsPage'
+import { AgentAccessPage } from './AgentAccessPage'
+import { ProtectedItemsPage } from './ProtectedItemsPage'
+import { ComputerOverviewPage } from './ComputerOverviewPage'
 import { Dashboard } from './Dashboard'
 import { Fields } from './Fields'
 import { More } from './More'
@@ -14,15 +22,9 @@ import { WayProjectCards } from './WayProjectCards'
 import { muted } from './ui'
 import { usePerson } from './use-person-data'
 
-/** One page of a person's old Home (About me, Home, School, a way to earn, Money, Targets, Tries, Check-in, or the person Dashboard), now a page of the person's Smart AI card. The same pages and the same saved answers as before. */
-export function PersonPage({ personId, profileId, page, go }: { personId: string; profileId?: string; page: string; go: (page: string) => void }): React.JSX.Element {
-  if (page === 'computer-storage') return <ComputerStoragePage />
-  if (page === 'computer-security') return <ComputerSecurityPage />
-  if (page === 'profile-cards-hub') return <ProfileCardsHubPage personId={personId} profileId={profileId} />
-  if (page.startsWith('cardtype:')) {
-    return <CardTypePage personId={personId} profileId={profileId} cardTypeId={page.slice('cardtype:'.length)} />
-  }
-  const p = usePerson(personId); const def = pageOf(page)
+function PersonDetailPage({ personId, page, go }: { personId: string; page: string; go: (page: string) => void }): React.JSX.Element {
+  const p = usePerson(personId)
+  const def = pageOf(page)
   if (!def) return <p style={{ color: muted }}>This page does not exist.</p>
   return (
     <div data-testid="person-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
@@ -35,4 +37,23 @@ export function PersonPage({ personId, profileId, page, go }: { personId: string
         : <>{def.type === 'way' ? <WayProjectCards personId={personId} wayId={def.id} /> : null}<Fields personId={personId} page={def} values={p.values} />{def.type === 'way' ? <TriesLog personId={personId} entries={p.entries} way={def.id} /> : null}</>}
     </div>
   )
+}
+
+/** One page of a person's old Home (About me, Home, School, a way to earn, Money, Targets, Tries, Check-in, or the person Dashboard), now a page of the person's Smart AI card. The same pages and the same saved answers as before. */
+export function PersonPage({ personId, profileId, page, go }: { personId: string; profileId?: string; page: string; go: (page: string) => void }): React.JSX.Element {
+  if (page === 'computer-overview') return <ComputerOverviewPage go={go} />
+  if (page === 'computer-storage') return <ComputerStoragePage />
+  if (page === 'computer-security') return <ComputerSecurityPage />
+  if (page === 'malware-scanner') return <MalwareScannerPage />
+  if (page === 'docker-sandbox') return <DockerSandboxPage />
+  if (page === 'workshop-sync') return <WorkshopSyncPage />
+  if (page === 'backup-cleanup') return <BackupCleanupPage />
+  if (page === 'agent-approvals') return <AgentApprovalsPage />
+  if (page === 'agent-access') return <AgentAccessPage personId={personId} />
+  if (page === 'protected-items') return <ProtectedItemsPage />
+  if (page === 'profile-cards-hub') return <ProfileCardsHubPage personId={personId} profileId={profileId} />
+  if (page.startsWith('cardtype:')) {
+    return <CardTypePage personId={personId} profileId={profileId} cardTypeId={page.slice('cardtype:'.length)} />
+  }
+  return <PersonDetailPage personId={personId} page={page} go={go} />
 }

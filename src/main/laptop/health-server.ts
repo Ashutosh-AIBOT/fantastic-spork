@@ -1,10 +1,11 @@
-import { randomBytes } from 'node:crypto'
-import { writeFileSync } from 'node:fs'
+import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { ASHUTOSH_ID } from '../../voidsplan'
+import type { IncomingMessage as Req, ServerResponse } from 'node:http'
 import { log } from '../logging'
+import { atomicWriteFileSync } from '../storage/atomic-write'
 import { getPersonBrief, getPersonDataStore } from '../people'
 import { analyzeLaptopWithNim } from './ai-analyze'
 import { readHealth } from './health'
@@ -41,17 +42,18 @@ tick();setInterval(tick,3000)
 let server: Server | null = null
 let mcpToken = process.env.COSMIC_MCP_TOKEN || ''
 
-function ensureMcpToken(): string {
+/** The token MCP clients must send (made once, saved to ~/.cosmic-mcp.token with mode 600). */
+export function ensureMcpToken(): string {
   if (!mcpToken) {
     mcpToken = randomBytes(32).toString('hex')
-    try { writeFileSync(join(homedir(), '.cosmic-mcp.token'), mcpToken, { mode: 0o600 }) } catch { /* best-effort */ }
+    try { atomicWriteFileSync(join(homedir(), '.cosmic-mcp.token'), mcpToken, { mode: 0o600 }) } catch { /* best-effort */ }
   }
   return mcpToken
 }
 
 function checkMcpAuth(req: IncomingMessage, target: string): { ok: true } | { ok: false; status: number; error: string } {
   const token = String(req.headers['x-mcp-token'] ?? '')
-  if (!mcpToken || token !== mcpToken) return { ok: false, status: 401, error: 'unauthorized' }
+  if (!mcpToken || token.length !== mcpToken.length || !timingSafeEqual(Buffer.from(token), Buffer.from(mcpToken))) return { ok: false, status: 401, error: 'unauthorized' }
   const scopedPerson = req.headers['x-mcp-person'] ? String(req.headers['x-mcp-person']) : null
   const scopeKind = req.headers['x-mcp-scope'] ? String(req.headers['x-mcp-scope']) : null
   if (scopedPerson && (scopeKind === 'profile' || scopeKind === 'card') && target !== scopedPerson) {
@@ -60,15 +62,32 @@ function checkMcpAuth(req: IncomingMessage, target: string): { ok: true } | { ok
   return { ok: true }
 }
 
-/** The System health and card API page, served to this laptop only (127.0.0.1:47321). */
-export function startHealthServer(): void {
+/** Serves `/api/mcp/*` for an already-authenticated caller scoped to `personId`; returns false when the path is not its own. */
+export type McpRoute = (req: Req, res: ServerResponse, path: string, personId: string) => boolean
+
+/** The System health and card API page, served to this laptop only (127.0.0.1:47321). With `mcpRoute`, also the card-control API the MCP server forwards to. */
+export function startHealthServer(mcpRoute?: McpRoute): void {
   if (server) return
   ensureMcpToken()
-  server = createServer((req, res) => {
+  server = createHealthServer(mcpRoute)
+  server.on('error', (e) => { log.warn('health page could not start', { error: String(e) }); server = null })
+  server.listen(HEALTH_PORT, '127.0.0.1')
+}
+
+/** The server itself, not yet listening (tests listen on a free port). Requests that need it check the MCP token. */
+export function createHealthServer(mcpRoute?: McpRoute): Server {
+  return createServer((req, res) => {
     const rawUrl = req.url ?? '/'
     const path = rawUrl.split('?')[0]
     const query = new URLSearchParams(rawUrl.includes('?') ? rawUrl.slice(rawUrl.indexOf('?') + 1) : '')
     const queryPerson = query.get('personId')
+    if (path.startsWith('/api/mcp/')) {
+      const person = String(req.headers['x-mcp-person'] ?? ASHUTOSH_ID)
+      const auth = checkMcpAuth(req, person)
+      if (!auth.ok) { res.writeHead(auth.status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: auth.error })); return }
+      if (mcpRoute?.(req, res, path, person)) return
+      res.writeHead(404, { 'content-type': 'application/json' }).end('{"error":"not_found"}'); return
+    }
     if (req.method === 'POST') {
       void (async () => {
         const body = await readJson(req); const store = getPersonDataStore()
@@ -127,6 +146,4 @@ export function startHealthServer(): void {
     if (path === '/' || path === '/health') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(PAGE); return }
     res.writeHead(404).end()
   })
-  server.on('error', (e) => { log.warn('health page could not start', { error: String(e) }); server = null })
-  server.listen(HEALTH_PORT, '127.0.0.1')
 }

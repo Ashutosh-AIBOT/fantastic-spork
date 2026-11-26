@@ -34,11 +34,45 @@ function parseFailedUnits(raw: string, scope: 'system' | 'user'): LaptopSecurity
     .map((unit) => ({ unit, scope }))
 }
 
+export function detectFirewallStatus(probes: {
+  ufw: string
+  firewalld: string
+  nft: string
+  iptables: string
+}): { active: boolean; summary: string; backend: string } {
+  const ufwLower = probes.ufw.toLowerCase()
+  if (ufwLower.includes('status: active')) {
+    return { active: true, backend: 'ufw', summary: probes.ufw.split('\n')[0]?.trim() || 'ufw active' }
+  }
+  if (probes.firewalld.trim().toLowerCase() === 'running') {
+    return { active: true, backend: 'firewalld', summary: 'firewalld: running' }
+  }
+  const nftTrim = probes.nft.trim()
+  if (nftTrim && (/\bchain\s+/i.test(nftTrim) || /\btable\s+/i.test(nftTrim))) {
+    const tables = nftTrim.split('\n').filter((l) => l.trim().startsWith('table ')).length
+    return { active: true, backend: 'nftables', summary: `nftables active (${tables || 1} table(s))` }
+  }
+  const iptLines = probes.iptables.split('\n').map((l) => l.trim()).filter(Boolean)
+  const hasRestrictivePolicy = iptLines.some((l) => /^-P\s+(INPUT|FORWARD)\s+(DROP|REJECT)\b/.test(l))
+  const hasRules = iptLines.some((l) => l.startsWith('-A '))
+  if (hasRestrictivePolicy || hasRules) {
+    return { active: true, backend: 'iptables', summary: `iptables active (${iptLines.length} rule(s))` }
+  }
+  return {
+    active: false,
+    backend: 'none',
+    summary: probes.ufw.split('\n')[0]?.trim() || 'No active firewall detected (checked ufw, firewalld, nftables, iptables)'
+  }
+}
+
 /** Reads open listening ports, firewall/SSH status, failed systemd units, and local Git repo states. */
 export async function readSecurityReport(): Promise<LaptopSecurityReport> {
-  const [ssRaw, ufwRaw, sshRaw, failedSysRaw, failedUserRaw, repos] = await Promise.all([
+  const [ssRaw, ufwRaw, firewalldRaw, nftRaw, iptablesRaw, sshRaw, failedSysRaw, failedUserRaw, repos] = await Promise.all([
     out('ss', ['-tulpnH'], 3000),
     out('ufw', ['status'], 2500),
+    out('firewall-cmd', ['--state'], 2500),
+    out('nft', ['list', 'ruleset'], 2500),
+    out('iptables', ['-S'], 2500),
     out('systemctl', ['is-active', 'ssh'], 2000),
     out('systemctl', ['--failed', '--no-legend', '--plain'], 2500),
     out('systemctl', ['--user', '--failed', '--no-legend', '--plain'], 2500),
@@ -48,11 +82,8 @@ export async function readSecurityReport(): Promise<LaptopSecurityReport> {
   const ports = parseSecurityPorts(ssRaw)
   const exposedCount = ports.filter((p) => p.exposed).length
   const localOnlyCount = ports.length - exposedCount
-  const ufwLower = ufwRaw.toLowerCase()
-  const firewall = {
-    active: ufwLower.includes('status: active'),
-    summary: ufwRaw.split('\n')[0]?.trim() || 'ufw not accessible (may require root or not installed)'
-  }
+  const fw = detectFirewallStatus({ ufw: ufwRaw, firewalld: firewalldRaw, nft: nftRaw, iptables: iptablesRaw })
+  const firewall = { active: fw.active, summary: fw.summary }
   const sshStatus = sshRaw.trim() || 'inactive'
   const failedServices = [
     ...parseFailedUnits(failedSysRaw, 'system'),
@@ -69,7 +100,7 @@ export async function readSecurityReport(): Promise<LaptopSecurityReport> {
   if (!firewall.active) {
     findings.push({ level: 'warn', text: `Firewall check: ${firewall.summary}` })
   } else {
-    findings.push({ level: 'ok', text: 'UFW firewall is active.' })
+    findings.push({ level: 'ok', text: `Firewall (${fw.backend}) is active: ${firewall.summary}` })
   }
   if (failedServices.length > 0) {
     findings.push({ level: 'warn', text: `${failedServices.length} failed service(s): ${failedServices.map((f) => f.unit).join(', ')}` })

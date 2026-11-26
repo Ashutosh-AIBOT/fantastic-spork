@@ -1,0 +1,88 @@
+import { ApprovalQueue, type DecidedApproval, type PendingApproval } from './approvals'
+import type { CardTool, McpToolListing, ToolArgs, ToolContext, ToolOutcome } from './types'
+import { validateArgs } from './validate'
+
+export interface AuditEntry {
+  tool: string
+  tier: CardTool['tier']
+  personId: string
+  caller: string
+  status: 'done' | 'queued' | 'error' | 'approved' | 'rejected'
+  /** Argument names only — values can be long or private and stay out of the log. */
+  argKeys: string[]
+  error?: string
+}
+
+export interface CardControl {
+  list: () => McpToolListing[]
+  call: (name: string, rawArgs: unknown, ctx: ToolContext) => Promise<ToolOutcome>
+  approvals: () => { pending: PendingApproval[]; history: DecidedApproval[] }
+  /** Only the card UI calls this (over IPC). There is no HTTP or MCP route to it. */
+  decide: (approvalId: string, approved: boolean) => Promise<DecidedApproval>
+}
+
+const message = (e: unknown): string => (e instanceof Error ? e.message : String(e))
+
+function listing(t: CardTool): McpToolListing {
+  return {
+    name: t.name,
+    title: t.title,
+    description: `${t.description}${t.tier === 'approve' ? ' Needs the person’s approval in the card: the call returns an approvalId and runs only after they approve it.' : ''}`,
+    inputSchema: t.input,
+    annotations: { title: t.title, readOnlyHint: t.tier === 'read', destructiveHint: t.tier === 'approve', idempotentHint: t.tier === 'read', openWorldHint: false }
+  }
+}
+
+/** The one place every agent call goes through: validate → tier policy → run → audit. */
+export function createCardControl(tools: readonly CardTool[], audit: (e: AuditEntry) => void, queue = new ApprovalQueue()): CardControl {
+  const byName = new Map<string, CardTool>()
+  for (const t of tools) {
+    if (byName.has(t.name)) throw new Error(`duplicate card tool: ${t.name}`)
+    byName.set(t.name, t)
+  }
+  const note = (t: CardTool, ctx: { personId: string; caller: string }, args: ToolArgs, status: AuditEntry['status'], error?: string): void => {
+    try { audit({ tool: t.name, tier: t.tier, personId: ctx.personId, caller: ctx.caller, status, argKeys: Object.keys(args), ...(error ? { error } : {}) }) } catch { /* the audit never breaks a call */ }
+  }
+
+  return {
+    list: () => [...byName.values()].map(listing),
+    async call(name, rawArgs, ctx) {
+      const tool = byName.get(name)
+      if (!tool) return { status: 'error', error: `unknown tool: ${name}` }
+      const checked = validateArgs(tool.input, rawArgs)
+      if (!checked.ok) { note(tool, ctx, {}, 'error', checked.error); return { status: 'error', error: checked.error } }
+      if (tool.tier === 'approve') {
+        try {
+          const item = queue.propose(tool.name, tool.title, checked.args, ctx)
+          note(tool, ctx, checked.args, 'queued')
+          return { status: 'queued', approvalId: item.id, message: `Waiting for approval in the Profile Home card (Command Center → Approvals). Expires ${item.expiresAt}.` }
+        } catch (e) { note(tool, ctx, checked.args, 'error', message(e)); return { status: 'error', error: message(e) } }
+      }
+      try {
+        const result = await tool.run(checked.args, ctx)
+        note(tool, ctx, checked.args, 'done')
+        return { status: 'done', result }
+      } catch (e) {
+        note(tool, ctx, checked.args, 'error', message(e))
+        return { status: 'error', error: message(e) }
+      }
+    },
+    approvals: () => queue.list(),
+    async decide(approvalId, approved) {
+      const item = queue.take(approvalId)
+      if (!item) throw new Error('this approval is unknown or has expired')
+      const tool = byName.get(item.tool)
+      const ctx = { personId: item.personId, caller: item.caller }
+      if (!tool) return queue.record(item, 'rejected', { ok: false, error: 'the tool no longer exists' })
+      if (!approved) { note(tool, ctx, item.args, 'rejected'); return queue.record(item, 'rejected') }
+      try {
+        const result = await tool.run(item.args, ctx)
+        note(tool, ctx, item.args, 'approved')
+        return queue.record(item, 'approved', { ok: true, result })
+      } catch (e) {
+        note(tool, ctx, item.args, 'error', message(e))
+        return queue.record(item, 'approved', { ok: false, error: message(e) })
+      }
+    }
+  }
+}
