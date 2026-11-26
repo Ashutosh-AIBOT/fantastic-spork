@@ -5,7 +5,7 @@ import { openProfileHome } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { switchTo } from '../../lib/switch'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
-import { usePendingInScope, withCommonRows } from '../smart-ai'
+import { previewChild, usePendingInScope, withCommonRows } from '../smart-ai'
 
 /** Sidebar rows for L8 Identity Card: START (Dashboard, About, Home), full SMART AI, and Workspaces & Companies. */
 export function IdentityCardRows(): React.JSX.Element {
@@ -67,13 +67,10 @@ export function IdentityCardRows(): React.JSX.Element {
           icon: '🏢',
           label: ws.name,
           testId: `identity-ws-${ws.id}`,
-          onClick: () => {
-            void (async () => {
-              await switchTo({ mode: 'company' })
-              useActiveCompanyId.setState({ id: ws.id })
-              openWorkspaceCard('overview')
-            })()
-          }
+          onClick: previewChild(setTab, {
+            cardId: `L9:${ws.id}`, level: 'L9', name: ws.name, icon: '🏢', subtitle: 'workspace',
+            open: () => { void (async () => { await switchTo({ mode: 'company' }); useActiveCompanyId.setState({ id: ws.id }); openWorkspaceCard('overview') })() }
+          })
         }))
       ]
     },
@@ -96,13 +93,10 @@ export function IdentityCardRows(): React.JSX.Element {
           icon: '🏛️',
           label: co.name,
           testId: `identity-co-${co.id}`,
-          onClick: () => {
-            void (async () => {
-              await switchTo({ mode: 'companies' })
-              useActiveCompanyId.setState({ id: co.id })
-              openWorkspaceCard('overview')
-            })()
-          }
+          onClick: previewChild(setTab, {
+            cardId: `L9:${co.id}`, level: 'L9', name: co.name, icon: '🏛️', subtitle: 'company',
+            open: () => { void (async () => { await switchTo({ mode: 'companies' }); useActiveCompanyId.setState({ id: co.id }); openWorkspaceCard('overview') })() }
+          })
         }))
       ]
     }

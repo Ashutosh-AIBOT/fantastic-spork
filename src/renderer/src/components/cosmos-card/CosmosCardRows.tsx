@@ -11,9 +11,13 @@ import { useCosmos } from '../../lib/cosmos'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { useVoidUi } from '../../lib/void-ui'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
-import { usePendingInScope, withCommonRows } from '../smart-ai'
+import { previewChild, usePendingInScope, withCommonRows } from '../smart-ai'
 
 /** Collapsible sidebar rows for L1–L5 Cards: START (Dashboard, About), full SMART AI, and Children. */
+const CHILD_LEVEL = { void: 'L2', void_instance: 'L3', galaxy: 'L4', arm: 'L5', system: 'L6' } as const
+/** The child's own activity id (same rule as card-context: anything under a Void other than Void 01 carries its Void). */
+const childCardId = (level: keyof typeof CHILD_LEVEL, id: string, voidId: string): string => `${CHILD_LEVEL[level]}:${voidId && voidId !== 'v1' ? `${voidId}/` : ''}${id}`
+
 export function CosmosCardRows(): React.JSX.Element {
   const level = useSpecialCardUi((s) => s.cosmosLevel)
   const activeTab = useSpecialCardUi((s) => s.activeTab)
@@ -87,13 +91,16 @@ export function CosmosCardRows(): React.JSX.Element {
         badge: ch.ready === false ? 'Soon' : undefined,
         active: level === 'void' && activeTab === `void-page:${ch.id}`,
         testId: `cosmos-child-${ch.id}`,
-        onClick: () => {
-          if (level === 'void') { setTab(`void-page:${ch.id}`) }
-          else if (level === 'void_instance') { pick('galaxy', ch.id); openCosmos('galaxy', 'overview') }
-          else if (level === 'galaxy') { pick('arm', ch.id); openCosmos('arm', 'overview') }
-          else if (level === 'arm') { pick('system', ch.id); openCosmos('system', 'overview') }
-          else { pick('planet', ch.id); openPlanet('dashboard') }
-        }
+        // P13: a child opens inside this card; only its "Open this card" button moves the top bar.
+        onClick: level === 'void' ? () => setTab(`void-page:${ch.id}`) : previewChild(setTab, {
+          cardId: childCardId(level, ch.id, voidCurrent), level: CHILD_LEVEL[level], name: ch.name, icon: ch.icon,
+          open: () => {
+            if (level === 'void_instance') { pick('galaxy', ch.id); openCosmos('galaxy', 'overview') }
+            else if (level === 'galaxy') { pick('arm', ch.id); openCosmos('arm', 'overview') }
+            else if (level === 'arm') { pick('system', ch.id); openCosmos('system', 'overview') }
+            else { pick('planet', ch.id); openPlanet('dashboard') }
+          }
+        })
       }))
     }
   ]

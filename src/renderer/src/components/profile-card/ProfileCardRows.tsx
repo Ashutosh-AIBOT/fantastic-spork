@@ -7,7 +7,7 @@ import { openProfileHomeForProfile } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
-import { usePendingInScope, withCommonRows } from '../smart-ai'
+import { previewChild, usePendingInScope, withCommonRows } from '../smart-ai'
 
 /** Sidebar rows for L10 Profile Card: START (Dashboard, About), full SMART AI, Profile Home (L11), and Project Cards (L12). */
 export function ProfileCardRows(): React.JSX.Element {
@@ -69,10 +69,10 @@ export function ProfileCardRows(): React.JSX.Element {
         icon: '📁',
         label: cardLabel(c) || c.name,
         testId: `profile-card-project-${c.id}`,
-        onClick: () => {
-          closeSpecial()
-          selectProjectFromNavbar(c.id, c.profileId)
-        }
+        onClick: previewChild(setTab, {
+          cardId: c.id, level: 'L12', name: cardLabel(c) || c.name, icon: '📁', subtitle: 'project card',
+          open: () => { closeSpecial(); selectProjectFromNavbar(c.id, c.profileId) }
+        })
       }))
     }
   ]
