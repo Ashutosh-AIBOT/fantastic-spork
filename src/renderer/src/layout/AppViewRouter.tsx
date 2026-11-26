@@ -26,6 +26,7 @@ import { PlaceCardContent } from '../components/place-card'
 import { CosmosCardContent } from '../components/cosmos-card'
 import { ProfileCardContent } from '../components/profile-card'
 import { SmartAiContent } from '../components/smart-ai/SmartAiContent'
+import { CardErrorBoundary } from '../components/CardErrorBoundary'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 
@@ -100,7 +101,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   const placeId = useSpecialCardUi((s) => s.placeId)
   const cosmosPath = useCosmos((s) => s.path)
   const personId = usePeople((s) => s.activeId)
-  useCardActivity({ specialKind, cosmosLevel, placeId, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome })
+  const activityCtx = useCardActivity({ specialKind, cosmosLevel, placeId, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome })
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
       {browserAuthBusy && authPhase ? (
@@ -117,6 +118,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         </div>
       ) : null}
 
+      <CardErrorBoundary cardId={activityCtx.cardId} level={activityCtx.level} path={activityCtx.path} resetKey={activityCtx.cardId}>
       {specialKind === 'workspace' ? (
         <WorkspaceCardContent activeCompany={activeCompany} />
       ) : specialKind === 'identity' ? (
@@ -220,6 +222,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
           onOpenCreateCard={() => useCreateCardUi.getState().open('freelance')}
         />
       )}
+      </CardErrorBoundary>
     </main>
   )
 }

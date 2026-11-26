@@ -1,18 +1,59 @@
 import type { CardLevelId } from './card-levels'
 
 /** Everything a card's activity log records. Typed text is never recorded — only that a field was edited. */
-export type ActivityKind = 'click' | 'dblclick' | 'contextmenu' | 'key' | 'edit' | 'dwell' | 'open' | 'close' | 'agent' | 'log'
+export type ActivityKind =
+  | 'click'
+  | 'dblclick'
+  | 'contextmenu'
+  | 'key'
+  | 'edit'
+  | 'dwell'
+  | 'open'
+  | 'close'
+  | 'agent'
+  | 'log'
+  | 'error'
 
 /** What was acted on: enough to know which control it was, never the content of a field. */
 export interface ActivityTarget { testId?: string; role?: string; label?: string; text?: string; tag?: string }
 
+export interface ActivityPathSegment {
+  level: CardLevelId
+  id: string
+  name?: string
+}
+
+export interface ActivitySource {
+  layer: 'ui' | 'main' | 'agent' | 'scanner' | 'vault'
+  method: string
+}
+
+export interface ActivityErrorInfo {
+  name: string
+  message: string
+  code?: string
+  stack?: string
+}
+
 export interface ActivityEvent {
-  /** Epoch ms. */
+  /** Epoch ms (system clock). */
   t: number
+  /** IANA timezone name, e.g. Asia/Kolkata. */
+  tz?: string
+  /** Minutes east of UTC (e.g. 330 for IST). */
+  tzOffsetMin?: number
+  /** Trusted network clock minus system clock in ms; null when offline/unverified. */
+  skewMs?: number | null
   kind: ActivityKind
   cardId: string
   /** The card's level, or `app` for things outside any card (top bar, settings…). */
   level: CardLevelId | 'app'
+  /** Full hierarchy path from L1 (or Earth) down to this card. */
+  path?: ActivityPathSegment[]
+  source?: ActivitySource
+  outcome?: 'ok' | 'warn' | 'error'
+  durationMs?: number
+  error?: ActivityErrorInfo
   target?: ActivityTarget
   /** Cursor position for clicks and cursor stops (CSS pixels, rounded). */
   x?: number

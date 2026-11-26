@@ -1,17 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ActivityEvent, ActivityKind, CardActivitySummary, CombinedActivityQuery } from '../../../../../shared/card-activity'
 import type { CardLevelId } from '../../../../../shared/card-levels'
 import { ALL_ACTIVITY_KINDS, CardActivityCombinedBar } from './CardActivityCombinedBar'
+import { CardActivityRow, describeActivityEvent } from './CardActivityRow'
 import { card, ghost, input, muted } from './ui'
-
-const time = (t: number): string => new Date(t).toLocaleTimeString()
-const what = (e: ActivityEvent): string => {
-  const tg = e.target
-  const name = tg?.label || tg?.text || tg?.testId || tg?.tag || ''
-  if (e.kind === 'key') return `${e.key}${name ? ` on ${name}` : ''}`
-  if (e.detail) return e.detail
-  return name + (e.x !== undefined ? ` @ ${e.x},${e.y}` : '')
-}
 
 function downloadBlob(content: string, filename: string, mime: string): void {
   const url = URL.createObjectURL(new Blob([content], { type: mime }))
@@ -30,18 +22,32 @@ export function CardActivityPage(): React.JSX.Element {
   const [from, setFrom] = useState(''); const [to, setTo] = useState('')
   const [events, setEvents] = useState<ActivityEvent[]>([])
   const [kinds, setKinds] = useState<ActivityKind[]>([])
+  const [errorsOnly, setErrorsOnly] = useState(false)
+  const [search, setSearch] = useState('')
+  const [following, setFollowing] = useState(true)
   const [day, setDay] = useState('')
   const [err, setErr] = useState<string | null>(null)
   const api = window.api?.collections
 
   useEffect(() => {
-    void api?.activityCards?.().then((r) => { if (r.ok) { setCards(r.value); setSel((s) => s ?? r.value[0]?.cardId ?? null) } else setErr(r.error) })
+    void api?.activityCards?.().then((r) => {
+      if (r.ok) { setCards(r.value); setSel((s) => s ?? r.value[0]?.cardId ?? null) } else setErr(r.error)
+    })
   }, [api])
 
+  const effectiveKinds = useMemo<ActivityKind[]>(() => {
+    if (errorsOnly) return ['error']
+    return kinds
+  }, [errorsOnly, kinds])
+
   const combinedQuery = useCallback((): CombinedActivityQuery => ({
-    ...(selectedCards.length ? { cardIds: selectedCards } : {}), ...(levels.length ? { levels } : {}),
-    ...(from ? { from } : {}), ...(to ? { to } : {}), ...(kinds.length ? { kinds } : {}), limit: 1000
-  }), [selectedCards, levels, from, to, kinds])
+    ...(selectedCards.length ? { cardIds: selectedCards } : {}),
+    ...(levels.length ? { levels } : {}),
+    ...(from ? { from } : {}),
+    ...(to ? { to } : {}),
+    ...(effectiveKinds.length ? { kinds: effectiveKinds } : {}),
+    limit: 1000
+  }), [selectedCards, levels, from, to, effectiveKinds])
 
   const load = useCallback(async (): Promise<void> => {
     if (mode === 'combined') {
@@ -51,10 +57,22 @@ export function CardActivityPage(): React.JSX.Element {
       return
     }
     if (!sel || typeof api?.activityRead !== 'function') return
-    const r = await api.activityRead({ cardId: sel, ...(day ? { day } : {}), ...(kinds.length ? { kinds } : {}), limit: 1000 })
+    const r = await api.activityRead({
+      cardId: sel,
+      ...(day ? { day } : {}),
+      ...(effectiveKinds.length ? { kinds: effectiveKinds } : {}),
+      limit: 1000
+    })
     if (r.ok) setEvents(r.value); else setErr(r.error)
-  }, [api, mode, sel, day, kinds, combinedQuery])
+  }, [api, mode, sel, day, effectiveKinds, combinedQuery])
+
   useEffect(() => { void load() }, [load])
+
+  useEffect(() => {
+    if (!following) return
+    const id = setInterval(() => { void load() }, 3000)
+    return () => clearInterval(id)
+  }, [following, load])
 
   const handleExport = async (fmt: 'jsonl' | 'csv'): Promise<void> => {
     if (typeof api?.activityExport !== 'function') return
@@ -67,14 +85,34 @@ export function CardActivityPage(): React.JSX.Element {
     setter((cur) => (cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item]))
   const current = cards.find((c) => c.cardId === sel)
 
+  const filteredEvents = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    const base = errorsOnly
+      ? events.filter((e) => e.kind === 'error' || e.outcome === 'error' || !!e.error)
+      : events
+    if (!q) return base
+    return base.filter((e) => {
+      const hay = `${e.cardId} ${e.level} ${e.kind} ${e.source?.method ?? ''} ${describeActivityEvent(e)}`.toLowerCase()
+      return hay.includes(q)
+    })
+  }, [events, errorsOnly, search])
+
   return (
     <div data-testid="card-activity-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🧾 Card Activity</h1>
-          <p style={{ margin: '4px 0 0', color: muted }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls. Kept 30 days.</p>
+          <p style={{ margin: '4px 0 0', color: muted }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
         </div>
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          <button
+            type="button"
+            data-testid="follow-toggle"
+            onClick={() => setFollowing((f) => !f)}
+            style={{ ...ghost, borderColor: following ? 'rgba(34,197,94,.6)' : undefined }}
+          >
+            {following ? '● Live' : 'Paused'}
+          </button>
           <button type="button" data-testid="mode-one" onClick={() => setMode('one')} style={{ ...ghost, borderColor: mode === 'one' ? 'rgba(167,139,250,.7)' : undefined }}>One card</button>
           <button type="button" data-testid="mode-combined" onClick={() => setMode('combined')} style={{ ...ghost, borderColor: mode === 'combined' ? 'rgba(167,139,250,.7)' : undefined }}>Combined</button>
         </div>
@@ -106,16 +144,30 @@ export function CardActivityPage(): React.JSX.Element {
                 </select>
               </>
             ) : null}
-            {ALL_ACTIVITY_KINDS.map(([k, label]) => <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} style={{ ...ghost, padding: '3px 8px', fontSize: 11, borderColor: kinds.includes(k) ? 'rgba(167,139,250,.7)' : undefined }}>{label}</button>)}
+            <button
+              type="button"
+              data-testid="errors-only-btn"
+              onClick={() => setErrorsOnly((v) => !v)}
+              style={{ ...ghost, padding: '3px 9px', fontSize: 11, borderColor: errorsOnly ? 'rgba(239,68,68,.8)' : undefined, color: errorsOnly ? '#fca5a5' : undefined }}
+            >
+              Errors only
+            </button>
+            <input
+              aria-label="Search activity"
+              data-testid="activity-search"
+              placeholder="Search method, card, detail..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{ ...input, width: 220, padding: '4px 8px', fontSize: 12 }}
+            />
+            {ALL_ACTIVITY_KINDS.map(([k, label]) => (
+              <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} style={{ ...ghost, padding: '3px 8px', fontSize: 11, borderColor: kinds.includes(k) ? 'rgba(167,139,250,.7)' : undefined }}>{label}</button>
+            ))}
           </div>
-          <div data-testid="activity-events" style={{ display: 'grid', gap: 2, fontSize: 12.5, fontFamily: 'ui-monospace, monospace' }}>
-            {events.length === 0 ? <span style={{ color: muted, fontFamily: 'inherit' }}>Nothing recorded for this filter.</span> : null}
-            {events.slice().reverse().map((e, i) => (
-              <div key={`${e.t}-${i}`} style={{ display: 'grid', gridTemplateColumns: mode === 'combined' ? '80px 140px 90px minmax(0, 1fr)' : '80px 90px minmax(0, 1fr)', gap: 8 }}>
-                <span style={{ color: muted }}>{time(e.t)}</span>
-                {mode === 'combined' ? <span style={{ color: '#93c5fd', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.level} · {e.cardId}</span> : null}
-                <span>{e.kind}</span><span style={{ overflowWrap: 'anywhere' }}>{what(e)}</span>
-              </div>
+          <div data-testid="activity-events" style={{ display: 'grid', gap: 4 }}>
+            {filteredEvents.length === 0 ? <span style={{ color: muted }}>Nothing recorded for this filter.</span> : null}
+            {filteredEvents.slice().reverse().map((e, i) => (
+              <CardActivityRow key={`${e.t}-${e.cardId}-${i}`} event={e} showPath />
             ))}
           </div>
         </section>

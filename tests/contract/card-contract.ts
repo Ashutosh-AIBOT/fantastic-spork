@@ -74,10 +74,15 @@ export function describeCardContract(subject: CardContractSubject): void {
     }
 
     it('attributes a click inside to this card’s activity log', async () => {
-      const sent: Array<{ kind: string; cardId: string; level: string }> = []
+      const sent: Array<{ kind: string; cardId: string; level: string; path?: Array<{ level: string; id: string }> }> = []
       const cap = startActivityCapture({
         send: (batch) => sent.push(...batch),
-        context: () => ({ cardId: subject.cardId, level: subject.level, label: subject.label })
+        context: () => ({
+          cardId: subject.cardId,
+          level: subject.level,
+          label: subject.label,
+          path: subject.level === 'app' ? undefined : [{ level: subject.level, id: subject.cardId, name: subject.label }]
+        })
       })
       try {
         render(
@@ -86,7 +91,11 @@ export function describeCardContract(subject: CardContractSubject): void {
         const btn = screen.getAllByRole('button')[0]!
         await act(async () => { fireEvent.click(btn) })
         cap.flush()
-        expect(sent.some((e) => e.kind === 'click' && e.cardId === subject.cardId && e.level === subject.level)).toBe(true)
+        expect(sent.some((e) => {
+          if (e.kind !== 'click' || e.cardId !== subject.cardId || e.level !== subject.level) return false
+          if (subject.level === 'app') return true
+          return e.path?.[e.path.length - 1]?.id === subject.cardId
+        })).toBe(true)
       } finally {
         cap.stop()
       }

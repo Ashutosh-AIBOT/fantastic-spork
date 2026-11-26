@@ -4,17 +4,24 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import { handleInvoke } from '../ipc/handle'
 import { log } from '../logging'
 import { exportCombined, readCombined } from './query'
+import { ActivityClock } from './clock'
 import { CardActivityStore } from './store'
 
-export { CardActivityStore, cardFolder, cleanEvent } from './store'
+export { CardActivityStore, cardFolder, cleanEvent, sanitizeErrorStack } from './store'
 export { exportCombined, readCombined } from './query'
 export { logAgentChatActivity } from './agent-log'
+export { ActivityClock, checkNetworkClockSkew, computeMedian } from './clock'
 
 let store: CardActivityStore | null = null
+let clock: ActivityClock | null = null
 let purgeTimer: ReturnType<typeof setInterval> | null = null
 
-/** Stops the daily purge (app shutdown, tests). */
-export function stopCardActivity(): void { if (purgeTimer) { clearInterval(purgeTimer); purgeTimer = null } }
+/** Stops the daily purge & clock timer (app shutdown, tests). */
+export function stopCardActivity(): void {
+  if (purgeTimer) { clearInterval(purgeTimer); purgeTimer = null }
+  clock?.stop()
+  clock = null
+}
 /** The app's activity store (null before `registerCardActivity` ran). */
 export const cardActivity = (): CardActivityStore | null => store
 
@@ -32,7 +39,9 @@ const LEVEL_OF_ID = (id: string): string => {
  */
 export function registerCardActivity(userData: string): CardActivityStore {
   const activityRoot = join(userData, 'card-activity')
-  store ??= new CardActivityStore(activityRoot)
+  clock ??= new ActivityClock()
+  clock.start()
+  store ??= new CardActivityStore(activityRoot, { skewMs: () => clock?.current().skewMs ?? null })
   const s = store
   try { s.purge() } catch (e) { log.warn('card activity purge failed', { error: String(e) }) }
   if (!purgeTimer) { purgeTimer = setInterval(() => { try { s.purge() } catch { /* next day */ } }, 24 * 60 * 60 * 1000); purgeTimer.unref?.() }

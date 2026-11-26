@@ -21,7 +21,7 @@ interface Props {
 export const ALL_ACTIVITY_KINDS: ReadonlyArray<[ActivityKind, string]> = [
   ['click', 'Clicks'], ['dblclick', 'Double-clicks'], ['contextmenu', 'Right-clicks'],
   ['dwell', 'Cursor stops'], ['key', 'Keys'], ['edit', 'Edits'],
-  ['open', 'Opened'], ['close', 'Left'], ['agent', 'Agent'], ['log', 'Log']
+  ['open', 'Opened'], ['close', 'Left'], ['agent', 'Agent'], ['log', 'Log'], ['error', 'Errors']
 ]
 
 export function CardActivityCombinedBar({ cards, selectedCards, levels, from, to, onToggleCard, onToggleLevel, onFrom, onTo, onExport }: Props): React.JSX.Element {

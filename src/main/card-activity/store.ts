@@ -1,11 +1,23 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, statSync, unlinkSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
-import type { ActivityEvent, ActivityQuery, CardActivitySummary } from '../../shared/card-activity'
+import type {
+  ActivityErrorInfo,
+  ActivityEvent,
+  ActivityPathSegment,
+  ActivityQuery,
+  ActivitySource,
+  CardActivitySummary
+} from '../../shared/card-activity'
+import type { CardLevelId } from '../../shared/card-levels'
 import { maskSecrets } from '../../shared/secrets'
+import { atomicWriteFileSync } from '../storage/atomic-write'
 
 const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.jsonl$/
-const KINDS = new Set(['click', 'dblclick', 'contextmenu', 'key', 'edit', 'dwell', 'open', 'close', 'agent', 'log'])
+const KINDS = new Set(['click', 'dblclick', 'contextmenu', 'key', 'edit', 'dwell', 'open', 'close', 'agent', 'log', 'error'])
 const LEVEL = /^(L([1-9]|1[0-2])|app)$/
+const SOURCE_LAYERS = new Set(['ui', 'main', 'agent', 'scanner', 'vault'])
+const OUTCOMES = new Set(['ok', 'warn', 'error'])
 
 /** A card id as a folder name: safe characters only, never `.`/`..`, at most 120 characters. */
 export function cardFolder(cardId: string): string {
@@ -16,6 +28,45 @@ export function cardFolder(cardId: string): string {
 const clip = (v: unknown, n: number): string | undefined => (typeof v === 'string' && v ? maskSecrets(v).slice(0, n) : undefined)
 const num = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : undefined)
 
+export function sanitizeErrorStack(stack: unknown): string | undefined {
+  if (typeof stack !== 'string' || !stack) return undefined
+  const home = homedir()
+  const homeRe = /(?:\/(?:home|Users)\/[^/\s:)"']+|C:\\Users\\[^\\\s:)"']+)/g
+  const lines = stack.split('\n').slice(0, 9).map((l) => (home ? l.split(home).join('~') : l).replace(homeRe, '~'))
+  return maskSecrets(lines.join('\n')).slice(0, 1500)
+}
+
+function cleanPath(raw: unknown): ActivityPathSegment[] | undefined {
+  if (!Array.isArray(raw) || raw.length === 0) return undefined
+  const out: ActivityPathSegment[] = []
+  for (const seg of raw.slice(0, 12)) {
+    if (!seg || typeof seg !== 'object') continue
+    const s = seg as Record<string, unknown>
+    if (typeof s.level !== 'string' || !/^L([1-9]|1[0-2])$/.test(s.level) || typeof s.id !== 'string' || !s.id) continue
+    const name = clip(s.name, 80)
+    out.push({ level: s.level as CardLevelId, id: s.id.slice(0, 120), ...(name ? { name } : {}) })
+  }
+  return out.length > 0 ? out : undefined
+}
+
+function cleanSource(raw: unknown): ActivitySource | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const s = raw as Record<string, unknown>
+  if (typeof s.layer !== 'string' || !SOURCE_LAYERS.has(s.layer)) return undefined
+  const method = clip(s.method, 160)
+  return method ? { layer: s.layer as ActivitySource['layer'], method } : undefined
+}
+
+function cleanError(raw: unknown): ActivityErrorInfo | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const e = raw as Record<string, unknown>
+  const name = clip(e.name, 80) ?? 'Error'
+  const message = clip(e.message, 500) ?? 'Unknown error'
+  const code = clip(e.code, 40)
+  const stack = sanitizeErrorStack(e.stack)
+  return { name, message, ...(code ? { code } : {}), ...(stack ? { stack } : {}) }
+}
+
 /** Keeps only known fields with sane sizes; masks credentials. Returns null for events that are not valid. */
 export function cleanEvent(raw: unknown, now: number): ActivityEvent | null {
   if (!raw || typeof raw !== 'object') return null
@@ -24,10 +75,32 @@ export function cleanEvent(raw: unknown, now: number): ActivityEvent | null {
   const t = num(e.t)
   const tg = e.target && typeof e.target === 'object' ? (e.target as Record<string, unknown>) : null
   const target = tg ? Object.fromEntries(Object.entries({ testId: clip(tg.testId, 120), role: clip(tg.role, 40), label: clip(tg.label, 120), text: clip(tg.text, 60), tag: clip(tg.tag, 20) }).filter(([, v]) => v)) : undefined
+  const path = cleanPath(e.path)
+  const source = cleanSource(e.source)
+  const error = cleanError(e.error)
+  const tz = clip(e.tz, 64)
+  const tzOffsetMin = num(e.tzOffsetMin)
+  const skewMs = e.skewMs === null ? null : num(e.skewMs)
+  const outcome = typeof e.outcome === 'string' && OUTCOMES.has(e.outcome) ? (e.outcome as ActivityEvent['outcome']) : undefined
+  const durationMs = num(e.durationMs)
   return {
-    t: t && Math.abs(t - now) < 7 * 86_400_000 ? t : now, kind: e.kind as ActivityEvent['kind'], cardId: e.cardId.slice(0, 200), level: e.level as ActivityEvent['level'],
-    ...(target && Object.keys(target).length ? { target } : {}), ...(num(e.x) !== undefined ? { x: num(e.x) } : {}), ...(num(e.y) !== undefined ? { y: num(e.y) } : {}),
-    ...(clip(e.key, 40) ? { key: clip(e.key, 40) } : {}), ...(clip(e.detail, 500) ? { detail: clip(e.detail, 500) } : {})
+    t: t && Math.abs(t - now) < 7 * 86_400_000 ? t : now,
+    ...(tz ? { tz } : {}),
+    ...(tzOffsetMin !== undefined ? { tzOffsetMin } : {}),
+    ...(skewMs !== undefined ? { skewMs } : {}),
+    kind: e.kind as ActivityEvent['kind'],
+    cardId: e.cardId.slice(0, 200),
+    level: e.level as ActivityEvent['level'],
+    ...(path ? { path } : {}),
+    ...(source ? { source } : {}),
+    ...(outcome ? { outcome } : {}),
+    ...(durationMs !== undefined ? { durationMs } : {}),
+    ...(error ? { error } : {}),
+    ...(target && Object.keys(target).length ? { target } : {}),
+    ...(num(e.x) !== undefined ? { x: num(e.x) } : {}),
+    ...(num(e.y) !== undefined ? { y: num(e.y) } : {}),
+    ...(clip(e.key, 40) ? { key: clip(e.key, 40) } : {}),
+    ...(clip(e.detail, 500) ? { detail: clip(e.detail, 500) } : {})
   }
 }
 
@@ -38,20 +111,59 @@ const dayOf = (t: number): string => new Date(t).toISOString().slice(0, 10)
  * A card's day is capped (`maxDayBytes`); after the cap one marker line is written and the rest is dropped.
  */
 export class CardActivityStore {
-  constructor(private readonly root: string, private readonly opts: { maxDayBytes?: number; keepDays?: number; now?: () => number } = {}) {}
+  constructor(
+    private readonly root: string,
+    private readonly opts: {
+      maxDayBytes?: number
+      keepDays?: number
+      now?: () => number
+      skewMs?: () => number | null
+      onAppend?: (events: ActivityEvent[]) => void
+    } = {}
+  ) {}
   get dir(): string { return this.root }
   private get now(): number { return (this.opts.now ?? Date.now)() }
   private get cap(): number { return this.opts.maxDayBytes ?? 20 * 1024 * 1024 }
 
+  private readSavedPath(folder: string): ActivityPathSegment[] | null {
+    const file = join(this.root, folder, 'path.json')
+    if (!existsSync(file)) return null
+    try {
+      return cleanPath(JSON.parse(readFileSync(file, 'utf8'))) ?? null
+    } catch {
+      return null
+    }
+  }
+
+  private saveCardPath(folder: string, path: ActivityPathSegment[]): void {
+    const dir = join(this.root, folder)
+    mkdirSync(dir, { recursive: true, mode: 0o700 })
+    atomicWriteFileSync(join(dir, 'path.json'), JSON.stringify(path), { mode: 0o600 })
+  }
+
   /** Stores a batch; returns how many were kept. Invalid events are skipped. */
   append(batch: readonly unknown[]): number {
     const now = this.now
+    const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
     const byFile = new Map<string, string[]>()
+    const appended: ActivityEvent[] = []
     for (const raw of batch.slice(0, 1000)) {
       const ev = cleanEvent(raw, now)
       if (!ev) continue
-      const file = join(this.root, cardFolder(ev.cardId), `${dayOf(ev.t)}.jsonl`)
+      const folder = cardFolder(ev.cardId)
+      if (ev.path && ev.path.length > 0) {
+        this.saveCardPath(folder, ev.path)
+      } else {
+        const saved = this.readSavedPath(folder)
+        if (saved) ev.path = saved
+        else if (ev.level !== 'app') ev.path = [{ level: ev.level, id: ev.cardId }]
+      }
+      if (!ev.tz) ev.tz = localTz
+      if (ev.tzOffsetMin === undefined) ev.tzOffsetMin = -new Date(ev.t).getTimezoneOffset()
+      if (ev.skewMs === undefined && this.opts.skewMs) ev.skewMs = this.opts.skewMs()
+      const file = join(this.root, folder, `${dayOf(ev.t)}.jsonl`)
       byFile.set(file, [...(byFile.get(file) ?? []), JSON.stringify(ev)])
+      appended.push(ev)
     }
     let kept = 0
     for (const [file, lines] of byFile) {
@@ -59,11 +171,13 @@ export class CardActivityStore {
       mkdirSync(dir, { recursive: true, mode: 0o700 })
       const size = existsSync(file) ? statSync(file).size : 0
       if (size >= this.cap) continue
+      if (size > 0 && readFileSync(file, 'utf8').includes('daily activity cap reached')) continue
       let text = lines.join('\n') + '\n'
       if (size + text.length > this.cap) text = JSON.stringify({ t: now, kind: 'log', cardId: '-', level: 'app', detail: 'daily activity cap reached; later events of this day were dropped' }) + '\n'
       else kept += lines.length
       appendFileSync(file, text, { mode: 0o600 })
     }
+    if (kept > 0) this.opts.onAppend?.(appended)
     return kept
   }
 

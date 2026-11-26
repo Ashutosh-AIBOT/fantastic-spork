@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import type { CategoryScanReport, CategoryToolStatus, MalwareFinding, MalwareScanReport } from '../../src/shared/laptop'
 import { buildNiceIoniceCommand, parsePolinriderOutput, resolvePolinriderScript, runWithHeavyJobMutex } from '../core/runner'
-import { isBenignAllowlisted, MALWARE_TAXONOMY, resolveCategoryById } from '../core/taxonomy'
+import { isBenignAllowlisted, resolveCategoryById } from '../core/taxonomy'
 import { scanAiArtifacts, scanHighEntropyFiles, scanIdeWorkspaceFiles } from './entropy-and-fs'
 import { detectToolStatus, type WhichLookup } from './tools-catalog'
 

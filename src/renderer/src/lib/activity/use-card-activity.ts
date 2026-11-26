@@ -14,16 +14,41 @@ export function ensureActivityCapture(): ReturnType<typeof startActivityCapture>
 }
 
 /** Keeps the activity log pointed at the card on screen, and logs opening and leaving each card. */
-export function useCardActivity(view: ViewState): void {
+export function useCardActivity(view: ViewState): CardContext {
   const ctx = cardContextOf(view)
   const prev = useRef<CardContext | null>(null)
+  const pathKey = ctx.path?.map((s) => s.id).join('/') ?? ''
   useEffect(() => {
     const cap = ensureActivityCapture()
     const was = prev.current
-    if (was && was.cardId === ctx.cardId) return
-    if (was && was.cardId !== 'app') cap?.record({ kind: 'close', cardId: was.cardId, level: was.level, detail: was.label })
+    if (was && was.cardId === ctx.cardId) {
+      current = ctx
+      return
+    }
+    if (was && was.cardId !== 'app') {
+      cap?.record({
+        kind: 'close',
+        cardId: was.cardId,
+        level: was.level,
+        path: was.path,
+        source: { layer: 'ui', method: 'navigation' },
+        outcome: 'ok',
+        detail: was.label
+      })
+    }
     current = ctx
     prev.current = ctx
-    if (ctx.cardId !== 'app') cap?.record({ kind: 'open', cardId: ctx.cardId, level: ctx.level, detail: ctx.label })
-  }, [ctx.cardId, ctx.level, ctx.label])
+    if (ctx.cardId !== 'app') {
+      cap?.record({
+        kind: 'open',
+        cardId: ctx.cardId,
+        level: ctx.level,
+        path: ctx.path,
+        source: { layer: 'ui', method: 'navigation' },
+        outcome: 'ok',
+        detail: ctx.label
+      })
+    }
+  }, [ctx.cardId, ctx.level, ctx.label, pathKey])
+  return ctx
 }

@@ -1,6 +1,7 @@
 import { closeSync, existsSync, openSync, readdirSync, readSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { ActivityEvent, CombinedActivityQuery } from '../../shared/card-activity'
+import { formatActivityTime, formatPathBreadcrumb } from '../../shared/activity-time'
 import { maskSecrets } from '../../shared/secrets'
 import { cardFolder } from './store'
 
@@ -126,19 +127,24 @@ function formatTarget(t: ActivityEvent['target']): string {
 export function exportCombined(root: string, q: CombinedActivityQuery, format: 'jsonl' | 'csv'): string {
   const events = readCombined(root, q)
   if (format === 'jsonl') return events.map((e) => maskSecrets(JSON.stringify(e))).join('\n')
-  const header = 'time,level,cardId,kind,target,key,x,y,detail'
-  const rows = events.map((e) =>
-    [
-      new Date(e.t).toISOString(),
+  const header = 'time_local,time_utc,skew_ms,path,level,card,kind,method,outcome,duration_ms,error,detail'
+  const rows = events.map((e) => {
+    const ft = formatActivityTime(e.t, e.skewMs, e.tz, e.tzOffsetMin)
+    const method = e.source?.method ?? formatTarget(e.target)
+    return [
+      ft.timeText,
+      ft.timeUtc,
+      e.skewMs !== undefined && e.skewMs !== null ? String(e.skewMs) : '',
+      formatPathBreadcrumb(e.path),
       e.level,
       e.cardId,
       e.kind,
-      formatTarget(e.target),
-      e.key ?? '',
-      e.x !== undefined ? String(e.x) : '',
-      e.y !== undefined ? String(e.y) : '',
+      method,
+      e.outcome ?? '',
+      e.durationMs !== undefined ? String(e.durationMs) : '',
+      e.error ? `${e.error.name}: ${e.error.message}` : '',
       e.detail ?? ''
     ].map(csvCell).join(',')
-  )
+  })
   return [header, ...rows].join('\n')
 }

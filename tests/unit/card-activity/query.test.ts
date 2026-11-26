@@ -58,7 +58,7 @@ describe('readCombined & exportCombined', () => {
     // CSV round-trips properly with quoting
     const csv = exportCombined(root, { levels: ['L12'] }, 'csv')
     const lines = csv.split('\n')
-    expect(lines[0]).toBe('time,level,cardId,kind,target,key,x,y,detail')
+    expect(lines[0]).toBe('time_local,time_utc,skew_ms,path,level,card,kind,method,outcome,duration_ms,error,detail')
     expect(lines[1]).toContain('"Save, ""Now"""')
     expect(lines.length).toBe(4)
   })
