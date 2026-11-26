@@ -15,7 +15,10 @@ const COMMON_START: readonly SmartRow[] = [
   { id: 'card-permissions', group: 'Start', title: 'Permissions', icon: '🛂', kind: 'page' },
   { id: 'card-schedules', group: 'Start', title: 'Schedules & checks', icon: '⏰', kind: 'page' }
 ]
-const LOGS_ROWS: readonly SmartRow[] = [{ id: 'card-logs', group: 'Logs', title: 'Card logs', icon: '📜', kind: 'page' }]
+const LOGS_ROWS: readonly SmartRow[] = [
+  { id: 'card-keys', group: 'Keys & access', title: 'Keys & access', icon: '🔑', kind: 'page' },
+  { id: 'card-logs', group: 'Logs', title: 'Card logs', icon: '📜', kind: 'page' }
+]
 const HUB_ROWS: readonly SmartRow[] = [
   { id: 'profile-cards-hub', group: 'Profile cards hub', title: 'All Profile Cards', icon: '🗂️', kind: 'page' }
 ]

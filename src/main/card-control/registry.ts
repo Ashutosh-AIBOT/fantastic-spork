@@ -74,7 +74,9 @@ export function createCardControl(tools: readonly CardTool[], audit: (e: AuditEn
       if (!checked.ok) { note(tool, ctx, {}, 'error', checked.error); return { status: 'error', error: checked.error } }
       if (tool.tier === 'approve') {
         try {
-          const item = queue.propose(tool.name, tool.title, checked.args, ctx)
+          // A card session's request belongs to that card: it shows in that card's Permissions.
+          const args = ctx.card && tool.cardPack ? { ...checked.args, cardId: ctx.card.id } : checked.args
+          const item = queue.propose(tool.name, tool.title, args, ctx)
           note(tool, ctx, checked.args, 'queued')
           return { status: 'queued', approvalId: item.id, message: `Waiting for approval in the Profile Home card (Command Center → Approvals). Expires ${item.expiresAt}.` }
         } catch (e) { note(tool, ctx, checked.args, 'error', message(e)); return { status: 'error', error: message(e) } }

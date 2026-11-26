@@ -1,3 +1,4 @@
+import type { KeyView } from '../../shared/card-keys'
 import type { Cadence, SystemJob, UserSchedule } from '../../shared/schedules'
 import type { CardLevelId } from '../../shared/card-levels'
 import type { DashboardProject } from '../../shared/dashboard-contract'
@@ -25,6 +26,13 @@ export interface CardControlDeps {
   }
   logs: { recent: (filter: LogFilter) => LogEntry[] }
   activity: { read: (q: ActivityQuery) => ActivityEvent[]; cards: () => CardActivitySummary[]; readCombined?: (q: CombinedActivityQuery) => ActivityEvent[]; dir?: string }
+  /** P16: the keys granted to cards. `useFor` checks scope, agent and approval, records the use, and returns the value to main only. */
+  keys?: {
+    listFor: (path: Array<{ level: CardLevelId; id: string; name?: string }>) => KeyView[]
+    approveAgent: (keyId: string, agent: string) => KeyView
+    useFor: (keyId: string, path: Array<{ level: CardLevelId; id: string; name?: string }>, agent: string, cardId: string, purpose: string) => { value: string; key: KeyView }
+    fetch?: typeof fetch
+  }
   /** P15 card pack: where a card sits (its saved path) and its schedules; optional so older fakes keep working. */
   cards?: {
     pathOf: (cardId: string) => Array<{ level: CardLevelId; id: string; name?: string }> | null

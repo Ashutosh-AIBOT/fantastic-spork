@@ -31,5 +31,12 @@ export const CardControlChannels = {
   SchedulesSetEnabled: 'schedules:set-enabled',
   SchedulesRemove: 'schedules:remove',
   McpCardStatus: 'mcp-card:status',
-  McpCardRotate: 'mcp-card:rotate'
+  McpCardRotate: 'mcp-card:rotate',
+  KeysList: 'keys:list',
+  KeysAdd: 'keys:add',
+  KeysGrant: 'keys:grant',
+  KeysRevoke: 'keys:revoke',
+  KeysRemove: 'keys:remove',
+  KeysReplace: 'keys:replace',
+  KeysReveal: 'keys:reveal'
 } as const

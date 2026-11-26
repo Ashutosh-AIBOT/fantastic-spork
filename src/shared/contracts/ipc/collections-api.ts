@@ -38,6 +38,7 @@ import type {
 } from '../../data-vault'
 import type { Cadence, SystemJob, UserSchedule } from '../../schedules'
 import type { CardLevelId } from '../../card-levels'
+import type { KeyGrant, KeyView } from '../../card-keys'
 import type {
   AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentTraceRow, CollectionsResult, CountryRefreshResult, CountryView, PowerSetRequest, PowersView, ScrapingAskRequest, ScrapingFeed, ScrapingFeedRequest, ScrapingLink, ScrapingSite, ScrapingToggleRequest, ScrapingView, TabKeyRow, TabKeySetRequest, TraceEvent, TraceReadRequest
 } from '../collections'
@@ -130,6 +131,13 @@ export interface CollectionsApi {
   schedulesSystem: () => Promise<CollectionsResult<SystemJob[]>>
   mcpCardStatus: (q: { cardId: string; level: CardLevelId | 'app' }) => Promise<CollectionsResult<McpCardStatus>>
   mcpCardRotate: (q: { cardId: string }) => Promise<CollectionsResult<boolean>>
+  keysList: (q: { path: KeyGrant['cardPath'] }) => Promise<CollectionsResult<KeyView[]>>
+  keysAdd: (q: { label: string; service: string; value: string; grant: KeyGrant }) => Promise<CollectionsResult<KeyView>>
+  keysGrant: (q: { id: string; grant: KeyGrant }) => Promise<CollectionsResult<KeyView>>
+  keysRevoke: (q: { id: string; cardId: string }) => Promise<CollectionsResult<KeyView>>
+  keysRemove: (q: { id: string }) => Promise<CollectionsResult<boolean>>
+  keysReplace: (q: { id: string; value: string }) => Promise<CollectionsResult<KeyView>>
+  keysReveal: (q: { id: string; agent: string; allowed: boolean }) => Promise<CollectionsResult<KeyView>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>

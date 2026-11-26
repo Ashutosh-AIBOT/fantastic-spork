@@ -8,6 +8,7 @@ import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
 import type { ToolContext } from './types'
 import { appSchedules, appSystemJobs } from '../schedules'
+import { appKeys } from '../keys'
 import type { CardControlDeps } from './deps'
 import type { AuditEntry, CardControl } from './registry'
 
@@ -19,6 +20,7 @@ function people(): NonNullable<ReturnType<typeof getPersonDataStore>> {
 }
 
 const schedules = (): NonNullable<ReturnType<typeof appSchedules>> => { const s = appSchedules(); if (!s) throw new Error('Schedules are not ready yet; try again in a few seconds.'); return s }
+const keys = (): NonNullable<ReturnType<typeof appKeys>> => { const k = appKeys(); if (!k) throw new Error('Keys are not ready yet; try again in a few seconds.'); return k }
 const systemJobs = (): ReturnType<typeof appSystemJobs> => appSystemJobs()
 
 /** Every agent call lands in the log of the person's Profile Home card, so the card's Activity shows it. */
@@ -51,6 +53,15 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       listSnapshots: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.listSnapshots() },
       backup: (label) => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.backup(label) },
       verify: (id) => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.verify(id) }
+    },
+    keys: {
+      listFor: (path) => keys().listFor(path),
+      approveAgent: (id, agent) => keys().approveAgent(id, agent),
+      useFor: (id, path, agent, cardId, purpose) => {
+        const r = keys().useFor(id, path, agent)
+        log.project(cardId, 'info', 'a2a', `key use ${r.key.label} by ${agent}`, { purpose: purpose.slice(0, 200) })
+        return r
+      }
     },
     cards: {
       pathOf: (id) => cardActivity()?.pathOf(id) ?? null,

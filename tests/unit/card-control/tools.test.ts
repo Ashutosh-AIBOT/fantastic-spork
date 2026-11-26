@@ -22,7 +22,8 @@ describe('the card tool list', () => {
   })
   it('puts exactly the deleting/promoting tools behind approval', () => {
     const gated = setup().c.list().filter((t) => t.annotations.destructiveHint).map((t) => t.name).sort()
-    expect(gated).toEqual(['delete_profile_project', 'discard_sandbox_item', 'execute_cleanup', 'promote_sandbox_item', 'purge_trash', 'unprotect_item'])
+    // request_key_access: an agent's first use of a key waits for the person (P16).
+    expect(gated).toEqual(['delete_profile_project', 'discard_sandbox_item', 'execute_cleanup', 'promote_sandbox_item', 'purge_trash', 'request_key_access', 'unprotect_item'])
   })
 })
 

@@ -68,7 +68,7 @@ export function SmartAiRows({
   return (
     <div data-testid="smart-ai-rows" style={{ display: 'grid', gap: 4 }}>
       {groups.map((g) => {
-        const computerBeforeLogs = g === 'Logs' && isProfileHomeId(projectId) ? (
+        const computerBeforeLogs = g === 'Keys & access' && isProfileHomeId(projectId) ? (
           <ProfileComputerDropdowns key="computer" projectId={projectId} selected={selected} active={active} groupBtnStyle={groupBtnStyle} onSelect={onSelect} />
         ) : null
         const isOpen = !collapsed[g]

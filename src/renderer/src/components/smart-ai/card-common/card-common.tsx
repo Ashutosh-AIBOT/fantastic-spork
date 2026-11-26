@@ -6,10 +6,11 @@ import { AgentApprovalsPage } from '../person/AgentApprovalsPage'
 import { CardLogsPage } from './CardLogsPage'
 import { CardSchedulesPage } from './CardSchedulesPage'
 import { CardMcpPage } from './CardMcpPage'
+import { CardKeysPage } from './CardKeysPage'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp' } as const
+export const COMMON_TABS = { permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', keys: 'card-keys' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 export const isCommonTab = (tab: string | null | undefined): tab is (typeof COMMON_TABS)[keyof typeof COMMON_TABS] => Boolean(tab && ALL.has(tab))
 
@@ -39,7 +40,7 @@ export function commonStartRows(activeTab: string | null | undefined, setTab: (t
 
 /**
  * Adds the common rows to a level's sidebar without changing its look: Permissions and Schedules & checks
- * go into START right after About (or at its end), and LOGS is always the last group.
+ * go into START right after About (or at its end), KEYS & ACCESS comes next to last, and LOGS is always the last group.
  */
 export function withCommonRows(groups: SidebarGroup[], activeTab: string | null | undefined, setTab: (t: string) => void, pending: number, prefix: string): SidebarGroup[] {
   const extra = commonStartRows(activeTab, setTab, pending, prefix)
@@ -50,6 +51,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
     items.splice(at === -1 ? items.length : at + 1, 0, ...extra)
     return { ...g, items }
   })
+  out.push({ id: 'keys', title: 'Keys & access', items: [{ id: COMMON_TABS.keys, icon: '🔑', label: 'Keys & access', active: activeTab === COMMON_TABS.keys, testId: `${prefix}-row-keys`, onClick: () => setTab(COMMON_TABS.keys) }] })
   out.push({ id: 'logs', title: 'Logs', items: [{ id: COMMON_TABS.logs, icon: '📜', label: 'Card logs', active: activeTab === COMMON_TABS.logs, testId: `${prefix}-row-logs`, onClick: () => setTab(COMMON_TABS.logs) }] })
   return out
 }
@@ -59,6 +61,7 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   const ctx = useCurrentCard((s) => s.ctx)
   if (tab === COMMON_TABS.logs) return <CardLogsPage ctx={ctx} />
   if (tab === COMMON_TABS.mcp) return <CardMcpPage ctx={ctx} />
+  if (tab === COMMON_TABS.keys) return <CardKeysPage ctx={ctx} />
   if (tab === COMMON_TABS.schedules) return <CardSchedulesPage ctx={ctx} />
   if (tab === COMMON_TABS.permissions) {
     return (
