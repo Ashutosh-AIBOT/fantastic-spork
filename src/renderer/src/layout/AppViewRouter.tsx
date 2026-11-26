@@ -1,4 +1,5 @@
 import { useCardActivity } from '../lib/activity/use-card-activity'
+import { useVoidUi } from '../lib/void-ui'
 import { useCosmos } from '../lib/cosmos'
 import { usePeople } from '../lib/people'
 import { SystemPick } from '../components/SystemPick'
@@ -100,8 +101,9 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   const cosmosLevel = useSpecialCardUi((s) => s.cosmosLevel)
   const placeId = useSpecialCardUi((s) => s.placeId)
   const cosmosPath = useCosmos((s) => s.path)
+  const currentVoid = useVoidUi((s) => s.current)
   const personId = usePeople((s) => s.activeId)
-  const activityCtx = useCardActivity({ specialKind, cosmosLevel, placeId, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome })
+  const activityCtx = useCardActivity({ specialKind, cosmosLevel, placeId, voidId: currentVoid, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome })
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[#0A0B0E]`}>
       {browserAuthBusy && authPhase ? (

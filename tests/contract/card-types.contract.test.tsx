@@ -12,6 +12,7 @@ describe(`Card Contract Kit — All ${USER_TYPES.length} Project Card Types`, ()
     describeCardContract({
       level: 'L12',
       cardId,
+      view: { specialKind: null, selectedCardId: cardId },
       label: t.label,
       render: () => renderL12Card(cardId, t.label, t.id),
       knownFailure: 'L12 DashboardPage renders KpiTiles without sidebar Overview/About/Xomni tabs directly inside DashboardPage'

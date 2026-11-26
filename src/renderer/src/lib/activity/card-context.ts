@@ -6,6 +6,9 @@ export interface ViewState {
   specialKind: 'workspace' | 'identity' | 'planet' | 'place' | 'cosmos' | 'profile' | null
   cosmosLevel?: 'void' | 'void_instance' | 'galaxy' | 'arm' | 'system'
   placeId?: string
+  /** The Void the cosmos below belongs to (useVoidUi().current: v1 = Void 01, our universe). Each Void is its own L2 card. */
+  voidId?: string | null
+  voidName?: string
   path?: { galaxy?: string; arm?: string; system?: string; planet?: string }
   pathNames?: { galaxy?: string; arm?: string; system?: string; planet?: string; place?: string; person?: string; company?: string; profile?: string; card?: string }
   personId?: string | null
@@ -18,12 +21,14 @@ export interface ViewState {
 }
 
 const id = (prefix: string, v: string | null | undefined, fallback: string): string => `${prefix}:${v || fallback}`
+/** v1 → "Void 01"; an unknown id keeps its id as the name (never invented). */
+const voidNameOf = (voidId: string | null | undefined): string => { const m = /^v(\d+)$/.exec(voidId || 'v1'); return m ? `Void ${m[1]!.padStart(2, '0')}` : String(voidId) }
 
 function baseSegments(v: ViewState, upTo: number): ActivityPathSegment[] {
   const isVoid = v.mode === 'void-plans'
   const out: ActivityPathSegment[] = [
     { level: 'L1', id: 'L1:the-void', name: 'The Void' },
-    { level: 'L2', id: 'L2:void-instance', name: 'Void instance' },
+    { level: 'L2', id: id('L2', v.voidId, 'v1'), name: v.voidName || voidNameOf(v.voidId) },
     { level: 'L3', id: id('L3', v.path?.galaxy, isVoid ? 'galaxy' : 'milky-way'), name: v.pathNames?.galaxy || v.path?.galaxy || (isVoid ? 'Galaxy' : 'Milky Way') },
     { level: 'L4', id: id('L4', v.path?.arm, isVoid ? 'arm' : 'orion-arm'), name: v.pathNames?.arm || v.path?.arm || (isVoid ? 'Spiral arm' : 'Orion Arm') },
     { level: 'L5', id: id('L5', v.path?.system, isVoid ? 'system' : 'solar-system'), name: v.pathNames?.system || v.path?.system || (isVoid ? 'Star system' : 'Solar System') },
@@ -71,7 +76,7 @@ export function cardContextOf(v: ViewState): CardContext {
     case 'cosmos': {
       const lv = v.cosmosLevel ?? 'void'
       if (lv === 'void') return { cardId: 'L1:the-void', level: 'L1', label: 'The Void', path }
-      if (lv === 'void_instance') return { cardId: 'L2:void-instance', level: 'L2', label: 'Void instance', path }
+      if (lv === 'void_instance') return { cardId: id('L2', v.voidId, 'v1'), level: 'L2', label: v.voidName || voidNameOf(v.voidId), path }
       if (lv === 'galaxy') return { cardId: id('L3', v.path?.galaxy, 'galaxy'), level: 'L3', label: v.pathNames?.galaxy || v.path?.galaxy || 'Galaxy', path }
       if (lv === 'arm') return { cardId: id('L4', v.path?.arm, 'arm'), level: 'L4', label: v.pathNames?.arm || v.path?.arm || 'Spiral arm', path }
       return { cardId: id('L5', v.path?.system, 'system'), level: 'L5', label: v.pathNames?.system || v.path?.system || 'Star system', path }

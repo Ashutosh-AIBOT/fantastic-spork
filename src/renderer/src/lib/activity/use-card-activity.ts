@@ -7,9 +7,9 @@ let capture: ReturnType<typeof startActivityCapture> | null = null
 
 /** Starts the one activity capture of this window (idempotent) and returns its `record` for app-level events. */
 export function ensureActivityCapture(): ReturnType<typeof startActivityCapture> | null {
-  const send = window.api?.collections?.activityAppend
-  if (capture || typeof send !== 'function' || typeof document === 'undefined') return capture
-  capture = startActivityCapture({ send: (batch) => { void send(batch) }, context: () => current })
+  if (capture || typeof window.api?.collections?.activityAppend !== 'function' || typeof document === 'undefined') return capture
+  // Looked up on every send, so a reloaded preload API is never bypassed by a stale reference.
+  capture = startActivityCapture({ send: (batch) => { void window.api?.collections?.activityAppend?.(batch) }, context: () => current })
   return capture
 }
 

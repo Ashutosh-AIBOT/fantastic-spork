@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ActivityEvent, ActivityKind, CardActivitySummary, CombinedActivityQuery } from '../../../../../shared/card-activity'
 import type { CardLevelId } from '../../../../../shared/card-levels'
 import { ALL_ACTIVITY_KINDS, CardActivityCombinedBar } from './CardActivityCombinedBar'
-import { CardActivityRow, describeActivityEvent } from './CardActivityRow'
+import { describeActivityEvent } from './CardActivityRow'
+import { CardActivityList } from './CardActivityList'
 import { card, ghost, input, muted } from './ui'
 
 function downloadBlob(content: string, filename: string, mime: string): void {
@@ -165,10 +166,7 @@ export function CardActivityPage(): React.JSX.Element {
             ))}
           </div>
           <div data-testid="activity-events" style={{ display: 'grid', gap: 4 }}>
-            {filteredEvents.length === 0 ? <span style={{ color: muted }}>Nothing recorded for this filter.</span> : null}
-            {filteredEvents.slice().reverse().map((e, i) => (
-              <CardActivityRow key={`${e.t}-${e.cardId}-${i}`} event={e} showPath />
-            ))}
+            <CardActivityList events={filteredEvents} />
           </div>
         </section>
       </div>

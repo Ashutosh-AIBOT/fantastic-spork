@@ -90,7 +90,8 @@ describe('activity capture', () => {
 describe('which card is on screen (L1–L12)', () => {
   it.each([
     [{ specialKind: 'cosmos', cosmosLevel: 'void' }, 'L1', 'L1:the-void'],
-    [{ specialKind: 'cosmos', cosmosLevel: 'void_instance' }, 'L2', 'L2:void-instance'],
+    [{ specialKind: 'cosmos', cosmosLevel: 'void_instance' }, 'L2', 'L2:v1'],
+    [{ specialKind: 'cosmos', cosmosLevel: 'void_instance', voidId: 'v2' }, 'L2', 'L2:v2'],
     [{ specialKind: 'cosmos', cosmosLevel: 'galaxy', path: { galaxy: 'milky-way' } }, 'L3', 'L3:milky-way'],
     [{ specialKind: 'cosmos', cosmosLevel: 'arm', path: { arm: 'orion' } }, 'L4', 'L4:orion'],
     [{ specialKind: 'cosmos', cosmosLevel: 'system', path: { system: 'sol' } }, 'L5', 'L5:sol'],
@@ -104,5 +105,16 @@ describe('which card is on screen (L1–L12)', () => {
     [{ specialKind: null }, 'app', 'app']
   ] as const)('%o → %s', (view, level, cardId) => {
     expect(cardContextOf(view as Parameters<typeof cardContextOf>[0])).toMatchObject({ level, cardId })
+  })
+})
+
+describe('each Void is its own card (isolation)', () => {
+  it('Void 01 and Void 02 never share an activity id, and the path names the right Void', () => {
+    const one = cardContextOf({ specialKind: 'cosmos', cosmosLevel: 'void_instance', voidId: 'v1' })
+    const two = cardContextOf({ specialKind: 'cosmos', cosmosLevel: 'void_instance', voidId: 'v2' })
+    expect(one.cardId).not.toBe(two.cardId)
+    expect(two.label).toBe('Void 02')
+    const galaxyInTwo = cardContextOf({ specialKind: 'cosmos', cosmosLevel: 'galaxy', voidId: 'v2', path: { galaxy: 'andromeda' } })
+    expect(galaxyInTwo.path?.[1]).toEqual({ level: 'L2', id: 'L2:v2', name: 'Void 02' })
   })
 })
