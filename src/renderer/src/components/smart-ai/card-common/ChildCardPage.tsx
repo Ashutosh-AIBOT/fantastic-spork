@@ -19,6 +19,15 @@ export interface ChildPreview {
 }
 
 export const CHILD_TAB = 'card-child'
+
+/** P17 health of a child card from its own recent log: when it was last active and how many of those events were errors. */
+export function childHealth(events: readonly ActivityEvent[], now = Date.now()): { lastAt: number | null; idleDays: number | null; errors: number; state: 'error' | 'idle' | 'ok' | 'new' } {
+  const lastAt = events.reduce<number | null>((m, e) => (m === null || e.t > m ? e.t : m), null)
+  const errors = events.filter((e) => e.kind === 'error' || e.outcome === 'error').length
+  const idleDays = lastAt === null ? null : Math.floor((now - lastAt) / 86_400_000)
+  return { lastAt, idleDays, errors, state: lastAt === null ? 'new' : errors > 0 ? 'error' : (idleDays ?? 0) > 7 ? 'idle' : 'ok' }
+}
+const HEALTH_TEXT = { error: ['needs a look', '#fca5a5'], idle: ['quiet for a while', '#fcd34d'], ok: ['active', '#86efac'], new: ['nothing logged yet', '#94a3b8'] } as const
 export const useChildPreview = create<{ child: ChildPreview | null; show: (c: ChildPreview) => void }>((set) => ({ child: null, show: (child) => set({ child }) }))
 
 /** The click of an OUR SCOPE row: show the child inside this card (never moves the top bar). */
@@ -35,6 +44,7 @@ export function ChildCardPage(): React.JSX.Element {
   }, [child])
   if (!child) return <div style={{ padding: 22, color: muted }}>Pick a card from this card&apos;s scope.</div>
   const scope = SCOPE_TABLE[child.level]
+  const health = childHealth(events)
   return (
     <div data-testid="child-card-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
       <section style={{ ...card, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
@@ -46,6 +56,11 @@ export function ChildCardPage(): React.JSX.Element {
           </span>
         </span>
         <button type="button" style={primary} data-testid="child-open-card" onClick={child.open}>Open this card ↗</button>
+      </section>
+      <section style={{ ...card, display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 13 }} data-testid="child-health">
+        <span style={{ color: HEALTH_TEXT[health.state][1], fontWeight: 700 }}>● {HEALTH_TEXT[health.state][0]}</span>
+        <span style={{ color: muted }}>last activity: {health.lastAt ? new Date(health.lastAt).toLocaleString() : '—'}{health.idleDays ? ` (${health.idleDays} day(s) ago)` : ''}</span>
+        <span style={{ color: health.errors ? '#fca5a5' : muted }}>{health.errors} error(s) in its recent log</span>
       </section>
       <section style={card}>
         <strong>Recent activity on {child.name}</strong>

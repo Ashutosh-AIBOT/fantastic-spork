@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react'
-import { CARD_TYPES } from '../../../../shared/card-types'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useCreateCardUi } from '../../lib/create-card-ui'
 import { cardCountsByType, personCards } from './person/way-cards'
@@ -11,9 +10,9 @@ import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
 import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
 import { computerHits, SmartRowsSearch } from './SmartRowsSearch'
+import { WaysTypeRows } from './WaysTypeRows'
 
 const EMPTY_ITEMS: never[] = []
-const USER_CARD_TYPES = CARD_TYPES.filter((t) => !t.system)
 const groupSlug = (g: string): string => g.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const groupBtnStyle: React.CSSProperties = {
@@ -102,42 +101,7 @@ export function SmartAiRows({
               <div style={{ display: 'grid', gap: 1, paddingLeft: 2 }}>
                 {isWaysGroup ? (
                   <>
-                    {USER_CARD_TYPES.map((t) => {
-                      const typeKey = `${PAGE_KEY}cardtype:${t.id}`
-                      const isTypeOn = selected && active === typeKey
-                      const count = counts.get(t.id) ?? 0
-                      const [icon, ...rest] = t.label.split(' ')
-                      const name = rest.join(' ') || t.label
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          data-testid={`smart-cardtype-${t.id}`}
-                          className={`basic-project-tab-btn${isTypeOn ? ' is-active' : ''}`}
-                          onClick={() => onSelect(projectId, typeKey)}
-                          title={t.description}
-                        >
-                          <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{icon}</span>
-                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {name}
-                          </span>
-                          {count > 0 ? (
-                            <span
-                              style={{
-                                fontSize: 10,
-                                fontWeight: 700,
-                                padding: '1px 6px',
-                                borderRadius: 99,
-                                background: `rgba(${t.accent}, 0.2)`,
-                                color: `rgb(${t.accent})`
-                              }}
-                            >
-                              {count}
-                            </span>
-                          ) : null}
-                        </button>
-                      )
-                    })}
+                    <WaysTypeRows projectId={projectId} selected={selected} active={active} counts={counts} onSelect={onSelect} />
 
                     <button
                       type="button"

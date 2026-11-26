@@ -34,3 +34,14 @@ describe('P13: OUR SCOPE opens a child inside the card; only "Open this card" mo
     expect(useSpecialCardUi.getState().cosmosLevel).toBe('arm')
   })
 })
+
+describe('P17 health of a child card', () => {
+  it('is read from its own recent log: errors first, then quiet for over a week, else active', async () => {
+    const { childHealth } = await import('../../src/renderer/src/components/smart-ai/card-common/ChildCardPage')
+    const now = Date.parse('2026-11-27T12:00:00Z')
+    expect(childHealth([], now).state).toBe('new')
+    expect(childHealth([{ t: now - 1000, kind: 'click' }] as never, now).state).toBe('ok')
+    expect(childHealth([{ t: now - 9 * 86_400_000, kind: 'click' }] as never, now)).toMatchObject({ state: 'idle', idleDays: 9 })
+    expect(childHealth([{ t: now, kind: 'click' }, { t: now, kind: 'log', outcome: 'error' }] as never, now)).toMatchObject({ state: 'error', errors: 1 })
+  })
+})
