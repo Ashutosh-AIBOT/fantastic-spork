@@ -13,7 +13,6 @@ import { toolById } from '../tools/registry'
 import { locate, realEnv } from '../tools/detect'
 import { runFullWeeklyScanV2, type FullLayerSpec } from './full-v2'
 import { buildLowPriorityCommand } from './governor'
-import { getDefaultIocFilePath } from './ioc-feeds'
 import { runL2TargetedScan, type ProcessSnapshot, type SocketSnapshot } from './l2-targeted'
 import { runMiniScanV2 } from './mini-v2'
 
@@ -63,12 +62,14 @@ export function isToolPresent(env: ScanV2Env, toolId: string): boolean {
   return env.locate(toolId) !== null
 }
 
-const iocArgs = (): string[] => { const p = getDefaultIocFilePath(); return existsSync(p) ? ['--ioc-file', p] : [] }
+/** The extra IOC file lives in the scan's own state folder (`~/.cosmic-security/iocs` in the app). */
+const iocFileOf = (env: ScanV2Env): string => join(env.stateDir, 'iocs', 'extra-iocs.txt')
+const iocArgs = (env: ScanV2Env): string[] => { const p = iocFileOf(env); return existsSync(p) ? ['--ioc-file', p] : [] }
 
 /** The PolinRider call: fixed flags, the bundled script never modified. */
 export function polinriderArgs(env: ScanV2Env, mode: 'mini' | 'repo' | 'full', target: string): string[] {
   const flags = mode === 'mini' ? ['--no-history'] : mode === 'full' ? ['--full'] : []
-  return [env.polinrider, ...flags, ...iocArgs(), '--', target]
+  return [env.polinrider, ...flags, ...iocArgs(env), '--', target]
 }
 
 /** Mini: each tool on the changed files only (capped per call so the argument list stays small). */
@@ -199,7 +200,7 @@ export async function runScanV2(mode: MalwareScanMode, targetPath: string | unde
       readProcesses: () => (env.host.os === 'linux' ? readLinuxProcesses() : []),
       readSockets: () => readSocketsFor(env),
       extraFindings: osPackFindings(env),
-      iocIps: readIocIps(env.readText(getDefaultIocFilePath()))
+      iocIps: readIocIps(env.readText(iocFileOf(env)))
     })
     return { ...r.report, skipped: r.skipped.map((s) => ({ tool: s.tool ?? s.step, reason: s.reason })) }
   }

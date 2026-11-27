@@ -6,7 +6,7 @@ import type { HostInfo } from '../../../src/shared/laptop-host'
 import { resolvePolinriderScript, runMalwareScan, verifyVendoredScanner } from '../../../security-scanner/core/runner'
 import { computeFileOrTreeHash } from '../../../security-scanner/vendor/pipeline'
 import {
-  isToolPresent, parseSsSockets, readIocIps, readLinuxProcesses, runScanV2, type ScanV2Env
+  isToolPresent, parseSsSockets, polinriderArgs, readIocIps, readLinuxProcesses, runScanV2, type ScanV2Env
 } from '../../../security-scanner/core/scan-v2-app'
 
 const host = { os: 'linux', distro: 'arch', pkgManager: 'pacman', pkgManagers: ['pacman'] } as unknown as HostInfo
@@ -31,6 +31,13 @@ describe('scan v2 wired into the app (real-tool adapter layer)', () => {
     }
   })
   afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+  it('PolinRider gets the extra IOC file only when the scan state folder has one (never the real home)', () => {
+    expect(polinriderArgs(env, 'full', '/x')).toEqual([env.polinrider, '--full', '--', '/x'])
+    mkdirSync(join(root, 'state', 'iocs'), { recursive: true })
+    writeFileSync(join(root, 'state', 'iocs', 'extra-iocs.txt'), '1.2.3.4\n')
+    expect(polinriderArgs(env, 'full', '/x')).toEqual([env.polinrider, '--full', '--ioc-file', join(root, 'state', 'iocs', 'extra-iocs.txt'), '--', '/x'])
+  })
 
   it('Mini runs PolinRider without history on the target and reports every missing tool with its install command', async () => {
     writeFileSync(join(root, 'home', 'Downloads', 'new.sh'), 'echo hi\n')
