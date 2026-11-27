@@ -45,6 +45,7 @@ import type { MonitorStore } from '../dashboard/monitor-store'
 import { syncCreatedProfileHome } from '../profiles/profile-home-ensure'
 import type { AiSettingsService } from '../dashboard/ai-settings'
 import { handleInvoke } from './handle'
+import { guardViews } from './window-state-guard'
 
 export interface ProfileIpcDeps {
   profileStore: ProfileStore
@@ -279,7 +280,8 @@ async function runAppLogin(
   }
 }
 
-export function registerProfileIpc(deps: ProfileIpcDeps): void {
+export function registerProfileIpc(rawDeps: ProfileIpcDeps): void {
+  const deps: ProfileIpcDeps = { ...rawDeps, browserViewManager: guardViews(rawDeps.browserViewManager) } // a tab view shown here never un-maximizes the window (window-state-guard)
   deps.browserViewManager.setWorkspaceSeenHandler(async (profileId, appId, workspace) => {
     try {
       const updated = await deps.profileStore.upsertAvailable(profileId, appId, workspace)
@@ -522,9 +524,7 @@ export function registerProfileIpc(deps: ProfileIpcDeps): void {
 
   handleInvoke(IpcChannels.ProfileSetEmbedVisible, async (payload: { visible: boolean }) => {
     const mainWindow = deps.getMainWindow()
-    if (!mainWindow) {
-      return
-    }
+    if (!mainWindow) return
     deps.browserViewManager.setEmbedVisible(mainWindow, payload.visible)
   })
 

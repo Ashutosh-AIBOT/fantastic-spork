@@ -74,6 +74,7 @@ import type { DashboardDeltaStore } from '../dashboard/delta-store'
 import { platformBackendRegistry } from '../platforms/registry'
 import type { BrowserViewManager } from '../profiles/browser-view-manager'
 import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
+import { windowStateGuard } from './window-state-guard'
 
 export interface DashboardIpcDeps {
   monitorStore: MonitorStore
@@ -585,13 +586,11 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
 
   handleInvoke(
     IpcChannels.DashboardStartWatchLive,
-    async (payload: {
-      projectId: string
-      bounds: { x: number; y: number; width: number; height: number }
-    }) => {
+    async (payload: { projectId: string; bounds: { x: number; y: number; width: number; height: number } }) => {
       const win = deps.getMainWindow()
       const reader = deps.engine.getActiveWatchReader()
       if (reader && win && !win.isDestroyed()) {
+        windowStateGuard.noteViewChange(win) // attaching the live reader never un-maximizes the window
         const view = reader.getView()
         if (view) {
           if (!win.contentView.children.includes(view)) {

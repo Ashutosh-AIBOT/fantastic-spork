@@ -7,6 +7,7 @@ import type { AppSettingsStore } from '../app-settings'
 import { notifyUnreadIncrease, type AppLockController } from '../app-lock'
 import { log } from '../logging'
 import type { ProfileStore } from '../profiles/profile-store'
+import { windowStateGuard } from './window-state-guard'
 
 export function registerAppIpc(deps: {
   settingsStore: AppSettingsStore
@@ -134,11 +135,13 @@ export function registerAppIpc(deps: {
   })
 
   handleInvoke(IpcChannels.WindowMinimize, async () => {
+    windowStateGuard.noteUserAction()
     const win = deps.getMainWindow?.()
     if (win && !win.isDestroyed()) win.minimize()
   })
 
   handleInvoke(IpcChannels.WindowMaximize, async () => {
+    windowStateGuard.noteUserAction()
     const win = deps.getMainWindow?.()
     if (!win || win.isDestroyed()) return
     const bounds = win.getBounds()
@@ -153,6 +156,7 @@ export function registerAppIpc(deps: {
   })
 
   handleInvoke(IpcChannels.WindowClose, async () => {
+    windowStateGuard.noteUserAction()
     const win = deps.getMainWindow?.()
     if (win && !win.isDestroyed()) win.close()
   })

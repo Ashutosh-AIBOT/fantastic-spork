@@ -49,7 +49,7 @@
   "src/main/dashboard/scheduler.ts": 537,
   "src/main/dashboard/sync-engine.ts": 1974,
   "src/main/index.ts": 1028,
-  "src/main/ipc/dashboard.ipc.ts": 1206,
+  "src/main/ipc/dashboard.ipc.ts": 1205,
   "src/main/ipc/profiles.ipc.ts": 994,
   "src/main/profiles/browser-view-manager.ts": 950,
   "src/main/profiles/chrome-browser-auth.ts": 465,
