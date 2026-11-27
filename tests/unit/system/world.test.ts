@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { ScopedCompanyStore, ScopedMonitorStore, ScopedProfileStore } from '../../../src/main/system/scoped-stores'
 import { inWorld, personOf, setPerson, setSpace, setWorld, spaceOf, worldOf } from '../../../src/main/world'
-import { VOID_PLANS_CARDS, VOID_PLANS_COMPANIES, VOID_PLANS_PROFILES, VOID_PLANS_WORKSPACES, VOIDS_PEOPLE, cardsOf, companiesOf, profilesOf, workspacesOf } from '../../../src/voidsplan'
+import { VOID_PLANS_CARDS, VOID_PLANS_COMPANIES, VOID_PLANS_PROFILES, VOID_PLANS_WORKSPACES, VOIDS_PEOPLE } from '../../../src/voidsplan'
 
 let dir: string
 beforeEach(() => { setWorld('earth'); setSpace('workspace'); setPerson('thiago'); dir = mkdtempSync(join(tmpdir(), 'world-')) })
@@ -53,53 +53,47 @@ describe('worlds', () => {
   })
 })
 
-describe('what Voids Plans starts with: each person has their own', () => {
+describe('what Voids Plans starts with (fresh start, 2026-11-28): Ashutosh, empty', () => {
   const all = [...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES]
-  it('the same 8 numbered workspaces, 5 profiles in each, starter cards and Company01 for each of the 7 people; ids carry the person', () => {
-    expect(VOIDS_PEOPLE.map((p) => p.slug)).toEqual(['ashutosh', 'thiago', 'amara', 'mateo', 'liam', 'wei', 'kwame'])
-    expect(VOID_PLANS_WORKSPACES).toHaveLength(7 * 8 + 1); expect(VOID_PLANS_COMPANIES).toHaveLength(7); expect(VOID_PLANS_PROFILES).toHaveLength(7 * 40 + 7); expect(VOID_PLANS_CARDS).toHaveLength(7 * 7 + 21)
-    expect(workspacesOf('thiago').slice(0, 3).map((w) => w.name)).toEqual(['01 \u00b7 ContentCreationWorkspace', '02 \u00b7 FreelancerWorkspace', '03 \u00b7 TradingWorkspace'])
-    expect(new Set(VOID_PLANS_PROFILES.map((p) => p.name)).size).toBe(VOID_PLANS_PROFILES.length) // two profiles never share a name (same name = duplicate)
-    expect(new Set([...VOID_PLANS_WORKSPACES, ...VOID_PLANS_COMPANIES, ...VOID_PLANS_PROFILES, ...VOID_PLANS_CARDS].map((i) => i.id)).size).toBe(7 * (8 + 1 + 40 + 7) + 1 + 7 + 21)
-    expect(cardsOf('wei').filter((c) => c.cardType === 'smart_ai').map((c) => [c.id, c.companyId, c.profileId, c.name])).toEqual([['vp-wei-card-profilehome', 'vp-wei-co-content', 'vp-wei-pr-content-1', 'Profile Home']])
-    const cards = (slug: string, co: string): ReturnType<typeof cardsOf> => cardsOf(slug).filter((c) => c.cardType !== 'smart_ai' && c.companyId === `vp-${slug}-co-${co}`)
-    expect(cards('amara', 'freelancer').map((c) => [c.profileId, c.cardType])).toEqual([['vp-amara-pr-freelancer-1', 'freelance'], ['vp-amara-pr-freelancer-2', 'freelance']])
-    expect(cards('amara', 'content').map((c) => c.profileId)).toEqual(['vp-amara-pr-content-1', 'vp-amara-pr-content-1', 'vp-amara-pr-content-2', 'vp-amara-pr-content-2'])
-    expect(companiesOf('kwame')).toEqual([{ id: 'vp-mc-kwame-co-company01', name: 'Company01' }]); expect(profilesOf('liam', 'Liam')[0]!.name).toBe('Liam \u00b7 Content Profile 01')
+  it('one person; only what his Profile Home card needs: one workspace, one profile, the card; no company', () => {
+    expect(VOIDS_PEOPLE.map((p) => p.slug)).toEqual(['ashutosh'])
+    expect(VOID_PLANS_WORKSPACES.map((w) => [w.id, w.name])).toEqual([['vp-ashutosh-co-content', '01 \u00b7 ContentCreationWorkspace']])
+    expect(VOID_PLANS_COMPANIES).toEqual([])
+    expect(VOID_PLANS_PROFILES.map((p) => [p.id, p.companyId])).toEqual([['vp-ashutosh-pr-content-1', 'vp-ashutosh-co-content']])
+    expect(VOID_PLANS_CARDS.map((c) => [c.id, c.companyId, c.profileId, c.cardType])).toEqual([['vp-ashutosh-card-profilehome', 'vp-ashutosh-co-content', 'vp-ashutosh-pr-content-1', 'smart_ai']])
   })
   it('the person of an item is read from its id', () => {
     expect(personOf({ id: 'vp-thiago-co-content' })).toBe('thiago'); expect(personOf({ id: 'p', companyId: 'vp-mc-amara-co-company01' })).toBe('amara'); expect(personOf({ id: 'vp-co-content' })).toBe('co'); expect(personOf({ id: 'plain' })).toBeNull()
   })
-  it('each person sees only their own workspaces, companies, profiles and cards; Earthly Being sees none', async () => {
+  it('Ashutosh sees only his own items; Earthly Being and another person see none', async () => {
     const cs = new ScopedCompanyStore({ baseDir: dir }); const ps = new ScopedProfileStore({ filePath: join(dir, 'profiles.json') }); const ms = new ScopedMonitorStore({ rootDir: dir, encryptionAvailable: false })
     await cs.ensureVoidPlans(all); await cs.ensureVoidPlans(all); await ps.ensureVoidPlansProfiles(VOID_PLANS_PROFILES); await ps.ensureVoidPlansProfiles(VOID_PLANS_PROFILES); await ms.ensureVoidPlansCards(VOID_PLANS_CARDS); await ms.ensureVoidPlansCards(VOID_PLANS_CARDS)
     expect(await cs.listCompanies()).toEqual([]); expect(await ps.list()).toEqual([]); expect(await ms.listProjects()).toEqual([])
-    setWorld('void-plans')
-    for (const who of ['thiago', 'amara']) {
-      setPerson(who); setSpace('workspace')
-      expect((await cs.listCompanies()).map((c) => c.id)).toEqual(workspacesOf(who).map((w) => w.id))
-      expect((await ps.list())).toHaveLength(40); expect((await ps.list()).every((p) => p.id.startsWith(`vp-${who}-`))).toBe(true)
-      expect((await ms.listProjects()).map((c) => c.id).sort()).toEqual(cardsOf(who).map((c) => c.id).sort())
-      setSpace('companies'); expect((await cs.listCompanies()).map((c) => c.name)).toEqual(['Company01']); expect((await cs.listCompanies())[0]!.id).toBe(`vp-mc-${who}-co-company01`)
-    }
+    setWorld('void-plans'); setPerson('ashutosh'); setSpace('workspace')
+    expect((await cs.listCompanies()).map((c) => c.id)).toEqual(['vp-ashutosh-co-content'])
+    expect((await ps.list()).map((p) => p.id)).toEqual(['vp-ashutosh-pr-content-1'])
+    expect((await ms.listProjects()).map((c) => c.id)).toEqual(['vp-ashutosh-card-profilehome'])
+    setSpace('companies'); expect(await cs.listCompanies()).toEqual([])
     setPerson('nobody'); setSpace('workspace'); expect(await cs.listCompanies()).toEqual([])
   })
   it('a workspace made by the user belongs to the active person only; the starting items can be renamed but not deleted', async () => {
     const cs = new ScopedCompanyStore({ baseDir: dir }); const ps = new ScopedProfileStore({ filePath: join(dir, 'profiles.json') }); const ms = new ScopedMonitorStore({ rootDir: dir, encryptionAvailable: false })
-    await cs.ensureVoidPlans(all); setWorld('void-plans'); setPerson('mateo')
-    const mine = await cs.createCompany('My own'); expect(mine.id.startsWith('vp-mateo-')).toBe(true)
-    setPerson('liam'); expect((await cs.listCompanies()).map((c) => c.name)).not.toContain('My own'); setPerson('mateo'); expect((await cs.listCompanies()).map((c) => c.name)).toContain('My own')
-    await cs.updateCompany('vp-mateo-co-trading', { name: 'My Trading' }); await cs.ensureVoidPlans(all); expect((await cs.listCompanies()).find((c) => c.id === 'vp-mateo-co-trading')!.name).toBe('My Trading')
-    await expect(cs.deleteCompany('vp-mateo-co-content')).rejects.toThrow('cannot be deleted'); await expect(cs.deleteCompany('vp-mc-mateo-co-company01')).rejects.toThrow('cannot be deleted')
-    await expect(ps.delete('vp-mateo-pr-content-1')).rejects.toThrow('cannot be deleted'); await expect(ms.deleteProject('vp-mateo-card-content-1')).rejects.toThrow('cannot be deleted')
+    await cs.ensureVoidPlans(all); setWorld('void-plans'); setPerson('ashutosh')
+    const mine = await cs.createCompany('My own'); expect(mine.id.startsWith('vp-ashutosh-')).toBe(true)
+    setPerson('nobody'); expect((await cs.listCompanies()).map((c) => c.name)).not.toContain('My own'); setPerson('ashutosh'); expect((await cs.listCompanies()).map((c) => c.name)).toContain('My own')
+    await cs.updateCompany('vp-ashutosh-co-content', { name: 'My Content' }); await cs.ensureVoidPlans(all); expect((await cs.listCompanies()).find((c) => c.id === 'vp-ashutosh-co-content')!.name).toBe('My Content')
+    await expect(cs.deleteCompany('vp-ashutosh-co-content')).rejects.toThrow('cannot be deleted')
+    await ps.ensureVoidPlansProfiles(VOID_PLANS_PROFILES); await ms.ensureVoidPlansCards(VOID_PLANS_CARDS)
+    await expect(ps.delete('vp-ashutosh-pr-content-1')).rejects.toThrow('cannot be deleted'); await expect(ms.deleteProject('vp-ashutosh-card-profilehome')).rejects.toThrow('cannot be deleted')
     expect(await cs.deleteCompany(mine.id)).toBe(true)
   })
-  it('the older shared starting items (ids without a person) are removed, nothing else', async () => {
-    const cs = new ScopedCompanyStore({ baseDir: dir }); const ps = new ScopedProfileStore({ filePath: join(dir, 'profiles.json') }); const ms = new ScopedMonitorStore({ rootDir: dir, encryptionAvailable: false })
-    await cs.ensureVoidPlans([{ id: 'vp-co-content', name: 'Old' }, { id: 'vp-mc-co-company01', name: 'Old Company' }]); const keep = await cs.createCompany('Earth one')
+  it('old starting items are removed at start (shared ones, Company01, the clones, the 6 retired people); his own and Earth items stay', async () => {
+    const cs = new ScopedCompanyStore({ baseDir: dir })
+    await cs.ensureVoidPlans([{ id: 'vp-co-content', name: 'Old' }, { id: 'vp-mc-co-company01', name: 'Old Company' }, { id: 'vp-mc-ashutosh-co-company01', name: 'Company01' }, { id: 'vp-system-co-ashutosh-clones', name: 'Ashutosh Clones' }, { id: 'vp-thiago-co-content', name: 'Thiago' }])
+    const keep = await cs.createCompany('Earth one')
     await cs.ensureVoidPlans(all); const ids = (await (cs as unknown as { load(): Promise<Array<{ id: string }>> }).load()).map((c) => c.id)
-    expect(ids).not.toContain('vp-co-content'); expect(ids).not.toContain('vp-mc-co-company01'); expect(ids).toContain(keep.id); expect(ids).toContain('vp-thiago-co-content')
-    await ps.ensureVoidPlansProfiles(VOID_PLANS_PROFILES); await ms.ensureVoidPlansCards(VOID_PLANS_CARDS)
+    for (const gone of ['vp-co-content', 'vp-mc-co-company01', 'vp-mc-ashutosh-co-company01', 'vp-system-co-ashutosh-clones', 'vp-thiago-co-content']) expect(ids).not.toContain(gone)
+    expect(ids).toContain(keep.id); expect(ids).toContain('vp-ashutosh-co-content')
   })
 })
 
@@ -116,7 +110,7 @@ describe('the company list at start', () => {
     const seed = new ScopedCompanyStore({ baseDir: dir }); await seed.createCompany('First')
     const s = new ScopedCompanyStore({ baseDir: dir })
     await Promise.all([s.listCompanies(), s.ensureVoidPlans(VOID_PLANS_WORKSPACES), s.listCompanies()])
-    setWorld('void-plans'); expect((await s.listCompanies()).length).toBe(8)
+    setWorld('void-plans'); setPerson('ashutosh'); expect((await s.listCompanies()).length).toBe(1)
     setWorld('earth'); expect((await s.listCompanies()).map((c) => c.name)).toEqual(['First'])
   })
 })

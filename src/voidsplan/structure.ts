@@ -29,30 +29,7 @@ export function cardsOf(slug: string): VoidPlansCard[] {
   return [...make('freelancer', 1, 'freelance', 'Freelancer'), ...make('content', 2, 'content_creation', 'Content'), profileHomeCard(slug)]
 }
 
-/** System-Controlled in Void Plans: the "Ashutosh Clones" workspace holding all 7 clone profiles with their own Profile Home & starter cards. */
-export const ASHUTOSH_CLONES_WORKSPACE: VoidPlansWorkspace = {
-  id: 'vp-system-co-ashutosh-clones',
-  no: '01',
-  name: '01 · Ashutosh Clones',
-  plainName: 'Ashutosh Clones',
-  way: 'Clones'
-}
-
-export function ashutoshClonesProfiles(people: ReadonlyArray<{ slug: string; name: string }>): VoidPlansProfile[] {
-  return people.map((p) => ({
-    id: `vp-system-pr-clone-${p.slug}`,
-    companyId: ASHUTOSH_CLONES_WORKSPACE.id,
-    name: p.name
-  }))
-}
-
-export function ashutoshClonesCards(people: ReadonlyArray<{ slug: string; name: string }>): VoidPlansCard[] {
-  return people.flatMap((p) => {
-    const profileId = `vp-system-pr-clone-${p.slug}`
-    return [
-      { id: `profile-home-${profileId}`, companyId: ASHUTOSH_CLONES_WORKSPACE.id, profileId, name: 'Profile Home', cardType: 'smart_ai' },
-      { id: `vp-system-card-clone-${p.slug}-content-1`, companyId: ASHUTOSH_CLONES_WORKSPACE.id, profileId, name: 'Content Card 01', cardType: 'content_creation' },
-      { id: `vp-system-card-clone-${p.slug}-freelance-1`, companyId: ASHUTOSH_CLONES_WORKSPACE.id, profileId, name: 'Freelancer Card 01', cardType: 'freelance' }
-    ]
-  })
-}
+/** A fresh person: only what their Profile Home card needs — the Content Creation workspace, its first profile, and the card. */
+export const homeWorkspacesOf = (slug: string): VoidPlansWorkspace[] => workspacesOf(slug).filter((w) => w.id === profileHomeCard(slug).companyId)
+export const homeProfilesOf = (slug: string, first: string): VoidPlansProfile[] => profilesOf(slug, first).filter((p) => p.id === profileHomeCard(slug).profileId)
+export const homeCardsOf = (slug: string): VoidPlansCard[] => [profileHomeCard(slug)]

@@ -10,7 +10,7 @@ export interface CosmicNavigationActions {
   setActiveHub: (v: string | null) => void
 }
 
-const VOIDS_SLUGS: readonly string[] = ['ashutosh', 'thiago', 'amara', 'mateo', 'liam', 'wei', 'kwame']
+const VOIDS_SLUGS: readonly string[] = ['ashutosh']
 
 /** Navigates to an internal cosmic:// address (e.g. cosmic://Profile Home (Ashutosh)/xomni, cosmic://ashutosh/xomni, cosmic://dashboard). */
 export async function navigateCosmicUrl(

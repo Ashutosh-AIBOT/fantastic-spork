@@ -5,39 +5,37 @@ import { CompanySqliteStore } from '../../src/main/storage/company-sqlite-store'
 import { LogSqliteStore } from '../../src/main/storage/log-sqlite-store'
 
 describe('Unified SQLite Store System', () => {
-  it('ProfileSqliteStore auto-heals and seeds all 1,821 profiles on empty database', () => {
+  it('ProfileSqliteStore auto-heals and seeds all 1,523 profiles on empty database', () => {
     const store = new ProfileSqliteStore(':memory:', { autoSeed: true })
-    expect(store.count()).toBe(1821)
+    expect(store.count()).toBe(1523)
 
     const profile = store.getProfile('vp-ashutosh-pr-content-1')
-    expect(profile).toBeDefined()
-    expect(profile?.companyId).toBe('vp-ashutosh-co-content')
+    expect(profile).toBeNull() // personal profiles are not built in (fresh start)
+    const sample = store.listProfiles()[0]!
 
     // Upsert a test profile
     const testProfile = {
-      ...profile!,
+      ...sample,
       id: 'test-custom-profile-001',
       displayName: 'Test Custom Profile'
     }
     store.upsertProfile(testProfile)
-    expect(store.count()).toBe(1822)
+    expect(store.count()).toBe(1524)
     expect(store.getProfile('test-custom-profile-001')?.displayName).toBe('Test Custom Profile')
 
     // Delete test profile
     store.deleteProfile('test-custom-profile-001')
-    expect(store.count()).toBe(1821)
+    expect(store.count()).toBe(1523)
     expect(store.getProfile('test-custom-profile-001')).toBeNull()
 
     store.close()
   })
 
-  it('CompanySqliteStore auto-heals and seeds all 171 companies on empty database', () => {
+  it('CompanySqliteStore auto-heals and seeds all 107 companies on empty database', () => {
     const store = new CompanySqliteStore(':memory:', { autoSeed: true })
-    expect(store.count()).toBe(171)
+    expect(store.count()).toBe(107)
 
-    const company = store.getCompany('vp-ashutosh-co-content')
-    expect(company).toBeDefined()
-    expect(company?.name).toBe('01 · ContentCreationWorkspace')
+    expect(store.getCompany('vp-ashutosh-co-content')).toBeNull() // personal workspaces are not built in (fresh start)
 
     // Add and delete company
     store.upsertCompany({
@@ -46,11 +44,11 @@ describe('Unified SQLite Store System', () => {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     })
-    expect(store.count()).toBe(172)
+    expect(store.count()).toBe(108)
     expect(store.getCompany('co-test-01')?.name).toBe('Test New Workspace')
 
     store.deleteCompany('co-test-01')
-    expect(store.count()).toBe(171)
+    expect(store.count()).toBe(107)
     expect(store.getCompany('co-test-01')).toBeNull()
 
     store.close()
@@ -138,8 +136,8 @@ describe('Unified SQLite Store System', () => {
     const companyStore = new CompanySqliteStore(sharedDb, { autoSeed: true })
     const logStore = new LogSqliteStore(sharedDb)
 
-    expect(profileStore.count()).toBe(1821)
-    expect(companyStore.count()).toBe(171)
+    expect(profileStore.count()).toBe(1523)
+    expect(companyStore.count()).toBe(107)
     expect(logStore.cardLogsCount()).toBe(0)
 
     logStore.appendTabActivity({

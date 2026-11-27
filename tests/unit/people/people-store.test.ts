@@ -54,7 +54,7 @@ describe('PeopleStore', () => {
     const store = make()
     await store.create('Asha', 'earth')
     setWorld('void-plans')
-    const seededNames = ['System-Controlled', 'Ashutosh', 'Thiago Barbosa Lima', 'Amara Okafor', 'Mateo Fernández', 'Liam O’Connor', 'Wei Chen', 'Kwame Mensah']
+    const seededNames = ['System-Controlled', 'Ashutosh']
     expect((await store.list()).people.map((x) => x.name)).toEqual(seededNames)
     const v = await store.create('Asha', 'earth')
     expect(v.people.map((p) => [p.name, p.world])).toEqual([...seededNames.map((n) => [n, 'void-plans']), ['Asha', 'void-plans']]); expect(v.activeId).toBe('id2')
@@ -64,12 +64,11 @@ describe('PeopleStore', () => {
     await expect(store.setActive('id2')).rejects.toThrow('No such account.')
     setWorld('void-plans'); expect((await make().list()).activeId).toBe('id2')
   })
-  it('a hand-written person who was replaced is removed from the saved people, and the new ones are added', async () => {
+  it('a hand-written person who was retired (Yuto, and the 6 removed on 2026-11-28) is removed from the saved people; Ashutosh is added', async () => {
     const { writeFileSync } = await import('node:fs'); const file = join(dir, 'people.json')
-    writeFileSync(file, JSON.stringify({ people: [{ id: 'vp-person-yuto', name: 'Yuto Tanaka', planetId: 'earth', createdAt: 'x', world: 'void-plans' }], activeId: null, activeVoid: 'vp-person-yuto' }))
-    setWorld('void-plans'); const store = new PeopleStore(file); const state = await store.list()
-    expect(state.people.map((p) => p.name)).not.toContain('Yuto Tanaka'); expect(state.people.map((p) => p.name)).toContain('Wei Chen'); expect(state.activeId).toBe('vp-person-system-controlled')
-    writeFileSync(file, JSON.stringify({ people: [{ id: 'vp-person-liam', name: 'Liam O’Connor', planetId: 'earth', country: 'IE', createdAt: 'x', world: 'void-plans' }], activeId: null, activeVoid: null }))
-    setWorld('void-plans'); expect((await new PeopleStore(file).list()).people.find((p) => p.id === 'vp-person-liam')!.country).toBe('US') // a changed country in the person's folder is brought over
+    const saved = [['vp-person-yuto', 'Yuto Tanaka'], ['vp-person-liam', 'Liam O’Connor'], ['vp-person-thiago', 'Thiago Barbosa Lima']].map(([id, name]) => ({ id, name, planetId: 'earth', createdAt: 'x', world: 'void-plans' }))
+    writeFileSync(file, JSON.stringify({ people: saved, activeId: null, activeVoid: 'vp-person-liam' }))
+    setWorld('void-plans'); const state = await new PeopleStore(file).list()
+    expect(state.people.map((p) => p.name)).toEqual(['System-Controlled', 'Ashutosh']); expect(state.activeId).toBe('vp-person-system-controlled')
   })
 })

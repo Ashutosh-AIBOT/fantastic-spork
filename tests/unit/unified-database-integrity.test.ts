@@ -15,9 +15,9 @@ describe('Unified SQLite Database & Git Backup Disaster Recovery Test', () => {
     const testDbPath = join(tmpdir(), `test-unified-db-${Date.now()}.db`)
 
     try {
-      // 1. Initialize card store (7,222 cards)
+      // 1. Initialize card store (7,172 cards)
       const cardStore = new CardSqliteStore(testDbPath)
-      expect(cardStore.listCards()).toHaveLength(7222)
+      expect(cardStore.listCards()).toHaveLength(7172)
 
       const sharedDb = cardStore.getDatabase()
 
@@ -37,13 +37,13 @@ describe('Unified SQLite Database & Git Backup Disaster Recovery Test', () => {
       const cosmosStore = new CosmosSqliteStore(sharedDb, { autoSeed: true })
       expect(cosmosStore.get('cosmos')).toBeDefined()
 
-      // 6. Attach ProfileSqliteStore (1,821 profiles)
+      // 6. Attach ProfileSqliteStore (1,523 profiles)
       const profileStore = new ProfileSqliteStore(sharedDb, { autoSeed: true })
-      expect(profileStore.listProfiles()).toHaveLength(1821)
+      expect(profileStore.listProfiles()).toHaveLength(1523)
 
-      // 7. Attach CompanySqliteStore (171 companies)
+      // 7. Attach CompanySqliteStore (107 companies)
       const companyStore = new CompanySqliteStore(sharedDb, { autoSeed: true })
-      expect(companyStore.listCompanies()).toHaveLength(171)
+      expect(companyStore.listCompanies()).toHaveLength(107)
 
       // Verify sub-millisecond query performance on the unified database
       const t0 = performance.now()

@@ -1,5 +1,5 @@
 // The hand-written people live in src/voidsplan (one folder each). This file keeps the old import path working.
-export { ASHUTOSH_ID, SYSTEM_CONTROLLED_ID, THIAGO_ID, VOIDS_PEOPLE, VOID_PLANS_SEED_PEOPLE, defaultsOf, seedEntriesOf } from '../../voidsplan'
+export { ASHUTOSH_ID, SYSTEM_CONTROLLED_ID, VOIDS_PEOPLE, VOID_PLANS_SEED_PEOPLE, defaultsOf, seedEntriesOf } from '../../voidsplan'
 import { VOID_PLANS_SEED_PEOPLE } from '../../voidsplan'
 
 /** The people of Voids Plans that are written by hand: each is added to Voids Plans at the start. */

@@ -5,14 +5,13 @@ import { useChildPreview } from '../../src/renderer/src/components/smart-ai/card
 import { SmartAiRows } from '../../src/renderer/src/components/smart-ai/SmartAiRows'
 import { isProfileHomeId, profileHomeIdForProfile } from '../../src/shared/profile-home'
 import { SYSTEM_CONTROLLED_ID, VOID_PLANS_CARDS, VOID_PLANS_PROFILES, VOID_PLANS_SEED_PEOPLE, VOID_PLANS_WORKSPACES } from '../../src/voidsplan'
-import { ASHUTOSH_CLONES_WORKSPACE } from '../../src/voidsplan/structure'
 import { useObservatory } from '../../src/renderer/src/lib/cosmos'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
 import { openProfileHomeForProfile } from '../../src/renderer/src/lib/profile-home-open'
 import { cardCountsByType, cardsOfType } from '../../src/renderer/src/components/smart-ai/person/way-cards'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
-describe('Profile Home separation & Void Plans System-Controlled / Ashutosh Clones', () => {
+describe('Profile Home separation & Void Plans System-Controlled', () => {
   it('recognizes both per-profile and legacy Void Plans Profile Home IDs', () => {
     const id = profileHomeIdForProfile('prof-earth-1')
     expect(id).toBe('profile-home-prof-earth-1')
@@ -62,16 +61,11 @@ describe('Profile Home separation & Void Plans System-Controlled / Ashutosh Clon
     expect(cardCountsByType(projects, 'ashutosh', 'p1').get('content_creation')).toBe(1)
   })
 
-  it('seeds System-Controlled identity and Ashutosh Clones workspace with 7 profiles in Void Plans', () => {
+  it('seeds the System-Controlled identity; no Ashutosh Clones workspace any more (fresh start)', () => {
     expect(VOID_PLANS_SEED_PEOPLE[0]?.id).toBe(SYSTEM_CONTROLLED_ID)
     expect(VOID_PLANS_SEED_PEOPLE[0]?.name).toBe('System-Controlled')
-    expect(VOID_PLANS_WORKSPACES.some((w) => w.id === ASHUTOSH_CLONES_WORKSPACE.id && w.plainName === 'Ashutosh Clones')).toBe(true)
-    const cloneProfiles = VOID_PLANS_PROFILES.filter((p) => p.companyId === ASHUTOSH_CLONES_WORKSPACE.id)
-    expect(cloneProfiles).toHaveLength(7)
-    for (const p of cloneProfiles) {
-      expect(VOID_PLANS_CARDS.some((c) => c.profileId === p.id && c.cardType === 'smart_ai')).toBe(true)
-      expect(VOID_PLANS_CARDS.some((c) => c.profileId === p.id && c.cardType === 'content_creation')).toBe(true)
-    }
+    expect(VOID_PLANS_WORKSPACES.some((w) => w.plainName === 'Ashutosh Clones')).toBe(false)
+    expect(VOID_PLANS_PROFILES.every((p) => VOID_PLANS_CARDS.some((c) => c.profileId === p.id && c.cardType === 'smart_ai'))).toBe(true)
   })
 
   it('renders OUR SCOPE (its project cards) right after Smart AI, then Individual Profile cards, inside Profile Home sidebar', () => {
