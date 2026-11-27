@@ -4,6 +4,7 @@ import { findPresetItem } from '../../../../shared/base-app-presets'
 import { SUITE_AGENT, websiteAgentFor } from '../../../../renderer/src/layout/suite-extras'
 import { cardWebsite } from '../../../../renderer/src/lib/card-websites'
 import { SuiteSplit } from '../../../../renderer/src/layout/SuiteSplit'
+import { AgentDownGate } from '../../../../renderer/src/components/cards/AgentDownGate'
 
 import type { ContentData } from './use-workspace-content'
 
@@ -110,7 +111,7 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
           </div>
         </div>
         <SuiteSplit mode={d.splitMode} ratio={d.splitRatio} onRatio={d.setSplitRatio} agent={Agent ? <Agent projectId={project.id} /> : null}
-          embed={<div style={{ flex: '1 1 0%', minHeight: 0, height: '100%', width: '100%', position: 'relative' }}><CardLiveWebEmbed projectId={project.id} profileId={targetProfile?.id} linkId={linkKey} url={url} hidden={Boolean(Agent) && d.splitMode === 'agent'} /></div>} />
+          embed={<div style={{ flex: '1 1 0%', minHeight: 0, height: '100%', width: '100%', position: 'relative' }}><CardLiveWebEmbed projectId={project.id} profileId={targetProfile?.id} linkId={linkKey} url={url} hidden={Boolean(Agent) && d.splitMode === 'agent'} /><AgentDownGate tab={sel} /></div>} />
       </div>
     )
   return body

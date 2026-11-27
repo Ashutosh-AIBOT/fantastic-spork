@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { AgentDownGate, agentOfTab } from '../../src/renderer/src/components/cards/AgentDownGate'
 
 const setEmbedVisible = vi.fn(); const reloadCardEmbed = vi.fn()
@@ -37,5 +38,9 @@ describe('Hermes / Paperclip / OpenClaw tabs are never just blank', () => {
     await act(async () => { render(<AgentDownGate tab="c:preset:openclaw" />) })
     expect(screen.queryByTestId('agent-down-openclaw')).toBeNull()
     expect(setEmbedVisible).toHaveBeenLastCalledWith(true)
+  })
+  it('the gate sits on every place an agent tab is drawn, also inside a card (Profile Home)', () => {
+    expect(readFileSync('src/cards-collection/freelancer/renderer/workspace-content/slackLinkBody.tsx', 'utf8')).toMatch(/<AgentDownGate tab=\{sel\} \/>/)
+    expect(readFileSync('src/renderer/src/layout/AppViewRouter.tsx', 'utf8').match(/<AgentDownGate /g)?.length).toBe(2)
   })
 })
