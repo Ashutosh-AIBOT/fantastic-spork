@@ -48,8 +48,10 @@ describe('no hidden payload in the repository', () => {
     const scripts = Object.values((JSON.parse(read('package.json') ?? '{}') as { scripts?: Record<string, string> }).scripts ?? {})
     expect(scripts.filter((s) => /\bnode\s+(\.\/)?init\b|\beval\s*\(|curl[^|]*\|\s*(ba)?sh|base64\s+(-d|--decode)|atob\(/.test(s))).toEqual([])
   })
-  it('there is no file called init at the top, and eslint.config.mjs is the short plain one', () => {
+  it('neither file the worm hid in exists at the top (init, eslint.config.mjs), nor a lint script that would load one', () => {
     expect(files).not.toContain('init')
-    expect((read('eslint.config.mjs') ?? '').length).toBeLessThan(6000)
+    expect(files).not.toContain('eslint.config.mjs')
+    const scripts = (JSON.parse(read('package.json') ?? '{}') as { scripts?: Record<string, string> }).scripts ?? {}
+    expect(Object.values(scripts).filter((s) => /\beslint\b/.test(s))).toEqual([])
   })
 })
