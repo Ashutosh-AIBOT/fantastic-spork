@@ -116,7 +116,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
     const personId = typeof payload === 'string' ? undefined : payload.personId
     try { return { ok: true as const, value: await registerAgentMcp(agent, personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
   })
-  handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes'; message: string; personId?: string; card?: EngineCardScope }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId, p.card && typeof p.card.cardId === 'string' ? { cardId: p.card.cardId, level: p.card.level, label: String(p.card.label ?? p.card.cardId) } : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes' | 'claude'; message: string; personId?: string; card?: EngineCardScope }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId, p.card && typeof p.card.cardId === 'string' ? { cardId: p.card.cardId, level: p.card.level, label: String(p.card.label ?? p.card.cardId) } : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   setTimeout(() => {
     void hasSmartCard().then(async (yes) => {
       if (!yes) return

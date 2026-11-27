@@ -181,6 +181,9 @@ export interface CollectionsApi {
   openSourceFetch: (q: { url: string; why: string }) => Promise<AiPoolResult<{ dir: string }>>
   openSourceRelease: (q: { name: string; topic: string }) => Promise<AiPoolResult<string>>
   knowledgeExport: (q: { node: KnowledgeNode; month?: string }) => Promise<AiPoolResult<string>>
+  /** Is the local web page of Hermes / Paperclip / OpenClaw up; start it on the person's click. */
+  agentUiStatus: (q: { agent: 'hermes' | 'paperclip' | 'openclaw' }) => Promise<AiPoolResult<{ agent: string; up: boolean; installed: boolean; url: string; how: string }>>
+  agentUiStart: (q: { agent: 'hermes' | 'paperclip' | 'openclaw' }) => Promise<AiPoolResult<string>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>
@@ -201,7 +204,7 @@ export interface CollectionsApi {
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
-  agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes'; message: string; personId?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>
+  agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude'; message: string; personId?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>

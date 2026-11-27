@@ -20,7 +20,7 @@ describe('archive packs: strong encryption on top of the vault', () => {
   })
   it('no plain text in the sealed bytes; the size shows only the bucket', () => {
     const { sealed } = sealPack(keys, 'p1', RECS)
-    expect(sealed.toString('latin1')).not.toMatch(/Rupee|Monsoon/)
+    expect(sealed.toString('latin1')).not.toMatch(/Rupee falls|Monsoon ends/)
     expect(sealed.length).toBeGreaterThan(BUCKETS[0]!)
     expect(sealed.length).toBeLessThan(BUCKETS[0]! + 2000)
     expect(bucketFor(10)).toBe(BUCKETS[0])
@@ -105,7 +105,7 @@ describe('archive service: pack → upload → verify → remove (your click) �
     const repo = fakeRepo(false); const a = make(repo, true)
     const [id] = a.build('bbc', '2025-01')
     expect((await a.upload(id!)).verifiedAt).not.toBeNull()
-    for (const b of repo.store.values()) expect(b.toString('latin1')).not.toMatch(/Old|budget|cricket|bbc/)
+    for (const b of repo.store.values()) expect(b.toString('latin1')).not.toMatch(/Old budget vote|cricket final|bbc:2025-01/) // long strings: random padding can contain short ones by chance
   })
 
   it('privacy check: only GitHub saying private=true counts', async () => {

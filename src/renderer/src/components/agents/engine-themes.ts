@@ -71,7 +71,7 @@ export const ENGINE_THEMES: Record<EngineType, EngineTheme> = {
     pillBackground: 'rgba(245, 158, 11, 0.22)',
     borderAccent: 'rgba(245, 158, 11, 0.5)',
     title: 'Claude Code',
-    hint: 'CLI & codebase assistant connected to Orbit-Dashboards.',
+    hint: "Claude Code on this laptop: answers in chat, uses this card's MCP tools, never changes files from here.",
     placeholder: 'Ask Claude Code… (type / for commands)'
   }
 }

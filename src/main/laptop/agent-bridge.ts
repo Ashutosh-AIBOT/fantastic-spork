@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process'
 import { existsSync, promises as fs } from 'node:fs'
 import { mcpScriptPath } from './mcp-connect'
 import type { CardLevelId } from '../../shared/card-levels'
@@ -18,6 +19,25 @@ const OPENCLAW_USER_MD = join(home, '.openclaw', 'workspace', 'USER.md')
 const HERMES_CONFIG = join(home, '.hermes', 'config.yaml')
 const OPENCLAW_CONFIG = join(home, '.openclaw', 'openclaw.json')
 const MCP_SCRIPT = mcpScriptPath()
+
+/**
+ * One turn with Claude Code, like Hermes and OpenClaw: its non-interactive mode (`claude -p`), run in the home
+ * folder (not inside any repo), at most 8 steps, JSON out. In this mode anything that needs a permission (editing
+ * files, shell commands) is refused, so a chat can read and use its MCP tools (the card's cosmic-card) but never
+ * change the laptop. The message goes after `--`, so it can never be read as an option.
+ */
+export function askClaudeCode(message: string, run: typeof execFile = execFile): Promise<string> {
+  return new Promise((resolve, reject) => {
+    run('claude', ['-p', '--output-format', 'json', '--max-turns', '8', '--', message], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000, env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'cosmic-xomni' } }, (err, stdout) => {
+      const text = String(stdout ?? '')
+      try {
+        const j = JSON.parse(text) as { result?: string; is_error?: boolean; subtype?: string }
+        if (j.result?.trim()) return resolve(j.result.trim())
+        return reject(new Error(j.subtype ? `Claude Code stopped (${j.subtype})` : 'Claude Code gave no answer'))
+      } catch { return err ? reject(err) : resolve(text.trim() || 'Claude Code gave no answer') }
+    })
+  })
+}
 
 interface BridgeState { hermesConnected: boolean; openclawConnected: boolean; lastSyncedAt: string | null }
 let state: BridgeState = { hermesConnected: true, openclawConnected: true, lastSyncedAt: null }
@@ -77,7 +97,7 @@ export interface EngineCardScope { cardId: string; level: CardLevelId | 'app'; l
 export const scopedEngineMessage = (message: string, card?: EngineCardScope): string =>
   card ? `[Cosmic card "${card.label}" (${card.level}, id ${card.cardId}). Answer only about this card and the cards inside it; use the cosmic-card MCP tools for its data.]\n${message}` : message
 
-export async function askAgentEngine(engine: 'openclaw' | 'hermes', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope): Promise<string> {
+export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope): Promise<string> {
   const message = scopedEngineMessage(rawMessage, card)
   let reply = ''
   if (engine === 'openclaw') {
@@ -88,6 +108,8 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes', rawMessage: 
     } catch (e) {
       reply = `OpenClaw turn error: ${e instanceof Error ? e.message : String(e)}`
     }
+  } else if (engine === 'claude') {
+    try { reply = await askClaudeCode(message) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'hermes') {
     try {
       const raw = await out('hermes', ['chat', '-q', message, '--oneshot', '-Q'], 60000)

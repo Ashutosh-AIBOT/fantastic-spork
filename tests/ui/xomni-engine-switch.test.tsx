@@ -45,14 +45,16 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(document.body.textContent).not.toContain('Q: [hermes]')
   })
 
-  it('Claude cannot be picked as a fake: disabled with the reason, never answered by another engine', () => {
+  it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
     render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement
-    expect(claude.disabled).toBe(true)
-    expect(claude.title).toContain('MCP')
-    localStorage.setItem('cosmic:engine:l6:earth', 'claude')
-    expect(readEngine('l6:earth', 'xomni')).toBe('xomni')
-    expect(engineUnavailable('openclaw')).toBeNull()
+    expect(claude.disabled).toBe(false)
+    fireEvent.click(claude)
+    expect(readEngine('l6:earth', 'xomni')).toBe('claude')
+    ask('what changed today?', 'Claude Code')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledWith({ engine: 'claude', message: 'what changed today?', card: { cardId: 'L6:earth', level: 'L6', label: 'Earth' } }))
+    expect(agentAsk).not.toHaveBeenCalled()
+    expect(engineUnavailable('claude')).toBeNull()
   })
 
   it('parses agent turns per engine, oldest first', () => {

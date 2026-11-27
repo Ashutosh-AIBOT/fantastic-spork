@@ -1,0 +1,40 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { describe, expect, it, vi } from 'vitest'
+import { agentUiStatus, findBin, PAPERCLIP_VERSION } from '../../src/main/agent-ui'
+import { askClaudeCode } from '../../src/main/laptop/agent-bridge'
+
+describe('agent pages: up or not, and how to start them', () => {
+  it('finds programs in ~/.local/bin and nvm bins (the app PATH often lacks them)', () => {
+    const home = mkdtempSync(join(tmpdir(), 'home-'))
+    mkdirSync(join(home, '.local', 'bin'), { recursive: true }); writeFileSync(join(home, '.local', 'bin', 'hermes'), '')
+    mkdirSync(join(home, '.nvm', 'versions', 'node', 'v24.20.0', 'bin'), { recursive: true }); writeFileSync(join(home, '.nvm', 'versions', 'node', 'v24.20.0', 'bin', 'openclaw'), '')
+    expect(findBin('hermes', { PATH: '/nowhere' }, home)).toBe(join(home, '.local', 'bin', 'hermes'))
+    expect(findBin('openclaw', { PATH: '/nowhere' }, home)).toMatch(/v24\.20\.0\/bin\/openclaw$/)
+    expect(findBin('paperclipai', { PATH: '/nowhere' }, home)).toBeNull()
+    rmSync(home, { recursive: true, force: true })
+  })
+  it('down + installed → the start command; not installed → the pinned install command', async () => {
+    const down = vi.fn(async () => { throw new Error('ECONNREFUSED') })
+    expect(await agentUiStatus('hermes', down as never, () => '/x/hermes')).toMatchObject({ up: false, installed: true, how: expect.stringContaining('hermes dashboard --host 127.0.0.1 --port 9119') })
+    expect((await agentUiStatus('paperclip', down as never, () => null)).how).toContain(`paperclipai@${PAPERCLIP_VERSION}`)
+    expect((await agentUiStatus('openclaw', (async () => new Response('ok')) as never, () => null)).up).toBe(true)
+  })
+})
+
+describe('Claude Code as a chat engine', () => {
+  it('runs claude -p in the home folder, JSON out, the message after -- (never an option); returns the answer', async () => {
+    const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, JSON.stringify({ result: ' All good. ', subtype: 'success' })))
+    expect(await askClaudeCode('--dangerously-skip-permissions hi', run as never)).toBe('All good.')
+    const [cmd, args, opts] = run.mock.calls[0]!
+    expect(cmd).toBe('claude')
+    expect(args).toEqual(['-p', '--output-format', 'json', '--max-turns', '8', '--', '--dangerously-skip-permissions hi'])
+    expect(args).not.toContain('--dangerously-skip-permissions')
+    expect((opts as { cwd: string }).cwd).not.toMatch(/Cosmic-Browser/)
+  })
+  it('a stopped turn says why', async () => {
+    const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, JSON.stringify({ subtype: 'error_max_turns' })))
+    await expect(askClaudeCode('x', run as never)).rejects.toThrow(/error_max_turns/)
+  })
+})

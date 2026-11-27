@@ -19,14 +19,13 @@ export function saveEngine(id: string, engine: EngineType): void {
 
 /** Why an engine cannot answer here, or null. */
 export function engineUnavailable(engine: EngineType): string | null {
-  if (engine === 'claude') return 'Claude Code has no local chat endpoint the app can call safely. Connect Claude Code to this card through MCP (SMART AI → MCP & access) and ask it there.'
-  return null
+  return engine === 'paperclip' ? 'Paperclip has no chat here: open SMART AI → Paperclip to use its page.' : null
 }
 
 export interface EngineTurn { t: number; question: string; answer: string }
 
 /** The turns of one engine on one card, oldest first, from that card's `agent` log events (`Q: [engine] … | A: …`). */
-export function engineTurns(events: readonly ActivityEvent[], engine: 'openclaw' | 'hermes'): EngineTurn[] {
+export function engineTurns(events: readonly ActivityEvent[], engine: 'openclaw' | 'hermes' | 'claude'): EngineTurn[] {
   const tag = `Q: [${engine}] `
   const out: EngineTurn[] = []
   for (const e of events) {

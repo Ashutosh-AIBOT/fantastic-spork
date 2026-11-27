@@ -31,6 +31,7 @@ import { ProjectAboutPage } from '../components/project-card'
 import { CardErrorBoundary } from '../components/CardErrorBoundary'
 import { useSpecialCardUi } from '../lib/special-card-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
+import { AgentDownGate } from '../components/cards/AgentDownGate'
 
 export interface AppViewRouterProps {
   splitOn: boolean
@@ -199,6 +200,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         ) : (
           <div className={`main-embed${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative`}>
             <SlackViewport hasActiveProfile={true} showScrapeNavbar={false} onBoundsChange={handleBoundsChange} />
+            <AgentDownGate tab={basicActiveTab} />
             {splitOn ? (
               <div className="split-pane-label" aria-hidden>
                 Split
@@ -213,6 +215,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
       ) : showEmbed ? (
         <div className={`main-embed${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative`}>
           <SlackViewport hasActiveProfile={true} showScrapeNavbar={basicActiveTab === 'slack'} onBoundsChange={handleBoundsChange} />
+          <AgentDownGate tab={basicActiveTab} />
           {splitOn ? (
             <div className="split-pane-label" aria-hidden>
               Split

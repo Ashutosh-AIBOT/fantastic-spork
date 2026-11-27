@@ -73,5 +73,7 @@ export const CardControlChannels = {
   OpenSourceList: 'opensource:list',
   OpenSourceFetch: 'opensource:fetch',
   OpenSourceRelease: 'opensource:release',
-  KnowledgeExport: 'knowledge:export'
+  KnowledgeExport: 'knowledge:export',
+  AgentUiStatus: 'agent-ui:status',
+  AgentUiStart: 'agent-ui:start'
 } as const

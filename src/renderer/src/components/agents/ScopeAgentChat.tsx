@@ -58,7 +58,7 @@ export function ScopeAgentChat({
     setMessages(m)
     onActive?.(m.findLast((x) => x.answer)?.answer ?? null)
     // OpenClaw / Hermes: rebuild this card's earlier turns with that agent from the card's own log.
-    if (m.length || (engine !== 'openclaw' && engine !== 'hermes') || card.cardId === 'app') return
+    if (m.length || (engine !== 'openclaw' && engine !== 'hermes' && engine !== 'claude') || card.cardId === 'app') return
     let live = true
     void window.api?.collections?.activityRead?.({ cardId: card.cardId, kinds: ['agent'], limit: 400 }).then((r) => {
       if (!live || !r?.ok) return
@@ -116,7 +116,7 @@ export function ScopeAgentChat({
       const unavailable = engineUnavailable(engine)
       if (unavailable) {
         push({ mine: false, text: unavailable, ai: engine })
-      } else if (engine === 'openclaw' || engine === 'hermes') {
+      } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude') {
         const r = await window.api.collections.agentBridgeAskEngine({ engine, message, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
       } else {
