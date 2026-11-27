@@ -1,4 +1,4 @@
-import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView } from '../../ai-pool'
+import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView, LocalAiView, LocalModelId, WorkFolderView } from '../../ai-pool'
 import type {
   AgentBridgeStatus,
   BackupCleanupPlan,
@@ -147,6 +147,18 @@ export interface CollectionsApi {
   aiPoolTest: (q: { id: string }) => Promise<AiPoolResult<{ ok: boolean; error?: string; models?: number }>>
   aiPoolSetMode: (q: { mode: AiMode }) => Promise<AiPoolResult<AiMode>>
   aiPoolAcknowledge: () => Promise<AiPoolResult<boolean>>
+  /** Settings → AI → Local model (plan v4 §T): downloaded only on your click, started only when used. */
+  localAiStatus: () => Promise<AiPoolResult<LocalAiView>>
+  localAiInstall: (q: { model: LocalModelId }) => Promise<AiPoolResult<LocalAiView>>
+  localAiRemove: (q: { model?: LocalModelId }) => Promise<AiPoolResult<LocalAiView>>
+  localAiSelect: (q: { model: LocalModelId }) => Promise<AiPoolResult<LocalAiView>>
+  localAiStop: () => Promise<AiPoolResult<LocalAiView>>
+  localAiTest: () => Promise<AiPoolResult<{ reply: string; ms: number }>>
+  localAiAllowBattery: (q: { allow: boolean }) => Promise<AiPoolResult<LocalAiView>>
+  /** The Desktop work folder (plan v4 §V). */
+  workFolderGet: () => Promise<AiPoolResult<WorkFolderView>>
+  workFolderSet: (q: { root: string }) => Promise<AiPoolResult<WorkFolderView>>
+  workFolderCreate: () => Promise<AiPoolResult<WorkFolderView>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>

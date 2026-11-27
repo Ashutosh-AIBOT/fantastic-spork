@@ -51,3 +51,24 @@ export interface AiPoolKeyView {
 export interface AiPoolView { keys: AiPoolKeyView[]; stats: AiPoolStats; mode: AiMode; warnedMultiAccount: boolean; /** The installed local model's name, or null. */ local: string | null }
 
 export type AiPoolResult<T> = { ok: true; value: T } | { ok: false; error: string }
+
+/** Settings → AI → Local model (plan v4 §T). */
+export type LocalModelId = 'tiny' | 'small'
+export interface LocalModelOption { id: LocalModelId; label: string; sizeMb: number; ramMb: number; licence: string; can: string; installed: boolean; fits: boolean }
+export interface LocalAiView {
+  state: 'not-installed' | 'stopped' | 'starting' | 'running'
+  chosen: LocalModelId
+  models: LocalModelOption[]
+  runtimeInstalled: boolean
+  diskMb: number
+  freeMemMb: number
+  installing: { what: string; done: number; total: number } | null
+  pid: number | null
+  lastUsedAt: number | null
+  lastError: string | null
+  allowOnBattery: boolean
+  folder: string
+}
+
+/** The Desktop work folder (plan v4 §V). */
+export interface WorkFolderView { root: string; exists: boolean; dirs: Array<{ dir: string; about: string; exists: boolean }> }

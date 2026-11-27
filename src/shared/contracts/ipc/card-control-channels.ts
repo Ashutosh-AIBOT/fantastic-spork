@@ -45,5 +45,15 @@ export const CardControlChannels = {
   AiPoolRemove: 'ai-pool:remove',
   AiPoolTest: 'ai-pool:test',
   AiPoolSetMode: 'ai-pool:set-mode',
-  AiPoolAcknowledge: 'ai-pool:acknowledge'
+  AiPoolAcknowledge: 'ai-pool:acknowledge',
+  LocalAiStatus: 'local-ai:status',
+  LocalAiInstall: 'local-ai:install',
+  LocalAiRemove: 'local-ai:remove',
+  LocalAiSelect: 'local-ai:select',
+  LocalAiStop: 'local-ai:stop',
+  LocalAiTest: 'local-ai:test',
+  LocalAiAllowBattery: 'local-ai:allow-battery',
+  WorkFolderGet: 'work-folder:get',
+  WorkFolderSet: 'work-folder:set',
+  WorkFolderCreate: 'work-folder:create'
 } as const

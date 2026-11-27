@@ -52,7 +52,7 @@ import { DashboardViewedStore } from './dashboard/viewed-store'
 import { DashboardScheduleStore } from './dashboard/schedule-store'
 import { RunLogStore } from './dashboard/run-log-store'
 import { AiSettingsStore } from './dashboard/ai-settings-store'
-import { AiSettingsService, DEFAULT_EMBEDDING_MODEL } from './dashboard/ai-settings'; import { appAiPool, createAiPool, registerAiPoolIpc } from './ai-pool'
+import { AiSettingsService, DEFAULT_EMBEDDING_MODEL } from './dashboard/ai-settings'; import { appAiPool, createAiPool, registerAiPoolIpc } from './ai-pool'; import { createLocalAi, registerLocalAiIpc } from './local-ai'; import { registerWorkFolderIpc } from './work-folder'
 import { ConfigService } from './dashboard/config-service'
 import { migrateConfigV1 } from './dashboard/config-migration'
 import { InsightEngine } from './dashboard/insight-engine'
@@ -691,7 +691,7 @@ if (!app.requestSingleInstanceLock()) {
       const manualTokens = (await dashboardMonitorStore.listManualTokens()).map((t) => ({ key: t.key, validated: t.persisted }))
       win.webContents.send(IpcChannels.DashboardSnapshotChanged, { projects, manualTokens, globalConfig: await configService.publicGlobalConfig() })
     }
-    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, broadcastSnapshot: broadcastDashboardSnapshot, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => (profileStore as unknown as { listAll?: () => ReturnType<typeof profileStore.list> }).listAll?.() ?? profileStore.list(), workspaces: () => (companyStore as unknown as { listAllCompanies?: () => ReturnType<typeof companyStore.listCompanies> }).listAllCompanies?.() ?? companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' }); const aiPool = appAiPool(); if (aiPool) registerAiPoolIpc(aiPool)
+    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, broadcastSnapshot: broadcastDashboardSnapshot, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => (profileStore as unknown as { listAll?: () => ReturnType<typeof profileStore.list> }).listAll?.() ?? profileStore.list(), workspaces: () => (companyStore as unknown as { listAllCompanies?: () => ReturnType<typeof companyStore.listCompanies> }).listAllCompanies?.() ?? companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' }); const aiPool = appAiPool(); if (aiPool) registerAiPoolIpc(aiPool); registerLocalAiIpc(createLocalAi(userData, aiPool)); registerWorkFolderIpc(userData)
     registerProfileIpc({
       profileStore,
       browserViewManager,
