@@ -2,6 +2,9 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlanetCardRows } from '../../src/renderer/src/components/planet-card/PlanetCardRows'
+import { ProfileCardRows } from '../../src/renderer/src/components/profile-card'
+import { useChildPreview } from '../../src/renderer/src/components/smart-ai/card-common/ChildCardPage'
+import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import { CardCommonPage } from '../../src/renderer/src/components/smart-ai'
 import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
 import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
@@ -92,5 +95,14 @@ describe('P13: every card has Permissions, Schedules & checks and Logs, in the P
     await act(async () => { await Promise.resolve(); await Promise.resolve() })
     expect(screen.queryByTestId('planet-row-schedules-badge')).toBeNull()
     expect(screen.queryByTestId('planet-row-logs-badge')).toBeNull()
+  })
+
+  it('Profile card: the Profile Home row shows Profile Home inside the card, with its own id, until "Open this card"', () => {
+    useProfileStore.setState({ profiles: [{ id: 'p1', customName: 'Main' } as never], activeProfileId: 'p1' })
+    useCurrentCard.setState({ ctx: { cardId: 'L10:p1', level: 'L10', label: 'Main' } })
+    render(<ProfileCardRows />)
+    fireEvent.click(screen.getByTestId('profile-card-row-home'))
+    expect(useSpecialCardUi.getState().activeTab).toBe('card-child')
+    expect(useChildPreview.getState().child).toMatchObject({ cardId: 'profile-home-p1', level: 'L11', name: 'Profile Home' })
   })
 })

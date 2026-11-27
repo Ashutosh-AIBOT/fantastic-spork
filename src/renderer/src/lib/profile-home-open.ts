@@ -34,6 +34,16 @@ export function resolveHomeSlug(person?: { id?: string; name?: string } | null):
   return 'ashutosh'
 }
 
+type HomeProfile = { id?: string; customName?: string; displayName?: string; companyId?: string } | null | undefined
+
+/** The Profile Home card id of a profile, known without opening it (its smart_ai project, else the derived id). */
+export function profileHomeOf(profile: HomeProfile): { cardId: string; companyId?: string } {
+  const projects = useDashboardStore.getState().snapshot?.projects ?? []
+  const byProfile = profile?.id ? projects.find((p) => p.project.cardType === 'smart_ai' && p.project.profileId === profile.id)?.project : undefined
+  const cardId = byProfile?.id ?? (profile?.id ? profileHomeIdForProfile(profile.id) : profileHomeCardId(resolveHomeSlug({ name: profile?.customName || profile?.displayName })))
+  return { cardId, companyId: byProfile?.companyId ?? profile?.companyId }
+}
+
 /** Opens the active profile's own Profile Home card right in the current world/view (never hijacking to Void Plans). */
 export async function openProfileHomeForProfile(profile?: { id?: string; customName?: string; displayName?: string; companyId?: string } | null): Promise<void> {
   const clearOverlays = (): void => {
@@ -48,11 +58,9 @@ export async function openProfileHomeForProfile(profile?: { id?: string; customN
   if (!store.snapshot && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
     await store.loadSnapshot().catch(() => undefined)
   }
-  const projects = useDashboardStore.getState().snapshot?.projects ?? []
-  const byProfile = profile?.id ? projects.find((p) => p.project.cardType === 'smart_ai' && p.project.profileId === profile.id)?.project : undefined
-  const cardId = byProfile?.id ?? (profile?.id ? profileHomeIdForProfile(profile.id) : profileHomeCardId(resolveHomeSlug({ name: profile?.customName || profile?.displayName })))
-  if (byProfile?.companyId || profile?.companyId) {
-    useActiveCompanyId.setState({ id: byProfile?.companyId ?? profile?.companyId })
+  const { cardId, companyId } = profileHomeOf(profile)
+  if (companyId) {
+    useActiveCompanyId.setState({ id: companyId })
   }
   clearOverlays()
   useDashboardStore.getState().setCosmicNavigation('all', cardId)

@@ -3,7 +3,7 @@ import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeCard, isProfileHomeId } from '../../../../shared/profile-home'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards } from '../../lib/card-data'
-import { openProfileHomeForProfile } from '../../lib/profile-home-open'
+import { openProfileHomeForProfile, profileHomeOf } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
@@ -54,10 +54,10 @@ export function ProfileCardRows(): React.JSX.Element {
           icon: '🏠',
           label: 'Profile Home',
           testId: 'profile-card-row-home',
-          onClick: () => {
-            closeSpecial()
-            void openProfileHomeForProfile(profile)
-          }
+          onClick: previewChild(setTab, {
+            cardId: profileHomeOf(profile).cardId, level: 'L11', name: 'Profile Home', icon: '🏠', subtitle: profile?.customName || profile?.displayName,
+            open: () => { closeSpecial(); void openProfileHomeForProfile(profile) }
+          })
         }
       ]
     },
