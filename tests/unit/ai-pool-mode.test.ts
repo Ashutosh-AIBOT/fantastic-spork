@@ -92,3 +92,18 @@ describe('pool service: provider per mode, daily background cap', () => {
     expect((await pool.acquire('background', { deadlineMs: 0 })).key.id).toBe('a')
   })
 })
+
+describe('answered by', () => {
+  it('the service records who answered your last request (NVIDIA key or the laptop)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ai-by-'))
+    const factory = () => ({ chat: async () => ({ content: 'c', modelUsed: 'm', tokens: 1 }), listModels: async () => [], streamChat: async function* () { yield 'x' } })
+    const s = new AiPoolService({ file: join(dir, 'p.json'), keys: () => null, globalKey: async () => 'nvapi-MAIN-key-aaaaaaaaaaaaaaaaaaaa', factory })
+    await s.refresh()
+    await s.provider({ modelPrimary: 'nvidia/big' })!.chat(msg)
+    expect(s.view().lastAnswer?.by).toBe('NVIDIA · Main key (AI settings) · nvidia/big')
+    s.setLocal(fakeLocal()); s.setMode('local')
+    await s.provider({ modelPrimary: 'nvidia/big' })!.chat(msg)
+    expect(s.view().lastAnswer?.by).toBe('Local · Qwen 0.5B')
+    rmSync(dir, { recursive: true, force: true })
+  })
+})

@@ -42,6 +42,8 @@ export class AiPoolService {
   private members: AiPoolKeyView[] = []
   private local: LocalModel | null = null
   private currentMode: AiMode
+  private lastAnswer: AiPoolView['lastAnswer'] = null
+  private readonly answered = (by: string, ms: number): void => { this.lastAnswer = { by, ms, at: (this.deps.now ?? Date.now)() } }
 
   constructor(private readonly deps: AiPoolDeps) {
     this.pool = new KeyPool({ now: deps.now, log: deps.log, sleep: deps.sleep })
@@ -89,7 +91,7 @@ export class AiPoolService {
 
   view(): AiPoolView {
     const f = this.read()
-    return { keys: this.members, stats: this.pool.stats(), mode: this.currentMode, warnedMultiAccount: f.warnedMultiAccount === true, local: this.local?.installed() ? this.local.label() : null }
+    return { keys: this.members, stats: this.pool.stats(), mode: this.currentMode, warnedMultiAccount: f.warnedMultiAccount === true, local: this.local?.installed() ? this.local.label() : null, lastAnswer: this.lastAnswer }
   }
 
   mode(): AiMode { return this.currentMode }
@@ -159,8 +161,11 @@ export class AiPoolService {
     const mode = this.currentMode
     const waitMs = mode === 'hybrid' && priority === 'interactive' ? 3000 : 20_000
     const pooled = this.pool.size ? new PooledNimProvider(this.pool, this.secretOf, config, priority, this.deps.factory, waitMs) : null
+    if (pooled && priority === 'interactive') pooled.onAnswered = this.answered
     if (mode === 'cloud') return pooled
     if (!pooled && !this.localInstalled() && mode === 'hybrid') return null
-    return new ModeProvider(pooled, this.local, () => this.currentMode, priority === 'background', config)
+    const m = new ModeProvider(pooled, this.local, () => this.currentMode, priority === 'background', config)
+    if (priority === 'interactive') m.onAnswered = this.answered
+    return m
   }
 }

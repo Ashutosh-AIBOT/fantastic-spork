@@ -15,6 +15,8 @@ const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : S
  */
 export class PooledNimProvider extends NimProvider {
   private readonly perKey = new Map<string, ReturnType<KeyProviderFactory>>()
+  /** Told who answered each call ("NVIDIA · Account 2 · <model>"), for the "answered by" line. */
+  onAnswered?: (by: string, ms: number) => void
   private readonly base: Omit<NimProviderConfig, 'apiKey' | 'modelPrimary' | 'modelFallback'>
 
   constructor(
@@ -51,9 +53,11 @@ export class PooledNimProvider extends NimProvider {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const lease = await this.pool.acquire(this.priority, { exclude: tried, signal, deadlineMs: this.waitMs }).catch((e: unknown) => { if (attempt === 0) throw e; throw last })
       tried.add(lease.key.id)
+      const t0 = Date.now()
       try {
         const out = await run(this.providerFor(lease.key.id, model))
         lease.done({ kind: 'ok' })
+        this.onAnswered?.(`NVIDIA · ${lease.key.label} · ${model}`, Date.now() - t0)
         return out
       } catch (err) {
         const o = outcomeOf(err)
@@ -95,8 +99,10 @@ export class PooledNimProvider extends NimProvider {
         tried.add(lease.key.id)
         let emitted = false
         try {
+          const t0 = Date.now()
           for await (const piece of this.providerFor(lease.key.id, model).streamChat(messages, opts)) { emitted = true; yield piece }
           lease.done({ kind: 'ok' })
+          this.onAnswered?.(`NVIDIA · ${lease.key.label} · ${model}`, Date.now() - t0)
           return
         } catch (err) {
           const o = outcomeOf(err)

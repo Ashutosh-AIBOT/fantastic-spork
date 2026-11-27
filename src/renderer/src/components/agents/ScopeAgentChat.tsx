@@ -4,6 +4,7 @@ import { AgentStyles } from './AgentStyles'
 import { getEngineTheme, type EngineType } from './engine-themes'
 import { executeLocalSlashCommand, matchSlashCommands, type SlashCommand } from './slash-commands'
 import { EngineSwitcher } from './EngineSwitcher'
+import { AiModeBar } from '../ai-settings'
 import { ScopeChatComposer } from './ScopeChatComposer'
 import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
 import { engineTurns, engineUnavailable, readEngine, saveEngine } from './engine-chat'
@@ -224,6 +225,7 @@ export function ScopeAgentChat({
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
+          {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
           <ScopeChatComposer
             boxRef={box}
             text={text}
@@ -258,6 +260,7 @@ export function ScopeAgentChat({
           />
           <div className="pa-dock">
             <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
+            {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
             <ScopeChatComposer
               boxRef={box}
               text={text}

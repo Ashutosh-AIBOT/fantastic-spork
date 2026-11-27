@@ -9,7 +9,7 @@ type Api = { collections: Record<string, ReturnType<typeof vi.fn>> }
 const NOW = Date.UTC(2026, 10, 27, 10, 0, 0)
 const stats = (id: string, label: string, state: 'ready' | 'cooling' | 'drained', until: number | null) => ({ id, label, fingerprint: `…${id}`, rpm: 40, state, until, budgetLeft: 40, inFlight: 0, usedToday: 3, lastError: null })
 const VIEW: AiPoolView = {
-  mode: 'cloud', warnedMultiAccount: false, local: null,
+  mode: 'cloud', warnedMultiAccount: false, local: null, lastAnswer: null,
   keys: [{ id: 'global', label: 'Main key (AI settings)', fingerprint: '…1111', rpm: 40, maxConcurrent: 4, enabled: true, source: 'global' }],
   stats: { keys: [stats('global', 'Main key (AI settings)', 'ready', null)], capacityRpm: 40, ready: 1, cooling: 0, drained: 0, invalid: 0, backgroundShare: 0.7, backgroundToday: 0, backgroundDailyCap: null }
 }

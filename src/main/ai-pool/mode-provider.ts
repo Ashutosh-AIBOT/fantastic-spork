@@ -51,28 +51,44 @@ export class ModeProvider extends NimProvider {
     return this.cloud
   }
 
+  /** Told when the laptop model answered (cloud answers are reported by the pooled provider). */
+  onAnswered?: (by: string, ms: number) => void
+
+  private async localChat(messages: NimChatMessage[], opts: NimChatOptions): Promise<NimChatResult> {
+    const t0 = Date.now()
+    const r = await this.localOrThrow().chat(messages, opts)
+    this.onAnswered?.(`Local · ${this.local!.label()}`, Date.now() - t0)
+    return r
+  }
+
+  private async *localStream(messages: NimChatMessage[], opts: NimStreamOptions): AsyncGenerator<string> {
+    const t0 = Date.now()
+    yield* this.localOrThrow().streamChat(messages, opts)
+    this.onAnswered?.(`Local · ${this.local!.label()}`, Date.now() - t0)
+  }
+
   private hybridCanFallBack(): boolean { return !this.background && this.local?.installed() === true }
 
   override async chat(messages: NimChatMessage[], opts: NimChatOptions = {}): Promise<NimChatResult> {
     const mode = this.mode()
-    if (mode === 'local') return this.localOrThrow().chat(messages, opts)
+    if (mode === 'local') return this.localChat(messages, opts)
     if (mode === 'cloud') return this.cloudOrThrow().chat(messages, opts)
     try { return await this.cloudOrThrow().chat(messages, opts) } catch (err) {
       if (!this.hybridCanFallBack() || !cloudUnavailable(err)) throw err
-      return this.localOrThrow().chat(messages, opts)
+      return this.localChat(messages, opts)
     }
   }
 
   override async *streamChat(messages: NimChatMessage[], opts: NimStreamOptions = {}): AsyncGenerator<string> {
     const mode = this.mode()
-    if (mode === 'local') { yield* this.localOrThrow().streamChat(messages, opts); return }
+    if (mode === 'local') { yield* this.localStream(messages, opts); return }
     if (mode === 'cloud') { yield* this.cloudOrThrow().streamChat(messages, opts); return }
     let emitted = false
     try {
       for await (const piece of this.cloudOrThrow().streamChat(messages, opts)) { emitted = true; yield piece }
     } catch (err) {
       if (emitted || opts.signal?.aborted || !this.hybridCanFallBack() || !cloudUnavailable(err)) throw err
-      yield* this.localOrThrow().streamChat(messages, opts)
+      yield* this.localStream(messages, opts)
     }
   }
 

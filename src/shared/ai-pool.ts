@@ -48,7 +48,7 @@ export interface AiPoolKeyView {
   source: 'global' | 'pool'
 }
 
-export interface AiPoolView { keys: AiPoolKeyView[]; stats: AiPoolStats; mode: AiMode; warnedMultiAccount: boolean; /** The installed local model's name, or null. */ local: string | null }
+export interface AiPoolView { keys: AiPoolKeyView[]; stats: AiPoolStats; mode: AiMode; warnedMultiAccount: boolean; /** The installed local model's name, or null. */ local: string | null; /** Who answered your last AI request, how fast. */ lastAnswer: { by: string; ms: number; at: number } | null }
 
 export type AiPoolResult<T> = { ok: true; value: T } | { ok: false; error: string }
 
