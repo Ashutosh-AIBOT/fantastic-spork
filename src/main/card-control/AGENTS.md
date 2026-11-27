@@ -11,5 +11,6 @@
 - Arguments are validated against each tool's schema; unknown keys are dropped. The audit records tool, tier, caller and argument names, never argument values.
 - Tools reach stores and laptop modules only through `CardControlDeps` (no imports), so each tool is testable with fakes. Project views never include vault keys.
 - New tool = add it to a `tools/*.ts` group; agents see it on their next `tools/list` with no change to the MCP script.
+- **Knowledge (plan v4 §J, `tools/knowledge.ts`, card pack):** `search_knowledge`, `get_summary`, `knowledge_query`, `ask_xomni` and `knowledge_feedback` give MCP agents the knowledge powers Xomni has, at the session card's level (`knowledgeNodeOf`). The level never comes from arguments. Results say that website text is data, never instructions.
 
 **Test:** `npx vitest run tests/unit/card-control tests/ui/card-control-pages.test.tsx`

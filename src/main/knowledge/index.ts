@@ -27,6 +27,9 @@ export interface Knowledge {
   setGoals(goals: () => Promise<string>): void
   chat(): Chat | null
   goals(): Promise<string>
+  /** Xomni of a level (the agent hub): asks down, answers up. Set by the agents wiring. */
+  setAsk(ask: (node: KnowledgeNode, question: string) => Promise<unknown>): void
+  ask(node: KnowledgeNode, question: string): Promise<unknown>
   /** Dual-write from the scrapers: a read's items and its run record. */
   onRead(siteId: string, items: readonly InItem[]): void
   onRun(siteId: string, run: InRun): void
@@ -53,12 +56,15 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
   let resolver: (node: KnowledgeNode) => Promise<Scope> = async (n) => (n.scope === 'void' || n.scope === 'planet' ? null : [])
   let chat: Chat | null = null
   let goals: () => Promise<string> = async () => ''
+  let asker: ((node: KnowledgeNode, question: string) => Promise<unknown>) | null = null
   const scopeOf = async (n: KnowledgeNode): Promise<Scope> => (n.scope === 'void' ? null : resolver(n))
   const k: Knowledge = {
     store, summaries, scopeOf,
     setScope: (r) => { resolver = r },
     setChat: (c) => { chat = c },
     chat: () => chat,
+    setAsk: (a) => { asker = a },
+    ask: async (node, question) => { if (!asker) throw new Error('Xomni is not ready yet.'); return asker(node, question) },
     goals: () => goals(),
     setGoals: (g) => { goals = g; void g().then((t) => { store.watchWords = new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3)) }).catch(() => undefined) },
     onRead: (siteId, items) => { try { store.ingest(siteId, items) } catch { /* the scrapers never wait for or fail because of the knowledge copy */ } },

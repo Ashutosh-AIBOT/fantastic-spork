@@ -9,6 +9,25 @@ import { buildCardControl } from './build'
 import type { ToolContext } from './types'
 import { appSchedules, appSystemJobs } from '../schedules'
 import { appKeys } from '../keys'
+import { appKnowledge, search as kSearch, tools as kTools, type Scope as KScope, type ToolName as KTool } from '../knowledge'
+
+/** Plan v4 §J: the knowledge store for MCP agents (looked up per call: it starts with the scrapers). */
+function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
+  const k = (): NonNullable<ReturnType<typeof appKnowledge>> => { const x = appKnowledge(); if (!x) throw new Error('The knowledge store is not ready yet.'); return x }
+  const keyOf = (n: { scope: string; id: string }): string => (n.scope === 'void' ? 'void' : `${n.scope}:${n.id}`)
+  return {
+    search: async (node, text, o) => kSearch(k().store.db, await k().scopeOf(node), text, o),
+    summary: async (node, kind, period) => {
+      const x = k(); const scope = await x.scopeOf(node)
+      if (kind === 'numbers') return x.summaries.numbers(keyOf(node), scope, period)
+      if (kind === 'story') return x.summaries.story(keyOf(node), node.name ?? keyOf(node), scope, period, x.chat())
+      return x.summaries.forYou(keyOf(node), node.name ?? keyOf(node), scope, await x.goals(), period, x.chat())
+    },
+    tool: async (node, name, args) => { const t = kTools[name as KTool] as ((db: unknown, s: KScope, a: unknown) => unknown) | undefined; if (!t) throw new Error('Unknown knowledge tool.'); return t(k().store.db, await k().scopeOf(node), args) },
+    feedback: (id, by, signal) => k().store.feedback(id, by, signal),
+    ask: (node, q) => k().ask(node, q)
+  }
+}
 import type { CardControlDeps } from './deps'
 import type { AuditEntry, CardControl } from './registry'
 
@@ -63,6 +82,7 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
         return r
       }
     },
+    knowledge: knowledgeDeps(),
     cards: {
       pathOf: (id) => cardActivity()?.pathOf(id) ?? null,
       schedules: (q) => schedules().list(q),

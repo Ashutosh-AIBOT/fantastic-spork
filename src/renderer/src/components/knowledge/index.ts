@@ -1,1 +1,2 @@
-export { KnowledgePage, knowledgeNodeOf } from './KnowledgePage'
+export { KnowledgePage } from './KnowledgePage'
+export { knowledgeNodeOf } from '../../../../shared/knowledge'

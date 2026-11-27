@@ -1,4 +1,5 @@
 import type { KeyView } from '../../shared/card-keys'
+import type { KnowledgeNode, SummaryKind, SummaryPeriod } from '../../shared/knowledge'
 import type { Cadence, SystemJob, UserSchedule } from '../../shared/schedules'
 import type { CardLevelId } from '../../shared/card-levels'
 import type { DashboardProject } from '../../shared/dashboard-contract'
@@ -32,6 +33,14 @@ export interface CardControlDeps {
     approveAgent: (keyId: string, agent: string) => KeyView
     useFor: (keyId: string, path: Array<{ level: CardLevelId; id: string; name?: string }>, agent: string, cardId: string, purpose: string) => { value: string; key: KeyView }
     fetch?: typeof fetch
+  }
+  /** Plan v4 §J: the knowledge store, always inside the session card's level (the tool resolves it from the session). */
+  knowledge?: {
+    search: (node: KnowledgeNode, text: string, o: { from?: number; to?: number; limit?: number }) => Promise<unknown[]>
+    summary: (node: KnowledgeNode, kind: SummaryKind, period: SummaryPeriod) => Promise<unknown>
+    tool: (node: KnowledgeNode, name: string, args: Record<string, unknown>) => Promise<unknown>
+    feedback: (itemId: number, by: string, signal: 'useful' | 'noise') => void
+    ask?: (node: KnowledgeNode, question: string) => Promise<unknown>
   }
   /** P15 card pack: where a card sits (its saved path) and its schedules; optional so older fakes keep working. */
   cards?: {

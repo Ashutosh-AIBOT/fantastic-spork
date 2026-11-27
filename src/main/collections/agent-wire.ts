@@ -45,6 +45,11 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     evidence: async (scope, id, q) => (await appKnowledge()?.evidence({ scope, id }, q, 10))?.text ?? ''
   })
   // Plan v4 scope: a level reads only the websites of the cards under it (a card its own; The Void / the planet everything).
+  if (deps.userData) createKnowledge(deps.userData).setAsk(async (node, question) => {
+    const r = await hub.ask({ scope: node.scope === 'void' ? 'planet' : node.scope, id: node.scope === 'void' ? 'earth' : node.id, message: question } as AgentAskRequest)
+    if (!r.ok) throw new Error(r.error)
+    return { answer: r.value.answer, ai: r.value.ai, traceId: r.value.traceId, asked: (r.value.steps ?? []).map((s) => ({ scope: s.scope, name: s.name, ok: s.ok })) }
+  })
   if (deps.userData) createKnowledge(deps.userData).setScope(async (node) => {
     if (node.scope === 'void' || node.scope === 'planet') return null
     const id = node.id.replace(/^[lL]\d+:/, '') // the cards' Xomni use ids like "l9:<workspace>"

@@ -12,6 +12,7 @@ import { vaultTools } from './tools/vault'
 import { workshopTools } from './tools/workshop'
 import { cardTools as cardPackTools } from './tools/card'
 import { keyTools } from './tools/keys'
+import { knowledgeTools } from './tools/knowledge'
 import type { CardTool } from './types'
 
 /** Every tool of the card, in the order agents see them. */
@@ -28,6 +29,7 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...vaultTools(d),
     ...cardPackTools(d),
     ...keyTools(d),
+    ...knowledgeTools(d),
     {
       name: 'list_approvals', title: 'List approval requests', tier: 'read',
       description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',

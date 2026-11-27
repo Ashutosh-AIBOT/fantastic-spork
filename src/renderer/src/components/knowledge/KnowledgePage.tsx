@@ -1,24 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { ActivityPathSegment } from '../../../../shared/card-activity'
-import { SUMMARY_KINDS, type KnowledgeHit, type KnowledgeNode, type KnowledgeStats, type SummaryKind, type SummaryPeriod, type SummaryView } from '../../../../shared/knowledge'
+import { knowledgeNodeOf, SUMMARY_KINDS, type KnowledgeHit, type KnowledgeStats, type SummaryKind, type SummaryPeriod, type SummaryView } from '../../../../shared/knowledge'
 
 const api = (): Window['api']['collections'] => window.api.collections
-const strip = (id: string): string => id.replace(/^[lL]\d+:/, '')
-
-/** Which knowledge level a card is (plan v4 scope): L1 The Void; L2–L8 everything under the planet; L9 workspace; L10–L11 the profile; L12 its own websites. */
-export function knowledgeNodeOf(ctx: { cardId: string; level: string; label?: string; path?: ReadonlyArray<Pick<ActivityPathSegment, 'level' | 'id'>> }): KnowledgeNode | null {
-  const name = ctx.label
-  switch (ctx.level) {
-    case 'L1': return { scope: 'void', id: '', name }
-    case 'L2': case 'L3': case 'L4': case 'L5': case 'L6': case 'L7': case 'L8': return { scope: 'planet', id: strip(ctx.cardId), name }
-    case 'L9': return { scope: 'workspace', id: strip(ctx.cardId), name }
-    case 'L10': return { scope: 'profile', id: strip(ctx.cardId), name }
-    case 'L11': { const p = ctx.path?.find((s) => s.level === 'L10'); return p ? { scope: 'profile', id: strip(p.id), name } : null }
-    case 'L12': return { scope: 'card', id: strip(ctx.cardId), name }
-    default: return null
-  }
-}
-
 const fmt = (t: number | null | undefined): string => (t ? new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—')
 const box: React.CSSProperties = { background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: 14 }
 const muted = '#94a3b8'

@@ -39,3 +39,24 @@ export interface KnowledgeHit {
 export interface KnowledgeStats { items: number; sources: number; stories: number; versions: number; runs: number; flagged: number; archived: number; firstSeenAt: number | null; lastSeenAt: number | null; dataVersion: number; imported: boolean }
 
 export type KnowledgeNode = { scope: 'void' | 'planet' | 'workspace' | 'profile' | 'card'; id: string; name?: string }
+
+const strip = (id: string): string => id.replace(/^[lL]\d+:/, '')
+
+/**
+ * Which knowledge level a card is (plan v4 scope): L1 The Void; L2–L8 everything under the planet; L9 workspace;
+ * L10–L11 the profile; L12 its own websites. Shared by the Knowledge page and the MCP tools, so a card reaches the
+ * same data everywhere.
+ */
+export function knowledgeNodeOf(ctx: { cardId: string; level: string; label?: string; path?: ReadonlyArray<{ level: string; id: string }> }): KnowledgeNode | null {
+  const name = ctx.label
+  switch (ctx.level) {
+    case 'L1': return { scope: 'void', id: '', name }
+    case 'L2': case 'L3': case 'L4': case 'L5': case 'L6': case 'L7': case 'L8': return { scope: 'planet', id: strip(ctx.cardId), name }
+    case 'L9': return { scope: 'workspace', id: strip(ctx.cardId), name }
+    case 'L10': return { scope: 'profile', id: strip(ctx.cardId), name }
+    case 'L11': { const p = ctx.path?.find((s) => s.level === 'L10'); return p ? { scope: 'profile', id: strip(p.id), name } : null }
+    case 'L12': return { scope: 'card', id: strip(ctx.cardId), name }
+    default: return null
+  }
+}
+
