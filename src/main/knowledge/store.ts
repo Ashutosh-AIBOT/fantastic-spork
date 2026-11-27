@@ -74,7 +74,8 @@ export class KnowledgeStore {
   private storyFor(itemId: number, title: string, source: string, at: number): number {
     const sh = simhash(title)
     const cands = this.db.prepare('SELECT id, simhash, title FROM stories WHERE last_seen_at >= ? ORDER BY last_seen_at DESC LIMIT 3000').all(at - STORY_WINDOW_MS) as Array<{ id: number; simhash: string; title: string }>
-    const hit = cands.find((c) => sameStory({ title, simhash: sh }, c))
+    const words = new Set(wordsOf(title))
+    const hit = cands.find((c) => sameStory({ title, simhash: sh }, c, words))
     let id: number
     if (hit) {
       id = hit.id

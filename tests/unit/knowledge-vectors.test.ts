@@ -69,3 +69,22 @@ describe('hybrid search: keywords + meaning', () => {
     expect((await k.hybrid({ scope: 'void', id: '' }, 'cricket'))[0]!.title).toBe('Cricket match abandoned')
   })
 })
+
+describe('cost and speed', () => {
+  it('one question asked at several levels is embedded once', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kq-')); const k = createKnowledge(dir, () => Date.UTC(2026, 10, 27))
+    k.store.ingest('s', [{ title: 'Rupee slides', url: 'https://s.ex/1', publishedAt: null, snippet: 'x', sourceId: 's:f', siteId: 's', hash: 'q1', fetchedAt: new Date(Date.UTC(2026, 10, 27)).toISOString() }])
+    const embed = vi.fn(async (t: string[]) => t.map(fakeVec))
+    k.setEmbedder(() => ({ model: 'fake-512', embed })); await k.indexVectors()
+    embed.mockClear()
+    for (let i = 0; i < 5; i += 1) await k.hybrid({ scope: 'void', id: '' }, 'currency news')
+    expect(embed).toHaveBeenCalledTimes(1)
+    rmSync(dir, { recursive: true, force: true })
+  })
+  it('SimHash distance without BigInt matches a bit-by-bit count', async () => {
+    const { hamming } = await import('../../src/main/knowledge/gates')
+    expect(hamming('ffffffffffffffff', '0000000000000000')).toBe(64)
+    expect(hamming('8000000000000001', '0000000000000000')).toBe(2)
+    expect(hamming('0123456789abcdef', '0123456789abcdef')).toBe(0)
+  })
+})

@@ -90,21 +90,18 @@ export function simhash(title: string): string {
   return hi.toString(16).padStart(16, '0')
 }
 
+const pop32 = (x: number): number => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24 }
+/** Bits that differ between two 16-hex SimHashes (two 32-bit halves: fast, no BigInt). */
 export function hamming(a: string, b: string): number {
-  let x = BigInt(`0x${a}`) ^ BigInt(`0x${b}`)
-  let n = 0
-  while (x) { n += Number(x & 1n); x >>= 1n }
-  return n
+  return pop32((parseInt(a.slice(0, 8), 16) ^ parseInt(b.slice(0, 8), 16)) >>> 0) + pop32((parseInt(a.slice(8, 16), 16) ^ parseInt(b.slice(8, 16), 16)) >>> 0)
 }
 
-/** Titles of the same event: SimHash within 10 bits, or ≥ 60 % of the words shared (short titles). */
-export function sameStory(a: { title: string; simhash: string }, b: { title: string; simhash: string }): boolean {
-  if (hamming(a.simhash, b.simhash) <= 10) {
-    const ta = new Set(tokens(a.title)); const tb = new Set(tokens(b.title))
-    const shared = [...ta].filter((t) => tb.has(t)).length
-    return shared / Math.max(1, Math.min(ta.size, tb.size)) >= 0.5
-  }
-  return false
+/** Titles of the same event: SimHash within 10 bits and at least half the words shared. `aWords` may be passed in when one title is compared with many. */
+export function sameStory(a: { title: string; simhash: string }, b: { title: string; simhash: string }, aWords?: ReadonlySet<string>): boolean {
+  if (hamming(a.simhash, b.simhash) > 10) return false
+  const ta = aWords ?? new Set(tokens(a.title)); const tb = new Set(tokens(b.title))
+  let shared = 0; for (const t of ta) if (tb.has(t)) shared++
+  return shared / Math.max(1, Math.min(ta.size, tb.size)) >= 0.5
 }
 
 /** A metric like "10000+ searches" or "3.9M views" as a number. */

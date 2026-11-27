@@ -72,13 +72,19 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
   let goals: () => Promise<string> = async () => ''
   let asker: ((node: KnowledgeNode, question: string) => Promise<unknown>) | null = null
   let embedder: () => KnowledgeEmbedder | null = () => null
+  const qcache = new Map<string, { q: Int8Array; at: number }>() // one question asked at many levels is embedded once a minute
   const hybrid = async (node: KnowledgeNode, text: string, o: Parameters<typeof search>[3] = {}): Promise<Hit[]> => {
     const scope = await scopeOf(node)
     if (scope !== null && scope.length === 0) return []
     const e = text.trim() ? embedder() : null
     let vectorHits: Array<{ id: number; sim: number }> | undefined
     if (e && vectorCount(store.db, e.model) > 0) {
-      try { const [qv] = await e.embed([text.slice(0, 1000)], 'query', 'interactive'); if (qv) vectorHits = nearest(store.db, scope, quantize(qv), e.model, 100).filter((h) => h.sim > 0.2) } catch { /* keyword search alone */ }
+      try {
+        const key = `${e.model}|${text.slice(0, 1000)}`; const hit = qcache.get(key)
+        const qv = hit && now() - hit.at < 60_000 ? hit.q : quantize((await e.embed([text.slice(0, 1000)], 'query', 'interactive'))[0]!)
+        if (!hit || hit.q !== qv) { qcache.set(key, { q: qv, at: now() }); if (qcache.size > 50) qcache.delete(qcache.keys().next().value!) }
+        vectorHits = nearest(store.db, scope, qv, e.model, 100).filter((h) => h.sim > 0.2)
+      } catch { /* keyword search alone */ }
     }
     return search(store.db, scope, text, { now: now(), ...o, vectorHits })
   }
@@ -102,18 +108,28 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
     ask: async (node, question) => { if (!asker) throw new Error('Xomni is not ready yet.'); return asker(node, question) },
     goals: () => goals(),
     setGoals: (g) => { goals = g; void g().then((t) => { store.watchWords = new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3)) }).catch(() => undefined) },
-    onRead: (siteId, items) => { try { store.ingest(siteId, items) } catch { /* the scrapers never wait for or fail because of the knowledge copy */ } },
+    // A read is copied in slices of 10 items with a pause between them, so the app never stalls on a big read.
+    onRead: (siteId, items) => {
+      const list = [...items]
+      const step = (): void => { const part = list.splice(0, 10); if (!part.length) return; try { store.ingest(siteId, part) } catch { /* the scrapers never wait for or fail because of the knowledge copy */ } if (list.length) setImmediate(step) }
+      step()
+    },
     onRun: (siteId, run) => { try { store.addRun(siteId, run) } catch { /* same */ } },
     async importFrom(kv) {
       if (store.db.prepare("SELECT v FROM meta WHERE k = 'imported'").get()) return { sites: 0, items: 0 }
       let items = 0; const sites = new Set<string>()
       for (const key of await kv.list('history/')) {
         const site = /^history\/([^/]+)\//.exec(key)?.[1]; if (!site) continue
-        try { const list = JSON.parse((await kv.read(key)) ?? '[]') as InItem[]; store.ingest(site, list); items += list.length; sites.add(site) } catch { /* a damaged day file is skipped */ }
-        await tick()
+        let list: InItem[] = []
+        try { list = JSON.parse((await kv.read(key)) ?? '[]') as InItem[] } catch { /* a damaged day file is skipped */ }
+        for (let i = 0; i < list.length; i += 25) { try { store.ingest(site, list.slice(i, i + 25)) } catch { /* skipped */ } await tick() }
+        if (list.length) { items += list.length; sites.add(site) }
       }
       for (const key of await kv.list('items/')) {
-        try { const list = JSON.parse((await kv.read(key)) ?? '[]') as InItem[]; const site = list[0]?.siteId; if (site) { store.ingest(site, list); items += list.length; sites.add(site) } } catch { /* skipped */ }
+        let list: InItem[] = []
+        try { list = JSON.parse((await kv.read(key)) ?? '[]') as InItem[] } catch { /* skipped */ }
+        const site = list[0]?.siteId
+        if (site) { for (let i = 0; i < list.length; i += 25) { try { store.ingest(site, list.slice(i, i + 25)) } catch { /* skipped */ } await tick() } items += list.length; sites.add(site) }
         await tick()
       }
       for (const key of await kv.list('runs/')) {
