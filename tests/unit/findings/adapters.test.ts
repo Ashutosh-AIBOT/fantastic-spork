@@ -19,6 +19,12 @@ describe('text adapters', () => {
     expect(r.findings[1]!.target.ref).toBe('/home/u/Orbit@agentcoders:Building-cosmic/eslint.config.mjs')
     expect(r.findings[1]!.category).toBe('ide-workspace-trojans')
   })
+  it('PolinRider: a new auto-start item changes the id even past 120 characters, so an allowed line never hides it', () => {
+    const line = (items: string): string => `[CHECK] 2 item(s) in /home/creator/.config/systemd/user start automatically and run a script. Make sure you know each one: ${items}`
+    const id = (items: string): string => parsePolinrider(line(items)).findings[0]!.id
+    expect(id('openclaw-gateway.service openclaw-gateway.service.bak')).toBe(id('openclaw-gateway.service openclaw-gateway.service.bak'))
+    expect(id('openclaw-gateway.service openclaw-gateway.service.bak')).not.toBe(id('openclaw-gateway.service evil.service'))
+  })
 
   it('ClamAV, YARA (with severity meta), rkhunter, chkrootkit, Lynis and pacman -Qkk', () => {
     expect(parseClamav('/tmp/x/eicar.com: Win.Test.EICAR_HDB-1 FOUND\n/tmp/x/ok.txt: OK\n/tmp/a.exe: PUA.Win.Packer.Upx-1 FOUND\n----------- SCAN SUMMARY -----------').findings.map((f) => [f.target.ref, f.severity])).toEqual([['/tmp/x/eicar.com', 'high'], ['/tmp/a.exe', 'medium']])

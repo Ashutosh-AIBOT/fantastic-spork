@@ -1,9 +1,19 @@
+import { createHash } from 'node:crypto'
 import { classifyFindingCategory } from '../core/taxonomy'
 import { makeFinding, type AdapterResult, type Finding } from './schema'
 
 /** Text-output tools. Every parser is pure and total: odd lines are skipped, never thrown on. */
 
 const lines = (s: string): string[] => s.split(/\r?\n/)
+
+/**
+ * A no-path line's target: its start plus a hash of the whole line, so the id changes whenever any part changes
+ * (e.g. a new item joins "N item(s) in /etc/xdg/autostart … : a b c") and an allowlisted line never hides a new item.
+ */
+const systemRef = (text: string): string => {
+  const t = text.replace(/\s+/g, ' ').trim()
+  return `polinrider:${t.slice(0, 120)}#${createHash('sha256').update(t).digest('hex').slice(0, 12)}`
+}
 
 /**
  * PolinRider report lines: `[HIGH]  /repo (branch X): file has hidden malware code` (a branch),
@@ -25,7 +35,7 @@ export function parsePolinrider(out: string): AdapterResult {
     } else if (path) {
       findings.push(makeFinding({ ...base, title: path[2]!, kind: 'file', ref: path[1]! }))
     } else {
-      findings.push(makeFinding({ ...base, title: text.slice(0, 300), kind: 'system', ref: `polinrider:${text.replace(/\s+/g, ' ').slice(0, 120)}` }))
+      findings.push(makeFinding({ ...base, title: text.slice(0, 300), kind: 'system', ref: systemRef(text) }))
     }
   }
   return { findings }
