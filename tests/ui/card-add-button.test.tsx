@@ -43,7 +43,7 @@ describe('D11 Profile dropdown: the Add card button', () => {
     render(<OmniboxBar {...props(many)} />)
     fireEvent.click(screen.getByTestId('profile-selector-btn'))
     const menu = screen.getByRole('menu')
-    expect(screen.getAllByRole('menuitemradio').length).toBeGreaterThan(40)
+    expect(screen.getAllByRole('menuitemradio')).toHaveLength(40); expect(screen.getByTestId('profile-dropdown-profile-card')).toBeTruthy() // 40 cards; Profile Home is the card button on top
     const footer = menu.lastElementChild as HTMLElement
     expect(footer.className).toContain('cosmic-navbar-dropdown-footer')
     expect(footer.querySelector('[data-testid="profile-dropdown-add-card"]')).toBeTruthy()

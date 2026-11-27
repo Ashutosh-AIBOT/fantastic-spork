@@ -159,7 +159,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
 
     fireEvent.click(profileBtn)
     expect(screen.getByRole('menu')).toBeTruthy()
-    expect(screen.getByTestId('profile-dropdown-profile-card').textContent).toContain('🏠 Profile Home')
+    expect(screen.getByTestId('profile-dropdown-profile-card').textContent).toContain('Profile Home card')
     expect(screen.getByTestId('profile-dropdown-project-cards').textContent).toContain('Project Cards (L12) (2)')
 
     fireEvent.click(within(screen.getByTestId('profile-dropdown-project-cards')).getByText(/design-system-v2/))
@@ -211,7 +211,7 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     fireEvent.click(screen.getByRole('button', { name: /profile selector/i }))
 
     const topBtn = screen.getByTestId('profile-dropdown-profile-card')
-    expect(topBtn.textContent).toContain('🏠 Profile Home')
+    expect(topBtn.textContent).toContain('Profile Home card')
     expect(topBtn.textContent).toContain('✓')
     expect(topBtn.className).toContain('is-selected')
 

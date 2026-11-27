@@ -8,7 +8,7 @@ import { useAgentPages } from '../../../lib/agent-pages'
 import { openProfileHomeForProfile } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { CompanyButton, CosmosPath, PinNavButton } from '../nav-mode'
-import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
+import { Dropdown, DropdownCardHeader, DropdownItem } from '../../dropdown'
 import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
@@ -32,7 +32,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const setup = useSetupNav(companies, profiles)
   const infoClass = useInfoClass()
   const specialKind = useSpecialCardUi((s) => s.activeKind)
-  const specialProfileOpen = specialKind === 'profile'
   const profileKindValue = activeProfile ? profileKind(activeProfile) : null
   const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id) && cardInCountry(countries, p.id))
   const displayProfile = activeProfile && profileKindValue !== 'observer' ? activeProfile : null
@@ -71,26 +70,16 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             >
               {(close) => (
                 <>
+                  {/* The profile's Profile Home card is the top button: it holds everything of the profile (life, money, journey, computer, its project cards). */}
                   <DropdownCardHeader
-                    testId="profile-dropdown-own-card" selected={specialProfileOpen} level="L10" icon="🙂" accent={BASE_CARD_LEVELS.L10.accent}
-                    name={displayProfile ? (displayProfile.customName || displayProfile.displayName) : 'All Profiles'} type="Profile card"
-                    onOpen={() => { void window.api?.profiles?.setEmbedVisible?.(false); useSpecialCardUi.getState().openProfileCard('overview'); close() }}
-                  />
-                  <DropdownSection title="Profile Home (L11)" />
-                  <DropdownItem
-                    testId="profile-dropdown-profile-card"
-                    selected={isProfileHomeActive && !specialKind}
-                    onSelect={() => {
+                    testId="profile-dropdown-profile-card" selected={isProfileHomeActive && !specialKind} level="L11" icon="🏠" accent={BASE_CARD_LEVELS.L11.accent}
+                    name="Profile Home" type={displayProfile ? `${displayProfile.customName || displayProfile.displayName} · Profile Home card` : 'Profile Home card'}
+                    onOpen={() => {
                       close()
-                      if (displayProfile) {
-                        void openProfileHomeForProfile(displayProfile)
-                      } else {
-                        useSpecialCardUi.getState().openProfileCard('overview')
-                      }
+                      if (displayProfile) void openProfileHomeForProfile(displayProfile)
+                      else useSpecialCardUi.getState().openProfileCard('overview')
                     }}
-                  >
-                    🏠 Profile Home
-                  </DropdownItem>
+                  />
                   {profileCards.length > 0 ? (
                     <div className="cosmic-navbar-card-section" data-testid="profile-dropdown-project-cards">
                       <div className="cosmic-navbar-dropdown-header"><span className="cosmic-navbar-header-title">Project Cards (L12) ({profileCards.length})</span></div>
