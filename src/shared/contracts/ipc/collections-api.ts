@@ -1,4 +1,4 @@
-import type { KnowledgeHit, KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod, SummaryView } from '../../knowledge'
+import type { ArchivePackView, ArchiveSettingsView, ArchiveView, KnowledgeHit, KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod, SummaryView } from '../../knowledge'
 import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView, LocalAiView, LocalModelId, WorkFolderView } from '../../ai-pool'
 import type {
   AgentBridgeStatus,
@@ -167,6 +167,13 @@ export interface CollectionsApi {
   knowledgeHistory: (q: { node: KnowledgeNode; kind: SummaryKind; limit?: number }) => Promise<AiPoolResult<SummaryView[]>>
   knowledgeTool: (q: { node: KnowledgeNode; tool: string; args?: Record<string, unknown> }) => Promise<AiPoolResult<unknown>>
   knowledgeFeedback: (q: { itemId: number; signal: 'useful' | 'noise' }) => Promise<AiPoolResult<boolean>>
+  /** The encrypted archive (plan v4 §U): every step is the person's click. */
+  archiveView: () => Promise<AiPoolResult<ArchiveView>>
+  archiveSettings: (q: Partial<ArchiveSettingsView>) => Promise<AiPoolResult<ArchiveSettingsView>>
+  archiveBuild: (q: { source: string; month: string }) => Promise<AiPoolResult<string[]>>
+  archiveUpload: (q: { id: string }) => Promise<AiPoolResult<ArchivePackView>>
+  archiveRemoveLocal: (q: { id: string }) => Promise<AiPoolResult<number>>
+  archiveRestore: (q: { id: string }) => Promise<AiPoolResult<number>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>

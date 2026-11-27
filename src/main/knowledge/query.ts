@@ -8,9 +8,11 @@ export interface Hit {
   id: number; source: string; title: string; snippet: string; url: string
   publishedAt: number | null; publishedConf: string; firstSeenAt: number; lastSeenAt: number; versions: number
   importance: number; why: string | null; storyId: number | null; alsoReportedBy: string[]; score: number
+  /** In the encrypted archive (title and dates kept here; the text comes back with Restore). */
+  archived?: boolean
 }
 
-export interface SearchOptions { from?: number; to?: number; axis?: 'event' | 'seen'; limit?: number; perSource?: number; halfLifeDays?: number; now?: number }
+export interface SearchOptions { from?: number; to?: number; axis?: 'event' | 'seen'; limit?: number; perSource?: number; halfLifeDays?: number; now?: number; /** Also archived items (by title), marked `archived`. */ includeArchived?: boolean }
 
 const RRF_K = 60
 const MAX_ROWS = 500
@@ -26,7 +28,7 @@ export function ftsQuery(text: string): string | null {
   return words.length ? words.map((w) => `"${w.replace(/"/g, '')}"*`).join(' OR ') : null
 }
 
-type Row = { id: number; source_id: string; title: string; snippet: string; canonical_url: string; published_at: number | null; published_conf: string; first_seen_at: number; last_seen_at: number; versions: number; importance: number; importance_why: string | null; story_id: number | null; sources_n: number | null; rel: number }
+type Row = { state: string; id: number; source_id: string; title: string; snippet: string; canonical_url: string; published_at: number | null; published_conf: string; first_seen_at: number; last_seen_at: number; versions: number; importance: number; importance_why: string | null; story_id: number | null; sources_n: number | null; rel: number }
 
 /**
  * Hybrid search inside a scope (plan v4 §G): keyword relevance (FTS5 BM25, title weighted ×3) fused by Reciprocal
@@ -41,10 +43,11 @@ export function search(db: DatabaseSync, scope: Scope, text: string, o: SearchOp
   const col = o.axis === 'seen' ? 'i.first_seen_at' : 'COALESCE(i.published_at, i.first_seen_at)'
   const win = `${o.from !== undefined ? ` AND ${col} >= ${Math.floor(o.from)}` : ''}${o.to !== undefined ? ` AND ${col} < ${Math.floor(o.to)}` : ''}`
   const q = ftsQuery(text)
-  const base = `SELECT i.id, i.source_id, i.title, i.snippet, i.canonical_url, i.published_at, i.published_conf, i.first_seen_at, i.last_seen_at, i.versions, i.importance, i.importance_why, i.story_id, st.sources_n`
+  const arch = o.includeArchived ? '' : " AND i.state != 'archive'"
+  const base = `SELECT i.state, i.id, i.source_id, i.title, i.snippet, i.canonical_url, i.published_at, i.published_conf, i.first_seen_at, i.last_seen_at, i.versions, i.importance, i.importance_why, i.story_id, st.sources_n`
   const rows = (q
-    ? db.prepare(`${base}, bm25(items_fts, 3.0, 1.0) AS rel FROM items_fts JOIN items i ON i.id = items_fts.rowid LEFT JOIN stories st ON st.id = i.story_id WHERE items_fts MATCH ? AND ${s.sql} AND i.state != 'archive'${win} ORDER BY rel LIMIT ${MAX_ROWS}`).all(q, ...s.args)
-    : db.prepare(`${base}, 0 AS rel FROM items i LEFT JOIN stories st ON st.id = i.story_id WHERE ${s.sql} AND i.state != 'archive'${win} ORDER BY ${col} DESC LIMIT ${MAX_ROWS}`).all(...s.args)) as Row[]
+    ? db.prepare(`${base}, bm25(items_fts, 3.0, 1.0) AS rel FROM items_fts JOIN items i ON i.id = items_fts.rowid LEFT JOIN stories st ON st.id = i.story_id WHERE items_fts MATCH ? AND ${s.sql}${arch}${win} ORDER BY rel LIMIT ${MAX_ROWS}`).all(q, ...s.args)
+    : db.prepare(`${base}, 0 AS rel FROM items i LEFT JOIN stories st ON st.id = i.story_id WHERE ${s.sql}${arch}${win} ORDER BY ${col} DESC LIMIT ${MAX_ROWS}`).all(...s.args)) as Row[]
   if (!rows.length) return []
   const half = (o.halfLifeDays ?? 3) * 86_400_000
   const rankOf = (sorted: Row[]): Map<number, number> => new Map(sorted.map((r, i) => [r.id, i + 1]))
@@ -65,7 +68,7 @@ export function search(db: DatabaseSync, scope: Scope, text: string, o: SearchOp
     if ((perSource.get(r.source_id) ?? 0) >= (o.perSource ?? 3)) continue
     if (out.length >= limit) continue
     perSource.set(r.source_id, (perSource.get(r.source_id) ?? 0) + 1)
-    const h: Hit = { id: r.id, source: r.source_id, title: r.title, snippet: r.snippet, url: r.canonical_url, publishedAt: r.published_at, publishedConf: r.published_conf, firstSeenAt: r.first_seen_at, lastSeenAt: r.last_seen_at, versions: r.versions, importance: r.importance, why: r.importance_why, storyId: r.story_id, alsoReportedBy: [], score: Math.round(score * 1e6) / 1e6 }
+    const h: Hit = { id: r.id, source: r.source_id, title: r.title, snippet: r.snippet, url: r.canonical_url, publishedAt: r.published_at, publishedConf: r.published_conf, firstSeenAt: r.first_seen_at, lastSeenAt: r.last_seen_at, versions: r.versions, importance: r.importance, why: r.importance_why, storyId: r.story_id, alsoReportedBy: [], score: Math.round(score * 1e6) / 1e6, ...(r.state === 'archive' ? { archived: true } : {}) }
     out.push(h)
     if (r.story_id !== null) stories.set(r.story_id, h)
   }

@@ -86,7 +86,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
             {hits.map((h) => (
               <li key={h.id} style={{ fontSize: 13 }}>
                 <a href={h.url} target="_blank" rel="noreferrer" style={{ color: '#7dd3fc', fontWeight: 600 }}>{h.title}</a>
-                <div style={{ color: muted, fontSize: 12 }}>{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}</div>
+                <div style={{ color: muted, fontSize: 12 }}>{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}{h.archived ? ' · archived (Restore in Settings → Archive)' : ''}</div>
                 {h.snippet && <div style={{ fontSize: 12.5 }}>{h.snippet.slice(0, 220)}</div>}
                 {h.why && <div style={{ color: muted, fontSize: 11 }}>why: {h.why}</div>}
                 <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>

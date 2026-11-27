@@ -34,6 +34,8 @@ export interface KnowledgeHit {
   id: number; source: string; title: string; snippet: string; url: string
   publishedAt: number | null; publishedConf: string; firstSeenAt: number; lastSeenAt: number; versions: number
   importance: number; why: string | null; storyId: number | null; alsoReportedBy: string[]; score: number
+  /** In the encrypted archive: title and dates are here, the text comes back with Restore (Settings → Archive). */
+  archived?: boolean
 }
 
 export interface KnowledgeStats { items: number; sources: number; stories: number; versions: number; runs: number; flagged: number; archived: number; firstSeenAt: number | null; lastSeenAt: number | null; dataVersion: number; imported: boolean }
@@ -60,3 +62,8 @@ export function knowledgeNodeOf(ctx: { cardId: string; level: string; label?: st
   }
 }
 
+
+/** Settings → Archive (plan v4 §U). */
+export interface ArchiveSettingsView { account: string; repo: string; keepDays: number }
+export interface ArchivePackView { id: string; source: string; month: string; kind: string; items: number; bytes: number; repo: string | null; uploadedAt: number | null; verifiedAt: number | null; removedLocalAt: number | null; createdAt: number }
+export interface ArchiveView { settings: ArchiveSettingsView; candidates: Array<{ source: string; month: string; items: number }>; packs: ArchivePackView[] }

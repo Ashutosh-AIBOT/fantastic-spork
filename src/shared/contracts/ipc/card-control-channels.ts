@@ -61,5 +61,11 @@ export const CardControlChannels = {
   KnowledgeSummary: 'knowledge:summary',
   KnowledgeHistory: 'knowledge:history',
   KnowledgeTool: 'knowledge:tool',
-  KnowledgeFeedback: 'knowledge:feedback'
+  KnowledgeFeedback: 'knowledge:feedback',
+  ArchiveView: 'archive:view',
+  ArchiveSettings: 'archive:settings',
+  ArchiveBuild: 'archive:build',
+  ArchiveUpload: 'archive:upload',
+  ArchiveRemoveLocal: 'archive:remove-local',
+  ArchiveRestore: 'archive:restore'
 } as const

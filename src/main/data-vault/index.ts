@@ -3,7 +3,7 @@ export { DataVault, CHUNK, type BackupResult, type Manifest, type SnapshotRef, t
 export { GitHubBackend, HuggingFaceBackend, LocalBackend, type Backend, type Fetch } from './backends'
 export { VaultKeyStore, type KeyVault } from './key-store'
 export { prepare, redact, refusedPath } from './guard'
-export { recoveryCode, fromRecoveryCode, deriveKeys } from './crypto'
+export { recoveryCode, fromRecoveryCode, deriveKeys, seal, open, objectId, type VaultKeys } from './crypto'
 export { collectVaultItems, type CollectSourcesOptions } from './sources'
 export { createPrivateRepo, getGitHubToken, HfTokenStore, type ExecGhFn } from './tokens'
 export { VaultService, initAppVaultService, getAppVaultService, runNightlyVaultBackup, type VaultServiceOptions } from './service'

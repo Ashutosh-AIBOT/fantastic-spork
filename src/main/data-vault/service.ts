@@ -42,6 +42,9 @@ export class VaultService {
     this.fetchFn = opts.fetchFn ?? (globalThis.fetch as unknown as Fetch)
   }
 
+  /** Main only (no IPC): the vault keys and HTTP client, for the encrypted archive packs (plan v4 §U). */
+  archiveAccess(): { keys: ReturnType<VaultKeyStore['keys']>; fetch: Fetch } { return { keys: this.keyStore.keys(), fetch: this.fetchFn } }
+
   readConfig(): VaultConfigFile {
     if (!existsSync(this.configPath)) return { backends: [] }
     try {

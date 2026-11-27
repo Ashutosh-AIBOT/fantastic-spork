@@ -119,7 +119,7 @@ const PERIODS: SummaryPeriod[] = ['day', 'week', 'month']
 export function registerKnowledgeIpc(k: Knowledge): void {
   handleInvoke(IpcChannels.KnowledgeStats, async () => { try { return ok(k.stats()) } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.KnowledgeSearch, async (q: { node: KnowledgeNode; text?: string; from?: number; to?: number; limit?: number }) => {
-    try { const node = cleanNode(q?.node); return ok(search(k.store.db, await k.scopeOf(node), String(q?.text ?? '').slice(0, 500), { from: q?.from, to: q?.to, limit: q?.limit })) } catch (e) { return fail(e) }
+    try { const node = cleanNode(q?.node); return ok(search(k.store.db, await k.scopeOf(node), String(q?.text ?? '').slice(0, 500), { from: q?.from, to: q?.to, limit: q?.limit, includeArchived: true })) } catch (e) { return fail(e) }
   })
   handleInvoke(IpcChannels.KnowledgeSummary, async (q: { node: KnowledgeNode; kind: SummaryKind; period?: SummaryPeriod; force?: boolean; at?: number }) => {
     try {
