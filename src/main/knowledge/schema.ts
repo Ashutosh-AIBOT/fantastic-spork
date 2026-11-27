@@ -1,4 +1,5 @@
 import type { DatabaseSync } from 'node:sqlite'
+import { VECTOR_MIGRATION } from './vectors'
 
 /**
  * The knowledge store (plan v4 §D): everything scraped, with real history and two time axes. Event time = when the
@@ -40,7 +41,9 @@ export const MIGRATIONS: ReadonlyArray<string> = [
   `
   CREATE TABLE IF NOT EXISTS archived (item_id INTEGER PRIMARY KEY, pack_id TEXT NOT NULL, repo TEXT NOT NULL, archived_at INTEGER NOT NULL, restored_at INTEGER);
   CREATE TABLE IF NOT EXISTS archive_packs (id TEXT PRIMARY KEY, source_id TEXT NOT NULL, month TEXT NOT NULL, kind TEXT NOT NULL, items INTEGER NOT NULL, bytes INTEGER NOT NULL, repo TEXT, uploaded_at INTEGER, verified_at INTEGER, removed_local_at INTEGER, created_at INTEGER NOT NULL);
-  `
+  `,
+  // 3 — vectors for meaning-based search (plan v4 §G, K-5)
+  VECTOR_MIGRATION
 ]
 
 /** Runs the migrations not yet applied (each in a transaction) and returns the schema version. */

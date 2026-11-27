@@ -7,6 +7,7 @@ import type { AiMode, AiPoolKeyView, AiPoolView, AiPriority } from '../../shared
 import { KeyPool, outcomeOf, type PoolKey } from './key-pool'
 import { PooledNimProvider, type KeyProviderFactory } from './pooled-provider'
 import { ModeProvider, type LocalModel } from './mode-provider'
+import { EMBED_MODEL, poolEmbedder, type Embedder } from './embed'
 
 export const NIM_SERVICE = 'nvidia-nim'
 /** The key saved in the AI settings is always pool key 1 (no migration: it stays where it is). */
@@ -151,6 +152,12 @@ export class AiPoolService {
   }
 
   secretOf = (id: string): string | null => this.secrets.get(id) ?? null
+
+  /** NVIDIA embeddings through the pool, or null in Local mode / with no key (search then uses keywords alone). */
+  embedder(fetchFn?: typeof fetch): { model: string; embed: Embedder } | null {
+    if (this.currentMode === 'local' || this.pool.size === 0) return null
+    return { model: EMBED_MODEL, embed: poolEmbedder(this.pool, this.secretOf, fetchFn) }
+  }
 
   /**
    * The provider for the current mode (null when nothing can answer: no key and no local model).

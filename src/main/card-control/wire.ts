@@ -9,14 +9,14 @@ import { buildCardControl } from './build'
 import type { ToolContext } from './types'
 import { appSchedules, appSystemJobs } from '../schedules'
 import { appKeys } from '../keys'
-import { appKnowledge, search as kSearch, tools as kTools, type Scope as KScope, type ToolName as KTool } from '../knowledge'
+import { appKnowledge, tools as kTools, type Scope as KScope, type ToolName as KTool } from '../knowledge'
 
 /** Plan v4 §J: the knowledge store for MCP agents (looked up per call: it starts with the scrapers). */
 function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
   const k = (): NonNullable<ReturnType<typeof appKnowledge>> => { const x = appKnowledge(); if (!x) throw new Error('The knowledge store is not ready yet.'); return x }
   const keyOf = (n: { scope: string; id: string }): string => (n.scope === 'void' ? 'void' : `${n.scope}:${n.id}`)
   return {
-    search: async (node, text, o) => kSearch(k().store.db, await k().scopeOf(node), text, o),
+    search: async (node, text, o) => k().hybrid(node, text, o),
     summary: async (node, kind, period) => {
       const x = k(); const scope = await x.scopeOf(node)
       if (kind === 'numbers') return x.summaries.numbers(keyOf(node), scope, period)

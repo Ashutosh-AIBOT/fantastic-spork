@@ -12,7 +12,7 @@ export interface Hit {
   archived?: boolean
 }
 
-export interface SearchOptions { from?: number; to?: number; axis?: 'event' | 'seen'; limit?: number; perSource?: number; halfLifeDays?: number; now?: number; /** Also archived items (by title), marked `archived`. */ includeArchived?: boolean }
+export interface SearchOptions { from?: number; to?: number; axis?: 'event' | 'seen'; limit?: number; perSource?: number; halfLifeDays?: number; now?: number; /** Also archived items (by title), marked `archived`. */ includeArchived?: boolean; /** Nearest items by meaning (from vectors.nearest), fused as a third ranking. */ vectorHits?: ReadonlyArray<{ id: number; sim: number }> }
 
 const RRF_K = 60
 const MAX_ROWS = 500
@@ -48,7 +48,12 @@ export function search(db: DatabaseSync, scope: Scope, text: string, o: SearchOp
   const rows = (q
     ? db.prepare(`${base}, bm25(items_fts, 3.0, 1.0) AS rel FROM items_fts JOIN items i ON i.id = items_fts.rowid LEFT JOIN stories st ON st.id = i.story_id WHERE items_fts MATCH ? AND ${s.sql}${arch}${win} ORDER BY rel LIMIT ${MAX_ROWS}`).all(q, ...s.args)
     : db.prepare(`${base}, 0 AS rel FROM items i LEFT JOIN stories st ON st.id = i.story_id WHERE ${s.sql}${arch}${win} ORDER BY ${col} DESC LIMIT ${MAX_ROWS}`).all(...s.args)) as Row[]
+  if (o.vectorHits?.length) { // meaning-based hits the words did not find
+    const have = new Set(rows.map((r) => r.id)); const missing = o.vectorHits.map((h) => h.id).filter((id) => !have.has(id))
+    if (missing.length) rows.push(...(db.prepare(`${base}, 0 AS rel FROM items i LEFT JOIN stories st ON st.id = i.story_id WHERE i.id IN (SELECT value FROM json_each(?)) AND ${s.sql}${arch}${win}`).all(JSON.stringify(missing), ...s.args) as Row[]))
+  }
   if (!rows.length) return []
+  const byVec = new Map((o.vectorHits ?? []).map((h, i) => [h.id, i + 1]))
   const half = (o.halfLifeDays ?? 3) * 86_400_000
   const rankOf = (sorted: Row[]): Map<number, number> => new Map(sorted.map((r, i) => [r.id, i + 1]))
   const byRel = rankOf([...rows].sort((a, b) => a.rel - b.rel))
@@ -57,7 +62,8 @@ export function search(db: DatabaseSync, scope: Scope, text: string, o: SearchOp
   const scored = rows.map((r) => {
     const age = Math.max(0, now - (r.published_at ?? r.first_seen_at))
     const recency = 0.5 + 0.5 * Math.pow(0.5, age / half)
-    const fused = (q ? 2 / (RRF_K + byRel.get(r.id)!) : 0) + 1 / (RRF_K + byImp.get(r.id)!) + 1 / (RRF_K + byNew.get(r.id)!)
+    const rel = q && r.rel !== 0 ? 2 / (RRF_K + byRel.get(r.id)!) : 0
+    const fused = rel + (byVec.has(r.id) ? 2 / (RRF_K + byVec.get(r.id)!) : 0) + 1 / (RRF_K + byImp.get(r.id)!) + 1 / (RRF_K + byNew.get(r.id)!)
     return { r, score: fused * recency * (1 + 0.15 * Math.min(4, (r.sources_n ?? 1) - 1)) }
   }).sort((a, b) => b.score - a.score)
   const perSource = new Map<string, number>()

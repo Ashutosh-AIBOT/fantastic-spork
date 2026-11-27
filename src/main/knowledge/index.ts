@@ -6,11 +6,16 @@ import { handleInvoke } from '../ipc/handle'
 import { search, tools, type Hit, type Scope, type ToolName } from './query'
 import { KnowledgeStore, type InItem, type InRun } from './store'
 import { Summaries, type Chat } from './summaries'
+import { nearest, needingVectors, quantize, saveVectors, vectorCount } from './vectors'
+
+/** NVIDIA embeddings (through the key pool); null when none can be made now (Local mode, no key). */
+export type KnowledgeEmbedder = { model: string; embed: (texts: string[], input: 'passage' | 'query', priority?: 'interactive' | 'background') => Promise<Float32Array[]> }
 
 export { KnowledgeStore, type InItem, type InRun, type IngestResult } from './store'
 export { search, tools, ftsQuery, type Hit, type Scope, type ToolName } from './query'
 export { Summaries, keepCited, periodOf, type Chat } from './summaries'
 export * as gates from './gates'
+export { quantize, dot, nearest, needingVectors, saveVectors } from './vectors'
 export { wireKnowledge } from './wire'
 
 /** Minimal key-value view of the scrapers' database (their `history/`, `items/`, `runs/` documents). */
@@ -29,6 +34,12 @@ export interface Knowledge {
   goals(): Promise<string>
   /** Xomni of a level (the agent hub): asks down, answers up. Set by the agents wiring. */
   setAsk(ask: (node: KnowledgeNode, question: string) => Promise<unknown>): void
+  /** Meaning-based search (K-5): where embeddings come from (looked up per use, so the AI mode is respected). */
+  setEmbedder(e: () => KnowledgeEmbedder | null): void
+  /** Embeds up to `batch` items that need a vector; returns how many. Background priority. */
+  indexVectors(batch?: number): Promise<number>
+  /** Scoped hybrid search: keywords + (when embeddings are available) meaning, fused. Falls back to keywords alone. */
+  hybrid(node: KnowledgeNode, text: string, o?: Parameters<typeof search>[3]): Promise<Hit[]>
   ask(node: KnowledgeNode, question: string): Promise<unknown>
   /** Dual-write from the scrapers: a read's items and its run record. */
   onRead(siteId: string, items: readonly InItem[]): void
@@ -45,18 +56,31 @@ const when = (t: number): string => new Date(t).toISOString().slice(0, 16).repla
 const tick = (): Promise<void> => new Promise((r) => setImmediate(r))
 
 let instance: Knowledge | null = null
+let instanceDir = ''
 /** The app's knowledge store (null before createKnowledge ran). */
 export const appKnowledge = (): Knowledge | null => instance
 
 export function createKnowledge(userData: string, now: () => number = Date.now): Knowledge {
-  if (instance) return instance
-  const dir = join(userData, 'knowledge'); mkdirSync(dir, { recursive: true, mode: 0o700 })
+  const dir = join(userData, 'knowledge')
+  if (instance && instanceDir === dir) return instance
+  mkdirSync(dir, { recursive: true, mode: 0o700 })
   const store = new KnowledgeStore(join(dir, 'catalog.db'), now)
   const summaries = new Summaries({ db: store.db, dataVersion: () => store.dataVersion(), now })
   let resolver: (node: KnowledgeNode) => Promise<Scope> = async (n) => (n.scope === 'void' || n.scope === 'planet' ? null : [])
   let chat: Chat | null = null
   let goals: () => Promise<string> = async () => ''
   let asker: ((node: KnowledgeNode, question: string) => Promise<unknown>) | null = null
+  let embedder: () => KnowledgeEmbedder | null = () => null
+  const hybrid = async (node: KnowledgeNode, text: string, o: Parameters<typeof search>[3] = {}): Promise<Hit[]> => {
+    const scope = await scopeOf(node)
+    if (scope !== null && scope.length === 0) return []
+    const e = text.trim() ? embedder() : null
+    let vectorHits: Array<{ id: number; sim: number }> | undefined
+    if (e && vectorCount(store.db, e.model) > 0) {
+      try { const [qv] = await e.embed([text.slice(0, 1000)], 'query', 'interactive'); if (qv) vectorHits = nearest(store.db, scope, quantize(qv), e.model, 100).filter((h) => h.sim > 0.2) } catch { /* keyword search alone */ }
+    }
+    return search(store.db, scope, text, { now: now(), ...o, vectorHits })
+  }
   const scopeOf = async (n: KnowledgeNode): Promise<Scope> => (n.scope === 'void' ? null : resolver(n))
   const k: Knowledge = {
     store, summaries, scopeOf,
@@ -64,6 +88,16 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
     setChat: (c) => { chat = c },
     chat: () => chat,
     setAsk: (a) => { asker = a },
+    setEmbedder: (e) => { embedder = e },
+    hybrid,
+    async indexVectors(batch = 32) {
+      const e = embedder(); if (!e) return 0
+      const todo = needingVectors(store.db, e.model, batch)
+      if (!todo.length) return 0
+      const vecs = await e.embed(todo.map((t) => t.text), 'passage', 'background')
+      saveVectors(store.db, e.model, todo.map((t, i) => ({ id: t.id, v: t.v, vec: vecs[i]! })), now())
+      return todo.length
+    },
     ask: async (node, question) => { if (!asker) throw new Error('Xomni is not ready yet.'); return asker(node, question) },
     goals: () => goals(),
     setGoals: (g) => { goals = g; void g().then((t) => { store.watchWords = new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3)) }).catch(() => undefined) },
@@ -89,9 +123,7 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
       return { sites: sites.size, items }
     },
     async evidence(node, question, limit = 10) {
-      const scope = await scopeOf(node)
-      if (scope !== null && scope.length === 0) return { text: '', hits: [] }
-      const hits = search(store.db, scope, question, { limit, now: now() })
+      const hits = await hybrid(node, question, { limit })
       const text = hits.map((h, i) => `[K${i + 1}] ${h.title} — ${h.source} · ${h.url} · ${h.publishedConf === 'site' ? 'published' : 'first seen'} ${when(h.publishedAt ?? h.firstSeenAt)}${h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}${h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance ${Math.round(h.importance)}\n  ${h.snippet.slice(0, 240)}`).join('\n')
       return { text, hits }
     },
@@ -101,7 +133,7 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
       return { items: one('SELECT COUNT(*) n FROM items'), sources: one('SELECT COUNT(*) n FROM sources'), stories: one('SELECT COUNT(*) n FROM stories'), versions: one('SELECT COUNT(*) n FROM item_versions'), runs: one('SELECT COUNT(*) n FROM runs'), flagged: one("SELECT COUNT(*) n FROM items WHERE state = 'flag'"), archived: one('SELECT COUNT(*) n FROM archived WHERE restored_at IS NULL'), firstSeenAt: span.a, lastSeenAt: span.b, dataVersion: store.dataVersion(), imported: Boolean(store.db.prepare("SELECT v FROM meta WHERE k = 'imported'").get()) }
     }
   }
-  instance = k
+  instance = k; instanceDir = dir
   return k
 }
 
@@ -126,7 +158,7 @@ export interface KnowledgeIpcOptions {
 export function registerKnowledgeIpc(k: Knowledge, opts: KnowledgeIpcOptions = {}): void {
   handleInvoke(IpcChannels.KnowledgeStats, async () => { try { return ok(k.stats()) } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.KnowledgeSearch, async (q: { node: KnowledgeNode; text?: string; from?: number; to?: number; limit?: number }) => {
-    try { const node = cleanNode(q?.node); return ok(search(k.store.db, await k.scopeOf(node), String(q?.text ?? '').slice(0, 500), { from: q?.from, to: q?.to, limit: q?.limit, includeArchived: true })) } catch (e) { return fail(e) }
+    try { const node = cleanNode(q?.node); return ok(await k.hybrid(node, String(q?.text ?? '').slice(0, 500), { from: q?.from, to: q?.to, limit: q?.limit, includeArchived: true })) } catch (e) { return fail(e) }
   })
   handleInvoke(IpcChannels.KnowledgeSummary, async (q: { node: KnowledgeNode; kind: SummaryKind; period?: SummaryPeriod; force?: boolean; at?: number }) => {
     try {

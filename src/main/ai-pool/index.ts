@@ -9,6 +9,7 @@ import { AiPoolService } from './pool-service'
 export { AiPoolService, NIM_SERVICE, GLOBAL_KEY_ID, DEFAULT_RPM } from './pool-service'
 export { KeyPool, NoKeyAvailableError, outcomeOf, type PoolKey, type CallOutcome, type Lease } from './key-pool'
 export { PooledNimProvider, type KeyProviderFactory } from './pooled-provider'
+export { poolEmbedder, EMBED_MODEL, EMBED_DIM, type Embedder, type EmbedInput } from './embed'
 export { ModeProvider, LocalNotInstalledError, cloudUnavailable, type LocalModel } from './mode-provider'
 
 let service: AiPoolService | null = null
