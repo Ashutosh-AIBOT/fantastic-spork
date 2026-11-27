@@ -47,9 +47,10 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
   // Plan v4 scope: a level reads only the websites of the cards under it (a card its own; The Void / the planet everything).
   if (deps.userData) createKnowledge(deps.userData).setScope(async (node) => {
     if (node.scope === 'void' || node.scope === 'planet') return null
-    if (node.scope === 'card') return extra.websites?.(node.id) ?? []
+    const id = node.id.replace(/^[lL]\d+:/, '') // the cards' Xomni use ids like "l9:<workspace>"
+    if (node.scope === 'card') return extra.websites?.(id) ?? []
     const all = await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)
-    const mine = all.filter((c) => (node.scope === 'profile' ? c.profileId === node.id : c.companyId === node.id))
+    const mine = all.filter((c) => (node.scope === 'profile' ? c.profileId === id : c.companyId === id))
     return [...new Set(mine.flatMap((c) => extra.websites?.(c.id) ?? []))]
   })
   handleInvoke(IpcChannels.CollectionsAgentAsk, (req: unknown) => hub.ask(req as AgentAskRequest))

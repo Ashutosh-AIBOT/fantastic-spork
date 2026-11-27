@@ -39,7 +39,7 @@ describe('P13: every card has Permissions, Schedules & checks and Logs, in the P
     useCurrentCard.setState({ ctx: { cardId: 'L6:earth', level: 'L6', label: 'Earth', path: EARTH_PATH } })
     render(<PlanetCardRows />)
     const rowIds = Array.from(document.querySelectorAll('[data-testid^="planet-row-"]')).map((b) => b.getAttribute('data-testid'))
-    expect(rowIds.slice(0, 5)).toEqual(['planet-row-dashboard', 'planet-row-about', 'planet-row-permissions', 'planet-row-schedules', 'planet-row-growth'])
+    expect(rowIds.slice(0, 6)).toEqual(['planet-row-dashboard', 'planet-row-about', 'planet-row-knowledge', 'planet-row-permissions', 'planet-row-schedules', 'planet-row-growth'])
     expect(rowIds.at(-1)).toBe('planet-row-logs')
     fireEvent.click(screen.getByTestId('planet-row-schedules'))
     expect(useSpecialCardUi.getState().activeTab).toBe('card-schedules')

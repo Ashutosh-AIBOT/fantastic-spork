@@ -8,10 +8,11 @@ import { CardSchedulesPage, systemJobsFor } from './CardSchedulesPage'
 import { CardMcpPage } from './CardMcpPage'
 import { CardKeysPage } from './CardKeysPage'
 import { ChildCardPage } from './ChildCardPage'
+import { KnowledgePage } from '../../knowledge'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', keys: 'card-keys', child: 'card-child' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', keys: 'card-keys', child: 'card-child' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 export const isCommonTab = (tab: string | null | undefined): tab is (typeof COMMON_TABS)[keyof typeof COMMON_TABS] => Boolean(tab && ALL.has(tab))
 
@@ -61,10 +62,11 @@ export function useCardBadges(): CardBadges {
   return { pending, ...rest }
 }
 
-/** START rows every card gets after About (Permissions with its count, Schedules & checks with failed jobs). */
+/** START rows every card gets after About (Knowledge — the 3 summaries and search of this level, Permissions with its count, Schedules & checks with failed jobs). */
 export function commonStartRows(activeTab: string | null | undefined, setTab: (t: string) => void, badges: number | CardBadges, prefix: string): SidebarRowItem[] {
   const b = asBadges(badges)
   return [
+    { id: COMMON_TABS.knowledge, icon: '📚', label: 'Knowledge', active: activeTab === COMMON_TABS.knowledge, testId: `${prefix}-row-knowledge`, onClick: () => setTab(COMMON_TABS.knowledge) },
     { id: COMMON_TABS.permissions, icon: '🛂', label: 'Permissions', ...alert(b.pending), active: activeTab === COMMON_TABS.permissions, testId: `${prefix}-row-permissions`, onClick: () => setTab(COMMON_TABS.permissions) },
     { id: COMMON_TABS.schedules, icon: '⏰', label: 'Schedules & checks', ...alert(b.failedJobs), active: activeTab === COMMON_TABS.schedules, testId: `${prefix}-row-schedules`, onClick: () => setTab(COMMON_TABS.schedules) }
   ]
@@ -91,6 +93,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
 /** The page of a common tab for the card on screen. */
 export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | null {
   const ctx = useCurrentCard((s) => s.ctx)
+  if (tab === COMMON_TABS.knowledge) return <KnowledgePage ctx={ctx} />
   if (tab === COMMON_TABS.logs) return <CardLogsPage ctx={ctx} />
   if (tab === COMMON_TABS.mcp) return <CardMcpPage ctx={ctx} />
   if (tab === COMMON_TABS.keys) return <CardKeysPage ctx={ctx} />
