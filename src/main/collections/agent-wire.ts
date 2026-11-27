@@ -4,6 +4,7 @@ import { handleInvoke } from '../ipc/handle'
 import { join } from 'node:path'
 import { AgentMemory } from './agent-memory'
 import { createAgentHub, type HubChat } from './agent-hub'
+import { appKnowledge, createKnowledge } from '../knowledge'
 import type { CollectionsIpcDeps } from './ipc'
 import { laptopAnswer, XOMNI_MISSION } from '../laptop'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
@@ -40,7 +41,16 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
   const hub = createAgentHub({ memory,
     cards: async () => (await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; name: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
     profileNames: () => names('profiles'), workspaceNames: () => names('workspaces'),
-    askCard: (projectId, message) => smartCard(projectId, message, () => askCard({ projectId, message })), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel
+    askCard: (projectId, message) => smartCard(projectId, message, () => askCard({ projectId, message })), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel,
+    evidence: async (scope, id, q) => (await appKnowledge()?.evidence({ scope, id }, q, 10))?.text ?? ''
+  })
+  // Plan v4 scope: a level reads only the websites of the cards under it (a card its own; The Void / the planet everything).
+  if (deps.userData) createKnowledge(deps.userData).setScope(async (node) => {
+    if (node.scope === 'void' || node.scope === 'planet') return null
+    if (node.scope === 'card') return extra.websites?.(node.id) ?? []
+    const all = await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)
+    const mine = all.filter((c) => (node.scope === 'profile' ? c.profileId === node.id : c.companyId === node.id))
+    return [...new Set(mine.flatMap((c) => extra.websites?.(c.id) ?? []))]
   })
   handleInvoke(IpcChannels.CollectionsAgentAsk, (req: unknown) => hub.ask(req as AgentAskRequest))
   handleInvoke(IpcChannels.CollectionsAgentInfo, (req: unknown) => hub.info(req as { scope: AgentScope; id: string }))

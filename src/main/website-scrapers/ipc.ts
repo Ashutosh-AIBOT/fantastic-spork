@@ -1,3 +1,4 @@
+import { createKnowledge, type InRun, type Knowledge } from '../knowledge'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
   PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
@@ -37,6 +38,9 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
   try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
 }
 
+/** The scrapers' store, with each run record also given to the knowledge store. */
+const withRunCopy = <T extends { addRun(site: string, run: InRun): Promise<void> }>(st: T, k: Knowledge): T => ({ ...st, addRun: async (site: string, run: InRun) => { await st.addRun(site, run); k.onRun(site, run) } }) as T
+
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
 export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {
   // The scraper's documents (items, history, runs, stats, state, the owner's switches) live in one SQLite file; the old folder of ~50,000 files is moved into it once, at the first start.
@@ -49,7 +53,11 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }
   void probePageFromEnv(userData)
   const contact = createContact(io)
-  const states = createStateStore(io); const stats = createStatsStore(io); const history = createHistoryStore(io)
+  const states = createStateStore(io); const stats = createStatsStore(io); const rawHistory = createHistoryStore(io)
+  // Plan v4 dual-write: every read and run also goes to the knowledge store (history kept beyond 120 days, gates, stories); the scrapers never wait for it.
+  const knowledge = createKnowledge(userData)
+  const history: typeof rawHistory = { ...rawHistory, add: async (site, items) => { await rawHistory.add(site, items); knowledge.onRead(site, items) } }
+  setTimeout(() => { void knowledge.importFrom(io).then((r) => { if (r.items) log.info('knowledge store: imported the scrapers history', r) }).catch((e) => log.warn('knowledge import failed', { error: String(e) })) }, 60_000).unref?.()
   // The job portals run on their own; every website of the domains (also the ones with a reader of their own) runs only while it is switched on.
   const sites = registry.sites.filter((s) => s.status === 'custom' && s.kind === 'job' && loaders[s.id]) as SiteSummaryRecord[]
   const pool = registry.sites.filter((s) => s.kind === 'source' && s.domain !== null && s.domain >= 0 && s.status !== 'blocked' && s.status !== 'tool') as SiteSummaryRecord[]
@@ -65,7 +73,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     let fetcher: PoliteHttp | null = null
     const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, PARALLEL_SITES); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
     service = createScraperService({
-      http: lazyHttp, store: createLatestStore(io), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
+      http: lazyHttp, store: withRunCopy(createLatestStore(io), knowledge), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
       load: async (id) => { const loader = loaderOf(id); if (!loader) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id), hintOf(id)); const mod = await loader(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
     })

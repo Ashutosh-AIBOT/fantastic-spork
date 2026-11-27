@@ -55,5 +55,11 @@ export const CardControlChannels = {
   LocalAiAllowBattery: 'local-ai:allow-battery',
   WorkFolderGet: 'work-folder:get',
   WorkFolderSet: 'work-folder:set',
-  WorkFolderCreate: 'work-folder:create'
+  WorkFolderCreate: 'work-folder:create',
+  KnowledgeStats: 'knowledge:stats',
+  KnowledgeSearch: 'knowledge:search',
+  KnowledgeSummary: 'knowledge:summary',
+  KnowledgeHistory: 'knowledge:history',
+  KnowledgeTool: 'knowledge:tool',
+  KnowledgeFeedback: 'knowledge:feedback'
 } as const

@@ -1,0 +1,132 @@
+import { mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { IpcChannels } from '../../shared/ipc-contract'
+import type { KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod } from '../../shared/knowledge'
+import { handleInvoke } from '../ipc/handle'
+import { search, tools, type Hit, type Scope, type ToolName } from './query'
+import { KnowledgeStore, type InItem, type InRun } from './store'
+import { Summaries, type Chat } from './summaries'
+
+export { KnowledgeStore, type InItem, type InRun, type IngestResult } from './store'
+export { search, tools, ftsQuery, type Hit, type Scope, type ToolName } from './query'
+export { Summaries, keepCited, periodOf, type Chat } from './summaries'
+export * as gates from './gates'
+export { wireKnowledge } from './wire'
+
+/** Minimal key-value view of the scrapers' database (their `history/`, `items/`, `runs/` documents). */
+export interface KvLike { read(k: string): string | null | Promise<string | null>; list(prefix: string): string[] | Promise<string[]> }
+
+export interface Knowledge {
+  store: KnowledgeStore
+  summaries: Summaries
+  /** Who may read what: a level → the websites under it (null = The Void, everything). */
+  setScope(resolver: (node: KnowledgeNode) => Promise<Scope>): void
+  scopeOf(node: KnowledgeNode): Promise<Scope>
+  /** The AI used for Story / For you (background priority), and the person's goals (Profile Home). */
+  setChat(chat: Chat | null): void
+  setGoals(goals: () => Promise<string>): void
+  chat(): Chat | null
+  goals(): Promise<string>
+  /** Dual-write from the scrapers: a read's items and its run record. */
+  onRead(siteId: string, items: readonly InItem[]): void
+  onRun(siteId: string, run: InRun): void
+  /** One-time import of what the scrapers already stored (history by day, latest lists, runs), in small steps. */
+  importFrom(kv: KvLike): Promise<{ sites: number; items: number }>
+  /** Dated, cited evidence for an agent answering at a level (plan v4 §H fast path). */
+  evidence(node: KnowledgeNode, question: string, limit?: number): Promise<{ text: string; hits: Hit[] }>
+  stats(): KnowledgeStats
+}
+
+const nodeKey = (n: KnowledgeNode): string => (n.scope === 'void' ? 'void' : `${n.scope}:${n.id}`)
+const when = (t: number): string => new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+const tick = (): Promise<void> => new Promise((r) => setImmediate(r))
+
+let instance: Knowledge | null = null
+/** The app's knowledge store (null before createKnowledge ran). */
+export const appKnowledge = (): Knowledge | null => instance
+
+export function createKnowledge(userData: string, now: () => number = Date.now): Knowledge {
+  if (instance) return instance
+  const dir = join(userData, 'knowledge'); mkdirSync(dir, { recursive: true, mode: 0o700 })
+  const store = new KnowledgeStore(join(dir, 'catalog.db'), now)
+  const summaries = new Summaries({ db: store.db, dataVersion: () => store.dataVersion(), now })
+  let resolver: (node: KnowledgeNode) => Promise<Scope> = async (n) => (n.scope === 'void' || n.scope === 'planet' ? null : [])
+  let chat: Chat | null = null
+  let goals: () => Promise<string> = async () => ''
+  const scopeOf = async (n: KnowledgeNode): Promise<Scope> => (n.scope === 'void' ? null : resolver(n))
+  const k: Knowledge = {
+    store, summaries, scopeOf,
+    setScope: (r) => { resolver = r },
+    setChat: (c) => { chat = c },
+    chat: () => chat,
+    goals: () => goals(),
+    setGoals: (g) => { goals = g; void g().then((t) => { store.watchWords = new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3)) }).catch(() => undefined) },
+    onRead: (siteId, items) => { try { store.ingest(siteId, items) } catch { /* the scrapers never wait for or fail because of the knowledge copy */ } },
+    onRun: (siteId, run) => { try { store.addRun(siteId, run) } catch { /* same */ } },
+    async importFrom(kv) {
+      if (store.db.prepare("SELECT v FROM meta WHERE k = 'imported'").get()) return { sites: 0, items: 0 }
+      let items = 0; const sites = new Set<string>()
+      for (const key of await kv.list('history/')) {
+        const site = /^history\/([^/]+)\//.exec(key)?.[1]; if (!site) continue
+        try { const list = JSON.parse((await kv.read(key)) ?? '[]') as InItem[]; store.ingest(site, list); items += list.length; sites.add(site) } catch { /* a damaged day file is skipped */ }
+        await tick()
+      }
+      for (const key of await kv.list('items/')) {
+        try { const list = JSON.parse((await kv.read(key)) ?? '[]') as InItem[]; const site = list[0]?.siteId; if (site) { store.ingest(site, list); items += list.length; sites.add(site) } } catch { /* skipped */ }
+        await tick()
+      }
+      for (const key of await kv.list('runs/')) {
+        const site = /^runs\/(.+)\.json$/.exec(key)?.[1]; if (!site) continue
+        try { for (const r of JSON.parse((await kv.read(key)) ?? '[]') as InRun[]) store.addRun(site, r) } catch { /* skipped */ }
+      }
+      store.db.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('imported', ?)").run(String(now()))
+      return { sites: sites.size, items }
+    },
+    async evidence(node, question, limit = 10) {
+      const scope = await scopeOf(node)
+      if (scope !== null && scope.length === 0) return { text: '', hits: [] }
+      const hits = search(store.db, scope, question, { limit, now: now() })
+      const text = hits.map((h, i) => `[K${i + 1}] ${h.title} — ${h.source} · ${h.url} · ${h.publishedConf === 'site' ? 'published' : 'first seen'} ${when(h.publishedAt ?? h.firstSeenAt)}${h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}${h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance ${Math.round(h.importance)}\n  ${h.snippet.slice(0, 240)}`).join('\n')
+      return { text, hits }
+    },
+    stats() {
+      const one = (sql: string): number => Number((store.db.prepare(sql).get() as { n: number | null }).n ?? 0)
+      const span = store.db.prepare('SELECT MIN(first_seen_at) a, MAX(last_seen_at) b FROM items').get() as { a: number | null; b: number | null }
+      return { items: one('SELECT COUNT(*) n FROM items'), sources: one('SELECT COUNT(*) n FROM sources'), stories: one('SELECT COUNT(*) n FROM stories'), versions: one('SELECT COUNT(*) n FROM item_versions'), runs: one('SELECT COUNT(*) n FROM runs'), flagged: one("SELECT COUNT(*) n FROM items WHERE state = 'flag'"), archived: one('SELECT COUNT(*) n FROM archived WHERE restored_at IS NULL'), firstSeenAt: span.a, lastSeenAt: span.b, dataVersion: store.dataVersion(), imported: Boolean(store.db.prepare("SELECT v FROM meta WHERE k = 'imported'").get()) }
+    }
+  }
+  instance = k
+  return k
+}
+
+const ok = <T,>(value: T): { ok: true; value: T } => ({ ok: true, value })
+const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof Error ? e.message : String(e) })
+const cleanNode = (n: unknown): KnowledgeNode => {
+  const x = n as Partial<KnowledgeNode>
+  if (!x || !['void', 'planet', 'workspace', 'profile', 'card'].includes(String(x.scope))) throw new Error('Unknown level.')
+  return { scope: x.scope as KnowledgeNode['scope'], id: String(x.id ?? ''), name: typeof x.name === 'string' ? x.name.slice(0, 200) : undefined }
+}
+const KINDS: SummaryKind[] = ['numbers', 'story', 'foryou']
+const PERIODS: SummaryPeriod[] = ['day', 'week', 'month']
+
+/** The knowledge IPC: search, summaries and their history, typed questions, feedback — always inside the asking level's scope. */
+export function registerKnowledgeIpc(k: Knowledge): void {
+  handleInvoke(IpcChannels.KnowledgeStats, async () => { try { return ok(k.stats()) } catch (e) { return fail(e) } })
+  handleInvoke(IpcChannels.KnowledgeSearch, async (q: { node: KnowledgeNode; text?: string; from?: number; to?: number; limit?: number }) => {
+    try { const node = cleanNode(q?.node); return ok(search(k.store.db, await k.scopeOf(node), String(q?.text ?? '').slice(0, 500), { from: q?.from, to: q?.to, limit: q?.limit })) } catch (e) { return fail(e) }
+  })
+  handleInvoke(IpcChannels.KnowledgeSummary, async (q: { node: KnowledgeNode; kind: SummaryKind; period?: SummaryPeriod; force?: boolean; at?: number }) => {
+    try {
+      const node = cleanNode(q?.node); const kind = KINDS.includes(q?.kind) ? q.kind : 'numbers'; const period = PERIODS.includes(q?.period as SummaryPeriod) ? (q!.period as SummaryPeriod) : 'day'
+      const scope = await k.scopeOf(node); const key = nodeKey(node); const name = node.name ?? key; const at = typeof q?.at === 'number' ? q.at : undefined
+      if (kind === 'numbers') return ok(k.summaries.numbers(key, scope, period, at))
+      if (kind === 'story') return ok(await k.summaries.story(key, name, scope, period, k.chat(), [], at, q?.force === true))
+      return ok(await k.summaries.forYou(key, name, scope, await k.goals(), period, k.chat(), at, q?.force === true))
+    } catch (e) { return fail(e) }
+  })
+  handleInvoke(IpcChannels.KnowledgeHistory, async (q: { node: KnowledgeNode; kind: SummaryKind; limit?: number }) => { try { return ok(k.summaries.history(nodeKey(cleanNode(q?.node)), KINDS.includes(q?.kind) ? q.kind : 'numbers', q?.limit)) } catch (e) { return fail(e) } })
+  handleInvoke(IpcChannels.KnowledgeTool, async (q: { node: KnowledgeNode; tool: ToolName; args?: Record<string, unknown> }) => {
+    try { const t = tools[q?.tool]; if (!t) throw new Error('Unknown tool.'); return ok((t as (db: unknown, s: Scope, a: unknown) => unknown)(k.store.db, await k.scopeOf(cleanNode(q?.node)), q?.args ?? {})) } catch (e) { return fail(e) }
+  })
+  handleInvoke(IpcChannels.KnowledgeFeedback, async (q: { itemId: number; signal: 'useful' | 'noise' }) => { try { k.store.feedback(Number(q?.itemId), 'person', q?.signal === 'noise' ? 'noise' : 'useful'); return ok(true) } catch (e) { return fail(e) } })
+}

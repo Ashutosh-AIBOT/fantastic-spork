@@ -1,3 +1,4 @@
+import type { KnowledgeHit, KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod, SummaryView } from '../../knowledge'
 import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView, LocalAiView, LocalModelId, WorkFolderView } from '../../ai-pool'
 import type {
   AgentBridgeStatus,
@@ -159,6 +160,13 @@ export interface CollectionsApi {
   workFolderGet: () => Promise<AiPoolResult<WorkFolderView>>
   workFolderSet: (q: { root: string }) => Promise<AiPoolResult<WorkFolderView>>
   workFolderCreate: () => Promise<AiPoolResult<WorkFolderView>>
+  /** The knowledge store (plan v4): always inside the asking level's scope. */
+  knowledgeStats: () => Promise<AiPoolResult<KnowledgeStats>>
+  knowledgeSearch: (q: { node: KnowledgeNode; text?: string; from?: number; to?: number; limit?: number }) => Promise<AiPoolResult<KnowledgeHit[]>>
+  knowledgeSummary: (q: { node: KnowledgeNode; kind: SummaryKind; period?: SummaryPeriod; force?: boolean; at?: number }) => Promise<AiPoolResult<SummaryView | null>>
+  knowledgeHistory: (q: { node: KnowledgeNode; kind: SummaryKind; limit?: number }) => Promise<AiPoolResult<SummaryView[]>>
+  knowledgeTool: (q: { node: KnowledgeNode; tool: string; args?: Record<string, unknown> }) => Promise<AiPoolResult<unknown>>
+  knowledgeFeedback: (q: { itemId: number; signal: 'useful' | 'noise' }) => Promise<AiPoolResult<boolean>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>
