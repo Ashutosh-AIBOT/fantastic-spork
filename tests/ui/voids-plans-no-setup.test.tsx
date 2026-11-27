@@ -6,9 +6,10 @@ import { useSetupNav, useWelcomeStep } from '../../src/renderer/src/components/w
 import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 beforeEach(() => {
-  localStorage.clear(); useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' })
+  localStorage.clear(); useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 }); useObservatory.setState({ view: 'people' })
   usePeople.setState({ people: [{ id: 'a', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'a', loaded: true })
 })
 afterEach(cleanup)

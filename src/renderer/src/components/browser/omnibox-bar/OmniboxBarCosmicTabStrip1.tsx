@@ -8,19 +8,22 @@ import { useAgentPages } from '../../../lib/agent-pages'
 import { openProfileHomeForProfile } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { CompanyButton, CosmosPath, PinNavButton } from '../nav-mode'
-import { Dropdown, DropdownItem } from '../../dropdown'
+import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
+import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useCosmos, useHomeView, useObservatory } from '../../../lib/cosmos'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useSetupNav } from '../../welcome'
 import { useInfoClass } from '../../../lib/cosmos-info'
+import { useReached } from '../../../lib/nav-chain'
 import { useNavPin } from '../../../lib/nav-pin'
 import { useAutoNavSize } from '../../../lib/auto-nav-size'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 
 export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JSX.Element | null {
   const home = useHomeView(); const system = useObservatory((s) => s.view) === 'system'; const observatoryOpen = useCosmos((s) => s.observatoryOpen)
+  const spacePicked = useReached('space'); const profilePicked = useReached('profile') // D10 / D11 only after their parent was picked
   const hubMode = false
   const { companies, onSelectCompany, activeCompany, activeProfile, profiles, tabs, activeTabId, cardTabs, activeMode, onSelectTab, onCloseTab, onNewTab, onSelectProfile, availableProjects, handleTabsWheel, tabsScrollRef } = c
   const groupRef = useRef<HTMLDivElement>(null)
@@ -42,7 +45,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
           <div ref={groupRef} className={`cosmic-navbar-selectors-group is-nav-${navSize}${navSize === 'compact' ? ' is-compact' : ''}${infoClass}`}>
             <PinNavButton />
             <CosmosPath setup={setup} companies={companies} onSelectCompany={onSelectCompany} onCreateCompany={system ? undefined : c.onCreateCompany} />
-            {(setup ? setup.hasCompany : !home && observatoryOpen) && (
+            {(setup ? setup.hasCompany : !home && observatoryOpen && spacePicked) && (
               <CompanyButton
                 companies={companies}
                 activeCompany={activeCompany}
@@ -56,7 +59,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                 onOpenAddProfile={system ? undefined : c.onOpenAddProfile}
               />
             )}
-            {(setup ? setup.hasProfile : !home && !hubMode && observatoryOpen) && (
+            {(setup ? setup.hasProfile : !home && !hubMode && observatoryOpen && profilePicked) && (
             <Dropdown
               testId="profile-selector-btn"
               ariaLabel="Profile selector"
@@ -68,9 +71,15 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             >
               {(close) => (
                 <>
+                  <DropdownCardHeader
+                    testId="profile-dropdown-own-card" selected={specialProfileOpen} level="L10" icon="🙂" accent={BASE_CARD_LEVELS.L10.accent}
+                    name={displayProfile ? (displayProfile.customName || displayProfile.displayName) : 'All Profiles'} type="Profile card"
+                    onOpen={() => { void window.api?.profiles?.setEmbedVisible?.(false); useSpecialCardUi.getState().openProfileCard('overview'); close() }}
+                  />
+                  <DropdownSection title="Profile Home (L11)" />
                   <DropdownItem
                     testId="profile-dropdown-profile-card"
-                    selected={isProfileHomeActive && !specialProfileOpen}
+                    selected={isProfileHomeActive && !specialKind}
                     onSelect={() => {
                       close()
                       if (displayProfile) {
@@ -88,7 +97,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       {profileCards.map((p) => (
                         <DropdownItem
                           key={p.id}
-                          selected={c.activeProjectId === p.id && !specialProfileOpen}
+                          selected={c.activeProjectId === p.id && !specialKind}
                           onSelect={() => {
                             useSpecialCardUi.getState().closeSpecialCard()
                             useAgentPages.getState().close()

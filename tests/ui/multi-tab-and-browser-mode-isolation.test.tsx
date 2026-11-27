@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 describe('Multi-Tab Creation & Browser Mode Isolation', () => {
   const baseProps = {
@@ -23,7 +24,7 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
   }
 
   beforeEach(() => {
-    useCosmos.setState({ path: { galaxy: 'milky-way', arm: 'orion-spur', system: 'solar-system', planet: 'earth' }, observatoryOpen: true })
+    useCosmos.setState({ path: { galaxy: 'milky-way', arm: 'orion-spur', system: 'solar-system', planet: 'earth' }, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     class MockResizeObserver {
       observe = vi.fn()
       unobserve = vi.fn()

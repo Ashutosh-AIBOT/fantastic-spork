@@ -8,6 +8,7 @@ import { useNavMode } from '../../src/renderer/src/lib/nav-mode'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 const company = { id: 'c1', name: 'Orbit Tech', createdAt: '', updatedAt: '' }
 const profile = { id: 'p1', displayName: 'Priya', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, accountScope: 'individual', apps: {} } as never
@@ -20,7 +21,7 @@ const props = (cards: DashboardProject[]) => ({
 
 beforeEach(() => {
   localStorage.clear()
-  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
   useObservatory.setState({ view: 'people' })
   usePeople.setState({ people: [{ id: 'u1', name: 'Ashutosh', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
   useNavMode.setState({ mode: 'company' })

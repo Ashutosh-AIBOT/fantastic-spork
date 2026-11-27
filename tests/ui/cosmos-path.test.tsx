@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { CosmosPath } from '../../src/renderer/src/components/browser/nav-mode'
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { HOME_PATH } from '../../src/shared/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 beforeEach(() => { localStorage.clear(); useCosmos.setState({ path: HOME_PATH }) })
 afterEach(cleanup)
@@ -51,7 +52,7 @@ describe('Cosmic path dropdowns', () => {
     for (const id of ['cosmos-star-system', 'cosmos-planet', 'cosmos-celestial']) expect(screen.queryByTestId(id)).toBeNull()
   })
   it('D9 Identity / Workspace shows only on Earth once Observatory is opened', () => {
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     render(<CosmosPath />)
     expect(screen.getByTestId('nav-mode-btn')).toBeTruthy()
     choose('cosmos-planet', /Mars/)

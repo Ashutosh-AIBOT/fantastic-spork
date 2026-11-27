@@ -11,6 +11,8 @@ import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { useCosmosInfo } from '../../src/renderer/src/lib/cosmos-info'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
+import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
 
 const company = { id: 'c1', name: 'Acme', createdAt: '', updatedAt: '' }
 const indiv = { id: 'p1', displayName: 'Priya', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, accountScope: 'individual', apps: {} } as never
@@ -29,7 +31,7 @@ const LEVELS = [
 ] as const
 
 beforeEach(() => {
-  localStorage.clear(); useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useCosmosInfo.setState({ scope: 'universe', page: null, level: 1 })
+  localStorage.clear(); useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4, observatoryCard: false }); useSpecialCardUi.getState().closeSpecialCard(); useCosmosInfo.setState({ scope: 'universe', page: null, level: 1 })
   usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
 })
 afterEach(cleanup)

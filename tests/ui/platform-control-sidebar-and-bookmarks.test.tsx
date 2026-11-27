@@ -5,14 +5,14 @@ import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar
 import { RightTabActionSidebar } from '../../src/renderer/src/platforms/components/RightTabActionSidebar'
 import { CosmicSidebarNav } from '../../src/cards-collection/freelancer/renderer/CosmicSidebarNav'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
-import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
+import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'; import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 
 describe('Bookmarks Bar Platform Control & Vertical Resizable Sidebar', () => {
   beforeEach(() => {
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' }); usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 }); useObservatory.setState({ view: 'people' }); usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
     class MockResizeObserver { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn() }
     window.ResizeObserver = MockResizeObserver as any; global.ResizeObserver = MockResizeObserver as any
 

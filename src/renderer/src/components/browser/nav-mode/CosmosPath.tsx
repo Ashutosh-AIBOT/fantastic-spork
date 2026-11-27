@@ -12,6 +12,7 @@ import {
   useCelestialStore
 } from '../../../lib/celestial-store'
 import { useCanLive, useCosmos, useObservatory, useShowsPeople } from '../../../lib/cosmos'
+import { useReached } from '../../../lib/nav-chain'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { useSpecialCardUi, type CosmosLevel } from '../../../lib/special-card-ui'
 import { useVoidUi } from '../../../lib/void-ui'
@@ -181,6 +182,8 @@ export function CosmosPath({
   const canLive = useCanLive()
   const voidCurrent = useVoidUi((s) => s.current)
   const entities = useCelestialStore((s) => s.entities)
+  const placePicked = useReached('place') // D8 only after a place was picked in D7
+  const identityPicked = useReached('identity') // D9 only after an identity was picked in D8
 
   if (setup) {
     const { place } = setup
@@ -278,9 +281,9 @@ export function CosmosPath({
       ) : null}
       {path.planet ? <CelestialBodyButton /> : null}
       {path.planet && observatoryOpen ? <Observatory /> : null}
-      {peopleView && path.planet && observatoryOpen ? <SlotFade><PeopleButton info={path.planet} /></SlotFade> : null}
-      {view === 'system' && canLive && path.planet && observatoryOpen ? <SlotFade><SystemButton /></SlotFade> : null}
-      {shows && observatoryOpen ? <SlotFade><NavModeButton companies={companies} onSelectCompany={onSelectCompany} onCreateCompany={onCreateCompany} /></SlotFade> : null}
+      {peopleView && path.planet && observatoryOpen && placePicked ? <SlotFade><PeopleButton info={path.planet} /></SlotFade> : null}
+      {view === 'system' && canLive && path.planet && observatoryOpen && placePicked ? <SlotFade><SystemButton /></SlotFade> : null}
+      {shows && observatoryOpen && identityPicked ? <SlotFade><NavModeButton companies={companies} onSelectCompany={onSelectCompany} onCreateCompany={onCreateCompany} /></SlotFade> : null}
     </>
   )
 }

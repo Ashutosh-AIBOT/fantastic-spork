@@ -5,12 +5,13 @@ import { CosmosPath, HomeMessage } from '../../src/renderer/src/components/brows
 import { useCosmos, useObservatory, homeTabTitle } from '../../src/renderer/src/lib/cosmos'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 const created = { people: [{ id: 'p1', name: 'Asha Rao', planetId: 'earth', createdAt: '' }], activeId: 'p1' }
 const create = vi.fn()
 beforeEach(() => {
   localStorage.clear()
-  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useObservatory.setState({ view: 'people' })
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 }); useObservatory.setState({ view: 'people' })
   usePeople.setState({ people: [], activeId: null, loaded: true })
   create.mockReset().mockResolvedValue({ ok: true, value: created })
   ;(window as unknown as { api: unknown }).api = { people: { list: vi.fn(), create, setActive: vi.fn() } }
@@ -60,6 +61,8 @@ describe('People and accounts (D8/D9)', () => {
     pickPlanet(/Mars/)
     fireEvent.click(screen.getByTestId('cosmos-celestial'))
     fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
+    expect(screen.queryByTestId('people-btn')).toBeNull() // D8 waits for a place
+    fireEvent.click(screen.getByTestId('observatory-btn')); fireEvent.click(screen.getByTestId('observatory-people'))
     fireEvent.click(screen.getByTestId('people-btn')); fireEvent.click(screen.getByTestId('people-create'))
     expect(screen.getByText(/Life is not possible on Mars \/ Mangal yet/)).toBeTruthy()
     expect(screen.getByText(/no liquid water/)).toBeTruthy()

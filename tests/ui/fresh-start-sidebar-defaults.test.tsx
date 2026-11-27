@@ -9,10 +9,11 @@ import { usePeople } from '../../src/renderer/src/lib/people'
 import { HOME_PATH } from '../../src/shared/cosmos'
 import { DEFAULT_APP_SETTINGS } from '../../src/shared/ipc-contract'
 import type { Profile } from '../../src/shared/types'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 describe('Fresh Start Sidebar Defaults & Recents Cleanup', () => {
   beforeEach(() => {
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     useObservatory.setState({ view: 'people' })
     usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
   })

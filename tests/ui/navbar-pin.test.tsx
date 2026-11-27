@@ -5,6 +5,7 @@ import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { useNavPin } from '../../src/renderer/src/lib/nav-pin'
 import type { Company } from '../../src/shared/company-contract'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 const company: Company = { id: 'c1', name: 'Orbit', createdAt: '', updatedAt: '' }
 const bar = (
@@ -37,7 +38,7 @@ describe('navbar pin', () => {
     expect(group.classList.contains('is-compact')).toBe(true)
   })
   it('all buttons keep their names in the page (shown on hover or when pinned) and their order', () => {
-    useCosmos.setState({ path: { galaxy: 'milky-way', arm: 'orion-spur', system: 'solar-system', planet: 'earth' }, observatoryOpen: true })
+    useCosmos.setState({ path: { galaxy: 'milky-way', arm: 'orion-spur', system: 'solar-system', planet: 'earth' }, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     const { container } = render(bar)
     const labels = [...container.querySelectorAll('.cosmic-navbar-selectors-group .cosmic-navbar-selector-label')].map((e) => e.textContent)
     expect(labels.length).toBeGreaterThanOrEqual(8)

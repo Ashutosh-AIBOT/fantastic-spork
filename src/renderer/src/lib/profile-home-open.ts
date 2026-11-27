@@ -144,6 +144,8 @@ export function useProfileHomeOpen(): void {
   const ready = useWorld(worldReady)
   const hasCard = useDashboardStore((s) => Boolean(s.snapshot?.projects.some((p) => p.project.id === cardId)))
   const prevModeRef = useRef(mode)
+  /** A card the person opened from the top bar (Place, Identity, Workspace, Profile…) is never replaced by Profile Home. */
+  const specialOpen = useSpecialCardUi((s) => s.activeKind !== null)
 
   useEffect(() => {
     const prevMode = prevModeRef.current
@@ -159,7 +161,7 @@ export function useProfileHomeOpen(): void {
       if (ready && world === 'void-plans' && !hasCard && typeof window !== 'undefined' && typeof window.api?.dashboard?.getSnapshot === 'function') {
         void useDashboardStore.getState().loadSnapshot().catch(() => undefined)
       }
-      if (selected !== cardId) {
+      if (selected !== cardId && !specialOpen) {
         useOpenCard.getState().open(cardId)
         useDashboardStore.getState().setCosmicNavigation('all', cardId)
         useDashboardStore.getState().setBasicNavigation(cardId, 'dashboard')
@@ -167,5 +169,5 @@ export function useProfileHomeOpen(): void {
     } else if (prevMode === 'home' && isProfileHomeId(selected)) {
       useDashboardStore.getState().setCosmicNavigation('all', null) // left Home: the card is not part of Working Space
     }
-  }, [mode, view, shows, planet, slug, cardId, selected, world, ready, hasCard])
+  }, [mode, view, shows, planet, slug, cardId, selected, world, ready, hasCard, specialOpen])
 }

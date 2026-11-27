@@ -9,10 +9,11 @@ import { HOME_PATH } from '../../src/shared/cosmos'
 import type { Company } from '../../src/shared/company-contract'
 import type { Profile } from '../../src/shared/types'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 describe('ScopeAvatarMenu and ChromiumColonMenu Scope Separation', () => {
   beforeEach(() => {
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     useObservatory.setState({ view: 'people' })
     usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
   })

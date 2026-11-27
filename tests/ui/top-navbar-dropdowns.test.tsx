@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, fireEvent, screen, within, cleanup } from '@testing-library/react'
+import { render, fireEvent, screen, within, cleanup, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { OmniboxBar } from '../../src/renderer/src/components/browser/OmniboxBar'
 import { useCosmos, useObservatory } from '../../src/renderer/src/lib/cosmos'
@@ -10,11 +10,13 @@ import { HOME_PATH } from '../../src/shared/cosmos'
 import type { Company } from '../../src/shared/company-contract'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
+import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
 
 describe('Top navbar: mode, working space, profile and card buttons', () => {
   beforeEach(() => {
     localStorage.clear()
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4, observatoryCard: false }); useSpecialCardUi.getState().closeSpecialCard()
     useObservatory.setState({ view: 'people' })
     usePeople.setState({ people: [{ id: 'u1', name: 'Ashutosh', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
     useProfileStore.setState({ profiles: mockProfiles, activeProfileId: 'prof-1' })
@@ -218,26 +220,67 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     expect(projectCardsSection.textContent).not.toContain('Profile Home (Ashutosh)')
   })
 
-  it('hides D7–D11 until Observatory is clicked in D6, and D9 workspace selection calls onSelectCompany', () => {
+  it('Observatory opens only D7; each dropdown shows after a pick above it, opens that pick\'s own card, and the ✓ sits where you clicked', async () => {
     useCosmos.setState({ path: HOME_PATH, observatoryOpen: false })
     const onSelectCompany = vi.fn()
     render(<OmniboxBar {...baseProps} onSelectCompany={onSelectCompany} />)
+    const tick = (id: string): boolean => (screen.getByTestId(id).textContent ?? '').includes('✓')
+    for (const id of ['observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) expect(screen.queryByTestId(id)).toBeNull()
 
-    expect(screen.getByTestId('cosmos-celestial')).toBeTruthy()
-    for (const id of ['observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) {
-      expect(screen.queryByTestId(id)).toBeNull()
-    }
+    // D6 → Observatory: only D7, nothing below is chosen; the Observatory card shows (never Profile Home or a project).
+    fireEvent.click(screen.getByTestId('cosmos-celestial')); fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
+    expect(screen.getByTestId('observatory-btn')).toBeTruthy()
+    for (const id of ['people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) expect(screen.queryByTestId(id)).toBeNull()
+    expect(useSpecialCardUi.getState().activeKind).toBe('place')
+    fireEvent.click(screen.getByTestId('observatory-btn'))
+    expect(tick('observatory-places-top')).toBe(true)
+    expect(tick('observatory-people')).toBe(false)
 
-    fireEvent.click(screen.getByTestId('cosmos-celestial'))
-    fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
+    // D7 → Earthly Being: D8 shows with its Place card; the ✓ moves from the card button to the row.
+    fireEvent.click(screen.getByTestId('observatory-people'))
+    await waitFor(() => expect(useSpecialCardUi.getState()).toMatchObject({ activeKind: 'place', placeId: 'people' }))
+    expect(screen.getByTestId('people-btn')).toBeTruthy()
+    expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
+    fireEvent.click(screen.getByTestId('observatory-btn'))
+    expect(tick('observatory-places-top')).toBe(false)
+    expect(tick('observatory-people')).toBe(true)
+    fireEvent.keyDown(document, { key: 'Escape' })
 
-    for (const id of ['observatory-btn', 'people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) {
-      expect(screen.getByTestId(id)).toBeTruthy()
-    }
-
+    // D8 → a person: D9 shows, their Identity card opens; D9's card button has the ✓, no workspace row yet.
+    fireEvent.click(screen.getByTestId('people-btn')); fireEvent.click(screen.getByTestId('people-person-u1'))
+    expect(useSpecialCardUi.getState().activeKind).toBe('identity')
+    expect(screen.queryByTestId('company-btn')).toBeNull()
     fireEvent.click(screen.getByTestId('nav-mode-btn'))
-    const firstWs = screen.getAllByRole('menuitemradio')[0]!
-    fireEvent.click(firstWs)
+    expect(tick('nav-mode-identity-card')).toBe(true)
+    expect(tick('nav-mode-workspace-comp-1')).toBe(false)
+
+    // D9 → a workspace: D10 shows, the Workspace card opens, the ✓ moves to that row.
+    fireEvent.click(screen.getByTestId('nav-mode-workspace-comp-1'))
     expect(onSelectCompany).toHaveBeenCalledTimes(1)
+    expect(useSpecialCardUi.getState().activeKind).toBe('workspace')
+    expect(screen.getByTestId('company-btn')).toBeTruthy()
+    expect(screen.queryByTestId('profile-selector-btn')).toBeNull()
+    fireEvent.click(screen.getByTestId('nav-mode-btn'))
+    expect(tick('nav-mode-identity-card')).toBe(false)
+    expect(tick('nav-mode-workspace-comp-1')).toBe(true)
+    fireEvent.keyDown(document, { key: 'Escape' })
+
+    // D10 → a profile: D11 shows and the Profile card opens.
+    fireEvent.click(screen.getByTestId('company-btn')); fireEvent.click(screen.getByTestId('company-profile-prof-1'))
+    expect(useSpecialCardUi.getState().activeKind).toBe('profile')
+    expect(screen.getByTestId('profile-selector-btn')).toBeTruthy()
+
+    // Re-opening Observatory clears every pick below it again.
+    fireEvent.click(screen.getByTestId('cosmos-celestial')); fireEvent.click(screen.getByTestId('cosmos-open-observatory'))
+    for (const id of ['people-btn', 'nav-mode-btn', 'company-btn', 'profile-selector-btn']) expect(screen.queryByTestId(id)).toBeNull()
+  })
+
+  it('D9 lists Workspaces and Companies as two sections', () => {
+    render(<OmniboxBar {...baseProps} companies={[mockCompany, { id: 'vp-mc-acme', name: 'Acme Co', createdAt: '', updatedAt: '' }]} />)
+    fireEvent.click(screen.getByTestId('nav-mode-btn'))
+    const text = (sel: string): string[] => Array.from(document.querySelectorAll(sel)).map((e) => e.textContent ?? '')
+    expect(text('.cosmic-dd-section')).toEqual(expect.arrayContaining(['Workspaces · 1', 'Companies · 1']))
+    expect(screen.getByTestId('nav-mode-workspace-comp-1').textContent).toContain('Orbit Tech Inc')
+    expect(screen.getByTestId('nav-mode-workspace-vp-mc-acme').textContent).toContain('Acme Co')
   })
 })

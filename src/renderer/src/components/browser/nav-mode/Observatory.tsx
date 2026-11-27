@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { getMergedCelestials, useCelestialStore } from '../../../lib/celestial-store'
 import { useCosmos, useCanLive, useObservatory, type ObservatoryView } from '../../../lib/cosmos'
+import { useNavChain } from '../../../lib/nav-chain'
 import { switchTo, usePendingSwitch } from '../../../lib/switch'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownItem } from '../../dropdown'
@@ -26,6 +27,8 @@ export function Observatory(): React.JSX.Element | null {
   const canLive = useCanLive()
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const specialPlace = useSpecialCardUi((s) => s.placeId)
+  const cardClicked = useNavChain((s) => s.observatoryCard)
+  const placePicked = useNavChain((s) => s.depth >= 1)
   const [page, setPage] = useState<ObservatoryView | null>(null)
   const entities = useCelestialStore((s) => s.entities)
   const current = getMergedCelestials(system, entities).find((p) => p.id === planet)
@@ -38,17 +41,26 @@ export function Observatory(): React.JSX.Element | null {
       void window.api?.profiles?.setEmbedVisible?.(false)
       void window.api?.profiles?.clearCardSlackEmbed?.()
       useSpecialCardUi.getState().openPlaceCard(id, 'overview')
+      useNavChain.getState().setObservatoryCard(false)
       return
     }
-    useSpecialCardUi.getState().closeSpecialCard()
-    void switchTo({ view: id }, () => setPage(((id === 'people' || id === 'voidplans' || id === 'system') && canLive) ? null : id))
+    const hasPlaceStep = id === 'people' || id === 'voidplans' || id === 'system'
+    const lives = hasPlaceStep && canLive
+    void window.api?.profiles?.setEmbedVisible?.(false)
+    if (hasPlaceStep) useNavChain.getState().reach('place') // D8 shows now (on Mars it explains why), nothing below it yet
+    void switchTo({ view: id }, () => {
+      setPage(lives ? null : id)
+      // The picked place's own card, never a deeper one (Profile Home, a project).
+      if (lives) useSpecialCardUi.getState().openPlaceCard(id, 'overview')
+      else useSpecialCardUi.getState().closeSpecialCard()
+    })
   }
 
   const item = (p: Item, close: () => void): React.JSX.Element => (
     <DropdownItem
       key={p.id}
       testId={`observatory-${p.id}`}
-      selected={specialKind === 'place' ? specialPlace === p.id : p.id === view && specialKind !== 'planet'}
+      selected={specialKind === 'place' && !cardClicked ? specialPlace === p.id : !cardClicked && placePicked && p.id === view && specialKind !== 'planet'}
       pending={p.id === pending}
       onSelect={() => {
         choose(p.id)
@@ -81,11 +93,12 @@ export function Observatory(): React.JSX.Element | null {
           <DropdownItem
             radio={false}
             testId="observatory-places-top"
-            selected={specialKind === 'place'}
+            selected={specialKind === 'place' && cardClicked}
             onSelect={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
               useSpecialCardUi.getState().openPlaceCard(view, 'overview')
+              useNavChain.getState().setObservatoryCard(true)
               close()
             }}
           >

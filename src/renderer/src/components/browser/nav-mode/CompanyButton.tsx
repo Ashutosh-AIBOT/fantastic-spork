@@ -3,6 +3,7 @@ import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import type { Company } from '../../../../../shared/company-contract'
 import { profileKind } from '../../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../../hooks/useProfiles'
+import { useNavChain } from '../../../lib/nav-chain'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
@@ -14,6 +15,7 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpe
   const profiles = useProfileStore((s) => s.profiles)
   const activeProfileId = useProfileStore((s) => s.activeProfileId)
   const activateProfile = useProfileStore((s) => s.activateProfile)
+  const profilePicked = useNavChain((s) => s.depth >= 4)
   const current = activeCompany ?? companies[0] ?? null
   const wsProfiles = useMemo(
     () => profiles.filter((p) => profileKind(p) !== 'observer' && (!current || p.companyId === current.id)),
@@ -38,9 +40,11 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpe
             <DropdownItem
               key={p.id}
               testId={`company-profile-${p.id}`}
-              selected={p.id === activeProfileId && !specialKind}
+              selected={p.id === activeProfileId && profilePicked && specialKind !== 'workspace'}
               onSelect={() => {
-                useSpecialCardUi.getState().closeSpecialCard()
+                // The picked profile: D11 shows and its Profile card opens (Profile Home only when picked in D11).
+                useNavChain.getState().reach('profile')
+                useSpecialCardUi.getState().openProfileCard('overview')
                 if (onSelectProfile) {
                   onSelectProfile(p.id)
                 } else {

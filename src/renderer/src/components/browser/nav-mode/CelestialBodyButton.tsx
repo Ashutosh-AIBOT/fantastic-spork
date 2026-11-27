@@ -1,8 +1,9 @@
 import React from 'react'
 import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { getMergedCelestials, useCelestialStore } from '../../../lib/celestial-store'
-import { useCosmos } from '../../../lib/cosmos'
+import { useCosmos, useObservatory } from '../../../lib/cosmos'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
+import { useNavChain } from '../../../lib/nav-chain'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
 import { useInfoShown } from './InfoSection'
@@ -49,11 +50,15 @@ export function CelestialBodyButton(): React.JSX.Element | null {
           <DropdownSection title="Observatory" />
           <DropdownItem
             testId="cosmos-open-observatory"
-            selected={observatoryOpen && !specialKind}
+            selected={observatoryOpen && specialKind !== 'planet'}
             onSelect={() => {
+              // Opens D7 only: nothing below is chosen and no deeper card (Profile Home, a project) is shown.
               useCosmosInfo.getState().close()
-              useSpecialCardUi.getState().closeSpecialCard()
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              useNavChain.getState().reset()
               useCosmos.getState().setObservatoryOpen(true)
+              useSpecialCardUi.getState().openPlaceCard(useObservatory.getState().view, 'overview')
+              useNavChain.getState().setObservatoryCard(true)
               close()
             }}
           >

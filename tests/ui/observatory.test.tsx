@@ -7,10 +7,11 @@ import { usePeople } from '../../src/renderer/src/lib/people'
 import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
 import { useWorld } from '../../src/renderer/src/lib/world'
 import { HOME_PATH } from '../../src/shared/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 beforeEach(() => {
   localStorage.clear()
-  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+  useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
   useObservatory.setState({ view: 'people' })
   usePeople.setState({ people: [{ id: 'p1', name: 'Ashutosh', planetId: 'earth', createdAt: '' }], activeId: 'p1', loaded: true })
   useSpecialCardUi.getState().closeSpecialCard()
@@ -42,11 +43,13 @@ describe('Observatory dropdown (D7)', () => {
     choose('system')
     expect(screen.getByTestId('system-btn').textContent).toContain('WorldEScrapers')
     expect(screen.queryByTestId('people-btn')).toBeNull()
-    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Domains-Lord')
+    expect(screen.queryByTestId('nav-mode-btn')).toBeNull() // D9 waits for a pick in D8
     fireEvent.click(screen.getByTestId('system-btn'))
     expect(screen.getByTestId('system-user-domains-lord')).toBeTruthy()
     expect((screen.getByTestId('system-user-world-leaders') as HTMLButtonElement).disabled).toBe(false)
     expect(screen.queryByText(/Create Identity/)).toBeNull()
+    fireEvent.click(screen.getByTestId('system-user-domains-lord'))
+    expect(screen.getByTestId('nav-mode-btn').textContent).toContain('Domains-Lord')
   })
   it('choosing World Leaders in D8 updates D9 pill to World Leaders; Domains-Lord brings it back', async () => {
     render(<CosmosPath />); choose('system')
@@ -63,10 +66,15 @@ describe('Observatory dropdown (D7)', () => {
     expect(screen.getByTestId('people-btn').textContent).toContain('Voids Plans')
     expect(screen.queryByRole('dialog')).toBeNull()
   })
-  it('Earthly Being on Earth shows D9 Identity / Workspace and opens no window', () => {
+  it('Earthly Being on Earth shows D8 and its Place card, then D9 only after an identity is picked; no window, no Profile Home', async () => {
     render(<CosmosPath />)
     choose('people')
+    await waitFor(() => expect(useSpecialCardUi.getState()).toMatchObject({ activeKind: 'place', placeId: 'people' }))
+    expect(screen.getByTestId('people-btn')).toBeTruthy()
+    expect(screen.queryByTestId('nav-mode-btn')).toBeNull()
+    fireEvent.click(screen.getByTestId('people-btn')); fireEvent.click(screen.getByTestId('people-person-p1'))
     expect(screen.getByTestId('nav-mode-btn')).toBeTruthy()
+    expect(useSpecialCardUi.getState().activeKind).toBe('identity')
     expect(screen.queryByRole('dialog')).toBeNull()
   })
   it('anywhere but Earth, Earthly Being says Coming soon and shows no D9 button', () => {

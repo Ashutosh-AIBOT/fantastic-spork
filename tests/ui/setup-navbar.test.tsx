@@ -6,6 +6,7 @@ import { useWelcomeUi } from '../../src/renderer/src/components/welcome'
 import { usePeople } from '../../src/renderer/src/lib/people'
 import { useCosmos } from '../../src/renderer/src/lib/cosmos'
 import { HOME_PATH } from '../../src/shared/cosmos'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 const company = { id: 'c1', name: 'Acme Studio', createdAt: '', updatedAt: '' }
 const indiv = { id: 'p1', displayName: 'Priya', customName: 'Priya', avatarColor: '#fff', createdAt: '', googleAuthStatus: 'not-signed-in', muted: false, accountScope: 'individual', apps: {} } as never
@@ -66,7 +67,7 @@ describe('The top bar during the first-time setup', () => {
     expect(tabsHidden(container)).toBe(true)
   })
   it('when the setup is over everything shows as before', () => {
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     useWelcomeUi.setState({ placeConfirmed: true, profileDone: true, tail: null })
     usePeople.setState({ people: [person], activeId: 'u1', loaded: true })
     const { container } = render(bar([company], [observer, indiv]))

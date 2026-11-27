@@ -8,10 +8,11 @@ import { HOME_PATH } from '../../src/shared/cosmos'
 import { getBaseLayoutItems } from '../../src/shared/base-app-presets'
 import type { DashboardProject } from '../../src/shared/dashboard-contract'
 import type { Profile } from '../../src/shared/types'
+import { useNavChain } from '../../src/renderer/src/lib/nav-chain'
 
 describe('Top Tab Navbar Base Websites & App Presets Synchronization', () => {
   beforeEach(() => {
-    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true })
+    useCosmos.setState({ path: HOME_PATH, observatoryOpen: true }); useNavChain.setState({ depth: 4 })
     useObservatory.setState({ view: 'people' })
     usePeople.setState({ people: [{ id: 'u1', name: 'Asha', planetId: 'earth', createdAt: '' }], activeId: 'u1', loaded: true })
   })

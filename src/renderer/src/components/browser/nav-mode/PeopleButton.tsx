@@ -5,6 +5,7 @@ import { useCosmos, useObservatory } from '../../../lib/cosmos'
 import { usePeople, usePersonOn } from '../../../lib/people'
 import { useCosmosInfo } from '../../../lib/cosmos-info'
 import { VOIDS_PEOPLE } from '../../../../../voidsplan'
+import { useNavChain } from '../../../lib/nav-chain'
 import { openProfileHomeCardOnly } from '../../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
 import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
@@ -21,6 +22,17 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
   const placeName = placeId === 'voidplans' ? 'Voids Plans' : 'Earthly Being'
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const specialPlace = useSpecialCardUi((s) => s.placeId)
+  const obsCard = useNavChain((s) => s.observatoryCard)
+  const identityPicked = useNavChain((s) => s.depth >= 2)
+  const placeCardOpen = specialKind === 'place' && specialPlace === placeId && !obsCard
+  /** Picking a person: they become active, D9 shows, and their Identity card opens (not Profile Home). */
+  const pickPerson = (id: string): void => {
+    useCosmosInfo.getState().close()
+    void window.api?.profiles?.setEmbedVisible?.(false)
+    useNavChain.getState().reach('identity')
+    useSpecialCardUi.getState().openIdentityCard('overview')
+    void setActive(id)
+  }
   const everyone = usePeople((s) => s.people)
   const here = useMemo(() => everyone.filter((p) => p.planetId === planet), [everyone, planet])
   const voidsIds = useMemo(() => new Set<string>(VOIDS_PEOPLE.map((v) => v.id)), [])
@@ -43,17 +55,18 @@ export function PeopleButton({ info }: { info?: string }): React.JSX.Element {
       {(close) => (
         <>
           <DropdownCardHeader
-            testId="people-place-card-open" selected={specialKind === 'place' && specialPlace === placeId} level="L7" icon={placeIcon} name={placeName} type="Place card" accent={BASE_CARD_LEVELS.L7.accent}
+            testId="people-place-card-open" selected={placeCardOpen} level="L7" icon={placeIcon} name={placeName} type="Place card" accent={BASE_CARD_LEVELS.L7.accent}
             onOpen={() => {
               void window.api?.profiles?.setEmbedVisible?.(false)
               void window.api?.profiles?.clearCardSlackEmbed?.()
               useSpecialCardUi.getState().openPlaceCard(placeId, 'overview')
+              useNavChain.getState().setObservatoryCard(false)
               close()
             }}
           />
           <DropdownSection title="Identities" count={visiblePeople.length} />
           {visiblePeople.map((p) => (
-            <DropdownItem key={p.id} selected={p.id === active?.id} onSelect={() => { useCosmosInfo.getState().close(); void setActive(p.id); close() }}>👤 {p.name}{p.country ? ` ${flagOf(p.country)}` : ''}</DropdownItem>
+            <DropdownItem key={p.id} testId={`people-person-${p.id}`} selected={p.id === active?.id && identityPicked && !placeCardOpen} onSelect={() => { pickPerson(p.id); close() }}>👤 {p.name}{p.country ? ` ${flagOf(p.country)}` : ''}</DropdownItem>
           ))}
           {others.length ? <div className="cosmic-navbar-dropdown-header" data-testid="people-voids-header">Voids Plans</div> : null}
           {others.map((v) => <DropdownItem key={v.id} testId={`people-voids-${v.slug}`} onSelect={() => { close(); openVoidsPerson(v) }}>🪐 {v.name}</DropdownItem>)}
