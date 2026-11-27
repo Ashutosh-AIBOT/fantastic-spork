@@ -16,6 +16,7 @@ export { search, tools, ftsQuery, type Hit, type Scope, type ToolName } from './
 export { Summaries, keepCited, periodOf, type Chat } from './summaries'
 export * as gates from './gates'
 export { quantize, dot, nearest, needingVectors, saveVectors } from './vectors'
+export { evaluate, type Golden, type EvalReport } from './eval'
 export { wireKnowledge } from './wire'
 
 /** Minimal key-value view of the scrapers' database (their `history/`, `items/`, `runs/` documents). */

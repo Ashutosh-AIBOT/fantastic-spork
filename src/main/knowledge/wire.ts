@@ -4,6 +4,8 @@ import { ASHUTOSH_ID } from '../../voidsplan'
 import { existsSync } from 'node:fs'
 import { exportCollected, exportSummary, workRoot } from '../work-folder'
 import { appAiPool } from '../ai-pool'
+import { cardActivity } from '../card-activity'
+import { HardwareGuard } from '../hardware-guard'
 import { createKnowledge, registerKnowledgeIpc } from './index'
 
 /**
@@ -17,7 +19,8 @@ export function wireKnowledge(userData: string, provider: () => Promise<NimProvi
   // K-5: vectors through the NVIDIA pool (none in Local mode); a few items every 2 minutes, background priority.
   k.setEmbedder(() => appAiPool()?.embedder() ?? null)
   let indexing = false
-  const vectorTimer = setInterval(() => { if (indexing) return; indexing = true; void k.indexVectors(32).catch(() => 0).finally(() => { indexing = false }) }, 120_000)
+  const guard = new HardwareGuard(userData, undefined, undefined, (detail) => { cardActivity()?.append([{ t: Date.now(), kind: 'log', cardId: 'app', level: 'app', detail, source: { layer: 'main', method: 'hardware-guard' } }]) })
+  const vectorTimer = setInterval(() => { if (indexing || !guard.backgroundOk()) return; indexing = true; void k.indexVectors(32).catch(() => 0).finally(() => { indexing = false }) }, 120_000)
   vectorTimer.unref()
   k.setGoals(async () => (await getPersonBrief(ASHUTOSH_ID).catch(() => '')).slice(0, 4000))
   const root = (): string | null => { const r = workRoot(userData); return existsSync(r) ? r : null } // exports only once you created the work folder
