@@ -174,6 +174,13 @@ export interface CollectionsApi {
   archiveUpload: (q: { id: string }) => Promise<AiPoolResult<ArchivePackView>>
   archiveRemoveLocal: (q: { id: string }) => Promise<AiPoolResult<number>>
   archiveRestore: (q: { id: string }) => Promise<AiPoolResult<number>>
+  /** Work folder W-2 / W-3 and exports (plan v4 §V). */
+  workFolderTidyList: () => Promise<AiPoolResult<string[]>>
+  workFolderTidyMove: (q: { names: string[] }) => Promise<AiPoolResult<string[]>>
+  openSourceList: () => Promise<AiPoolResult<Array<{ name: string; tag: { from: string; when: string; why: string; licence?: string; scan?: { clean: boolean; report?: string } } | null }>>>
+  openSourceFetch: (q: { url: string; why: string }) => Promise<AiPoolResult<{ dir: string }>>
+  openSourceRelease: (q: { name: string; topic: string }) => Promise<AiPoolResult<string>>
+  knowledgeExport: (q: { node: KnowledgeNode; month?: string }) => Promise<AiPoolResult<string>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>

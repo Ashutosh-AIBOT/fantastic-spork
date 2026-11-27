@@ -67,5 +67,11 @@ export const CardControlChannels = {
   ArchiveBuild: 'archive:build',
   ArchiveUpload: 'archive:upload',
   ArchiveRemoveLocal: 'archive:remove-local',
-  ArchiveRestore: 'archive:restore'
+  ArchiveRestore: 'archive:restore',
+  WorkFolderTidyList: 'work-folder:tidy-list',
+  WorkFolderTidyMove: 'work-folder:tidy-move',
+  OpenSourceList: 'opensource:list',
+  OpenSourceFetch: 'opensource:fetch',
+  OpenSourceRelease: 'opensource:release',
+  KnowledgeExport: 'knowledge:export'
 } as const

@@ -58,6 +58,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
             <option value="day">Today</option><option value="week">This week</option><option value="month">This month</option>
           </select>
           {kind !== 'numbers' && <button type="button" className="btn ghost" disabled={busy} onClick={() => void load(true)}>{busy ? 'Writing…' : 'Summarise again'}</button>}
+          <button type="button" className="btn ghost" title="Write this month's collected items as JSON to Cosmic-Work/20-collected" onClick={() => void api().knowledgeExport({ node }).then((r) => setErr(r.ok ? `Exported to ${r.value}` : r.error))}>Export month</button>
         </div>
         <div data-testid="summary-text" style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.5 }}>
           {busy && !sum ? 'Loading…' : sum ? sum.text : kind === 'numbers' ? 'No data yet.' : 'No summary yet — it needs an AI (Settings → AI). Numbers always work.'}

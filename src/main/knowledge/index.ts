@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { IpcChannels } from '../../shared/ipc-contract'
-import type { KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod } from '../../shared/knowledge'
+import type { KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod, SummaryView } from '../../shared/knowledge'
 import { handleInvoke } from '../ipc/handle'
 import { search, tools, type Hit, type Scope, type ToolName } from './query'
 import { KnowledgeStore, type InItem, type InRun } from './store'
@@ -116,7 +116,14 @@ const KINDS: SummaryKind[] = ['numbers', 'story', 'foryou']
 const PERIODS: SummaryPeriod[] = ['day', 'week', 'month']
 
 /** The knowledge IPC: search, summaries and their history, typed questions, feedback — always inside the asking level's scope. */
-export function registerKnowledgeIpc(k: Knowledge): void {
+export interface KnowledgeIpcOptions {
+  /** Called with each summary shown (the work folder's 30-summaries export). */
+  onSummary?: (s: SummaryView, name: string) => void
+  /** Writes a level's collected items of a month (20-collected); returns the file. */
+  exportCollected?: (node: string, month: string, items: unknown[]) => string
+}
+
+export function registerKnowledgeIpc(k: Knowledge, opts: KnowledgeIpcOptions = {}): void {
   handleInvoke(IpcChannels.KnowledgeStats, async () => { try { return ok(k.stats()) } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.KnowledgeSearch, async (q: { node: KnowledgeNode; text?: string; from?: number; to?: number; limit?: number }) => {
     try { const node = cleanNode(q?.node); return ok(search(k.store.db, await k.scopeOf(node), String(q?.text ?? '').slice(0, 500), { from: q?.from, to: q?.to, limit: q?.limit, includeArchived: true })) } catch (e) { return fail(e) }
@@ -125,14 +132,23 @@ export function registerKnowledgeIpc(k: Knowledge): void {
     try {
       const node = cleanNode(q?.node); const kind = KINDS.includes(q?.kind) ? q.kind : 'numbers'; const period = PERIODS.includes(q?.period as SummaryPeriod) ? (q!.period as SummaryPeriod) : 'day'
       const scope = await k.scopeOf(node); const key = nodeKey(node); const name = node.name ?? key; const at = typeof q?.at === 'number' ? q.at : undefined
-      if (kind === 'numbers') return ok(k.summaries.numbers(key, scope, period, at))
-      if (kind === 'story') return ok(await k.summaries.story(key, name, scope, period, k.chat(), [], at, q?.force === true))
-      return ok(await k.summaries.forYou(key, name, scope, await k.goals(), period, k.chat(), at, q?.force === true))
+      const v = kind === 'numbers' ? k.summaries.numbers(key, scope, period, at) : kind === 'story' ? await k.summaries.story(key, name, scope, period, k.chat(), [], at, q?.force === true) : await k.summaries.forYou(key, name, scope, await k.goals(), period, k.chat(), at, q?.force === true)
+      if (v) { try { opts.onSummary?.(v, name) } catch { /* the export never blocks the page */ } }
+      return ok(v)
     } catch (e) { return fail(e) }
   })
   handleInvoke(IpcChannels.KnowledgeHistory, async (q: { node: KnowledgeNode; kind: SummaryKind; limit?: number }) => { try { return ok(k.summaries.history(nodeKey(cleanNode(q?.node)), KINDS.includes(q?.kind) ? q.kind : 'numbers', q?.limit)) } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.KnowledgeTool, async (q: { node: KnowledgeNode; tool: ToolName; args?: Record<string, unknown> }) => {
     try { const t = tools[q?.tool]; if (!t) throw new Error('Unknown tool.'); return ok((t as (db: unknown, s: Scope, a: unknown) => unknown)(k.store.db, await k.scopeOf(cleanNode(q?.node)), q?.args ?? {})) } catch (e) { return fail(e) }
+  })
+  handleInvoke(IpcChannels.KnowledgeExport, async (q: { node: KnowledgeNode; month?: string }) => {
+    try {
+      if (!opts.exportCollected) throw new Error('No work folder.')
+      const node = cleanNode(q?.node); const month = /^\d{4}-\d{2}$/.test(String(q?.month)) ? String(q!.month) : new Date().toISOString().slice(0, 7)
+      const [y, m] = month.split('-').map(Number)
+      const items = search(k.store.db, await k.scopeOf(node), '', { from: Date.UTC(y!, m! - 1, 1), to: Date.UTC(y!, m!, 1), axis: 'seen', limit: 100, perSource: 100, includeArchived: true })
+      return ok(opts.exportCollected(nodeKey(node), month, items))
+    } catch (e) { return fail(e) }
   })
   handleInvoke(IpcChannels.KnowledgeFeedback, async (q: { itemId: number; signal: 'useful' | 'noise' }) => { try { k.store.feedback(Number(q?.itemId), 'person', q?.signal === 'noise' ? 'noise' : 'useful'); return ok(true) } catch (e) { return fail(e) } })
 }

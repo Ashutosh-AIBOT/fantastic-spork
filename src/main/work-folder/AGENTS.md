@@ -16,7 +16,8 @@
 
 **Interface (`index.ts`):**
 - `workRoot(userData)`, `workPath(userData, dir, …)`, `ensureWorkFolders(root)`, `writeTag(item, tag)`, `tagFileOf(item)`, `WORK_DIRS`.
-- `registerWorkFolderIpc(userData)` wires `work-folder:get|set|create`.
+- `registerWorkFolderIpc(userData)` wires `work-folder:get|set|create|tidy-list|tidy-move` and `opensource:list|fetch|release`.
+- `Quarantine` (W-2), `desktopReports` / `moveReports` (W-3), `exportSummary` / `exportCollected`.
 
 **Rules:**
 - Live databases stay in the app data folder; this folder holds exports only.
@@ -26,4 +27,7 @@
 - An existing README is never overwritten.
 - Every item placed here gets a `.cosmic-tag.json` (`what`, `from`, `when`, `why`, `card`, `scan`, `licence`).
 
-**Test:** `npx vitest run tests/unit/work-folder.test.ts`
+- **Open source:** a clone (github.com only) goes to `_quarantine` with hooks, submodules, symlinks and LFS filters off. Nothing in it is run or installed. The security scanner checks it, and only a clean repo can be released to a topic.
+- **Desktop reports:** only the Desktop's `scan-report-*.txt` files are ever moved, and only after the person says yes.
+
+**Test:** `npx vitest run tests/unit/work-folder.test.ts tests/unit/quarantine.test.ts tests/unit/work-folder-tidy.test.ts`

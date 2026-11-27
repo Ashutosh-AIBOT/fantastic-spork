@@ -1,6 +1,8 @@
 import type { NimProvider } from '../dashboard/ai-provider'
 import { getPersonBrief } from '../people'
 import { ASHUTOSH_ID } from '../../voidsplan'
+import { existsSync } from 'node:fs'
+import { exportCollected, exportSummary, workRoot } from '../work-folder'
 import { createKnowledge, registerKnowledgeIpc } from './index'
 
 /**
@@ -12,5 +14,9 @@ export function wireKnowledge(userData: string, provider: () => Promise<NimProvi
   const k = createKnowledge(userData)
   k.setChat(async (messages) => { const p = await provider(); return p ? (await p.chat(messages, { maxTokens: 700, temperature: 0.2 })).content : null })
   k.setGoals(async () => (await getPersonBrief(ASHUTOSH_ID).catch(() => '')).slice(0, 4000))
-  registerKnowledgeIpc(k)
+  const root = (): string | null => { const r = workRoot(userData); return existsSync(r) ? r : null } // exports only once you created the work folder
+  registerKnowledgeIpc(k, {
+    onSummary: (s, name) => { const r = root(); if (r && s.by !== null) exportSummary(r, s, name) },
+    exportCollected: (node, month, items) => { const r = root(); if (!r) throw new Error('Create the work folder first (Settings → Work folder).'); return exportCollected(r, node, month, items) }
+  })
 }

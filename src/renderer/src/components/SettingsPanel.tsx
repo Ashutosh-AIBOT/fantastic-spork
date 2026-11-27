@@ -1,7 +1,7 @@
 import { APP_DISPLAY_NAME } from '../../../shared/brand'
 import type { AppSettings } from '../../../shared/ipc-contract'
 import { modKey } from '../lib/shortcut-label'
-import { AiPoolSection, ArchiveSection, LocalModelSection, WorkFolderSection } from './ai-settings'
+import { AiPoolSection, ArchiveSection, LocalModelSection, OpenSourceSection, WorkFolderSection } from './ai-settings'
 
 interface SettingsPanelProps {
   open: boolean
@@ -140,6 +140,7 @@ export function SettingsPanel({
         <AiPoolSection />
         <LocalModelSection />
         <WorkFolderSection />
+        <OpenSourceSection />
         <ArchiveSection />
 
         <div className="settings-actions">
